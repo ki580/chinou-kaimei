@@ -1,0 +1,398 @@
+{
+  "created_utc": "2026-12-12T06:53:18.862953+00:00",
+  "version": 3,
+  "dev": {
+    "block0": [
+      [
+        30,
+        60
+      ],
+      [
+        52,
+        30
+      ],
+      [
+        87,
+        20
+      ],
+      [
+        132,
+        6
+      ],
+      [
+        226,
+        2
+      ]
+    ],
+    "scatter0": [
+      [
+        30,
+        60
+      ],
+      [
+        52,
+        30
+      ],
+      [
+        87,
+        20
+      ],
+      [
+        132,
+        6
+      ],
+      [
+        226,
+        2
+      ]
+    ],
+    "block1": [
+      [
+        30,
+        60
+      ],
+      [
+        52,
+        30
+      ],
+      [
+        87,
+        20
+      ],
+      [
+        132,
+        6
+      ],
+      [
+        226,
+        2
+      ]
+    ],
+    "block2": [
+      [
+        30,
+        60
+      ],
+      [
+        52,
+        30
+      ],
+      [
+        87,
+        20
+      ],
+      [
+        132,
+        6
+      ],
+      [
+        226,
+        2
+      ]
+    ],
+    "block3": [
+      [
+        30,
+        60
+      ],
+      [
+        52,
+        30
+      ],
+      [
+        87,
+        20
+      ]
+    ]
+  },
+  "eval": {
+    "block0": [
+      [
+        32,
+        8000
+      ],
+      [
+        42,
+        8000
+      ],
+      [
+        49,
+        8000
+      ],
+      [
+        57,
+        8000
+      ],
+      [
+        64,
+        8000
+      ],
+      [
+        75,
+        8000
+      ],
+      [
+        89,
+        5000
+      ],
+      [
+        106,
+        3000
+      ],
+      [
+        131,
+        1800
+      ],
+      [
+        152,
+        1200
+      ],
+      [
+        201,
+        800
+      ],
+      [
+        272,
+        400
+      ],
+      [
+        386,
+        230
+      ],
+      [
+        524,
+        120
+      ],
+      [
+        812,
+        45
+      ]
+    ],
+    "scatter0": [
+      [
+        32,
+        8000
+      ],
+      [
+        42,
+        8000
+      ],
+      [
+        49,
+        8000
+      ],
+      [
+        57,
+        8000
+      ],
+      [
+        64,
+        8000
+      ],
+      [
+        75,
+        8000
+      ],
+      [
+        89,
+        5000
+      ],
+      [
+        106,
+        3000
+      ],
+      [
+        131,
+        1800
+      ],
+      [
+        152,
+        1200
+      ],
+      [
+        201,
+        800
+      ],
+      [
+        272,
+        400
+      ],
+      [
+        386,
+        230
+      ],
+      [
+        524,
+        120
+      ],
+      [
+        812,
+        45
+      ]
+    ],
+    "block1": [
+      [
+        32,
+        8000
+      ],
+      [
+        42,
+        8000
+      ],
+      [
+        49,
+        8000
+      ],
+      [
+        57,
+        8000
+      ],
+      [
+        64,
+        8000
+      ],
+      [
+        75,
+        8000
+      ],
+      [
+        89,
+        5000
+      ],
+      [
+        106,
+        3000
+      ],
+      [
+        131,
+        1800
+      ],
+      [
+        152,
+        1200
+      ],
+      [
+        201,
+        800
+      ],
+      [
+        272,
+        400
+      ],
+      [
+        386,
+        230
+      ],
+      [
+        524,
+        120
+      ],
+      [
+        812,
+        45
+      ]
+    ],
+    "block2": [
+      [
+        32,
+        3000
+      ],
+      [
+        42,
+        2400
+      ],
+      [
+        49,
+        2000
+      ],
+      [
+        57,
+        1800
+      ],
+      [
+        64,
+        1600
+      ],
+      [
+        75,
+        1200
+      ],
+      [
+        89,
+        1000
+      ],
+      [
+        106,
+        700
+      ],
+      [
+        131,
+        500
+      ],
+      [
+        152,
+        350
+      ],
+      [
+        201,
+        180
+      ]
+    ],
+    "block3": [
+      [
+        32,
+        1200
+      ],
+      [
+        42,
+        800
+      ],
+      [
+        49,
+        500
+      ],
+      [
+        57,
+        300
+      ],
+      [
+        64,
+        200
+      ],
+      [
+        75,
+        100
+      ],
+      [
+        89,
+        50
+      ]
+    ]
+  },
+  "data": "X=2^b; primes in [X,2X) sampled with replacement. Seed as v1, world v3_ plus job name. Final digit 0..3 is given past gap count a. Input masks the w moving bits plus trivial parity, low block or random subset.",
+  "forecasts": {
+    "primary": "v=round((a+1)log2(log X)), j=3 split bits. Also record j=0..5. ID=ordinary prime origin, g=first gap. Compare fixed leading bits against adaptively chosen most balanced bits in parent, and parent ceiling min(1,2^j/N). Count actual top-1 hits, and exact conditional accuracies and H given each parent.",
+    "law": "For block: rate c=2^v/log(parent center)^(a+1) times exp(-past span/log(center)) times truncated singular series p<=4096. Fixed leaf excess N-1 in true leaf modeled as Poisson(rate). Compute unique, mean ID, parent cap, limiting adaptive, excess negative log-likelihood, unique Brier, inverse-count MSE. Compare with rate c and span-only. For scatter0 same marginal heuristic is exploratory. Only adaptive envelope min(1,1/c) for a=0 with diverging parent factor is proved unconditionally, and equivalence of asymptotic ID and g in the critical range."
+  },
+  "policy": "Local hashes, no trusted timestamp. Fixed rules; no coefficient fitting on evaluation. Complete decision trees (including all predicted g) computed before actual label scans. Standard errors over independent sampled parents; j within one panel paired. Further analyses exploratory.",
+  "sha256": {
+    "src3/batch3.py": "886561333d4781aba06c2dd1c7fb4a456b975d796f69703ca8a7f3585fa0fbce",
+    "src3/critical.py": "5e341eb0e9b0d84319550731ab0fb14d75a7420424b5aa9e343a4bb8f5985d62",
+    "src/batch.py": "6c79b642fed2a5f20690b0d8ef58492a42860130824a178bc3ab8f4cf36fe5a2",
+    "src/channels.py": "c71597245218d697bb967186dea844a7a7261e0c071d2203545f3979269a27c6",
+    "src/core.py": "8786a1dabfba6b43e5e6465de42da4371780cf6ae40fd8ad8bfc8ae9330050fb",
+    "src/forward.py": "a4776a0dafcec7947e57ccd0b81d8733b7009920eeb951842e433f0ff1c21d20",
+    "src/freeze.py": "09378e9391acddabbf61a6ade9eff9c6312a0be1ce758793654d91554f428109",
+    "src/gaps.py": "92c9e07c729821cded63fa4fe7a2b223679261185a6bef023b3e205d8309cb73",
+    "src/independent.py": "c62557e9747db724df424e83e160bd5841b94ab3f4814c5130e98fb49a537e66",
+    "src/lattice.py": "1ad7051feb49e9594d8001c5f9acab11302d2498ff8df401b4c7c5bdbccbb536",
+    "src/masks.py": "5c44689ca22ba672a3fd0d90e672971e4b88c7032218748bef7617d51685dd69",
+    "src/phases.py": "fa3431b89b1fa6ede1bf61417f9e4186cc629da3bc42aa5f6f801767d98ed35d",
+    "src/plan.py": "0b922230a48819ce40e7d2be809d085e28b6d5b23d0f55eb8427313716481d8a",
+    "src/queries.py": "6fb7798e479ba36f657c31e895711c2713bbe8075fbc296d0e871d2e3cf1fe1c",
+    "src/witnesses.py": "9ed17eff85801798b077dbbb88bcd13b5c6d684e7db8dd89afaa1a1e0eb2c716",
+    "requirements.txt": "6a1446aaf4d9edf9786327f03117547dfc2754c9ee60e6db2c30101f48916617",
+    "data/freeze.json": "c1b9e17069dfea3fd550ac3c38fe813459b0fd0b3e600d8b3901ecf8c9fc6a1f",
+    "data/v2/freeze.json": "5f39c962e48c37ae53b0461558976e806f69c72e09d380161ca93256b5903111"
+  }
+}
