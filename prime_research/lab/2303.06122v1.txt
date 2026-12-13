@@ -1,0 +1,401 @@
+Sifting for small primes from an arithmetic progression              Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+1 Introduction: A bit of history
+2 The linear beta-sieve
+3 Dual sums: primes versus zeros
+4 Prime trios with a character
+5 Prime quintets in arithmetic progressions
+6 Three estimations of $Q(\mathcal{A})$
+7 Primes in an arithmetic progression
+References      License: CC BY 4.0   arXiv:2303.06122v1 [math.NT] 10 Mar 2023
+Sifting for small primes from an arithmetic progressionThanks: ∗ Supported in part by NSERC grant A5123   J.B. Friedlander∗   and  H. Iwaniec
+On the fiftieth anniversary of Chen’s Goldbach theorem
+Abstract: In this work and its sister paper [FI3] we give a new proof of the famous Linnik theorem bounding the least prime in an arithmetic progression. Using sieve machinery in both papers, we are able to dispense with the log-free zero density bounds and the repulsion property of exceptional zeros, two deep innovations begun by Linnik and relied on in earlier proofs. 11 1 MSC 2020 classification: 11M20, 11N05, 11N35, 11P3222 2 key words: sieve, small primes, Linnik theorem
+1. Introduction: A bit of history
+The theorem of Yu.V. Linnik [L] asserts that, for integers $q\geqslant 2$, $(a,q)=1$, the least prime $p\equiv a(\mathop{\rm{mod}}q)$ satisfies
+(1.1)  $p_{\rm min}(q,a)\ll q^{L},$
+where $L$ and the implied constant are absolute.
+The Riemann Hypothesis for Dirichlet $L$-functions $L(s,\chi)$, $\chi(\mathop{\rm{mod}}q)$ yields
+(1.2)  $p_{\rm min}(q,a)\ll(q\log q)^{2}.$
+Linnik’s unconditional arguments make use of the Deuring-Heilbronn phenomenon which describes a repulsion effect of the exceptional zero on all of the other zeros. Even if the exceptional zero does not exist, the standard arguments, then and now, do not produce (1.1) with an absolute constant $L$. To this end, Linnik established the so-called log-free density bound
+(1.3)  $\sum_{\chi(\mathop{\rm{mod}}q)}\#\{\rho=\beta+i\gamma;L(\rho,\chi)=0,\,\alpha\leqslant\beta<1,|\gamma|\leqslant q\}\ll q^{c(1-\alpha)},$
+where $c$ is an absolute constant. Moreover, in the presence of the exceptional zero, say $\beta_{1}$, with $\eta_{1}=(1-\beta_{1})\log q$ being sufficiently small, Linnik was able to expand the classical zero-free region, with the result that all the other zeros $\rho=\beta+i\gamma$ with $|\gamma|\leqslant q$ satisfy
+(1.4)  $(1-\beta)\log q\gg\log 1/\eta_{1}$
+with an absolute implied constant. This is a quantitative form of the Deuring-Heilbronn phenomenon. Later, Bombieri [B] combined these two crucial estimations of Linnik into a single statement, namely that the number of all zeros $\rho=\beta+i\gamma$ with $\alpha\leqslant\beta<1$, $|\gamma|\leqslant q$ of all $L(s,\chi)$ other than $\beta_{1}$ satisfies
+(1.5)  $\sum_{\chi(\mathop{\rm{mod}}q)}N^{*}(\alpha,\chi,q)\leqslant c_{1}(1-\beta_{1})(\log q)q^{c(1-\alpha)},$
+where the constants $c_{1}$, $c$ are absolute. See Théorème 14 of [B] for somewhat stronger statements. Bombieri employs the Turan power sum method, essentially in place of the sieve.
+Sieve ideas in conjunction with the mollification of $L$-functions constitute the driving force of Linnik’s work. His arguments have been refined substantially over time with new innovative elements (particularly those of Heath-Brown), giving concrete values of $L$. Here are some remarkable records:
+$\begin{array}[]{cccccc}L&=&10^{5}&({\rm Pan},1957)\\
+L&=&80&({\rm Jutila},1977)\\
+L&=&20&({\rm Graham},1981)\\
+L&=&13.5&({\rm Chen\,and\,Liu},1989)\\
+L&=&5.5&({\rm Heath-Brown},1992)\\
+L&=&5.18&({\rm Xylouris},2009)\end{array}$
+It is interesting that, if permitted the assistance of the exceptional character $\chi_{1}(\mathop{\rm{mod}}q)$, one can accomplish a lot more for this problem than with the Riemann Hypothesis. For example, we obtained (1.1) with $L=2-1/55$ under suitable conditions, see [FI1]. If one tries to count primes $p\equiv a(\mathop{\rm{mod}}q)$ directly using the Riemann Hypothesis, by means of the explicit formula
+$\displaystyle\psi_{f}(x;q,a)$ $\displaystyle=\sum_{n\equiv a(\mathop{\rm{mod}}q)}f(n/x)\Lambda(n)$
+$\displaystyle={\hat{f}}(1)\frac{x}{\varphi(q)}-\frac{1}{\varphi(q)}\sum_{\chi\neq\chi_{0}}\bar{\chi}(a)\sum_{\rho}{\hat{f}}(\rho)x^{\rho}$
+$\displaystyle={\hat{f}}(1)\frac{x}{\varphi(q)}+O(\sqrt{x}\log x)$
+with $f$ smooth and compactly supported on $(0,\infty)$, then one may get (1.1) with $L<2$ provided that there is a considerable cancellation in the terms $x^{\rho}$ as $\rho$ runs over low-lying zeros $\rho=\beta+i\gamma$. One actually expects that (1.1) holds with any $L>1$. The distribution of primes $p\equiv a(\mathop{\rm{mod}}q)$ in the vicinity of $q$ is tricky; cf. [FG].
+In these notes we do not attempt to obtain a reasonably small Linnik constant $L$. In fact, at the end of the day we arrive at (1.1) with the huge value $L=75,744,000$. So, what motivates us to produce this long proof of Linnik’s bound? Our first reason is to demonstrate how the sieve machinery can succeed in this problem when fueled by neither the log-free density estimation nor the repulsion property of the exceptional zero. However, we do appeal to the classical zero-free region, specifically Lemma A1 with $\eta=1/657$.
+Moreover, these notes provide more details to our arguments in Chapter 24 of [FI2]. To diversify a bit we treat the case of the exceptional zero by Selberg’s lower-bound sieve rather than by a combinatorial sieve. Of course, the results are essentially the same, but we get nicer expressions. We have put the treatment of that case into a separate note [FI3].
+Our second incentive to produce these notes is the desire to fix a defect in the technical arrangements of the partial sums $\psi_{\mathfrak{X}}(x;q,a)$ in [FI2], a correction of which we have no other opportunity to publish due to an AMS copyright issue. The required correction is embarrassing but not difficult. The subdivision there of $n=pp_{1}p_{2}p_{3}p_{4}\equiv a(\mathop{\rm{mod}}q)$ should have been made over the segments
+(1.6)  $D^{\frac{1}{6}}<p_{1},p_{2}<D^{\frac{1}{5}},\quad x_{3}<p_{3}\leqslant 2x_{3},\quad x_{4}<p_{4}\leqslant 2x_{4}$
+rather than over $x_{j}<p_{j}\leqslant 2x_{j}$ for all $j=1,2,3,4$. That is, we should not have put $p_{1},p_{2}$ into dyadic segments as we did for $p_{3},p_{4}$. However, adjusting the existing arguments to the larger segments (1.6) is simple with obvious modifications. The key difference appears in the factor $h(p/x)$ of (24.47) in [FI2] which needs to be changed to $h(\log p/\log x)$. In other words, the first primes $p_{1},p_{2}$ should have been logarithmically scaled. See how we proceed in Subsection 2.1 of these notes.
+2. The linear beta-sieve
+Let $\mathcal{A}=(a_{n})$ be a finite sequence of real numbers $a_{n}\geqslant 0$, supported on $x<n\leqslant 2x$, $x$ large. Our goal is to estimate
+(2.1)  $S(\mathcal{A})=\sum_{p}a_{p}.$
+It is well understood that, due to the parity barrier, one cannot obtain a positive lower bound for $S(\mathcal{A})$ within the basic sieve methods. In this section we reduce the problem for primes to that for products of five primes, that is to the estimation of
+(2.2)  $S_{5}(\mathcal{A})=\sum_{p}\sum_{p_{1}}\sum_{p_{2}}\sum_{p_{3}}\sum_{p_{4}}a_{pp_{1}p_{2}p_{3}p_{4}},$
+where the $p_{j}$ run over specific segments, short in the logarithmic scale. We do not lose the correct order of magnitude. Note that $n=pp_{1}p_{2}p_{3}p_{4}$, which we call a prime quintet, consists of integers with an odd number of prime factors.
+Let $P(z)$ denote the product of primes $p<z$ in some set $\mathcal{P}$. Sieve methods are capable of producing upper and lower bounds for the sifting function
+(2.3)  $S(\mathcal{A},z)=\sum_{(n,P(z))=1}a_{n},$
+but only in a limited range. The basic assumption needed for sifting is that the congruence sums
+(2.4)  $A_{d}=\sum_{n\equiv 0(\mathop{\rm{mod}}d)}a_{n}$
+can, on average over $d$, be well-approximated by a simple model $g(d)X$, where $g(d)$ is multiplicative with $0\leqslant g(p)<1$ and $X$ is fixed. This requirement means that the error terms in
+(2.5)  $A_{d}=g(d)X+r_{d}$
+are relatively small. In particular, we must choose $X\sim A_{1}$. The probability of seeing $a_{n}$ with $(n,P(z))=1$ is given by the product
+(2.6)  $V(z)=\prod_{p|P(z)}\bigl(1-g(p)\bigr)$
+and sieve methods produce bounds of the true order of magnitude
+(2.7)  $S(\mathcal{A},z)\asymp XV(z)$
+provided that we can control the error terms $r_{d}$. In practice, we can do so only for moduli up to some level $y\leqslant x$. We need, say,
+(2.8)  $R(y)=\sum_{\begin{subarray}{c}d<y\\
+d|P(z)\end{subarray}}|r_{d}|\leqslant XV(z)(\log y)^{-1}.$
+Let $\mathcal{A}_{d}$ be the subsequence of $\mathcal{A}$ of elements $a_{n}$ with $n\equiv 0(\mathop{\rm{mod}}d)$. We start from the combinatorial identity
+(2.9)  $S(\mathcal{A},z)=S^{-}(\mathcal{A},z)+S_{2}(\mathcal{A},z)+S_{4}(\mathcal{A},z)+\ldots$
+which is derived by a process of inclusion-exclusion; see (12.10) and (12.11) for the linear beta-sieve in [FI2]. This holds for $z=\sqrt{y}$ with
+(2.10)  $S^{-}(\mathcal{A},z)=\sum_{d|P(z)}\lambda^{-}_{d}A_{d}$
+where $\lambda^{-}_{d}$ are the sieve weights. We have
+(2.11)  $S_{4}(\mathcal{A},z)=\mathop{\mathop{\sum\!\sum}\!\mathop{\sum\!\sum}}_{p_{4}<p_{3}<p_{2}<p_{1}}S(\mathcal{A}_{p_{1}p_{2}p_{3}p_{4}},p_{4})$
+where the prime variables of summation are restricted by two inequalities
+(2.12)  $p_{1}p_{2}^{3}<y,\quad p_{1}p_{2}p_{3}p_{4}^{3}\geqslant y.$
+The other $S_{n}(\mathcal{A},z)$ are defined similarly but we are going to drop them due to positivity. Actually, we also discard some parts of (2.12). Specifically we take
+(2.13)  $x^{\frac{1}{6}}<p_{j}<x^{\frac{1}{5}},\quad j=1,2,3,4$
+and $a_{n}$ with $n=pp_{1}p_{2}p_{3}p_{4}$, $p$ prime only. We assume $x^{\frac{4}{5}}<y<x$, so that the restrictions (2.12) hold automatically because $x\leqslant n\leqslant 2x$. Observe that $p$ is the largest prime in the prime quintet $n=pp_{1}p_{2}p_{3}p_{4}$; specifically we have
+(2.14)  $x^{\frac{1}{5}}<p<2x^{\frac{1}{3}}.$
+Let $Q(\mathcal{A})$ be the following specific choice for (2.2)
+(2.15)  $Q(\mathcal{A})=\sum_{p}\sum_{p_{1}}\sum_{p_{2}}\sum_{p_{3}}\sum_{p_{4}}a_{pp_{1}p_{2}p_{3}p_{4}}$
+where all prime variables are distinct and $p_{j}$ run freely over the segment (2.13) without ordering. The variable $p$ is restricted only by the support of $\mathcal{A}=(a_{n})$ because (2.14) is redundant. We obtain the following combinatorial inequality:
+(2.16)  $S(\mathcal{A},z)\geqslant S^{-}(\mathcal{A},z)+\frac{1}{24}Q(\mathcal{A}),\quad{\rm if}\,\,y^{1/4}\leqslant z\leqslant y^{1/2}.$
+The linear beta-sieve in Chapter 12 of [FI2] requires the density function $g(d)$ to satisfy the upper bound
+(2.17)  $\prod_{w\leqslant p<z}\bigl(1-g(p)\bigr)^{-1}\leqslant\frac{\log z}{\log w}\bigl(1+\frac{\ell}{\log w}\bigr)$
+for every $2\leqslant w<z$ with some constant $\ell$. In our case, we shall verify (2.17) with an absolute constant $\ell$. Then we have
+(2.18)  $S^{-}(\mathcal{A},z)\geqslant\bigl(f_{1}(s)+O\bigl((\log y)^{-1/6}\bigr)\bigr)XV(z)-R(y)$
+where $s=(\log y)/\log z$ and $f_{1}(s)=2e^{\gamma}s^{-1}\log(s-1)$, if $2\leqslant s\leqslant 4$. We take $z={\sqrt{y}}$, so $s=2$, $f_{1}(2)=0$ and (2.18) gives nothing positive. Therefore, we are left with the following lower bound
+(2.19)  $S(\mathcal{A},\sqrt{y})\geqslant\frac{1}{24}Q(\mathcal{A})+O\bigl(XV(\sqrt{y})(\log y)^{-1/6}\bigr)\bigr).$
+On the other hand, $S(\mathcal{A})=S(\mathcal{A},\sqrt{2x})$ is close to $S(\mathcal{A},{\sqrt{y}})$ if the admissible level of distribution $y$ is close to $x$ in the logarithmic scale. Put
+(2.20)  $y=x^{\theta},\quad\frac{4}{5}<\theta<1.$
+The difference
+(2.21)  $S(\mathcal{A},\sqrt{y})-S(\mathcal{A},{\sqrt{2}x})=\sum_{\sqrt{y}\leqslant p<\sqrt{2x}}S(\mathcal{A}_{p},p),$
+counting $a_{n}$ over prime duos $pp^{\prime}$ can be estimated successfully by any upper-bound sieve method. Our sieve conditions (2.8) and (2.17) allow us to apply (12.12) of [FI2] for every subsequence $\mathcal{A}_{p}$. We replace $X$ in (2.5) by $g(p)X$, $r_{d}$ by $r_{pd}$ and choose the level of distribution for $\mathcal{A}_{p}$ to be $y/p$. We obtain $S(\mathcal{A}_{p},p)\leqslant S(\mathcal{A}_{p},y/p)$ and
+$S(\mathcal{A}_{p},y/p)\leqslant g(p)V(y/p)X\bigl\{F_{1}(1)+O\bigl((\log y)^{-1/6}\bigr)\bigr\}+\sum|r_{pd}|,$
+where $F_{1}(1)=2e^{\gamma}$ and the sum of the error terms $r_{pd}$ runs over $d|P(p)$, $d\leqslant y/p$. By (2.17) we have
+$V(y/p)\leqslant V(y)\frac{\log y}{\log(y/p)}\bigl(1+O\bigl(\frac{1}{\log y}\bigr)\bigl).$
+Next, we apply (5.47) of [FI2] as follows:
+$\displaystyle\sum_{\sqrt{y}<p<\sqrt{2x}}g(p)(\log y/p)^{-1}$ $\displaystyle<\int_{\sqrt{y}}^{\sqrt{2x}}(\log y/w)^{-1}\frac{d\log w}{\log w}+O\bigl((\log y)^{-2}\bigr)$
+$\displaystyle=\bigl(\log\frac{1}{2\theta-1}+O(1/\log y)\bigr)(\log y)^{-1}.$
+Moreover, we write by Mertens’ formula,
+$V(y)\log y=e^{-\gamma}H\bigl(1+O(1/\log y)\bigr)$
+where
+(2.22)  $H=H(y)=\prod_{p<y}\bigl(1-g(p)\bigr)\bigl(1-\frac{1}{p}\bigr)^{-1}.$
+Inputting the above estimates into (2.21) and (2.19), we obtain the following result.
+Theorem 2.1: Suppose (2.17) holds for every $2\leqslant w<z\leqslant\sqrt{2x}$ with an absolute constant $\ell$ and the remainder $R(y)$ of level (2.20) satisfies (2.8). Then we have the following inequality.
+(2.23)  $S(\mathcal{A})\geqslant\frac{1}{24}Q(\mathcal{A})-\frac{2HX}{\log y}\log\frac{1}{2\theta-1}+O\bigl(X(\log y)^{-7/6}\bigr),$
+where $Q(\mathcal{A})$ is given by (2.15) and the implied constant is absolute.
+Remarks: We shall succeed to show that $Q(\mathcal{A})\geqslant cHX(\log y)^{-1}$ with an absolute constant $c>0$, but it will be a small constant because we took account of only a small portion of the combinatorial decomposition (2.9). Nevertheless, we still obtain a positive lower bound for $S(\mathcal{A})$ because $\theta$ will be very close to $1$.
+From now on we are interested in an arithmetic progression. Let $q$ be large, $(a,q)=1$ and $x\geqslant q^{6}$. We take $\mathcal{A}=(a_{n})$ with
+(2.24)  $a_{n}=f(n/x),\quad{\rm if}\,\,n\equiv a(\mathop{\rm{mod}}q)$
+and $a_{n}=0$ otherwise. Here, $f(u)\geqslant 0$ is a smooth function supported on $1\leqslant u\leqslant 2$ with
+(2.25)  ${\hat{f}}(0)=\int f(u)du>0.$
+Our sequence $\mathcal{A}=(a_{n})$ satisfies the sieve conditions with
+(2.26)  $X={\hat{f}}(0)x/q$
+and density function
+(2.27)  $g(d)=d^{-1}\,\,{\rm if}\,\,(d,q)=1,\quad g(d)=0\,\,{\rm if}\,\,(d,q)\neq 1.$
+Hence, the product (2.22) is constant, namely $H=q/\varphi(q)$ because $y\geqslant q$. Now, $S(\mathcal{A})$ becomes
+(2.28)  $\pi_{f}(x;q,a)=\sum_{p\equiv a(\mathop{\rm{mod}}q)}f(p/x)$
+and (2.23) yields
+(2.29)  $\pi_{f}(x;q,a)\geqslant\frac{1}{24}Q(\mathcal{A})-{\hat{f}}(0)\bigl(\log\frac{1}{2\theta-1}\bigr)\frac{2x}{\varphi(q)\log y}+O\bigl(\frac{x}{q}(\log x)^{-7/6}\bigr).$
+The error terms are absolutely bounded and $R(y)\ll y$ so we choose
+(2.30)  $y=x/q(\log x)^{3}=x^{\theta}$
+and check that the remainder satisfies (2.8).
+Now $Q(\mathcal{A})$ in (2.23) for our sequence (2.24) reads as
+(2.31)  $Q(\mathcal{A})=\sum_{p}\mathop{\mathop{\sum\!\sum}\!\mathop{\sum\!\sum}}_{\begin{subarray}{c}pp_{1}p_{2}p_{3}p_{4}\equiv a(\mathop{\rm{mod}}q)\\
+x^{1/6}<p_{j}<x^{1/5},\,\,j=1,2,3,4\end{subarray}}f(pp_{1}p_{2}p_{3}p_{4}/x).$
+At this point we can predict the limit of our output. Definitely, we cannot do better than the asymptotic formula for $\varphi(q)Q(\mathcal{A})$:
+$\displaystyle\mathop{\mathop{\sum\!\sum}\!\mathop{\sum\!\sum}}\int f(vp_{1}p_{2}p_{3}p_{4}/x)(\log v)^{-1}dv$
+$\displaystyle\sim{\hat{f}}(0)x\mathop{\mathop{\sum\!\sum}\!\mathop{\sum\!\sum}}(p_{1}p_{2}p_{3}p_{4})^{-1}\bigl(\log(x/p_{1}p_{2}p_{3}p_{4})\bigr)^{-1}$
+$\displaystyle\sim{\hat{f}}(0)\frac{x}{\log x}{\iiiint}(1-u_{1}-u_{2}-u_{3}-u_{4})^{-1}\frac{du_{1}}{u_{1}}\frac{du_{2}}{u_{2}}\frac{du_{3}}{u_{3}}\frac{du_{4}}{u_{4}}$
+$\displaystyle<{\hat{f}}(0)\frac{5x}{\log x}\bigl(\log\frac{6}{5}\bigr)^{4},$
+where ${\frac{\theta}{6}<u_{j}<\frac{\theta}{5}}$ , Hence, if the lower bound in (2.29) is positive, then
+$\frac{5}{24}\bigl(\log\frac{6}{5}\bigr)^{4}>2\log\frac{1}{2\theta-1},\quad{\rm so}\,\,1-\theta<6\cdot 10^{-5}.$
+This shows that we cannot produce $p\equiv a(\mathop{\rm{mod}}q)$ smaller than $q^{10^{5}/6}$.
+2.1 Technical preparations:
+Before detecting the congruence $n=pp_{1}p_{2}p_{3}p_{4}\equiv a(\mathop{\rm{mod}}q)$ by characters, we take advantage of positivity to separate the variables $p_{3}$, $p_{4}$ from the crop function $f(n/x)$. To this end we subdivide $p_{3}$, $p_{4}$ into short segments
+(2.32)  $C<p_{3}\leqslant\lambda C,\quad D<p_{4}\leqslant\lambda D$
+with
+(2.33)  $P\leqslant C,D\leqslant\lambda^{-1}P^{6/5},\quad P=x^{1/6}.$
+The constant $\lambda$ is just slightly larger than $1$. The complete interval (2.13) is covered by the union of the segments (2.32) with
+$C=\lambda^{m}P,\,D=\lambda^{n}P,\,\,0\leqslant m,n\leqslant(\log P)/5\log\lambda.$
+We want to replace $f(pp_{1}p_{2}p_{3}p_{4}/x)$ by $f(pp_{1}p_{2}CD/x)$. To this end we introduce the function $g(u)=uf^{\prime}(u)$ and apply the following:
+(2.34)  $\displaystyle f(pp_{1}p_{2}p_{3}p_{4}/x)$ $\displaystyle=f(pp_{1}p_{2}CD/x)+\int_{1}^{p_{3}p_{4}/CD}g(pp_{1}p_{2}CDt/x)t^{-1}dt$
+$\displaystyle\geqslant f(pp_{1}p_{2}CD/x)-\int_{1}^{\lambda^{2}}|g(pp_{1}p_{2}CDt/x)|t^{-1}dt$
+$\displaystyle=f(pp_{1}p_{2}CD/x)-h(pp_{1}p_{2}CD/x),$
+where
+(2.35)  $h(u)=\int_{1}^{\lambda^{2}}|g(ut)|t^{-1}dt=u\int_{1}^{\lambda^{2}}|f^{\prime}(ut)|dt\ll\log\lambda.$
+Note that $h(u)$ is supported on $\lambda^{-2}\leqslant u\leqslant 2$ and is small if $\lambda$ is very close to $1$.
+We put
+(2.36)  $Q_{f}(C,D)=\sum_{p}\mathop{\mathop{\sum\!\sum}\!\mathop{\sum\!\sum}}_{\begin{subarray}{c}pp_{1}p_{2}p_{3}p_{4}\equiv a(\mathop{\rm{mod}}q)\\
+P<p_{1},p_{2}<P^{6/5}\\
+C<p_{3}\leqslant\lambda C,\,D<p_{4}\leqslant\lambda D\end{subarray}}f(pp_{1}p_{2}CD/x).$
+Similarly, we define $Q_{h}(C,D)$ as in (2.36) with $f(u)$ replaced by $h(u)$. Summing over $C=\lambda^{m}P$, $D=\lambda^{n}P$, in the segment (2.33), we get
+(2.37)  $Q(\mathcal{A})\geqslant\sum_{C}\sum_{D}\bigl(Q_{f}(c,D)-Q_{h}(C,D)\bigr).$
+The case of $Q_{h}(C,D)$ can be treated as $Q_{f}(C,D)$, but we can also estimate $Q_{h}(C,D)$ directly by applying the Brun-Titchmarsh theorem in the variable $p$. Let $\tau$ be a quantity $O(1/\log P)$, not always the same one. We find
+$\sum_{p\equiv\alpha(\mathop{\rm{mod}}q)}h(pp_{1}p_{2}CD/x)<{\hat{h}}(0)\frac{(2+\tau)x}{\varphi(q)}(\log x/qp_{1}p_{2}CD)^{-1}$
+where $qpp_{1}p_{2}CD<qP^{24/5}=qx^{4/5}\leqslant x^{29/30}$. Hence
+(2.38)  $Q_{h}(C,D)<{\hat{h}}(0)\frac{(2+\tau)}{\varphi(q)}(\log\tfrac{6}{5})^{2}\bigl(\frac{\log\lambda}{\log P}\bigr)^{2}\frac{30x}{\log x}$
+and the contribution of $Q_{h}(C,D)$ to (2.37) is $\ll{\hat{h}}(0)x/\varphi(q)\log x$, which is insignificant because ${\hat{h}}(0)=\int h(u)du=(1-\lambda^{-2})\int u|f^{\prime}(u)|du$ is small for $\lambda$ close to $1$. Actually, this contribution will be discarded entirely after rounding up (or down) the constants in the other contributions.
+3. Dual sums: primes versus zeros
+Let $\rho=\beta+i\gamma$ run over complex numbers with $0\leqslant\beta\leqslant 1$ and $|\gamma|\leqslant T$. For $T\geqslant 1$ and $P\geqslant 3$ we put
+(3.1)  $V=\max_{|\gamma|\leqslant T}\sum_{\rho}\bigl(1+(1-\beta)\log P\bigr)^{-1}\bigl(1+(\gamma-t)^{2}(\log P)^{2}\bigr)^{-1}.$
+Lemma 3.1: For arbitrary complex numbers $a_{p}$ supported on primes in the segment $P\leqslant p\leqslant P^{6/5}$ we have
+(3.2)  $\sum_{\rho}P^{{\frac{5}{2}}(\beta-1)}\big|\sum_{p}a_{p}p^{-\rho}\big|^{2}\leqslant\bigl(1387V+O(NT(\log P)^{-4})\bigr)\sum_{p}|a_{p}|^{2}p^{-1}$
+where $N=N(T)$ denotes the number of $\rho$’s counted with multiplicity and the implied constant is absolute.
+Proof: The assertion (3.2) is, by duality, equivalent to the statement that the inequality
+(3.3)  $\sum_{P\leqslant p\leqslant P^{6/5}}\big|\sum_{\rho}z_{\rho}p^{{\frac{1}{2}}-\rho}P^{{\frac{5}{4}}(\beta-1)}\bigr|^{2}\leqslant\bigl(1387V+O(NT(\log P)^{-4})\bigr)\sum_{\rho}|z_{\rho}|^{2}$
+holds true for all complex numbers $z_{\rho}$.
+For the proof of the dual inequality (3.3) we majorize the summation over $p$ by attaching the weights $k(\log n/\log P)\Lambda(n)/\log P$ where $k(u)\geqslant 0$ is a twice differentiable function supported on $\frac{1}{4}\leqslant u\leqslant\frac{5}{4}$ with $k(u)\geqslant 1$, if $1\leqslant u\leqslant\frac{6}{5}$. Then, the left side of (3.3) is bounded by
+(3.4)  $\sum_{\rho}\sum_{\rho^{\prime}}|z_{\rho}z_{\rho^{\prime}}||K(s)|P^{{\frac{5}{4}}(\sigma-2)}$
+where $s=\bar{\rho}+\rho^{\prime}=\sigma+it$ with $\sigma=\beta+\beta^{\prime}\leqslant 2$, $t=\gamma^{\prime}-\gamma$, $|t|\leqslant 2T$ and
+$K(s)=\sum_{n}k\bigl(\frac{\log n}{\log P}\bigr)\frac{\Lambda(n)}{\log P}n^{1-s}.$
+We evaluate $K(s)$ using the Prime Number Theorem in the form
+$\psi(x)=\sum_{n\leqslant x}\Lambda(n)=x+\Delta(x)\quad{\rm with}\,\,\Delta(x)\ll x(\log x)^{-4}.$
+We write
+$K(s)=(\log P)^{-1}\int k\bigl(\frac{\log x}{\log P}\bigr)x^{1-s}d\bigl(x+\Delta(x)\bigr)=K_{1}(s)+K_{0}(s),$
+say, where $K_{1}(s)$ is the contribution of the main term $x$ and $K_{0}(x)$ is the contribution of the error term $\Delta(x)$.
+We have two expressions for $K_{1}(s)$:
+$K_{1}(s)=\int k(u)P^{(2-s)u}du=Z^{-2}\int k^{\prime\prime}(u)P^{(2-s)u}du,$
+where $Z=(2-s)\log P$. By the inequality
+$\min(A,B/C)\leqslant(A+B)(1+C)^{-1}$
+we obtain
+$|K_{1}(s)|\leqslant(1+|Z|^{2})^{-1}\int\bigl(|k(u)|+|k^{\prime\prime}(u)|\bigr)P^{(2-\sigma)u}du.$
+After multiplying this by $P^{{\frac{5}{4}}(\sigma-2)}$ as in (3.4) we find that $P$ has exponent $(\frac{5}{4}-u)(\sigma-2)$ so we can replace $\sigma=\beta+\beta^{\prime}$ by its upper bound $1+\min(\beta^{\prime},\beta)=1+\beta^{\flat}$, say. We get
+$|K_{1}(s)|P^{\tfrac{5}{4}(\sigma-2)}\leqslant(1+|Z|^{2})^{-1}\int_{0}^{1}\bigl(k(\tfrac{5}{4}-u)+|k^{\prime\prime}(\tfrac{5}{4}-u)|\bigr)P^{-(1-\beta^{\flat})u}du.$
+Now we choose the particular crop function
+$k(\tfrac{5}{4}-u)=41(\sin\pi u)^{2}=\tfrac{41}{2}(1-\cos 2\pi u)$
+getting
+$\int_{0}^{1}=41\int_{0}^{1}\bigl((\sin\pi u)^{2}+2\pi^{2}|\cos 2\pi u|\bigr)P^{-(1-\beta^{\flat})u}du.$
+For the last integral we have two easy estimations:
+$(1+2\pi^{2})/(1-\beta^{\flat})\log P$
+and
+$\int_{0}^{1}\bigl((\sin\pi u)^{2}+2\pi^{2}|\cos 2\pi u|\bigr)du=\tfrac{1}{2}+4\pi.$
+The minimum of these two bounds is less than $1+2\pi^{2}+\tfrac{1}{2}+4\pi=2(\pi+\tfrac{1}{2})(\pi+\tfrac{3}{2})$ divided by $1+(1-\beta^{\flat})\log P$. Hence we see that the main term contributes to (3.4) at most
+$1387\sum_{\rho}\sum_{\rho^{\prime}}|z_{\rho}z_{\rho^{\prime}}|\bigl(1+(1-\beta^{\flat})\log P\bigr)^{-1}\bigl(1+(\gamma-\gamma^{\prime})^{2}(\log P)^{2}\bigr)^{-1}.$
+Finally, applying the inequality $2|z_{\rho}z_{\rho^{\prime}}|\leqslant|z_{\rho}|^{2}+|z_{\rho^{\prime}}|^{2}$ we get the bound that agrees with the leading term in (3.3).
+To estimate $K_{0}(s)$ we integrate by parts and proceed as follows:
+$\displaystyle K_{0}(s)$ $\displaystyle=-(\log P)^{-1}\int\Delta(P^{u})dk(u)P^{(1-s)u}$
+$\displaystyle=-\int\bigl(k(u)(1-s)+k^{\prime}(u)/\log P\bigr)\Delta(P^{u})P^{(1-s)u}du$
+$\displaystyle\ll T(\log P)^{-4}\int_{1/4}^{5/4}P^{(2-\sigma)u}du\ll T(\log P)^{-4}P^{\frac{5}{4}(2-\sigma)}.$
+Hence the contribution to (3.4) of the error term $\Delta(x)$ is of order bounded by $T(\log P)^{-4}$ times the quantity
+$\bigl(\sum_{\rho}|z_{\rho}|\bigr)^{2}\leqslant N\sum_{\rho}|z_{\rho}|^{2}.$
+The result obtained agrees with the final term of (3.3). Our proof of of (3.3) is thus complete and hence so, by duality, is that of (3.2).
+Corollary 3.2: Let $\rho$ run over the zeros of $L(s,\chi)$ with $|\gamma|\leqslant\log q$ and $\beta^{*}$ denote the maximum of all the $\beta$’s. Let $P\geqslant q^{6}$, $X\geqslant P^{5/2}$. Then, for any complex numbers $a_{p}$ supported on $P\leqslant p\leqslant P^{6/5}$ we have
+(3.5)  $\sum_{\rho}X^{\beta-1}\big|\sum_{p}a_{p}p^{-\rho}\big|^{2}\leqslant 2082\bigl(XP^{-5/2}\bigr)^{(\beta^{*}-1)}\sum_{p}|a_{p}|^{2}p^{-1}.$
+Proof: Apply the inequality $X^{\beta-1}\leqslant P^{{\frac{5}{2}}(\beta-1)}\bigl(XP^{-5/2}\bigr)^{(\beta^{*}-1)}$. Then use (3.2) and Corollary A3. Moreover, $NT\leqslant T^{2}\log qT\ll(\log q)^{3}$ so the error term in (3.2) is absorbed by rounding up $1387\cdot 3001/2000<2082$ .
+4. Prime trios with a character
+Throughout $(a_{p})$, $(b_{p})$ are sequences of numbers $0\leqslant a_{p}$, $b_{p}\leqslant 1$ supported on $P\leqslant p\leqslant P^{6/5}$. Our goal is to estimate the character sum
+(4.1)  $T(X,\chi)=\sum_{p}\sum_{p_{1}}\sum_{p_{2}}\chi(pp_{1}p_{2})a_{p_{1}}b_{p_{2}}f(pp_{1}p_{2}/X)\log p.$
+Here, $X$ is at our disposal; it is not related to that in (2.5). We assume
+(4.2)  $P^{5/2}\leqslant X\leqslant P^{4}.$
+The crop function $f(y)\geqslant 0$ is supported on $1\leqslant y\leqslant 2$ with $|f^{(j)}(y)|\leqslant 1$ for $0\leqslant j\leqslant 4$. These conditions imply that the Mellin transform satisfies the bound
+$\tilde{f}(s)=\int f(y)y^{s-1}dy\ll(1+|s|)^{-4}$
+and that
+$|\tilde{f}(s)|\leqslant|\tilde{f}(1)|=\int f(y)dy=\hat{f}(0)$
+when $0\leqslant{\rm Re}\,s\leqslant 1$.
+For the principal character $\chi=\chi_{0}$ we have
+(4.3)  $T(X;1)=\bigl(\hat{f}(0)+\tau\bigr)X\mathbb{A}\mathbb{B}$
+where
+(4.4)  $\mathbb{A}=\sum_{p}a_{p}p^{-1},\quad\mathbb{B}=\sum_{p}b_{p}p^{-1}.$
+Note that $\mathbb{A}$, $\mathbb{B}\leqslant\log{\frac{6}{5}}+\tau$ and that equality holds if $a_{p}=b_{p}=1$. In several places we shall use the estimates $\frac{1}{31}<(\log{\frac{6}{5}})^{2}<\frac{1}{30}$, so that we can drop the term with $\tau=O(1/\log P)$.
+Lemma 4.1: For $\chi\neq\chi_{0}$ we have
+(4.5)  $|T(X;\chi)|\leqslant 380\hat{f}(0)X^{\beta^{*}}P^{\frac{5}{2}(1-\beta^{*})}$
+where
+(4.6)  $\beta^{*}=\max\{\beta;\,\rho=\beta+i\gamma,\,L(\rho,\chi)=0,\,|\gamma|\leqslant\log q\}.$
+Proof: We use the approximate explicit formula
+$\sum_{p}\chi(p)f(p/Y)\log p=-\sum_{|\gamma|\leqslant T}\tilde{f}(\rho)Y^{\rho}+O\bigl(Y^{\beta^{*}}(\log q)^{-2}\bigr)$
+with $T=\log q$ and $Y=X/p_{1}p_{2}$, getting
+$\displaystyle T(X;\chi)=-\sum_{|\gamma|\leqslant T}\tilde{f}(\rho)X^{\rho}$ $\displaystyle\bigl(\sum_{p}\chi(p)a_{p}p^{-\rho}\bigr)\bigl(\sum_{p}\chi(p)b_{p}p^{-\rho}\bigr)$
+$\displaystyle+O\bigl(X^{\beta^{*}}P^{\frac{12}{5}(1-\beta^{*})}(\log q)^{-2}\bigr).$
+Hence (4.5) follows from (3.5) by Cauchy’s inequality and rounding up $2082\cdot\log\tfrac{6}{5}<380$.
+Next, for a real character $\chi\neq\chi_{0}$ we are going to approximate $T(X;\chi)$ by $-T(X;\chi_{0})$. Put
+(4.7)  $\lambda(p)=(1*\chi)(p).$
+This is unrelated to our constant $\lambda>1$ introduced earlier. Note that $1+\chi(pp_{1}p_{2})\leqslant\lambda(p)+\lambda(p_{1})+\lambda(p_{2})$. Hence, $T(X;\chi)+T(X;\chi_{0})$ is bounded by
+(4.8)  $\sum_{p}\sum_{p_{1}}\sum_{p_{2}}\bigl(\lambda(p)+\lambda(p_{1})+\lambda(p_{2})\bigr)a_{p_{1}}b_{p_{2}}f(pp_{1}p_{2}/X)\log p.$
+The terms with $\lambda(p_{1})$ contribute to (4.8) exactly (4.3), but with the coefficient $a_{p_{1}}$ replaced by $\lambda(p_{1})a_{p_{1}}$, similarly with $\lambda(p_{2})$.
+To estimate the contribution of the terms with $\lambda(p)$, we first execute the summation over $p_{2}$ in (4.8). Note that $\log p<(2+\tau)\log p_{2}$ because $p_{2}\geqslant P$ and $p\leqslant 2XP^{-2}\leqslant 2P^{2}$. Moreover, if $P>q^{20}$ we have $p\geqslant XP^{-12/5}\geqslant P^{1/10}>q^{2}$. Hence, the contribution of $\lambda(p)$ in (4.8) is bounded by
+$(2+\tau)\sum_{q^{2}<p\leqslant 2P^{2}}\lambda(p)\sum_{p_{1}}\sum_{p_{2}}a_{p_{1}}f(pp_{1}p_{2}/X)\log p_{2}\leqslant(2+\tau)\hat{f}(0)X\mathbb{A}\delta(2P^{2})$
+where
+(4.9)  $\delta(z)=\sum_{q^{2}<p\leqslant z}\lambda(p)p^{-1}.$
+Interchanging $a_{p}$ with $b_{p}$ we can replace $\mathbb{A}$ above by $(\mathbb{A}\mathbb{B})^{\frac{1}{2}}$. Adding up the three contributions we see that $T(X;1)+T(X;\chi)$ is bounded by
+$(\hat{f}(0)+\tau)X\bigl\{\mathbb{A}_{\lambda}\mathbb{B}+\mathbb{A}\mathbb{B}_{\lambda}+2(\mathbb{A}\mathbb{B})^{\frac{1}{2}}\delta(2P^{2})\bigr\}$
+where
+$\mathbb{A}_{\lambda}=\sum_{p}\lambda(p)a_{p}p^{-1}\leqslant\delta(P^{6/5})\leqslant\tfrac{12}{5}(1-\beta)\log P$
+and similarly $\mathbb{B}_{\lambda}\leqslant\frac{12}{5}(1-\beta)\log P$, see (A5). Hence, we conclude:
+Lemma 4.2: For $\chi$ real, $\chi\neq\chi_{0}$, $P\geqslant q^{20}$ and $P^{5/2}\leqslant X\leqslant P^{4}$ we have
+(4.10)  $0\leqslant T(X;1)+T(X;\chi)\leqslant\tfrac{12}{5}\hat{f}(0)X(1-\beta)\log P$
+where $\beta$ is any real zero of $L(s,\chi)$.
+Remarks: For example, $\beta<0$ could be a trivial zero, but then (4.10) would not be interesting. The constant $12/5$ in (4.10) comes by a rounding up of $2\cdot 2\cdot(\tfrac{6}{5}+2)\log\tfrac{6}{5}=2.3337\ldots$. Combining (4.10) with (4.3), one obtains another bound for $T(X;\chi)$ for $\chi$ real, in addition to (4.5). This bound is better than that given in (4.5) if $L(s,\chi)$ has a real zero $\beta$ very close to $1$.
+5. Prime quintets in arithmetic progressions
+Throughout, we shall assume the conditions of Section 4. In addition to $(a_{p})$, $(b_{p})$ supported on $P\leqslant p\leqslant P^{6/5}$ we consider two sequences $(c_{p})$, $(d_{p})$ of numbers $0\leqslant c_{p},d_{p}\leqslant 1$ which are supported on short segments $C<p\leqslant\lambda C$, $D<p\leqslant\lambda D$ respectively; see (2.32). Note that the choice
+(5.1)  $X=x/CD$
+satisfies $X\leqslant xP^{-2}=P^{4}=x^{2/3}$ and $X>xP^{-12/5}=P^{18/5}=x^{3/5}$.
+Our goal is to estimate the sums
+(5.2)  $Q(x;q,a)=\sum_{p}\mathop{\mathop{\sum\!\sum}\!\mathop{\sum\!\sum}}_{pp_{1}p_{2}p_{3}p_{4}\equiv a(\mathop{\rm{mod}}q)}a_{p_{1}}b_{p_{2}}c_{p_{3}}d_{p_{4}}f(pp_{1}p_{2}/X)\log p$
+with the same crop function $f(y)$ as in Section 4. We have
+(5.3)  $Q(x;q,a)=\frac{1}{\varphi(q)}\sum_{\chi(\mathop{\rm{mod}}q)}\bar{\chi}(a)T(X;\chi)\mathcal{C}(\chi)\mathcal{D}(\chi)$
+where $T(X;\chi)$ was defined in (4.1) and
+(5.4)  $\mathcal{C}(\chi)=\sum_{p}\chi(p)c_{p},\quad\quad\mathcal{D}(\chi)=\sum_{p}\chi(p)d_{p}.$
+Similarly, we define $\mathcal{C}(1),\mathcal{C}(\lambda),\mathcal{D}(1),\mathcal{D}(\lambda)$ which will appear later. We also introduce
+(5.5)  $\omega(\mathcal{C})=\sum_{C<p\leqslant\lambda C}p^{-1},\quad\quad\mathfrak{S}(C)=\sum_{C<p\leqslant\lambda C}\lambda(p)p^{-1}.$
+Similarly, we define $\omega(\mathcal{D}),\mathfrak{S}(D)$.
+Note that $\mathcal{C}(1)\leqslant\lambda C\omega(C)$, $\mathcal{D}(1)\leqslant\lambda D\omega(D)$. Moreover, if $c_{p}=d_{p}=1$, then we have lower bounds $\mathcal{C}(1)\geqslant C\omega(C)$, $\mathcal{D}(1)\geqslant D\omega(D)$.
+We have treated $T(X;\chi)$ in Section 4; see (4.3), (4.5) and (4.10). The last estimate (4.10) applies to the real character $\chi\neq\chi_{0}$. We compared $T(X;\chi)$ to $-T(X;1)$ apart from a small quantity of order $X(1-\beta)\log P$. Here, we make a similar comparison of $\mathcal{C}(\chi)\mathcal{D}(\chi)$ to $\mathcal{C}(1)\mathcal{D}(1)$. For every $p,p^{\prime}$ we have $0\leqslant 1-\chi(pp^{\prime})\leqslant\lambda(p)+\lambda(p^{\prime})$, so
+(5.6)  $\displaystyle 0\leqslant\mathcal{C}(1)\mathcal{D}(1)-\mathcal{C}(\chi)\mathcal{D}(\chi)$ $\displaystyle\leqslant\mathcal{C}(\lambda)\mathcal{D}(1)+\mathcal{C}(1)\mathcal{D}(\lambda)$
+$\displaystyle\leqslant\lambda^{2}CD\bigl(\mathfrak{S}(C)\omega(D)+\omega(C)\mathfrak{S}(D)\bigr).$
+Now, we return to the formula (5.3). The principal character $\chi_{0}(\mathop{\rm{mod}}q)$ yields the main contribution (see (4.3))
+(5.7)  $Q_{0}(X)=\frac{1}{\varphi(q)}T(X;1)\mathcal{C}(1)\mathcal{D}(1)=\bigl({\hat{f}}(0)+\tau\bigr)\frac{X}{\varphi(q)}\mathbb{A}\mathbb{B}\mathcal{C}(1)\mathcal{D}(1).$
+There may be a real character $\chi_{1}\neq\chi_{0}$ for which its contribution
+(5.8)  $Q_{1}(X)=\frac{\chi_{1}(a)}{\varphi(q)}T(X;\chi_{1})\mathcal{C}(\chi_{1})\mathcal{D}(\chi_{1})$
+requires special attention. The other characters contribute to (5.3) in total at most
+(5.9)  $Q^{*}(X)=\frac{1}{\varphi(q)}T_{\max}(X)\bigl(\sum_{\chi}|\sum_{p}\chi(p)c_{p}|^{2}\bigr)^{\frac{1}{2}}\bigl(\sum_{\chi}|\sum_{p}\chi(p)d_{p}|^{2}\bigr)^{\frac{1}{2}}$
+where $T_{\max}(X)$ denotes the maximum of $|T(X,\chi)|$ over all $\chi$ other than $\chi_{0}$ or $\chi_{1}$ (if the latter exists). For these non-exceptional characters we have
+(5.10)  $\beta^{*}\leqslant 1-\eta/\log q$
+by Lemma A1, where $\eta$ is an absolute constant to be specified later. Hence, Lemma 4.1, together with the bounds $P^{5/2}X^{-1}<x^{5/12-3/5}<x^{-1/6}$ yield
+(5.11)  $|T_{\max}(X)|\leqslant 380{\hat{f}}(0)Xx^{-\eta/6\log q}.$
+Next, we apply Lemma A5 with $C\geqslant P$, so $C/q\geqslant P/q\geqslant P^{19/20}$ and (5.9) yields
+(5.12)  $\varphi(q)Q^{*}(X)\leqslant 801{\hat{f}}(0)\bigl(\frac{\log\lambda}{\log P}\bigr)^{2}x^{1-\eta/6\log q}.$
+Here, 801 is obtained after increasing the number $380\cdot 2\cdot 20/19=800$, which allows us to replace $\lambda-1$ by $\log\lambda$. If the exceptional character $\chi_{1}$ exists, which means that $L(s,\chi_{1})$ has a real zero
+(5.13)  $\beta_{1}>1-\eta/\log q,$
+we evaluate its contribution by comparing $\varphi(q)Q_{1}(X)$ to
+(5.14)  $\varphi(q)Q_{11}(X)=-\chi_{1}(a)T(X;1)\mathcal{C}(1)\mathcal{D}(1).$
+We get
+(5.15)  $\displaystyle\varphi(q)|Q_{1}(X)-Q_{11}(X)|$ $\displaystyle\leqslant\bigl(T(X;1)+T(X;\chi_{1})\bigr)\mathcal{C}(1)\mathcal{D}(1)$
+$\displaystyle+T(X;1)\bigl(\mathcal{C}(1)\mathcal{D}(1)-\mathcal{C}(\chi_{1})\mathcal{D}(\chi_{1})\bigr)$
+$\displaystyle\leqslant\tfrac{2}{5}{\hat{f}}(0)x\omega(C)\omega(D)(1-\beta_{1})\log x$
+$\displaystyle+\tfrac{1}{30}{\hat{f}}(0)x\bigl(\omega(C){\mathfrak{S}}(D)+\omega(D){\mathfrak{S}}(C)\bigr)$
+$\displaystyle\leqslant\tfrac{1}{30}{\hat{f}}(0)x\Omega(C,D)$
+by (4.10), (5.6) and (4.3), in which $\mathbb{A}\mathbb{B}<\frac{1}{30}$. Here
+(5.16)  $\Omega(C,D)=12\omega(C)\omega(D)(1-\beta_{1})\log x+\omega(C){\mathfrak{S}}(D)+\omega(D){\mathfrak{S}}(C).$
+At some point (see (6.6)) we shall have to sum over $C$, $D$ in the segment (2.33). Note that
+$\sum_{C}\omega(C)=\sum_{P<p\leqslant P^{6/5}}p^{-1}=\log\frac{6}{5}+\tau,$
+$\sum_{C}{\mathfrak{S}}(C)=\sum_{P<p\leqslant P^{6/5}}\lambda(p)p^{-1}\leqslant\delta(x^{1/5})$
+with $\delta(x^{1/5})\leqslant\tfrac{2}{5}(1-\beta_{1})\log x$ by Lemma A4. The same estimates hold for the sums over $D$. Hence,
+(5.17)  $\sum_{C}\sum_{D}\Omega(C,D)\leqslant\frac{11}{20}(1-\beta_{1})\log x,$
+where $11/20$ comes from rounding up $12(\log\tfrac{6}{5})^{2}+\tfrac{4}{5}\log\tfrac{6}{5}$ .
+If $\chi_{1}$ is exceptional we can still use Lemma 4.1 which gives
+$|T(X;\chi_{1})|\leqslant 380{\hat{f}}(0)Xx^{-(1-\beta_{1})/6}$
+in place of (5.11) . Hence (5.8) gives the bound
+(5.18)  $\varphi(q)Q_{1}(X)\leqslant 380{\hat{f}}(0)\bigl(\frac{\log\lambda}{\log P}\bigr)^{2}x^{1-(1-\beta_{1})/6}$
+in place of (5.12), which is still useful if the exceptional zero $\beta_{1}$ is not very close to 1.
+6. Three estimations of $Q(\mathcal{A})$
+Recall that $Q(\mathcal{A})$ is the sum over prime quintets $n=pp_{1}p_{2}p_{3}p_{4}$ in the aritmetic progression $n\equiv a(\mathop{\rm{mod}}q)$ counted with the smooth weight $f(n/x)$; see (2.31), (2.37), (2.38). Now we use the results of the previous two sections to estimate $Q(\mathcal{A})$ in terms of the zeros of $L(s,\chi)$. We start from (5.2) and (5.3) which we have estimated by:
+(6.1)  $Q(x;q,a)\geqslant Q_{0}(X)-Q^{*}(X)-Q_{1}(X);$
+see (5.7), (5.9), (5.8), with $X=x/CD$. The first part $Q_{0}(X)$ comes from the principal character. The second part, which comes from those non-principal characters other than the exceptional one, satisfies the bound (5.12) which is sufficiently strong because $\eta$ is an absolute constant, which can be taken to be not very small. The last part $Q_{1}(X)$ comes from the exceptional character $\chi_{1}$ and it satisfies the bound (5.18), which is good enough only if the exceptional zero $\beta_{1}$ is extremely close to 1. In case it is extremely close, then $Q_{1}(X)$ is comparable to $Q_{11}(X)$; see (5.15). Therefore, we need a second option, in addition to the direct one (5.18) for the estimatiom of $\varphi(q)Q_{1}(X)$. This one is provided by
+(6.2)  $\varphi(q)Q_{1}(X)\leqslant-\chi_{1}(a)T(X;1)\mathcal{C}(1)\mathcal{D}(1)+\tfrac{1}{30}\hat{f}(0)x\Omega(C,D);$
+see (5.14), (5.15). Hence, if $\chi_{1}$ exists then, using (5.7) for $Q_{0}(X)$,
+(6.3)  $\varphi(q)Q(x;q,a))\geqslant\hat{f}(0)x\mathcal{W}(C,D)$
+where we have two choices:
+(6.4)  $\mathcal{W}(C,D)=\frac{1}{31}\omega(C)\omega(D)-801\bigl(\frac{\log\lambda}{\log P}\bigr)^{2}x^{-\eta/6\log q}-380\bigl(\frac{\log\lambda}{\log P}\bigr)^{2}x^{(1-\beta_{1})/6}$
+and
+(6.5)  $\mathcal{W}(C,D)=\frac{1}{31}(1-\chi_{1}(a))\omega(C)\omega(D)-801\bigl(\frac{\log\lambda}{\log P}\bigr)^{2}x^{-\eta/6\log q}-\frac{1}{30}\Omega(C,D).$
+In these, we obtained the fraction $1/31$ on rounding down $(\log 6/5)^{2}>1/31$. If $\chi_{1}$ does not exist then $\mathcal{W}(C,D)$ is given by (6.4) without the last term. Recall that the number of pairs $C$, $D$ is $(\log P)^{2}(5\log\lambda)^{-2}$.
+Introducing the factor $\log p\leqslant\log(2x^{1/3})$ into (2.36) we get
+(6.6)  $\varphi(q)Q_{f}(C,D)\log(2x^{1/3})\geqslant\varphi(q)Q(x;q,a)\geqslant\hat{f}(0)x\mathcal{W}(C,D).$
+Note we have omitted the negative contribution of $Q_{h}(C,D)$ in (2.37) because it is very small for $\lambda$ close to 1 and so is absorbed by the margin we obtained in rounding up the constants in (6.4), (6.5). Next, summing over $C$ and $D$ in (6.4), (6.5) and using (5.17), we obtain respectively two lower bounds
+$\frac{1}{961}-\frac{801}{25}x^{-\eta/6\log q}-\frac{380}{25}x^{-(1-\beta_{1})/6}$
+and
+$\frac{1}{961}(1-\chi_{1}(a))-\frac{801}{25}x^{-\eta/\log q}-\frac{11}{600}(1-\beta_{1})\log x.$
+We simplify these bounds by assuming
+(6.7)  $x\geqslant q^{80/\eta}$
+which makes the middle term smaller than one twentieth of the first term $1/961$ (check that $801/25e^{80/6}<1/19270<1/961\cdot 20$). Hence, we are left with two lower bounds
+(6.8)  $321\varphi(q)Q(\mathcal{A})\log x\geqslant\hat{f}(0)x\{\tfrac{19}{20}-14608x^{(1-\beta_{1})/6}\}$
+and
+(6.9)  $321\varphi(q)Q(\mathcal{A})\log x\geqslant\hat{f}(0)x\{\tfrac{19}{20}-\chi_{1}(a)-18(1-\beta_{1})\log x\}.$
+If the exceptional character $\chi_{1}$ does not exist, then (6.8) holds without the negative exceptional term. We have proved the following result.
+Lemma 6.1: Suppose that all the zeros $\rho=\beta+i\gamma$ of every $L(s,\chi)$ satisfy
+(6.10)  $\beta\leqslant 1-\eta/\log q(|\gamma|+1),$
+except possibly for one simple real zero $\beta_{1}$ of $L(s,\chi_{1})$ with a real character $\chi_{1}$. Let $x\geqslant q^{80/\eta}$. Then we have
+(6.11)  $\varphi(q)Q(\mathcal{A})\geqslant\hat{f}(0)x/350\log x,$
+subject to any one of the following conditions:
+(6.12)  $\chi_{1}\,\,{\sl does\,\,not\,\,exist},$
+(6.13)  $\chi_{1}\,\,{\sl exists\,\,and}\,\,x\geqslant e^{80/(1-\beta_{1})}$
+(6.14)  $\chi_{1}\,\,{\sl exists},\,\,\chi_{1}(a)=-1\quad{\sl and}\quad x\leqslant e^{1/18(1-\beta_{1})}.$
+Proof: The exceptional term in (6.8), subject to (6.13), is smaller than $14608e^{-80/6}<1/42$. Check that $19/20-1/42>321/350$. This shows that (6.11) holds subject to (6.13). The other two cases are clear.
+Remark. The true expected value of $\varphi(q)Q(\mathcal{A})$ was computed just after (2.31) so our lower bound (6.11) is about one third that size.
+7. Primes in an arithmetic progression
+Finally, we proceed to the estimation of the sum over primes (2.28). To this end, we appeal to the sieve inequality (2.29) which transfers the task to that for prime quintets apart from a small piece
+(7.1)  $\hat{f}(0)\bigl(\log\frac{1}{2\theta-1}\bigr)\frac{2x}{\theta\varphi(q)\log x}$
+accounting for prime duos, which needs to be subtracted. Recall that $y=x/q(\log x)^{3}=x^{\theta}$. We make the contribution in (7.1) smaller than $\tfrac{1}{25}Q(\mathcal{A})$ by choosing $x\geqslant q^{M}$ with a sufficiently large number $M$. In view of the lower bound (6.11), any $M$ satisfying
+$\frac{2M}{M-1}\log\frac{M}{M-3}<\frac{1}{25\cdot 350}$
+will suffice. We check that $M=52600$ is good enough. Applying (2.29) and (6.11) and checking that 1/24 - 1/25 = 350/210000, we find:
+Lemma 7.1: If $x\geqslant q^{52600}$ and one of the conditions (6.12), (6.13), (6.14) holds, then
+(7.2)  $\varphi(q)\pi_{f}(x;q,a)\geqslant\hat{f}(0)x/210000\log x.$
+In addition to (7.2), we have the lower bound
+(7.3)  $\varphi(q)\pi_{f}(x;q,a)\geqslant L(1,\chi_{1})V(\chi_{1})x/168$
+if $\chi_{1}(a)=1$ and $q^{43}\leqslant x\leqslant e^{1/4(1-\beta_{1})}$. This bound is derived in [FI3] by quite different arguments using Selberg’s lower bound sieve. Combining (7.2) and (7.3) we establish:
+Theorem 7.2: Let $q$ be sufficiently large and $(a,q)=1$. We have
+(7.4)  $p_{\min}(q,a)\leqslant q^{L}\,\,{\rm with}\,\,L=75744000.$
+Proof: If the exceptional zero does not exist then (7.2) produces (7.4) with $L=M=52600$. If the exceptional zero $\beta_{1}$ exists and satisfies $(1-\beta_{1})\log q\geqslant 1/18\cdot 52600$, then (7.2) subject to (6.13) together with (7.3) subject to $x\leqslant e^{1/4(1-\beta_{1})}$ yield (7.4) with $L=M=52600$. In the opposite case $(1-\beta_{1})\log q<1/18\cdot 52600$, we use (7.2) subject to (6.13), yielding (7.4) with $L=80\cdot 18\cdot 52600=75744000$.
+Remarks: We assumed that $q$ is sufficiently large and $q^{80/\eta}\leqslant q^{52600}$,that is the non-exceptional zeros satisfy (6.10) with $\eta\geqslant 1/675.5$ On the other hand, the old result of R.J. Miech [Mi] provides the much larger constant $\eta=1/20$. The current record, given specifically for $|t|\leqslant 1$, is due to Xylouris [Xy] and stands at $\eta=.440$.
+Appendix
+In this section we select some classical results about the zeros of Dirichlet $L$-functions and character sums over prime numbers.
+Lemma A1: For every $\chi(\mathop{\rm{mod}}q)$, all zeros $\rho=\beta+i\gamma$ of $L(s,\chi)$ satisfy
+$\beta\leqslant 1-\eta/\log q(1+|\gamma|),$
+except possibly for one real simple zero $\beta_{1}$ of $L(s,\chi_{1})$ with one real character $\chi_{1}(\mathop{\rm{mod}}q)$. Here, $\eta$ is an absolute positive constant.
+We need the above inequality with $\eta=1/657$. We do not need the log-free zero density estimation nor the Deuring-Heilbronn repulsion property. In place of these, we quickly prove the following inequality.
+Lemma A2: For $s=\sigma+it$ with $\sigma>1$ we let
+$V(s,\chi)=\sum_{\rho}\bigl(1+\frac{1-\beta}{\sigma-1}\bigr)^{-1}\bigl(1+\bigl(\frac{\gamma-t}{\sigma-1}\bigr)^{2}\bigr)^{-1},$
+where $\rho=\beta+i\gamma$ runs over the zeros of $L(s,\chi)$ with $\beta>0$. If $\chi\neq\chi_{0}$ we have
+$V(s,\chi)\leqslant 1+\frac{\sigma-1}{2}\log cq|s|$
+where $c>1$ is an absolute constant.
+Proof: We can assume $\chi$ is primitive. Then (see e.g. (5.24) of [IK])
+$\frac{L^{\prime}}{L}(s,\chi)=-\frac{1}{2}\log\frac{q}{\pi}-\frac{1}{2}\frac{\Gamma^{\prime}}{\Gamma}(\frac{s_{\chi}}{2})+B(\chi)+\sum_{\rho}\bigl(\frac{1}{s-\rho}+\frac{1}{\rho}\bigr)$
+where $s_{\chi}=s+(1+\chi(-1))/2$, $\Gamma^{\prime}(s)/\Gamma(s)=\log s+O(1)$ and
+${\rm Re}\,B(\chi)=-\sum_{\rho}{\rm Re}\,\frac{1}{\rho}.$
+Hence,
+$\sum_{\rho}{\rm Re}\,\frac{1}{s-\rho}=\frac{1}{2}\log q|s|+{\rm Re}\,\frac{L^{\prime}}{L}(s,\chi)+O(1),$
+$\bigl|\frac{L^{\prime}}{L}(s,\chi)\bigr|\leqslant-\frac{\zeta^{\prime}}{\zeta}(\sigma)=\frac{1}{\sigma-1}+O(1).$
+Now Lemma A2 follows easily from the inequality
+${\rm Re}\,\frac{1}{s-\rho}=\frac{\sigma-\beta}{(\sigma-\beta)^{2}+(\gamma-t)^{2}}\geqslant 1/(\sigma-1)\bigl(1+\frac{1-\beta}{\sigma-1}\bigr)\bigl(1+\bigl(\frac{\gamma-t}{\sigma-1}\bigr)^{2}\bigr).$
+Corollary A3: For $q$ sufficiently large and $|t|\leqslant\log q$ we have
+$\sum_{\rho}\bigl(1+(1-\beta)\log q\bigr)^{-1}\bigl(1+(\gamma-t)^{2}(\log q)^{2}\bigr)^{-1}\leqslant\frac{3}{2}+\frac{1}{2000}.$
+Lemma A4: Let $\chi(\mathop{\rm{mod}}q)$ be a real character and $\beta$ a real zero of $L(s,\chi)$. Then, for $x\geqslant q^{2}$, $q$ sufficiently large, we have
+$\sum_{q^{2}\leqslant p\leqslant x}\bigl(1+\chi(p)\bigr)p^{-1}\leqslant 2(1-\beta)\log x.$
+Proof: See the text between Proposition 24.1 and Corollary 24.2 of [FI2].
+Lemma A5: If $C\geqslant q^{2}$ and $|c_{p}|\leqslant 1$ for $C<p\leqslant\lambda C$, then
+$\sum_{\chi(\mathop{\rm{mod}}q)}\bigl|\sum_{C<p\leqslant\lambda C}\chi(p)c_{p}\bigr|^{2}\leqslant(2+\tau)(\lambda-1)^{2}C^{2}(\log C)^{-1}(\log C/q)^{-1}$
+where $\lambda>1$ is a fixed number and $\tau\ll(\log C)^{-1}$ .
+Proof: The left side is estimated by the Brun-Titchmarsh theorem as follows:
+$\displaystyle\varphi(q)\mathop{\sum\!\sum}_{p^{\prime}\equiv p(\mathop{\rm{mod}}q)}c_{p^{\prime}}{\bar{c}_{p}}$ $\displaystyle\leqslant\varphi(q)\sum_{C<p\leqslant\lambda C}\bigl(\pi(\lambda C;q,a)-\pi(C;q,a)\bigr)$
+$\displaystyle\leqslant(2+\tau)(\lambda-1)C(\log C/q)^{-1}\bigl(\pi(\lambda C)-\pi(C)\bigr)$
+$\displaystyle\leqslant(2+\tau)(\lambda-1)^{2}C^{2}(\log C/q)^{-1}(\log C)^{-1}.$
+Remark: Our treatment of character sums over prime quintets resembles a multiplicative version of the circle method for the ternary Goldbach problem. The prime trios alone would perform this part, but the extra two prime factors are needed to avoid the log-free zero density bound (1.3) and the repulsion property of the possible exceptional zero. There is a possibility to arrange a combinatorial identity of sieve type by means of which we could work with two primes and one almost prime rather than with prime quintets.
+References
+[B]  Bombieri E. Le Grand Crible dans la Théorie Analytique des Nombres. Astérisque 18, 2ème ed., Paris: Soc. Math. France, 1987/1974
+[FG]  Friedlander J.B. Granville. Limitations to the equi-distribution of primes I. Ann. of Math., 1989, 129: 363–382
+[FI1]  Friedlander J.B. Iwaniec H. Exceptional characters and prime numbers in arithmetic progressions. Inter. Math. Res. Notices, 2003, 37: 2033–2050
+[FI2]  Friedlander J.B. Iwaniec H. Opera de Cribro. Colloquium Publications 57, Providence: Amer. Math. Soc., 2010
+[FI3]  Friedlander J.B. Iwaniec H. Selberg’s sieve of irregular density. Acta Arith., to appear
+[IK]  Iwaniec H. Kowalski E. Analytic Number Theory, Colloquium Publications 53, Providence: Amer. Math. Soc., 2004
+[L]  Linnik Yu.V. On the least prime in an arithmetic progression I. The basic theorem. Mat. Sbornik, 1944, 15/57: 39–178
+[Mi]  Miech R.J. A number theoretic constant. Acta Arith., 1969, 15: 119–137
+[Xy]  Xylouris T. On the least prime in an arithmetic progression and estimates for the zeros of Dirichlet $L$-functions. Acta Arith., 2011, 150: 65–91
+Department of Mathematics, University of Toronto
+Toronto, Ontario M5S 2E4, Canada (frdlndr@math.toronto.edu)
+Department of Mathematics, Rutgers University
+Piscataway, NJ 08903, USA (iwaniec@comcast.net)       Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

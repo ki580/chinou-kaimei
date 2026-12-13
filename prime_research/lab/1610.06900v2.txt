@@ -1,0 +1,657 @@
+The variance of divisor sums in arithmetic progressions              Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+2 Decomposing the variance
+2.1 An initial decomposition
+2.2 An off-diagonal decomposition
+3 Mellin transforms of weight functions
+4 The diagonal contribution, and $\Delta_{k}$ for $X=o(Q)$
+4.1 Fixed moduli
+4.2 Averaged moduli
+4.3 Estimating $\Delta_{k}$ for small $X$
+5 Off-diagonal asymptotics
+6 Bounding the error term $\mathcal{EG}_{k}$
+6.1 A statement of bounds
+6.2 Moments of $L$-functions
+6.3 Proofs of the bounds
+7 An asymptotic formula for $\Delta_{k}$
+8 A comparison with $\gamma_{k}$ and remarks on $P_{k}$
+8.1 A RMT computation
+8.2 An expansions of $P_{k}$
+References      License: arXiv.org perpetual non-exclusive license   arXiv:1610.06900v2 [math.NT] 30 Apr 2017
+The variance of divisor sums in arithmetic progressions   Brad Rodgers, Kannan Soundararajan  Address: Department of Mathematics, University of Michigan, Ann Arbor, MI 48109  Email address: rbrad@umich.edu  Address: Department of Mathematics, Stanford University, Stanford CA 94305  Email address: ksound@stanford.edu  Abstract.
+We study the variance of sums of the $k$-fold divisor function $d_{k}(n)$ over sparse arithmetic progressions, with averaging over both residue classes and moduli. In a restricted range, we confirm an averaged version of a recent conjecture about the asymptotics of this variance. This result is closely related to moments of Dirichlet $L$-functions and our proof relies on the asymptotic large sieve.
+1. Introduction
+Consider the $k$-fold divisor function,
+$d_{k}(n):=\#\{(a_{1},...,a_{k})\in\mathbb{N}^{k}:\,a_{1}\cdots a_{k}=n\},$
+which has the Dirichlet series
+(1)  $\sum_{n}\frac{d_{k}(n)}{n^{s}}=\zeta^{k}(s).$
+For $(b,q)=1$, the extent to which the sums
+(2)  $\sum_{\begin{subarray}{c}n\equiv b\,(\text{mod}\ q)\\
+n\leq X\end{subarray}}d_{k}(n)$
+are approximated by the mean value
+$\frac{1}{\phi(q)}\sum_{\begin{subarray}{c}(n,q)=1\\
+n\leq X\end{subarray}}d_{k}(n),$
+has been extensively studied. To mention examples from a long line of work, Heath-Brown [17], Hooley [18], and Friedlander and Iwaniec [13] have obtained uniform estimates for various $k$. Our purpose will be to study the variance of these sums as $b$ varies. In the case that $k=2$ this problem has been studied in various ways (see e.g. [2, 24, 12]) with in particular Lau and Zhao [22] proving a pleasant and simple asymptotic formula for the variance with $q$ and $X$ growing at different rates.
+In the case that $k$ is larger, a function field variant of this problem has recently been considered by Keating, the first author, Roditty-Gershon, and Rudnick [21]. Their result suggests the following conjecture over the integers.   Conjecture 1.
+For $X,q\rightarrow\infty$ in such a way that $\frac{\log X}{\log q}\rightarrow c\in(0,k)$, we have
+(3)  $\displaystyle v_{k}(q;X)$ $\displaystyle:=\sum_{\begin{subarray}{c}1\leq a\leq q\\
+(a,q)=1\end{subarray}}\Big|\sum_{\begin{subarray}{c}n\equiv a\,(\text{mod}\ q)\\
+n\leq X\end{subarray}}d_{k}(n)-\frac{1}{\phi(q)}\sum_{\begin{subarray}{c}(n,q)=1\\
+n\leq X\end{subarray}}d_{k}(n)\Big|^{2}$
+$\displaystyle\sim a_{k}(q)\gamma_{k}(c)X(\log q)^{k^{2}-1},$
+where $a_{k}(q)$ is the arithmetic constant
+(4)  $a_{k}(q):=\lim_{s\rightarrow 1^{+}}(s-1)^{k^{2}}\sum_{\begin{subarray}{c}n\geq 1\\
+(n,q)=1\end{subarray}}\frac{d_{k}(n)^{2}}{n^{s}},$
+and $\gamma_{k}(c)$ is a piecewise polynomial of degree $k^{2}-1$ that is positive for $c\in(0,k)$ and is described in more detail below.
+Here and in the rest of the paper $k\geq 2$ is assumed to be fixed. It may be helpful to note that in this conjecture the range $c<1$ corresponds to $X\leq q$ so that the arithmetic progressions in question have at most one term; the range when $c$ is just a little larger than $1$ corresponds to arithmetic progressions with large moduli (close to, but smaller than, $X$).
+In that paper an analogous conjecture is also made for the variance of divisor sums in short intervals:   Conjecture 2.
+For $X,H\geq 1$ such that $X\rightarrow\infty$ and $X/H\rightarrow\infty$ in such a way that $\frac{\log X}{\log(X/H)}\rightarrow c\in(0,k)$, we have
+(5)  $\frac{1}{X}\int_{X}^{2X}\Big|\sum_{x\leq n\leq x+H}d_{k}(n)\Big|^{2}\,dx-\Big(\frac{1}{X}\int_{X}^{2X}\sum_{x\leq n\leq x+H}d_{k}(n)\,dx\Big)^{2}\sim a_{k}\gamma_{k}(c)X(\log(X/H))^{k^{2}-1},$
+where $a_{k}:=\lim(s-1)^{k^{2}}\sum d_{k}(n)^{2}n^{-s}$.
+Note that $X$ plays the same role in (5) and (3), while $H$ in (5) plays the role of the number of terms $X/q$ in each summand of (3).
+The piecewise polynomial $\gamma_{k}(c)$ appearing in these conjectures may be defined by
+(6)  $\gamma_{k}(c):=\frac{1}{k!\,G(k+1)^{2}}\int_{[0,1]^{k}}\delta_{c}(w_{1}+\cdots+w_{k})\Delta(w)^{2}\,d^{k}w,$
+with $\delta_{c}(x):=\delta(x-c)$ a Dirac delta-function centered at $c$, and $\Delta(w):=\prod_{i<j}(w_{i}-w_{j})$ a Vandermonde determinant, and $G$ the Barnes $G$-function, so that in particular $G(k+1)=(k-1)!\cdot(k-2)!\cdots 1!$. Thus defined $\gamma_{k}(c)$ is a certain polynomial on each of the intervals $[0,1)$, $[1,2)$,…,$[k-1,k)$, with changes in its coefficients from interval to interval. For instance
+$\gamma_{3}(c)=\begin{cases}\frac{1}{8!}c^{8}&\textrm{for}\;0\leq c<1,\\
+\frac{1}{8!}(3-c)^{8}&\textrm{for}\;2\leq c<3,\end{cases}$
+while for $1\leq c\leq 2$ we have
+$\gamma_{3}(c)=\frac{1}{8!}\Big(-2c^{8}+24c^{7}-252c^{6}+1512c^{5}\\
+-4830c^{4}+8568c^{3}-8484c^{2}+4392c-927\Big).$
+In general
+$\gamma_{k}(c)=\gamma_{k}(k-c).$
+That $\gamma_{k}(c)$ changes from interval to interval in Conjectures 1 and 2 is an at first surprising phenomenon. Though analogous phase changes occur in the function field analogue proved in [21], over the integers these phase changes remain somewhat mysterious. Indeed, the observation that there is somewhat strange behavior for limiting functions like $\gamma_{k}(c)$ may be said to date back at least to the work of Conrey and Gonek [6], who studied polynomials very closely related to $\gamma_{k}(c)$ with $c\in[1,2)$ in their work on the eighth moment of the Riemann zeta-function. In fact, Conjectures 1 and 2 remain closely related to the moments of Dirichlet $L$-functions and the Riemann zeta-function respectively. See [8, 9, 10, 11] for recent heuristic work that is related to Conrey and Gonek’s.
+What is known rigorously over the integers in the short-interval setting of Conjecture 2 follows from using summation formulas related to the functional equation for the Riemann zeta function. In this way Lester [23] has evaluated the variance for $c\in(k-1,k)$. It is likely that a similar argument could be used to verify Conjecture 1 in this restricted range for all $k$ (indeed, this is close to the strategy of [22] in the case $k=2$).
+Our purpose here is to demonstrate that a different range of the asymptotic evaluation $\gamma_{k}(c)$ in Conjecture 1 may be rigorously seen if we allow ourselves to average over moduli $q$. We make use of smoothed weights as opposed to the sharp cutoffs in the variance (3), and our main result concerns the following quantities:
+We let $\Phi$ and $\Psi$ be fixed smooth non-negative functions compactly supported in the positive reals normalized so that
+$\int\Phi=1,\quad\quad\int\Psi^{2}=1.$
+Define
+$V_{k}(q;X):=\sum_{\begin{subarray}{c}1\leq a\leq q\\
+(a,q)=1\end{subarray}}\bigg|\sum_{n\equiv a\,(\text{mod}\ q)}d_{k}(n)\Psi\Big(\frac{n}{X}\Big)-\frac{1}{\phi(q)}\sum_{(n,q)=1}d_{k}(n)\Psi\Big(\frac{n}{X}\Big)\bigg|^{2},$
+and
+$\Delta_{k}(Q;X):=\sum_{q}V_{k}(q;X)\Phi\Big(\frac{q}{Q}\Big).$     Theorem 1.
+Fix $k\geq 2$. Suppose $X,Q\rightarrow\infty$ and introduce the parameter $c:=\frac{\log X}{\log Q}$. For $\delta>0$, uniformly for $c$ constrained by $\delta\leq c\leq\frac{k+2}{k}-\delta,$ we have
+(7)  $\displaystyle\Delta_{k}(Q;X)$ $\displaystyle\sim\sum_{q}a_{k}(q)X\gamma_{k}(c)(\log q)^{k^{2}-1}\Phi\Big(\frac{q}{Q}\Big)$
+(8)   $\displaystyle\sim\widetilde{a}_{k}\gamma_{k}(c)QX(\log Q)^{k^{2}-1},$
+where $\widetilde{a}_{k}$ is the arithmetic constant
+(9)  $\widetilde{a}_{k}:=\lim_{Q\rightarrow\infty}\frac{1}{Q}\sum_{q\leq Q}a_{k}(q).$
+The constants $a_{k}(q)$ and $\widetilde{a}_{k}$ in (4) and (9) may also be expressed as an Euler product. For
+$\mathfrak{a}_{p}:=\sum_{\ell=0}^{\infty}\binom{k+\ell-1}{k-1}^{2}p^{-\ell},\quad\textrm{and}\quad a_{k}:=\prod_{p}\Big(1-\frac{1}{p}\Big)^{k^{2}}\mathfrak{a}_{p},$
+we have
+(10)  $a_{k}(q)=a_{k}\prod_{p|q}\mathfrak{a}_{p}^{-1},\quad\textrm{and}\quad\widetilde{a}_{k}=a_{k}\prod_{p}\Big(1-\frac{1}{p}(1-\mathfrak{a}_{p}^{-1})\Big).$
+We leave it to the reader to verify that this representation (10) for the arithmetic constants is the same as (4) and (9), and likewise that the expressions (7) and (8) in Theorem 1 are the same (owing to the slow growth of the logarithm function).
+The work of de la Bretèche and Fiorilli [3] considers a related variance, using however an arithmetic approximation (motivated by work of Vaughan) instead of the probabilistic variance considered here. Interestingly, their asymptotic for their arithmetic variance matches our result in Theorem 1.
+If we assume the Generalized Riemann Hypothesis (GRH), we can prove a stronger result11 1 In fact, a generalized Lindelöf hypothesis will suffice.:   Theorem 2.
+On GRH, (7) is true uniformly for $\delta\leq c\leq 2-\delta$, for all $k\geq 2$.
+We note that with more work and bookkeeping, the asymptotic formula in Theorems 1 and 2 should be able to be replaced by a more complicated expression with a power-saving error term. Likewise, in these theorems we have made use of smooth cut-offs $\Phi$ and $\Psi$. It remains an interesting challenge to prove results like these with sharp cut-offs.
+In recent work of Harper and the second author [16], it was shown unconditionally that a quantity essentially the same as $\Delta_{k}(Q;X)$ is at least of order $QX(\log Q)^{k^{2}-1}$ for the entire range $\delta<c<2-\delta$.
+We have already mentioned the close connection between Conjectures 1 and 2 on the one hand and conjectures for the moments of Dirichlet $L$-functions and the Riemann zeta-function on the other. Indeed, our method of proof is based on the asymptotic large sieve, developed by Conrey, Iwaniec, and the second author and applied in [7] by them to prove estimates for the $6^{th}$ moment of Dirichlet $L$-functions averaged over moduli, and subsequently used by Chandee and Li [4] to prove estimates for the $8^{th}$ moment under the assumption of GRH. Our technique closely follows those papers.22 2 It is worth noting in this connection that $\int_{0}^{k}\gamma_{k}(c)\,dc=G(1+k)^{2}/G(1+2k)$, the same constant conjectured to appear in moments of $L$-functions in a unitary family.
+We give a brief outline of the main idea; the problem of estimating $\Delta_{k}(Q;X)$ may roughly be reduced to the problem of giving an accurate estimate for the sum
+$\displaystyle\sum_{q}\Phi\Big(\frac{q}{Q}\Big)\sum_{\begin{subarray}{c}n\equiv m\,(\text{mod}\ q)\\
+n\neq m\end{subarray}}d_{k}(n)d_{k}(m)\Psi\Big(\frac{n}{X}\Big)\Psi\Big(\frac{m}{X}\Big)$
+$\displaystyle=\sum_{n\neq m}d_{k}(n)d_{k}(m)\Psi\Big(\frac{n}{X}\Big)\Psi\Big(\frac{m}{X}\Big)\sum_{rq=n-m}\Phi\Big(\frac{q}{Q}\Big)$
+$\displaystyle=\sum_{n\neq m}d_{k}(n)d_{k}(m)\Psi\Big(\frac{n}{X}\Big)\Psi\Big(\frac{m}{X}\Big)\sum_{r|(n-m)}\Phi\Big(\frac{n-m}{rQ}\Big).$
+The advantage of rewriting the sum in this way is that the sum over $r$ is restricted to an interval of size $(n-m)/Q\approx X/Q$, which for us will be smaller than $Q$. The condition that $r|(n-m)$ may in turn be written in terms of a sum over Dirichlet characters modulo $r$, with principal characters contributing a main term and all others contributing only to an error term that may be bound using the large sieve, or slightly more effectively by assuming GRH. This main term is then possible to estimate using classical, though elaborate, techniques. Of course, many number-theoretic details are left out of this rough description, including especially coprimality conditions that inexorably arise when making use of Dirichlet characters which nonetheless make the argument more cumbersome.
+Alongside this technique, we will require a non-trivial combinatorial argument to verify that the asymptotic formula we produce agrees with the piecewise polynomial that has been predicted.
+The organization of this paper is as follows: In section 2 we decompose the variance into pieces that will be treated seperately. These are: diagonal terms, off-diagonal terms and a regular approximation, and a sum over Dirichlet characters that will be an error term. After developing analytic estimates that we use throughout the paper, we turn in sections 4 – 6 to proving an asymptotic formula for each of these pieces. Putting these pieces together in section 7 yields an asymptotic formula for the variance. Finally we show in section 8 that this asymptotic formula agrees with the $\gamma_{k}(c)$ prediction.
+We make one more comment about these results: by rewriting $V_{k}(q;X)$ and $\Delta_{k}(Q;X)$ as a variance of sums
+(11)  $\sum_{n}d_{k}(n)\chi(n)\Psi\Big(\frac{n}{X}\Big),$
+over a family of characters $\chi$ and using a summation formula for such sums, it should be possible to extend Theorems 1 and 2 to the dual ranges
+$k-(k+2)/k+\delta\leq c\leq k-\delta,\quad\textrm{and}\quad k-2+\delta\leq c\leq k-\delta,$
+respectively. An idea of this sort is effectively used in [7] and [4] in the form of an approximate functional equation in order to compute moments. In those papers, characters $\chi$ were averaged over only primitive characters, and for such characters summation formulas for (11) are less complicated to write down. Here in relating the variance of (11) to the quantities $V_{k}(q;X)$ and $\Delta_{k}(Q;X)$, we must average over also imprimitive characters; this makes the application of summation formulas rather more cumbersome. These dual ranges are not treated in this paper.
+Acknowledgments. We thank Adam Harper for a discussion which prompted us to think about this problem, and Régis de la Bretèche along with an anonymous referee for corrections. Some of the research for this paper was done while the first author was visiting Stanford University, which he thanks for its gracious hospitality. The second author is partially supported through a grant from the National Science Foundation (NSF) and a Simons Investigator grant from the Simons Foundation.
+2. Decomposing the variance
+2.1. An initial decomposition
+Since
+$V_{k}(q;X)=\sum_{\begin{subarray}{c}m\equiv n\,(\text{mod}\ q)\\
+(mn,q)=1\end{subarray}}d_{k}(m)d_{k}(n)\Psi\Big(\frac{m}{X}\Big)\Psi\Big(\frac{n}{X}\Big)-\frac{1}{\phi(q)}\Big|\sum_{(n,q)=1}d_{k}(n)\Psi\Big(\frac{n}{X}\Big)\Big|^{2},$
+we may write
+$\Delta_{k}(Q;X)=\mathcal{A}_{k}(Q;X)-\mathcal{B}_{k}(Q;X),$
+with
+(12)  $\mathcal{A}_{k}(Q;X):=\sum_{q}\Phi\Big(\frac{q}{Q}\Big)\sum_{\begin{subarray}{c}m\equiv n\,(\text{mod}\ q)\\
+(mn,q)=1\end{subarray}}d_{k}(n)d_{k}(m)\Psi\Big(\frac{m}{X}\Big)\Psi\Big(\frac{n}{X}\Big),$
+and
+(13)  $\mathcal{B}_{k}(Q;X):=\sum_{q}\Phi\Big(\frac{q}{Q}\Big)\frac{1}{\phi(q)}\Big|\sum_{(n,q)=1}d_{k}(n)\Psi\Big(\frac{n}{X}\Big)\Big|^{2}.$
+The quantity ${\mathcal{B}}_{k}(Q;X)$ is relatively easy to evaluate; it makes a large contribution when $X\gg Q$, which will be offset by a correspondingly large contribution from ${\mathcal{A}}_{k}(Q;X)$. To handle $\mathcal{A}_{k}$, we begin by breaking into pieces consisting of diagonal and off-diagonal terms:
+$\mathcal{A}_{k}(Q;X)=\mathcal{D}_{k}(Q;X)+\mathcal{G}_{k}(Q;X),$
+with
+(14)  $\mathcal{D}_{k}(Q;X):=\sum_{q}\Phi\Big(\frac{q}{Q}\Big)\sum_{(n,q)=1}d_{k}(n)^{2}\Psi\Big(\frac{n}{X}\Big)^{2}$
+and
+(15)  $\mathcal{G}_{k}(Q;X):=\sum_{q}\Phi\Big(\frac{q}{Q}\Big)\sum_{\begin{subarray}{c}m\equiv n\,(\text{mod}\ q)\\
+(mn,q)=1\\
+m\neq n\end{subarray}}d_{k}(m)d_{k}(n)\Psi\Big(\frac{n}{X}\Big)\Psi\Big(\frac{m}{X}\Big).$
+The diagonal term will be easy enough to estimate (see section 4), and so long as $X=o(Q)$ only diagonal terms make an important contribution to $\Delta_{k}$. For $X\gg Q$ however $\mathcal{G}_{k}$ contributes to the main term and we deal with it using the asymptotic large sieve.
+2.2. An off-diagonal decomposition
+We break $\mathcal{G}_{k}$ into a main term and error term as follows. Write
+$m=gM,\ \ n=gN\ \ \text{with }\ g:=(m,n).$
+Note that for integers $m\neq n$, we have $m\equiv n\,(\text{mod}\ q)$ and $(mn,q)=1$ if and only if $q|(M-N)$ and $(q,g)=1$. Hence (15) can be rewritten as
+$\displaystyle\mathcal{G}_{k}(Q,X)$ $\displaystyle=\sum_{\begin{subarray}{c}m,n\\
+m\neq n\end{subarray}}d_{k}(m)d_{k}(n)\Psi\Big(\frac{m}{X}\Big)\Psi\Big(\frac{n}{X}\Big)\sum_{\begin{subarray}{c}(q,g)=1\\
+q|(M-N)\end{subarray}}\Phi\Big(\frac{q}{Q}\Big)$
+$\displaystyle=\sum_{\begin{subarray}{c}m,n\\
+m\neq n\end{subarray}}d_{k}(m)d_{k}(n)\Psi\Big(\frac{m}{X}\Big)\Psi\Big(\frac{n}{X}\Big)\sum_{\begin{subarray}{c}a,\ell\\
+a|g\\
+a\ell|(M-N)\end{subarray}}\mu(a)\Phi\Big(\frac{a\ell}{Q}\Big),$
+where in the second line we used Möbius inversion to express the coprimality condition $(q,g)=1$. By letting $r>0$ be such that $a\ell r=|M-N|$, we can rewrite the above as
+$\sum_{\begin{subarray}{c}m,n\\
+m\neq n\end{subarray}}d_{k}(m)d_{k}(n)\Psi\Big(\frac{m}{X}\Big)\Psi\Big(\frac{n}{X}\Big)\sum_{\begin{subarray}{c}a,r\\
+a|g\\
+M\equiv N\,(\text{mod}\ ar)\end{subarray}}\mu(a)\Phi\Big(\frac{|M-N|}{rQ}\Big).$
+Since the function $\Phi$ is supported away from $0$, note that the condition $m\neq n$ is redundant.
+Expressing the congruence condition using Dirichlet characters, we obtain
+$\displaystyle\mathcal{G}_{k}(Q,X)=$ $\displaystyle\sum_{m,n}d_{k}(m)d_{k}(n)\Psi\Big(\frac{m}{X}\Big)\Psi\Big(\frac{n}{X}\Big)\sum_{\begin{subarray}{c}a,r\\
+a|g\end{subarray}}\frac{\mu(a)}{\phi(ar)}\sum_{\chi\,(\text{mod}\ ar)}\chi(M)\overline{\chi(N)}\Phi\Big(\frac{|M-N|}{rQ}\Big)$
+(16)  $\displaystyle=$ $\displaystyle\mathcal{MG}_{k}(Q;X)+\mathcal{EG}_{k}(Q;X),$
+where we have split the sum into a main term with contributions coming only from principal characters
+(17)  $\mathcal{MG}_{k}(Q;X):=\sum_{m,n}d_{k}(m)d_{k}(n)\Psi\Big(\frac{m}{X}\Big)\Psi\Big(\frac{n}{X}\Big)\sum_{\begin{subarray}{c}a,r\\
+a|g\\
+(ar,MN)=1\end{subarray}}\frac{\mu(a)}{\phi(ar)}\Phi\Big(\frac{|M-N|}{rQ}\Big),$
+and (what will turn out to be) an error term with contributions from all remaining characters
+(18)  $\mathcal{EG}_{k}(Q;X):=\sum_{m,n}d_{k}(m)d_{k}(n)\Psi\Big(\frac{m}{X}\Big)\Psi\Big(\frac{n}{X}\Big)\sum_{\begin{subarray}{c}a,r\\
+a|g\end{subarray}}\frac{\mu(a)}{\phi(ar)}\sum_{\begin{subarray}{c}\chi\,(\text{mod}\ ar)\\
+\chi\neq\chi_{0}\end{subarray}}\chi(M)\overline{\chi(N)}\Phi\Big(\frac{|M-N|}{rQ}\Big).$
+In order to work more easily with (17) and (18) we define for $x,y,u\geq 0$ the function
+(19)  $\mathcal{W}(x,y;u):=\Psi(x)\Psi(y)\Phi(u|x-y|),$
+so that
+$\Psi\Big(\frac{m}{X}\Big)\Psi\Big(\frac{n}{X}\Big)\Phi\Big(\frac{|M-N|}{rQ}\Big)=\mathcal{W}\Big(\frac{gM}{X},\frac{gN}{X};\frac{X}{grQ}\Big).$
+We will deduce some analytic properties of the function $\mathcal{W}$ below in Section 3.
+To summarize what we have shown in this section: we have the decomposition
+(20)  $\Delta_{k}=\mathcal{D}_{k}-\mathcal{B}_{k}+\underbrace{\mathcal{MG}_{k}+\mathcal{EG}_{k}}_{\mathcal{G}_{k}}.$
+3. Mellin transforms of weight functions
+In this section we collect in one place some analytic estimates that we will need in the course of our proof. Since this material is somewhat technical, the reader may wish to skim through the results in this section at first and the come back to them when they are called upon.
+In what follows we frequently make use of functions analytic in multiple variables. We do not require any sophistication here: that a function $f(s,z)$ is analytic in $s$ and $z$ in a given region means for us in what follows just that for fixed $z$, $f(s,z)$ is analytic in $s$, and likewise for fixed $s$, $f(s,z)$ is analytic in $z$.
+For a smooth function $G$ compactly supported in the positive reals, we denote the Mellin transform by
+(21)  $\widetilde{G}(z):=\int_{0}^{\infty}G(u)u^{z-1}\,du,$
+so that the inverse Mellin transform is given by
+(22)  $G(u)=\frac{1}{2\pi i}\int_{(\alpha)}\widetilde{G}(z)u^{-z}\,dz,$
+for any vertical line $\Re z=\alpha$.   Proposition 1.
+Let $G$ be a smooth function compactly supported inside $(0,\infty)$, and fix a positive constant $A$. Then uniformly for $-A\leq\Re z\leq A$,
+$\widetilde{G}(z)\ll_{\ell}\frac{1}{1+|\Im z|^{\ell}},$
+for all positive integers $\ell$.    Proof.
+Since $G$ is compactly supported inside $(0,\infty)$, it follows that $\widetilde{G}(z)\int_{0}^{\infty}|G(z)|dz\ll 1$, so that the claimed result holds if $|\Im z|\leq 1$. If $|\Im z|\geq 1$, then integrating by parts $\ell$ times gives
+$\widetilde{G}(z)=(-1)^{\ell}\int_{0}^{\infty}G^{(\ell)}(u)\frac{u^{z+\ell-1}}{\prod_{j=1}^{\ell}(z+j-1)}du\ll_{\ell}\frac{1}{1+|\Im z|^{\ell}}.$
+∎
+We will also need to make use of multivariable Mellin transforms, for the function $\mathcal{W}$ in particular. Define
+(23)  $\widetilde{\mathcal{W}}_{2}(s_{1},s_{2};u):=\int_{0}^{\infty}\int_{0}^{\infty}\mathcal{W}(x,y;u)x^{s_{1}-1}y^{s_{2}-1}\,dxdy,$
+(24)  $\widetilde{\mathcal{W}}_{3}(s_{1},s_{2};z):=\int_{0}^{\infty}\int_{0}^{\infty}\int_{0}^{\infty}\mathcal{W}(x,y;u)u^{z-1}x^{s_{1}-1}y^{s_{2}-1}\,dudxdy,$
+and
+(25)  $\widetilde{w}(s_{1},s_{2},z):=\int_{0}^{\infty}\int_{0}^{\infty}\Psi(x)\Psi(y)\frac{x^{s_{1}-1}y^{s_{2}-1}}{|x-y|^{z}}\,dxdy.$
+In these definitions, $\widetilde{\mathcal{W}}_{2}$ is defined for all $s_{1},s_{2}\in\mathbb{C}$ owing to the compact support of $\Psi$, while
+$\widetilde{\mathcal{W}}_{3}(s_{1},s_{2};z)=\widetilde{\Phi}(z)\widetilde{w}(s_{1},s_{2},z),$
+with both $\widetilde{\mathcal{W}}_{3}$ and $\widetilde{w}$ well-defined for all $s_{1},s_{2}\in\mathbb{C}$ and $\Re z<1$.
+Because the function $\mathcal{W}$ is integrable and continuous, we have the multivariable Mellin inversion formulas
+$\mathcal{W}(x,y;u)=\frac{1}{(2\pi i)^{2}}\int_{(\alpha)}\int_{(\beta)}\widetilde{\mathcal{W}}_{2}(s_{1},s_{2};u)x^{-s_{1}}y^{-s_{2}}\,ds_{2}ds_{1},$
+and
+$\mathcal{W}(x,y;u)=\frac{1}{(2\pi i)^{3}}\int_{(\alpha)}\int_{(\beta)}\int_{(\gamma)}\widetilde{\mathcal{W}}_{3}(s_{1},s_{2};z)x^{-s_{1}}y^{-s_{2}}u^{-z}\,dzds_{2}ds_{1},$
+where $\alpha$ and $\beta$ may be freely chosen for the line of integration, while $\gamma<1$, and the integrals over $s_{1}$ and $s_{2}$ are understood in the principal value sense.   Proposition 2.
+For $\Re z<1$, we have
+$\widetilde{w}(s_{1},s_{2};z)=\frac{2}{1-z}\widetilde{(\Psi^{2})}(s_{1}+s_{2}-1)+\mathcal{H}(s_{1},s_{2};z)$
+where $\mathcal{H}(s_{1},s_{2};z)$ is a function that is analytic for all $s_{1},s_{2}$ and $0<\Re z<2.$ Moreover, for any fixed $\delta>0$, and $s_{1},s_{2}$ in a fixed compact region, the function $\mathcal{H}(s_{1},s_{2};z)$ is bounded for $0\leq\Re z\leq 2-\delta$, and $\widetilde{\mathcal{W}}_{3}(s_{1},s_{2};z)$ has a meromorphic continuation to $\Re z<2$ furnished by
+$\widetilde{\mathcal{W}}_{3}(s_{1},s_{2};z)=\frac{2\widetilde{\Phi}(z)}{1-z}\widetilde{(\Psi^{2})}(s_{1}+s_{2}-1)+\widetilde{\Phi}(z)\mathcal{H}(s_{1},s_{2};z).$      Proof.
+The function $\Psi$ is smooth and compactly supported in $(0,\infty)$; say, the support of $\Psi$ is in $[u_{1},u_{2}]\subset(0,\infty)$. For $s_{2}$ restricted to a compact region, clearly
+$\Psi(y)y^{s_{2}-1}=\Psi(x)x^{s_{2}-1}+O(|x-y|).$
+Put
+$\Omega(x,y;s_{1},s_{2}):=\Psi(x)x^{s_{1}-1}(\Psi(y)y^{s_{2}-1}-\Psi(x)x^{s_{2}-1}).$
+Then
+(26)  $\widetilde{w}(s_{1},s_{2};z)=\int_{u_{1}}^{u_{2}}\int_{u_{1}}^{u_{2}}\Psi(x)^{2}\frac{x^{s_{1}+s_{2}-2}}{|x-y|^{z}}\,dxdy+\int_{u_{1}}^{u_{2}}\int_{u_{1}}^{u_{2}}\frac{\Omega(x,y;s_{1},s_{2})}{|x-y|^{z}}\,dxdy.$
+For any $\epsilon>0$,
+$\mathcal{I}_{\epsilon}(s_{1},s_{2};z):=\int_{u_{1}}^{u_{2}}\int_{u_{1}}^{u_{2}}\frac{\Omega(x,y;s_{1},s_{2})}{|x-y|^{z}}\mathbf{1}_{(\epsilon,\infty)}(|x-y|)\,dxdy$
+is analytic for all $s_{1},s_{2},z$. Since $\Omega(x,y;s_{1},s_{2})=O(|x-y|)$ for $s_{1}$, $s_{2}$, $z$ restricted to any compact region with $\Re z<2$ at all points in the region, we have that $\mathcal{I}_{\epsilon}(s_{1},s_{2};z)$ tends uniformly to
+$\mathcal{I}(s_{1},s_{2};z):=\int_{u_{1}}^{u_{2}}\int_{u_{1}}^{u_{2}}\frac{\Omega(x,y;s_{1},s_{2})}{|x-y|^{z}}\,dxdy,$
+so $\mathcal{I}(s_{1},s_{2};z)$ as well is analytic for all $s_{1}$, $s_{2}$, and $z$ with $\Re z<2$. That $\mathcal{I}$ is bounded for $s_{1},s_{2}$ in a fixed compact region with $\Re z\leq 2-\delta$ is evident.
+Moreover, for $0<\Re z<1$,
+$\displaystyle\int_{u_{1}}^{u_{2}}\int_{u_{1}}^{u_{2}}\Psi(x)^{2}\frac{x^{s_{1}+s_{2}-2}}{|x-y|^{z}}\,dxdy=$ $\displaystyle\int_{u_{1}}^{u_{2}}\Big(\int_{0}^{u_{2}-x}\frac{dt}{t^{z}}+\int_{0}^{x-u_{1}}\frac{dt}{t^{z}}\Big)\Psi(x)^{2}x^{s_{1}+s_{2}-2}\,dx$
+$\displaystyle=$ $\displaystyle\frac{2}{1-z}\int_{0}^{\infty}\Psi(x)^{2}x^{s_{1}+s_{2}-2}\,dx$
+$\displaystyle+\int_{u_{1}}^{u_{2}}\Big(\frac{(u_{2}-x)^{1-z}-1}{1-z}+\frac{(x-u_{1})^{1-z}-1}{1-z}\Big)\Psi(x)^{2}x^{s_{1}+s_{2}-2}\,dx$
+(27)  $\displaystyle=$ $\displaystyle\frac{2}{1-z}\widetilde{(\Psi^{2})}(s_{1}+s_{2}-1)+\mathcal{J}(s_{1},s_{2};z).$
+Clearly $\mathcal{J}$ is analytic for all $s_{1},s_{2},$ and $z$, and bounded for $s_{1},s_{2},z$ restricted to any compact region.
+Combining the two decompositions (26) and (27) above, letting $\mathcal{H}=\mathcal{I}+\mathcal{J}$ gives the lemma. ∎
+In the next two propositions, we let $s_{1}=\sigma_{1}+it_{1}$ and $s_{2}=\sigma_{2}+it_{2}$.   Proposition 3.
+Fix positive constants $\epsilon$ and $A$. Uniformly for $-A\leq\Re z\leq 1-\epsilon$ and $-A\leq\sigma_{1},\sigma_{2}<A$,
+$\widetilde{\mathcal{W}}_{3}(s_{1},s_{2};z)\ll_{\ell}\frac{1}{1+|\Im z|^{\ell}}\,\frac{1}{1+|t_{1}+t_{2}|^{\ell}}\,\frac{1}{1+|t_{1}-t_{2}|^{1-\Re z}}.$
+for all positive integers $\ell$.    Proof.
+We prove a closely related bound for the function $\widetilde{w}(s_{1},s_{2};z)$ first. Let $\Psi_{1}(x)=x^{-A-1}e^{x}\Psi(x)$, so that like $\Psi$, the function $\Psi_{1}$ is smooth and compactly supported, with support in $(0,\infty)$. By Mellin inversion and Fubini, for $-A\leq\Re z\leq 1-\epsilon$ and $-A\leq\sigma_{1},\sigma_{2}<A$, we have
+(28)  $\widetilde{w}(s_{1},s_{2};z)=\frac{1}{(2\pi i)^{2}}\int_{(0)}\int_{(0)}\widetilde{\Psi_{1}}(\zeta_{1})\widetilde{\Psi_{1}}(\zeta_{2})E(A+1+s_{1}-\zeta_{1},\,A+1+s_{2}-\zeta_{2};\,z)\,d\zeta_{1}d\zeta_{2},$
+where
+$E(s_{1},s_{2};z):=\int_{0}^{\infty}\int_{0}^{\infty}\frac{e^{-x}e^{-y}x^{s_{1}-1}y^{s_{2}-1}}{|x-y|^{z}}\,dxdy,$
+is plainly well-defined and bounded for $\Re s_{1},\Re s_{2}\geq 1$ and $\Re z\leq 1-\epsilon$. We will bound $E(s_{1},s_{2};z)$, which will translate into a bound for $\widetilde{w}(s_{1},s_{2};z)$ owing to the rapid decay of $\widetilde{\Psi_{1}}$. In the definition of $E$, we make the change of variables $x=y\lambda,\;dx=y\,d\lambda$, followed by $\tau=y(1+\lambda),\;d\tau=(1+\lambda)\,dy$, to obtain
+$E(s_{1},s_{2};z)=\Gamma(s_{1}+s_{2}-z)\int_{0}^{\infty}\frac{\lambda^{s_{1}-1}}{(1+\lambda)^{s_{1}+s_{2}-z}|1-\lambda|^{z}}\,d\lambda.$
+By splitting the integral into two pieces and using Euler’s integral representation for hypergeometric functions [1, Thm. 2.2.1], we see that
+$\displaystyle\int_{0}^{\infty}\frac{\lambda^{s_{1}-1}}{(1+\lambda)^{s_{1}+s_{2}-z}|1-\lambda|^{z}}\,d\lambda=$ $\displaystyle\;\int_{0}^{1}\frac{\lambda^{s_{1}-1}}{(1+\lambda)^{s_{1}+s_{2}-z}(1-\lambda)^{z}}\,d\lambda$
+$\displaystyle+\int_{1}^{\infty}\frac{\lambda^{s_{1}-1}}{(1+\lambda)^{s_{1}+s_{2}-z}(\lambda-1)^{z}}\,d\lambda$
+$\displaystyle=$ $\displaystyle\;\frac{\Gamma(1-z)\Gamma(s_{1})}{\Gamma(1+s_{1}-z)}\,\,_{2}F_{1}\Big(\begin{matrix}s_{1}&,\;s_{1}+s_{2}-z\\
+&1+s_{1}-z\quad\end{matrix};-1\Big)$
+$\displaystyle+\frac{\Gamma(1-z)\Gamma(s_{2})}{\Gamma(1+s_{2}-z)}\,\,_{2}F_{1}\Big(\begin{matrix}s_{2}&,\;s_{1}+s_{2}-z\\
+&1+s_{2}-z\quad\end{matrix};-1\Big).$
+We have made a change of variables $\lambda=1/\ell$ in the second integral in order to simplify it.
+On the other hand, by Barnes’ integral for the hypergeometric function [1, Thm 2.4.1], for $1\leq\Re a,\Re b,\Re c\leq B$ for a fixed constant $B$,
+$\,{}_{2}F_{1}\Big(\begin{matrix}a&,\;b\\
+&c\quad\end{matrix};-1\Big)=\frac{1}{2\pi i}\int_{-i\infty}^{i\infty}\frac{\Gamma(a+s)}{\Gamma(a)}\frac{\Gamma(b+s)}{\Gamma(b)}\frac{\Gamma(c)}{\Gamma(c+s)}\Gamma(-s)\,ds,$
+where the path of integration is a straight line except for a small (radius $1/2$ say) semi-circle around the left of the origin in order to miss the singularity of $\Gamma(-s)$. By Stirling’s formula [25, Thm C.1] we see this is bounded for $1\leq\Re a,\Re b,\Re c\leq B$. Hence, for $1\leq\Re s_{1},\Re s_{2}\leq B$ and $-A\leq\Re z\leq 1-\epsilon$,
+$E(s_{1},s_{2};z)\ll\Gamma(s_{1}+s_{2}-z)\Big(\frac{\Gamma(1-z)\Gamma(s_{1})}{\Gamma(1+s_{1}-z)}+\frac{\Gamma(1-z)\Gamma(s_{2})}{\Gamma(1+s_{2}-z)}\Big).$
+Making use of Stirling’s formula, this is
+$\ll_{\ell}\frac{1}{1+|t_{1}+t_{2}-z|^{\ell}}\Big(\frac{(|t_{1}|+1)^{\sigma_{1}-1/2}(1+|\Im z|)^{1-\Re z-1/2}}{(1+|t_{1}-\Im z|)^{\sigma_{1}+1-\Re z-1/2}}\\
++\frac{(|t_{2}|+1)^{\sigma_{2}-1/2}(1+|\Im z|)^{1-\Re z-1/2}}{(1+|t_{2}-\Im z|)^{\sigma_{2}+1-\Re z-1/2}}\Big).$
+Hence, for $s_{1},s_{2},z$ as in the proposition, applying this in (28) gives us the same bound for $w(s_{1},s_{2};z)$, with $\sigma_{1}$ and $\sigma_{2}$ replaced by $\sigma_{1}+A+1$ and $\sigma_{2}+A+1$ respectively.
+Finally, because
+$\widetilde{\mathcal{W}}_{3}(s_{1},s_{2};z)=\widetilde{\Phi}(z)\widetilde{w}(s_{1},s_{2};z),$
+and because $\widetilde{\Phi}(z)\ll_{\ell}1/(1+|\Im z|^{\ell})$, this bound for $\widetilde{w}$ gives us
+$\widetilde{\mathcal{W}}_{3}(s_{1},s_{2};z)\ll_{\ell}\frac{1}{1+|\Im z|^{\ell}}\,\frac{1}{1+|t_{1}+t_{2}|^{\ell}}\Big(\frac{1}{1+|t_{1}|^{1-\Re z}}+\frac{1}{1+|t_{2}|^{1-\Re z}}\Big),$
+which is equivalent to the claimed bound. ∎    Proposition 4.
+Fix $A>0$. Uniformly for $-A\leq\sigma_{1},\sigma_{2}\leq A$ and $u\geq 0$, we have
+$\widetilde{\mathcal{W}}_{2}(s_{1},s_{2};u)\ll_{p}\frac{u^{p-1}}{1+\max(|t_{1}|,|t_{2}|)^{p}},$
+for all $p\geq 1$. Further, there is a constant $K>0$ such that $\widetilde{\mathcal{W}}_{2}(s_{1},s_{2};u)=0$ unless $u\geq K$.    Proof.
+Integrating by parts $p$ times furnishes the bound on $\widetilde{\mathcal{W}}_{2}(s_{1},s_{2};u)$; the exponent of $u$ is $p-1$ because of the $\Phi(u|x-y|)$ term in the definition of ${\mathcal{W}}$ which forces $|x-y|$ to be on the scale of $1/u$. If $u$ is sufficiently small, then ${\mathcal{W}}(x,y;u)$ vanishes for all $x$ and $y$ – this being a consequence of the support of $\Phi$ and $\Psi$. ∎
+4. The diagonal contribution, and $\Delta_{k}$ for $X=o(Q)$
+In this section we estimate the diagonal sum $\mathcal{D}_{k}(Q;X)$, obtaining a good estimate for all ranges of $Q$ and $X$. In the easy range $X\leq\eta Q$, for a certain constant $\eta$, this gives an asymptotic formula for $\Delta_{k}(Q;X)$.
+4.1. Fixed moduli
+By a standard contour shift argument, we can estimate the diagonal contributions for individual $q$.   Proposition 5.
+Fix a constant $C$. For all $\epsilon>0$,
+$\sum_{(n,q)=1}d_{k}(n)^{2}\Psi\Big(\frac{n}{X}\Big)^{2}=\frac{a_{k}(q)}{(k^{2}-1)!}X(\log X)^{k^{2}-1}+O_{\epsilon}(X(\log X)^{k^{2}-2+\epsilon}),$
+uniformly for $q\leq X^{C}$.
+The proof gives an asymptotic formula of the form $XP(q;\log X)+O_{\epsilon}(X^{1/2+\epsilon}q^{\epsilon})$ uniformly for all $q$, where $P(q;\cdot)$ is a $k^{2}-1$ degree polynomial with (somewhat complicated) coefficients that depend on $q$.   Proof.
+Mellin inversion gives for any $\alpha>1$
+(29)  $\sum_{(n,q)=1}d_{k}(n)^{2}\Psi\Big(\frac{n}{X}\Big)^{2}=\frac{1}{2\pi i}\int_{(\alpha)}\widetilde{(\Psi^{2})}(s)X^{s}\sum_{(n,q)=1}\frac{d_{k}(n)^{2}}{n^{s}}\,ds.$
+For $\Re s>1$ we may write
+$\sum_{(n,q)=1}\frac{d_{k}(n)^{2}}{n^{s}}=\prod_{p\nmid q}\sum_{\ell=0}^{\infty}\binom{\ell+k-1}{k-1}^{2}p^{-\ell s}=\zeta(s)^{k^{2}}F(s)f_{q}(s),$
+where
+$f_{q}(s):=\prod_{p\mid q}\Big(\sum_{\ell=0}^{\infty}\binom{\ell+k-1}{k-1}^{2}p^{-\ell s}\Big)^{-1},$
+and
+$F(s):=\prod_{p}\Big(1-\frac{1}{p^{s}}\Big)^{k^{2}}\sum_{\ell=0}^{\infty}\binom{\ell+k-1}{k-1}^{2}p^{-\ell s}.$
+The Euler product defining $F(s)$ converges absolutely in $\Re s>1/2$, and so in the region $\Re s\geq 1/2+\epsilon$ we have $F(s)\ll_{\epsilon}1$. The product defining $f_{q}(s)$ converges when $\Re s>0$, and in the region $\Re s\geq 1/2$ we have
+$f_{q}(s)\ll\prod_{p\mid q}\Big(1+O\Big(\frac{1}{p^{1/2}}\Big)\Big)\ll_{\epsilon}q^{\epsilon}.$
+Shifting the contour in (29) from $\alpha$ to $1/2+\epsilon$ (and noting that $|\zeta(s)|$ grows only polynomially in $|s|$ for $\Re s\geq 1/2$; see [27, Ch. V]) , we thus have
+$\displaystyle\sum_{(n,q)=1}d_{k}(n)^{2}\Psi\Big(\frac{n}{X}\Big)^{2}$ $\displaystyle=\mathop{\mathrm{Res}}_{s=1}\;\widetilde{(\Psi^{2})}(s)X^{s}\zeta(s)^{k^{2}}f_{q}(s)F(s)$
+$\displaystyle\quad+\frac{1}{2\pi i}\int_{(1/2+\epsilon)}\widetilde{(\Psi^{2})}(s)X^{s}\zeta(s)^{k^{2}}f_{q}(s)F(s)\,ds$
+(30)   $\displaystyle=\mathop{\mathrm{Res}}_{s=1}\;\widetilde{(\Psi^{2})}(s)X^{s}\zeta(s)^{k^{2}}f_{q}(s)F(s)+O_{\epsilon}(X^{1/2+\epsilon}q^{\epsilon}).$
+Expanding $f_{q}(s)$ into its Taylor series around $1$, the residue above may be written as
+(31)  $\sum_{j=0}^{k^{2}-1}\frac{f_{q}^{(j)}(1)}{j!}R_{k^{2}-1-j}(\log X),$
+where $R_{k^{2}-1-j}$ is a polynomial of degree $k^{2}-1-j$ with coefficients determined by the Laurent expansion of $\widetilde{(\Psi^{2})}\zeta(s)^{k^{2}}F(s)$ (and thus independent of $q$).
+For a prime $p$ consider the Euler factor in the definition of $f_{q}(s)$, call it temporarily $e_{p}(s)$. This may be expanded into a power series around $1$:
+$e_{p}(s)=e_{p}(1)\big(1+b_{1}(p)(s-1)+b_{2}(p)(s-1)^{2}+\ldots\big),$
+with $b_{j}(p)\ll_{j}(\log p)^{j}/p$. Multiplying this expansion over all $p|q$ we find
+$f_{q}(s)=f_{q}(1)\big(1+c_{1}(q)(s-1)+c_{2}(q)(s-1)^{2}+\ldots\big),$
+where we may see that $c_{j}(q)\ll_{j}(\log\log q)^{j}$. The bound on $c_{j}(q)$ follows from the bound on $b_{j}(p)$ together with the bound $\sum_{p|q}(\log p)^{j}/p\ll(\log\log q)^{j}$ (attained for primorials $q$). Using these observations in (31), we see that the quantity in (31) is
+$\displaystyle f_{q}(1)R_{k^{2}-1}(\log X)+O((\log X)^{k^{2}-2}\log\log q)$
+$\displaystyle=$ $\displaystyle f_{q}(1)\Big(\widetilde{(\Psi^{2})}(1)F(1)\frac{(\log X)^{k^{2}-1}}{(k^{2}-1)!}+O((\log X)^{k^{2}-2})\Big)+O((\log X)^{k^{2}-2+\epsilon}).$
+Noting that $\widetilde{(\Psi^{2})}(1)=1$ and that $f_{q}(1)F(1)=a_{k}(q)$, the proposition follows. ∎
+4.2. Averaged moduli
+By using standard contour integration techniques as above one may see that   Proposition 6.
+For any $\epsilon>0$,
+$\sum_{q}a_{k}(q)\Phi\Big(\frac{q}{Q}\Big)=\widetilde{a}_{k}Q+O_{\epsilon}(Q^{1/2+\epsilon}).$
+We leave details to the reader.
+By combining Propositions 5 and 6 we obtain the diagonal piece of the asymptotic formula (8) in Theorem 1.   Lemma 1 (Diagonal terms).
+Fix $\delta>0$. For $X\geq Q^{\delta}$ and for any $\epsilon>0$,
+$\mathcal{D}_{k}(Q;X)=\frac{\widetilde{a}_{k}}{(k^{2}-1)!}QX(\log X)^{k^{2}-1}+O_{\epsilon}(Q^{1/2+\epsilon}X(\log X)^{k^{2}-1}+QX(\log X)^{k^{2}-2+\epsilon}).$
+Hence for $c:=\frac{\log X}{\log Q}$ uniformly for $c\geq\delta$,
+$\mathcal{D}_{k}(Q;X)\sim\widetilde{a}_{k}\frac{c^{k^{2}-1}}{(k^{2}-1)!}QX(\log Q)^{k^{2}-1}.$
+4.3. Estimating $\Delta_{k}$ for small $X$
+In the range $X=o(Q)$, the condition $m\equiv n\,(\text{mod}\ q)$ forces $m=n$. Thus, in this range ${\mathcal{G}}_{k}(Q;X)=0$. Moreover it is straightforward to see that (when $X=o(Q)$ and $k\geq 2$)
+${\mathcal{B}}_{k}(Q;X)\ll\big(X(\log X)^{k-1}\big)^{2}\log Q\ll X^{2}(\log Q)^{2k-1}=o(XQ(\log Q)^{k^{2}-1}).$
+Using our evaluation of ${\mathcal{D}}_{k}$, we conclude the following. (To fix our imagination, rather than just $X=o(Q)$, we take $X\leq Q/\log\log Q$.)   Lemma 2 (Theorem 1 for small $c$).
+Fix $\delta>0$. For $Q^{\delta}\leq X\leq Q/\log\log Q$, with $c:=\frac{\log X}{\log Q}$ we have
+$\Delta_{k}(Q;X)\sim\widetilde{a}_{k}\frac{c^{k^{2}-1}}{(k^{2}-1)!}QX(\log Q)^{k^{2}-1}.$
+We will see later (see Section 7) by explicitly calculating $\gamma_{k}(c)$ that this establishes Theorem 1 for $c\in(0,1)$.
+Since we have proved an estimate for diagonal sums that is uniform in $q$, this may also be used in exactly the same way to establish a smoothed version of Conjecture 1 for $c\in(0,1)$. On the other hand, to go past this diagonal analysis, we will really require the averaging in $q$.
+5. Off-diagonal asymptotics
+We turn now to the terms $\mathcal{MG}_{k}-\mathcal{B}_{k}$ in the decomposition (20). For $X=o(Q)$ we have just shown that these are error terms, but for $X\gg Q$ they instead make a contribution to the leading order of $\Delta_{k}$. We will prove both an unconditional and a conditional asymptotic formula for $X\geq Q/\log\log Q$.
+Let $P_{k}(c)$ be the polynomial
+(32)  $P_{k}(c):=\mathop{\mathrm{Res}}_{z=0}\mathop{\mathrm{Res}}_{\begin{subarray}{c}s_{1}=0\\
+s_{2}=0\end{subarray}}e^{z}e^{c(s_{1}+s_{2}-z)}\frac{(s_{1}-z)^{k}(s_{2}-z)^{k}}{z^{2}s_{1}^{k}s_{2}^{k}(s_{1}+s_{2}-z)^{k^{2}}}.$     Remark 1.
+In Proposition 10, we will record a slightly more traditional representation for the polynomial $P_{k}(c)$, involving a (complicated) sum of binomial coefficients.
+Our sole purpose in the rest of this section is to demonstrate the following:   Lemma 3.
+Fix $\delta>0$. For $X$ in the range $Q/\log\log Q\leq X\leq Q^{(k+2)/k-\delta}$
+(33)  $\mathcal{MG}_{k}(Q;X)-\mathcal{B}_{k}(Q;X)=\widetilde{a}_{k}P_{k}\Big(\frac{\log X}{\log Q}\Big)XQ(\log Q)^{k^{2}-1}+O_{\epsilon}(XQ(\log X)^{k^{2}-2+\epsilon}),$
+for any $\epsilon>0$.
+Moreover, on the Riemann hypothesis (33) is true in the larger range $Q/\log\log Q\leq X\leq Q^{2-\delta}$.    Proof.
+Because this proof is somewhat lengthy, we break it up into three steps.
+Step 1: Approximating $\mathcal{MG}_{k}$ by (two) contour integrals. We will make use of Mellin transforms to approximate $\mathcal{MG}_{k}(Q;X)$, pulling off one term that will ultimately match up with $\mathcal{B}_{k}(Q;X)$ and another that will give rise to the main term in Lemma 3.
+Note that
+$\mathcal{MG}_{k}(Q;X)=\sum_{m,n}\sum_{\begin{subarray}{c}a,r\\
+a|g\\
+(ar,MN)=1\end{subarray}}d_{k}(m)d_{k}(n)\frac{\mu(a)}{\phi(ar)}\mathcal{W}\Big(\frac{m}{X},\frac{n}{X};\frac{X}{grQ}\Big).$
+Defining
+$T_{k}(s_{1},s_{2};z):=\sum_{m,n}\sum_{\begin{subarray}{c}a,r\\
+a|g\\
+(ar,MN)=1\end{subarray}}\frac{d_{k}(m)}{m^{s_{1}}}\frac{d_{k}(n)}{n^{s_{2}}}\frac{\mu(a)}{\phi(ar)}(gr)^{z},$
+for $\Re s_{1},\Re s_{2}>1$ and $\Re z<0$, we have for any $A>0$ (a parameter which will be chosen more exactly later) and small $\epsilon>0$
+(34)  $\mathcal{MG}_{k}(Q:X)=\frac{1}{(2\pi i)^{3}}\int_{(-A)}\int_{(1+\epsilon)}\int_{(1+\epsilon)}\widetilde{\mathcal{W}}_{3}(s_{1},s_{2};z)X^{s_{1}}X^{s_{2}}(Q/X)^{z}\,T_{k}(s_{1},s_{2},z)\,ds_{1}ds_{2}dz.$
+(Since the three variable integral is absolutely convergent, one needn’t worry at this point about the order of the contours over $s_{1},s_{2},$ and $z$.)
+For $\Re s_{1},\Re s_{2}>1$ and $\Re z<0$, note by multiplicativity that
+$T_{k}(s_{1},s_{2};z)=\prod_{p}\sum_{\mu,\nu,\alpha,\rho}\frac{d_{k}(p^{\mu})d_{k}(p^{\nu})}{p^{\mu s_{1}}p^{\nu s_{2}}}\frac{\mu(p^{\alpha})}{\phi(p^{\alpha+\rho})}(p^{\min(\mu,\nu)+\rho})^{z},$
+where the sum is over all tuples of non-negative integers $(\mu,\nu,\alpha,\rho)$ satisfying
+$\alpha\leq\min(\mu,\nu),\quad\textrm{and either}\;\alpha=\rho=0,\;\textrm{or}\;\mu=\nu.$
+This is a complicated expression, but we note that by an inspection of the Euler product,
+(35)  $T_{k}(s_{1},s_{2};z)=\zeta(1-z)\zeta(2-z)\frac{\zeta(s_{1})^{k}\zeta(s_{2})^{k}\zeta(s_{1}+s_{2}-z)^{k^{2}}}{\zeta(1+s_{1}-z)^{k}\zeta(1+s_{2}-z)^{k}}V_{k}(s_{1},s_{2};z),$
+where $V_{k}(s_{1},s_{2};z)$ is a function that is analytic and bounded in the regions
+$\Re s_{1},\Re s_{2}\geq 1/2+c,\quad\Re(s_{2}+s_{2}-z)\geq 1/2+c,\quad\Re z\leq 1+c,$
+for any $c$ chosen with $0<c<1/2$.
+We return to the expression (34) and shift the contours of $s_{1}$ and $s_{2}$ each from the line $(1+\epsilon)$ to $\Gamma$, where $\Gamma$ is a contour running in straight line-segments from
+$(1+\epsilon)-i\infty\;\;\textrm{to}\;\;(1+\epsilon)-iY\;\;\textrm{to}\;\;(1/2+\epsilon)-iY\;\;\textrm{to}\;\;(1/2+\epsilon)+iY\;\;\textrm{to}\;\;(1+\epsilon)+iY\;\;\textrm{to}\;\;(1+\epsilon)+i\infty,$
+where $Y$ is a (large) parameter to be chosen later. Shifting the contour of $s_{1}$ first and then $s_{2}$, we see
+(36)  $\int_{(1+\epsilon)}\int_{(1+\epsilon)}\widetilde{\mathcal{W}}_{3}(s_{1},s_{2};z)X^{s_{1}+s_{2}-z}\,T_{k}(s_{1},s_{2};z)\,ds_{1}ds_{2}\\
+=\mathop{\mathrm{Res}}_{s_{1},s_{2}=1}\Big(\widetilde{\mathcal{W}}_{3}(s_{1},s_{2};z)X^{s_{1}+s_{2}-z}\,T_{k}(s_{1},s_{2};z)\Big)+ErrorTerm,$
+where
+$\displaystyle ErrorTerm$ $\displaystyle=\Big(\int_{(1+\epsilon)}\int_{\Gamma}+\int_{\Gamma}\int_{(1+\epsilon)}-\int_{\Gamma}\int_{\Gamma}\Big)\widetilde{\mathcal{W}}_{3}(s_{1},s_{2};z)X^{s_{1}+s_{2}-z}\,T_{k}(s_{1},s_{2};z)\,ds_{1}ds_{2}.$
+Applying Proposition 3 to bound $\widetilde{\mathcal{W}}_{3}$ (with $\ell$ being an integer larger than $1+A$), and using (35) and that $\Re z=-A$, we may bound the integrand above by
+$\ll\frac{1}{1+|z|^{1+A}}\frac{|\zeta(s_{1})|^{k}|\zeta(s_{2})|^{k}}{(1+|t_{1}+t_{2}|^{1+A})(1+|t_{1}-t_{2}|^{1+A})}X^{\Re(s_{1}+s_{2})+A}.$
+If either $s_{1}$ or $s_{2}$ has real part $1+\epsilon$, then the corresponding factor of $|\zeta(s_{j})|^{k}$ is $\ll 1$, and we may integrate out this variable. If neither $s_{1}$ nor $s_{2}$ has real part $1+\epsilon$ then bound $X^{\Re(s_{1}+s_{2})}|\zeta(s_{1})\zeta(s_{2})|^{k}$ by $X^{2\Re s_{1}}|\zeta(s_{1})|^{2k}+X^{2\Re s_{2}}|\zeta(s_{2})|^{2k}$ and then integrate out the variable not involving a power of $\zeta$. In this way we obtain
+(37)  $ErrorTerm\ll\frac{1}{1+|z|^{1+A}}\int_{\Gamma}\frac{X^{\Re s+1+\epsilon+A}|\zeta(s)|^{k}+X^{2\Re s+A}|\zeta(s)|^{2k}}{1+|s|^{A+1}}|ds|.$
+In the part of $\Gamma$ with $|\Im s|>Y$ (so $\Re s=1+\epsilon$) we use $|\zeta(s)|\ll 1$ and see that the contribution of this part to the integral in (37) is $\ll X^{2+2\epsilon+A}/Y^{A}$. To estimate the horizontal lines in $\Gamma$, we use the convexity bound $|\zeta(s)|\ll(1+|s|)^{(1-\Re s)/2+\epsilon}$, and obtain that these line segments contribute $\ll(X^{2+2\epsilon+A}Y^{k\epsilon}+X^{3/2+2\epsilon+A}Y^{k/4+\epsilon}+X^{1+2\epsilon+A}Y^{k/2+\epsilon})/Y^{A+1}$. Lastly, to bound the integrals on the line segment from $1/2+\epsilon-iY$ to $1/2+\epsilon+iY$, we split the integral into dyadic blocks and note that (for any $r>0$)
+$\int_{T}^{2T}|\zeta(1/2+\epsilon+it)|^{r}dt\ll T^{1+\epsilon}+T^{r/4+\epsilon},$
+which follows from the convexity bound for $\zeta(s)$ together with the fourth moment. It follows that for $A>\epsilon$ the contribution of this line segment to (37) is
+$\ll X^{3/2+2\epsilon+A}(1+Y^{k/4-1-A+\epsilon})+X^{1+2\epsilon+A}(1+Y^{k/2-1-A+\epsilon}).$
+Putting all these estimates together we conclude that
+(38)  $ErrorTerm\ll\frac{1}{1+|z|^{1+A}}\Big(\frac{X^{2+2\epsilon+A}Y^{k\epsilon}}{Y^{A}}+\frac{X^{3/2+2\epsilon+A}Y^{k/4+\epsilon}}{Y^{1+A}}+\frac{X^{1+2\epsilon+A}Y^{k/2+\epsilon}}{Y^{1+A}}+X^{3/2+2\epsilon+A}\Big).$
+If the Riemann hypothesis is assumed then $|\zeta(s)|\ll(1+|s|)^{\epsilon}$ when $\Re(s)\geq 1/2$, and we obtain the better bound
+(39)  $ErrorTerm\ll\frac{1}{1+|z|^{1+A}}\Big(\frac{X^{2+2\epsilon+A}}{Y^{A}}+X^{3/2+2\epsilon+A}\Big).$
+When $k=2$, we let $Y\to\infty$ and take any $A>\epsilon$ in (38), and conclude that
+$ErrorTerm\ll X^{3/2+2\epsilon+A}/(1+|z|^{1+A}).$
+For $k>2$, we take $Y=X^{2/(k-2)}$ and $A=(k-2)/4$ to conclude again the same bound for $ErrorTerm$ (with $2\epsilon$ replaced by $2\epsilon+2\epsilon k/(k-2)$, a quantity still always smaller than $5\epsilon$). Returning to (36), we have (with the above choice for $A$ when $k>2$)
+$\mathcal{MG}_{k}(Q;X)=\frac{1}{2\pi i}\int_{(-A)}Q^{z}\mathop{\mathrm{Res}}_{s_{1},s_{2}=1}\widetilde{\mathcal{W}}(s_{1},s_{2};z)X^{s_{1}+s_{2}-z}\,T_{k}(s_{1},s_{2};z)\,dz\\
++O_{\epsilon}(Q^{-A}X^{3/2+5\epsilon+A}).$
+For $k=2$ we take $A=2\epsilon$, and see that the error term above is $O(XQ)$ provided $X\leq Q^{2-\delta}$ and $\epsilon$ is sufficiently small. For $k>2$ the error term above is readily seen to be $O(XQ)$ provided $X\leq Q^{(k+2)/2-\delta}$ and $\epsilon$ is sufficiently small. Hence unconditionally for $X\leq Q^{(k+2)/k-\delta}$,
+(40)  $\mathcal{MG}_{k}(Q;X)=\frac{1}{2\pi i}\int_{(-A)}Q^{z}\mathop{\mathrm{Res}}_{s_{1},s_{2}=1}\widetilde{\mathcal{W}}(s_{1},s_{2};z)X^{s_{1}+s_{2}-z}\,T_{k}(s_{1},s_{2};z)\,dz+O(XQ).$
+On the Riemann hypothesis, using (39) we obtain the same result in the wider range $X\leq Q^{2-\delta}$.
+We further simplify (40). Writing each residue as an integral over a small contour centered at $1$:
+$\mathcal{O}:=\{s:|s-1|=\epsilon\}$
+we may exchange the order of integration to rewrite the integral in (40):
+$\frac{1}{(2\pi i)^{3}}\int_{\mathcal{O}}\int_{\mathcal{O}}\int_{(-A)}\widetilde{\mathcal{W}}_{3}(s_{1},s_{2};z)Q^{z}X^{s_{1}+s_{2}-z}\,T_{k}(s_{1},s_{2};z)\,dz\,ds_{1}ds_{2}.$
+We will shift the integral in $z$ from the line $(-A)$ to the line $(\epsilon)$. Using the estimate for $\widetilde{\mathcal{W}}_{3}$ of Proposition 3 to bound the horizontal components of this shift, and collecting the sole residue at $z=0$ we see that
+$\displaystyle\mathcal{MG}_{k}(Q;X)=$ $\displaystyle\frac{1}{(2\pi i)^{3}}\int_{\mathcal{O}}\int_{\mathcal{O}}\int_{(\epsilon)}\widetilde{\mathcal{W}}_{3}(s_{1},s_{2};z)Q^{z}X^{s_{1}+s_{2}-z}\,T_{k}(s_{1},s_{2};z)\,dzds_{1}ds_{2}$
+(41)   $\displaystyle+\frac{1}{(2\pi i)^{2}}\int_{\mathcal{O}}\int_{\mathcal{O}}-\mathop{\mathrm{Res}}_{z=0}\,\widetilde{\mathcal{W}}_{3}(s_{1},s_{2};z)Q^{z}X^{s_{1}+s_{2}-z}\,T_{k}(s_{1},s_{2};z)\,ds_{1}ds_{2}$
+$\displaystyle+O(XQ).$
+Unconditionally we have this for $X\leq Q^{(k+2)/k-\delta}$, while on the Riemann hypothesis it is true in the larger region $X\leq Q^{2-\delta}$.
+We conclude by noting a simplification of the residue in (41) that we use later. From (35) and the definition of $\widetilde{\mathcal{W}}_{3}$, we have for $s_{1},s_{2}\in\mathcal{O}$,
+(42)  $-\mathop{\mathrm{Res}}_{z=0}\,\widetilde{\mathcal{W}}_{3}(s_{1},s_{2};z)Q^{z}X^{s_{1}+s_{2}-z}\,T_{k}(s_{1},s_{2};z)=X^{s_{1}+s_{2}}\widetilde{\Psi}(s_{1})\widetilde{\Psi}(s_{2})\widetilde{\Phi}(0)\lim_{z\rightarrow 0}-zT_{k}(s_{1},s_{2},z).$
+We turn now to the second step of our proof to see that much the same expression occurs in an evaluation of $\mathcal{B}_{k}$. After that, in the third step, we will evaluate the first contour integral in (41).
+Step 2: Approximating $\mathcal{B}_{k}$ by a matching contour integral. Recall
+$\mathcal{B}_{k}(Q;X)=\sum_{m,n}d_{k}(m)d_{k}(n)\Psi\Big(\frac{m}{X}\Big)\Psi\Big(\frac{n}{X}\Big)\sum_{(q,mn)=1}\frac{1}{\phi(q)}\Phi\Big(\frac{q}{Q}\Big).$
+We estimate this sum with the help of the following proposition.   Proposition 7.
+Let
+$S_{H}(z):=\sum_{(q,H)=1}\frac{1}{\phi(q)q^{z}}.$
+Then
+$\sum_{(q,H)=1}\frac{1}{\phi(q)}\Phi\Big(\frac{q}{Q}\Big)=\widetilde{\Phi}(0)\lim_{z\rightarrow 0^{+}}(zS_{H}(z))+O_{\epsilon}(H^{\epsilon}/Q^{1-\epsilon}),$
+uniformly in $H$, for any $\epsilon>0$.    Proof.
+Define
+$\mathfrak{s}_{p}(z):=1+\frac{1}{(p^{1+z}-1)(1-p^{-1})}.$
+Note that
+$S_{H}(z)=\prod_{p\nmid H}\mathfrak{s}_{p}(z)=\zeta(1+z)\Big(\prod_{p|H}\mathfrak{s}_{p}(z)^{-1}\Big)R(z),$
+where
+$R(z)=\prod_{p}\Big(1-\frac{1}{p^{1+z}}\Big)\mathfrak{s}_{p}(z)$
+is bounded and analytic for $\Re z\geq-1+\delta$, for any $\delta>0$. We have
+$\sum_{(q,H)=1}\frac{1}{\phi(q)}\Phi\Big(\frac{q}{Q}\Big)=\frac{1}{2\pi i}\int_{(\epsilon)}\widetilde{\Phi}(z)Q^{z}S_{H}(z)\,dz,$
+for $\epsilon>0$. The proposition then follows by pushing the line of integration to $(-1+\epsilon)$ and noting that for $\Re z=-1+\epsilon$,
+$\prod_{p|H}\mathfrak{s}_{p}(z)^{-1}\ll_{\epsilon}H^{\epsilon},$
+by using the fact that $\omega(H)\ll\log H/\log\log H.$ ∎    Remark 2.
+It is easy to simplify $\lim_{z\rightarrow 0^{+}}(zS_{H}(z))$ to an Euler product depending on $H$. However for us this representation as a limit will be more convenient.
+Applying Proposition 7 to $\mathcal{B}_{k}$,
+$\mathcal{B}_{k}(Q;X)=\lim_{z\rightarrow 0+}\sum_{m,n}d_{k}(m)d_{k}(n)\Psi\Big(\frac{m}{X}\Big)\Psi\Big(\frac{n}{X}\Big)\widetilde{\Phi}(0)zS_{mn}(z)+O_{\epsilon}(X^{2+\epsilon}/Q^{1-\epsilon}).$
+Making use of a Mellin transform to rewrite the sum over $m$ and $n$, this is
+(43)  $\lim_{z\rightarrow 0^{+}}\int_{(1+\epsilon)}\int_{(1+\epsilon)}\widetilde{\Psi}(s_{1})\widetilde{\Psi}(s_{2})\widetilde{\Phi}(0)X^{s_{1}+s_{2}}zF_{k}(s_{1},s_{2};z)\;ds_{1}ds_{2}+O_{\epsilon}(X^{2+\epsilon}/Q^{1-\epsilon}),$
+where
+$F_{k}(s_{1},s_{2};z):=\sum_{\begin{subarray}{c}m,n,q\\
+(q,mn)=1\end{subarray}}\frac{d_{k}(m)d_{k}(n)}{m^{s_{1}}n^{s_{2}}}\frac{1}{\phi(q)q^{z}}.$
+By factoring $F_{k}$ as an Euler product, one may check that
+(44)  $F_{k}(s_{1},s_{2};z)=\zeta(s_{1})^{k}\zeta(s_{2})^{k}\zeta(1+z)G_{k}(s_{1},s_{2};z)$
+for a function $G_{k}(s_{1},s_{2};z)$ that is analytic and bounded for $\Re s_{1},\Re s_{2}\geq 1/2+\delta$ and $\Re z\geq-1/2+\delta$ for any $\delta>0$.
+Returning to (43), we shift the contour in $s_{1}$ and $s_{2}$ from $(1+\epsilon)$ to $(1/2+\epsilon)$ each, picking up as before a residue at $s_{1},s_{2}=1$. We make use of the rapid decay of $\widetilde{\Psi}(s_{1})\widetilde{\Psi}(s_{2})$ to bound the new contour. Such residues as we pick up by shifting the contour occur at $s_{1},s_{2}=1$. Leaving these residues as contour integrals localized around $1$, we obtain:
+(45)  $\mathcal{B}_{k}(Q;X)=\lim_{z\rightarrow 0}\int_{\mathcal{O}}\int_{\mathcal{O}}\widetilde{\Phi}(0)\widetilde{\Psi}(s_{1})\widetilde{\Psi}(s_{2})X^{s_{1}+s_{2}}zF_{k}(s_{1},s_{2};z)\,ds_{1}ds_{2}\\
++\underbrace{O_{\epsilon}(X^{3/2+\epsilon})+O_{\epsilon}(X^{2+\epsilon}/Q^{1-\epsilon})}_{=O(XQ)\hskip 8.19447pt\textrm{for}\;X\leq Q^{2-\delta}},$
+where $\mathcal{O}$ is as before the contour $\{s:|s-1|=\epsilon\}$. Using (44) to establish dominated convergence, we may transfer the limit inside the integrals.
+We claim that the integral that occurs here is the same as the second integral that appeared in (41). By using (42), to demonstrate this we need only show that
+(46)  $\lim_{z\rightarrow 0}-zT_{k}(s_{1},s_{2};z)=\lim_{z\rightarrow 0}zF_{k}(s_{1},s_{2};z)$
+for $s_{1},s_{2}\in\mathcal{O}$. One method for verifying this is a straightforward though tedious computation with the Euler product factorizations in (35) and (44). Alternatively, note for $\Re s_{1},\Re s_{2}>1$ and $\Re z<0$,
+$\displaystyle T_{k}(s_{1},s_{2};z)$ $\displaystyle=\sum_{\begin{subarray}{c}m,n,q\\
+(q,mn)=1\end{subarray}}\frac{d_{k}(m)d_{k}(n)}{m^{s_{1}}n^{s_{2}}}\frac{q^{z}}{\phi(q)}\sum_{a|(g,q)}(g/a)^{z}\mu(a)$
+(47)   $\displaystyle=F_{k}(s_{1},s_{2};-z)+\sum_{\begin{subarray}{c}m,n,q\\
+(q,mn)=1\end{subarray}}\frac{d_{k}(m)d_{k}(n)}{m^{s_{1}}n^{s_{2}}}\frac{q^{z}}{\phi(q)}\sum_{a|(g,q)}\big((g/a)^{z}-1\big)\mu(a).$
+For fixed $s_{1},s_{2}$, the sum on the last line is bounded as $z\rightarrow 0^{-}$, a claim that follows upon applying the crude bound
+$\sum_{a|(g,q)}\big((g/a)^{z}-1\big)\mu(a)\ll_{\epsilon}g^{\epsilon}|z|.$
+Multiplying both sides of (47) by $z$ and letting $z\rightarrow 0^{-}$ establishes (46) for $\Re s_{1},\Re s_{2}>1$. (Really this establishes the claim for $z\rightarrow 0^{-}$, but it is immediate from the factorizations (35) and (44) that both limits do exist.) By analytic continuation we obtain (46) for all $s_{1},s_{2}\in\mathcal{O}$.
+Hence, substituting the representation (45) for $\mathcal{B}_{k}$ into the representation (41) with which we concluded the last step, we obtain
+(48)  $\mathcal{MG}_{k}(Q;X)-\mathcal{B}_{k}(Q;X)=\frac{1}{(2\pi i)^{3}}\int_{(\epsilon)}\int_{\mathcal{O}}\int_{\mathcal{O}}X^{s_{1}+s_{2}-z}Q^{z}\widetilde{\mathcal{W}}_{3}(s_{1},s_{2};z)T_{k}(s_{1},s_{2};z)\,ds_{1}ds_{2}dz\\
++O(XQ).$
+We have shown this for $X\leq Q^{(k+2)/k-\delta}$ unconditionally, and for $X\leq Q^{2-\delta}$ on RH.
+Step 3: Evaluating the contour integral (48) approximating $\mathcal{MG}_{k}-\mathcal{B}_{k}$
+In this last step of the proof we turn to evaluating the integral in (48). The basic idea is to push the contour in $z$ from the line $(\epsilon)$ to a curve extending just beyond the point $z=1$, thereby picking up a residue at $z=1$ and $s_{1},s_{2}=1$, which when evaluated gives the formula in the lemma. In the proof that follows we will seek only a first-order asymptotic formula and ignore lower order terms.
+Let $\mathcal{C}_{k}(Q;X)$ be the integral on the right hand side of (48). We may contract each of the contours $\mathcal{O}$ over which $s_{1}$ and $s_{2}$ are integrated to the contour $\mathcal{O}^{\prime}:=\{s:|s-1|=1/\log X\}$ without encountering any singularities. Hence
+$\mathcal{C}_{k}(Q;X)=\int_{(\epsilon)}\underbrace{\int_{\mathcal{O}\,^{\prime}}\int_{\mathcal{O}\,^{\prime}}X^{s_{1}+s_{2}-z}Q^{z}\widetilde{\mathcal{W}}_{3}(s_{1},s_{2};z)T_{k}(s_{1},s_{2};z)ds_{1}ds_{2}}_{:=c(z)}\,dz.$
+We recall that $\zeta(s)$ has no zeros in the region $\{\sigma+it:\sigma\geq 1-B/\log(|t|+2)\}$ for some absolute constant $B$. With this as a motivation we define the contour
+$\gamma:=\{z=\sigma+it:\sigma=1-\tfrac{1}{\log Q}+\tfrac{B}{\log(|t|+2)}\},$
+traversed as usual in the counter-clockwise direction. Our fuller reasons for choosing such a contour will become clear shortly. Also define $\mathcal{O}\,^{\prime\prime}:=\{z:|z-1|=3/\log Q\}$. Let $E$ be the region bounded by the line $(\epsilon)$ and the contour $\gamma$. For sufficiently large $Q$, the curve $\mathcal{O}\,^{\prime\prime}$ is contained in the interior $E$ and one sees that the only possible singularities of the function $c(z)$ in this region $E$ are contained inside $\mathcal{O}\,^{\prime\prime}$, by using the analytic continuation of $\widetilde{\mathcal{W}}_{3}$ in Proposition 2 and that of $T_{k}$ given by the identity (35). Hence, by moving the contour $(\epsilon)$ to the right to $\gamma$,
+(49)  $\mathcal{C}_{k}(Q;X)=\int_{\gamma}\int_{\mathcal{O}^{\prime}}\int_{\mathcal{O}^{\prime}}X^{s_{1}+s_{2}-z}Q^{z}\widetilde{\mathcal{W}}_{3}(s_{1},s_{2};z)T_{k}(s_{1},s_{2};z)\,ds_{1}ds_{2}dz\\
+-\int_{\mathcal{O}\,^{\prime\prime}}\int_{\mathcal{O}\,^{\prime}}\int_{\mathcal{O}\,^{\prime}}X^{s_{1}+s_{2}-z}Q^{z}\widetilde{\mathcal{W}}_{3}(s_{1},s_{2};z)T_{k}(s_{1},s_{2};z)\,ds_{1}ds_{2}\,dz,$
+where the ‘horizontal parts at infinity’ of the contour bounding the region $E$ may be shown to be negligible using the bound for $\widetilde{\mathcal{W}}_{3}$ in Proposition 3.
+The first integral in (49) can be bounded by noting that for all $z\in\gamma$, we have $1+A\geq\Re z\geq 1-1/\log Q$, so for $s_{1}\in\mathcal{O}\,^{\prime},s_{2}\in\mathcal{O}\,^{\prime},z\in\gamma$,
+$X^{s_{1}+s_{2}-z}Q^{z}\ll_{\epsilon}XQ(\log Q)^{\epsilon},$
+for $Q/\log\log Q\leq X\leq Q^{2}$. Moreover, for such $s_{1},s_{2},z$,
+$\widetilde{\mathcal{W}}_{3}(s_{1},s_{2};z)\ll_{\ell}\frac{1}{1+|\Im z|^{\ell}}$
+and using (35) and the fact that $|1-z|\gg 1/\log Q$ for $z\in\gamma$ we have also for such $s_{1},s_{2},$ and $z$,
+$T_{k}(s_{1},s_{2};z)\ll|\zeta(1-z)|(\log Q)^{2k}\Big(1+\frac{1}{|z-1|}\Big)^{k^{2}-2k+1}.$
+Hence, integrating on the contours $\mathcal{O}^{\prime},\mathcal{O}^{\prime\prime}$ and $\gamma$, the first integral in (49) is no more in order than
+$XQ(\log Q)^{k^{2}-2+\epsilon}.$
+Turning to the second integral of (49), we have for
+$s_{1}=1+\frac{s_{1}^{\prime}}{\log Q},\quad s_{2}=1+\frac{s_{2}^{\prime}}{\log Q},\quad z=1+\frac{z^{\prime}}{\log Q},$
+with $|s_{1}^{\prime}|=|s_{2}^{\prime}|=1$ and $|z^{\prime}|=3$, by an expansion of each term into Laurent series,
+$X^{s_{1}+s_{2}-z}Q^{z}\widetilde{\mathcal{W}}_{3}(s_{1},s_{2};z)T_{k}(s_{1},s_{2};z)\\
+=-XQe^{(s_{1}^{\prime}+s_{2}^{\prime}-z^{\prime})\tfrac{\log X}{\log Q}}e^{z^{\prime}}\frac{(s_{1}^{\prime}-z^{\prime})^{k}(s_{2}^{\prime}-z^{\prime})^{k}}{(z^{\prime})^{2}(s_{1}^{\prime})^{k}(s_{2}^{\prime})^{k}(s_{1}^{\prime}+s_{2}^{\prime}-z^{\prime})^{k^{2}}}\,V_{k}(1,1;1)(\log Q)^{k^{2}+2}\\
++O(XQ(\log Q)^{k^{2}+1}).$
+(Used in the above evaluation is the fact that $\zeta(0)=-1/2$, together with Proposition 2.) Substituting this into (49) and making the change of variables $s_{1}\mapsto s_{1}^{\prime},s_{2}\mapsto s_{2}^{\prime},z\mapsto z^{\prime}$ in the integral that remains, we obtain
+$\mathcal{C}_{k}(Q;X)=V_{k}(1,1;1)P_{k}\Big(\frac{\log X}{\log Q}\Big)XQ(\log Q)^{k^{2}-1}+O_{\epsilon}(XQ(\log Q)^{k^{2}-2+\epsilon}).$
+Putting this back in (48), we see that Lemma 3 will be proved if only we can show that $V_{k}(1,1;1)=\widetilde{a}_{k}$. But this is a straightforward (if slightly tedious) matter to check. ∎    Remark 3.
+We have made use of the zero free region for $\zeta(s)$ out of convenience rather than necessity. Indeed, by a somewhat more computationally intensive proof, explicitly expanding the residues we have isolated above, a more complicated asymptotic formula for $\mathcal{MG}_{k}(Q;X)-\mathcal{B}_{k}(Q;X)$, with a power-saving error term, can be obtained.
+6. Bounding the error term $\mathcal{EG}_{k}$
+6.1. A statement of bounds
+In this section we obtain the following bounds for the error term $\mathcal{EG}_{k}$.   Lemma 4.
+For any $\epsilon>0$,
+$\mathcal{EG}_{k}(Q;X)\ll_{\epsilon}X^{1+\epsilon}(X/Q)^{k/2}.$
+In particular, if $X\leq Q^{(k+2)/k-\epsilon}$ then
+$\mathcal{EG}_{k}(Q;X)=o(XQ).$      Lemma 5.
+Assume GRH. For any $\epsilon>0$.
+$\mathcal{EG}_{k}(Q;X)\ll_{\epsilon}X^{2+\epsilon}/Q,$
+In particular, if $X\leq Q^{2-\epsilon}$ then
+$\mathcal{EG}_{k}(Q;X)=o(XQ).$      Remark 4.
+Owing to the support of $\Phi$ and $\Psi$, there plainly exists a constant $\eta$ depending on these functions so that if $X\leq\eta Q$, we have $\mathcal{EG}_{k}(Q;X)=0.$ So in our proofs below we will only be concerned with the case $X\gg Q$.
+6.2. Moments of $L$-functions
+In order to prove these results we require first some estimates for moments of $L$-functions.   Proposition 8.
+For $R,S\geq 1$,
+$\sum_{q\leq R}\sum_{\begin{subarray}{c}\chi\,(\text{mod}\ q)\\
+\chi\neq\chi_{0}\end{subarray}}\int_{0}^{S}|L(1/2+it,\chi)|^{2k}\,dt\ll_{k,\epsilon}(R^{2}S+(RS)^{k/2})(RS)^{\epsilon},$
+for any $\epsilon>0$.    Proof.
+This is an application of the large sieve. Without the average over $t$, the bound would be a special case of a result of Huxley [19, Thm. 3], (see also [20, Thm 7.34]). Since the proof of Proposition 8 is much the same as Huxley’s we only give a sketch of the proof. By using the approximate functional equation, for $\chi$ primitive we may approximate $L(1/2+it,\chi)^{k}$ by Dirichlet polynomials of length roughly $(RS)^{k/2}$. By using the hybrid large sieve [14] of Gallagher (or see [20, Thm. 7.17]), we obtain
+$\sum_{q\leq R}\sum_{\begin{subarray}{c}\chi\,(\text{mod}\ q)\\
+\chi\;\mathrm{prim.}\end{subarray}}\int_{0}^{S}|L(1/2+it,\chi)|^{2k}\,dt\ll_{k,\epsilon}(R^{2}S+(RS)^{k/2})(RS)^{\epsilon},$
+It is then a simple matter to extend the sum to all non-zero characters. See, for example, the proof of Proposition 2.9 of [4]. ∎    Proposition 9.
+Assume GRH. For $S\geq 2$ and all positive integers $q$,
+$\sum_{\begin{subarray}{c}\chi\,(\text{mod}\ q)\\
+\chi\neq\chi_{0}\end{subarray}}\int_{0}^{S}|L(1/2+it,\chi)|^{2k}\,dt\ll_{k,\epsilon}\phi(q)S(\log qS)^{k^{2}+\epsilon}.$      Proof.
+This is [4, Prop. 2.9]. ∎    Remark 5.
+The result there is proven making use of the conditional moment bounds from [26]. Arguing as in the work of Harper [15], the $\epsilon$ in the exponent may be removed. In fact, we will only need the crude bound of $(QS)^{1+\epsilon}$, which follows from the generalized Lindelöf hypothesis.
+6.3. Proofs of the bounds  Proof of Lemma 4.
+By using (18) we see that
+(50)  $\mathcal{EG}_{k}(Q;X)=\sum_{(M,N)=1}\sum_{\begin{subarray}{c}a,r,g\\
+a|g\end{subarray}}\frac{\mu(a)}{\phi(ar)}\sum_{\begin{subarray}{c}\chi\,(\text{mod}\ ar)\\
+\chi\neq\chi_{0}\end{subarray}}\chi(M)\overline{\chi(N)}d_{k}(gM)d_{k}(gN)\mathcal{W}\Big(\frac{gM}{X},\frac{gN}{X};\frac{X}{grQ}\Big),$
+where from the support of the function $\mathcal{W}$, we have that $gM$, and $gN$ are $\ll X$, and that $r\ll|M-N|/Q\ll X/g$. By writing $g=a\lambda$ and using the fact that for any function $\alpha(M,N),$
+$\sum_{(M,N)=1}\chi(M)\overline{\chi(N)}\alpha(M,N)=\sum_{(j,ar)=1}\sum_{\mathfrak{m},\mathfrak{n}\geq 1}\mu(j)\chi(\mathfrak{m})\overline{\chi(\mathfrak{n})}\alpha(j\mathfrak{m},j\mathfrak{n}),$
+where $\chi$ is a character modulo $ar$, we can further expand (50) to
+$\sum_{\mathfrak{m},\mathfrak{n}\geq 1}\mathop{\sum_{a,\lambda,j\ll X}\sum_{r\ll X/Q}}_{(j,ar)=1}\frac{\mu(a)}{\phi(ar)}\chi(\mathfrak{m})\overline{\chi(\mathfrak{n})}\mu(j)d_{k}(a\lambda j\mathfrak{m})d_{k}(a\lambda j\mathfrak{n})\mathcal{W}\Big(\frac{a\lambda j\mathfrak{m}}{X},\frac{a\lambda j\mathfrak{n}}{X};\frac{X}{a\lambda rQ}\Big).$
+By taking a Mellin transform in the first two variables of $\mathcal{W}$, it follows that for $\beta>1$,
+(51)  $\mathcal{EG}_{k}(Q;X)=\mathop{\sum_{a\lambda j\ll X}\sum_{r\ll X/(Qa\lambda)}}_{(j,ar)=1}\frac{\mu(a)\mu(j)}{\phi(ar)}\sum_{\begin{subarray}{c}\chi\,(\text{mod}\ ar)\\
+\chi\neq\chi_{0}\end{subarray}}\frac{1}{(2\pi i)^{2}}\int_{(\beta)}\int_{(\beta)}\frac{X^{s_{1}+s_{2}}}{(a\lambda j)^{s_{1}+s_{2}}}\\
+\times F_{a\lambda j}(s_{1},\chi)F_{a\lambda j}(s_{2},\overline{\chi})\widetilde{\mathcal{W}_{2}}\Big(s_{1},s_{2};\frac{X}{a\lambda rQ}\Big)\,ds_{1}ds_{2},$
+where
+$F_{A}(s,\chi):=\sum_{m\geq 1}d_{k}(Am)\frac{\chi(m)}{m^{s}}=\frac{\prod_{p^{\ell}||A}\sum_{i\geq 0}d_{k}(p^{\ell+i})\chi(p^{i})p^{-is}}{\prod_{p|A}\sum_{i\geq 0}d_{k}(p^{i})\chi(p^{i})p^{-is}}L(s,\chi)^{k}.$
+Since the characters $\chi$ in (51) are not principal, we may shift the contours from the lines $(\beta)$ to the lines $(1/2)$ without encountering any singularities. (Proposition 4, which estimates the function $\widetilde{W}_{2}$, allows us bound the horizontal part of the contour shift.) Since $d_{k}(p^{\ell+i})\leq d_{k}(p^{\ell})d_{k}(p^{i})$, on the line $\Re s=1/2$, we have
+$\Big|\sum_{i\geq 0}d_{k}(p^{\ell+i})\chi(p^{i})p^{-is}\Big|\leq d_{k}(p^{\ell})\sum_{i\geq 0}\frac{d_{k}(p^{i})}{p^{i/2}}=d_{k}(p^{\ell})\frac{1}{(1-1/\sqrt{p})^{k}}.$
+Further
+$\Big|\sum_{i\geq 0}d_{k}(p^{i})\chi(p^{i})p^{-is}\Big|=\Big|1-\frac{\chi(p)}{p^{s}}\Big|^{-k}\geq\frac{1}{(1+1/\sqrt{p})^{k}},$
+and so for $\Re s=1/2$,
+$|F_{A}(s,\chi)|\leq d_{k}(A)\prod_{p|A}\Big(\frac{1+1/\sqrt{p}}{1-1/\sqrt{p}}\Big)^{k}|L(s,\chi)|^{k}\ll_{\epsilon}A^{\epsilon}|L(s,\chi)|^{k},$
+for any $\epsilon>0$. Hence, returning to (51) and using also $\phi(ar)\gg(ar)^{1-\epsilon}$,
+$\mathcal{EG}_{k}(Q;X)\ll_{\epsilon}\mathop{\sum_{a\lambda j\ll X}\sum_{r\ll X/(Qa\lambda)}}_{(j,ar)=1}\frac{X^{1+\epsilon}}{a^{2}\lambda jr}\\
+\times\sum_{\begin{subarray}{c}\chi\,(\text{mod}\ ar)\\
+\chi\neq\chi_{0}\end{subarray}}\int_{-\infty}^{\infty}\int_{-\infty}^{\infty}|L(s_{1},\chi)|^{k}|L(s_{2},\chi)|^{k}\Big|\widetilde{\mathcal{W}}_{2}\Big(s_{1},s_{2};\frac{X}{a\lambda rQ}\Big)\Big|\,dt_{1}dt_{2},$
+where $s_{1}=1/2+it_{1}$, $s_{2}=1/2+it_{2}$ above. Writing $ar=h$, and estimating the sum over the free variable $j$, we may simplify our bound to
+(52)  ${\mathcal{E}G}_{k}(Q;X)\ll\sum_{h\lambda\ll X/Q}\frac{X^{1+\epsilon}}{h\lambda}\sum_{\begin{subarray}{c}\chi\,(\text{mod}\ h)\\
+\chi\neq{\chi_{0}}\end{subarray}}\int_{-\infty}^{\infty}\int_{-\infty}^{\infty}|L(s_{1},\chi)|^{k}|L(s_{2},\chi)|^{k}\Big|\widetilde{\mathcal{W}}_{2}\Big(s_{1},s_{2};\frac{X}{h\lambda Q}\Big)\Big|\,dt_{1}dt_{2}.$
+We bound this quantity by breaking $h,\lambda$ and $t_{1},t_{2}$ into dyadic intervals, making use of Proposition 4 to bound $\widetilde{\mathcal{W}}_{2}$ and Proposition 8 to bound moments of $L$-functions.
+Define $E(S):=\{t:S\leq t\leq 2S\}$ for $S>1$ and $E(S)=[-1,1]$ for $S=1$. We have for $S_{1},S_{2}\geq 1$ with $S_{2}\geq S_{1}$, and for $H$ and $L$ with $HL\ll X/Q$,
+(53)  $\sum_{\begin{subarray}{c}H\leq h\leq 2H\\
+L\leq\lambda\leq 2L\end{subarray}}\frac{1}{\lambda h}\sum_{\begin{subarray}{c}\chi\,(\text{mod}\ h)\\
+\chi\neq\chi_{0}\end{subarray}}\int_{E(S_{2})}\int_{E(S_{1})}\big(|L(s_{1},\chi)|^{2k}+|L(s_{2},\chi)|^{2k}\big)\Big|\widetilde{\mathcal{W}}_{2}\Big(s_{1},s_{2};\frac{X}{h\lambda Q}\Big)\Big|\,dt_{1}dt_{2}\\
+\ll_{p,\epsilon}\frac{1}{LH}(H^{2}S_{2}+(HS_{2})^{k/2})(HS_{2})^{\epsilon}S_{1}\frac{(X/HLQ)^{p-1}}{S_{2}^{p}}.$
+We make use of this bound with $p=1$ for $S_{2}\leq X/HLQ$ and $p=k/2+2$ otherwise. We return to (52). From the symmetry between $s_{1}$ and $s_{2}$, and since $|L(s_{1},\chi)L(s_{2},\chi)|^{k}\ll|L(s_{1},\chi)|^{2k}+|L(s_{2},\chi)|^{2k}$,
+$\mathcal{EG}_{k}(Q;X)\ll_{\epsilon}X^{1+\epsilon}\mathop{\sum\,^{d}}_{\begin{subarray}{c}H,L\\
+HL\ll X/Q\end{subarray}}\frac{1}{LH}\bigg(\mathop{\sum\,^{d}}_{\begin{subarray}{c}S_{1}\leq S_{2}\\
+S_{2}\leq X/HLQ\end{subarray}}(H^{2}S_{2}+(HS_{2})^{k/2})(HS_{2})^{\epsilon}S_{1}\frac{1}{S_{2}}\\
++\mathop{\sum\,^{d}}_{\begin{subarray}{c}S_{1}\leq S_{2}\\
+S_{2}>X/HLQ\end{subarray}}(H^{2}S_{2}+(HS_{2})^{k/2})(HS_{2})^{\epsilon}S_{1}\frac{1}{S_{2}^{k/2+2}}\Big(\frac{X}{HLQ}\Big)^{k/2+1}\bigg),$
+where $\mathop{\sum\,^{d}}$ indicates a dyadic sum over powers of $2$. By estimating these sums we obtain
+$\mathcal{EG}_{k}(Q;X)\ll_{\epsilon}X^{1+\epsilon}(X/Q)+X^{1+\epsilon}(X/Q)^{k/2+\epsilon}.$
+This is $O_{\epsilon}(X^{1+\epsilon}(X/Q)^{k/2})$, establishing the claim. ∎    Proof of Lemma 5.
+We proceed almost as above, but instead of making use of the large sieve bound in Proposition 8 we use the GRH bound of Proposition 9. Applying this to the dyadic intervals in (53), we obtain for the upper bound in the second line of that inequality,
+$\ll_{p,\epsilon}\frac{1}{LH}H^{2}S_{2}(HS_{2})^{\epsilon}S_{1}\frac{(X/HLQ)^{p-1}}{S_{2}^{p}}.$
+Using this in (52), and evaluating the dyadic sum as before, we see
+$\mathcal{EG}_{k}(Q;X)\ll_{\epsilon}X^{1+\epsilon}(X/Q),$
+as claimed. ∎
+7. An asymptotic formula for $\Delta_{k}$
+We summarize what we have shown. If $X^{\delta}\leq X\leq Q/\log\log Q)$, we have found an asymptotic formula for $\Delta_{k}(Q;X)$ in Lemma 2, namely
+$\Delta_{k}(Q;X)\sim\widetilde{a}_{k}\frac{c^{k^{2}-1}}{(k^{2}-1)!}QX(\log Q)^{k^{2}-1},$
+where $c:=\log X/\log Q$.
+On the other hand, if $Q/\log\log Q\leq X\leq Q^{\tfrac{k+2}{k}-\delta}$, from Lemmas 1, 3, and 4,
+$\displaystyle\Delta_{k}(Q;X)=$ $\displaystyle\mathcal{D}_{k}(Q;X)-\mathcal{B}_{k}(Q;X)+\mathcal{MG}_{k}+\mathcal{EG}_{k}$
+$\displaystyle=$ $\displaystyle\widetilde{a}_{k}\Big(\frac{c^{k^{2}-1}}{(k^{2}-1)!}+P_{k}(c)\Big)QX(\log Q)^{k^{2}-1}+O_{\epsilon}(XQ(\log Q)^{k^{2}-2+\epsilon}),$
+where recall $P_{k}$ is defined by (32). Likewise from Lemmas 1, 3, and 5, on GRH this is true for $Q/\log\log Q\leq X\leq Q^{2-\delta}$.
+Thus Theorems 1 and 2 will be established if only we demonstrate that
+(54)  $\gamma_{k}(c)=c^{k^{2}-1}/(k^{2}-1)!,\quad\mathrm{for}\quad c\in(0,1],$
+and
+(55)  $\gamma_{k}(c)=c^{k^{2}-1}/(k^{2}-1)!+P_{k}(c),\quad\mathrm{for}\quad c\in[1,2).$
+The relation (54) is established in section 4.4.3 of [21], and in the next section we prove (55).
+8. A comparison with $\gamma_{k}$ and remarks on $P_{k}$
+8.1. A RMT computation
+Our purpose is to demonstrate the identity (55).   Lemma 6.
+For $c\in[1,2)$,
+$\gamma_{k}(c)=\frac{c^{k^{2}-1}}{(k^{2}-1)!}+P_{k}(c),$
+where $P_{k}(c)$ is the polynomial given by (32).
+It will be convenient for us to deal with $P_{k}$ as a multiple residue, rather than a more traditionally written polynomial (though we do record a more traditional expression for it in the next subsection).
+We note that (32) may be rewritten as
+(56)  $P_{k}(c)=-\mathop{\mathrm{Res}}_{z^{\prime}=0}\mathop{\mathrm{Res}}_{\begin{subarray}{c}s_{1}=0\\
+s_{2}=0\end{subarray}}e^{cz^{\prime}}e^{s_{1}+s_{2}-z^{\prime}}\frac{(s_{1}-z^{\prime})^{k}(s_{2}-z^{\prime})^{k}}{(z^{\prime})^{k^{2}}s_{1}^{k}s_{2}^{k}(s_{1}+s_{2}-z)^{2}}.$
+We outline a proof of this identity, leaving details to the reader. Begin by writing (32) as a multiple contour integral, with the contour in the $z$ variable containing in its interior the sumset of the contours over $s_{1}$ and $s_{2}$. It is now possible to swap the order of integration, and make a change of variable $z^{\prime}=s_{1}+s_{2}-z$, and then swap the order of integration again. The right side of (56) is the resulting residue. This change of variables will prove useful for us later.
+Though the piecewise polynomial $\gamma_{k}(c)$ is succinctly expressed by the integral (6), in proving Lemma 6 it will be useful to return to $\gamma_{k}$’s origins in random matrix theory over the unitary group. As usual, we let $U(N)$ be the $N\times N$ group of unitary matrices, endowed with Haar probability measure $dg$.
+By expanding characteristic polynomials, it is apparent that the integral
+$\mathcal{I}:=\int_{U(N)}\det(1-xg)^{k}\det(1-g^{-1})\,dg$
+is a polynomial of degree $kN$; that is
+$\mathcal{I}=\sum_{m=0}^{kN}I_{k}(m;N)x^{m},$
+with coefficients $I_{k}(m;N)$ defined by this relation. In [21], it is shown (Theorem 1.5) that as $N\rightarrow\infty$,
+(57)  $I_{k}(m;N)=\gamma_{k}(m/N)N^{k^{2}-1}+O(N^{k^{2}-2}),$
+the estimate uniform in $m$.
+We will prove Lemma 6 by finding a formula for $I_{k}(m;N)$ and taking the limit $N\rightarrow\infty$. A formula of [5] is the starting point.   Theorem 3 (Conrey-Farmer-Keating-Rubinstein-Snaith).
+For $A$ and $B$ finite collections of complex numbers,
+(58)  $\int_{U(N)}\prod_{\alpha\in A}\det(1-\alpha g)\prod_{\beta\in B}\det(1-\beta g^{-1})\,dg=\sum_{\begin{subarray}{c}S\subseteq A\\
+T\subseteq B\\
+|S|=|T|\end{subarray}}\prod_{\alpha\in S}\alpha^{N}\prod_{\beta\in T}\beta^{N}Z(\overline{S}+T^{-}\,,\,\overline{T}+S^{-}),$
+where $\overline{S}:=A\setminus S$, $\overline{T}:=B\setminus T$, $S^{-}:=\{-\alpha:\,\alpha\in S\}$, $T^{-}:=\{-\beta:\,\beta\in T\}$, and for any finite collections of complex numbers $A$ and $B$,
+$Z(A,B):=\prod_{\begin{subarray}{c}\alpha\in A\\
+\beta\in B\end{subarray}}\frac{1}{1-\alpha\beta}.$      Remark 6.
+Following the convention of this area, we use the notation $\overline{S}+T^{-}$ to mean appending the list $\overline{S}$ to the list $T^{-}$. So $\{1,4,4\}+\{2,4,5\}=\{1,2,4,4,4,5\}$.    Remark 7.
+The singularities that might at first appear to occur on the right hand side of (58) are known to be removable. Terms in this sum that grow arbitrarily large for certain choices of $A$ and $B$ cancel out with other terms for such $A,B$. (Indeed, this is evident from the left hand side.)    Remark 8.
+The method of proof we take closely resembles that of section 4.2 of [21], though our approach differs somewhat in its specifics, since our goal is to match up with the residue defining $P_{k}$.    Proof of Lemma 6.
+Our proof proceeds in two steps.
+Step 1: By making use of Theorem 3, we will represent $I_{k}(m;N)$ as a residue: for $N<m<2N$,
+(59)  $I_{k}(m;N)=-\mathop{\mathrm{Res}}_{\zeta=1}\zeta^{-(m+1)}f_{N}(\zeta),$
+with
+(60)  $f_{N}(\zeta):=\frac{1}{(1-\zeta)^{k^{2}}}-\frac{1}{(2\pi i)^{2}}\int_{|s_{1}|=1/10}\int_{|s_{2}|=1/10}\frac{\zeta^{N+1}e^{(N+1)(s_{1}+s_{2})}}{(1-\zeta)^{k^{2}}}\Big(\frac{1-\zeta e^{s_{2}}}{1-e^{-s_{1}}}\Big)^{k}\\
+\times\Big(\frac{1-\zeta e^{s_{1}}}{1-e^{-s_{2}}}\Big)^{k}\frac{ds_{1}ds_{2}}{(1-\zeta e^{s_{1}+s_{2}})^{2}}.$
+Step 2: By analyzing this residue in the limit $m,N\rightarrow\infty$ with $m/N\rightarrow c\in[1,2)$, and using
+(61)  $\gamma_{k}(c)=\lim\frac{1}{N^{k^{2}-1}}I_{k}(m;N),$
+which clearly follows from (57), we are able to verify Lemma 6.
+We turn to Step 1. We introduce the polynomial
+$\displaystyle\mathcal{I}^{(\epsilon,\delta)}$ $\displaystyle:=\int_{U(N)}\prod_{i=1}^{k}\det(1-xe^{\epsilon_{i}}g)\prod_{j=1}^{k}\det(1-e^{\delta_{i}}g^{-1})\,dg$
+$\displaystyle=\sum_{m=0}^{kN}I_{k}^{(\epsilon,\delta)}(m;N)x^{m},$
+with the coefficients $I_{k}^{(\epsilon,\delta)}(m;N)$ defined by this relation. Note that for fixed $m$ and $N$,
+(62)  $\lim_{\epsilon,\delta\rightarrow 0}I_{k}^{(\epsilon,\delta)}(m;N)=I_{k}(m;N).$
+By applying Theorem 3, for $\epsilon_{i}$ and $\delta_{j}$ all distinct (distinct so that we need not worry about the analysis of any removable singularities in the right-hand side of (58)) we have
+(63)  $\mathcal{I}^{(\epsilon,\delta)}=A_{1}^{(\epsilon,\delta)}(x)+A_{2}^{(\epsilon,\delta)}(x)+O_{\epsilon,\delta}(x^{2N}),$
+for sufficiently small $x$, where
+$A_{1}^{(\epsilon,\delta)}(x):=\prod_{i,j=1}^{k}\frac{1}{1-xe^{\epsilon_{i}+\delta_{j}}},$
+which corresponds to the term $S=T=\emptyset$ in the summation on the right hand side of (58), and
+$\displaystyle A_{2}^{(\epsilon,\delta)}(x):=$ $\displaystyle\sum_{\mu,\nu=1}^{k}x^{N}e^{N(\epsilon_{\mu}+\delta_{\nu})}\Big(\prod_{\begin{subarray}{c}i\neq\mu\\
+j\neq\nu\end{subarray}}\frac{1}{1-xe^{\epsilon_{i}+\delta_{j}}}\Big)\Big(\prod_{i\neq\mu}\frac{1}{1-e^{-\epsilon_{\mu}+\epsilon_{i}}}\Big)$
+$\displaystyle\hskip 170.71652pt\times\Big(\prod_{j\neq\nu}\frac{1}{1-e^{-\delta_{\nu}+\delta_{j}}}\Big)\Big(\frac{1}{1-x^{-1}e^{-\epsilon_{\mu}-\delta_{\nu}}}\Big)$
+$\displaystyle=$ $\displaystyle-\sum_{\mu,\nu=1}^{k}x^{N+1}e^{(N+1)(\epsilon_{\mu}+\delta_{\nu})}\Big(\prod_{i,j}\frac{1}{1-xe^{\epsilon_{i}+\delta_{j}}}\Big)\Big(\prod_{i\neq\mu}\frac{1-xe^{\epsilon_{i}+\delta_{\nu}}}{1-e^{-\epsilon_{\mu}+\epsilon_{i}}}\Big)$
+$\displaystyle\hskip 170.71652pt\times\Big(\prod_{j\neq\nu}\frac{1-xx^{\delta_{j}+\epsilon_{\mu}}}{1-e^{-\delta_{\nu}+\delta_{j}}}\Big)\Big(\frac{1}{1-xe^{\epsilon_{\mu}+\delta_{\nu}}}\Big)^{2}$
+which corresponds to the terms for which $|S|=|T|=1$ in the summation of (58); these terms arise from $S=\{\epsilon_{\mu}\}$ and $T=\{\delta_{\nu}\}$ for $1\leq\mu,\nu\leq k$. The error term $O_{\epsilon,\delta}(x^{2N})$ in (63) is $x^{2N}g_{\epsilon,\delta}(x)$, where $g_{\epsilon,\delta}(x)$ is an analytic function in $x$ around the origin, arising because all remaining terms in the summation in (58) have $|S|\geq 2$ and this produces for $j\geq 2N$ a summand with $x^{j}$ multiplied by a rational function analytic around $x=0$.
+We note that $A_{2}$ has a further simplification. For $\epsilon_{i}$ and $\delta_{j}$ always distinct and $|\epsilon_{i}|,|\delta_{j}|\leq 1/10$ for all $i,j$, the reader should check that we have by a computation of residues
+(64)  $A_{2}^{(\epsilon,\delta)}(x)=-\frac{1}{(2\pi i)^{2}}\int_{|s_{1}|=1/10}\int_{|s_{2}|=1/10}\frac{x^{N+1}e^{(N+1)(s_{1}+s_{2})}}{\prod_{i,j}(1-xe^{\epsilon_{i}+\delta_{j}})}\Big(\prod_{i}\frac{1-xe^{\epsilon_{i}+s_{2}}}{1-e^{\epsilon_{i}-s_{1}}}\Big)\\
+\times\Big(\prod_{j}\frac{1-xe^{\delta_{j}+s_{1}}}{1-e^{\delta_{j}-s_{2}}}\Big)\frac{1}{(1-xe^{s_{1}+s_{2}})^{2}}\,ds_{1}ds_{2},$
+so long as $|x|$ is sufficiently small that the final term $(1-xe^{s_{1}+s_{2}})^{-2}$ contributes no residue ($|x|<e^{-2/10}$ suffices). (Thus the poles inside this contour are exactly those at $s_{1}=\epsilon_{1},...,\epsilon_{k}$ and $s_{2}=\delta_{1},...,\delta_{k}$. Taking contours of radius, say, $1/10$ ensures that e.g. $\epsilon_{1}+2\pi i$ is not also a pole.)
+From (63) then for $m\leq 2N$,
+$I_{k}^{(\epsilon,\delta)}(m;N)=\frac{1}{2\pi i}\int_{|\zeta|=R}\zeta^{-(m+1)}\big(A_{1}^{(\epsilon,\delta)}(\zeta)+A_{2}^{(\epsilon,\delta)}(\zeta)\big)\,d\zeta,$
+with $R$ a parameter chosen sufficiently small (i.e. $R<e^{-2/10}$). Taking a limit as $\epsilon,\delta\rightarrow 0$ along paths such that all $\epsilon_{i},\delta_{j}$ remain distinct, we see from (62) and uniform convergence (both on the contour $|\zeta|=R$ and in the integral representation (64) for $A_{2}^{(\epsilon,\delta)}$) that
+(65)  $I_{k}(m;N)=\frac{1}{2\pi i}\int_{|\zeta|=R}\zeta^{-(m+1)}f_{N}(\zeta)\,d\zeta,$
+for $m<2N$, where $f_{N}(\zeta)$ is defined by (60).
+By inspection, one sees that $f_{N}(\zeta)$ is meromorphic with a singularity only at $\zeta=1$, and for $\zeta$ of large moduli $|f_{N}(\zeta)|=O(|\zeta|^{N}).$ Hence for $N<m<2N$ and $R>1$,
+$\displaystyle I_{k}(m;N)$ $\displaystyle=\frac{1}{2\pi i}\int_{|\zeta|=R}\zeta^{-(m+1)}f_{N}(\zeta)\,d\zeta-\mathop{\mathrm{Res}}_{\zeta=1}\zeta^{-(m+1)}f_{N}(\zeta)$
+$\displaystyle=-\mathop{\mathrm{Res}}_{\zeta=1}\zeta^{-(m+1)}f_{N}(\zeta),$
+with the second line following by letting $R\rightarrow\infty$. This proves the claim of Step 1.
+We turn to Step 2. We let the residue just obtained in Step 1 be the result of a contour integral; making the change of variable $z=1-\zeta$, we have for $N<m<2M$,
+(66)  $I_{k}(m;N)=\frac{1}{2\pi i}\int_{|z|=r}(1-z)^{-(m+1)}f_{N}(1-z)\,dz,$
+for any $r<1$.
+Note that the integrand in the definition (60) of $f_{N}(\zeta)$ is analytic in $s_{1}$ for $s_{1}\neq 0$ in the disc $|s_{1}|<1/10$, and likewise for $s_{2}$. We can therefore replace the contours $|s_{1}|=1/10$, $s_{2}|=1/10$ by $|s_{1}|=\rho$, $|s_{2}|=\rho$ for any $\rho<1/10$. We set $r=1/N$ in (66) and take the contours $|s_{1}|=1/N$, $|s_{2}|=1/N$ in the representation (60) of $f_{N}$. By making the re-scaling change of variables $z^{\prime}=Nz$, $s_{1}^{\prime}=Ns_{1}$, $s_{2}^{\prime}=Ns_{2}$, we see that
+$\displaystyle I_{k}(m;N)=$ $\displaystyle\frac{N^{k^{2}-1}}{2\pi i}\int_{|z^{\prime}|=1}\frac{1}{\Big(1-\frac{z^{\prime}}{N}\Big)^{(m+1)}}\Bigg[\frac{1}{(z^{\prime})^{k^{2}}}-\frac{1}{2\pi i}\int_{|s_{1}^{\prime}|=1}\int_{|s_{2}^{\prime}|=1}\frac{\Big(1-\frac{z^{\prime}}{N}\Big)^{(N+1)}e^{(1+1/N)(s_{1}+s_{2})}}{(z^{\prime})^{k^{2}}}$
+$\displaystyle\quad\times\Big(\frac{s_{1}^{\prime}-z^{\prime}}{s_{2}^{\prime}}+O(1/N)\Big)^{k}\Big(\frac{s_{2}^{\prime}-z^{\prime}}{s_{1}^{\prime}}+O(1/N)\Big)^{k}\frac{ds_{1}^{\prime}ds_{2}^{\prime}}{(s_{1}^{\prime}+s_{2}^{\prime}-z^{\prime}+O(1/N))^{2}}\Bigg]\,dz^{\prime}.$
+If $m,N\rightarrow\infty$ in such a way that $m/N\rightarrow c$, then by uniform convergence,
+(67)  $\lim\frac{I_{k}(m;N)}{N^{k^{2}-1}}=\frac{1}{2\pi i}\int_{|z^{\prime}|=1}e^{cz^{\prime}}\Bigg[\frac{1}{(z^{\prime})^{k^{2}}}\,-\,\frac{1}{(2\pi i)^{2}}\int_{|s_{1}^{\prime}|=1}\int_{|s_{2}^{\prime}|=1}\frac{e^{s_{1}^{\prime}+s_{2}^{\prime}-z^{\prime}}}{(z^{\prime})^{k^{2}}}\\
+\times\frac{(s_{1}^{\prime}-z^{\prime})^{k}(s_{2}^{\prime}-z^{\prime})^{k}}{(s_{1}^{\prime})^{k}(s_{2}^{\prime})^{k}(s_{1}^{\prime}+s_{2}^{\prime}-z)^{2}}\,ds_{1}^{\prime}ds_{2}^{\prime}\Bigg]\,dz^{\prime}.$
+Yet from (61) the left hand side of (67) is $\gamma_{k}(c)$, while on the right hand side we note
+$\frac{1}{2\pi i}\int_{|z^{\prime}|=1}\frac{e^{cz^{\prime}}}{(z^{\prime})^{k^{2}}}\,dz^{\prime}=\frac{c^{k^{2}-1}}{(k^{2}-1)!}.$
+Using (56) to extract $P_{k}(c)$ from what remains, we have verified the lemma. ∎
+8.2. An expansions of $P_{k}$
+Though it is was not necessary for our purposes, we record an expansion of the polynomial $P_{k}(c)$ in a more traditional form that may be of interest.   Proposition 10.
+With $\binom{m}{i_{1},i_{2},i_{3}}$ denoting the multinomial coefficient, we have
+$P_{k}(c)=\frac{(-1)^{k}}{(k^{2}-1)!}\sum_{\begin{subarray}{c}a,b\geq 0\\
+\alpha,\beta\geq 0\end{subarray}}(-1)^{a+b+\alpha+\beta}c^{a+b}(1-c)^{k^{2}-1-a-b}\binom{k^{2}-1}{a,b,k^{2}-1-a-b}\\
+\times\binom{k^{2}-1+\alpha+\beta}{\alpha,\beta,k^{2}-1}\binom{k}{a+\alpha+1}\binom{k}{b+\beta+1}.$
+The computation follows (with some book-keeping) by writing
+$P_{k}(c)=\mathop{\mathrm{Res}}_{z=0}\frac{(-1)^{k^{2}}}{z^{k^{2}}}e^{(1-c)z}\mathop{\mathrm{Res}}_{\begin{subarray}{c}s_{1}=0\\
+s_{2}=0\end{subarray}}e^{cs_{1}}e^{cs_{2}}\Big(1-\frac{z}{s_{1}}\Big)^{k}\Big(1-\frac{z}{s_{2}}\Big)^{k}\Big(1-\frac{s_{1}+s_{2}}{z}\Big)^{-k^{2}},$
+and, in order to compute residues, expanding each of $(1-z/s_{1})^{k}$, $(1-z/s_{2})^{k}$, and $(1-(s_{1}+s_{2})/z)^{-k^{2}}$ into powers of $z/s_{1}$, $z/s_{2}$ and $(s_{1}+s_{2})/z$ respectively.
+References
+[1]  G. E. Andrews, R. Askey, and R. Roy. Special Functions. Cambridge University Press. 1999.
+[2]  V. Blomer. The average value of divisor sums in arithmetic progressions. Q. J. Math., 59(3): 275 – 286, 2008.
+[3]  R. de la Bretèche and D. Fiorilli. Major arcs and moments of arithmetical sequences. Preprint, arXiv:1611.08312, 2016.
+[4]  V. Chandee and X. Li. The eighth moment of Dirichlet L-functions, Adv. Math., 259: 339 – 375, 2014.
+[5]  J. B. Conrey, D. W. Farmer, J. P. Keating, M. O. Rubinstein,N. C. Snaith. Autocorrelation of Random Matrix Polynomials. Comm. Math. Phys., 237: 365 – 395, 2003.
+[6] J. B. Conrey and S. M. Gonek. High moments of the Riemann zeta-function. Duke Math. J., 107(3): 577– 604, 2001.
+[7]  J. B. Conrey, H. Iwaniec, and K. Soundararajan. The sixth power moment of Dirichlet L-functions. Geom. Funct. Anal., 22(5): 1257–1288, 2012.
+[8]  J. B. Conrey, J. P. Keating. Moments of zeta and correlations of divisor-sums: I. Phil. Trans. R. Soc. A 373 (2015).
+[9]  J. B. Conrey, J. P. Keating. Moments of zeta and correlations of divisor-sums: II. In Advances in the Theory of Numbers – Proceedings of the Thirteenth Conference of the Canadian Number Theory Association, Fields Institute Communications (Editors: A. Alaca, S. Alaca & K.S. Williams), 75 – 85, 2015.
+[10]  J. B. Conrey, J. P. Keating. Moments of zeta and correlations of divisor-sums: III. Indagationes Mathematicae, 26(5): 736 – 747 (2015).
+[11]  J. B. Conrey, J. P. Keating. Moments of zeta and correlations of divisor-sums: IV. Research in Number Theory, 2(24): (2016).
+[12]  E. Fouvry, S. Ganguly, E. Kowalski, and P. Michel. Gaussian distribution for the divisor function and Hecke eigenvalues in arithmetic progressions. Comment. Math. Helv., 89(4): 979 – 1014, 2014.
+[13]  J. B. Friedlander and H. Iwaniec. Incomplete Kloosterman sums and a divisor problem. Ann. of Math., 121(2): 319–350, 1985. With an appendix by Bryan J. Birch and Enrico Bombieri.
+[14]  P. X. Gallagher. A large sieve density estimate near $\sigma=1$. Invent. math. 11: 329-339, 1970.
+[15]  A. J. Harper. Sharp conditional bounds for moments of the Riemann zeta function. Preprint, arXiv:1305.4618, 2013.
+[16]  A. J. Harper, and K. Soundararajan. Lower bounds for the variance of sequences in arithmetic progressions: primes and divisor functions. Q.J. Math. 68: 97–123 (2017).
+[17]  D. R. Heath-Brown. The divisor function $d_{3}(n)$ in arithmetic progressions. Acta Arith., 47(1):29 – 56, 1986.
+[18]  C. Hooley. An asymptotic formula in the theory of numbers. Proc. London Math. Soc. 7: 396 – 413, 1957.
+[19]  M. N. Huxley. The large sieve inequality for algebraic number fields. II. Means of moments of Hecke zeta-functions. Proc. London Math. Soc. (3) 21: 108 – 128, 1970.
+[20]  H. Iwaniec and E. Kowalski. Analytic number theory. American Mathematical Society. 2004.
+[21]  J. Keating, B. Rodgers, E. Roditty-Gershon, and Z. Rudnick. Sums of divisor functions in $F_{q}[t]$ and matrix integrals. Math. Z., to appear, 2015.
+[22]  Y.-K. Lau and L. Zhao. On a variance of Hecke eigenvalues in arithmetic progressions. J. Number Theory, 132(5): 869–887, 2012.
+[23]  S. Lester. On the variance of sums of divisor functions in short intervals. Proc. Amer. Math. Soc. 144 (12): 5015–5027 (2016).
+[24]  Y. Motohashi. On the distribution of the divisor function in arithmetic progressions. Acta Arith., 22: 175–199, 1973.
+[25]  H. Montgomery and R.C. Vaughan. Multiplicative number theory I: Classical theory. Cambridge University Press. 2006.
+[26]  K. Soundararajan. Moments of the Riemann zeta function. Ann. of Math. (2), 170(2): 981 – 993, 2009.
+[27]  E. C. Titchmarsh. The Theory of the Riemann Zeta-Function, second edition. Oxford University Press. 1985.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

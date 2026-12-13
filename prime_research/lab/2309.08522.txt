@@ -1,0 +1,1396 @@
+Primes in arithmetic progressions to large moduli, and Goldbach beyond the square-root barrier              Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+1.1 Primes in arithmetic progressions to large moduli
+1.2 Exceptional eigenvalues
+2 Outline of the proof
+3 Level of distribution for primes
+4 Preliminary dispersion method lemmas
+5 Well-factorable disperson estimates
+6 Factorization of well-factorable support
+6.1 Level of distribution with linear sieve weights
+7 Bounds for twin primes and Goldbach representations
+7.1 Sieve-theoretic bounds
+7.2 Deduction of Theorem
+7.3 Deduction of Theorem
+8 Spectral large sieve
+9 Exceptional spectrum
+9.1 The Case of Fixed Level
+9.2 Results on Average
+9.3 Factorization of Fourier coefficients
+10 Sums of Kloosterman sums
+A Optimality of Theorems  and
+A.1 Verifying the maps $M$ and $M^{*}$
+A.2 Region where the optimal bound holds
+References      License: arXiv.org perpetual non-exclusive license   arXiv:2309.08522v1 [math.NT] 30 Aug 2023
+Primes in arithmetic progressions to large moduli, and Goldbach beyond the square-root barrier    Jared Duker Lichtman, and appendix with Sary Drappeau  Address: I2M, Université d’Aix-Marseille, CNRS, Case 907, Campus de Luminy, 13288 Marseille Cedex 9, France  Email address: sary-aurelien.drappeau@univ-amu.fr  Address: Mathematical Institute, University of Oxford, Oxford, OX2 6GG, UK  Email address: jared.d.lichtman@gmail.com  Abstract.
+We show the primes have level of distribution $66/107\approx 0.617$ using triply well-factorable weights. This gives the highest level of distribution for primes in any setting, improving on the prior record level $3/5=0.60$ of Maynard. We also extend this level to $5/8=0.625$, assuming Selberg’s eigenvalue conjecture. As applications of the method, we obtain new upper bounds for twin primes and for Goldbach representations of even numbers $a$. For the Goldbach problem, this is the first use of a level of distribution beyond the ‘square-root barrier’, and leads to the greatest improvement on the problem since Bombieri–Davenport from 1966. Our proof optimizes the Deshouillers–Iwaniec spectral large sieve estimates, both in the exceptional spectrum and uniformity in the residue $a$, refining Drappeau–Pratt–Radziwiłł and Assing–Blomer–Li.  2010 Mathematics Subject ClassificationPrimary 11N35, 11N36; Secondary 11N05  Contents
+1 Introduction
+1.1 Primes in arithmetic progressions to large moduli
+1.2 Exceptional eigenvalues
+2 Outline of the proof
+3 Level of distribution for primes
+4 Preliminary dispersion method lemmas
+5 Well-factorable disperson estimates
+6 Factorization of well-factorable support
+6.1 Level of distribution with linear sieve weights
+7 Bounds for twin primes and Goldbach representations
+7.1 Sieve-theoretic bounds
+7.2 Deduction of Theorem
+7.3 Deduction of Theorem
+8 Spectral large sieve
+9 Exceptional spectrum
+9.1 The Case of Fixed Level
+9.2 Results on Average
+9.3 Factorization of Fourier coefficients
+10 Sums of Kloosterman sums
+A Optimality of Theorems  and
+A.1 Verifying the maps $M$ and $M^{*}$
+A.2 Region where the optimal bound holds
+References
+1. Introduction
+Denote by $\pi_{2}(x)$ the number of twin primes $p$, $p+2$ up to $x$. The twin prime conjecture asserts that $\pi_{2}(x)$ diverges as $x\to\infty$. Also denote by ${\rm G}(a)$ the number of representations of an even integer $a$ as a sum of two primes $a=p_{1}+p_{2}$. The Goldbach conjecture asserts that $G(a){\,\geqslant}1$ for every even $a{\,\geqslant}4$. These celebrated conjectures were made quantitatively precise by Hardy and Littlewood [21] in 1923, who proposed asymptotic formulae,
+(1.1)  $\displaystyle\pi_{2}(x)\ \sim\ \Pi_{2}(x)\qquad\text{and}\qquad{\rm G}(a)\ \sim\ \Pi_{a}(a),$
+where
+$\displaystyle\Pi_{a}(x):=\frac{2\mathfrak{S}_{a}\,x}{(\log x)^{2}}\qquad\text{and}\qquad\mathfrak{S}_{a}:=\prod_{2<p}\frac{1-2/p}{(1-1/p)^{2}}\,\prod_{2<p\mid a}\frac{1-1/p}{1-2/p}.$
+We prove upper bounds for twin primes and Goldbach representations that are within factors 3.23 and 3.40, respectively, of the predicted Hardy–Littlewood asympototics.   Theorem 1.1.
+For $x\in{\mathbb{R}}$ sufficiently large, we have $\pi_{2}(x)\,\lesssim\,3.2290\,\Pi_{2}(x)$.    Theorem 1.2.
+For any even integer $a\in{\mathbb{N}}$ sufficiently large, we have ${\rm G}(a)\,\lesssim\,3.3907\,\Pi_{a}(a)$.
+See the table below for a chronology of the known upper bounds on $\pi_{2}(x)$ and ${\rm G}(a)$.
+Theorems 1.1 and 1.2 are obtained using refined linear sieve estimates of the author in [25]. To apply such sieve estimates, one must control the remainder terms using equidistribution estimates for primes in arithmetic progressions. Our main proof ingredient is an improved level of distribution for primes, given in Theorem 1.7 below. In particular, Theorem 1.2 uses for the first time a level of distribution beyond the ‘square-root barrier’ for the Goldbach problem.
+Year Author(s) Twin primes Goldbach
+$\pi_{2}(x)/\Pi_{2}(x)\,\lesssim$ ${\rm G}(a)/\Pi_{a}(a)\,\lesssim$
+1947 Selberg [32] 8 8
+1964 Pan [20] 6 6
+1966 Bombieri–Davenport [3] 4 4
+1978 Chen [8] 3.9171 3.9171
+1983 Fouvry–Iwaniec [15] $3.7777\cdots=34/9$ —
+1984 Fouvry [14] $3.7647\cdots=64/17$ —
+1986 Bombieri–Friedlander–Iwaniec [4] 3.5 —
+1986 Fouvry–Grupp [16] 3.454 —
+1990 Wu [35] 3.418 —
+2003 Cai–Lu [6] 3.406 —
+2004 Wu [36] 3.3996 3.9104
+2022 Lichtman [25] 3.2996 —
+In particular, our new bound for ${\rm G}(a)$ gives a $13.25\%$ refinement of the prior record of Wu [36] from 2004 (Wu in turn had refined Chen [8] by $0.17\%$). This gives the greatest refinement on the problem since Bombieri–Davenport [3] from 1966.
+1.1. Primes in arithmetic progressions to large moduli
+All bounds for $G(a)$ prior to Theorem 1.1 used the classical Bombieri–Vinogradov theorem from 1965. As usual, we denote by $\pi(x)$ the number of primes up to $x$, and $\pi(x;q,a)$ the number of primes up to $x$ congruent to $a\ (\mathrm{mod}\ q)$. The Bombieri–Vinogradov theorem states that for every $\epsilon,A>0$,
+(1.2)  $\displaystyle\sum_{q{\,\leqslant}x^{\vartheta}}\sup_{(a,q)=1}\Big|\pi(x;q,a)-\frac{\pi(x)}{{\varphi}(q)}\Big|\ \ll_{A}\ \frac{x}{(\log x)^{A}},$
+with exponent $\vartheta<\frac{1}{2}$, which is often called the ‘level of distribution’ for primes. The estimate (1.2) may be viewed as an assertion of the Generalized Riemann Hypothesis on average over moduli up to $x^{\vartheta}$. It remains an important open problem to extend the range in (1.2) to $\vartheta=\frac{1}{2}+\delta$ for some fixed $\delta>0$. Indeed, Elliott and Halberstam [13] conjectured such an extension up to $\vartheta=1-\epsilon$ for any $\epsilon>0$.
+In contrast to Goldbach representations ${\rm G}(a)$, there has been comparatively more progress on upper bounding twin primes $\pi_{2}(x)$, by leveraging improved level of distribution results in special cases. For example, in case of a fixed nonzero residue $a\in{\mathbb{Z}}$ and ‘well-factorable’ weights $\lambda_{q}\in{\mathbb{C}}$ (defined below), Bombieri–Friedlander–Iwaniec [4] proved in 1986 that
+(1.3)  $\displaystyle\sum_{\begin{subarray}{c}q{\,\leqslant}x^{\vartheta}\\
+(q,a)=1\end{subarray}}\lambda_{q}\Bigl(\pi(x;q,a)-\frac{\pi(x)}{{\varphi}(q)}\Bigr)\ll_{a,A}\frac{x}{(\log{x})^{A}},$
+up to level $\vartheta<\frac{4}{7}$. They deduced their bound $\pi_{2}(x)\lesssim 3.5\,\Pi_{2}(x)$, by choosing the weights in (1.3) to be (essentially) the upper bound weights $\lambda_{q}^{\pm}$ for the linear sieve. Such weights satisfy the following ‘well-factorable’ property:   Definition 1.3 (Well-factorable).
+Let $Q\in\mathbb{R}$. A sequence $\lambda_{q}\in{\mathbb{C}}$ is well-factorable of level $Q$ if, for any choice of factorization $Q=Q_{1}Q_{2}$ with $Q_{1},Q_{2}{\,\geqslant}1$, there exist 1-bounded sequences $\gamma^{(1)}_{q_{1}},\gamma^{(2)}_{q_{2}}$, supported on $1{\,\leqslant}q_{i}{\,\leqslant}Q_{i}$ for $i\in\{1,2\}$ such that $\lambda=\gamma^{(1)}\ast\gamma^{(2)}$, i.e.
+$\lambda_{q}=\sum_{q=q_{1}q_{2}}\gamma^{(1)}_{q_{1}}\gamma^{(2)}_{q_{2}}.$
+Heuristically, one may view well-factorability as a property of integers $q$ in the support $\{q:\lambda_{q}\neq 0\}$: for any splitting $Q=Q_{1}Q_{2}$, we may factor $q=q_{1}q_{2}$ into integers $q_{i}{\,\leqslant}Q_{i}$.
+For a quarter century, the well-factorable result (1.3) constituted the largest level $\vartheta<\frac{4}{7}$ for primes in arithmetic progressions in any setting. In breakthrough work, Maynard [28] extended (1.3) to level $\vartheta<\frac{3}{5}$, for $\lambda_{q}$ in the stricter class of ‘triply well-factorable’ weights:   Definition 1.4 (Triply well-factorable).
+Let $Q\in\mathbb{R}$. We say a sequence $\lambda_{q}$ is triply well-factorable of level $Q$ if, for any choice of factorization $Q=Q_{1}Q_{2}Q_{3}$ with $Q_{1},Q_{2},Q_{3}{\,\geqslant}1$, there exist 1-bounded sequences $\gamma^{(1)}_{q_{1}},\gamma^{(2)}_{q_{2}},\gamma^{(3)}_{q_{3}}$, supported on $1{\,\leqslant}q_{i}{\,\leqslant}Q_{i}$ for $i\in\{1,2,3\}$, such that $\lambda=\gamma^{(1)}\ast\gamma^{(2)}\ast\gamma^{(3)}$, i.e.
+$\lambda_{q}=\sum_{q=q_{1}q_{2}q_{3}}\gamma^{(1)}_{q_{1}}\gamma^{(2)}_{q_{2}}\gamma^{(3)}_{q_{3}}.$
+Heuristically, one may view triple well-factorability as a property of integers $q$ the support $\{q:\lambda_{q}\neq 0\}$: for any splitting $Q=Q_{1}Q_{2}Q_{3}$, we may factor $q=q_{1}q_{2}q_{3}$ into integers $q_{i}{\,\leqslant}Q_{i}$.
+As our main result, we show that primes have level of distribution $\vartheta<\tfrac{66}{107}\approx 0.617$ with triply well-factorable weights. This gives the largest level for primes in arithmetic progressions in any setting.   Corollary 1.5.
+Take nonzero $a\in\mathbb{Z}$ and let $A,\epsilon>0$. Let $\lambda_{q}$ be triply well-factorable of level $x^{\vartheta}$ with $\vartheta<\tfrac{66}{107}$. Then we have
+(1.4)  $\displaystyle\sum_{\begin{subarray}{c}q{\,\leqslant}x^{\vartheta}\\
+(a,q)=1\end{subarray}}\lambda_{q}\Bigl(\pi(x;q,a)-\frac{\pi(x)}{{\varphi}(q)}\Bigr)\ll_{a,A,\epsilon}\frac{x}{(\log{x})^{A}}.$
+We note that the prior level $\vartheta<\frac{3}{5}$ has been a natural barrier from works of Bombieri–Friedlander–Iwaniec, Fouvry–Tenenbaum, Drappeau, and Maynard [4, 5, 17, 10, 28].
+1.2. Exceptional eigenvalues
+Our key technical results are given in terms of the best known exponent ${\theta}$ towards Selberg’s eigenvalue conjecture.11 1 In this section and hereafter, we denote ${\boldsymbol{\vartheta}}$ ‘$\backslash$vartheta’ in bold as the level of distribution for primes, and ${\theta}$ ‘$\backslash$theta’ as the exponent towards Selberg’s eigenvalue conjecture. This is aimed to avoid confusion, while keeping with traditional notation.   Definition 1.6.
+For $q\in{\mathbb{N}}$, denote the largest eigenvalue $\lambda_{1}=\lambda_{1}(q)$ of the Laplacian for the congruence subgroup $\Gamma_{0}(q)$. Define $\theta_{q}:=\max(0,\sqrt{1-4\lambda_{1}})$ and ${\theta}:=\sup_{q\in{\mathbb{N}}}\theta_{q}$. 22 2 We use the definition of ${\theta}$ as in [9, 10]. However, as a caution, we note some authors’ differ by a factor of 2, e.g. [19, Theorem A] display a bound of $\frac{7}{64}$ for $|\mathop{\rm Re}\mu_{j,\infty}|{\,\leqslant}{\theta}/2$.
+Selberg’s eigenvalue conjecture asserts that ${\theta}=0$, namely, $\lambda{\,\geqslant}\frac{1}{4}$ for all eigenvalues $\lambda$ of the (hyperbolic) Laplacian for $\Gamma_{0}(q)$. As such, if $\lambda<\frac{1}{4}$ then such an eigenvalue $\lambda$ is called exceptional.33 3 We elaborate on the role of exceptional eigenvalues in §9. Corollary 1.5 is a consequence of our main technical result, using the current record bound ${\theta}{\,\leqslant}\tfrac{7}{32}$ of Kim–Sarnak [19, Appendix 2].   Theorem 1.7.
+Let $a\in\mathbb{Z}_{\neq 0}$ and $A,\epsilon>0$. Let $\lambda_{q}$ be triply well-factorable of level $x^{{\boldsymbol{\vartheta}}}$, with
+(1.5)  $\displaystyle{\boldsymbol{\vartheta}}=\frac{5-4{\theta}}{8-6{\theta}}-\epsilon.$
+Then in the range $|a|<x^{\epsilon}$ we have
+(1.6)  $\displaystyle\sup_{0<|a|<x^{\epsilon}}\sum_{\begin{subarray}{c}q{\,\leqslant}x^{{\boldsymbol{\vartheta}}}\\
+(a,q)=1\end{subarray}}\lambda_{q}\Bigl(\pi(x;q,a)-\frac{\pi(x)}{{\varphi}(q)}\Bigr)\ll_{A,\epsilon}\frac{x}{(\log{x})^{A}}.$
+In addition, for ${\boldsymbol{\vartheta}_{1}}=(5-\theta)/8-\epsilon$, in the larger range $|a|<x^{1+\epsilon}$ we have
+(1.7)  $\displaystyle\sup_{0<|a|<x^{1+\epsilon}}\sum_{\begin{subarray}{c}q{\,\leqslant}\,x^{{\boldsymbol{\vartheta}_{1}}}\\
+(a,q)=1\end{subarray}}\lambda_{q}\Bigl(\pi(x;q,a)-\frac{\pi(x)}{{\varphi}(q)}\Bigr)\ll_{A,\epsilon}\frac{x}{(\log{x})^{A}}.$
+Theorem 1.7 implies Corollary 1.5 with ${\theta}=\tfrac{7}{32}$, extending the level to ${\boldsymbol{\vartheta}}<\tfrac{66}{107}\approx 0.617$ beyond ${\boldsymbol{\vartheta}}<\tfrac{3}{5}$ from Maynard [28]. Using established sieve methods, we input our new level of distribution results for $\pi(x;q,-2)$ and $\pi(a;q,a)$, respectively, to obtain the bounds $\pi_{2}(x)\,\lesssim\,3.23\Pi_{2}(x)$ and and ${\rm G}(a)\,\lesssim\,3.40\,\Pi_{a}(a)$, in Theorems 1.1 and 1.2.
+In particular, all prior bounds on ${\rm G}(a)$ used level $\boldsymbol{\vartheta}=\frac{1}{2}$ from the Bombieri–Vinogradov theorem. Now with Theorem 1.7 we obtain level $\boldsymbol{\vartheta}_{1}$ beyond the ‘square-root barrier’, as large as $\frac{153}{256}\approx 0.597$ with uniformity in the residue $|a|<x^{1+\epsilon}$.44 4 As a technical note, for the results uniform in the residue $|a|<x^{1+\epsilon}$, we actually need $\theta$ for Ramanujan–Petersson, generalizing Selberg eigenvalue. Here the Kim–Sarnak bound $\theta{\,\leqslant}\frac{7}{32}$ still holds. This key ingredient leads to the greatest improvement on bounding ${\rm G}(a)$ since Bombieri–Davenport [3].
+The proof of Theorem 1.7 makes use of a refined estimate for quintilinear forms of Kloosterman sums. Such estimates have a rich history, based on the celebrated work of Deshouillers–Iwaniec [9].   Theorem 1.8.
+Let $C,D,N,R,S\geq 1$, $q_{0},c_{0},d_{0}\in{\mathbb{N}}$ with $(c_{0}d_{0},q_{0})=1$. Let $b_{n,r,s}$ be a sequence supported inside $(0,N]\times(R,2R]\times(S,2S]\cap{\mathbb{N}}^{3}$. Let $g:{\mathbb{R}}^{5}_{>0}\rightarrow{\mathbb{C}}$ be a smooth function with compact support in $(C,2C]\times(D,2D]\times{\mathbb{R}}_{>0}^{3}$ such that
+$\displaystyle\frac{\partial^{\nu_{1}+\cdots+\nu_{5}}}{\partial c^{\nu_{1}}\partial d^{\nu_{2}}\partial n^{\nu_{3}}\partial r^{\nu_{4}}\partial s^{\nu_{5}}}g(c,d,n,r,s)\ll_{{\bf\nu}}(c^{-\nu_{1}}d^{-\nu_{2}}n^{-\nu_{3}}r^{-\nu_{4}}s^{-\nu_{5}})^{1-\varepsilon_{0}}$
+for all ${\bf\nu}\in({\mathbb{Z}}_{{\,\geqslant}0})^{5}$ and some small fixed $\varepsilon_{0}>0$. Then uniformly for any $a\in{\mathbb{Z}}_{\neq 0}$, we have
+(1.8)  $\displaystyle\sum_{\begin{subarray}{c}r\sim R\\
+s\sim S\\
+(r,s)=1\end{subarray}}\sum_{0<n{\,\leqslant}N}b_{n,r,s}\sum_{\begin{subarray}{c}c\equiv c_{0}\,({\rm mod}\,q_{0})\\
+d\equiv d_{0}\,({\rm mod}\,q_{0})\\
+(q_{0}rd,sc)=1\end{subarray}}g(c,d,n,r,s)e\Big(an\frac{\overline{rd}}{sc}\Big)\ll_{\varepsilon,\varepsilon_{0}}(aq_{0}CDNRS)^{\varepsilon+O(\varepsilon_{0})}q_{0}^{3/2}\mathcal{J}$
+where $\|{\bf b}\|_{2}=\|\widetilde{\bf b}(1)\|_{2}$, $\|\widetilde{\bf b}(n^{\prime\prime})\|_{2}^{2}=\sum_{n,r,s}|b_{nn^{\prime\prime},r,s}|^{2}$, and $\mathcal{J}=\mathcal{J}(a,C,D,N,R,S)$ is given by
+(1.9)  $\displaystyle\mathcal{J}^{2}$ $\displaystyle=q_{0}\sum_{\begin{subarray}{c}n^{\prime\prime}\mid a^{\infty}\\
+n^{\prime\prime}\leq 2N\end{subarray}}(an^{\prime\prime})^{\theta}\Big(CS\Big(\frac{N}{n^{\prime\prime}}+RS\Big)(C+DR)+aNRS\Big)\|\widetilde{\bf b}(n^{\prime\prime})\|_{2}^{2}$
+$\displaystyle\quad+\bigg(CS(CD\sqrt{R})^{2{\theta}}(N+RS)^{1-{\theta}}(C+DR)^{1-2{\theta}}+D^{2}NR\bigg)\|{\bf b}\|_{2}^{2}.$
+A key feature of Theorem 1.8 is the explicit dependence of $\mathcal{J}$ in terms of the exceptional eigenvalue bound $\theta$. Such an approach was initiated by Drappeau [11] and Drappeau–Pratt–Radziwiłł [12]. Theorem 1.8 refines the $\theta$-dependence of [12] in the exceptional spectrum. From private communication, this has since induced the authors to revise [12, Proposition 6] in their published version, which was then applied to prove extended support for one-level density estimates for Dirichlet L-functions. In Appendix A, we show that such $\theta$-dependence is optimal in this context. In particular, we recover that the original argument of Deshoulliers–Iwaniec [9] is optimal when $\theta=\frac{1}{2}$.
+We also emphasize the explicit $a$-dependence of Theorem 1.8 with the factor of $a^{\theta}$, following Assing, Blomer, and Li [1]55 5 As mentioned, in [1] Assing–Blomer–Li write $a^{2\theta}$ using different notation for $\theta$.66 6 In applications, the $a$-dependence of the term $aNRS$ in (1.9) is often negligible. on $a$ in $\mathcal{J}(a,C,D,N,R,S)^{2}$. This leads to the uniform estimates in Theorem 1.7, and in turn Theorem 1.2 for the Goldach problem.
+As a minor remark, Theorem 1.8 holds for general modulus $q_{0}$, following [11], but for our application to Theorem 1.7, we only use $q_{0}=1$. In addition, one should regard the first term $n^{\prime\prime}=1$ as the main contribution, roughly speaking, and the sum over $n^{\prime\prime}>1$ as just a technicality. This may be seen heuristically, since the norm $\|\widetilde{\bf b}(n^{\prime\prime})\|_{2}^{2}$ decreases with $n^{\prime\prime}$, and the divisor bound handles the sum over $n^{\prime\prime}\mid a^{\infty}$, $n^{\prime\prime}{\,\leqslant}2N$.
+2. Outline of the proof
+In this section, we outline the proof of Theorem 1.7, giving new level of distribution for primes with triply well-factorable weights; we sketch applications to Theorems 1.1 and 1.2 of bounding twin primes and Goldbach respresentations; and we outline the proof of the key input in Theorem 1.8, giving refined estimates for quintilinear forms of Kloosterman sums.
+Proof of Theorem 1.7
+The proof is a variant of the approach used to prove Theorem 1.1 in [28], proceeding by the dispersion method. Namely, we use a combinatorial decomposition for the primes (Heath-Brown’s identity) to reduce the problem to estimating certain bilinear sums in arithmetic progressions. By several intermediate manipulations using Poisson summation and Cauchy–Schwarz, this reduces to estimating certain multidimensional exponential sums, which are ultimately bounded using the spectral theory of automorphic forms via the Kuznetsov trace formula. The proof of Maynard in [28, Theorem 1.1] uses well-known bounds of Deshouillers–Iwaniec [9, Theorem 12]. Instead, we apply Theorem 1.8, which gives sharper bounds coming from the exceptional spectrum, and also holds uniformly for all residues $a\neq 0$ in the range $|a|<x^{1+\epsilon}$.
+For level of distribution with triply well-factorable weights $\lambda_{q}$ we may exploit the additional flexibility of factorizations of the moduli, as observed in [28]. Here we benefit from the fact that now the weights can be factored into three pieces, rather than two in the case of well-factorable weights $\lambda_{q}$ in [4]. Interestingly, there appears to be no further advantage obtained by assuming $\lambda_{q}$ are ‘quadruply well-factorable’ (which can be factored into four pieces).
+For example, when $a\ll 1$ (i.e. $\alpha=0$) we prove that any given weights $\lambda_{q}$ satisfy
+$\displaystyle\sum_{\begin{subarray}{c}q{\,\leqslant}x^{{\boldsymbol{\vartheta}}}\\
+(a,q)=1\end{subarray}}\lambda_{q}\Bigl(\pi(x;q,a)-\frac{\pi(x)}{{\varphi}(q)}\Bigr)\ll\frac{x}{(\log{x})^{A}},$
+provided that (heuristically speaking) all the moduli $q$ in the support $\{q:\lambda_{q}\neq 0\}$ have suitable factorization properties: Namely, for any $Q_{1}<x^{1/3}$ there exists a splitting $Q=Q_{1}Q_{2}Q_{3}$ such that the modulus $q$ factors as $q=q_{1}q_{2}q_{3}$ into integers $q_{i}{\,\leqslant}Q_{i}$ with
+$\displaystyle Q_{1}^{2}Q_{2}Q_{3}^{2}$ $\displaystyle\ <\ x,$
+(2.1)  $\displaystyle Q_{1}^{2}Q_{2}^{5}Q_{3}^{2}$ $\displaystyle\ <\ x^{2},$
+$\displaystyle(Q_{1}Q_{3}/Q_{2})^{2{\theta}}\,Q_{1}^{2}Q_{2}^{5}Q_{3}^{2}$ $\displaystyle\ <\ x^{2}.$
+In particular, triply-well factorable weights $\lambda_{q}$ will always satisfy these factorization properties: Indeed, for any $Q_{1}<x^{1/3}$ we can essentially choose a factorization $q=q_{1}q_{2}q_{3}$ into integers $q_{i}{\,\leqslant}Q_{i}$, where $(Q_{2},Q_{3})\approx(x^{2{\boldsymbol{\vartheta}}-1},\,x^{1-{\boldsymbol{\vartheta}}}/Q_{1})$. This choice gives us enough freedom to perfectly balance the contributions coming from diagonal and off-diagonal terms in a wide range. Plugging this in, after a short calculation we find that (2.1) holds up to level ${\boldsymbol{\vartheta}}=\frac{5-4{\theta}}{8-6{\theta}}$, as in Theorem 1.7. Using $\theta=\frac{7}{32}$ from Kim–Sarnak [19] this gives ${\boldsymbol{\vartheta}}=\frac{66}{107}\approx 0.617$, which improves over the previous record $\boldsymbol{\vartheta}=\frac{3}{5}=0.60$ of Maynard [28].
+With some additional technicalities, one may similarly handle uniformity in the residue $|a|<x^{\alpha}$ for the range $\alpha{\,\leqslant}1+\epsilon$. This essentially modifies the system (2.1) by an extra factor $x^{\alpha\theta}$, given in Lemma 5.1. Proceeding as above one obtains level ${\boldsymbol{\vartheta}}=\min\big(\frac{5-4{\theta}}{8-6{\theta}},\,\frac{5-\alpha\theta}{8}\big).$ See Proposition 3.1.
+Proofs of Theorems 1.1 and 1.2
+We apply the improved level of distribution results, used in Theorem 1.7, with the weights $\lambda_{q}^{\pm}$ from the linear sieve.77 7 We actually use Iwaniec’s modified linear sieve weights $\widetilde{\lambda}_{q}^{\pm}$, which are not triply well-factorable, but are well-factorable. See §7.2. However, Theorem 1.7 itself does not directly apply here, since $\lambda_{q}^{\pm}$ are not triply well-factorable. Instead, we essentially work with the system (2.1) to obtain increased level of distribution for $\lambda_{q}^{\pm}$. Here the improved level ${\boldsymbol{\vartheta}}$ will vary, depending on the ‘anatomy’ of an individual modulus $q$. That is, heuristically speaking, the level ${\boldsymbol{\vartheta}}$ will increase proportionally to how close some divisor $q_{2}\mid q$ get to the value $q_{2}\approx x^{\frac{1-\theta}{4-3\theta}}$. This is made precise in Proposition 6.1 below. Here ${\boldsymbol{\vartheta}}$ will always be at least $\frac{7}{12}\approx 0.583$ by [28], and may get up to $\frac{66}{107}\approx 0.617$, as in the triply well-factorable case.
+We apply our new level of distribution using linear sieve weights, which control the remainder terms in the linear sieve bounds. This increased level is then combined with sieve-theoretic techniques, including the Buchstab identity, the Chen–Iwaniec switching principal, and a recursive argument of Wu [36]. Together, these sieve bounds leads to new results for twin primes and Golbach representations. Specifically, in Theorems 1.1 and 1.2 we obtain $\pi_{2}(x)\lesssim 3.23\Pi_{2}(x)$, with residue $a=-2$ (i.e. $\alpha=0$), and obtain ${\rm G}(a)\,\lesssim\,3.40\,\Pi_{a}(a)$ with residue $a=x$ (i.e. $\alpha=1$).
+Proof of Theorem 1.8
+The Kuznetsov trace formula translates the quintilinear sums of Kloosterman sums into a spectral expression involving sums
+$\sum_{n\sim N}a_{n}\rho_{j,1/s}(an)$
+for an arbitrary sequence $a_{n}$, a cusp form $f_{j}$ with Fourier coefficients $\rho_{j,1/s}$ at a cusp $\mathfrak{a}=1/s$.
+Morally, we first wish to ‘factor’ $\rho_{j,1/s}(an)\approx\rho_{j,1/s}(a)\rho_{j,1/s}(n)$ and then proceed to apply the spectral large sieve, as in Deshouillers–Iwaniec [9]. This ultimately leads to the bound $\rho_{j,1/s}(a)\ll a^{\theta}$ appearing as the $a$-dependence88 8 In this case, $a^{\theta}$ comes from bounding the Hecke eigenvalues at the finite places. As such, it is noteworthy that the Kim–Sarnak bound $\theta{\,\leqslant}\frac{7}{32}$, towards the Ramanujan–Petersson conjecture, holds equally for the finite places and infinite place. for $\mathcal{J}(a,C,D,N,R,S)^{2}$. However, there are complications to this moral, since the Fourier coefficients $\rho_{j,1/s}$ are not necessarily multiplicative (much less, completely multiplicative), and moreover, one must take care to separate out the newforms from the oldforms in the spectrum. Such analysis is performed in Assing–Blomer–Li [1], yielding an approximate factorization for $\rho_{j,1/s}(an)$. See Lemma 9.6 below for a precise formulation.
+Finally, we establish a refined large sieve estimate for the exceptional spectrum, in terms of the best known bound $\theta{\,\leqslant}\frac{7}{32}$, from Kim–Sarnak [19]. This extends work of Drappeau–Pratt–Radziwiłł [12] (and induced a revision to be made in their published version). To this, we consider sums over exceptional eigenvalues $\lambda_{j}$ of $\Gamma_{0}(q)$, on average over the level $q\sim Q$, roughly of the form
+$\displaystyle S(Q,N,Y)=\sum_{q\sim Q}\sum_{\lambda_{j}<1/4}^{(q)}Y^{\theta}\Big|\sum_{n\sim N}a_{n}\rho_{j\infty}(n)\Big|.$
+We adapt the approach in Deshouillers–Iwaniec, which uses a recursive relation between $S(Q,N,Y)$ and $S(NY/Q,N,Y)$ in certain ranges. The main idea is to iteratively apply this recursive relation in steps, interleaved with the spectral large sieve and basic estimates, in a particular order which depends on the relative sizes of the parameters $Q$, $N$, and $Y$. This gives bound roughly of the form, for example in Theorem 9.5 with $a_{n}={\mathbf{1}}_{n\sim N}$,
+$\displaystyle S(Q,N,Y)\ll(QNY)^{\epsilon}\big(Q+N+(NY)^{\theta}[N^{1-2\theta}+Q^{1-2\theta}]\big)N.$
+In Appendix A, we prove that such estimates have optimal $\theta$-dependence in this context. In particular, we recover that the original argument of Deshoulliers–Iwaniec [9] is optimal when $\theta=\frac{1}{2}$. To this, we study a heuristic model of the large sieve estimates for the exceptional spectrum. This model is slightly different than the proof, but we feel it better motivates the iterative steps in the original arguments of [9], and explains the shape of the final bound.
+Acknowledgements
+The author would like to thank Sary Drappeau, James Maynard, Lasse Grimmelt, Jori Merikoski, Alex Pascadi, and Junxian Li for many helpful discussions. In particular, the author is grateful to Sary Drappeau and Université d’Aix-Marseille for their hospitality, during which a portion of this article was written. The author was supported by Balliol College and the Clarendon Scholarship at the University of Oxford, as well as the European Research Council (ERC) under the European Union’s Horizon 2020 research and innovation programme (grant agreement No 851318).
+Notation
+We will use the Vinogradov $\ll$ and $\gg$ asymptotic notation, and the big oh $O(\cdot)$ and $o(\cdot)$ asymptotic notation. $f\asymp g$ will denote the conditions $f\ll g$ and $g\ll f$ both hold. We will also use the standard notation $f\sim g$ to denote $f=(1+o(1))g$, as well as the (non-standard) notation $f\lesssim g$ and $f\gtrsim g$ to denote $f{\,\leqslant}(1+o(1))g$ and $f{\,\geqslant}(1+o(1))g$, respectively. Dependence on a parameter will be denoted by a subscript.
+The letter $p$ will always be reserved to denote a prime number. We use ${\varphi}$ to denote the Euler totient function, $e(x):=e^{2\pi ix}$ the complex exponential, $\tau_{k}(n)$ the $k$-fold divisor function, $\mu(n)$ the Möbius function. We let $P^{-}(n)$, $P^{+}(n)$ denote the smallest and largest prime factors of $n$ respectively. We let $n\mid a^{\infty}$ denote the condition $p\mid n\implies p\mid a$.
+We let $\hat{f}$ denote the Fourier transform of $f$ over $\mathbb{R}$ - i.e. $\hat{f}(\xi)=\int_{-\infty}^{\infty}f(t)e(-\xi t)dt$. We use $\mathbf{1}$ to denote the indicator function of a statement. For example,
+$\mathbf{1}_{n\equiv a\ (\mathrm{mod}\ q)}=\begin{cases}1,\qquad&\text{if }n\equiv a\ (\mathrm{mod}\ q),\\
+0,&\text{otherwise}.\end{cases}$
+For $(n,q)=1$, we will use $\overline{n}$ to denote the inverse of the integer $n$ modulo $q$; the modulus will be clear from the context. For example, we may write $e(a\overline{n}/q)$ - here $\overline{n}$ is interpreted as the integer $m\in\{0,\dots,q-1\}$ such that $mn\equiv 1\ (\mathrm{mod}\ q)$. Occasionally we will also use $\overline{\lambda}$ to denote complex conjugation; the distinction of the usage should be clear from the context. For a complex sequence $\alpha_{n_{1},\dots,n_{k}}$, $\|\alpha\|_{2}$ will denote the $\ell^{2}$ norm $\|\alpha\|_{2}=(\sum_{n_{1},\dots,n_{k}}|\alpha_{n_{1},\dots,n_{k}}|^{2})^{1/2}$.
+Summations assumed to be over all positive integers unless noted otherwise. We use the notation $n\sim N$ to denote the conditions $N<n{\,\leqslant}2N$.
+We will let $z_{0}:=x^{1/(\log\log{x})^{3}}$ and $y_{0}:=x^{1/\log\log{x}}$ two parameters depending on $x$, which we will think of as a large quantity. We will let $\psi_{0}:\mathbb{R}\rightarrow\mathbb{R}$ denote a fixed smooth function supported on $[1/2,5/2]$ which is identically equal to $1$ on the interval $[1,2]$ and satisfies the derivative bounds $\|\psi_{0}^{(j)}\|_{\infty}\ll(4^{j}j!)^{2}$ for all $j{\,\geqslant}0$. (See [5, Page 368, Corollary] for the construction of such a function.)
+We will repeatedly make use of the following condition.   Definition 2.1 (Siegel-Walfisz condition).
+We say that a complex sequence $\alpha_{n}$ satisfies the Siegel-Walfisz condition if for every $d{\,\geqslant}1$, $q{\,\geqslant}1$ and $(a,q)=1$ and every $A>1$ we have
+(2.2)  $\Bigg|\sum_{\begin{subarray}{c}n\sim N\\
+n\equiv a\ (\mathrm{mod}\ q)\\
+(n,d)=1\end{subarray}}\alpha_{n}-\frac{1}{{\varphi}(q)}\sum_{\begin{subarray}{c}n\sim N\\
+(n,dq)=1\end{subarray}}\alpha_{n}\Bigg|\ll_{A}\frac{N\tau(d)^{O(1)}}{(\log{N})^{A}}.$
+We note that $\alpha_{n}$ satisfies the Siegel-Walfisz condition if $\alpha_{n}=1$, if $\alpha_{n}=\mu(n)$, or if $\alpha_{n}$ is the indicator function of the primes.
+3. Level of distribution for primes
+In this section we establish Theorem 1.7 assuming two propositions, namely Proposition 3.1 and Proposition 3.2, given below.   Proposition 3.1 (Well-factorable Type II estimate).
+Let $a\in\mathbb{Z}_{\neq 0}$, $|a|<x^{\alpha}$, $NM\asymp x$,
+$x^{\epsilon}{\,\leqslant}N{\,\leqslant}x^{1/3+\epsilon}.$
+Let $\lambda_{q}$ be triply well-factorable of level $Q{\,\leqslant}x^{\boldsymbol{\vartheta}}$ for
+${\boldsymbol{\vartheta}}=\min\Big(\frac{5-4{\theta}}{8-6{\theta}},\,\frac{5-\alpha\theta}{8}\Big)-50\epsilon.$
+Let $\alpha_{n},\beta_{m}$ be complex sequences such that $|\alpha_{n}|,|\beta_{n}|{\,\leqslant}\tau(n)^{B_{0}}$ and $\alpha_{n}$ satisfies the Siegel-Walfisz condition (2.2) and is supported on $P^{-}(n){\,\geqslant}z_{0}$. Then we have that for every choice of $A>0$ and every interval $\mathcal{I}\subseteq[x,2x]$
+$\sup_{0<|a|<x^{\alpha}}\sum_{q{\,\leqslant}Q}\lambda_{q}\sum_{n\sim N}\alpha_{n}\sum_{\begin{subarray}{c}m\sim M\\
+mn\in\mathcal{I}\end{subarray}}\beta_{m}\Bigl(\mathbf{1}_{nm\equiv a\ (\mathrm{mod}\ q)}-\frac{\mathbf{1}_{(nm,q)=1}}{{\varphi}(q)}\Bigr)\ll_{A,B_{0}}\frac{x}{(\log{x})^{A}}.$
+Proposition 3.1 is our key new ingredient behind the proof, and will be established in Section 5.   Proposition 3.2 (Divisor function in progressions).
+Let $N_{1},N_{2}{\,\geqslant}x^{3\epsilon}$ and $N_{1}N_{2}M\asymp x$ and
+$\displaystyle Q$ $\displaystyle{\,\leqslant}\Bigl(\frac{x}{M}\Bigr)^{2/3-3\epsilon}.$
+Let $\mathcal{I}\subset[x,2x]$ be an interval, and let $\alpha_{m}$ a complex sequence with $|\alpha_{m}|{\,\leqslant}\tau(m)^{B_{0}}$. Then we have that for every $A>0$
+$\sup_{a\neq 0}\sum_{\begin{subarray}{c}q\sim Q\\
+(a,q)=1\end{subarray}}\Bigl|\sum_{\begin{subarray}{c}n_{1}\sim N_{1}\\
+P^{-}(n){\,\geqslant}z_{0}\end{subarray}}\sum_{\begin{subarray}{c}n_{2}\sim N_{2}\\
+P^{-}(n){\,\geqslant}z_{0}\end{subarray}}\sum_{\begin{subarray}{c}m\sim M\\
+mn_{1}n_{2}\in\mathcal{I}\end{subarray}}\alpha_{m}\Bigl(\mathbf{1}_{mn_{1}n_{2}\equiv a\ (\mathrm{mod}\ q)}-\frac{\mathbf{1}_{(mn_{1}n_{2},q)=1}}{{\varphi}(q)}\Bigr)\Bigr|\ll_{A,B_{0}}\frac{x}{(\log{x})^{A}}.$
+Moreover, the same result holds when the summand is multiplied by $\log{n_1}$.    Proof.
+The proof is given in [28, Proposition 5.2]. This is a quick consequence of the Weil bound (hence admitting the uniformity in the residue, $\sup_{a}$) and the fundamental lemma of sieves. This is originally due to independent unpublished work of Selberg and Hooley. ∎
+Finally, we require a suitable combinatorial decomposition of the primes.   Lemma 3.3 (Heath-Brown identity).
+Let $k{\,\geqslant}1$ and $n{\,\leqslant}2x$. Then we have
+$\Lambda(n)=\sum_{j=1}^{k}(-1)^{j}\binom{k}{j}\sum_{\begin{subarray}{c}n=n_{1}\cdots n_{j}m_{1}\cdots m_{j}\\
+m_{1},\dots,m_{j}{\,\leqslant}2x^{1/k}\end{subarray}}\mu(m_{1})\cdots\mu(m_{j})\log{n_{1}}.$      Proof.
+See [22]. ∎    Lemma 3.4 (Consequence of the fundamental lemma of the sieve).
+Let $q,t,x{\,\geqslant}2$ satisfy $qx^{\epsilon}{\,\leqslant}t$ and let $(b,q)=1$. Recall $z_{0}=x^{1/(\log\log{x})^{3}}$. Then we have
+$\sum_{\begin{subarray}{c}n{\,\leqslant}t\\
+n\equiv b\ (\mathrm{mod}\ q)\\
+P^{-}(n){\,\geqslant}z_{0}\end{subarray}}1=\frac{1}{{\varphi}(q)}\sum_{\begin{subarray}{c}n{\,\leqslant}t\\
+P^{-}(n){\,\geqslant}z_{0}\end{subarray}}1+O_{A}\Bigl(\frac{t}{q(\log{x})^{A}}\Bigr).$      Proof.
+This is an immediate consequence of the fundamental lemma of sieve methods - see, for example, [18, Theorem 6.12]. ∎    Proof of Theorem 1.7 assuming Proposition 3.1 and 3.2.
+By partial summation (noting that prime powers contribute negligibly and retaining the conditon $P^{-}(n){\,\geqslant}z_{0}$), it suffices to show that for all $t\in[x,2x]$
+$\sup_{0<|a|<x^{\alpha}}\sum_{q{\,\leqslant}x^{\boldsymbol{\vartheta}}}\lambda_{q}\sum_{\begin{subarray}{c}x{\,\leqslant}n{\,\leqslant}t\\
+P^{-}(n){\,\geqslant}z_{0}\end{subarray}}\Lambda(n)\Bigl(\mathbf{1}_{n\equiv a\ (\mathrm{mod}\ q)}-\frac{\mathbf{1}_{(n,q)=1}}{{\varphi}(q)}\Bigr)\ll_{A}\frac{x}{(\log{x})^{A}}.$
+We now apply Lemma 3.3 with $k=3$ to expand $\Lambda(n)$ into various subsums, and put each variable into one of $O(\log^{6}{x})$ dyadic intervals. Thus it suffices to show that for all choices of $N_{1},N_{2},N_{3},M_{1},M_{2},M_{3}$ with $M_{1}M_{2}M_{3}N_{1}N_{2}N_{3}\asymp x$ and $M_{i}{\,\leqslant}x^{1/3}$ we have
+$\displaystyle\sup_{0<|a|<x^{\alpha}}\sum_{q{\,\leqslant}x^{\boldsymbol{\vartheta}}}\lambda_{q}\sum_{\begin{subarray}{c}m_{1},m_{2},m_{3},n_{1},n_{2},n_{3}\\
+n_{i}\sim N_{i}\,\forall i\\
+m_{i}\sim M_{i}\,\forall i\\
+x{\,\leqslant}n{\,\leqslant}t\\
+P^{-}(n_{i}),P^{-}(m_{i}){\,\geqslant}z_{0}\,\forall i\end{subarray}}\mu(m_{1})\mu(m_{2})\mu(m_{3})(\log{n_1})\Bigl(\mathbf{1}_{n\equiv a\ (\mathrm{mod}\ q)}-\frac{\mathbf{1}_{(n,q)=1}}{{\varphi}(q)}\Bigr)$
+$\displaystyle\ll_{A}\frac{x}{(\log{x})^{A+6}},$
+where we have written $n=n_{1}n_{2}n_{3}m_{1}m_{2}m_{3}$ in the expression above for convenience.
+By grouping all but one variable together, Proposition 3.1 gives this if any of the $N_{i}$ or $M_{i}$ lie in the interval $[x^{\epsilon},x^{1/3+\epsilon}]$, and so we may assume all are either smaller than $x^{\epsilon}$ or larger than $x^{1/3+\epsilon}$. Since $M_{i}{\,\leqslant}x^{1/3}$, we may assume that $M_{1},M_{2},M_{3}{\,\leqslant}x^{\epsilon}$. There can be at most two of the $N_{i}$’s which are larger than $x^{1/3+\epsilon}$ since $M_{1}M_{2}M_{3}N_{1}N_{2}N_{3}\asymp x$.
+If only one of the $N_{i}$’s are greater than $x^{1/3+\epsilon}$ then they must be of size $\gg x^{1-5\epsilon}>x^{\epsilon}q$, and so the result is trivial by summing over this variable first and using Lemma 3.4.
+If two of the $N_{i}$’s are greater, say $N_{1},N_{2}>x^{1/3+\epsilon}$, and all the other variables are less than $x^{\epsilon}$, then the result follows from Proposition 3.2 with $M=M_{1}M_{2}M_{3}N_{3}{\,\leqslant}x^{4\epsilon}$, since $Q{\,\leqslant}x^{5/8}{\,\leqslant}(x/M)^{2/3-3\epsilon}$. This gives the result. ∎
+To complete the proof of Theorem 1.7, we are left to establish Proposition 3.1, which we will do in Section 5.
+4. Preliminary dispersion method lemmas
+In this section, we collect preliminary lemmas that will be used in the dispersion method.   Lemma 4.1 (Divisor function bounds).
+Let $|b|<x-y$ and $y{\,\geqslant}qx^{\epsilon}$. Then we have
+$\sup_{a\neq 0}\sum_{\begin{subarray}{c}x-y{\,\leqslant}n{\,\leqslant}x\\
+n\equiv a\ (\mathrm{mod}\ q)\end{subarray}}\tau(n)^{C}\tau(n-b)^{C}\ll\frac{y}{q}(\tau(q)\log{x})^{O_{C}(1)}.$      Proof.
+This follows from Shiu’s Theorem [33], and is given in [27, Lemma 8.7]. ∎    Lemma 4.2 (Separation of variables from inequalities).
+Let $\mathcal{Q}\subset[x^{\epsilon},x^{1-\epsilon}]$. Let $N_{1},\dots,N_{r}{\,\geqslant}z_{0}$ satisfy $N_{1}\cdots N_{r}\asymp x$. Let $\alpha_{n_{1},\dots,n_{r}}$ be a complex sequence with $|\alpha_{n_{1},\dots,n_{r}}|{\,\leqslant}(\tau(n_{1})\cdots\tau(n_{r}))^{B_{0}}$. Then, for any choice of $A>0$ there is a constant $C=C(A,B_{0},r)$ and intervals $\mathcal{I}_{1},\dots,\mathcal{I}_{r}$ with $\mathcal{I}_{j}\subseteq[P_{j},2P_{j}]$ of length ${\,\leqslant}P_{j}(\log{x})^{-C}$ such that
+$\displaystyle\sup_{a\neq 0}\sum_{\begin{subarray}{c}q\in\mathcal{Q}\\
+(q,a)=1\end{subarray}}$ $\displaystyle\Bigl|\,\sideset{}{{}^{*}}{\sum}_{\begin{subarray}{c}n_{1},\dots,n_{r}\\
+n_{i}\sim N_{i}\forall i\end{subarray}}\alpha_{n_{1},\dots,n_{r}}\Bigl(\mathbf{1}_{n_{1}\cdots n_{r}\equiv a\ (\mathrm{mod}\ q)}-\frac{\mathbf{1}_{(n_{1}\cdots n_{r},q)=1}}{{\varphi}(q)}\Bigr)\Bigr|$
+$\displaystyle\ll_{r}\ \frac{x}{(\log{x})^{A}}+(\log{x})^{rC}\sup_{a\neq 0}\sum_{\begin{subarray}{c}q\in\mathcal{Q}\\
+(q,a)=1\end{subarray}}\Bigl|\sum_{\begin{subarray}{c}n_{1},\dots,n_{r}\\
+n_{i}\in\mathcal{I}_{i}\forall i\end{subarray}}\alpha_{n_{1},\dots,n_{r}}\Bigl(\mathbf{1}_{n_{1}\cdots n_{r}\equiv a\ (\mathrm{mod}\ q)}-\frac{\mathbf{1}_{(n_{1}\cdots n_{r},q)=1}}{{\varphi}(q)}\Bigr)\Bigr|.$
+Here $\sum^{*}$ means that the summation is restricted to $O(1)$ inequalities of the form $n_{1}^{\alpha_{1}}\cdots n_{r}^{\alpha_{r}}{\,\leqslant}B$ for some constants $\alpha_{1},\dots\alpha_{r}$ and some quantity $B$. The implied constant may depend on all such exponents $\alpha_{i}$, but none of the quantities $B$.    Proof.
+This is [27, Lemma 8.10], noting that the argument is uniform in the residue $a$. ∎    Lemma 4.3.
+Let $C,B>0$ be constants and let $\alpha_{n}$ be a sequence satisfing the Siegel-Walfisz condition (2.2), supported on $n{\,\leqslant}2x$ with $P^{-}(n){\,\geqslant}z_{0}=x^{1/(\log\log{x})^{3}}$ and satisfying $|\alpha_{n}|{\,\leqslant}\tau(n)^{B}$. Then $\mathbf{1}_{\tau(n){\,\leqslant}(\log{x})^{C}}\alpha_{n}$ also satisfies the Siegel-Walfisz condition.    Proof.
+This is [27, Lemma 13.7]. ∎    Lemma 4.4 (Most moduli have small smooth part).
+Let $Q<x^{1-\epsilon}$ and $A,B>0$. Let $\gamma_{b}$ be a complex sequence with $|\gamma_{b}|{\,\leqslant}\tau(n)^{B}$ and set $z_{0}:=x^{1/(\log\log{x})^{3}}$ and $y_{0}:=x^{1/\log\log{x}}$. Let $sm(n;z)$ denote the $z$-smooth part of $n$. (i.e. $sm(n;z)=\prod_{p{\,\leqslant}z}p^{\nu_{p}(n)}$). Then we have that
+$\sum_{\begin{subarray}{c}q\sim Q\\
+sm(q;z_{0}){\,\geqslant}y_{0}\end{subarray}}\sup_{(a,q)=1}\Bigl|\sum_{b{\,\leqslant}x}\gamma_{b}\Bigl(\mathbf{1}_{b\equiv a\ (\mathrm{mod}\ q)}-\frac{\mathbf{1}_{(b,q)=1}}{{\varphi}(q)}\Bigr)\Bigr|\ll_{A,B}\frac{x}{(\log{x})^{A}}.$      Proof.
+This is [29, Lemma 10.11]. ∎    Proposition 4.5 (Reduction to exponential sums).
+Let $\alpha_{n},\beta_{m},\gamma_{q,d},\lambda_{q,d,r}$ be complex sequences with $|\alpha_{n}|,|\beta_{n}|{\,\leqslant}\tau(n)^{B_{0}}$ and $|\gamma_{q,d}|{\,\leqslant}\tau(qd)^{B_{0}}$ and $|\lambda_{q,d,r}|{\,\leqslant}\tau(qdr)^{B_{0}}$. Let $\alpha_{n}$ and $\lambda_{q,d,r}$ be supported on integers with $P^{-}(n){\,\geqslant}z_{0}$ and $P^{-}(r){\,\geqslant}z_{0}$, and let $\alpha_{n}$ satisfy the Siegel-Walfisz condition (2.2). Let
+$\mathcal{S}:=\sup_{0<|a|<x^{1+\epsilon}}\sum_{\begin{subarray}{c}d\sim D\\
+(d,a)=1\end{subarray}}\sum_{\begin{subarray}{c}q\sim Q\\
+(q,a)=1\end{subarray}}\sum_{\begin{subarray}{c}r\sim R\\
+(r,a)=1\end{subarray}}\lambda_{q,d,r}\gamma_{q,d}\sum_{m\sim M}\beta_{m}\sum_{n\sim N}\alpha_{n}\Bigl(\mathbf{1}_{mn\equiv a\ (\mathrm{mod}\ qrd)}-\frac{\mathbf{1}_{(mn,qrd)=1}}{{\varphi}(qrd)}\Bigr).$
+Let $A>0$ and $C=C(A,B_{0})$ be sufficiently large in terms of $A,B_{0}$, and let $N,M$ satisfy
+$N>QD(\log{x})^{C},\qquad M>(\log{x})^{C}.$
+Then we have
+$|\mathcal{S}|\ll_{A,B_{0}}\frac{x}{(\log{x})^{A}}+MD^{1/2}Q^{1/2}(\log{x})^{O_{B_{0}}(1)}\Bigl(|\mathcal{E}_{1}|^{1/2}+|\mathcal{E}_{2}|^{1/2}\Bigr),$
+where
+$\displaystyle\mathcal{E}_{1}$ $\displaystyle:=\sup_{0<|a|<x^{1+\epsilon}}\sum_{\begin{subarray}{c}q\\
+(q,a)=1\end{subarray}}\sum_{\begin{subarray}{c}d\sim D\\
+(d,a)=1\end{subarray}}\sum_{\begin{subarray}{c}r_{1},r_{2}\sim R\\
+(r_{1}r_{2},a)=1\end{subarray}}\psi_{0}\Bigl(\frac{q}{Q}\Bigr)\frac{\lambda_{q,d,r_{1}}\overline{\lambda_{q,d,r_{2}}}}{{\varphi}(qdr_{2})qdr_{1}}\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N\\
+(n_{1},qdr_{1})=1\\
+(n_{2},qdr_{2})=1\end{subarray}}\alpha_{n_{1}}\overline{\alpha_{n_{2}}}$
+$\displaystyle\qquad\times\sum_{1{\,\leqslant}|h|{\,\leqslant}H_{1}}\hat{\psi}_{0}\Bigl(\frac{hM}{qdr_{1}}\Bigr)e\Bigl(\frac{ah\overline{n_{1}}}{qdr_{1}}\Bigr),$
+$\displaystyle\mathcal{E}_{2}$ $\displaystyle:=\sup_{0<|a|<x^{1+\epsilon}}\sum_{\begin{subarray}{c}q\\
+(q,a)=1\end{subarray}}\psi_{0}\Bigl(\frac{q}{Q}\Bigr)\sum_{\begin{subarray}{c}d\sim D\\
+(d,a)=1\end{subarray}}\sum_{\begin{subarray}{c}r_{1},r_{2}\sim R\\
+(r_{1},ar_{2})=1\\
+(r_{2},aqdr_{1})=1\end{subarray}}\frac{\lambda_{q,d,r_{1}}\overline{\lambda_{q,d,r_{2}}}}{qdr_{1}r_{2}}\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N\\
+n_{1}\equiv n_{2}\ (\mathrm{mod}\ qd)\\
+(n_{1},n_{2}qdr_{1})=1\\
+(n_{2},n_{1}qdr_{2})=1\\
+|n_{1}-n_{2}|{\,\geqslant}N/(\log{x})^{C}\end{subarray}}\alpha_{n_{1}}\overline{\alpha_{n_{2}}}$
+$\displaystyle\qquad\times\sum_{1{\,\leqslant}|h|{\,\leqslant}H_{2}}\hat{\psi}_{0}\Bigl(\frac{hM}{qdr_{1}r_{2}}\Bigr)e\Bigl(\frac{ah\overline{n_{1}r_{2}}}{qdr_{1}}+\frac{ah\overline{n_{2}qdr_{1}}}{r_{2}}\Bigr),$
+$\displaystyle H_{1}$ $\displaystyle:=\frac{QDR}{M}\log^{5}{x},$
+$\displaystyle H_{2}$ $\displaystyle:=\frac{QDR^{2}}{M}\log^{5}{x}.$      Proof.
+This is [27, Proposition 14.4] with $E=1$. The argument is uniform in the residue class $a$ (moreso than we need). ∎
+The following lemma imposes the uniformity constraint $|a|<x^{1+\epsilon}$.   Lemma 4.6 (Simplification of exponential sum).
+Let $N,M,Q,R{\,\leqslant}x$ with $NM\asymp x$ and
+(4.1)  $\displaystyle QR$ $\displaystyle<x^{2/3},$
+(4.2)  $\displaystyle QR^{2}$ $\displaystyle<Mx^{1-3\epsilon}.$
+Let $\lambda_{q,r}$ and $\alpha_{n}$ be complex sequences supported on $P^{-}(n),P^{-}(r){\,\geqslant}z_{0}$ with $|\lambda_{q,r}|{\,\leqslant}\tau(qr)^{B_{0}}$ and $|\alpha_{n}|{\,\leqslant}\tau(n)^{B_{0}}$. Let $H:=\frac{QR^{2}}{M}\log^{5}{x}$ and let
+$\displaystyle\mathcal{E}$ $\displaystyle:=\sup_{0<|a|<x^{1+\epsilon}}\sum_{\begin{subarray}{c}(q,a)=1\end{subarray}}\psi_{0}\Bigl(\frac{q}{Q}\Bigr)\sum_{\begin{subarray}{c}r_{1},r_{2}\sim R\\
+(r_{1},ar_{2})=1\\
+(r_{2},aqr_{2})=1\end{subarray}}\frac{\lambda_{q,r_{1}}\overline{\lambda_{q,r_{2}}}}{qr_{1}r_{2}}\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N\\
+n_{1}\equiv n_{2}\ (\mathrm{mod}\ q)\\
+(n_{1},n_{2}qr_{1})=1\\
+(n_{2},n_{1}qr_{2})=1\\
+|n_{1}-n_{2}|{\,\geqslant}N/(\log{x})^{C}\end{subarray}}\alpha_{n_{1}}\overline{\alpha_{n_{2}}}$
+$\displaystyle\qquad\qquad\times\sum_{1{\,\leqslant}|h|{\,\leqslant}H}\hat{\psi}_{0}\Bigl(\frac{hM}{qr_{1}r_{2}}\Bigr)e\Bigl(\frac{ah\overline{n_{1}r_{2}}}{qr_{1}}+\frac{ah\overline{n_{2}qr_{1}}}{r_{2}}\Bigr).$
+Then we have (uniformly in $C$)
+$\mathcal{E}\ll_{B_{0}}\exp((\log\log{x})^5)\sup_{\begin{subarray}{c}0<|a|<x^{1+\epsilon}\\
+R_{1},R_{2}{\,\leqslant}2R\end{subarray}}\sup_{\begin{subarray}{c}H^{\prime}{\,\leqslant}H\\
+Q^{\prime}{\,\leqslant}2Q\end{subarray}}|\mathcal{E}^{\prime}|+\frac{N^{2}}{Qx^{\epsilon}},$
+where
+$\mathcal{E}^{\prime}=\sum_{\begin{subarray}{c}Q{\,\leqslant}q{\,\leqslant}Q^{\prime}\\
+(q,a)=1\end{subarray}}\sum_{\begin{subarray}{c}R{\,\leqslant}r_{1}{\,\leqslant}R_{1}\\
+R{\,\leqslant}r_{2}{\,\leqslant}R_{2}\\
+(r_{1}ar_{2})=1\\
+(r_{2},aqr_{1})=1\end{subarray}}\frac{\lambda_{q,r_{1}}\overline{\lambda_{q,r_{2}}}}{qr_{1}r_{2}}\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N\\
+n_{1}\equiv n_{2}\ (\mathrm{mod}\ q)\\
+(n_{1},qr_{1}n_{2})=1\\
+(n_{2},qr_{2}n_{1})=1\\
+(n_{1}r_{2},n_{2})\in\mathcal{N}\\
+|n_{1}-n_{2}|{\,\geqslant}N/(\log{x})^{C}\end{subarray}}\alpha_{n_{1}}\overline{\alpha_{n_{2}}}\sum_{1{\,\leqslant}|h|{\,\leqslant}H^{\prime}}e\Bigl(\frac{ah\overline{n_{2}qr_{1}}(n_{1}-n_{2})}{n_{1}r_{2}}\Bigr),$
+and $\mathcal{N}$ is a set with the property that if $(a,b)\in\mathcal{N}$ and $(a^{\prime},b^{\prime})\in\mathcal{N}$ then we have $\gcd(a,b^{\prime})=\gcd(a^{\prime},b)=1$.    Proof.
+This follows as in [27, Lemma 14.5]. The only minor modification to the proof needed to obtain uniformity in $a$ is in the application of Bezout’s identity. We provide this for completeness: Indeed, by Bezout’s identity,
+$\displaystyle\frac{ah\overline{n_{1}r_{2}}}{qr_{1}}$ $\displaystyle=\frac{-ah\overline{qr_{1}}}{n_{1}r_{2}}+\frac{ah}{qr_{1}r_{2}n_{1}}\ (\mathrm{mod}\ 1).$
+Since $|h|{\,\leqslant}H=(QR\log^{5}{x})/M$, the final fraction is of size $O(a\log^{5}{x}/x)$, and so we see that
+$e\Bigl(\frac{ah\overline{n_{1}r_{2}}}{qr_{1}}+\frac{ah\overline{n_{2}qr_{1}}}{r_{2}}\Big)=e\Bigl(\frac{ah\overline{n_{2}qr_{1}}(n_{1}-n_{2})}{n_{1}r_{2}}\Bigr)+O\Bigl(\frac{a}{x}\log^{6}{x}\Bigr).$
+Assuming the residue is $|a|<x^{1+\epsilon}$, the error term above contributes to $\mathcal{E}$ a total
+$\ll N\Bigl(\frac{N}{Q}+1\Bigr)\frac{QR^{2}(\log{x})^{O_{B_{0}}(1)}}{Mx^{1-\epsilon}}\ll_{B_{0}}\frac{N^{2}x^{\epsilon}}{Q}\Bigl(\frac{QR^{2}}{Mx}+\frac{Q^{2}R^{2}}{x^{2}}\Bigr)\ll_{B_{0}}\frac{N^{2}}{Qx^{\epsilon}},$
+using (4.1) and (4.2). The proof that $\mathcal{E}\ll_{B_{0}}\exp((\log\log{x})^5)\sup|\mathcal{E}^{\prime}|+N^{2}/Qx^{\epsilon}$ now follows exactly as in [27, Lemma 14.5]. ∎    Lemma 4.7 (Second exponential sum estimate).
+Let
+(4.3)  $\displaystyle DRN^{3/2}$ $\displaystyle<x^{1-2\epsilon},$
+(4.4)  $\displaystyle QDR$ $\displaystyle<x^{1-2\epsilon}.$
+Let $\alpha_{n}$, $\lambda_{d,r}$ be complex sequences with $|\lambda_{d,r}|,|\alpha_{n}|{\,\leqslant}x^{o(1)}$. Let $H_{1}:=NQDR(\log{x})^{5}/x$ and let
+$\widetilde{\mathcal{B}}:=\sup_{a\neq 0}\sum_{\begin{subarray}{c}q\\
+(q,a)=1\end{subarray}}\sum_{\begin{subarray}{c}d\sim D\\
+(d,a)=1\end{subarray}}\sum_{\begin{subarray}{c}r_{1},r_{2}\sim R\\
+(r_{1}r_{2},a)=1\end{subarray}}\psi_{0}\Bigl(\frac{q}{Q}\Bigr)\frac{\lambda_{d,r_{1}}\overline{\lambda_{d,r_{2}}}}{{\varphi}(qdr_{2})qdr_{1}}\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N\\
+(n_{1},qdr_{1})=1\\
+(n_{2},qdr_{2})=1\end{subarray}}\alpha_{n_{1}}\overline{\alpha_{n_{2}}}\sum_{1{\,\leqslant}|h|{\,\leqslant}H_{1}}\hat{\psi}_{0}\Bigl(\frac{hM}{qdr_{1}}\Bigr)e\Bigl(\frac{ah\overline{n_{1}}}{qdr_{1}}\Bigr)$
+Then we have
+$\widetilde{\mathcal{B}}\ll\frac{N^{2}}{QDx^{\epsilon}}.$      Proof.
+This is [28, Lemma 6.10]. The argument is uniform in the residue $a$, only applying Cauchy-Schwarz, a smooth majorant, and the Weil bound. See [27, Lemma 17.3]. ∎    Lemma 4.8 (Reduction to smoothed sums).
+Let $N{\,\geqslant}x^{\epsilon}$ and $z{\,\leqslant}z_{0}$ and let $\alpha_{m}$, $c_{q}$ be 1-bounded complex sequences.
+Imagine that for every choice of $N^{\prime},D,A,C>0$ with $N^{\prime}D\asymp N$ and $D{\,\leqslant}y_{0}$, and every smooth function $f$ supported on $[1/2,5/2]$ satisfying $f^{(j)}\ll_{j}(\log{x})^{Cj}$, and for every $1$-bounded complex sequence $\beta_{d}$ we have the estimate
+$\sup_{a\neq 0}\sum_{q\sim Q}c_{q}\sum_{m\sim M}\alpha_{m}\sum_{d\sim D}\beta_{d}\sum_{n^{\prime}}f\Bigl(\frac{n^{\prime}}{N^{\prime}}\Bigr)\Bigl(\mathbf{1}_{mn^{\prime}d\equiv a\ (\mathrm{mod}\ q)}-\frac{\mathbf{1}_{(mn^{\prime}d,q)=1}}{{\varphi}(q)}\Bigr)\ll_{A,C}\frac{x}{(\log{x})^{A}}.$
+Then for any $B>0$ and every interval $\mathcal{I}\subseteq[N,2N]$ we have
+$\sup_{a\neq 0}\sum_{q\sim Q}c_{q}\sum_{m\sim M}\alpha_{m}\sum_{\begin{subarray}{c}n\in\mathcal{I}\\
+P^{-}(n)>z\end{subarray}}\Bigl(\mathbf{1}_{mn\equiv a\ (\mathrm{mod}\ q)}-\frac{\mathbf{1}_{(mn,q)=1}}{{\varphi}(q)}\Bigr)\ll_{B}\frac{x}{(\log{x})^{B}}.$      Proof.
+This is [27, Lemma 19.2]. The argument is completely uniform in the residue $a$, using a smooth partition of unity and the Fundamental Lemma of the Sieve. ∎
+5. Well-factorable disperson estimates
+In this section we establish Proposition 3.1, which is the main result toward Theorem 1.7. This can be viewed as a refinement of [4, Theorem 1]. Indeed, Proposition 3.1 essentially includes [4, Theorem 1] as the special case $R=1$. The key advantage in our setup is to make use of the additional flexibility afforded by having a third factor available when manipulating the exponential sums. The argument does not have a specific regime when it is weakest; the critical case for Theorem 1.7 is the whole range $x^{1/10}{\,\leqslant}N{\,\leqslant}x^{1/3}$. (The terms with $N{\,\leqslant}x^{1/10}$ or $N>x^{1/3}$ can be handled by a combination of the result for $N\in[x^{1/10},x^{1/3}]$ and Proposition 3.2.)   Lemma 5.1 (Well-factorable exponential sum estimate).
+Let $Q<Nx^{-\epsilon}$, $NM\asymp x$, and
+(5.1)  $\displaystyle N^{2}R^{2}S$ $\displaystyle<x^{1-7\epsilon},$
+(5.2)  $\displaystyle a^{\theta}\;NR^{2}S^{5}Q$ $\displaystyle<x^{2-14\epsilon},$
+(5.3)  $\displaystyle(NR/S)^{2{\theta}}\;NR^{2}S^{5}Q$ $\displaystyle<x^{2-14\epsilon}.$
+Let $Q^{\prime}{\,\leqslant}2Q$, $H^{\prime}{\,\leqslant}x^{o(1)}QR^{2}S^{2}/M$, and $\gamma_{r},\lambda_{s},\alpha_{n}$ be 1-bounded complex coefficients, and denote
+$\displaystyle\mathcal{W}$ $\displaystyle:=\sup_{0<|a|<x^{1+\epsilon}}\sum_{\begin{subarray}{c}Q{\,\leqslant}q{\,\leqslant}Q^{\prime}\\
+(q,a)=1\end{subarray}}\sum_{\begin{subarray}{c}r_{1},r_{2}\sim R\end{subarray}}\sum_{\begin{subarray}{c}s_{1},s_{2}\sim S\\
+(r_{1}s_{1},ar_{2}s_{2})=1\\
+(r_{2}s_{2},aqdr_{1}s_{1})=1\\
+r_{1}s_{1}{\,\leqslant}B_{1}\\
+r_{2}s_{2}{\,\leqslant}B_{2}\end{subarray}}\frac{\gamma_{r_{1}}\lambda_{s_{1}}\overline{\gamma_{r_{2}}\lambda_{s_{2}}}}{r_{1}r_{2}s_{1}s_{2}q}\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N\\
+n_{1}\equiv n_{2}\ (\mathrm{mod}\ qd)\\
+(n_{1},n_{2}qdr_{1}s_{1})=1\\
+(n_{2},n_{1}qdr_{2}s_{2})=1\\
+(n_{1}r_{2}s_{2},n_{2})\in\mathcal{N}\\
+|n_{1}-n_{2}|{\,\geqslant}N/(\log{x})^{C}\end{subarray}}\alpha_{n_{1}}\overline{\alpha_{n_{2}}}$
+$\displaystyle\qquad\times\sum_{1{\,\leqslant}|h|{\,\leqslant}H^{\prime}}e\Bigl(\frac{ah(n_{1}-n_{2})\overline{n_{2}r_{1}s_{1}dq}}{n_{1}r_{2}s_{2}}\Bigr)$
+for some $(d,a)=1$ where $\mathcal{N}$ is a set with the property that if $(a,b)\in\mathcal{N}$ and $(a^{\prime},b^{\prime})\in\mathcal{N}$ then $\gcd(a,b^{\prime})=\gcd(a^{\prime},b)=1$.
+Then we have
+$\mathcal{W}\ll\frac{N^{2}}{Qx^{\epsilon}}.$      Proof.
+We first make a change of variables. Since we have $n_{1}\equiv n_{2}\ (\mathrm{mod}\ qd)$, we let $fdq=n_{1}-n_{2}$ for some integer $|f|{\,\leqslant}2N/dQ{\,\leqslant}2N/Q$, and we wish to replace $q$ with $(n_{1}-n_{2})/df$. We see that
+$(n_{1}-n_{2})\overline{dq}=f\ (\mathrm{mod}\ n_{1}r_{2}s_{2}).$
+Thus the exponential simplifies to
+$e\Bigl(\frac{ahf\overline{r_{1}s_{1}n_{2}}}{n_{1}r_{2}s_{2}}\Bigr).$
+The conditions $(n_{1},n_{2})=1$ and $n_{1}\equiv n_{2}\ (\mathrm{mod}\ dq)$ automatically imply $(n_{1}n_{2},dq)=1$, and so we find
+$\displaystyle\mathcal{W}$ $\displaystyle=\sup_{0<|a|<x^{1+\epsilon}}\sum_{1{\,\leqslant}|f|{\,\leqslant}2N/Q}\sum_{\begin{subarray}{c}r_{1},r_{2}\sim R\\
+(r_{1}r_{2},a)=1\end{subarray}}\sum_{\begin{subarray}{c}s_{2}\sim S\\
+(r_{2}s_{2},adr_{1})=1\\
+r_{2}s_{2}{\,\leqslant}B_{2}\end{subarray}}\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}n_{1},n_{2}\sim N\\
+n_{1}\equiv n_{2}\ (\mathrm{mod}\ df)\end{subarray}}\frac{\gamma_{r_{1}}\overline{\gamma_{r_{2}}\lambda_{s_{2}}}df}{r_{1}r_{2}s_{2}(n_{1}-n_{2})}$
+$\displaystyle\qquad\times\sum_{\begin{subarray}{c}s_{1}\sim S\\
+(s_{1},an_{1}r_{2}s_{2})=1\\
+r_{1}s_{1}{\,\leqslant}B_{1}\end{subarray}}\frac{\lambda_{s_{1}}}{s_{1}}\sum_{1{\,\leqslant}|h|{\,\leqslant}H^{\prime}}\alpha_{n_{1}}\overline{\alpha_{n_{2}}}e\Bigl(\frac{ahf\overline{r_{1}s_{1}n_{2}}}{n_{1}r_{2}s_{2}}\Bigr).$
+Here we have used $\sum^{\prime}$ to denote that fact that we have suppressed the conditions
+$\displaystyle(n_{1},n_{2}r_{1}s_{1})=1,$  $\displaystyle(n_{2},n_{1}r_{2}s_{2})=1,$  $\displaystyle(n_{1}r_{2}s_{2},n_{2})\in\mathcal{N},$
+$\displaystyle|n_{1}-n_{2}|{\,\geqslant}N/(\log{x})^{C},$  $\displaystyle((n_{1}-n_{2})/df,ar_{2}s_{2})=1,$  $\displaystyle Qdf{\,\leqslant}n_{1}-n_{2}{\,\leqslant}Q^{\prime}df.$
+We first remove the dependency between $r_{1}$ and $s_{1}$ from the constraint $r_{1}s_{1}{\,\leqslant}B_{1}$ by noting
+$\displaystyle\mathbf{1}_{r_{1}s_{1}{\,\leqslant}B_{1}}$ $\displaystyle=\int_{0}^{1}\Bigl(\sum_{j{\,\leqslant}B_{1}/r_{1}}e(-ju)\Bigr)e(s_{1}u)du$
+$\displaystyle=\int_{0}^{1}c_{r_{1},u}\min\Bigl(\frac{B_{1}}{R},|u|^{-1}\Bigr)e(s_{1}u)du$
+for some 1-bounded coefficients $c_{r_{1},u}$. Thus
+$\displaystyle\mathcal{W}$ $\displaystyle=\int_{0}^{1}\min\Bigl(\frac{B_{1}}{R},|u|^{-1}\Bigr)\mathcal{W}_{2}(u)du\ll(\log{x})\sup_{u}|\mathcal{W}_{2}(u)|,$
+where $\mathcal{W}_{2}=\mathcal{W}_{2}(u)$ is given by
+$\displaystyle\mathcal{W}_{2}$ $\displaystyle:=\sup_{0<|a|<x^{1+\epsilon}}\sum_{1{\,\leqslant}|f|{\,\leqslant}2N/Q}\sum_{\begin{subarray}{c}r_{1},r_{2}\sim R\\
+(r_{1}r_{2},a)=1\end{subarray}}\sum_{\begin{subarray}{c}s_{2}\sim S\\
+(r_{2}s_{2},adr_{1})=1\\
+r_{2}s_{2}{\,\leqslant}B_{2}\end{subarray}}\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}n_{1},n_{2}\sim N\\
+n_{1}\equiv n_{2}\ (\mathrm{mod}\ df)\end{subarray}}\frac{\gamma_{r_{1}}c_{r_{1},u}\overline{\gamma_{r_{2}}\lambda_{s_{2}}}df}{r_{1}r_{2}s_{2}(n_{1}-n_{2})}$
+$\displaystyle\qquad\times\sum_{\begin{subarray}{c}s_{1}\sim S\\
+(s_{1},an_{1}r_{2}s_{2})=1\end{subarray}}\frac{e(s_{1}u)\lambda_{s_{1}}}{s_{1}}\sum_{1{\,\leqslant}|h|{\,\leqslant}H^{\prime}}\alpha_{n_{1}}\overline{\alpha_{n_{2}}}e\Bigl(\frac{ahf\overline{r_{1}s_{1}n_{2}}}{n_{1}r_{2}s_{2}}\Bigr).$
+In order to show $\mathcal{W}\ll N^{2}/(Qx^{\epsilon})$ we see it is sufficient to show $\mathcal{W}_{2}\ll N^{2}/(Qx^{2\epsilon})$. We now apply Cauchy-Schwarz in the $f$, $n_{1}$, $n_{2}$, $r_{1}$, $r_{2}$ and $s_{2}$ variables. This gives
+$\displaystyle\mathcal{W}_{2}\ll\frac{NRS^{1/2}(\log{x})^{2}}{QR^{2}S^{2}}\mathcal{W}_{3}^{1/2},$
+where
+$\displaystyle\mathcal{W}_{3}$ $\displaystyle:=\sup_{0<|a|<x^{1+\epsilon}}\sum_{1{\,\leqslant}|f|{\,\leqslant}2N/Q}\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N\\
+n_{1}\equiv n_{2}\ (\mathrm{mod}\ df)\end{subarray}}\sum_{r_{1},r_{2}\sim R}$
+$\displaystyle\qquad\times\sum_{\begin{subarray}{c}s_{2}\sim S\\
+(n_{2}r_{1},n_{1}r_{2}s_{2})=1\end{subarray}}\Bigl|\sum_{\begin{subarray}{c}s_{1}\sim S\\
+(s_{1},an_{1}r_{2}s_{2})=1\end{subarray}}\sum_{1<|h|{\,\leqslant}H^{\prime}}\lambda_{s_{1}}^{\prime}e\Bigl(\frac{ahf\overline{r_{1}s_{1}n_{2}}}{n_{1}r_{2}s_{2}}\Bigr)\Bigr|^{2},$
+and where
+$\lambda_{s}^{\prime}:=\frac{S}{s}\lambda_{s}e(su)$
+are 1-bounded coefficients. Note that we have dropped many of the constraints on the summation for an upper bound. In order to show that $\mathcal{W}_{2}\ll N^{2}/(Qx^{2\epsilon})$ we see it is sufficient to show that $\mathcal{W}_{3}\ll N^{2}R^{2}S^{3}/x^{5\epsilon}$. We first drop the congruence condition on $n_{1},n_{2}\ (\mathrm{mod}\ df)$ for an upper bound, and then we combine $n_{2}r_{1}$ into a single variable $b$ and $n_{1}r_{2}s_{2}$ into a single variable $c$. Using the divisor bound to control the number of representations of $c$ and $b$, and inserting a smooth majorant, this gives
+$\displaystyle\mathcal{W}_{3}$ $\displaystyle{\,\leqslant}x^{o(1)}\sup_{\begin{subarray}{c}B\ll NR\\
+C\ll NRS\\
+F\ll N/Q\end{subarray}}\mathcal{W}_{4},$
+where
+$\displaystyle\mathcal{W}_{4}$ $\displaystyle:=\sup_{0<|a|<x^{1+\epsilon}}\sum_{b}\sum_{\begin{subarray}{c}c\\
+(b,c)=1\end{subarray}}g(b,c)\sum_{f\sim F}\Bigl|\sum_{\begin{subarray}{c}s_{1}\sim S\\
+(s_{1},ac)=1\end{subarray}}\sum_{1<|h|{\,\leqslant}H^{\prime}}\lambda_{s_{1}}^{\prime}e\Bigl(\frac{ahf\overline{bs_{1}}}{c}\Bigr)\Bigr|^{2}$
+$\displaystyle g(b,c)$ $\displaystyle:=\psi_{0}\Bigl(\frac{b}{B}\Bigr)\psi_{0}\Bigl(\frac{c}{C}\Bigr).$
+In order to show $\mathcal{W}_{3}\ll N^{2}R^{2}S^{3}/x^{5\epsilon}$, it is sufficient to show that
+(5.4)  $\mathcal{W}_{4}\ll\frac{N^{2}R^{2}S^{3}}{x^{6\epsilon}}.$
+We expand the square and swap the order of summation, giving
+$\mathcal{W}_{4}=\sup_{0<|a|<x^{1+\epsilon}}\sum_{\begin{subarray}{c}s_{1},s_{2}\sim S\\
+(s_{1}s_{2},a)=1\end{subarray}}\sum_{1<|h_{1}|,|h_{2}|{\,\leqslant}H^{\prime}}\lambda_{s_{1}}^{\prime}\overline{\lambda_{s_{2}}^{\prime}}\sum_{b}\sum_{f\sim F}\sum_{\begin{subarray}{c}c\\
+(c,bs_{1}s_{2})=1\end{subarray}}g(b,c)e\Bigl(afk\frac{\overline{bs_{1}s_{2}}}{c}\Bigr),$
+where
+$k=h_{1}s_{1}-h_{2}s_{2}.$
+We now split the sum according to whether $k=0$ or not.
+$\mathcal{W}_{4}=\mathcal{W}_{k=0}+\mathcal{W}_{k\neq 0}.$
+To show (5.4) it is sufficient to show
+(5.5)  $\mathcal{W}_{k=0}\ll\frac{N^{2}R^{2}S^{3}}{x^{6\epsilon}}\qquad\text{and}\qquad\mathcal{W}_{k\neq 0}\ll\frac{N^{2}R^{2}S^{3}}{x^{6\epsilon}}.$
+We first consider $\mathcal{W}_{k=0}$, and so terms with $h_{1}s_{1}=h_{2}s_{2}$. Given $h_{1},s_{1}$ there are at most $x^{o(1)}$ choices of $h_{2},s_{2}$, and so at most $x^{o(1)}HS$ choices of $h_{1},h_{2},s_{1},s_{2}$. Thus we see that
+$\displaystyle\mathcal{W}_{k=0}\ll x^{o(1)}HSBFC$ $\displaystyle\ll x^{o(1)}\frac{R^{2}S^{2}Q}{M}\cdot S\cdot NR\cdot\frac{N}{Q}\cdot NRS$
+$\displaystyle\ll\frac{N^{4}R^{4}S^{4}}{x^{1-\epsilon}}.$
+This gives $\mathcal{W}_{k=0}\ll N^{2}R^{2}S^{3}x^{-6\epsilon}$ as in (5.5), provided
+(5.6)  $N^{2}R^{2}S\ll x^{1-7\epsilon}.$
+We now consider $\mathcal{W}_{k\neq 0}$. We let $y=fk=f(h_{1}s_{1}-h_{2}s_{2})\ll x^{o(1)}NR^{2}S^{3}/M$ and $z=s_{1}s_{2}\ll S^{2}$. Recall $y=fk\neq 0$. Putting these variables in dyadic intervals and using the symmetry between $y$ and $-y$, we see that
+$\mathcal{W}_{k\neq 0}\ll\log{x}\sup_{0<|a|<x^{1+\epsilon}}\sum_{z\sim Z}\sum_{y\sim Y}b_{z,y}\Bigl|\sum_{b}\sum_{\begin{subarray}{c}c\\
+(c,zb)=1\end{subarray}}g(b,c)e\Bigl(\frac{ay\overline{zb}}{c}\Bigr)\Bigr|,$
+where $Z\asymp S^{2}$, $Y\ll x^{o(1)}NR^{2}S^{3}/M$ and
+$b_{z,y}=\mathop{\sum_{s_{1},s_{2}\sim S}\sum_{1{\,\leqslant}|h_{1}|,|h_{2}|{\,\leqslant}H^{\prime}}\sum_{f\sim F}}\limits_{\begin{subarray}{c}s_{1}s_{2}=z\\
+f(h_{1}s_{1}-h_{2}s_{2})=y\end{subarray}}1.$
+By Theorem 1.8 with (‘C’, ‘D’,‘N’,‘R’,‘S’,‘q’ ) $\rightarrow(C,B,Y,Z,1,1)$, we have that
+(5.7)  $\mathcal{W}_{k\neq 0}\ll x^{\epsilon}\;\mathcal{J},$
+where
+$\displaystyle\mathcal{J}^{2}$ $\displaystyle\ll\sum_{\begin{subarray}{c}n^{\prime\prime}\mid a^{\infty}\\
+n^{\prime\prime}\leq 2N\end{subarray}}(an^{\prime\prime})^{\theta}\Big(CS\Big(RS+\frac{N}{n^{\prime\prime}}\Big)(C+DR)+aNRS\Big)\|\tilde{\textbf{b}}(n^{\prime\prime})\|_{2}$
+$\displaystyle\quad+\Big(CS(CD\sqrt{R})^{2{\theta}}(N+RS)^{1-{\theta}}(C+DR)^{1-2{\theta}}+D^{2}NR\Big)\|\textbf{b}\|_{2}^{2}$
+(5.8)   $\displaystyle\ll\sum_{\begin{subarray}{c}n^{\prime\prime}\mid a^{\infty}\\
+n^{\prime\prime}\leq 2Y\end{subarray}}(an^{\prime\prime})^{\theta}\Big(C\Big(Z+\frac{Y}{n^{\prime\prime}}\Big)(C+BZ)+aYZ\Big)\|\tilde{\textbf{b}}(n^{\prime\prime})\|_{2}$
+$\displaystyle\quad+\Big(C(CB\sqrt{Z})^{2{\theta}}(Y+Z)^{1-{\theta}}(C+BZ)^{1-2{\theta}}+B^{2}YZ\Big)\|\textbf{b}\|_{2}^{2}$
+Since the above bound on $\mathcal{J}^{2}$ is increasing and polynomial in $C,B,Z,Y$, the maximal value is at most $x^{o(1)}$ times the value when $C=NRS$, $Z=S^{2}$, $Y=NR^{2}S^{3}/M$ and $B=NR$, and so it suffices to consider this case. We note that our bound $M>NR^{2}S$ from (5.6) then implies that that $Z>Y$, and so, noting that $BZ>C$ and $CBZ^{2}>B^{2}YZ$, this simplifies (5.8) to
+$\displaystyle\mathcal{J}^{2}$ $\displaystyle\ll\sum_{\begin{subarray}{c}n^{\prime\prime}\mid a^{\infty}\\
+n^{\prime\prime}\leq 2Y\end{subarray}}(an^{\prime\prime})^{\theta}\Big(CZ(BZ)+aYZ\Big)\|\tilde{\textbf{b}}(n^{\prime\prime})\|_{2}^{2}$
+$\displaystyle\quad+\Big(C(CB\sqrt{Z})^{2{\theta}}(Z)^{1-{\theta}}(BZ)^{1-2{\theta}}+B^{2}YZ\Big)\|\textbf{b}\|_{2}^{2}$
+(5.9)   $\displaystyle\ll\Big(CBZ+aY\Big)Z\sum_{\begin{subarray}{c}n^{\prime\prime}\mid a^{\infty}\\
+n^{\prime\prime}\leq 2Y\end{subarray}}(an^{\prime\prime})^{\theta}\|\tilde{\textbf{b}}(n^{\prime\prime})\|_{2}^{2}\ +\ \Big(C^{1+2{\theta}}BZ^{2-2{\theta}}+B^{2}YZ\Big)\|\textbf{b}\|_{2}^{2}.$
+Now we consider $\|\tilde{\textbf{b}}(n^{\prime\prime})\|_{2}$. We note that given a choice of $z,y$ there are $x^{o(1)}$ choices of $s_{1},s_{2},f,k$ with $z=s_{1}s_{2}$ and $n^{\prime\prime}y=fk$ by the divisor bound. Thus by Cauchy-Schwarz,
+$\displaystyle\|\tilde{\textbf{b}}(n^{\prime\prime})\|_{2}^{2}$ $\displaystyle=\sum_{z\sim Z}\sum_{y\sim Y/n^{\prime\prime}}b_{z,n^{\prime\prime}y}^{2}=\sum_{z\sim Z}\sum_{y\sim Y/n^{\prime\prime}}\Bigl(\sum_{\begin{subarray}{c}s_{1},s_{2}\sim S\\
+s_{1}s_{2}=z\end{subarray}}\sum_{\begin{subarray}{c}f\sim F\end{subarray}}\sum_{\begin{subarray}{c}k\asymp Y/F\\
+fk=n^{\prime\prime}y\end{subarray}}\sum_{\begin{subarray}{c}1{\,\leqslant}|h_{1}|,|h_{2}|\ll H\\
+k=h_{1}s_{1}-h_{2}s_{2}\end{subarray}}1\Bigr)^{2}$
+$\displaystyle\ll x^{o(1)}\sum_{y\sim Y/n^{\prime\prime}}\sum_{\begin{subarray}{c}s_{1},s_{2}\sim S\end{subarray}}\sum_{\begin{subarray}{c}f\sim F\end{subarray}}\sum_{\begin{subarray}{c}k\asymp Y/F\\
+fk=n^{\prime\prime}y\end{subarray}}\sum_{\begin{subarray}{c}1{\,\leqslant}|h_{1}|,|h_{1}^{\prime}|,|h_{2}|,|h_{2}^{\prime}|\ll H\\
+k=h_{1}s_{1}-h_{2}s_{2}=h_{1}^{\prime}s_{1}-h_{2}^{\prime}s_{2}\end{subarray}}1$
+$\displaystyle\ll x^{o(1)}\sum_{\begin{subarray}{c}s_{1},s_{2}\sim S\end{subarray}}\sum_{k\asymp Y/F}\sum_{\begin{subarray}{c}1{\,\leqslant}|h_{1}|,|h_{1}^{\prime}|,|h_{2}|,|h_{2}^{\prime}|\ll H\\
+k=h_{1}s_{1}-h_{2}s_{2}=h_{1}^{\prime}s_{1}-h_{2}^{\prime}s_{2}\end{subarray}}\sum_{\begin{subarray}{c}\frac{n^{\prime\prime}}{(n^{\prime\prime},k)}\mid f\sim F\end{subarray}}1$
+Note $k\asymp Y/F\asymp HS$. Then letting $c=n^{\prime\prime}/(n^{\prime\prime},k)<2F$, we have $\sum_{\begin{subarray}{c}c\mid f\sim F\end{subarray}}1<4F/c$ and $n^{\prime\prime}/c\mid k$, so that
+$\displaystyle\|\tilde{\textbf{b}}(n^{\prime\prime})\|_{2}^{2}$ $\displaystyle\ll x^{o(1)}\sum_{\begin{subarray}{c}c\ll F\\
+c\mid n^{\prime\prime}\end{subarray}}\sum_{\begin{subarray}{c}k\asymp HS\\
+n^{\prime\prime}/c\mid k\end{subarray}}\sum_{s_{1},s_{2}\sim S}\sum_{\begin{subarray}{c}1{\,\leqslant}|h_{1}|,|h_{1}^{\prime}|,|h_{2}|,|h_{2}^{\prime}|\ll H\\
+k=h_{1}s_{1}-h_{2}s_{2}=h_{1}^{\prime}s_{1}-h_{2}^{\prime}s_{2}\end{subarray}}\sum_{\begin{subarray}{c}c\mid f\sim F\end{subarray}}1$
+(5.10)   $\displaystyle\ll x^{o(1)}\sum_{\begin{subarray}{c}c\ll F\\
+c\mid n^{\prime\prime}\end{subarray}}\sum_{\begin{subarray}{c}k\asymp HS\\
+n^{\prime\prime}/c\mid k\end{subarray}}\sum_{\begin{subarray}{c}s_{1},s_{2}\sim S\\
+(s_{1},s_{2})=1\end{subarray}}\sum_{\begin{subarray}{c}|h_{1}|,|m_{1}|,|h_{2}|,|m_{2}|\ll H\\
+k=h_{1}s_{1}-h_{2}s_{2}\\
+t=m_{1}s_{1}=m_{2}s_{2}\end{subarray}}\frac{F}{c}.$
+Here we set $m_{1}=h_{1}-h_{1}^{\prime}$ and $m_{2}=h_{2}-h_{2}^{\prime}$, and noted $k=h_{1}s_{1}-h_{2}s_{2}=h_{1}^{\prime}s_{1}-h_{2}^{\prime}s_{2}$ implies that $t:=(h_{1}-h_{1}^{\prime})s_{1}=(h_{2}-h_{2}^{\prime})s_{2}$. We now handle the inner sum in (5.10):
+If $t=0$, this forces $m_{1}=m_{2}=0$. Then there are $O(HS)$ choices $h_{1},s_{1}$ and given $k$ by the divisor bound, $x^{o(1)}$ further choices of $h_{2},s_{2}$ such that $k=h_{1}s_{1}-h_{2}s_{2}$. Thus
+$\displaystyle\|\underset{[t=0]}{\tilde{\textbf{b}}(n^{\prime\prime})\|_{2}^{2}}$ $\displaystyle\ll x^{o(1)}\sum_{\begin{subarray}{c}c\ll F\\
+c\mid n^{\prime\prime}\end{subarray}}\sum_{\begin{subarray}{c}k\asymp HS\\
+n^{\prime\prime}/c\mid k\end{subarray}}\sum_{\begin{subarray}{c}s_{1},s_{2}\sim S\end{subarray}}\sum_{\begin{subarray}{c}|h_{1}|,|h_{2}|\ll H\\
+k=h_{1}s_{1}-h_{2}s_{2}\\
+t=0\end{subarray}}\frac{F}{c}$
+(5.11)   $\displaystyle\ll x^{o(1)}\sum_{\begin{subarray}{c}c\ll F\\
+c\mid n^{\prime\prime}\end{subarray}}\sum_{\begin{subarray}{c}k\asymp HS\\
+n^{\prime\prime}/c\mid k\end{subarray}}(HS)\frac{F}{c}\ll x^{o(1)}\sum_{\begin{subarray}{c}n^{\prime\prime}/HS\ll c\ll F\\
+c\mid n^{\prime\prime}\end{subarray}}\Big(\frac{HS}{n^{\prime\prime}}+\frac{1}{c}\Big)(HS)F\ll x^{o(1)}(HS)^{2}\frac{F}{n^{\prime\prime}}.$
+Otherwise suppose $t\neq 0$. For this, we factor out $d=(s_{1},s_{2})\ll S$ and $g=(m_{1},m_{2})$. There are $O(HS/d)$ choices of $h_{1},s_{1}$, and then given $k$ there are $x^{o(1)}$ choices of $h_{2},s_{2}$ such that $k=h_{1}s_{1}-h_{2}s_{2}$ by the divisor bound. Further, nonzero $t=m_{1}s_{1}=m_{2}s_{2}$ forces $m_{2}=s_{1}$ and $s_{2}=m_{1}$ by coprimality. In particular, this forces $H/g\asymp S/d$. Thus
+$\displaystyle\|\underset{[t\neq 0]}{\tilde{\textbf{b}}(n^{\prime\prime})\|_{2}^{2}}$ $\displaystyle\ll x^{o(1)}\sum_{\begin{subarray}{c}c\ll F\\
+c\mid n^{\prime\prime}\end{subarray}}\sum_{d\ll S}\sum_{g\asymp dH/S}\sum_{\begin{subarray}{c}k\asymp HS/d\\
+n^{\prime\prime}/c\mid kd\end{subarray}}\sum_{\begin{subarray}{c}s_{1},s_{2}\sim S/d\\
+(s_{1},s_{2})=1\end{subarray}}\sum_{\begin{subarray}{c}|m_{1}|,|m_{2}|\ll H/g\\
+(m_{1},m_{2})=1\end{subarray}}\sum_{\begin{subarray}{c}|h_{1}|,|h_{2}|\ll H\\
+k=h_{1}s_{1}-h_{2}s_{2}\\
+t=m_{1}s_{1}=m_{2}s_{2}\neq 0\end{subarray}}\frac{F}{c}$
+$\displaystyle\ll x^{o(1)}\sum_{\begin{subarray}{c}c\ll F\\
+c\mid n^{\prime\prime}\end{subarray}}\sum_{d\ll S}\sum_{g\asymp dH/S}\sum_{\begin{subarray}{c}k\asymp HS/d\\
+n^{\prime\prime}/bc\mid k\end{subarray}}\frac{HS}{d}\frac{F}{c},$
+noting $n^{\prime\prime}/c\mid kd$ implies $n^{\prime\prime}/bc\mid k$, where $b:=(d,n^{\prime\prime}/c)$. In particular $n^{\prime\prime}/bc\ll HS/d$, so
+$\displaystyle\|\underset{[t\neq 0]}{\tilde{\textbf{b}}(n^{\prime\prime})\|_{2}^{2}}$ $\displaystyle\ll x^{o(1)}\sum_{d\ll S}\sum_{g\asymp dH/S}\sum_{\begin{subarray}{c}n^{\prime\prime}d/bHS\ll c\ll F\\
+c\mid n^{\prime\prime}\end{subarray}}\Big(\frac{HS/d}{n^{\prime\prime}/bc}+1\Big)\frac{HS}{d}\frac{F}{c}$
+$\displaystyle\ll x^{o(1)}\sum_{d\ll S}\sum_{g\asymp dH/S}\frac{(d,n^{\prime\prime})}{d^{2}n^{\prime\prime}}(HS)^{2}F$
+(5.12)   $\displaystyle\ll x^{o(1)}H^{3}S\frac{F}{n^{\prime\prime}}\sum_{d\ll S}\frac{(d,n^{\prime\prime})}{d}\ll x^{o(1)}H^{3}S\frac{F}{n^{\prime\prime}}\sum_{b\mid n^{\prime\prime}}\sum_{d^{\prime}\ll S/b}\frac{1}{d^{\prime}}\ \ll\ x^{o(1)}H^{3}S\frac{F}{n^{\prime\prime}}$
+by the divisor bound. Note $S>NR^{2}S^{2}/M>H$, since $M>NR^{2}S$ by (5.6). Thus $(HS)^{2}>H^{3}S$, and so (5.11) and (5.12) give
+(5.13)  $\displaystyle\|\tilde{\textbf{b}}(n^{\prime\prime})\|_{2}^{2}$ $\displaystyle\ll\|\underset{[t=0]}{\tilde{\textbf{b}}(n^{\prime\prime})\|_{2}^{2}}+\|\underset{[t\neq 0]}{\tilde{\textbf{b}}(n^{\prime\prime})\|_{2}^{2}}\ \ll\ x^{o(1)}(HS)^{2}\frac{F}{n^{\prime\prime}}.$
+In particular, for $n^{\prime\prime}=1$ we have $\|\textbf{b}\|_{2}^{2}=\|\tilde{\textbf{b}}(1)\|_{2}^{2}\ll x^{o(1)}(HS)^{2}F$.
+Plugging back into (5.9), we obtain
+$\displaystyle\mathcal{J}^{2}\,x^{-o(1)}$ $\displaystyle\ll a^{\theta}\Big(CBZ+aY\Big)Z\sum_{\begin{subarray}{c}n^{\prime\prime}\mid a^{\infty}\\
+n^{\prime\prime}\leq 2Y\end{subarray}}(n^{\prime\prime})^{\theta}(HS)^{2}\frac{F}{n^{\prime\prime}}\ +\ \Big(C^{1+2{\theta}}BZ^{2-2{\theta}}+B^{2}YZ\Big)(HS)^{2}F$
+$\displaystyle\ll\bigg[a^{\theta}\big(CBZ+x^{1+\epsilon}Y\big)+\Big(C^{1+2{\theta}}BZ^{1-2{\theta}}+B^{2}Y\Big)\bigg]Z(HS)^{2}F$
+using $aY\ll x^{1+\epsilon}Y$, and $\sum_{n^{\prime\prime}}(n^{\prime\prime})^{\theta-1}\ll x^{\epsilon}$.
+Next, observe $CBZ<xY$: Indeed, to see this, we have $CBZ=(NRS)(NR)(S^{2})=N^{2}R^{2}S^{3}$ and $xY=x(NR^{2}S^{3}/M)=xNR^{2}S^{5}/M\asymp N^{2}R^{2}S^{5}$. By (5.6), $B^{2}=N^{2}R^{2}<x$ and so $B^{2}Y<xY$. Thus we obtain
+(5.14)  $\displaystyle\mathcal{J}^{2}$ $\displaystyle\ll x^{\epsilon}\bigg[a^{\theta}xY+CBZ(C/Z)^{2{\theta}}\bigg]Z(HS)^{2}F.$
+Thus $\mathcal{W}_{k\neq 0}^{2}<x^{\epsilon}\mathcal{J}^{2}$ is less than $(N^{2}R^{2}S^{3}x^{-6\epsilon})^{2}$, provided
+$\displaystyle\bigg[a^{\theta}xY+CBZ(C/Z)^{2{\theta}}\bigg]<\Big(\frac{N^{2}R^{2}S^{3}}{x^{7\epsilon}HS}\Big)^{2}/ZF$ $\displaystyle=\Big(\frac{N^{2}R^{2}S^{2}}{x^{7\epsilon}QR^{2}S^{2}/M}\Big)^{2}/(S^{2}N/Q)$
+$\displaystyle=\Big(\frac{N^{2}M}{x^{7\epsilon}QS}\Big)^{2}\frac{Q}{N}\asymp\frac{Nx^{2-14\epsilon}}{QS^{2}}.$
+This is equivalent to the inequalities
+$\displaystyle\frac{Nx^{2-14\epsilon}}{QS^{2}}$ $\displaystyle>a^{\theta}xY=a^{\theta}x\frac{N^{2}R^{2}S^{3}}{x}$
+$\displaystyle\frac{Nx^{2-14\epsilon}}{QS^{2}}$ $\displaystyle>CBZ(C/Z)^{2{\theta}}=(NRS)(NR)(S^{2})\Big(\frac{NRS}{S^{2}}\Big)^{2{\theta}}=N^{2}R^{2}S^{3}\Big(\frac{NR}{S}\Big)^{2{\theta}}$
+Simplifying, we conclude $\mathcal{W}_{k\neq 0}<N^{2}R^{2}S^{3}x^{-6\epsilon}$ holds provided
+(5.15)  $\displaystyle a^{\theta}NR^{2}S^{5}Q$ $\displaystyle<x^{2-14\epsilon},$
+(5.16)  $\displaystyle(NR/S)^{2{\theta}}NR^{2}S^{5}Q$ $\displaystyle<x^{2-14\epsilon}.$
+∎    Proposition 5.2 (Well-factorable estimate for convolutions).
+Let $NM\asymp x$, and $Q_{1},Q_{2},Q_{3}$ satisfy
+$\displaystyle Q_{1}$ $\displaystyle<\frac{N}{x^{\epsilon}},$
+$\displaystyle N^{2}Q_{2}Q_{3}^{2}$ $\displaystyle<x^{1-8\epsilon},$
+$\displaystyle a^{\theta}\;NQ_{1}Q_{2}^{5}Q_{3}^{2}$ $\displaystyle<x^{2-15\epsilon},$
+$\displaystyle(NQ_{3}/Q_{2})^{2{\theta}}\;NQ_{1}Q_{2}^{5}Q_{3}^{2}$ $\displaystyle<x^{2-15\epsilon}.$
+Let $\alpha_{n},\beta_{m}$ be $1$-bounded complex sequences such that $\alpha_{n}$ satisfies the Siegel-Walfisz condition (2.2) and $\alpha_{n}$ is supported on $n$ with all prime factors bigger than $z_{0}=x^{1/(\log\log{x})^{3}}$. Let $\gamma_{q_{1}},\lambda_{q_{2}},\nu_{q_{3}}$ be 1-bounded complex coefficients supported on $(q_{i},a)=1$ for $i\in\{1,2,3\}$. Let
+$\Delta(q):=\sum_{n\sim N}\alpha_{n}\sum_{m\sim M}\beta_{m}\Bigl(\mathbf{1}_{nm\equiv a\ (\mathrm{mod}\ q)}-\frac{\mathbf{1}_{(nm,q)=1}}{{\varphi}(q)}\Bigr).$
+Then for every $A>0$ we have
+$\sup_{0<|a|<x^{1+\epsilon}}\sum_{q_{1}\sim Q_{1}}\sum_{q_{2}\sim Q_{2}}\sum_{q_{3}\sim Q_{3}}\gamma_{q_{1}}\lambda_{q_{2}}\nu_{q_{3}}\Delta(q_{1}q_{2}q_{3})\ll_{A}\frac{x}{(\log{x})^{A}}.$      Proof.
+First we factor $q_{2}=q_{2}^{\prime}q_{2}^{\prime\prime}$ and $q_{3}=q_{3}^{\prime}q_{3}^{\prime\prime}$ where $P^{-}(q_{2}^{\prime}),P^{-}(q_{3}^{\prime})>z_{0}{\,\geqslant}P^{+}(q_{2}^{\prime\prime}),P^{+}(q_{3}^{\prime\prime})$ into parts with large and small prime factors. By putting these in dyadic intervals, we see that it suffices to show for every $A>0$ and every choice of $Q_{2}^{\prime}Q_{2}^{\prime\prime}\asymp Q_{2}$, $Q_{3}^{\prime}Q_{3}^{\prime\prime}\asymp Q_{3}$ that
+$\displaystyle\sup_{0<|a|<x^{1+\epsilon}}\sum_{q_{1}\sim Q_{1}}\sum_{\begin{subarray}{c}q_{2}^{\prime}\sim Q_{2}^{\prime}\\
+P^{-}(q_{2}^{\prime})>z_{0}\end{subarray}}\sum_{\begin{subarray}{c}q_{2}^{\prime\prime}\sim Q_{2}^{\prime\prime}\\
+P^{+}(q_{2}^{\prime\prime}){\,\leqslant}z_{0}\end{subarray}}\sum_{\begin{subarray}{c}q_{3}^{\prime}\sim Q_{3}^{\prime}\\
+P^{-}(q_{3}^{\prime}){\,\geqslant}z_{0}\end{subarray}}\sum_{\begin{subarray}{c}q_{3}^{\prime\prime}\sim Q_{3}^{\prime\prime}\\
+P^{+}(q_{3}^{\prime\prime}){\,\leqslant}z_{0}\end{subarray}}\gamma_{q_{1}}\lambda_{q_{2}^{\prime}q_{2}^{\prime\prime}}\nu_{q_{3}^{\prime}q_{3}^{\prime\prime}}\Delta(q_{1}q_{2}^{\prime}q_{2}^{\prime\prime}q_{3}^{\prime}q_{3}^{\prime\prime})\ll_{A}\frac{x}{(\log{x})^{A}}.$
+By Lemma 4.4 we have the result unless $Q_{2}^{\prime\prime},Q_{3}^{\prime\prime}{\,\leqslant}y_{0}=x^{1/\log\log{x}}$. We let $d=q_{2}^{\prime\prime}q_{3}^{\prime\prime}$ and define
+$\lambda_{q,d,r}:=\mathbf{1}_{P^{-}(r)>z_{0}}\sum_{\begin{subarray}{c}q_{2}^{\prime\prime}q_{3}^{\prime\prime}=d\\
+q_{1}\sim Q_{1}\\
+q_{2}^{\prime\prime}\sim Q_{2}^{\prime\prime}\\
+q_{3}^{\prime\prime}\sim Q_{3}^{\prime\prime}\\
+P^{+}(q_{2}^{\prime\prime}q_{3}^{\prime\prime}){\,\leqslant}z_{0}\end{subarray}}\,\,\sum_{\begin{subarray}{c}q_{2}^{\prime}q_{3}^{\prime}=r\\
+q_{2}^{\prime}\sim Q_{2}^{\prime}\\
+q_{3}^{\prime}\sim Q_{3}^{\prime}\end{subarray}}\lambda_{q_{2}^{\prime}q_{2}^{\prime\prime}}\nu_{q_{3}^{\prime}q_{3}^{\prime\prime}}.$
+We note that $\lambda_{q,d,r}$ doesn’t depend on $q$. With this definition we see it suffices to show that for every $A>0$ and every choice of $D,R$ with $DR\asymp Q_{2}Q_{3}$ and $D{\,\leqslant}y_{0}^{2}$ we have that
+$\sup_{0<|a|<x^{1+\epsilon}}\sum_{q\sim Q_{1}}\sum_{d\sim D}\sum_{r\sim R}\gamma_{q}\lambda_{q,d,r}\Delta(qdr)\ll_{A}\frac{x}{(\log{x})^{A}}.$
+We now apply Proposition 4.5 (we may apply this since $N>Q_{1}x^{\epsilon}>Q_{1}D(\log{x})^{C}$ and $N<x^{1-\epsilon}$ by assumption of the lemma). This shows that it suffices to show that
+$|\mathcal{E}_{1}|+|\mathcal{E}_{2}|\ll\frac{N^{2}}{DQ_{1}y_{0}},$
+where
+$\displaystyle\mathcal{E}_{1}$ $\displaystyle:=\sup_{0<|a|<x^{1+\epsilon}}\sum_{\begin{subarray}{c}q\\
+(q,a)=1\end{subarray}}\sum_{\begin{subarray}{c}d\sim D\\
+(d,a)=1\end{subarray}}\sum_{\begin{subarray}{c}r_{1},r_{2}\sim R\\
+(r_{1}r_{2},a)=1\end{subarray}}\psi_{0}\Bigl(\frac{q}{Q_{1}}\Bigr)\frac{\lambda_{q,d,r_{1}}\overline{\lambda_{q,d,r_{2}}}}{{\varphi}(qdr_{2})qdr_{1}}\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N\\
+(n_{1},qdr_{1})=1\\
+(n_{2},qdr_{2})=1\end{subarray}}\alpha_{n_{1}}\overline{\alpha_{n_{2}}}$
+$\displaystyle\qquad\times\sum_{1{\,\leqslant}|h|{\,\leqslant}H_{1}}\hat{\psi}_{0}\Bigl(\frac{hM}{qdr_{1}}\Bigr)e\Bigl(\frac{ah\overline{n_{1}}}{qdr_{1}}\Bigr),$
+$\displaystyle\mathcal{E}_{2}$ $\displaystyle:=\sup_{0<|a|<x^{1+\epsilon}}\sum_{\begin{subarray}{c}q\\
+(q,a)=1\end{subarray}}\psi_{0}\Bigl(\frac{q}{Q_{1}}\Bigr)\sum_{\begin{subarray}{c}d\sim D\\
+(d,a)=1\end{subarray}}\sum_{\begin{subarray}{c}r_{1},r_{2}\sim R\\
+(r_{1},ar_{2})=1\\
+(r_{2},aqdr_{1})=1\end{subarray}}\frac{\lambda_{q,d,r_{1}}\overline{\lambda_{q,d,r_{2}}}}{qdr_{1}r_{2}}\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N\\
+n_{1}\equiv n_{2}\ (\mathrm{mod}\ qd)\\
+(n_{1},n_{2}qdr_{1})=1\\
+(n_{2},n_{1}qdr_{2})=1\\
+|n_{1}-n_{2}|{\,\geqslant}N/(\log{x})^{C}\end{subarray}}\alpha_{n_{1}}\overline{\alpha_{n_{2}}}$
+$\displaystyle\qquad\times\sum_{1{\,\leqslant}|h|{\,\leqslant}H_{2}}\hat{\psi}_{0}\Bigl(\frac{hM}{qdr_{1}r_{2}}\Bigr)e\Bigl(\frac{ah\overline{n_{1}r_{2}}}{qdr_{1}}+\frac{ah\overline{n_{2}qdr_{1}}}{r_{2}}\Bigr),$
+$\displaystyle H_{1}$ $\displaystyle:=\frac{QDR}{M}\log^{5}{x},$
+$\displaystyle H_{2}$ $\displaystyle:=\frac{QDR^{2}}{M}\log^{5}{x}.$
+Since $\lambda_{q,d,r}$ is independent of $q$, we may apply Lemma 4.7 to conclude that
+$\mathcal{E}_{1}\ll\frac{N^{2}}{Q_{1}Dx^{\epsilon}},$
+provided we have
+(5.17)  $\displaystyle DRN^{3/2}$ $\displaystyle<x^{1-2\epsilon},$
+(5.18)  $\displaystyle Q_{1}DR$ $\displaystyle<x^{1-2\epsilon}.$
+These are both implied by the conditions of the lemma, recalling that $DR\asymp Q_{2}Q_{3}$.
+Thus it remains to bound $\mathcal{E}_{2}$. Since $D{\,\leqslant}y_{0}^{2}=x^{o(1)}$, it suffices to show
+$\mathcal{E}_{3}\ll\frac{N^{2}}{Q_{1}x^{\epsilon/10}},$
+for each $d{\,\leqslant}y_{0}^{2}$, where $\mathcal{E}_{3}=\mathcal{E}_{3}(d)$ is given by
+$\displaystyle\mathcal{E}_{3}$ $\displaystyle:=\sup_{0<|a|<x^{1+\epsilon}}\sum_{\begin{subarray}{c}(q,a)=1\end{subarray}}\psi_{0}\Bigl(\frac{q}{Q_{1}}\Bigr)\sum_{\begin{subarray}{c}r_{1},r_{2}\sim R\\
+(r_{1},ar_{2})=1\\
+(r_{2},aqdr_{1})=1\end{subarray}}\frac{\lambda_{q,d,r_{1}}\overline{\lambda_{q,d,r_{2}}}}{qr_{1}r_{2}}\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N\\
+n_{1}\equiv n_{2}\ (\mathrm{mod}\ qd)\\
+(n_{1},n_{2}qdr_{1})=1\\
+(n_{2},n_{1}qdr_{2})=1\\
+|n_{1}-n_{2}|{\,\geqslant}N/(\log{x})^{C}\end{subarray}}\alpha_{n_{1}}\overline{\alpha_{n_{2}}}$
+$\displaystyle\qquad\qquad\times\sum_{1{\,\leqslant}|h|{\,\leqslant}H_{2}}\hat{\psi}_{0}\Bigl(\frac{hM}{qdr_{1}r_{2}}\Bigr)e\Bigl(\frac{ah\overline{n_{1}r_{2}}}{qdr_{1}}+\frac{ah\overline{n_{2}qdr_{1}}}{r_{2}}\Bigr).$
+Since $\lambda_{q,d,r}$ is independent of $q$ and we treat each $d$ separately, we may suppress the $q,d$ dependence by writing $\lambda_{r}$ in place of $\lambda_{q,d,r}$. We now apply Lemma 4.6. This shows it suffices to show that
+$\sup_{\begin{subarray}{c}0<|a|<x^{1+\epsilon}\\
+R_{1},R_{2}{\,\leqslant}2R\end{subarray}}\sup_{\begin{subarray}{c}H^{\prime}{\,\leqslant}H\\
+Q^{\prime}{\,\leqslant}2Q\end{subarray}}\mathcal{E}^{\prime}\ll\frac{N^{2}}{Q_{1}x^{\epsilon/2}},$
+where
+$\mathcal{E}^{\prime}:=\sum_{\begin{subarray}{c}Q_{1}{\,\leqslant}q{\,\leqslant}Q_{1}^{\prime}\\
+(q,a)=1\end{subarray}}\sum_{\begin{subarray}{c}R{\,\leqslant}r_{1}{\,\leqslant}R_{1}\\
+R{\,\leqslant}r_{2}{\,\leqslant}R_{2}\\
+(r_{1},ar_{2})=1\\
+(r_{2},aqdr_{1})=1\end{subarray}}\frac{\lambda_{r_{1}}\overline{\lambda_{r_{2}}}}{qdr_{1}r_{2}}\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N\\
+n_{1}\equiv n_{2}\ (\mathrm{mod}\ qd)\\
+(n_{1},qdr_{1}n_{2})=1\\
+(n_{2},qdr_{2}n_{1})=1\\
+(n_{1}r_{2},n_{2})\in\mathcal{N}\end{subarray}}\alpha_{n_{1}}\overline{\alpha_{n_{2}}}\sum_{1{\,\leqslant}|h|{\,\leqslant}H^{\prime}}e\Bigl(\frac{ah\overline{n_{2}qdr_{1}}(n_{1}-n_{2})}{n_{1}r_{2}}\Bigr).$
+We recall the definition of $\lambda_{q,d,r}$ and expand it as a sum. Since $d$ is fixed, there are $x^{o(1)}$ possible choices of $q_{2}^{\prime\prime},q_{3}^{\prime\prime}$. Fixing one such choice, we then see $\mathcal{E}^{\prime}$ is precisely of the form considered in Lemma 5.1. This then gives the result, provided
+$\displaystyle Q_{1}$ $\displaystyle<\frac{N}{x^{\epsilon}},$
+$\displaystyle N^{2}Q_{2}^{\prime}Q_{3}^{\prime}{}^{2}$ $\displaystyle<x^{1-7\epsilon},$
+$\displaystyle a^{\theta}\;NQ_{1}Q_{2}^{\prime}{}^{5}Q_{3}^{\prime}{}^{2}$ $\displaystyle<x^{2-14\epsilon},$
+$\displaystyle(NQ_{3}^{\prime}/Q_{2}^{\prime})^{2{\theta}}\;NQ_{1}Q_{2}^{\prime}{}^{5}Q_{3}^{\prime}{}^{2}$ $\displaystyle<x^{2-14\epsilon}.$
+Since $Q_{2}^{\prime}{\,\leqslant}Q_{2}$ and $Q_{3}^{\prime}{\,\leqslant}Q_{3}$, these bounds follow from the assumptions of the lemma. ∎    Proof of Proposition 3.1.
+First we note that by Lemma 4.1 the set of $n,m$ with $\max(|\alpha_{n}|,|\beta_{m}|)$ ${\,\geqslant}(\log{x})^{C}$ and $nm\equiv a\ (\mathrm{mod}\ q)$ has size $\ll x(\log{x})^{O_{B_{0}}(1)-C}/q$, so these terms contribute negligibly if $C=C(A,B_{0})$ is large enough. Thus, by dividing through by $(\log{x})^{2C}$ and considering $A+2C$ in place of $A$, it suffices to show the result when all the sequences are 1-bounded. ($\alpha_{n}$ still satisfies (2.2) by Lemma 4.3.) The result follows from the Bombieri-Vinogradov Theorem if $Q{\,\leqslant}x^{1/2-\epsilon}$, so we may assume that $Q\in[x^{1/2-\epsilon},x^{5/8-10\epsilon}]$.
+We use Lemma 4.2 to remove the condition $nm\in\mathcal{I}$, and see suffices to show for $B=B(A)$ sufficiently large in terms of $A$
+(5.19)  $\sup_{0<|a|<x^{1+\epsilon}}\sum_{q{\,\leqslant}Q}\lambda_{q}\sum_{n\in\mathcal{I}_{N}}\alpha_{n}\sum_{\begin{subarray}{c}m\in\mathcal{I}_{M}\end{subarray}}\beta_{m}\Bigl(\mathbf{1}_{nm\equiv a\ (\mathrm{mod}\ q)}-\frac{\mathbf{1}_{(nm,q)=1}}{{\varphi}(q)}\Bigr)\ll_{B}\frac{x}{(\log{x})^{B}}$
+uniformly over all intervals $\mathcal{I}_{N}\subseteq[N,2N]$ and $\mathcal{I}_{M}\subseteq[M,2M]$.
+Write $Q=x^{\boldsymbol{\vartheta}}$ and take $v\in[.35,.50]$ to be determined. Let us define for $x^{\epsilon}{\,\leqslant}N{\,\leqslant}x^{1/3+\epsilon}$
+$Q_{1}:=\frac{N}{x^{\epsilon}},\qquad Q_{2}:=x^{{\boldsymbol{\vartheta}}-v+\epsilon},\qquad Q_{3}:=\frac{x^{v}}{N}.$
+We note that $Q_{1}Q_{2}Q_{3}=x^{\boldsymbol{\vartheta}}$ and $Q_{1},Q_{2},Q_{3}{\,\geqslant}1$. Since $\lambda_{q}$ is triply well-factorable of level $Q=x^{\boldsymbol{\vartheta}}$, we can write
+(5.20)  $\lambda_{q}=\sum_{q_{1}q_{2}q_{3}=q}\gamma^{(1)}_{q_{1}}\gamma^{(2)}_{q_{2}}\gamma^{(3)}_{q_{3}},$
+for some 1-bounded sequences $\gamma^{(1)},\gamma^{(2)},\gamma^{(3)}$ with $\gamma^{(i)}_{q}$ supported on $q{\,\leqslant}Q_{i}$ for $i\in\{1,2,3\}$.
+We now substitute (5.20) into (5.19) and put each of $q_{1},q_{2},q_{3}$ into one of $O(\log^{3}{x})$ dyadic intervals $(Q_{1}^{\prime},2Q_{1}^{\prime}]$, $(Q_{2}^{\prime},2Q_{2}^{\prime}]$ and $(Q_{3}^{\prime},2Q_{3}^{\prime}]$ respectively. Since $Q_{1}^{\prime}{\,\leqslant}Q_{1}$, $Q_{2}^{\prime}{\,\leqslant}Q_{2}$ and $Q_{3}^{\prime}{\,\leqslant}Q_{3}$ and $Q_{1}Q_{2}Q_{3}=Q=x^{\boldsymbol{\vartheta}}$ we have
+$\displaystyle Q_{1}^{\prime}$ $\displaystyle{\,\leqslant}\frac{N}{x^{\epsilon}},$
+$\displaystyle N^{2}Q_{2}^{\prime}Q_{3}^{\prime}{}^{2}$ $\displaystyle{\,\leqslant}\frac{Q^{2}}{Q_{2}}x^{\epsilon}{\,\leqslant}Qx^{v+\epsilon}<x^{1-7\epsilon},$
+$\displaystyle a^{\theta}\;NQ_{1}^{\prime}Q_{2}^{\prime}{}^{5}Q_{3}^{\prime}{}^{2}$ $\displaystyle{\,\leqslant}a^{\theta}\;N^{2}Q_{2}^{5}Q_{3}^{2}{\,\leqslant}a^{\theta}\;Q^{2}Q_{2}^{3}$
+$\displaystyle\ =\frac{x^{\alpha\theta}\;Q^{5}}{x^{3v-3\epsilon}}<x^{2-14\epsilon}$
+since $|a|^{\theta}\ll x^{\alpha\theta}$, as well as,
+$\displaystyle(NQ_{3}^{\prime}/Q_{2}^{\prime})^{2{\theta}}\;NQ_{1}^{\prime}Q_{2}^{\prime}{}^{5}Q_{3}^{\prime}{}^{2}$ $\displaystyle{\,\leqslant}(x^{2v}/Q)^{2{\theta}}\;\frac{Q^{5}}{x^{3v-3\epsilon}}$
+$\displaystyle\ =Q^{5-2{\theta}}x^{v(4{\theta}-3)+3\epsilon}<x^{2-14\epsilon}$
+provided
+$\displaystyle{\boldsymbol{\vartheta}}+v$ $\displaystyle<1-8\epsilon,$
+$\displaystyle\alpha\theta+5{\boldsymbol{\vartheta}}-3v$ $\displaystyle<2-17\epsilon$
+$\displaystyle{\boldsymbol{\vartheta}}(5-2{\theta})+v(4{\theta}-3)$ $\displaystyle<2-17\epsilon$
+Choosing $v=1-{\boldsymbol{\vartheta}}-9\epsilon$, this simplifies as
+$\displaystyle\alpha\theta+8{\boldsymbol{\vartheta}}$ $\displaystyle<5-44\epsilon,$
+$\displaystyle{\boldsymbol{\vartheta}}(8-6{\theta})$ $\displaystyle<5-4{\theta}-44\epsilon$
+Thus for ${\boldsymbol{\vartheta}}=\min(\frac{5-4{\theta}}{8-6{\theta}},\,\frac{5-\alpha\theta}{8})$, we see that Proposition 5.2 now gives the result.
+Note such ${\boldsymbol{\vartheta}}\in[.57,.625]$ by ${\theta}{\,\leqslant}\frac{7}{32}$, in particular $v=1-{\boldsymbol{\vartheta}}-9\epsilon\in[.35,.5]$ as desired. ∎
+We have now established both Proposition 3.2 and Proposition 3.1, thereby completing the proof of Theorem 1.7.
+6. Factorization of well-factorable support
+For ${\boldsymbol{\vartheta}}\in[\tfrac{1}{2},1]$, let $D=x^{{\boldsymbol{\vartheta}}-2\delta}$ In this section, we establish a suitable factorization of the integers $d$ in the well-factorable support $\mathcal{D}^{\textnormal{well}}$,
+(6.1)  $\displaystyle\mathcal{D}^{\textnormal{well}}(D)\ =\ \big\{\,d=p_{1}\cdots p_{r}\ :\ p_{1}\cdots p_{m-1}p_{m}^{2}<D\quad{\rm for\ all}\ \ m{\,\leqslant}r\big\}.$
+This will serve as the key technical input for the proof of Theorems 1.1 and 1.2, since $\mathcal{D}^{\textnormal{well}}$ contains the support for the (upper and lower bound) linear sieve weights.
+Let us define
+(6.2)  $\displaystyle{\boldsymbol{\vartheta}}(t)={\boldsymbol{\vartheta}}_{\alpha}(t)$ $\displaystyle:=\min\Big(\frac{1+t}{2},\ \frac{1-(3/2-2{\theta})t}{1+{\theta}},\ 1-\frac{\alpha\theta+3t}{2}\Big).$
+Observe ${\boldsymbol{\vartheta}}(t)$ is a unimodal function of $t$, with maximum at the balance point $\mu$, given by $\mu=\min(\frac{1-{\theta}}{4-3{\theta}},\,\frac{1-\alpha\theta}{4})$, so we may express ${\boldsymbol{\vartheta}}(t)$ as
+$\displaystyle{\boldsymbol{\vartheta}}(t)$ $\displaystyle=\begin{cases}\min\big(\frac{1-(3/2-2{\theta})t}{1+{\theta}},\ 1-\frac{\alpha\theta+3t}{2}\big)&\text{if}\ \ t>\mu,\\
+\frac{1+t}{2}&\text{if}\ \ t{\,\leqslant}\,\mu.\end{cases}$     Proposition 6.1.
+Let $0<\delta<10^{-5}$ and $A\in[x^{\delta},x^{1/3-\delta/2}]$. Let $p_{1}{\,\geqslant}\cdots{\,\geqslant}p_{r}$ be primes and write $p_{i}=x^{t_{i}}$. If $d=p_{1}\cdots p_{r}\in\mathcal{D}^{\textnormal{well}}(x^{{\boldsymbol{\vartheta}}-2\delta})$, then there is a factorization $d=abc$ such that $a{\,\leqslant}A$ and
+(6.3)  $\begin{split}A^{2}\ bc^{2}&\ {\,\leqslant}\ x^{1-3\delta},\\
+x^{\alpha\theta}Aab^{5}c^{2}&\ {\,\leqslant}\ x^{2-3\delta},\\
+(Ac/b)^{2{\theta}}\,Aab^{5}c^{2}&\ {\,\leqslant}\ x^{2-2\delta},\end{split}$
+provided
+$\displaystyle{\boldsymbol{\vartheta}}\ {\,\leqslant}\ {\boldsymbol{\vartheta}}(t_{1}),$
+for ${\boldsymbol{\vartheta}}(t)$ as in (6.2). Moreover if $t_{1}{\,\leqslant}\,\mu:=\min(\frac{1-{\theta}}{4-3{\theta}},\,\frac{1-\alpha\theta}{4})$, then it suffices that
+$\displaystyle{\boldsymbol{\vartheta}}\ {\,\leqslant}\ {\boldsymbol{\vartheta}}(t_{1},t_{2},t_{3}):=\max\Big\{{\boldsymbol{\vartheta}}(t_{1})$ $\displaystyle,\,{\boldsymbol{\vartheta}}(t_{2}),\,{\boldsymbol{\vartheta}}(t_{1}+t_{2}),\,{\boldsymbol{\vartheta}}(t_{1}+t_{2}+t_{3}),\,w(t_{1},t_{2},t_{3}),\,w(t_{1},t_{3},t_{2})$
+(6.4)   $\displaystyle\ \ \psi\big({\boldsymbol{\vartheta}}(t_{1}+t_{3}),\,t_{1}+2t_{2}+t_{3}\big),\ \psi\big({\boldsymbol{\vartheta}}(t_{2}+t_{3}),\,2t_{1}+t_{2}+t_{3}\big)\Big\},$
+where $\psi(x,y):=x\cdot{\mathbf{1}}_{x{\,\geqslant}y}$ and
+$\displaystyle w(t_{1},t_{2},t_{3})$ $\displaystyle=\psi\Big(\min\Big\{\;\frac{(5-4{\theta})-(3-4{\theta})t_{3}}{8-6{\theta}},\;\frac{5-{\alpha\theta}-3t_{3}}{8},\;1-2t_{2}\Big\},\,\frac{1+t_{1}}{2}\Big).$      Remark 6.2.
+Using Selberg’s bound ${\theta}=\frac{1}{2}$, the result recovers Corollary 3.8 from [25].
+For notational ease we are using $A=Nx^{-\delta}$. Also, on the first attempt working through technicalities, we encourage the reader to set $\delta=0$ in order to better view the key features.
+Before proving the proposition, we need some lemmas. The first gives a general-purpose criterion to factor an integer $d$.   Lemma 6.3.
+Let $D=x^{{\boldsymbol{\vartheta}}-2\delta}$ for ${\boldsymbol{\vartheta}}<\frac{5}{8}$. If $d=abc$ factors for some $a,b,c{\,\geqslant}1$, with
+(6.5)  $\displaystyle a{\,\leqslant}A,\quad c{\,\leqslant}D/Ab,\quad b\in[x^{v},x^{u}],$
+then factorization $d=abc$ satisfies (6.3). Here the critical interval $[x^{v},x^{u}]$ is defined by
+(6.6)  $\displaystyle v:=2{\boldsymbol{\vartheta}}-1\qquad{\rm and}\qquad u:=\min\Big(\frac{1-(1+{\theta}){\boldsymbol{\vartheta}}}{3/2-2{\theta}},\,\frac{2-2{\boldsymbol{\vartheta}}-{\alpha\theta}}{3}\Big).$      Proof.
+Using $Ac{\,\leqslant}D/b$ we have
+$\displaystyle A^{2}\ bc^{2}$ $\displaystyle\ {\,\leqslant}\ D^{2}/b{\,\leqslant}x^{2({\boldsymbol{\vartheta}}-2\delta)-(2{\boldsymbol{\vartheta}}-1)}=x^{1-4\delta}.$
+as well as
+$\displaystyle(Ac/b)^{2{\theta}}Aab^{5}c^{2}{\,\leqslant}(D/b^{2})^{2{\theta}}D^{2}b^{3}$ $\displaystyle=D^{2+2{\theta}}b^{3-4{\theta}}$
+$\displaystyle{\,\leqslant}\,x^{2-4\delta}\qquad\qquad\text{provided}\qquad b^{3-4{\theta}}{\,\leqslant}x^{2-(2+2{\theta}){\boldsymbol{\vartheta}}}.$
+$\displaystyle x^{{\alpha\theta}}Aab^{5}c^{2}$ $\displaystyle{\,\leqslant}x^{{\alpha\theta}}D^{2}b^{3}$
+$\displaystyle{\,\leqslant}\,x^{2-4\delta}\qquad\qquad\text{provided}\qquad b^{3}{\,\leqslant}\,x^{2-2{\boldsymbol{\vartheta}}-{\alpha\theta}}.$
+That is, $b{\,\leqslant}\,x^{u}$ for $u=\min\big(\frac{1-(1+{\theta}){\boldsymbol{\vartheta}}}{3/2-2{\theta}},\,\frac{2-2{\boldsymbol{\vartheta}}-{\alpha\theta}}{3}\big)$.
+Hence for $b\in[x^{v},x^{u}]$ the factorization $d=abc$ satisfies (6.3). ∎
+Next, if the primes dividing $d$ are small enough, we may use the greedy algorithm to factor $d$ as follows.   Lemma 6.4.
+Let $D=x^{{\boldsymbol{\vartheta}}-2\delta}$ for ${\boldsymbol{\vartheta}}<\frac{5-{\alpha\theta}}{8}$, and take $v=2{\boldsymbol{\vartheta}}-1$ and $u$ as in (6.6). For $r{\,\geqslant}3$, let $p_{1}{\,\geqslant}\cdots{\,\geqslant}p_{r}$ be primes for which $d=p_{1}\cdots p_{r}\in\mathcal{D}^{\textnormal{well}}(D)$, and $p_{3}<x^{u-v}$ and ($p_{2}^{2}<x^{1-{\boldsymbol{\vartheta}}}$, $p_{1}<x^{v}$) or ($p_{1}^{2}<x^{1-{\boldsymbol{\vartheta}}}$, $p_{2}<x^{v}$). Then $d$ has a factorization $d=abc$ satisfying (6.3).    Proof.
+Let $(D_{1},D_{2},D_{3})=(A,\,D^{2}/x,\,x^{1-2\delta}/(DA))$. By assumption $p_{1}{\,\leqslant}D_{2}$ and $p_{2}^{2}{\,\leqslant}D_{1}D_{3}$, or $p_{2}{\,\leqslant}D_{2}$ and $p_{1}^{2}{\,\leqslant}D_{1}D_{3}$. Thus for some choice $\{d_{1},d_{2},d_{3}\}=\{p_{1},p_{2},p_{3}\}$ we have $d_{i}{\,\leqslant}D_{i}$ for all $i$.
+We now greedily append primes to $d_{i}$ while preserving $d_{i}{\,\leqslant}D_{i}$ for all $i$, i.e. where at the $j$th step we replace $d_{i}\mapsto d_{i}p_{j}$ (for one of $i=1,2,3$) provided $d_{i}p_{j}{\,\leqslant}D_{i}$. So starting from $j=3$, we stop either when we have exhausted all primes (i.e. $j=r$), or $d_{i}p_{j}>D_{i}$ for each $i=1,2,3$.
+In the former case, $d_{1}d_{2}d_{3}=d=p_{1}\cdots p_{r}$ and $d_{i}{\,\leqslant}D_{i}$ so we easily get $d_{1}{\,\leqslant}D_{1}=A$ and
+$\displaystyle A^{2}D_{2}D_{3}^{2}$ $\displaystyle=x^{1-4\delta},$
+as well as
+$\displaystyle(Ad_{3}/d_{2})^{2{\theta}}Ad_{1}d_{2}^{5}d_{3}^{2}$ $\displaystyle=A^{2{\theta}}d_{1}d_{2}^{5-2{\theta}}d_{3}^{2+2{\theta}}{\,\leqslant}A^{2+2{\theta}}D_{2}^{5-2{\theta}}D_{3}^{2+2{\theta}}$
+$\displaystyle=A^{2+2{\theta}}(D^{2}/x)^{5-2{\theta}}(x^{1-2\delta}/DA)^{2+2{\theta}}$
+$\displaystyle=D^{8}x^{-3-2\delta}=x^{8{\boldsymbol{\vartheta}}-3-2\delta}<x^{2-2\delta}$
+using ${\boldsymbol{\vartheta}}<\frac{5}{8}$. Similarly, we have
+$\displaystyle x^{\alpha\theta}Ad_{1}d_{2}^{5}d_{3}^{2}$ $\displaystyle=x^{\alpha\theta}A^{2}(D^{2}/x)^{5}(x^{1-2\delta}/DA)^{2}$
+$\displaystyle=x^{{\alpha\theta}-3-4\delta}D^{8}=x^{{\alpha\theta}-3-4\delta+8{\boldsymbol{\vartheta}}}<x^{2-2\delta}$
+using ${\boldsymbol{\vartheta}}<\frac{5-{\alpha\theta}}{8}$. Thus letting $a=d_{1},b=d_{2},c=d_{3}$ gives the desired factorisation for (6.3).
+In the latter case, there exists a terminal index $j<r$ for which $d_{i}p_{j}>D_{i}$ for all $i=1,2,3$. By assumption $j{\,\geqslant}3$, and so $p_{j}{\,\leqslant}p_{3}{\,\leqslant}x^{u-v}$ is smaller than the width of the interval $[x^{v},x^{u}]$. And since $d_{2}{\,\leqslant}D_{2}=x^{v}<d_{2}p_{j}$, we deduce $b:=d_{2}p_{j}$ lies in the interval $b\in[x^{v},x^{u}]$. Thus letting $C:=D_{2}D_{3}/b$, for each $l>j$ we have
+$\displaystyle p_{l}^{2}{\,\leqslant}\frac{D}{p_{1}\cdots p_{l-1}}=\frac{D_{1}D_{2}D_{3}}{d_{1}d_{2}d_{3}p_{j}\cdots p_{l-1}}=\frac{D_{1}C}{d_{1}d_{3}p_{j+1}\cdots p_{l-1}}.$
+So there is a factorization $ac=d_{1}d_{3}p_{j+1}\cdots p_{l}$ with $a{\,\leqslant}D_{1}=A$ and $c{\,\leqslant}C=D/(Abx^{2\delta})$. When $l=r$, recalling $b=d_{2}p_{j}$, we deduce a factorization
+$\displaystyle abc=d_{1}d_{2}d_{3}p_{j}\cdots p_{r}=p_{1}\cdots p_{r}=d.$
+Hence Lemma 6.3 implies that $d=abc$ satisfies (6.3). ∎
+In the following result, we factorize $d\in\mathcal{D}^{\textnormal{well}}(D)$ for variable level $D$, depending on the anatomy of $d$. As $\mathcal{D}^{\pm}\subset\mathcal{D}^{\textnormal{well}}$, this has implications to both upper and lower bounds for the standard linear sieve.   Proposition 6.5.
+Let $D=x^{{\boldsymbol{\vartheta}}-2\delta}$ with ${\boldsymbol{\vartheta}}<\frac{5}{8}$, and take $v$, $u$ as in (6.6). Let $p_{r}{\,\leqslant}\cdots{\,\leqslant}p_{1}{\,\leqslant}x^{u}$ be primes for which $d=p_{1}\cdots p_{r}\in\mathcal{D}^{\textnormal{well}}(D)$. Then $d$ has factorization $d=abc$ satisfying (6.3), provided one of the following holds:
+(i)
+$b\in[x^{v},\,x^{u}]$ for some $b\in\{p_{1},\,p_{2},\,p_{1}p_{2},\,p_{1}p_{2}p_{3}\}$
+(ii)
+$p_{1}p_{3}\in[x^{v},\,x^{u}]$ and $p_{2}^{2}{\,\leqslant}D/p_{1}p_{3}$
+(iii)
+$p_{2}p_{3}\in[x^{v},\,x^{u}]$ and $p_{1}^{2}{\,\leqslant}D/p_{2}p_{3}$
+(iv)
+$p_{3}\ {\,\leqslant}\ x^{u-v}$, and ($p_{1}\ {\,\leqslant}\ x^{v}$ and $p_{2}^{2}{\,\leqslant}x^{1-2\delta}/D$) or ($p_{2}\ {\,\leqslant}\ x^{v}$ and $p_{1}^{2}{\,\leqslant}x^{1-2\delta}/D$)      Proof.
+First suppose $b=p_{1}\cdots p_{i}\in[x^{v},\,x^{u}]$ for some $i\in\{1,2,3\}$, and let $C=D/Ab$. Since $p_{1}\cdots p_{i}p_{i+1}^{2}{\,\leqslant}D$, we get $p_{i+1}^{2}{\,\leqslant}D/b=AC$ so that either $p_{i+1}{\,\leqslant}A$ or $p_{i+1}{\,\leqslant}C$. Similarly $p_{1}\cdots p_{j-1}p_{j}^{2}{\,\leqslant}D$ for all $i<j{\,\leqslant}r$, we get $p_{j}^{2}{\,\leqslant}\frac{AC}{p_{i+1}\cdots p_{j-1}}$ and so by induction we may factor $p_{i+1}\cdots p_{r}=ac$ where $a{\,\leqslant}A$, $c{\,\leqslant}C$. Hence since $b\in[x^{v},\,x^{u}]$, by Lemma 6.3 $p_{1}\cdots p_{r}=abc$ satisfies (6.3).
+Else $p_{1},p_{1}p_{2},p_{1}p_{2}p_{3}\notin[x^{v},\,x^{u}]$. Suppose $b\in[x^{v},\,x^{u}]$ for some $b\in\{p_{2}p_{3},\,p_{1}p_{3},\,p_{2}\}$. By assumption $p_{1}{\,\leqslant}\,x^{u}$, so $p_{1}\notin[x^{v},\,x^{u}]$ further implies $p_{1}<x^{v}$. We have:
+•
+If $b=p_{2}$ then $p_{3}^{2}{\,\leqslant}D/p_{1}p_{2}=D/p_{1}b$ implies $p_{1}p_{3}=ac$ factors for $a{\,\leqslant}A,c{\,\leqslant}D/Ab$.
+•
+If $b=p_{1}p_{3}$ and $p_{2}^{2}{\,\leqslant}D/b$ by (ii), then $p_{2}{\,\leqslant}A$ or $p_{2}{\,\leqslant}D/Ab$.
+•
+If $b=p_{2}p_{3}$ and $p_{1}^{2}{\,\leqslant}D/b$ by (iii), then $p_{1}{\,\leqslant}A$ or $p_{1}{\,\leqslant}D/Ab$.
+For each $b\in[x^{v},\,x^{u}]$ above, we factored $p_{1}p_{2}p_{3}=abc$ where $a{\,\leqslant}A,c{\,\leqslant}D/Ab$. Then since $p_{1}\cdots p_{j-1}p_{j}^{2}{\,\leqslant}D$ for all $j{\,\leqslant}r$, by induction we may factor $p_{1}\cdots p_{r}=abc$ for $a{\,\leqslant}A,c{\,\leqslant}D/Ab$. By Lemma 6.3 $p_{1}\cdots p_{r}=abc$ will satisfy (6.3).
+Finally, suppose (iv) holds: $p_{3}\ {\,\leqslant}\ x^{u-v}$, $p_{2}^{2}{\,\leqslant}x^{1-2\delta}/D$, and $d_{2}:=p_{1}\ {\,\leqslant}\ x^{v}$. Then Lemma 6.4 completes the proof. ∎    Proof of Proposition 6.1.
+Recall $D=x^{{\boldsymbol{\vartheta}}-2\delta}$ and $p_{i}=x^{t_{i}}$. By Proposition 6.5, $d=p_{1}\cdots p_{r}$ has a factorization $d=abc$ satisfying (6.3) provided $t_{1}{\,\leqslant}u$, and one of the following holds:
+(i)
+$\tau\in[v,u]$ for some subsum $\tau\in\{t_{1},\,t_{2},\,t_{1}+t_{2},\,t_{1}+t_{2}+t_{3}\}$
+(ii)
+$t_{1}+t_{3}\in[v,u]$ and ${\boldsymbol{\vartheta}}{\,\geqslant}t_{1}+2t_{2}+t_{3}$
+(iii)
+$t_{2}+t_{3}\in[v,u]$ and ${\boldsymbol{\vartheta}}{\,\geqslant}2t_{1}+t_{2}+t_{3}$
+(iv)
+$t_{3}{\,\leqslant}u-v$ and ($t_{1}{\,\leqslant}v$ and $2t_{2}{\,\leqslant}1-{\boldsymbol{\vartheta}}$) or ($t_{2}{\,\leqslant}v$ and $2t_{1}{\,\leqslant}1-{\boldsymbol{\vartheta}}$)
+To this, note
+$\displaystyle 2{\boldsymbol{\vartheta}}-1=v\ {\,\leqslant}\ t\ {\,\leqslant}\ u=\min\Big(\frac{1-(1+{\theta}){\boldsymbol{\vartheta}}}{3/2-2{\theta}},\,\frac{2-2{\boldsymbol{\vartheta}}-{\alpha\theta}}{3}\Big)$
+so that
+(6.7)  $\displaystyle t\in[v,u]\qquad\Longleftrightarrow\qquad{\boldsymbol{\vartheta}}\ {\,\leqslant}\ \min\Big(\frac{1+t}{2},\ \frac{1-(3/2-2{\theta})t}{1+{\theta}},\ 1-\frac{{\alpha\theta}+3t}{2}\Big)=:{\boldsymbol{\vartheta}}(t).$
+For (i), by (6.7) we see (6.3) holds if ${\boldsymbol{\vartheta}}{\,\leqslant}\max\big\{{\boldsymbol{\vartheta}}(t_{1}),\,{\boldsymbol{\vartheta}}(t_{2}),\,{\boldsymbol{\vartheta}}(t_{1}+t_{2}),\,{\boldsymbol{\vartheta}}(t_{1}+t_{2}+t_{3})\big\}$.
+For (ii), by (6.7) we see (6.3) holds if $t_{1}+2t_{2}+t_{3}{\,\leqslant}{\boldsymbol{\vartheta}}{\,\leqslant}{\boldsymbol{\vartheta}}(t_{1}+t_{3})$. Recalling the notation $\psi(x,y)=x\cdot{\mathbf{1}}_{x{\,\geqslant}y}$, this is equivalent to the condition ${\boldsymbol{\vartheta}}{\,\leqslant}\psi\big({\boldsymbol{\vartheta}}(t_{1}+t_{3}),t_{1}+2t_{2}+t_{3}\big)$.
+For (iii) similarly, (6.3) holds if ${\boldsymbol{\vartheta}}{\,\leqslant}\psi\big({\boldsymbol{\vartheta}}(t_{2}+t_{3}),2t_{1}+t_{2}+t_{3}\big)$.
+For (iv), we have that
+$\displaystyle t_{3}\ {\,\leqslant}\ u-v$ $\displaystyle=\min\Big(\frac{1-(1+{\theta}){\boldsymbol{\vartheta}}}{3/2-2{\theta}},\,\frac{2-2{\boldsymbol{\vartheta}}-{\alpha\theta}}{3}\Big)-(2{\boldsymbol{\vartheta}}-1)$
+(6.8)   $\displaystyle=\min\Big(\frac{(5/2-2{\theta})-(4-3{\theta}){\boldsymbol{\vartheta}}}{3/2-2{\theta}},\ \frac{5-{\alpha\theta}-8{\boldsymbol{\vartheta}}}{3}\Big),$
+and ($t_{1}{\,\leqslant}\,v=2{\boldsymbol{\vartheta}}-1$ and $2t_{2}{\,\leqslant}\,1-{\boldsymbol{\vartheta}}$) or ($t_{2}{\,\leqslant}\,v=2{\boldsymbol{\vartheta}}-1$ and $2t_{1}{\,\leqslant}\,1-{\boldsymbol{\vartheta}}$), is equivalent to either
+$\displaystyle\frac{1+t_{1}}{2}\ {\,\leqslant}\ {\boldsymbol{\vartheta}}\ {\,\leqslant}\ \min\Big\{\frac{(5/2-2{\theta})-(3/2-2{\theta})t_{3}}{4-3{\theta}},\,\frac{5-{\alpha\theta}-3t_{3}}{8},\,1-2t_{2}\Big\},$
+or
+$\displaystyle\frac{1+t_{2}}{2}\ {\,\leqslant}\ {\boldsymbol{\vartheta}}\ {\,\leqslant}\ \min\Big\{\frac{(5/2-2{\theta})-(3/2-2{\theta})t_{3}}{4-3{\theta}},\,\frac{5-{\alpha\theta}-3t_{3}}{8},\,1-2t_{1}\Big\}.$
+Note the maximal ${\boldsymbol{\vartheta}}\in[y,x]$ is given by ${\boldsymbol{\vartheta}}=x\cdot{\mathbf{1}}_{x{\,\geqslant}y}=:\psi(x,y)$. Thus (6.3) holds if ${\boldsymbol{\vartheta}}{\,\leqslant}\,\max\{w(t_{1},t_{2},t_{3}),w(t_{1},t_{3},t_{2})\}$ where
+(6.9)  $\displaystyle w(t_{1},t_{2},t_{3}):=\psi\Big(\min\Big\{\;\frac{(5-4{\theta})-(3-4{\theta})t_{3}}{8-6{\theta}},\;\frac{5-{\alpha\theta}-3t_{3}}{8},\;1-2t_{2}\Big\},\,\frac{1+t_{1}}{2}\Big).$
+Taking the maximum ${\boldsymbol{\vartheta}}$ allowed among cases (i)–(iv), we see (6.3) holds if
+$\displaystyle{\boldsymbol{\vartheta}}=\max\Big\{{\boldsymbol{\vartheta}}(t_{1})$ $\displaystyle,\,{\boldsymbol{\vartheta}}(t_{2}),\,{\boldsymbol{\vartheta}}(t_{1}+t_{2}),\,{\boldsymbol{\vartheta}}(t_{1}+t_{2}+t_{3}),\,w(t_{1},t_{2},t_{3}),\,w(t_{1},t_{3},t_{2})$
+(6.10)   $\displaystyle\ \ \psi\big({\boldsymbol{\vartheta}}(t_{1}+t_{3}),\,t_{1}+2t_{2}+t_{3}\big),\ \psi\big({\boldsymbol{\vartheta}}(t_{2}+t_{3}),\,2t_{1}+t_{2}+t_{3}\big)\Big\},$
+crucially provided that $t_{1}{\,\leqslant}\,u$ holds.
+To this, we have ${\boldsymbol{\vartheta}}={\boldsymbol{\vartheta}}(\tau)$ for some subsum $\tau$ in (6.10). If $\tau=t_{1}$, then $t_{1}{\,\leqslant}\,u=\min\big(\frac{1-(1+{\theta}){\boldsymbol{\vartheta}}(t_{1})}{3/2-2{\theta}},\,\frac{2-2{\boldsymbol{\vartheta}}(t_{1})-{\alpha\theta}}{3}\big)$ automatically holds, by the definition of ${\boldsymbol{\vartheta}}(t_{1})$.
+Else the subsum is $\tau\neq t_{1}$, i.e. ${\boldsymbol{\vartheta}}(\tau)>{\boldsymbol{\vartheta}}(t_{1})$. Then $t_{1}{\,\leqslant}\mu$ by assumption in Proposition 6.1.99 9 Recall $\mu=\min(\frac{1-{\theta}}{4-3{\theta}},\,\frac{1-{\alpha\theta}}{4})$ is the balance point of the (unimodal) function ${\boldsymbol{\vartheta}}(t)$, from (6.2).  Thus $t_{1}{\,\leqslant}\mu<u=\min\big(\frac{1-(1+{\theta}){\boldsymbol{\vartheta}}(\tau)}{3/2-2{\theta}},\,\frac{2-2{\boldsymbol{\vartheta}}(\tau)-{\alpha\theta}}{3}\big)$. This completes the proof in all cases. ∎
+6.1. Level of distribution with linear sieve weights
+Recall the (upper and lower) linear sieve weights $\lambda^{\pm}$ of level $D$ are defined as
+$\lambda^{\pm}(d)=\begin{cases}\mu(d)&\text{if }d\in\mathcal{D}^{\pm}(D),\\
+0&\text{else,}\end{cases}$
+for support sets $\mathcal{D}^{\pm}$, given by
+$\displaystyle\mathcal{D}^{+}(D)\ $ $\displaystyle=\ \big\{\,d=p_{1}\cdots p_{r}\ :\ p_{1}\cdots p_{m-1}p_{m}^{3}<D\quad{\rm for\ odd}\ \ m{\,\leqslant}r\big\},$
+$\displaystyle\mathcal{D}^{-}(D)\ $ $\displaystyle=\ \big\{\,d=p_{1}\cdots p_{r}\ :\ p_{1}\cdots p_{m-1}p_{m}^{3}<D\quad{\rm for\ even}\ \ m{\,\leqslant}r,\ p_{1}^{2}<D\big\}.$
+Observe the support sets $\mathcal{D}^{\pm}$ are contained in $\mathcal{D}^{\rm well}$ from (6.1). Consider the analogous set of well-factorable vectors $\mathbf{D}_{r}^{\textnormal{well}}$,
+(6.11)  $\displaystyle\mathbf{D}_{r}^{\textnormal{well}}(D)$ $\displaystyle=\{(D_{1},\ldots,D_{r}):D_{1}\cdots D_{m-1}D_{m}^{2}<D\quad\text{ for all }m{\,\leqslant}r\},$
+where all entries $D_{1},\ldots,D_{r}$ are numbers in the sequence $(D^{\epsilon^{2}(1+\epsilon^{9})^{j}})_{j{\,\geqslant}1}$.
+In reality, we shall work with Iwaniec’s modified linear sieve weights $\widetilde{\lambda}^{\pm}$, which enjoy the same sieve upper and lower bounds as $\lambda^{\pm}$, but are also well-factorable (the original weights $\lambda^{\pm}$ are not, by a minor technicality). The construction of $\widetilde{\lambda}^{\pm}$ makes use of the vectors in (6.11); see [18, §12.4] for a precise definition of $\widetilde{\lambda}^{\pm}$ and further details.
+The key point is that Iwaniec’s well-factorable weights $\widetilde{\lambda}^{\pm}(d)$ essentially inherit the same factorization properties enjoyed by the integers $d$ in the support $d\in\mathcal{D}^{\rm well}(x^{\boldsymbol{\vartheta}})$. As such, the factorization of $\mathcal{D}^{\rm well}$ in Proposition 6.1 implies an improved level of distribution for primes with linear sieve weights.   Proposition 6.6.
+Let $(D_{1},\ldots,D_{r})\in\mathbf{D}_{r}^{\textnormal{well}}(D)$ and write $D=x^{\boldsymbol{\vartheta}}$, $D_{i}=x^{t_{i}}$ for $i{\,\leqslant}r$.
+If ${\boldsymbol{\vartheta}}{\,\leqslant}{\boldsymbol{\vartheta}}(t_{1})-\epsilon$ as in (6.2), then
+(6.12)  $\displaystyle\sum_{\begin{subarray}{c}b=p_{1}\cdots p_{r}\\
+D_{i}<p_{i}{\,\leqslant}D_{i}^{1+\epsilon^{9}}\end{subarray}}\sum_{\begin{subarray}{c}d=bc{\,\leqslant}x^{{\boldsymbol{\vartheta}}}\\
+c\mid P(p_{r})\\
+(d,a)=1\end{subarray}}\widetilde{\lambda}^{\pm}(d)\,\Big(\pi(x;d,a)-\frac{\pi(x)}{{\varphi}(d)}\Big)\ \ll_{a,A,\epsilon}\ \frac{x}{(\log x)^{A}}.$
+And if $t_{1}{\,\leqslant}\,\min(\frac{1-{\theta}}{4-3{\theta}},\,\frac{1-\alpha\theta}{4})$ and $r{\,\geqslant}3$, then (6.12) holds if ${\boldsymbol{\vartheta}}\,{\,\leqslant}\,{\boldsymbol{\vartheta}}(t_{1},t_{2},t_{3})-\epsilon$ as in (6.4).    Proof.
+This follows just as in the proof of [25, Proposition 5.4], just substituting Proposition 6.1 above in for [25, Proposition 3.3], with an updated level ${\boldsymbol{\vartheta}}$. ∎
+7. Bounds for twin primes and Goldbach representations
+In this section, we complete the proofs of Theorems 1.1 and 1.2, by combining the sieve bounds from [25] with our level of distribution results for the linear sieve weights $\widetilde{\lambda}^{\pm}$, from the previous section. Indeed, we substitute Proposition 6.6 in from [25, Proposition 5.4], which in practice amounts to modifying the level to ${\boldsymbol{\vartheta}}$, as in (6.2) and (6.4), into the prior bounds from [25]. Also see [26] for related applications of level of distribution results.
+As a brief summary of the sieve-theoretic ideas, following the spirit of Fouvry–Grupp [16] we essentially use a weighted sieve inequality, and iterate the Buchstab identity in a prescribed fashion. We select certain terms to drop (by positivity), and to certain other terms we apply the Chen–Iwaniec switching principal. This approach was recursively optimized in Wu [36]. Finally, to each such term, we apply the linear sieve upper and lower bounds. The remainder terms in such sieve bounds are controlled using level of distribution results for $\pi(x;q,a)$, as in Proposition 6.6. with residue $a=-2$. We refer the reader to [25] for further details about this computation.
+7.1. Sieve-theoretic bounds
+We now recall the notations and bounds in [25, §6]. Given $\mu{\,\leqslant}\mu_{\alpha}$ and parameters $0.1{\,\leqslant}\rho^{\prime}{\,\leqslant}\tau_{1}<\mu{\,\leqslant}\tau_{2}<\tau_{3}{\,\leqslant}\rho{\,\leqslant}0.3.$, we define the following integrals $I_{n}=I_{n}(\rho,\rho^{\prime},\tau_{1},\tau_{2},\tau_{3})$ by
+$\displaystyle I_{n}$ $\displaystyle=\int_{{\mathbb{D}}_{n}}\omega\Big(\frac{1-t-u-v}{u}\Big)\frac{\differential{t}\differential{u}\differential{v}}{tu^{2}v}\quad\qquad\qquad(9{\,\leqslant}n{\,\leqslant}15),$
+(7.1)  $\displaystyle I_{n}$ $\displaystyle=\int_{{\mathbb{D}}_{n}}\omega\Big(\frac{1-t-u-v-w}{v}\Big)\frac{\differential{t}\differential{u}\differential{v}\differential{w}}{tuv^{2}w}\quad\qquad(16{\,\leqslant}n{\,\leqslant}19),$
+$\displaystyle I_{20}$ $\displaystyle=\int_{{\mathbb{D}}_{20}}\omega\Big(\frac{1-t-u-v-w-x}{w}\Big)\frac{\differential{t}\differential{u}\differential{v}\differential{w}\differential{x}}{tuvw^{2}x},$
+$\displaystyle I_{21}$ $\displaystyle=\int_{{\mathbb{D}}_{21}}\omega\Big(\frac{1-t-u-v-w-x-y}{x}\Big)\frac{\differential{t}\differential{u}\differential{v}\differential{w}\differential{x}\differential{y}}{tuvwx^{2}y},$
+where $\omega$ is the Buchstab function, and where the domains ${\mathbb{D}}_{n}$ are
+$\displaystyle{\mathbb{D}}_{9}\ $ $\displaystyle=\{(t,u,v):\tau_{1}<t<u<v<\tau_{3}\},$
+$\displaystyle{\mathbb{D}}_{10}$ $\displaystyle=\{(t,u,v):\tau_{1}<t<u<\tau_{2}<v<\rho\},$
+$\displaystyle{\mathbb{D}}_{11}$ $\displaystyle=\{(t,u,v):\tau_{1}<t<\tau_{2}<u<v<\tau_{3}\},$
+$\displaystyle{\mathbb{D}}_{12}$ $\displaystyle=\{(t,u,v):\rho^{\prime}<t<u<\tau_{1},\ \tau_{3}<v<\rho\},$
+$\displaystyle{\mathbb{D}}_{13}$ $\displaystyle=\{(t,u,v):\rho^{\prime}<t<\tau_{1}<u<\tau_{2}<v<\rho\},$
+$\displaystyle{\mathbb{D}}_{14}$ $\displaystyle=\{(t,u,v):\rho^{\prime}<t<\tau_{1},\ \tau_{2}<u<v<\rho\},$
+$\displaystyle{\mathbb{D}}_{15}$ $\displaystyle=\{(t,u,v):\tau_{1}<t<\tau_{2}<u<\tau_{3}<v<\rho\},$
+$\displaystyle{\mathbb{D}}_{16}$ $\displaystyle=\{(t,u,v,w):\tau_{2}<t<u<v<w<\tau_{3}\},$
+$\displaystyle{\mathbb{D}}_{17}$ $\displaystyle=\{(t,u,v,w):\tau_{2}<t<u<v<\tau_{3}<w<\rho\},$
+$\displaystyle{\mathbb{D}}_{18}$ $\displaystyle=\{(t,u,v,w):\tau_{2}<t<u<\tau_{3}<v<w<\rho\},$
+$\displaystyle{\mathbb{D}}_{19}$ $\displaystyle=\{(t,u,v,w):\tau_{1}<t<\tau_{2},\ \tau_{3}<u<v<w<\rho\},$
+$\displaystyle{\mathbb{D}}_{20}$ $\displaystyle=\{(t,u,v,w,x):\tau_{2}<t<\tau_{3}<u<v<w<x<\rho\},$
+$\displaystyle{\mathbb{D}}_{21}$ $\displaystyle=\{(t,u,v,w,x,y):\tau_{3}<t<u<v<w<x<y<\rho\}.$
+As in (6.2), denote
+(7.2)  $\displaystyle{\boldsymbol{\vartheta}}(t)={\boldsymbol{\vartheta}}_{\alpha}(t)$ $\displaystyle:=\begin{cases}\min\big(\frac{1-(3/2-2{\theta})t}{1+{\theta}},\ 1-\frac{\alpha\theta+3t}{2}\big)&\text{if}\ \ t>\mu_{\alpha},\\
+\frac{1+t}{2}&\text{if}\ \ t{\,\leqslant}\,\mu_{\alpha}.\end{cases}$
+where $\mu_{\alpha}=\min(\frac{1-{\theta}}{4-3{\theta}},\,\frac{1-\alpha\theta}{4})$, and from (6.4),
+$\displaystyle{\boldsymbol{\vartheta}}(t,u,v):=\max\Big\{{\boldsymbol{\vartheta}}(t)$ $\displaystyle,\,{\boldsymbol{\vartheta}}(u),\,{\boldsymbol{\vartheta}}(t+u),\,{\boldsymbol{\vartheta}}(t+u+v),\,w(t,u,v),\,w(t,v,u)$
+(7.3)   $\displaystyle\ \ \psi\big({\boldsymbol{\vartheta}}(t+v),\,t+2u+v\big),\ \psi\big({\boldsymbol{\vartheta}}(u+v),\,2t+u+v\big)\Big\},$
+where $\psi(x,y):=x\cdot{\mathbf{1}}_{x{\,\geqslant}y}$ and
+$\displaystyle w(t,u,v)$ $\displaystyle=\psi\Big(\min\Big\{\;\frac{(5-4{\theta})-(3-4{\theta})v}{8-6{\theta}},\;\frac{5-{\alpha\theta}-3v}{8},\;1-2u\Big\},\,\frac{1+t}{2}\Big).$
+We also define
+(7.4)  $\displaystyle G_{1}$ $\displaystyle=4G(\rho^{\prime})+G(\tau_{1}),$ $\displaystyle G_{3}$ $\displaystyle=G_{0}+\overline{G}(\tau_{2}),$
+$\displaystyle G_{2}$ $\displaystyle=G_{0}+\overline{G}(\rho),$ $\displaystyle G_{4}$ $\displaystyle=G_{0}+\overline{G}(\tau_{3}),$
+where for $c{\,\leqslant}\mu$,
+$\displaystyle G(c)$ $\displaystyle=\frac{1}{\epsilon}\,F\big({\boldsymbol{\vartheta}}_{\epsilon}/\epsilon\big)-\frac{1}{\epsilon}\int_{\epsilon}^{c}\frac{\differential{t}}{t}f\big(({\boldsymbol{\vartheta}}(t,\epsilon,\epsilon)-t)/\epsilon\big)+\frac{1}{\epsilon}\int_{\epsilon}^{c}\int_{\epsilon}^{t}\frac{\differential{t}\differential{u}}{tu}F\big(({\boldsymbol{\vartheta}}(t,u,\epsilon)-t-u)/\epsilon\big)$
+(7.5)   $\displaystyle\ -\int_{\epsilon}^{c}\int_{\epsilon}^{t}\int_{\epsilon}^{u}\frac{\differential{t}\differential{u}\differential{v}}{tuv^{2}}f\big(({\boldsymbol{\vartheta}}(t,u,v)-t-u-v)/v\big),$
+and for $c>\mu$,
+(7.6)  $\displaystyle\overline{G}(c)$ $\displaystyle=-\frac{1}{\epsilon}\int_{\mu}^{c}\frac{\differential{t}}{t}f\big(({\boldsymbol{\vartheta}}(t)-t)/\epsilon\big)+\int_{\mu}^{c}\int_{\epsilon}^{\rho^{\prime}}\frac{\differential{t}\differential{u}}{tu^{2}}F\big(({\boldsymbol{\vartheta}}(t)-t-u)/u\big)$
+as well as
+(7.7)  $\displaystyle G_{0}$ $\displaystyle=-\frac{1}{\epsilon}\int_{\rho^{\prime}}^{\mu}\frac{\differential{t}}{t}f\big(({\boldsymbol{\vartheta}}(t,\epsilon,\epsilon)-t)/\epsilon\big)+\frac{1}{\epsilon}\int_{\rho^{\prime}}^{\mu}\int_{\epsilon}^{\rho^{\prime}}\frac{\differential{t}\differential{u}}{tu}F\big(({\boldsymbol{\vartheta}}(t,u,\epsilon)-t-u)/\epsilon\big)$
+$\displaystyle\ -\int_{\rho^{\prime}}^{\mu}\int_{\epsilon}^{\rho^{\prime}}\int_{\epsilon}^{u}\frac{\differential{t}\differential{u}\differential{v}}{tuv^{2}}f\big(({\boldsymbol{\vartheta}}(t,u,v)-t-u-v)/v\big).$
+We similarly let
+$\displaystyle G_{5}$ $\displaystyle=\frac{1}{\epsilon}\int_{\rho^{\prime}}^{\mu}\int_{\rho^{\prime}}^{t}\frac{\differential{t}\differential{u}}{tu}\,F\big(({\boldsymbol{\vartheta}}(t,u,\epsilon)-t-u)/\epsilon\big)\ +\ \frac{1}{\rho^{\prime}}\int_{\mu}^{\tau_{2}}\int_{\rho^{\prime}}^{t}\frac{\differential{t}\differential{u}}{tu}\,F\big(({\boldsymbol{\vartheta}}(t)-t-u)/\rho^{\prime}\big)$
+(7.8)   $\displaystyle\ -\int_{\rho^{\prime}}^{\mu}\int_{\rho^{\prime}}^{t}\int_{\epsilon}^{\rho^{\prime}}\frac{\differential{t}\differential{u}\differential{v}}{tuv^{2}}\,f\big(({\boldsymbol{\vartheta}}(t,u,v)-t-u-v)/v\big),$
+$\displaystyle G_{6}$ $\displaystyle=\frac{1}{\rho^{\prime}}\int_{\tau_{2}}^{\tau_{3}}\int_{\rho^{\prime}}^{\tau_{1}}\frac{\differential{t}\differential{u}}{tu}\,F\big(({\boldsymbol{\vartheta}}(t)-t-u)/\rho^{\prime}\big),$
+$\displaystyle G_{7}$ $\displaystyle=\frac{1}{\epsilon}\int_{\rho^{\prime}}^{\tau_{1}}\int_{\rho^{\prime}}^{t}\frac{\differential{t}\differential{u}}{tu}\,F\big(({\boldsymbol{\vartheta}}_{\epsilon}-t-u)/\epsilon\big)$
+$\displaystyle\ -\int_{\rho^{\prime}}^{\tau_{1}}\int_{\rho^{\prime}}^{t}\int_{\epsilon}^{u}\frac{\differential{t}\differential{u}\differential{v}}{tuv^{2}}\,f\big(({\boldsymbol{\vartheta}}(t,u,v)-t-u-v)/v\big),$
+$\displaystyle G_{8}$ $\displaystyle=\frac{1}{\epsilon}\int_{\tau_{1}}^{\mu}\int_{\rho^{\prime}}^{\tau_{1}}\frac{\differential{t}\differential{u}}{tu}\,F\big(({\boldsymbol{\vartheta}}(t,u,\epsilon)-t-u)/\epsilon\big)\ +\int_{\mu}^{\tau_{2}}\int_{\rho^{\prime}}^{\tau_{1}}\frac{\differential{t}\differential{u}}{tu^{2}}\,F\big(({\boldsymbol{\vartheta}}(t)-t-u)/u\big)$
+$\displaystyle\ -\int_{\tau_{1}}^{\mu}\int_{\rho^{\prime}}^{\tau_{1}}\int_{\epsilon}^{u}\frac{\differential{t}\differential{u}\differential{v}}{tuv^{2}}\,f\big(({\boldsymbol{\vartheta}}(t,u,v)-t-u-v)/v\big).$
+Recall the standard linear sieve functions $F,f$ satisfy $F(s)=2e^{\gamma}/s$ for $s\in[1,3]$, $f(s)=2e^{\gamma}\log(s-1)/s$ for $s\in[2,4]$ and $F(s)=2e^{\gamma}/s\cdot[1+\int_{2}^{s-1}f(t)\differential{t}]$ for all $s{\,\geqslant}1$.
+We also use the savings from Wu [36] over $G_{2}$. Namely,
+(7.9)  $\displaystyle H_{2}^{\rm Wu}$ $\displaystyle=\int_{\mu}^{\rho}\int_{\epsilon}^{\rho^{\prime}}\frac{\differential{t}\differential{u}}{tu^{2}}F^{\rm Wu}\big(({\boldsymbol{\vartheta}}(t)-t-u)/u\big),$
+where $F^{\rm Wu}$ is given by $F^{\rm Wu}(s)=F(s)\cdot H_{\boldsymbol{\vartheta}}^{\rm Wu}(s)$. Here the savings function $H_{\boldsymbol{\vartheta}}^{\rm Wu}$ is monotonically increasing in the level of distribution ${\boldsymbol{\vartheta}}$. For ${\boldsymbol{\vartheta}}=4/7$ and parameters as in Tables 1 and 2 [36, pp.30–32],
+$H_{4/7}^{\rm Wu}(t)\ {\,\geqslant}\ \begin{cases}0.0287118\qquad\text{if}\ 2.0\,{\,\leqslant}\,t{\,\leqslant}\,2.1,\\
+0.0280509\qquad\text{if}\ 2.1<t{\,\leqslant}\,2.2,\\
+0.0264697\qquad\text{if}\ 2.2<t{\,\leqslant}\,2.3,\\
+0.0241936\qquad\text{if}\ 2.3<t{\,\leqslant}\,2.4,\\
+0.0214619\qquad\text{if}\ 2.4<t{\,\leqslant}\,2.5,\\
+0.0183875\qquad\text{if}\ 2.5<t{\,\leqslant}\,2.6,\\
+0.0149960\qquad\text{if}\ 2.6<t{\,\leqslant}\,2.7,\\
+0.0117724\qquad\text{if}\ 2.7<t{\,\leqslant}\,2.8,\\
+0.0094724\qquad\text{if}\ 2.8<t{\,\leqslant}\,2.9,\\
+0.0090024\qquad\text{if}\ 2.9<t{\,\leqslant}\,3.0,\\
+0\qquad\qquad\qquad\textnormal{else.}\end{cases}$
+Consider the set of shifted primes $\mathcal{A}=\{|p-a|:p{\,\leqslant}\,x\}$, and recall the main object of interest is the sifted sum,
+$\displaystyle S(\mathcal{A},z):=\#\{n\in A\;:\;p\mid n\implies p{\,\geqslant}\,z\ \ {\rm and}\ \ p\nmid a\}.$     Proposition 7.1.
+For $a\neq 0$ let $\mathcal{A}=\{|p-a|:p{\,\leqslant}\,x\}$. Let $0<\epsilon{\,\leqslant}0.1{\,\leqslant}\rho^{\prime}{\,\leqslant}\tau_{1}<\mu{\,\leqslant}\tau_{2}<\tau_{3}{\,\leqslant}\rho{\,\leqslant}0.3$. Then for $I_{n}$, $G_{n}$, and $G(c)$ as in (7.1), (7.4), (7.8), and (7.5), we have
+(7.10)  $\displaystyle S(\mathcal{A},x^{\rho})\ \lesssim\ \frac{\Pi_{a}(x)}{5e^{\gamma}}\bigg(\sum_{1{\,\leqslant}n{\,\leqslant}8}G_{n}-H_{2}^{\textnormal{Wu}}\ +\ G(\mu)\sum_{9{\,\leqslant}\,n{\,\leqslant}\,21}I_{n}\bigg).$      Proof.
+This follows just as in the proof of [25, Proposition 6.3] (more precisely, (6.24) in [25]), using Proposition 6.6 above as the key level of distribution input in place of [25, Proposition 5.5]. Also $G_{2}^{\textnormal{Wu}}=G_{2}-H_{2}^{\textnormal{Wu}}$ and we use $\mu$ in place of $1/5$. ∎
+7.2. Deduction of Theorem 1.1
+Let $a=-2$. The primes in our set $\mathcal{A}=\{p+2:p{\,\leqslant}x\}$ count twin primes, and so $\pi_{2}(x){\,\leqslant}\,S(\mathcal{A},z)+O(\sqrt{x})$ for $z{\,\leqslant}\sqrt{x}$.
+When $\alpha=0$, we may simplify ${\boldsymbol{\vartheta}}_{\alpha}(t)$ in (7.2) as
+(7.11)  $\displaystyle{\boldsymbol{\vartheta}_{0}}(t)=\begin{cases}\frac{1-(3/2-2{\theta})t}{1+{\theta}}&\text{if}\ \ t>\mu_{0},\\
+\frac{1+t}{2}&\text{if}\ \ t{\,\leqslant}\,\mu_{0}.\end{cases},\qquad{\rm where}\quad\mu_{0}=\frac{1-{\theta}}{4-3{\theta}}.$
+Numerically $\mu_{0}=\frac{25}{107}\approx 0.233$, since ${\theta}=\frac{7}{32}$ by Kim–Sarnak [19]. We set parameters
+$\displaystyle\rho$ $\displaystyle=0.275,$ $\displaystyle\tau_{3}$ $\displaystyle=0.24589,$ $\displaystyle\mu$ $\displaystyle=0.210,$
+(7.12)  $\displaystyle\rho^{\prime}$ $\displaystyle=0.12313,$ $\displaystyle\tau_{2}$ $\displaystyle=0.211,$ $\displaystyle\epsilon$ $\displaystyle=0.002.$
+$\displaystyle\tau_{1}$ $\displaystyle=0.163$
+For such choices of parameters, we obtain
+$\displaystyle\sum_{1{\,\leqslant}n{\,\leqslant}8}G_{n}\ {\,\leqslant}\ 27.7086,\quad H_{2}^{\rm Wu}\ {\,\geqslant}\ 0.019309,\qquad G(\mu)\ {\,\leqslant}\ 5.90044,\quad\sum_{9{\,\leqslant}n{\,\leqslant}21}I_{n}\ {\,\leqslant}\ 0.180677.$
+These computations were performed in Mathematica, using the ‘SieveFunction.m’ standard package (Galway). We also record the integrals $I_{n}$, $G_{n}$ in the table below.
+$n$ $G_{n}$ $n$ $I_{n}$ $n$ $I_{n}$
+1 38.9215 9 0.0330294 17 0.000282
+2 $-$5.80465 10 0.0247846 18 0.000287
+3 $-$4.10858 11 0.0084670 19 0.000231
+4 $-$5.17066 12 0.0167535 20 ${\,\leqslant}\ 3.80\cdot 10^{-6}$
+5 1.87682 13 0.0566827 21 ${\,\leqslant}\ 1.02\cdot 10^{-8}$
+6 0.636696 14 0.0264459
+7 0.428799 15 0.0136088
+8 0.928682 16 0.0000988
+Thus by Proposition 7.1, we obtain the bound
+$\displaystyle\pi_{2}(x)\ $ $\displaystyle\lesssim\ S(\mathcal{A},x^{\rho})\ \lesssim\ \frac{\Pi_{2}(x)}{5e^{\gamma}}\bigg(\sum_{1{\,\leqslant}n{\,\leqslant}8}G_{n}-H_{2}^{\textnormal{Wu}}\ +\ G(\mu)\sum_{9{\,\leqslant}\,n{\,\leqslant}\,21}I_{n}\bigg)$
+(7.13)   $\displaystyle\lesssim\ 3.22899\,\Pi_{2}(x).$
+This completes the proof of Theorem 1.1.
+7.3. Deduction of Theorem 1.2
+Let $x=a$. The primes in our set $\mathcal{A}=\{a-p:p{\,\leqslant}a\}$ count Goldbach representations of $a$, and so ${\rm G}(a){\,\leqslant}\,S(\mathcal{A},z)+O(\sqrt{a})$ for $z{\,\leqslant}\sqrt{a}$.
+When $\alpha=1$, we may simplify ${\boldsymbol{\vartheta}}_{\alpha}(t)$ in (7.2) as
+$\displaystyle{\boldsymbol{\vartheta}_{1}}(t)=\begin{cases}1-\tfrac{{\theta}+3t}{2}&\text{if}\ \ t>\mu_{1},\\
+\frac{1+t}{2}&\text{if}\ \ t{\,\leqslant}\,\mu_{1}.\end{cases},\qquad{\rm where}\quad\mu_{1}=\frac{1-{\theta}}{4}.$
+Numerically $\mu_{1}=\frac{25}{128}\approx 0.195$, since ${\theta}=\frac{7}{32}$ by Kim–Sarnak [19]. We set parameters
+$\displaystyle\rho$ $\displaystyle=0.2445,$ $\displaystyle\tau_{3}$ $\displaystyle=0.224,$ $\displaystyle\mu$ $\displaystyle=0.169,$
+(7.14)  $\displaystyle\rho^{\prime}$ $\displaystyle=0.128,$ $\displaystyle\tau_{2}$ $\displaystyle=0.205,$ $\displaystyle\epsilon$ $\displaystyle=0.002.$
+$\displaystyle\tau_{1}$ $\displaystyle=0.163$
+For such choices of parameters, we obtain
+$\displaystyle\sum_{1{\,\leqslant}n{\,\leqslant}8}G_{n}\ {\,\leqslant}\ 29.6847,\quad H_{2}^{\rm Wu}\ {\,\geqslant}\ 0.025787,\qquad G(\mu)\ {\,\leqslant}\ 6.34862,\quad\sum_{9{\,\leqslant}n{\,\leqslant}21}I_{n}\ {\,\leqslant}\ 0.084421.$
+These computations were performed in Mathematica, using the ‘SieveFunction.m’ standard package (Galway). We also record the integrals $I_{n}$, $G_{n}$ in the table below.
+$n$ $G_{n}$ $n$ $I_{n}$ $n$ $I_{n}$
+1 37.9006 9 0.0153459 17 ${\,\leqslant}\ 4.63\cdot 10^{-5}$
+2 $-$4.13212 10 0.0130481 18 ${\,\leqslant}\ 6.53\cdot 10^{-5}$
+3 $-$3.29997 11 0.0023251 19 0.000109
+4 $-$3.80586 12 0.0095937 20 ${\,\leqslant}\ 9.20\cdot 10^{-7}$
+5 1.53741 13 0.0296655 21 ${\,\leqslant}\ 2.62\cdot 10^{-9}$
+6 0.365983 14 0.0093697
+7 0.362074 15 0.0048386
+8 0.756609 16 ${\,\leqslant}\ 1.19\cdot 10^{-5}$
+Thus by Proposition 7.1, we obtain the bound
+$\displaystyle{\rm G}(a)\ $ $\displaystyle\lesssim\ S(\mathcal{A},a^{\rho})\ \lesssim\ \frac{\Pi_{a}(a)}{5e^{\gamma}}\bigg(\sum_{1{\,\leqslant}n{\,\leqslant}8}G_{n}-H_{2}^{\textnormal{Wu}}\ +\ G(\mu)\sum_{9{\,\leqslant}\,n{\,\leqslant}\,21}I_{n}\bigg)$
+(7.15)   $\displaystyle\lesssim\ 3.39064\,\Pi_{a}(a).$
+This completes the proof of Theorem 1.2.
+8. Spectral large sieve
+In this section, we briefly recall preliminary results from [9] on the spectral theory of automorphic forms, starting with the Kuznetsov trace formula. See [9, §1] for definitions and further details.   Theorem 8.1 (Kuznetsov trace formula).
+Let $m,n$ be positive integers and ${\varphi}$ a $C^{3}$-class function with compact support in $(0,\infty)$. Let $\mathfrak{a}$, $\mathfrak{b}$ be cusps of $\Gamma=\Gamma_{0}(q)$. Then we have
+$\displaystyle\sum_{\begin{subarray}{c}\gamma\in{\mathbb{R}}\\
+\exists\smallmatrixquantity(\lx@physics@smallmatrix*&*\\\gamma&*\endlx@physics@smallmatrix)\in\sigma_{\mathfrak{a}}^{-1}\Gamma\sigma_{\mathfrak{b}}\end{subarray}}$ $\displaystyle\frac{1}{\gamma}S_{\mathfrak{a}\mathfrak{b}}(m,n;\gamma)\,{\varphi}\Big(\frac{4\pi}{\gamma}\sqrt{mn}\Big)$
+(8.1)   $\displaystyle=\frac{1}{2\pi}\sum_{{\rm even}\,k}\sum_{1{\,\leqslant}j{\,\leqslant}\theta_{k}(q)}\frac{i^{k}(k-1)!}{(4\pi\sqrt{mn})^{k-1}}\,\overline{\psi_{jk}(\mathfrak{a},m)}\psi_{jk}(\mathfrak{b},n)\,\widetilde{{\varphi}}(k-1)$
+$\displaystyle\ +\sum_{j{\,\geqslant}1}\overline{\rho_{j\mathfrak{a}}(m)}\rho_{j\mathfrak{b}}(n)\frac{\widehat{{\varphi}}(\kappa_{j})}{\cosh\pi\kappa_{j}}+\frac{1}{\pi}\sum_{\mathfrak{c}}\int_{\mathbb{R}}\Big(\frac{n}{m}\Big)^{ir}\overline{{\varphi}_{\mathfrak{c}\mathfrak{a}m}(\tfrac{1}{2}+ir)}{\varphi}_{\mathfrak{c}\mathfrak{b}n}(\tfrac{1}{2}+ir)\widehat{{\varphi}}(r)\differential{r}$
+and
+$\displaystyle\sum_{\begin{subarray}{c}\gamma\in{\mathbb{R}}\\
+\exists\smallmatrixquantity(\lx@physics@smallmatrix*&*\\\gamma&*\endlx@physics@smallmatrix)\in\sigma_{\mathfrak{a}}^{-1}\Gamma\sigma_{\mathfrak{b}}\end{subarray}}\frac{1}{\gamma}$ $\displaystyle S_{\mathfrak{a}\mathfrak{b}}(m,-n;\gamma)\,{\varphi}\Big(\frac{4\pi}{\gamma}\sqrt{mn}\Big)$
+(8.2)   $\displaystyle=\sum_{j{\,\geqslant}1}\rho_{j\mathfrak{a}}(m)\rho_{j\mathfrak{b}}(n)\frac{\check{{\varphi}}(\kappa_{j})}{\cosh\pi\kappa_{j}}+\frac{1}{\pi}\sum_{\mathfrak{c}}\int_{\mathbb{R}}(mn)^{ir}{\varphi}_{\mathfrak{c}\mathfrak{a}m}(\tfrac{1}{2}+ir){\varphi}_{\mathfrak{c}\mathfrak{b}n}(\tfrac{1}{2}+ir)\check{{\varphi}}(r)\differential{r}$
+where $\kappa_{j}$ is defined by $\lambda_{j}=\frac{1}{4}+\kappa_{j}^{2}$, and the Bessel transforms are defined by
+(8.3)  $\displaystyle\widetilde{{\varphi}}(l)$ $\displaystyle=\int_{0}^{\infty}J_{l}(y){\varphi}(y)\frac{\differential{y}}{y}$
+(8.4)  $\displaystyle\widehat{{\varphi}}(r)$ $\displaystyle=\frac{\pi}{\sinh\pi r}\int_{0}^{\infty}\frac{J_{2ir}(x)-J_{-2ir}(x)}{2i}{\varphi}(x)\frac{\differential{x}}{x}$
+(8.5)  $\displaystyle\check{{\varphi}}(l)$ $\displaystyle=\frac{4}{\pi}\cosh\pi r\int_{0}^{\infty}K_{2ir}(x){\varphi}(x)\frac{\differential{x}}{x}$      Proof.
+This is [9, Theorem 1]. ∎
+A key ingredient is the following large sieve inequality for Fourier coefficients of cusp forms (both holomorphic and Maass) and Eisenstein series.
+Denote $\mu(\infty)=1/q$, and $\mu(\mathfrak{a})=(w,q/w)\,/q$ for a cusp $\mathfrak{a}=u/w$.   Theorem 8.2 (Spectral large sieve).
+Let $K{\,\geqslant}1$, $N{\,\geqslant}\frac{1}{2}$, $\epsilon>0$ be real numbers, a complex sequence ${\bf a}=(a_{n})_{n}$, and $\mathfrak{a}$ a cusp $\Gamma_{0}(q)$. Then each of the following three expressions
+(8.6)  $\displaystyle\sum_{\begin{subarray}{c}0<k{\,\leqslant}K\\
+k\,{\rm even}\end{subarray}}\frac{(k-1)!}{(4\pi)^{k-1}}\sum_{1{\,\leqslant}j{\,\leqslant}\theta_{k}(q)}$ $\displaystyle\bigg|\sum_{n\sim N}a_{n}n^{-\frac{k-1}{2}}\psi_{jk}(\mathfrak{a},n)\bigg|^{2}$
+(8.7)  $\displaystyle\sum_{|\kappa_{j}|{\,\leqslant}K}\frac{1}{\cosh\pi\kappa_{j}}$ $\displaystyle\bigg|\sum_{n\sim N}a_{n}\rho_{j\mathfrak{a}}(n)\bigg|^{2}$
+(8.8)  $\displaystyle\sum_{\mathfrak{c}}\int_{-K}^{K}$ $\displaystyle\bigg|\sum_{n\sim N}a_{n}n^{ir}{\varphi}_{\mathfrak{c}\mathfrak{a}n}(\tfrac{1}{2}+ir)\bigg|^{2}\differential{r}$
+are each bounded by
+$\displaystyle\ll_{\epsilon}(K^{2}+\mu(\mathfrak{a})N^{1+\epsilon})\|{\bf a}_{N}\|_{2}^{2}.$      Proof.
+This is [9, Theorem 2]. ∎
+For the smallest positive eigenvalue $\lambda_{1}=\lambda_{1}(q)$ for $\Gamma=\Gamma_{0}(q)$, recall ${\theta}=\sup_{q}{\theta}_{q}$ for
+(8.9)  $\displaystyle{\theta}_{q}=\max\big(0,\,\sqrt{1-4\lambda_{1}}\big).$
+Note Selberg’s lower bound $\lambda_{1}(q){\,\geqslant}3/16$ implies ${\theta}_{q}{\,\leqslant}1/2$. The current record bound is ${\theta}_{q}{\,\leqslant}7/32$ by Kim–Sarnak [19].
+We also use bounds on Bessel-Kuznetsov transforms $\check{f}(r),\,\widehat{f}(r),\,\widetilde{f}(r)$ from (8.3)–(8.5).   Lemma 8.3.
+Suppose $f\in\mathcal{C}^{2}$ is supported in $[X,8X]$ and
+(8.10)  $\displaystyle\|f\|_{\infty}{\,\leqslant}1,\qquad\|f^{\prime}\|_{1}\ll 1,\qquad\|f^{\prime\prime}\|_{1}\ll\frac{1}{X}.$
+Then we have
+(8.11)  $\displaystyle\check{f}(ir),\,\widehat{f}(ir)\ $ $\displaystyle\ll\ \frac{1+X^{-2r}}{1+X}\qquad\qquad r\in(0,\tfrac{1}{2})$
+and
+(8.12)  $\displaystyle\check{f}(r),\,\widehat{f}(r),\,\widetilde{f}(r)\ $ $\displaystyle\ll\ \frac{1+|\log X|}{1+X}\qquad\qquad r\in{\mathbb{R}}$
+(8.13)   $\displaystyle\ll\ \ |r|^{-3/2}+X/|r|^{2}\qquad\ |r|{\,\geqslant}1$
+(8.14)   $\displaystyle\ll\ |r|^{-5/2}+X/|r|^{3}\qquad|r|{\,\geqslant}\max(2X,1).$      Proof.
+This is [2, Lemma 2.1] with $Z=1$, correcting an error in (8.14) of [9, Lemma 7.1]. ∎
+9. Exceptional spectrum
+In this section, we bound the contribution of exceptional eigenvalues $\lambda_{j}<1/4$. For simplicity of exposition, we assume $q_{0}=1$. Indeed, $q_{0}=1$ is the only case needed for our applications in this article. Results may obtained with general $q_{0}$-dependence, as in [11, §4.2.3].
+9.1. The Case of Fixed Level
+We first consider the exceptional spectrum for a fixed congruence subgroup $\Gamma_{0}(q)$. For a sequence ${\bf a}=(a_{n})_{n}$ recall the norm $\|{\bf a}_{N}\|_{2}^{2}=\sum_{n\sim N}|a_{n}|^{2}$.
+Let ${\varphi}(x)\in\mathcal{C}^{\infty}$ be a test function, whose derivatives satisfy ${\varphi}^{(l)}(x)\ll x^{-l}$. We have the following result generalizing [9, Theorem 5]. In private communication, A. Pascadi has independently obtained corresponding results.   Theorem 9.1.
+Let $N,X{\,\geqslant}1$, a sequence ${\bf a}=(a_{n})_{n}\subset{\mathbb{C}}$, and $\mathfrak{a}$ a cusp $\Gamma_{0}(q)$. Then we have
+(9.1)  $\displaystyle\sum_{\lambda_{j}<1/4}^{(q)}X^{2i\kappa_{j}}\bigg|\sum_{n\sim N}a_{n}\rho_{j\mathfrak{a}}(n)\bigg|^{2}\ \ll_{\epsilon}\ \big(1+(\mu(\mathfrak{a})NX)^{{\theta}_{q}}\big)(1+(\mu(\mathfrak{a})N^{1+\epsilon})^{1-{\theta}_{q}})\|{\bf a}_{N}\|_{2}^{2}.$      Proof.
+Recall $\lambda_{j}=\tfrac{1}{4}+\kappa_{j}^{2}{\,\geqslant}\frac{3}{16}$ by the Selberg bound, so $\kappa_{j}^{2}>-\tfrac{1}{16}$. For exceptional $\lambda_{j}<\tfrac{1}{4}$ this means $i\kappa_{j}\in[0,\tfrac{1}{4}]$. Thus if $\mu(\mathfrak{a})N>\epsilon$, by the spectral large sieve in Theorem 8.2 with $K=\tfrac{1}{4}$, (note $\cosh\pi\kappa\gg 1$ for $|\kappa|{\,\leqslant}1/4$)
+$\displaystyle\sum_{\lambda_{j}<1/4}^{(q)}X^{2i\kappa_{j}}\bigg|\sum_{n\sim N}a_{n}\rho_{j\mathfrak{a}}(n)\bigg|^{2}$ $\displaystyle{\,\leqslant}\sum_{|\kappa_{j}|{\,\leqslant}\tfrac{1}{4}}\frac{X^{{\theta}_{q}}}{\cosh\pi\kappa_{j}}\bigg|\sum_{n\sim N}a_{n}\rho_{j\mathfrak{a}}(n)\bigg|^{2}$
+$\displaystyle\ll_{\epsilon}X^{{\theta}_{q}}(1+\mu(\mathfrak{a})N^{1+\epsilon})\|{\bf a}_{N}\|_{2}^{2}$
+$\displaystyle\ll\big(1+(\mu(\mathfrak{a})NX)^{{\theta}_{q}}\big)(1+(\mu(\mathfrak{a})N^{1+\epsilon})^{1-{\theta}_{q}})\|{\bf a}_{N}\|_{2}^{2}.$
+Hence it suffices to assume $Y:=4\pi\mu(\mathfrak{a})N<\epsilon$ is sufficiently small. Let ${\varphi}(x)=w(x/Y)$ be a test function supported on $[Y,2Y]$. We apply the Kuznetsov formula with $\mathfrak{a}=\mathfrak{b}$, multiply both sides by $\overline{a_{m}}a_{n}$ and sum over $m,n\sim N$,
+$\displaystyle 0$ $\displaystyle=\sum_{m,n\sim N}\overline{a_{m}}a_{n}\sum_{\begin{subarray}{c}\gamma\in{\mathbb{R}}\\
+\exists\smallmatrixquantity(\lx@physics@smallmatrix*&*\\\gamma&*\endlx@physics@smallmatrix)\in\sigma_{\mathfrak{a}}^{-1}\Gamma\sigma_{\mathfrak{a}}\end{subarray}}\frac{1}{\gamma}S_{\mathfrak{a}\mathfrak{a}}(m,n;\gamma)\,{\varphi}\Big(\frac{4\pi}{\gamma}\sqrt{mn}\Big)$
+$\displaystyle=\frac{1}{2\pi}\sum_{{\rm even}\,k}\widetilde{{\varphi}}(k-1)\sum_{1{\,\leqslant}j{\,\leqslant}\theta_{k}(q)}\frac{i^{k}(k-1)!}{(4\pi)^{k-1}}\,\bigg|\sum_{n\sim N}a_{n}n^{\frac{1-k}{2}}\psi_{jk}(\mathfrak{a},n)\bigg|^{2}$
+(9.2)   $\displaystyle+\sum_{j{\,\geqslant}1}\frac{\widehat{{\varphi}}(\kappa_{j})}{\cosh\pi\kappa_{j}}\bigg|\sum_{n\sim N}a_{n}\rho_{j\mathfrak{a}}(n)\bigg|^{2}+\frac{1}{\pi}\sum_{\mathfrak{c}}\int_{\mathbb{R}}\bigg|\sum_{n\sim N}a_{n}\,n^{ir}{\varphi}_{\mathfrak{c}\mathfrak{a}n}(\tfrac{1}{2}+ir)\bigg|^{2}\widehat{{\varphi}}(r)\differential{r}$
+Importantly, we used that the LHS of (9.2) is empty, i.e. the sum of Kloosterman sums $S_{\mathfrak{a}\mathfrak{a}}(m,n;\gamma)$ with respect to $\gamma\in\sigma_{\mathfrak{a}}^{-1}\Gamma\sigma_{\mathfrak{a}}$. Indeed by Lemma 2.4 $\mu(\mathfrak{a})^{-1}\mid\gamma$, in particular $1/\gamma{\,\leqslant}\mu(\mathfrak{a})$, so the argument of ${\varphi}(4\pi\sqrt{mn}\,/\gamma)$ lies below the support $Y=4\pi\mu(\mathfrak{a})N$ of ${\varphi}$.
+On the RHS of (9.2), we shall apply the spectral large sieve in Theorem 8.2. Indeed, we split regular $\kappa\in{\mathbb{R}}$ into dyadic ranges $|\kappa|\sim K$, in which range $\widehat{{\varphi}}(\kappa)\ll(K^{-5/2}+Y/K^{3})$ by (8.14) in Lemma 8.3. Thus by Theorem 8.2,
+$\displaystyle\sum_{\begin{subarray}{c}|\kappa_{j}|\sim K\\
+\kappa_{j}\in{\mathbb{R}}\end{subarray}}\frac{\widehat{{\varphi}}(\kappa_{j})}{\cosh\pi\kappa_{j}}\bigg|\sum_{n\sim N}a_{n}\rho_{j\mathfrak{a}}(n)\bigg|^{2}$ $\displaystyle\ll(K^{-5/2}+Y/K^{3})\,(K^{2}+\mu(\mathfrak{a})N^{1+\epsilon})\|{\bf a}_{N}\|_{2}^{2}$
+$\displaystyle\ll\,(\frac{1}{\sqrt{K}}+\frac{\mu(\mathfrak{a})N^{1+\epsilon}}{K^{5/2}})\|{\bf a}_{N}\|_{2}^{2}$
+recalling $Y<\epsilon$. Thus summing over all dyadic intervals, the Maass regular spectra is
+$\displaystyle\sum_{\lambda_{j}{\,\geqslant}1/4}\frac{\widehat{{\varphi}}(\kappa_{j})}{\cosh\pi\kappa_{j}}\bigg|\sum_{n\sim N}a_{n}\rho_{j\mathfrak{a}}(n)\bigg|^{2}\ll\sum_{K=2^{l}{\,\geqslant}1/4}(\frac{1}{\sqrt{K}}+\frac{\mu(\mathfrak{a})N^{1+\epsilon}}{K^{5/2}})\|{\bf a}_{N}\|_{2}^{2}\ll(1+\mu(\mathfrak{a})N^{1+\epsilon})\|{\bf a}_{N}\|_{2}^{2}.$
+Thus for the RHS of (9.2), we may similarly bound the regular spectra (with holomorphic and Eisenstein contributions) by $O(1+\mu(\mathfrak{a})N^{1+\epsilon})$, so that
+$\displaystyle\sum_{\lambda_{j}{\,\geqslant}1/4}\frac{\widehat{{\varphi}}(\kappa_{j})}{\cosh\pi\kappa_{j}}\bigg|\sum_{n\sim N}a_{n}\rho_{j\mathfrak{a}}(n)\bigg|^{2}+\frac{1}{\pi}\sum_{\mathfrak{c}}\int_{\mathbb{R}}\bigg|\sum_{n\sim N}a_{n}\,n^{ir}{\varphi}_{\mathfrak{c}\mathfrak{a}n}(\tfrac{1}{2}+ir)\bigg|^{2}\widehat{{\varphi}}(r)\differential{r}$
+(9.3)   $\displaystyle\quad+\frac{1}{2\pi}\sum_{{\rm even}\,k}\widetilde{{\varphi}}(k-1)\sum_{1{\,\leqslant}j{\,\leqslant}\theta_{k}(q)}\frac{i^{k}(k-1)!}{(4\pi)^{k-1}}\,\bigg|\sum_{n\sim N}a_{n}n^{\frac{1-k}{2}}\psi_{jk}(\mathfrak{a},n)\bigg|^{2}\ll\ (1+\mu(\mathfrak{a})N^{1+\epsilon})\|{\bf a}_{N}\|_{2}^{2}.$
+Hence combining (9.3), (9.2) we deduce the exceptional spectra is also bounded by $O(1+\mu(\mathfrak{a})N^{1+\epsilon})$. That is,
+$\displaystyle(1+\mu(\mathfrak{a})N^{1+\epsilon})\|{\bf a}_{N}\|_{2}^{2}$ $\displaystyle\gg\sum_{\lambda_{j}<1/4}\frac{\widehat{{\varphi}}(\kappa_{j})}{\cosh\pi\kappa_{j}}\bigg|\sum_{n\sim N}a_{n}\,\rho_{j\mathfrak{a}}(n)\bigg|^{2}\gg\sum_{\lambda_{j}<1/4}Y^{-{\theta}_{q}}\bigg|\sum_{n\sim N}a_{n}\,\rho_{j\mathfrak{a}}(n)\bigg|^{2}$
+(9.4)   $\displaystyle\gg\frac{1}{1+(XY)^{{\theta}_{q}}}\sum_{\lambda_{j}<1/4}X^{2i\kappa_{j}}\bigg|\sum_{n\sim N}a_{n}\rho_{j\mathfrak{a}}(n)\bigg|^{2}.$
+noting $\cosh\pi\kappa=\cos(i\pi\kappa){\,\leqslant}1$ for $0<i\kappa<\tfrac{1}{4}$ and, c.f. [9, eq. (8.3)],
+(9.5)  $\displaystyle\widehat{{\varphi}}(\kappa)\gg Y^{-2i\kappa}\gg Y^{-{\theta}_{q}}.$
+Recalling $Y\ll\mu(\mathfrak{a})N<\epsilon$, we conclude
+$\displaystyle\sum_{\lambda_{j}<1/4}X^{2i\kappa_{j}}\bigg|\sum_{n\sim N}a_{n}\rho_{j\mathfrak{a}}(n)\bigg|^{2}\ $ $\displaystyle\ll_{\epsilon}\ \big(1+(\mu(\mathfrak{a})NX)^{{\theta}_{q}}\big)(1+\mu(\mathfrak{a})N^{1+\epsilon})\|{\bf a}_{N}\|_{2}^{2}$
+$\displaystyle\ll\big(1+(\mu(\mathfrak{a})NX)^{{\theta}_{q}}\big)(1+(\mu(\mathfrak{a})N^{1+\epsilon})^{1-{\theta}_{q}})\|{\bf a}_{N}\|_{2}^{2}.\qed$
+9.2. Results on Average
+In this section we prove Theorem 9.3. Crucially, the test function ${\varphi}(x)$ has smaller support, so the sums over $c$ of Kloosterman sums $S(m,n;qc)$ will no longer be empty. Let
+(9.6)  $\displaystyle S(Q,Y,N;s)=\sum_{Q<q{\,\leqslant}16Q}\;\sum_{\lambda_{j}<1/4}^{(q)}Y^{2i\kappa_{j}}\bigg|\sum_{n\sim N}a_{n}\,n^{s}\rho_{j\infty}(n)\bigg|^{2}.$     Lemma 9.2.
+(Recurrence for $S$) Let $Q,N,Y{\,\geqslant}1$ and ${\bf a}=(a_{n})_{n}\subset{\mathbb{C}}$. Then we have
+(9.7)  $\displaystyle S(Q,Y,N,0)\ \ll_{\epsilon}\ $ $\displaystyle\int_{{\mathbb{R}}}S(\pi NY/Q,Y,N,it)\frac{\differential{t}}{t^{4}+1}\ +\ (YN)^{\epsilon}(Q+N+NY/Q)\|{\bf a}_{N}\|_{2}^{2}.$      Proof.
+See [9, Lemma 8.1] ∎    Theorem 9.3.
+Let $Q,N,X>0$ and ${\bf a}=(a_{n})_{n}\subset{\mathbb{C}}$. Then we have
+$\displaystyle S(Q,X^{2},N,0)$ $\displaystyle=\sum_{q\asymp Q}\sum_{\lambda_{j}<1/4}^{(q)}X^{4i\kappa_{j}}\bigg|\sum_{n{\,\leqslant}N}a_{n}\rho_{j\infty}(n)\bigg|^{2}$
+$\displaystyle\ll_{\epsilon}\ (QN)^{\epsilon}\,(Q+N+NX^{2{\theta}}+Q(\sqrt{N}X/Q)^{2{\theta}})\|{\bf a}_{N}\|_{2}^{2}.$      Proof.
+If ${\theta}=0$ there is no exceptional spectrum so $S(Q,X^{2},N,0)=0$. Else assume ${\theta}>0$.
+First, by the spectral large sieve in Theorem 8.2 with $K=\tfrac{1}{4}$, ($\mu(\infty)=1/q$)
+$\displaystyle\sum_{\lambda_{j}<1/4}^{(q)}\frac{1}{\cosh\pi\kappa_{j}}\bigg|\sum_{n{\,\leqslant}N}\rho_{j\infty}(n)\bigg|^{2}\ll(1+N^{1+\epsilon}/q)\|{\bf a}_{N}\|_{2}^{2},$
+and so summing over $q\asymp Q$,
+(9.8)  $\displaystyle S(Q,1,N,0)=\sum_{q\asymp Q}\sum_{\lambda_{j}<1/4}^{(q)}\frac{1}{\cosh\pi\kappa_{j}}\bigg|\sum_{n{\,\leqslant}N}\rho_{j\infty}(n)\bigg|^{2}\ll(Q+N^{1+\epsilon})\|{\bf a}_{N}\|_{2}^{2}.$
+In particular, when $0<X{\,\leqslant}1$ we see $S(Q,X^{2},N,0){\,\leqslant}S(Q,1,N,0)$ gives a bound (much stronger than) Theorem 9.3. Thus it suffices to show that, for all $Y{\,\geqslant}1$,
+(9.9)  $\displaystyle S(Q,Y,N,0)\ll(QN)^{2\epsilon}\,(Q+NY^{{\theta}}+Q(NY/Q^{2})^{{\theta}})\|{\bf a}_{N}\|_{2}^{2}.$
+We have $Y^{2i\kappa_{j}}<Y^{\theta}$ for exceptional $\lambda_{j}<1/4$, so (9.8) implies
+(9.10)  $\displaystyle S(Q,Y,N,0){\,\leqslant}Y^{\theta}S(Q,1,N,0)\ll Y^{{\theta}}(Q+N^{1+\epsilon})\|{\bf a}_{N}\|_{2}^{2}.$
+If $N>Q^{1-\epsilon}$, then (9.10) implies $S(Q,Y,N,0)\ll Y^{{\theta}}N^{1+2\epsilon}\|{\bf a}_{N}\|_{2}^{2}$, which gives (9.9).
+Else we assume $N{\,\leqslant}Q^{1-\epsilon}$. In this case, we claim that
+(9.11)  $\displaystyle\sup_{(a_{n})_{n}\subset{\mathbb{C}}}S(Q,Y_{0},N,0)\ll Q^{1+\epsilon}\|{\bf a}_{N}\|_{2}^{2}$
+for the specific choice
+$Y_{0}:=\min\big((Q^{1-\epsilon}/N)^{1/{\theta}},\,Q^{2-\epsilon}/N\big).$
+Assuming (9.11), for arbitrary $Y{\,\geqslant}1$ we conclude
+$\displaystyle S(Q,Y,N,0)$ $\displaystyle{\,\leqslant}\big(1+(Y/Y_{0})^{{\theta}}\big)\,S(Q,Y_{0},N,0)$
+$\displaystyle\ll\Big(1+Y^{\theta}/\min\big((Q^{1-\epsilon}/N),\,(Q^{2-\epsilon}/N)^{\theta}\big)\Big)Q^{1+\epsilon}\|{\bf a}_{N}\|_{2}^{2}$
+$\displaystyle\ll\Big(1+Y^{\theta}\max\big((N/Q^{1-\epsilon}),\,(N/Q^{2-\epsilon})^{\theta}\big)\Big)Q^{1+\epsilon}\|{\bf a}_{N}\|_{2}^{2}$
+$\displaystyle\ {\,\leqslant}\ (QN)^{2\epsilon}\,\big(Q+NY^{{\theta}}+Q(NY/Q^{2})^{\theta}\big)\|{\bf a}_{N}\|_{2}^{2}.$
+Hence it suffices to show (9.11). We shall prove (9.11) for all $N{\,\leqslant}Q^{1-\epsilon}$, by induction on $Q{\,\geqslant}1$.
+To this, if $Q{\,\leqslant}Q_{0}(\epsilon)$ then the bound (9.10) implies (9.11), since
+$\displaystyle S(Q,Y_{0},N,0)$ $\displaystyle\ll Y_{0}^{{\theta}}(Q+N^{1+\epsilon})\|{\bf a}_{N}\|_{2}^{2}$
+$\displaystyle\ll(Q^{1-\epsilon}/N)(Q+N^{1+\epsilon})\|{\bf a}_{N}\|_{2}^{2}\ll_{\epsilon}Q^{1+\epsilon}\|{\bf a}_{N}\|_{2}^{2}.$
+Now if $Q>Q_{0}(\epsilon)$ then we apply Lemma 9.2, giving
+$\displaystyle S(Q,Y_{0},N,0)$ $\displaystyle\ll\int_{{\mathbb{R}}}S(Q_{1},Y_{0},N,it)\frac{\differential{t}}{t^{4}+1}\ +\ (NY_{0})^{\epsilon/3}(Q+Q_{1}+N)\|{\bf a}_{N}\|_{2}^{2}$
+(9.12)   $\displaystyle\ll\sup_{t\in{\mathbb{R}}}S(Q_{1},Y_{0},N,it)+Q^{1+\epsilon}\|{\bf a}_{N}\|_{2}^{2},$
+where $Q_{1}:=\pi NY_{0}/Q$. Note $Q_{1}\ll N(Q^{2-\epsilon}/N)/Q\ll Q^{1-\epsilon}$. In particular $Q_{1}<Q-1$ provided the constant $Q_{0}(\epsilon)$ is sufficiently large. Next, if $N>Q_{1}^{1-\epsilon}$ we obtain (9.11), since by (9.10) and $Y_{0}^{\theta}{\,\leqslant}Q^{1-\epsilon}/N$,
+$\displaystyle S(Q_{1},Y_{0},N,0)$ $\displaystyle\ll Y_{0}^{{\theta}}(Q_{1}+N^{1+\epsilon})\|{\bf a}_{N}\|_{2}^{2}\ll(Q^{1-\epsilon}/N)N^{1+2\epsilon}\|{\bf a}_{N}\|_{2}^{2}\ll Q^{1+\epsilon}\|{\bf a}_{N}\|_{2}^{2}.$
+Plugging back into (9.12) gives $S(Q,Y,N,0)\ll Q^{1+\epsilon}\|{\bf a}_{N}\|_{2}^{2}$. Thus it remains to assume $N{\,\leqslant}Q_{1}^{1-\epsilon}$. Let $Y_{1}:=\min\big((Q_{1}^{1-\epsilon}/N)^{1/{\theta}},\,Q_{1}^{2-\epsilon}/N\big)$.
+If $Y_{1}=(Q_{1}^{1-\epsilon}/N)^{1/{\theta}}$ then $(Y_{0}/Y_{1})^{\theta}{\,\leqslant}(Q/Q_{1})^{1-\epsilon}$. Also if $Y_{0}=Q_{1}^{2-\epsilon}/N$, then
+$\displaystyle(Y_{0}/Y_{1})^{\theta}{\,\leqslant}(Q/Q_{1})^{(2-\epsilon){\theta}}<(Q/Q_{1})^{1-\epsilon/2},$
+since ${\theta}{\,\leqslant}1/2$. Thus since $Q_{1}<Q-1$ and $N{\,\leqslant}Q_{1}^{1-\epsilon}$, by the induction hypothesis (now with coefficients $a_{n}\,n^{it}$),
+$\displaystyle S(Q_{1},Y_{0},N,it)$ $\displaystyle{\,\leqslant}(Y_{0}/Y_{1})^{\theta}\,S(Q_{1},Y_{1},N,it)$
+$\displaystyle\ll_{\epsilon}(Q/Q_{1})^{1-\epsilon/2}\,Q_{1}^{1+\epsilon}\|{\bf a}_{N}\|_{2}^{2}=Q^{1-\epsilon/2}Q_{1}^{3\epsilon/2}\|{\bf a}_{N}\|_{2}^{2}$
+(9.13)   $\displaystyle\ \ll\ Q^{1+\epsilon}\,\|{\bf a}_{N}\|_{2}^{2}.$
+Hence plugging (9.13) back into (9.12) gives $S(Q,Y,N,0)\ll Q^{1+\epsilon}\|{\bf a}_{N}\|_{2}^{2}$. This completes the proof of (9.11), and hence Theorem 9.3. ∎
+We use the following auxiliary estimate for Kloosterman sums.   Theorem 9.4.
+For $C,M,N{\,\geqslant}1$, we have
+(9.14)  $\displaystyle\sum_{c{\,\leqslant}C}\bigg|\sum_{m{\,\leqslant}M}\sum_{n{\,\leqslant}N}S(m,n;c)\bigg|\ \ll\ (CMN)^{\epsilon}(C^{2}+CMN).$      Proof.
+This is [9, Theorem 14]. ∎
+Now, using Theorem 9.4, we improve upon Theorem 9.3 for the special sequence $a_{n}=1$.   Theorem 9.5.
+Let $Q,X{\,\geqslant}1$ and $1{\,\leqslant}N<N_{1}{\,\leqslant}2N$. Then we have
+(9.15)  $\displaystyle\sum_{q\asymp Q}\sum_{\lambda_{j}<1/4}^{(q)}X^{4i\kappa_{j}}\bigg|\sum_{N<n{\,\leqslant}N_{1}}\rho_{j\infty}(n)\bigg|^{2}\ \ll_{\epsilon}\ (QN)^{\epsilon}\,\Big(1+\Big(\frac{NX^{2}}{(Q+N)^{2}}\Big)^{\theta}\Big)(Q+N)N.$      Proof.
+Define the sequence $a_{n}=\mathbf{1}_{[N,N_{1}]}(n)$. It suffices to show that for $Y{\,\geqslant}1$,
+(9.16)  $\displaystyle S(Q,Y,N,0):=\sum_{q\asymp Q}\sum_{\lambda_{j}<1/4}^{(q)}Y^{2i\kappa_{j}}\bigg|\sum_{N<n{\,\leqslant}N_{1}}\rho_{j\infty}(n)\bigg|^{2}\ll(QN)^{5\epsilon}\Big(1+\Big(\frac{NY}{(Q+N)^{2}}\Big)^{\theta}\Big)(Q+N)N.$
+Indeed, by the Kuznetsov formula for the cusps $\mathfrak{a}=\mathfrak{b}=\infty$ of the group $\Gamma_{0}(q)$, summing over $m,n\sim N$ gives
+(9.17)  $\displaystyle\sum_{\lambda_{j}<\tfrac{1}{4}}^{(q)}\frac{\widehat{{\varphi}}(\kappa_{j})}{\cosh\pi\kappa_{j}}\bigg|\sum_{n\sim N}\rho_{j\infty}(n)\bigg|^{2}$ $\displaystyle=\sum_{m,n\sim N}\sum_{c\in{\mathbb{Z}}^{+}}\frac{1}{qc}\,{\varphi}\Big(\frac{4\pi}{qc}\sqrt{mn}\Big)\,S(m,n;qc)$
+$\displaystyle\quad+O\big((1+N^{1+\epsilon}/q)N\big),$
+bounding the regular spectra as in (9.3), by the spectral large sieve in Theorem 8.2.
+Since $\cosh\pi\kappa{\,\leqslant}1$ and $\widehat{{\varphi}}(\kappa)\gg Y^{2i\kappa}$ by (9.5), we see (9.17) gives
+(9.18)  $\displaystyle S(Q,Y,N,0)$ $\displaystyle\ll\sum_{q\asymp Q}\sum_{\lambda_{j}<1/4}^{(q)}\frac{\widehat{{\varphi}}(\kappa_{j})}{\cosh\pi\kappa_{j}}\bigg|\sum_{n\sim N}\rho_{j\infty}(n)\bigg|^{2}\ \ll\ \mathcal{T}+(Q+N^{1+\epsilon})N,$
+where
+$\displaystyle\mathcal{T}:=\sum_{Q<q{\,\leqslant}16Q}\sum_{c\in{\mathbb{Z}}^{+}}\frac{1}{qc}\bigg|\sum_{m,n\sim N}{\varphi}\Big(\frac{4\pi}{qc}\sqrt{mn}\Big)\,S(m,n;qc)\bigg|.$
+Since supp$({\varphi})\subset[1/2Y,5/2Y]$, we note $c$ runs over the interval $[C/40,16C]$ with $C=\pi NY/Q$.
+Next, by Mellin inversion ${\varphi}(x)=\frac{1}{2\pi}\int_{{\mathbb{R}}}\breve{{\varphi}}(it)x^{-it}\differential{t}$ for the Mellin transform $\breve{{\varphi}}(it)=\int_{{\mathbb{R}}^{+}}{\varphi}(y)y^{it-1}\differential{y}$, which is bounded by $\breve{{\varphi}}(it)\ll(1+t^{4})^{-1}$.
+$\displaystyle\mathcal{T}$ $\displaystyle\ll\int_{{\mathbb{R}}}\sum_{q\asymp Q}\sum_{c\asymp C}\frac{1}{qc}\bigg|\sum_{N{\,\leqslant}m,n{\,\leqslant}N_{1}}(4\pi\sqrt{mn}/qc)^{-it}S(m,n;qc)\bigg|\frac{\differential{t}}{1+t^{4}}$
+$\displaystyle\ll(QC)^{\epsilon-1}\int_{{\mathbb{R}}}\sum_{k\asymp QC}\bigg|\sum_{N{\,\leqslant}m,n{\,\leqslant}N_{1}}(mn)^{-it}S(m,n;k)\bigg|\frac{\differential{t}}{1+t^{4}}.$
+merging $k=qc$ as a single variable, and using the divisor bound $\tau(k)\ll k^{\epsilon}$.
+Using $m^{-it}=N_{1}+it\int_{m}^{N_{1}}u^{-it-1}\differential{u}$, we obtain by Theorem 9.4,
+$\displaystyle\mathcal{T}$ $\displaystyle\ll(QC)^{\epsilon-1}\sup_{N{\,\leqslant}M^{\prime},N^{\prime}{\,\leqslant}N_{1}}\sum_{k\asymp QC}\bigg|\sum_{\begin{subarray}{c}m{\,\leqslant}M^{\prime}\\
+n{\,\leqslant}N^{\prime}\end{subarray}}S(m,n;k)\bigg|$
+$\displaystyle\ll(QC)^{\epsilon-1}\sup_{N{\,\leqslant}M^{\prime},N^{\prime}{\,\leqslant}N_{1}}QC(QC+M^{\prime}N^{\prime})\ \ll\ (QCN)^{\epsilon}\,(QC+N^{2}).$
+Plugging back into (9.18) gives
+$\displaystyle S(Q,Y,N,0)$ $\displaystyle\ll\mathcal{T}+(Q+N^{1+\epsilon})N$
+(9.19)   $\displaystyle\ll(QCN)^{\epsilon}\,(QC+N^{2})+(Q+N^{1+\epsilon})N\ll(NY)^{\epsilon}(Q+N+Y)N,$
+recalling $QC=\pi NY$. When $Y{\,\geqslant}Q+N$, this bound is self-improving in the $Y$-aspect by the following trick: indeed, by (9.19) with $Y_{1}=Q+N$,
+$\displaystyle S(Q,Y,N,0)$ $\displaystyle\ll\big(1+(Y/Y_{1})^{{\theta}}\big)S(Q,Y_{1},N,0)$
+$\displaystyle\ll\big(1+(Y/Y_{1})^{{\theta}}\big)(NY_{1})^{\epsilon}(Q+N+Y_{1})N$
+(9.20)   $\displaystyle\ll(QN)^{\epsilon}(Q+N+Y^{\theta}(Q+N)^{1-{\theta}})N.$
+In particular, if $N>Q^{1-2\epsilon}$ then
+$\displaystyle S(Q,Y,N,0)$ $\displaystyle\ll N^{\epsilon}(N+Y^{\theta}\,N^{1-{\theta}})N\ll N^{2+\epsilon}\Big(1+\Big(\frac{NY}{(Q+N)^{2}}\Big)^{\theta}\Big)$
+as desired for (9.16).
+It remains to consider $N{\,\leqslant}Q^{1-2\epsilon}$. We shall eliminate the $Y^{\theta}Q^{1-{\theta}}$ term in (9.20) to complete the proof for all $N$. To this, we prove that for all $1{\,\leqslant}N{\,\leqslant}Q$ with $Y=Q^{2-2\epsilon}/N$,
+(9.21)  $\displaystyle\sup_{\begin{subarray}{c}N_{1}{\,\leqslant}2N\\
+a_{n}=\mathbf{1}_{[N,N_{1}](n)}\end{subarray}}S(Q,Y,N,0)\ll Q^{1+4\epsilon}N.$
+Assuming this, for arbitrary $Y{\,\geqslant}1$ we conclude
+$\displaystyle S(Q,Y,N,0)$ $\displaystyle{\,\leqslant}\big(1+(Y/Y_{0})^{\theta}\big)S(Q,Y_{0},N,0)$
+$\displaystyle{\,\leqslant}\big(1+(Y/Y_{0})^{\theta}\big)Q^{1+4\epsilon}N$
+$\displaystyle\ll Q^{1+5\epsilon}N\big(1+(NY/Q^{2})^{\theta}\big)\ \ll\ Q^{1+5\epsilon}N\Big(1+\Big(\frac{NY}{(Q+N)^{2}}\Big)^{\theta}\Big)$
+as desired for (9.16), where $Y_{0}=Q^{2-2\epsilon}/N$. Hence it suffices to show (9.21).
+We shall prove (9.21) by induction on $Q{\,\geqslant}1$. If $Q{\,\leqslant}Q_{0}(\epsilon)$ the above follows by the spectral large sieve. Namely, by (9.10) with $a_{n}=1$ (so $\|a_{N}\|_{2}^{2}=\sum_{n\sim N}1=N$),
+$\displaystyle S(Q,Y_{0},N,0)$ $\displaystyle{\,\leqslant}\sqrt{Y}S(Q,1,N,0)\ll\sqrt{Y_{0}}(Q+N^{1+\epsilon})\|a_{N}\|_{2}^{2}$
+$\displaystyle\ll\frac{Q^{1-\epsilon}}{\sqrt{N}}(Q+N^{1+\epsilon})N\ll Q_{0}\,Q^{1+4\epsilon}N.$
+Also if $Q^{1-2\epsilon}<N{\,\leqslant}Q$, then $N<Q^{1+4\epsilon}$, so (9.20) with $Y_{0}=Q^{2-2\epsilon}/N<Q$ gives
+$\displaystyle S(Q,Y_{0},N,0)\ll(QN)^{\epsilon}(Q+N+\sqrt{NY_{0}}+\sqrt{QY})N\ll Q^{1+4\epsilon}N.$
+Now consider $Q>Q_{0}(\epsilon)$ and $1{\,\leqslant}N{\,\leqslant}Q^{1-2\epsilon}$. By Lemma 9.2 with $a_{n}=1$ (so $\|a_{N}\|_{2}^{2}=N$),
+(9.22)  $\displaystyle S(Q,Y_{0},N,0)\ll\int_{{\mathbb{R}}}S(Q_{1},Y_{0},N,it)\,\frac{\differential{t}}{t^{4}+1}+Q^{1+3\epsilon}N$
+where $Q_{1}=\pi NY/Q=\pi Q^{1-2\epsilon}<Q-1$, provided the constant $Q_{0}(\epsilon)$ is sufficiently large. Moreover, writing $Y_{1}=Q_{1}^{2-2\epsilon}/N$ we have $\sqrt{Y_{0}/Y_{1}}=(Q/Q_{1})^{1-\epsilon}\ll Q^{2\epsilon(1-\epsilon)}$, and so
+$\displaystyle S(Q_{1},Y_{0},N,it)$ $\displaystyle{\,\leqslant}\sqrt{Y_{0}/Y_{1}}\,S(Q_{1},Y_{1},N,it)$
+(9.23)   $\displaystyle{\,\leqslant}Q^{2\epsilon(1-\epsilon)}\,S(Q_{1},Y_{1},N,it).$
+We now wish to apply the induction hypothesis (with $a_{n}=1$), but this is not possible immediately, due to the coefficients $a_{n}=n^{it}$ in $S(Q_{1},Y_{1},N,it)$.
+To remedy this, by partial summation
+$\displaystyle\sum_{N<n{\,\leqslant}N_{1}}n^{it}\,\rho_{j\infty}(n)=N_{1}^{it}\sum_{N<n{\,\leqslant}N_{1}}\rho_{j\infty}(n)-it\int_{N}^{N_{1}}\sum_{N<n{\,\leqslant}u}\rho_{j\infty}(n)\,u^{it-1}\differential{u}$
+and so Cauchy-Schwarz gives
+$\displaystyle\bigg|\sum_{N<n{\,\leqslant}N_{1}}n^{it}\rho_{j\infty}(n)\bigg|^{2}$ $\displaystyle\ll\bigg|\sum_{N<n{\,\leqslant}N_{1}}\rho_{j\infty}(n)\bigg|^{2}+t^{2}\bigg|\int_{N}^{N_{1}}\sum_{N<n{\,\leqslant}u}\rho_{j\infty}(n)\,u^{it-1}\differential{u}\bigg|^{2}$
+$\displaystyle\ll\bigg|\sum_{N<n{\,\leqslant}N_{1}}\rho_{j\infty}(n)\bigg|^{2}+t^{2}\int_{N}^{N_{1}}\bigg|\sum_{N<n{\,\leqslant}u}\rho_{j\infty}(n)\bigg|^{2}\differential{u}\cdot\int_{N}^{N_{1}}\frac{\differential{u}}{u^{2}}$
+$\displaystyle\ll(1+t^{2})\sup_{N_{1}{\,\leqslant}2N}\bigg|\sum_{N<n{\,\leqslant}N_{1}}\rho_{j\infty}(n)\bigg|^{2}.$
+Thus we have
+$\displaystyle S(Q_{1},Y_{1},N,it)$ $\displaystyle:=\sum_{q\sim Q_{1}}\sum_{\lambda_{j}<1/4}^{(q)}Y_{1}^{2i\kappa_{j}}\bigg|\sum_{N<n{\,\leqslant}N_{1}}n^{it}\rho_{j\infty}(n)\bigg|^{2}$
+$\displaystyle\ll(1+t^{2})\sup_{N_{1}{\,\leqslant}2N}\sum_{q\sim Q_{1}}\sum_{\lambda_{j}<1/4}^{(q)}Y_{1}^{2i\kappa_{j}}\bigg|\sum_{N<n{\,\leqslant}N_{1}}\rho_{j\infty}(n)\bigg|^{2}$
+$\displaystyle=(1+t^{2})\sup_{\begin{subarray}{c}N_{1}{\,\leqslant}2N\\
+a_{n}=\mathbf{1}_{[N,N_{1}]}(n)\end{subarray}}S(Q_{1},Y_{1},N,0)$
+$\displaystyle\ll(1+t^{2})Q_{1}^{1+4\epsilon}N.$
+by the induction hypothesis. Hence (9.23) becomes
+$\displaystyle S(Q_{1},Y_{0},N,it)\ll Q^{2\epsilon(1-\epsilon)}\,S(Q_{1},Y_{1},N,it)$ $\displaystyle\ll Q^{2\epsilon(1-\epsilon)}(1+t^{2})Q_{1}^{1+4\epsilon}N$
+Plugging back into (9.22) we obtain
+$\displaystyle S(Q,Y_{0},N,0)$ $\displaystyle\ll_{\epsilon}Q^{2\epsilon(1-\epsilon)}Q_{1}^{1+4\epsilon}N\int_{{\mathbb{R}}}\frac{t^{2}+1}{t^{4}+1}\differential{t}+Q^{1+3\epsilon}N$
+$\displaystyle\ll_{\epsilon}Q^{2\epsilon(1-\epsilon)}Q_{1}^{1+4\epsilon}N+Q^{1+3\epsilon}N$
+$\displaystyle\ll_{\epsilon}Q^{1+4\epsilon-10\epsilon^{2}}N\ \ll\ Q^{1+4\epsilon}N.$
+This completes the proof of (9.21), and hence Theorem 9.5. ∎
+9.3. Factorization of Fourier coefficients
+In the proof we assume $q_{0}=1$ and $t=0$ for simplicity, though general results may obtained similarly with $q_{0}$-dependence, as in [11, §4.2.3]. Indeed, $q_{0}=1$ is the only case needed for our applications in this article.
+We use an approximate factorization of Fourier coefficients by Assing–Blomer–Li [1].   Lemma 9.6.
+For any $r,s\in{\mathbb{N}}$ and any sequence $b_{n}=b_{n,r,s}\in{\mathbb{C}}$, we have
+$\displaystyle\bigg|\sum_{n\sim N}b_{n}\,\rho_{j,\,1/s}(an)\bigg|\ \ll\ \sum_{\begin{subarray}{c}n^{\prime\prime}\mid a^{\infty}\\
+n^{\prime\prime}\ll N\end{subarray}}(an^{\prime\prime})^{{\theta}/2}\bigg|\sum_{\begin{subarray}{c}n\sim N/n^{\prime\prime}\\
+(n,a)=1\end{subarray}}b_{nn^{\prime\prime}}\,\rho_{j,\,1/s}(n)\bigg|.$
+Corresponding statements hold for holomorphic and Eisenstein contributions.    Proof.
+This is a slight rephrasing of [1, Lemma 3.2] with $q=Q^{\prime\prime}=K=1$, and follows by the same proof. The basic idea is to expand with respect to an orthonormal basis of newforms, and then apply the approximate factorization of Fourier coefficients, in [1, Lemma 3.1].
+This is the only place where the Ramanujan–Petersson exponent $\theta$ is needed, generalizing that of Selberg. As noted, [1] use different normalization, with $2\theta$ instead of $\theta$. ∎
+10. Sums of Kloosterman sums
+In this section, we estimate quintilinear sums of Kloosterman sums using the spectral large sieve estimates, and prove Theorem 1.8.   Theorem 10.1.
+Let $C,M,N,R,S>0$ and let $g\in\mathcal{C}^{\infty}\big([C,2C]\times({\mathbb{R}}^{+})^{4}\big)$ satisfy
+(10.1)  $\displaystyle\bigg|\frac{\partial^{v_{1}+v_{2}+v_{3}+v_{4}+v_{5}}}{\partial c^{v_{1}}\,\partial m^{v_{2}}\,\partial n^{v_{3}}\,\partial r^{v_{4}}\,\partial s^{v_{5}}}\,g(c,m,n,r,s)\bigg|\ \ll_{v_{i}}\ c^{-v_{1}}m^{-v_{2}}n^{-v_{3}}r^{-v_{4}}s^{-v_{5}}$
+for any $v_{i}{\,\geqslant}0$, $i{\,\leqslant}5$. For a Dirichlet character $\chi$ (mod $q_{0}$), $t\in{\mathbb{R}}$, sequences $a_{m},b_{n,r,s}\subset{\mathbb{C}}$, define the quintilinear sum $\mathcal{L}^{\pm}_{(a_{m})}=\mathcal{L}^{\pm}_{(a_{m})}(C,M,N,R,S)$ by
+(10.2)  $\displaystyle\mathcal{L}^{\pm}_{(a_{m})}=\sum_{\begin{subarray}{c}r\sim R\\
+s\sim S\\
+(q_{0}r,s)=1\end{subarray}}\sum_{\begin{subarray}{c}m\sim M\\
+n\sim N\end{subarray}}a_{m}\,b_{n,r,s}\,\overline{\chi}(c)\sum_{(c,q_{0}s)=1}g(c,m,n,r,s)\,e(mt)\,S(m\overline{r},\pm an;sc).$
+Then we have
+(10.3)  $\displaystyle\mathcal{L}_{(a_{m})}\ \ll_{\epsilon}\ (q_{0}CMNRS)^{\epsilon}\,L\,\|{\bf a}\|_{2}$
+where $L=L(C,M,N,R,S)$ is given by
+$\displaystyle L^{2}=\frac{C^{4}S^{3}q_{0}R}{aMN+C^{2}S^{2}q_{0}R}$ $\displaystyle\Bigg(\sum_{\begin{subarray}{c}n^{\prime\prime}\mid a^{\infty}\\
+n^{\prime\prime}\ll N\end{subarray}}(an^{\prime\prime})^{{\theta}}\Big(\frac{q_{0}N}{n^{\prime\prime}}+RS+\frac{aMN}{q_{0}C^{2}S}\Big)\Big(M+RS+\frac{aMN}{q_{0}C^{2}S}\Big)\|\widetilde{\bf b}(n^{\prime\prime})\|_{2}^{2}$
+$\displaystyle\qquad\ +\ (CS\sqrt{q_{0}R})^{2{\theta}}(q_{0}N+RS)^{1-{\theta}}\big(M^{1-{\theta}}+(RS)^{1-2{\theta}}\big)\|{\bf b}\|_{2}^{2}\Bigg).$
+The bound for $\mathcal{L}_{(a_{m})}$ is refined when $a_{m}$ is the characteristic sequence of an interval.   Theorem 10.2.
+Let $C,M,N,R,S>1$ and let $g\in\mathcal{C}^{\infty}\big([C,2C]\times({\mathbb{R}}^{+})^{4}\big)$ satisfy (10.1). For a Dirichlet character $\chi$ (mod $q_{0}$), $t\in{\mathbb{R}}$, any sequence $b_{n,r,s}\subset{\mathbb{C}}$, we have
+(10.4)  $\displaystyle\mathcal{L}_{(\mathbf{1}_{m\sim M})}\ \ll_{\epsilon}\ (q_{0}CMNRS)^{\epsilon}\,L_{1}\,\sqrt{M}$
+for $\mathcal{L}_{(a_{m})}$ in (10.2) with the sequence $a_{m}=\mathbf{1}_{m\sim M}$, and where $L_{1}=L_{1}(C,M,N,R,S)$ is
+$\displaystyle L_{1}^{2}=\frac{C^{4}S^{3}q_{0}R}{aMN+C^{2}S^{2}q_{0}R}$ $\displaystyle\bigg(\sum_{\begin{subarray}{c}n^{\prime\prime}\mid a^{\infty}\\
+n^{\prime\prime}\ll N\end{subarray}}(an^{\prime\prime})^{{\theta}}\Big(\frac{q_{0}N}{n^{\prime\prime}}+RS+\frac{aMN}{q_{0}C^{2}S}\Big)\Big(M+RS+\frac{aMN}{q_{0}C^{2}S}\Big)\|\widetilde{\bf b}(n^{\prime\prime})\|_{2}^{2}$
+$\displaystyle\qquad+\,(CS\sqrt{q_{0}R})^{2{\theta}}(q_{0}N+RS)^{1-{\theta}}(M+RS)^{1-2{\theta}}\|{\bf b}\|_{2}^{2}\Bigg).$
+Note $L$ differs from $L_{1}$ only in the term $M^{1-{\theta}}$, compared to $M^{1-2{\theta}}$, in the final factor for the exceptional spectrum.
+For simplicity of exposition, we assume $q_{0}=1$ and $t=0$. Indeed, $q_{0}=1$, $t=0$ is the only case needed for our applications in this article. Results may obtained with general $q_{0}$-dependence, as in [11, §4.2.3].
+As usual we restrict ourselves to weights $g$ of the form
+$\displaystyle g(c,m,n,r,s)=\frac{CS\sqrt{R}}{cs\sqrt{r}}\,f\Big(\frac{4\pi\sqrt{amn}}{cs\sqrt{r}}\Big)$
+where $f\in\mathcal{C}^{\infty}([1/X,2/X])$ for $X=CS\sqrt{R}/4\pi\sqrt{aMN}$, and whose derivatives satisfy $|f^{(l)}(x)|\ll X^{l}$ for $l{\,\geqslant}0$. Proofs of the general forms of these results may be deduced by adapting the techniques in section 7, using the relevant transforms of smooth weight functions (separation of variables)   Proofs of Theorem 10.1 and 10.2.
+Consider coprime $r,s\in{\mathbb{Z}}$. Recall that
+$\displaystyle S_{\infty,1/s}(m,an;\gamma)=e\Big(\frac{an\overline{s}}{r}\Big)S(m\overline{r},an;sc)$
+where $\gamma=cs\sqrt{r}$ for $(c,r)=1$. Thus letting $b^{\prime}_{n,r,s}=e(-an\overline{s}/r)b_{n,r,s}$, we have
+$\displaystyle\mathcal{L}=CS\sqrt{R}\sum_{\begin{subarray}{c}r\sim R\\
+s\sim S\\
+(r,s)=1\end{subarray}}\sum_{\begin{subarray}{c}m\sim M\\
+n\sim N\end{subarray}}a_{m}\,b_{n,r,s}^{\prime}\sum_{\begin{subarray}{c}\gamma\in{\mathbb{R}}\\
+\exists\smallmatrixquantity(\lx@physics@smallmatrix*&*\\\gamma&*\endlx@physics@smallmatrix)\in\Gamma_{0}(rs)\sigma_{1/s}\end{subarray}}\frac{1}{\gamma}\,f\Big(\frac{4\pi\sqrt{amn}}{\gamma}\Big)\,S_{\infty,\,1/s}(m,\pm an;\gamma).$
+where the innermost summation is taken over numbers $\gamma=cs\sqrt{r}$, which are the left corner entries of matrices from $\Gamma_{0}(rs)\sigma_{1/s}$. For simplicity we suppose $n>0$ ($n<0$ is similar). Next for the inner sum we apply the Kuznetsov formula, giving
+(10.5)  $\displaystyle\mathcal{L}$ $\displaystyle=\mathcal{H}+\mathcal{E}+\mathcal{M}$
+where
+$\displaystyle\mathcal{H}$ $\displaystyle=CS\sqrt{R}\sum_{\begin{subarray}{c}r\sim R\\
+s\sim S\\
+(r,s)=1\end{subarray}}\sum_{\begin{subarray}{c}m\sim M\\
+n\sim N\end{subarray}}a_{m}\,b_{n,r,s}^{\prime}\sum_{{\rm even}\,k}\frac{\widetilde{f}(k-1)}{2\pi}\sum_{1{\,\leqslant}j{\,\leqslant}\theta_{k}(q)}\frac{i^{k}(k-1)!}{(4\pi\sqrt{mn})^{k-1}}\,\overline{\psi_{jk}(\infty,m)}\psi_{jk}(1/s,an)$
+$\displaystyle\mathcal{E}$ $\displaystyle=CS\sqrt{R}\sum_{\begin{subarray}{c}r\sim R\\
+s\sim S\\
+(r,s)=1\end{subarray}}\sum_{\begin{subarray}{c}m\sim M\\
+n\sim N\end{subarray}}a_{m}\,b_{n,r,s}^{\prime}\sum_{\mathfrak{c}}\frac{1}{\pi}\int_{\mathbb{R}}\Big(\frac{n}{m}\Big)^{ir}\overline{{\varphi}_{\mathfrak{c}\infty m}(\tfrac{1}{2}+ir)}{\varphi}_{\mathfrak{c}\,1/s\,an}(\tfrac{1}{2}+ir)\widehat{f}(r)\differential{r}$
+$\displaystyle\mathcal{M}$ $\displaystyle=CS\sqrt{R}\sum_{\begin{subarray}{c}r\sim R\\
+s\sim S\\
+(r,s)=1\end{subarray}}\sum_{\begin{subarray}{c}m\sim M\\
+n\sim N\end{subarray}}a_{m}\,b^{\prime}_{n,r,s}\sum_{j{\,\geqslant}1}\overline{\rho_{j\infty}(m)}\rho_{j\,1/s}(an)\frac{\widehat{f}(\kappa_{j})}{\cosh\pi\kappa_{j}}.$
+In the following argument, we shall focus on the Maass contribution $\mathcal{M}$, and split $\mathcal{M}=\mathcal{M}_{\rm reg}+\mathcal{M}_{\rm exc}$ into regular and exceptional spectra. (the holomorphic $\mathcal{H}$ and Eisenstein $\mathcal{E}$ contributions may be handled similarly to $\mathcal{M}_{\rm reg}$).
+For the Maass contribution $\mathcal{M}$, we first apply the factorization as in Lemma 9.6, giving
+(10.6)  $\displaystyle\mathcal{M}$ $\displaystyle\ll CS\sqrt{R}\sum_{\begin{subarray}{c}n^{\prime\prime}\mid a^{\infty}\\
+n^{\prime\prime}\ll N\end{subarray}}(an^{\prime\prime})^{{\theta}}\sum_{\begin{subarray}{c}r\sim R\\
+s\sim S\\
+(r,s)=1\end{subarray}}\sum_{\lambda_{j}<\tfrac{1}{4}}^{(rs)}\frac{|\widehat{f}(\kappa_{j})|}{\cosh\pi\kappa_{j}}\bigg|\sum_{\begin{subarray}{c}m\sim M\end{subarray}}a_{m}\overline{\rho_{j\infty}(m)}\bigg|\bigg|\sum_{\begin{subarray}{c}n\sim N/n^{\prime\prime}\\
+(n,a)=1\end{subarray}}b_{nn^{\prime\prime},r,s}\,\rho_{j\,1/s}(n)\bigg|.$
+We split $\mathcal{M}=\mathcal{M}_{\rm reg}+\mathcal{M}_{\rm exc}$ according to whether $\lambda_{j}{\,\geqslant}\frac{1}{4}$ or $\lambda_{j}<\frac{1}{4}$, and consider each in turn. For the regular spectrum $\mathcal{M}_{\rm reg}$, we use the bound $\widehat{f}(\kappa_{j})\ll\frac{1+|\log X|}{1+1/X}$ by Lemma 8.3, for $X:=|{\rm supp}f|\asymp CS\sqrt{R/aMN}$. Thus by Cauchy-Schwarz,
+$\displaystyle\mathcal{M}_{\rm reg}$ $\displaystyle\ll CS\sqrt{R}\,\frac{1+|\log X|}{1+1/X}\bigg(\sum_{\begin{subarray}{c}r\sim R\\
+s\sim S\\
+(r,s)=1\end{subarray}}\sum_{\lambda_{j}{\,\geqslant}\tfrac{1}{4}}^{(rs)}\frac{1}{\cosh\pi\kappa_{j}}\bigg|\sum_{\begin{subarray}{c}m\sim M\end{subarray}}a_{m}\overline{\rho_{j\infty}(m)}\bigg|^{2}\bigg)^{1/2}$
+$\displaystyle\qquad\qquad\cdot\sum_{\begin{subarray}{c}n^{\prime\prime}\mid a^{\infty}\\
+n^{\prime\prime}\ll N\end{subarray}}(an^{\prime\prime})^{{\theta}/2}\bigg(\sum_{\begin{subarray}{c}r\sim R\\
+s\sim S\\
+(r,s)=1\end{subarray}}\sum_{\lambda_{j}{\,\geqslant}\tfrac{1}{4}}^{(rs)}\frac{1}{\cosh\pi\kappa_{j}}\bigg|\sum_{\begin{subarray}{c}n\sim N/n^{\prime\prime}\\
+(n,a)=1\end{subarray}}b_{nn^{\prime\prime},r,s}\rho_{j\,1/s}(n)\bigg|^{2}\bigg)^{1/2}$
+For each $r,s$, we bound the regular spectra by Theorem 8.2 with $\mu(\infty)=\mu(1/s)=1/rs$, giving
+$\displaystyle\mathcal{M}_{\rm reg}$ $\displaystyle\ll(CMNRS)^{\epsilon}CS\sqrt{R}\,\frac{1+|\log X|}{1+1/X}\bigg(\sum_{\begin{subarray}{c}r\sim R\\
+s\sim S\\
+(r,s)=1\end{subarray}}\Big(1+\frac{1}{X^{2}}+\frac{M^{1+\epsilon}}{rs}\big)\|{\bf a}_{M}\|_{2}^{2}\bigg)^{1/2}$
+$\displaystyle\qquad\cdot\sum_{\begin{subarray}{c}n^{\prime\prime}\mid a^{\infty}\\
+n^{\prime\prime}\ll N\end{subarray}}(an^{\prime\prime})^{{\theta}/2}\bigg(\sum_{\begin{subarray}{c}r\sim R\\
+s\sim S\\
+(r,s)=1\end{subarray}}\Big(1+\frac{1}{X^{2}}+\frac{(N/n^{\prime\prime})^{1+\epsilon}}{rs}\Big)\|\widetilde{\bf b}_{N,r,s}(n^{\prime\prime})\|_{2}^{2}\bigg)^{1/2}$
+$\displaystyle\ll(CMNRS)^{\epsilon}CS\sqrt{R}\,\frac{1+|\log X|}{1+1/X}\Big(1+\frac{1}{X^{2}}+\frac{M}{RS}\Big)^{1/2}\sqrt{RS}\|{\bf a}_{M}\|_{2}$
+$\displaystyle\qquad\cdot\sum_{\begin{subarray}{c}n^{\prime\prime}\mid a^{\infty}\\
+n^{\prime\prime}\ll N\end{subarray}}(an^{\prime\prime})^{{\theta}/2}\bigg(\Big(1+\frac{1}{X^{2}}+\frac{N}{n^{\prime\prime}RS}\Big)^{1/2}\|\widetilde{\bf b}_{N,R,S}(n^{\prime\prime})\|_{2}$
+by the divisor bound, and noting $\sum_{r,s}\|{\bf b}_{N,r,s}\|_{2}^{2}=\sum_{n,r,s}|{\bf b}_{n,r,s}|^{2}=\|{\bf b}_{N,R,S}\|_{2}^{2}$. Recalling $X^{2}\asymp C^{2}S^{2}R/aMN$, we have
+$\displaystyle\mathcal{M}_{\rm reg}$ $\displaystyle\ll(CMNRS)^{\epsilon}\frac{CS\sqrt{R}}{1+1/CS\sqrt{R/aMN}}\Big(1+\frac{aMN}{C^{2}S^{2}R}+\frac{M}{RS}\Big)^{1/2}\sqrt{RS}\|{\bf a}_{M}\|_{2}$
+$\displaystyle\qquad\cdot\sum_{\begin{subarray}{c}n^{\prime\prime}\mid a^{\infty}\\
+n^{\prime\prime}\ll N\end{subarray}}(an^{\prime\prime})^{{\theta}/2}\Big(1+\frac{aMN}{C^{2}S^{2}R}+\frac{Q^{\prime\prime}N}{n^{\prime\prime}RS}\Big)^{1/2}\|\widetilde{\bf b}_{N,R,S}(n^{\prime\prime})\|_{2}=:J_{\rm reg}.$
+The same argument holds for holomorphic $\mathcal{H}$ and Eisenstein $\mathcal{E}$ contributions, so that
+(10.7)  $\displaystyle\mathcal{H}+\mathcal{E}+\mathcal{M}_{\rm reg}\ \ll\ J_{\rm reg}.$
+It is remains to handle the exceptional spectra $\mathcal{M}_{\rm exc}$. Recall $|\widehat{f}(\kappa_{j})|\ll\frac{1+X^{2i\kappa_{j}}}{1+1/X}$ by (8.11) in Lemma 8.3 with $r=i\kappa_{j}\in(0,1/2)$. This gives
+$\displaystyle\mathcal{M}_{\rm exc}$ $\displaystyle\ll\sum_{\begin{subarray}{c}n^{\prime\prime}\mid a^{\infty}\\
+n^{\prime\prime}\ll N\end{subarray}}(an^{\prime\prime})^{{\theta}/2}\frac{CS\sqrt{R}}{1+1/X}\sum_{\begin{subarray}{c}r\sim R\\
+s\sim S\\
+(r,s)=1\end{subarray}}\sum_{\lambda_{j}<\tfrac{1}{4}}^{(rs)}\frac{1+X^{2i\kappa_{j}}}{\cosh\pi\kappa_{j}}\bigg|\sum_{m\sim M}a_{m}\overline{\rho_{j\infty}(m)}\bigg|\bigg|\sum_{\begin{subarray}{c}n\sim N/n^{\prime\prime}\\
+(n,a)=1\end{subarray}}b_{nn^{\prime\prime},r,s}\rho_{j\,1/s}(n)\bigg|$
+For $X_{0}$ to be determined, we split $1+X^{2i\kappa_{j}}{\,\leqslant}(1+X/\sqrt{X_{0}})^{2i\kappa_{j}}\,X_{0}^{i\kappa_{j}}$ and apply Cauchy-Schwarz,
+(10.8)  $\displaystyle\mathcal{M}_{\rm exc}$ $\displaystyle\ll\frac{CS\sqrt{R}}{1+1/X}\sum_{\begin{subarray}{c}n^{\prime\prime}\mid a^{\infty}\\
+n^{\prime\prime}\ll N\end{subarray}}(an^{\prime\prime})^{{\theta}/2}\bigg(\sum_{\begin{subarray}{c}r\sim R\\
+s\sim S\\
+(r,s)=1\end{subarray}}\sum_{\lambda_{j}<\tfrac{1}{4}}^{(rs)}\big(1+X/\sqrt{X_{0}}\big)^{4i\kappa_{j}}\bigg|\sum_{m\sim M}a_{m}\,\overline{\rho_{j\infty}(m)}\bigg|^{2}\bigg)^{1/2}$
+(10.9)   $\displaystyle\qquad\qquad\qquad\qquad\quad\quad\ \cdot\bigg(\sum_{\begin{subarray}{c}r\sim R\\
+s\sim S\\
+(r,s)=1\end{subarray}}\sum_{\lambda_{j}<\tfrac{1}{4}}^{(rs)}(1+X_{0})^{2i\kappa_{j}}\bigg|\sum_{\begin{subarray}{c}n\sim N/n^{\prime\prime}\\
+(n,a)=1\end{subarray}}\,b_{nn^{\prime\prime},r,s}\,\rho_{j,1/s}(n)\bigg|^{2}\bigg)^{1/2}.$
+We shall choose $X_{0}=1+RSn^{\prime\prime}/N$.
+Note the sum in (10.8) over $a_{m}\,\rho_{j\,\infty}(m)$ equals $S(RS,(1+X/\sqrt{X_{0}})^{2},M,0)$.
+For the sum in (10.9), we apply Theorem 9.1 (with ‘$\mathfrak{a}$’$=1/s$, ‘$X$’$=1+X_{0}$, ‘$a_{n}$’$=b_{n,r,s}^{*}$) to get
+$\displaystyle\sum_{\lambda_{j}<\tfrac{1}{4}}^{(rs)}X_{0}^{2i\kappa_{j}}\bigg|\sum_{\begin{subarray}{c}n\sim N/n^{\prime\prime}\\
+(n,a)=1\end{subarray}}\,b_{nn^{\prime\prime},r,s}\,\overline{\rho_{j,1/s}(n}$ $\displaystyle)\bigg|^{2}\ll\big(1+X_{0}^{{\theta}}\big)\Big(1+\Big(\frac{(N/n^{\prime\prime})^{1+\epsilon}}{rs}\Big)^{1-{\theta}}\Big)\|\widetilde{\bf b}_{N,r,s}(n^{\prime\prime})\|_{2}^{2}$
+$\displaystyle\ll N^{\epsilon}\Big(1+\Big(\frac{N}{n^{\prime\prime}RS}\Big)^{{\theta}}\Big)\Big(1+\Big(\frac{N}{n^{\prime\prime}RS}\Big)^{1-{\theta}}\Big)\|{\bf b}^{*}_{N,r,s}(n^{\prime\prime})\|_{2}^{2}$
+$\displaystyle\ll\ N^{\epsilon}\Big(1+\frac{N}{n^{\prime\prime}RS}\Big)\|\widetilde{\bf b}_{N,r,s}(n^{\prime\prime})\|_{2}^{2}.$
+Plugging this into (10.9), and noting $\sum_{r,s}\|{\bf b}_{N,r,s}\|_{2}^{2}=\sum_{n,r,s}|b_{n,r,s}|^{2}=\|{\bf b}_{N,R,S}\|_{2}^{2}$, we obtain
+$\displaystyle\mathcal{M}_{\rm exc}$ $\displaystyle\ll\sum_{\begin{subarray}{c}n^{\prime\prime}\mid a^{\infty}\\
+n^{\prime\prime}\ll N\end{subarray}}(an^{\prime\prime})^{{\theta}/2}\,S\big(RS,(1+X/\sqrt{X_{0}})^{2},M,0\big)^{1/2}\Big(1+\frac{N}{n^{\prime\prime}RS}\Big)^{1/2}\|\widetilde{\bf b}_{N,R,S}(n^{\prime\prime})\|_{2}\,\times$
+(10.10)   $\displaystyle\qquad\times(CMNRS)^{\epsilon}\frac{CS\sqrt{R}}{1+1/X}.$
+To prove Theorem 10.1, we apply Theorem 9.3 with $Q=RS$, ‘$X$’$=1+X/\sqrt{X_{0}}$,
+$\displaystyle S_{(a_{m})}\big($ $\displaystyle RS,(1+X/\sqrt{X_{0}})^{2},M,0\big)$
+$\displaystyle\ \ll\ (MRS)^{\epsilon}\,\big(RS+M+M(1+X/\sqrt{X_{0}})^{2{\theta}}+RS\big((1+X/\sqrt{X_{0}})\frac{\sqrt{M}}{RS}\big)^{2{\theta}}\big)\|{\bf a}_{M}\|_{2}^{2}$
+$\displaystyle\ \ll\ (MRS)^{\epsilon}\,\Big(RS+M+(1+X^{2}/X_{0})^{{\theta}}\Big(M+M^{\theta}\,(RS)^{1-2{\theta}}\Big)\Big)\|{\bf a}_{M}\|_{2}^{2}$
+$\displaystyle\ \ll\ (MRS)^{\epsilon}\,\Big(RS+M+\Big(1+\frac{C^{2}S^{2}R}{aM(N+RSn^{\prime\prime})}\Big)^{{\theta}}\Big(M+M^{\theta}\,(RS)^{1-2{\theta}}\Big)\Big)\|{\bf a}_{M}\|_{2}^{2}$
+(10.11)   $\displaystyle\ \ll\ (MRS)^{\epsilon}\,\Big(RS+M+\Big(\frac{C^{2}S^{2}R}{a(N+RSn^{\prime\prime})}\Big)^{{\theta}}\big(M^{1-{\theta}}+(RS)^{1-2{\theta}}\big)\Big)\|{\bf a}_{M}\|_{2}^{2}$
+recalling $X^{2}\asymp C^{2}S^{2}R/aMN$, $X_{0}=1+RSn^{\prime\prime}/N$ (so $X^{2}/X_{0}\asymp C^{2}S^{2}R/aM(N+RSn^{\prime\prime})$ along with $1/(1+1/X)\asymp CS\sqrt{R}/(CS\sqrt{R}+\sqrt{aMN})$). Thus (10.10) becomes
+$\displaystyle\mathcal{M}_{\rm exc}$ $\displaystyle\ll\frac{C^{2}S^{2}R(CMNRS)^{\epsilon}}{\sqrt{aMN}+CS\sqrt{R}}\,\|{\bf a}_{M}\|_{2}\sum_{\begin{subarray}{c}n^{\prime\prime}\mid a^{\infty}\\
+n^{\prime\prime}\ll N\end{subarray}}(an^{\prime\prime})^{{\theta}/2}\|\widetilde{\bf b}_{N,R,S}(n^{\prime\prime})\|_{2}\ \times$
+$\displaystyle\qquad\times\bigg(RS+M+(an^{\prime\prime})^{-{\theta}}\Big(\frac{C^{2}S^{2}R}{N/n^{\prime\prime}+RS}\Big)^{{\theta}}\big(M^{1-{\theta}}+(RS)^{1-2{\theta}}\big)\bigg)^{\frac{1}{2}}\Big(1+\frac{N}{n^{\prime\prime}RS}\Big)^{\frac{1}{2}}$
+For the third term in the sum over $n^{\prime\prime}\mid a^{\infty}$, we apply $\|\widetilde{\bf b}_{N,R,S}(n^{\prime\prime})\|_{2}{\,\leqslant}\|{\bf b}_{N,R,S}\|_{2}$, $\theta{\,\leqslant}\theta$, and the divisor bound, giving
+$\displaystyle\mathcal{M}_{\rm exc}$ $\displaystyle\ll\frac{C^{2}S\sqrt{RS}(CMNRS)^{\epsilon}}{\sqrt{aMN}+CS\sqrt{R}}\,\|{\bf a}_{M}\|_{2}\Big(\sum_{\begin{subarray}{c}n^{\prime\prime}\mid a^{\infty}\\
+n^{\prime\prime}\ll N\end{subarray}}(an^{\prime\prime})^{{\theta}}(M+RS)\Big(\frac{N}{n^{\prime\prime}}+RS\Big)\|\widetilde{\bf b}_{N,R,S}(n^{\prime\prime})\|_{2}^{2}$
+(10.12)   $\displaystyle\qquad\qquad+\ (CS\sqrt{R})^{2{\theta}}(M^{1-{\theta}}+(RS)^{1-2{\theta}})(N+RS)^{1-{\theta}}\|{\bf b}_{N,R,S}\|_{2}^{2}\Big)^{\frac{1}{2}}\ =:J_{\rm exc},$
+Combining (10.12) and (10) (we factor out $C\sqrt{S}$ from each parenthesis) gives
+$\displaystyle\mathcal{L}$ $\displaystyle=\mathcal{H}+\mathcal{E}+\mathcal{M}_{\rm reg}+\mathcal{M}_{\rm exc}\ll J_{\rm reg}+J_{\rm exc}$
+$\displaystyle\ll\frac{C^{2}S\sqrt{RS}(CMNRS)^{\epsilon}}{\sqrt{aMN}+CS\sqrt{R}}\,\|{\bf a}_{M}\|_{2}\Bigg(\sum_{\begin{subarray}{c}n^{\prime\prime}\mid a^{\infty}\\
+n^{\prime\prime}\ll N\end{subarray}}(an^{\prime\prime})^{{\theta}}\|\widetilde{\bf b}_{N,R,S}(n^{\prime\prime})\|_{2}^{2}\;\times$
+$\displaystyle\qquad\qquad\times\bigg\{\Big(\frac{N}{n^{\prime\prime}}+RS+\frac{aMN}{C^{2}S}\Big)\Big(M+RS+\frac{aMN}{C^{2}S}\Big)+\Big(\frac{N}{n^{\prime\prime}}+RS\Big)(M+RS)\bigg\}$
+$\displaystyle\qquad\qquad+(CS\sqrt{R})^{2{\theta}}(N+RS)^{1-{\theta}}\big(M^{1-{\theta}}+(RS)^{1-2{\theta}}\big)\|{\bf b}_{N,R,S}\|_{2}^{2}\Bigg)^{\frac{1}{2}}$
+The term ‘$+\,(N/n^{\prime\prime}+RS)(M+RS)\big\}$’ in the sum above may be absorbed into the contribution of $J_{\rm reg}$, giving
+$\displaystyle\mathcal{L}$ $\displaystyle\ll(CMNRS)^{\epsilon}\frac{C^{2}S\sqrt{RS}\|{\bf a}_{M}\|_{2}}{\sqrt{aMN}+CS\sqrt{R}}$
+(10.13)   $\displaystyle\cdot\Bigg(\sum_{\begin{subarray}{c}n^{\prime\prime}\mid a^{\infty}\\
+n^{\prime\prime}\ll N\end{subarray}}(an^{\prime\prime})^{{\theta}}\Big(\frac{N}{n^{\prime\prime}}+RS+\frac{aMN}{C^{2}S}\Big)\Big(M+RS+\frac{aMN}{C^{2}S}\Big)\|\widetilde{\bf b}_{N,R,S}(n^{\prime\prime})\|_{2}^{2}$
+$\displaystyle\qquad\qquad\qquad+\ (CS\sqrt{R})^{2{\theta}}(N+RS)^{1-{\theta}}\big(M^{1-{\theta}}+(RS)^{1-2{\theta}}\big)\|{\bf b}_{N,R,S}\|_{2}^{2}\Bigg)^{\frac{1}{2}}.$
+This completes the proof of Theorem 10.1.
+To prove Theorem 10.2, we apply Theorem 9.5 with $Q=RS$, ‘$X$’$=1+X/\sqrt{X_{0}}$,
+$\displaystyle S_{(\mathbf{1}_{m\sim M})}\big(RS,$ $\displaystyle(1+X/\sqrt{X_{0}})^{2},M,0\big)$
+$\displaystyle\ \ll\ (MRS)^{\epsilon}\,\Big(1+\Big(\frac{M(1+X/\sqrt{X_{0}})^{2}}{(RS+M)^{2}}\Big)^{\theta}\Big)(RS+M)M$
+$\displaystyle\ \ll\ (MRS)^{\epsilon}\,\Big(1+(an^{\prime\prime})^{-{\theta}}\Big(\frac{C^{2}S^{2}R}{(RS+M)^{2}(N/n^{\prime\prime}+RS)}\Big)^{\theta}\Big)(RS+M)M$
+So plugging back into (10.10) gives
+$\displaystyle\mathcal{M}_{\rm exc}$ $\displaystyle\ll\frac{CS\sqrt{R}}{1+1/X}\sum_{\begin{subarray}{c}n^{\prime\prime}\mid a^{\infty}\\
+n^{\prime\prime}\ll N\end{subarray}}(an^{\prime\prime})^{{\theta}/2}\,S(RS,(1+X/\sqrt{X_{0}})^{2},M,0)^{\frac{1}{2}}\Big(1+\Big(\frac{N}{n^{\prime\prime}RS}\Big)\Big)^{\frac{1}{2}}\|\widetilde{\bf b}_{N,R,S}(n^{\prime\prime})\|_{2}$
+(10.14)   $\displaystyle\qquad\quad\ll\sum_{\begin{subarray}{c}n^{\prime\prime}\mid a^{\infty}\\
+n^{\prime\prime}\ll N\end{subarray}}\,\Big((an^{\prime\prime})^{{\theta}/2}+\Big(\frac{C^{2}S^{2}R}{(RS+M)^{2}(N/n^{\prime\prime}+RS)}\Big)^{{\theta}/2}\Big)\sqrt{N/n^{\prime\prime}+RS}$
+$\displaystyle\qquad\qquad\qquad\cdot\frac{C^{2}S\sqrt{RS}}{\sqrt{aMN}+CS\sqrt{R}}\sqrt{M+RS}\sqrt{M}\|\widetilde{\bf b}_{N,R,S}(n^{\prime\prime})\|_{2}.$
+Thus combining with (10), we obtain
+$\displaystyle\mathcal{L}$ $\displaystyle=\mathcal{H}+\mathcal{E}+\mathcal{M}_{\rm reg}+\mathcal{M}_{\rm exc}\ll J_{\rm reg}+J_{\rm exc}$
+$\displaystyle\ll(CMNRS)^{\epsilon}\frac{C^{2}S\sqrt{RS}}{\sqrt{aMN}+CS\sqrt{R}}\,\sqrt{M}\times$
+$\displaystyle\times\sum_{\begin{subarray}{c}n^{\prime\prime}\mid a^{\infty}\\
+n^{\prime\prime}\ll N\end{subarray}}\Bigg((an^{\prime\prime})^{{\theta}}\Big(\frac{N}{n^{\prime\prime}}+RS+\frac{aMN}{C^{2}S}\Big)\Big(M+RS+\frac{aMN}{C^{2}S}\Big)\|\widetilde{\bf b}_{N,R,S}(n^{\prime\prime})\|_{2}^{2}$
+$\displaystyle\qquad+\,\Big((an^{\prime\prime})^{{\theta}}+\Big(\frac{C^{2}S^{2}R}{(RS+M)^{2}(N/n^{\prime\prime}+RS)}\Big)^{{\theta}}\Big)(N/n^{\prime\prime}+RS)(M+RS)\|\widetilde{\bf b}_{N,R,S}(n^{\prime\prime})\|_{2}^{2}\Bigg)^{\tfrac{1}{2}}$
+The term ‘$(an^{\prime\prime})^{{\theta}}\,+$’ in the factor $\big((an^{\prime\prime})^{{\theta}}+(C^{2}S^{2}R/\cdots)^{{\theta}}\big)$ may be absorbed into the contribution of $J_{\rm reg}$. Hence applying $\|\widetilde{\bf b}_{N,R,S}(n^{\prime\prime})\|_{2}{\,\leqslant}\|{\bf b}_{N,R,S}\|_{2}$ and the divisor bound, we obtain
+$\displaystyle\mathcal{L}$ $\displaystyle\ll(CMNRS)^{\epsilon}\frac{C^{2}S\sqrt{RS}}{\sqrt{aMN}+CS\sqrt{R}}\,\sqrt{M}\times$
+$\displaystyle\times\Bigg(\sum_{\begin{subarray}{c}n^{\prime\prime}\mid a^{\infty}\\
+n^{\prime\prime}\ll N\end{subarray}}(an^{\prime\prime})^{{\theta}}\Big(\frac{N}{n^{\prime\prime}}+RS+\frac{aMN}{C^{2}S}\Big)\Big(M+RS+\frac{aMN}{C^{2}S}\Big)\|\widetilde{\bf b}_{N,R,S}(n^{\prime\prime})\|_{2}^{2}$
+$\displaystyle\qquad\qquad+\,(C^{2}S^{2}R)^{{\theta}}(N+RS)^{1-{\theta}}(M+RS)^{1-2{\theta}}\|{\bf b}_{N,R,S}\|_{2}^{2}\Bigg)^{\tfrac{1}{2}}$
+This completes the proof of Theorem 10.2. ∎    Proof of Theorem 1.8 from Theorem 10.2.
+Standard completion of sums argument, using Poisson summation. See [11, Theorem 2.1] or [9, Theorem 12]. ∎
+Appendix A Optimality of Theorems 9.3 and 9.5
+by Sary Drappeau and Jared Duker Lichtman
+In this appendix, we give a heuristic argument to illustrate the bounds given in Theorems 9.3 and 9.5. We hope these heuristics shed some light on the proofs of Theorems 9.3 and 9.5. The actual argument we describe is slightly different, but we feel it better motivates the steps in the original arguments of [9], and explains the shape of the final bound.
+Let $Q,N,Y>0$, and ${\theta}=\sup_{q\sim Q}{\theta}_{q}$ with ${\theta}_{q}=2i\kappa_{1}$. Define
+(A.1)  $S(Q,N,Y):=\sup_{{\bf a}=(a_{n})_{n}}\frac{1}{\|{\bf a}_{N}\|}\sum_{q\sim Q}\sum_{\lambda_{j}<1/4}^{(q)}Y^{2i\kappa_{j}}\Big|\sum_{n\sim N}a_{n}\rho_{j\infty}(n)\Big|,$
+where the supremum is over all non-zero sequences $a_{n}$. The heuristics we explain below will give a genuine proof of Theorems 9.3 and 9.5, but only in the regime where $Q=N^{q}$, $Y=N^{y}$ with $q,y>0$ fixed, or varying in a bounded set; the implied constant could depend on the size of $q$ and $y$, whereas Theorems 9.3 and 9.5 are uniform.
+The upper-bound $2i\kappa_{j}\leq{\theta}$ implies, for all $1\leq Z\leq Y$,
+(A.2)  $S(Q,N,Y)\leq(Y/Z)^{\theta}S(Q,N,Z).$
+By the recursion in Lemma 9.2, we have
+(A.3)  $S(Q,N,Y)\ll_{\epsilon}S(\pi NY/Q,N,Y)+(YN)^{\epsilon}(Q+N+NY/Q).$
+Finally, by the spectral large sieve in Theorem 8.2,
+(A.4)  $S(Q,N,1)+S(Q,N,Q/N)\ll Q+N^{1+\epsilon}.$
+Our aim is to explain the shape of the best bound for $S(Q,N,Y)$ one can extract from these three hypotheses only.
+For $q,y\geq 0$, we define
+$E(q,y):=\inf\{\sigma\geq 0\,:\,S(N^{q},N,N^{y})\ll N^{\sigma}\}.$
+The bounds in (A.2)–(A.4) translate into the following for $E(q,z)$:
+(A.5)  $\displaystyle E(q,z)\leq{}$ $\displaystyle E(q,y)\leq E(q,z)+{\theta}(y-z)$  $\displaystyle\text{for }\ 0\leq z\leq y,$
+(A.6)   $\displaystyle E(q,y)\leq\max(E(1+y-q,y),q,1,1+y-q)$  $\displaystyle\text{for }\ 0\leq q\leq y+1,$
+(A.7)   $\displaystyle E(q,y)\leq\max(q,1)$  $\displaystyle\text{for }\ y\leq\max(0,q-1).$
+We show that maximal map satisfying (A.5)–(A.7) is given by the following map $M(q,y)$,
+$M(q,y):=\max\Big(q,\,1+{\theta}y,\,q+{\theta}(1+y-2q)\Big).$     Proposition A.1.
+The map $M$ satisfies the bounds (A.5)–(A.7) Moreoover, any map $E:{\mathbb{R}}_{+}^{2}\to{\mathbb{R}}_{+}$ that satisfies the bounds (A.5)–(A.7) also satisfies $E(q,y)\leq M(q,y)$.
+Proposition A.1 indicates that the bound
+$S(Q,N,Y)\ll(QNY)^{\epsilon}\big(Q+NY^{\theta}+Q(NY/Q^{2})^{\theta}\big)$
+should hold true, which witnesses Theorem 9.3, as in (9.9). Moreover, this is the optimal result possible from the bounds (A.2)–(A.4).
+When the supremum in the definition (A.1) is restricted to the characteristic sequence of an interval $a_{n}={\mathbf{1}}_{[N,N_{1}]}(n)$, then from [9, p.277] with $Y=Q+N$, we have
+$S(Q,N,Q+N)\ll(QN)^{\epsilon}(Q+N).$
+Translating to the model, this gives
+(A.8)   $\displaystyle E(q,y)\leq y\qquad\qquad\text{for }\ y=\max(q,1).$
+We show that maximal map satisfying (A.5)–(A.8) is given by $M^{*}$, as follows
+$\displaystyle M^{*}(q,y):=\max\Big(q,\,1,\,1+{\theta}(y-1),\,q+{\theta}(1+y-2q)\Big).$     Proposition A.2.
+The map $M^{*}:{\mathbb{R}}_{+}^{2}\to{\mathbb{R}}_{+}$ satisfies the conditions (A.5)–(A.8). Moreover, any map $E:{\mathbb{R}}_{+}^{2}\to{\mathbb{R}}_{+}$ that satisfies (A.5)–(A.8) also satisfies $E(q,y)\leq M^{*}(q,y)$.
+Proposition A.2 may be interpreted as showing
+$\displaystyle S(Q,N,Y)$ $\displaystyle\ll(QNY)^{\epsilon}\big(Q+N+N(Y/N)^{\theta}+Q(NY/Q^{2})^{\theta}\big)$
+$\displaystyle\asymp(QNY)^{\epsilon}(Q+N)\big(1+(NY/[Q+N]^{2})^{\theta}\big),$
+when restricting the supremum $S$ in (A.1) to characteristic sequences of intervals. This witnesses Theorem 9.5. Moreover, this is the optimal result attained from the bounds (A.2)–(A.4) and $S(Q,N,Q+N)\ll(QN)^{\epsilon}(Q+N)$.
+A.1. Verifying the maps $M$ and $M^{*}$
+Here we quickly prove the first part of Propositions A.1 and A.2, by verifying that $M$ and $M^{*}$ satisfy the stated conditions.
+To show (A.5) for $M$: for $z{\,\leqslant}y$ by definition we have $M(q,z){\,\leqslant}M(q,y)$ and
+$\displaystyle M(q,y){\,\leqslant}\max\big(q+{\theta}(y-z),1+{\theta}y,q+{\theta}(1+y-2q)\big)=M(q,z)+{\theta}(y-z).$
+To show (A.6) for $M$: for $q{\,\leqslant}1+y$ we have
+$\displaystyle\max\big(M(1+y-q,y),q,1,1+y-q\big)$
+$\displaystyle=\max\big(1+{\theta}y,1+y-q+{\theta}(1+y-2(1+y-q)),q,1,1+y-q\big)$
+$\displaystyle=\max\big(1+{\theta}y,q+(1-{\theta})(1+y-2q),q,1+y-q\big)$
+$\displaystyle{\,\geqslant}\max\big(1+{\theta}y,q+{\theta}(1+y-2q),q,0\big)=M(q,y).$
+To show (A.7) for $M$: If $q<1$ then $M(q,0)=\max\big(q,1,q+{\theta}(1-2q)\big)=1$, since ${\theta}<1/2$. And if $q{\,\geqslant}1$ then for $y{\,\leqslant}q-1$ we have
+$\displaystyle M(q,y){\,\leqslant}\max\big(q,1+{\theta}(q-1),q+{\theta}(q-2q)\big)=q.$
+Thus combining, we conclude $M(q,y){\,\leqslant}\max(q,1)$ for $y{\,\leqslant}\max(0,q-1)$.
+Hence $M(q,y)$ satisfies (A.5)–(A.7). We similarly check that $M^{*}(q,y)$ satisfies (A.5)–(A.7).
+Finally, to show (A.8) for $M^{*}$: For $0{\,\leqslant}q{\,\leqslant}1$, since $\theta<1/2$ we have
+$\displaystyle M^{*}(q,1)=\max(q,1,1,q+2\theta(1-q))=\max(1,2\theta+q(1-2\theta))=1,$
+and for $q{\,\geqslant}1$, we have
+$\displaystyle M^{*}(q,q)=\max(q,1,1+\theta(q-1),q+\theta(1-q))=\max(q,1+\theta(q-1))=q.$
+Combining gives $M(q,y){\,\leqslant}y$ for $y=\max(q,1)$, showing (A.8).
+A.2. Region where the optimal bound holds
+Define the region
+$K=\{(q,y)\in{\mathbb{R}}_{+}^{2}\,:\,E(q,y){\,\leqslant}\max(q,1)\}.$
+We shall identify certain geometric structures inside $K$, which will guide our proofs.
+First note if $(q,y)\in K$, then $(q,y^{\prime})\in K$ for all $0\leq y^{\prime}\leq y$. By (A.7) we know that $K$ contains the line $\{(1+\lambda,\lambda)\,:\,\lambda\geq 0\}$ and the segment $\{(\lambda,0)\,:\,0\leq\lambda\leq 1\}$. Also (A.8) implies $K$ contains the line $\{(q,q)\,:\,q\geq 1\}$.
+In the following lemma, we show each point $(q,y)\in K$ induces another point in $K$.   Lemma A.3.
+Let $y,q$ be such that $q\geq 1$ and $y\leq 2q-1$, and assume $(q,y)\in K$. Then $(q^{\prime},y^{\prime})\in K$, where
+$\displaystyle q^{\prime}={}$ $\displaystyle\frac{(1+{\theta})q-{\theta}(1+y)}{1-{\theta}}$
+$\displaystyle y^{\prime}={}$ $\displaystyle q-1+q^{\prime}.$      Proof.
+Note $0{\,\leqslant}{\theta}<1/2$ and the hypothesis $y+1\leq 2q$ imply
+$\displaystyle q^{\prime}{\,\geqslant}\frac{(1+{\theta})q-2{\theta}q}{1-{\theta}}=q$
+which in turn gives $y^{\prime}{\,\geqslant}2q-1{\,\geqslant}y$. So combining with (A.6) and (A.5), we have
+$\displaystyle E(q^{\prime},y^{\prime})\leq{}$ $\displaystyle\max(E(1+y^{\prime}-q^{\prime},y^{\prime}),q^{\prime},1+y^{\prime}-q^{\prime})$
+$\displaystyle={}$ $\displaystyle\max(E(q,y^{\prime}),q^{\prime},q)=\max(E(q,y^{\prime}),q^{\prime})$
+$\displaystyle\leq{}$ $\displaystyle\max(E(q,y)+{\theta}(y^{\prime}-y),q^{\prime})$
+$\displaystyle\leq{}$ $\displaystyle\max(q+{\theta}(y^{\prime}-y),q^{\prime}).$
+Here $E(q,y){\,\leqslant}\max(q,1)=q$ since $(q,y)\in K$. Finally, by definition of $q^{\prime}$ we have
+$\displaystyle q^{\prime}={\theta}q^{\prime}+(1+{\theta})q-{\theta}(1+y)=q+{\theta}(q-1+q^{\prime}-y)=q+{\theta}(y^{\prime}-y).$
+Thus $E(q^{\prime},y^{\prime}){\,\leqslant}\max(q^{\prime},q^{\prime})=\max(q^{\prime},1)$ and hence $(q^{\prime},y^{\prime})\in K$. ∎    Lemma A.4.
+We have $\{(1+\lambda,\lambda/{\theta})\,:\,0\leq\lambda\leq\frac{{\theta}}{1-{\theta}}\}\subset K$.    Proof.
+Let $\lambda\in[0,\frac{{\theta}}{1-{\theta}}]$. By (A.6) we have
+$\displaystyle E(1+\lambda,\lambda/{\theta})\leq\max(E(\lambda/{\theta}-\lambda,\lambda/{\theta}),1+\lambda,\lambda/{\theta}-\lambda).$
+By assumption on $\lambda$, we have $\lambda/{\theta}-\lambda\leq 1$, and so (A.5) and (A.7) gives
+$\displaystyle E(1+\lambda,\lambda/{\theta})\leq{}$ $\displaystyle\max(E(\lambda/{\theta}-\lambda,\lambda/{\theta}),1+\lambda)$
+$\displaystyle\leq{}$ $\displaystyle\max(E(\lambda/{\theta}-\lambda,0)+\lambda,1+\lambda)$
+$\displaystyle\leq{}$ $\displaystyle\max(\max(\lambda/{\theta}-\lambda,1)+\lambda,1+\lambda)$
+$\displaystyle={}$ $\displaystyle 1+\lambda.$
+This shows that $(1+\lambda,\lambda/{\theta})\in K$. ∎    Proof of Proposition A.2.
+Define a sequence $(\alpha_{n})_{n\geq 0}$ by $\alpha_{0}:=1$ and
+$\alpha_{n+1}=\frac{2-{\theta}\alpha_{n}}{1-{\theta}(\alpha_{n}-1)}.$
+We claim
+(A.9)  $\displaystyle\lim_{n\to\infty}\alpha_{n}=2.$
+To prove this, first observe the sequence $(\alpha_{n})$ is the orbit a Möbius transformation,
+$\displaystyle\alpha_{n}=g^{n}\cdot 1,\qquad\qquad\text{for}\quad g:=\matrixquantity(\lx@physics@matrix-{\theta} & 2 \\ -{\theta} & 1+{\theta}\endlx@physics@matrix).$
+Since ${\theta}<1/2$, the matrix $g=\smallmatrixquantity(\lx@physics@smallmatrix-{\theta} & 2 \\ -{\theta} & 1+{\theta}\endlx@physics@smallmatrix)$ has distinct eigenvalues ${\theta}$ and $1-{\theta}$, with corresponding eigenvectors $v_{1}=(2;1)$ and $v_{2}=(1/{\theta};1)$: Indeed, we have
+$\displaystyle gv_{1}$ $\displaystyle=\matrixquantity(\lx@physics@matrix-{\theta} & 2 \\ -{\theta} & 1+{\theta}\endlx@physics@matrix)\matrixquantity(\lx@physics@matrix 2\\1\endlx@physics@matrix)=\matrixquantity(\lx@physics@matrix 2-2{\theta}\\1-{\theta}\endlx@physics@matrix)=(1-{\theta})v_{1},$
+$\displaystyle gv_{2}$ $\displaystyle=\matrixquantity(\lx@physics@matrix-{\theta} & 2 \\ -{\theta} & 1+{\theta}\endlx@physics@matrix)\matrixquantity(\lx@physics@matrix 1/{\theta}\\1\endlx@physics@matrix)=\matrixquantity(\lx@physics@matrix 1\\{\theta}\endlx@physics@matrix)={\theta}v_{2}.$
+Then decomposing $(1;1)=cv_{1}+(1-c)v_{2}$ for $c=\frac{1-{\theta}}{1-2{\theta}}>0$, we see
+$\displaystyle g^{n}\matrixquantity(\lx@physics@matrix 1\\1\endlx@physics@matrix)$ $\displaystyle=cg^{n}v_{1}+(1-c)g^{n}v_{2}$
+$\displaystyle=c(1-{\theta})^{n}\matrixquantity(\lx@physics@matrix 2\\1\endlx@physics@matrix)+(1-c){\theta}^{n}\matrixquantity(\lx@physics@matrix 1/{\theta}\\1\endlx@physics@matrix)=\matrixquantity(\lx@physics@matrix 2c(1-{\theta})^n+O({\theta}^n)\\c(1-{\theta})^n+O({\theta}^n)\endlx@physics@matrix).$
+Hence we deduce $\alpha_{n}=g^{n}\cdot 1=2+O(\tfrac{{\theta}}{1-{\theta}})^{n}$. In particular (A.9) follows, since ${\theta}<1/2$.
+We claim that $K$ contains the line $\{(1+\lambda,1+\alpha_{n}\lambda)\,:\,\lambda\geq 0\}$ for each $n\geq 0$. This is proved by induction. For $n=0$, this follows from (A.8). Suppose it is proven for some $n\geq 0$, and let $\lambda\geq 0$. By assumption the point $(q,y)=(1+\lambda,1+\alpha_{n}\lambda)$ belongs to $K$. By Lemma A.3, we deduce that $K$ contains the point $(q^{\prime},y^{\prime})$, where
+$q^{\prime}=\frac{(1+{\theta})(1+\lambda)-{\theta}(2+\alpha_{n}\lambda)}{1-{\theta}}.$
+We compute
+$q^{\prime}=1+\frac{1-{\theta}(\alpha_{n}-1)}{1-{\theta}}\lambda,\qquad y^{\prime}=q+q^{\prime}-1=1+\lambda\frac{2-{\theta}\alpha_{n}}{1-{\theta}}.$
+Letting $\lambda\geq 0$ vary, we see $K$ contains a line passing through $(1,1)$ of slope $\frac{y^{\prime}-1}{q^{\prime}-1}=\frac{2-{\theta}\alpha_{n}}{1-{\theta}(\alpha_{n}-1)}=\alpha_{n+1}$. This completes the induction.
+Given $q\geq 1$, by definition of $K$ we have $E(q,1+\alpha_{n}(q-1))\leq q$ for each $n$. Note $E(q,y)$ is continuous in $y$ by (A.5). Thus $\alpha_{n}\to 2$ as $n\to\infty$, by (A.9), gives
+(A.10)   $\displaystyle E(q,2q-1)\leq q,$ $\displaystyle\qquad\text{for }\ q\geq 1.$
+Let now $q,y\geq 0$ be arbitrary.
+Assume first $q\leq 1$. If $y\leq 1$, then by (A.8) we have $E(q,y)\leq E(q,1)=1=M^{*}(q,y)$. If $y\geq 1$, then by (A.5) we have $E(q,y)\leq E(q,1)+{\theta}(y-1)=1+{\theta}(y-1)=M^{*}(q,y)$.
+Assume next that $q\geq 1$. If $y\leq 2q-1$, then by (A.10) we have $E(q,y)\leq E(q,2q-1)=q=M^{*}(q,y)$. If $y\geq 2q-1$, then by (A.5) we have $E(q,y)\leq E(q,2q-1)+{\theta}(y-2q+1)=q+{\theta}(y-2q+1)=M^{*}(q,y)$. Thus in all cases we have $E(q,y)\leq M^{*}(q,y)$. ∎
+Moving on to the proof of Proposition A.1, we first develop intuition in the case ${\theta}=1/2$.   Lemma A.5.
+For $\theta=1/2$, we have $(q,2q-2)\in K$ for all $q\geq 1$.    Proof.
+Denote $D_{n}=\{(1+\lambda,2\lambda)\,:\,n\leq\lambda\leq n+1\}$. We will show by induction that $D_{n}\subset K$ for all $n\geq 0$. By Lemma A.4, we have $D_{0}\subset K$. Suppose $D_{n}\in K$ for some $n$, and let $\lambda\in[n,n+1]$. By Lemma A.3, since $(1+\lambda,2\lambda)\in K$, we deduce that $(q^{\prime},\lambda+q^{\prime})\in K$, where for ${\theta}=1/2$,
+$q^{\prime}=\frac{(1+{\theta})(1+\lambda)-{\theta}(1+2\lambda)}{1-{\theta}}=\lambda+2.$
+Therefore $\{(2+\lambda,2+2\lambda)\,:\,n\leq\lambda\leq n+1\}=D_{n+1}\subset K$, which completes the induction. ∎
+This implies $E(q,2q-2)\leq q$ for $q{\,\geqslant}1$ and better motivates the choice $y=2q-2$ in [9], when $\theta=1/2$. With Lemma A.5 in mind, we similarly consider $\theta<1/2$.   Lemma A.6.
+For $\theta<1/2$, we have $(q,(q-1)/{\theta})\in K$ for $1\leq q<\frac{1-{\theta}}{1-2{\theta}}$.    Proof.
+Consider $\lambda\in[0,\frac{{\theta}}{1-{\theta}}]$. We have $(1+\lambda,\lambda/{\theta})\in K$ by Lemma A.4. Thus by Lemma A.3, we deduce $(q_{1},\lambda+q_{1})\in K$ as well, where
+$q_{1}=\frac{(1+{\theta})(1+\lambda)-{\theta}(1+\lambda/{\theta})}{1-{\theta}}.$
+Letting $\lambda_{1}:=q_{1}-1=\frac{{\theta}}{1-{\theta}}(1+\lambda)$, we have $(1+\lambda_{1},\lambda_{1}/{\theta})=(q_{1},\lambda+q_{1})\in K$, since
+$\displaystyle\lambda+q_{1}=\lambda+1+\lambda_{1}=(\lambda+1)(1+\tfrac{{\theta}}{1-{\theta}})=\frac{\lambda+1}{1-{\theta}}=\frac{\lambda_{1}}{{\theta}}.$
+Let $\rho:=\frac{{\theta}}{1-{\theta}}$ so $\lambda_{1}=\rho(1+\lambda)$. As $\lambda$ varies in $[0,\rho]$, we see $\lambda_{1}$ varies in $[\rho,\rho+\rho^{2}]$, and hence $(1+\lambda,\lambda/{\theta})\in K$ for all $0\leq\lambda\leq\rho+\rho^{2}$. An immediate induction shows that in fact $(1+\lambda,\lambda/{\theta})\in K$ whenever $0\leq\lambda\leq\rho+\cdots+\rho^{n}$ for any $n\geq 1$. Since $\sum_{n\geq 1}\rho^{n}=\frac{{\theta}}{1-2{\theta}}$, we deduce that $(1+\lambda,\lambda/{\theta})\in K$ for all $0\leq\lambda<\frac{{\theta}}{1-2{\theta}}$, that is, $1{\,\leqslant}q=1+\lambda<\frac{1-{\theta}}{1-2{\theta}}$. ∎    Lemma A.7.
+We have $(q,2q-1)\in K$ for all $q\geq\frac{1-{\theta}}{1-2{\theta}}$.    Proof.
+Define the sequences
+$\displaystyle\lambda_{0}$ $\displaystyle:=0,\qquad\lambda_{n+1}=\frac{{\theta}}{1-{\theta}}(1+\lambda_{n}),$
+$\displaystyle\alpha_{0}$ $\displaystyle:=1,\qquad\alpha_{n+1}=\frac{2-{\theta}\alpha_{n}}{1-{\theta}(\alpha_{n}-1)}.$
+Recall from (A.9) that $\alpha_{n}\to 2$ as $n\to\infty$. Also the sequence $(\lambda_{n})$ is increasing and converges to $\frac{{\theta}}{1-2{\theta}}$. We prove by induction that for all $n\geq 0$, $K$ contains the line
+(A.11)  $\displaystyle\{(1+\lambda_{n}+\mu,\,\lambda_{n}/{\theta}+\mu\alpha_{n})\,:\,\mu\geq 0\}\ \subset\ K.$
+Indeed, for the base case $n=0$, we have $(1+\mu,\mu)\in K$ for all $\mu{\,\geqslant}0$. Then assuming $(1+\lambda_{n}+\mu,\tfrac{1}{\theta}\lambda_{n}+\alpha_{n}\mu)\in K$, by Lemma A.3 we have $(q^{\prime},q^{\prime}+\lambda_{n}+\mu)\in K$, where $q^{\prime}$ is
+$\displaystyle q^{\prime}$ $\displaystyle=\tfrac{1+{\theta}}{1-{\theta}}(1+\lambda_{n}+\mu)-\tfrac{{\theta}}{1-{\theta}}(1+\tfrac{1}{\theta}\lambda_{n}+\alpha_{n}\mu)=\frac{1+{\theta}\lambda_{n}}{1-{\theta}}+\frac{1+{\theta}-{\theta}\alpha_{n}}{1-{\theta}}\mu.$
+Noting $\frac{1+{\theta}\lambda_{n}}{1-{\theta}}=1+\tfrac{{\theta}}{1-{\theta}}(1+\lambda_{n})=1+\lambda_{n+1}$, we let $\mu^{\prime}=\frac{1+{\theta}-{\theta}\alpha_{n}}{1-{\theta}}\mu$ so that
+$\displaystyle K\ni(q^{\prime},q^{\prime}+\lambda_{n}+\mu)$ $\displaystyle=\bigg(1+\lambda_{n+1}+\frac{1+{\theta}-{\theta}\alpha_{n}}{1-{\theta}}\mu,\,\frac{1+\lambda_{n}}{1-{\theta}}+\frac{2-{\theta}\alpha_{n}}{1-{\theta}}\mu\bigg)$
+$\displaystyle=\bigg(1+\lambda_{n+1}+\mu^{\prime},\,\frac{\lambda_{n+1}}{{\theta}}+\alpha_{n+1}\mu^{\prime}\bigg).$
+This completes the induction, and hence (A.11) follows.
+Given $q>\frac{1-{\theta}}{1-2{\theta}}$ and $n\geq 0$, we have $q-1>\frac{{\theta}}{1-2{\theta}}$, and we let $\mu:=q-1-\lambda_{n}>0$. Since $(1+\lambda_{n}+\mu,\lambda_{n}/{\theta}+\alpha_{n}\mu)\in K$, we deduce that
+$E(q,y_{n})\leq q$
+for $y_{n}=\lambda_{n}/{\theta}+\alpha_{n}\mu$. Since $\alpha_{n}\to 2$ and $\lambda_{n}\to\frac{{\theta}}{1-2{\theta}}$ we obtain
+$\displaystyle y_{n}=\frac{\lambda_{n}}{{\theta}}+\alpha_{n}(q-1-\lambda_{n})\ \to\ \tfrac{1}{1-2{\theta}}+2(q-1-\tfrac{{\theta}}{1-2{\theta}})=\tfrac{1-2{\theta}}{1-2{\theta}}+2(q-1)=2q-1.$
+By (A.5), the map $y\mapsto E(q,y)$ is continuous. So taking the limit as $n\to\infty$ we see $E(q,y_{n})\leq q$ implies $E(q,2q-1)\leq q$. Hence $(q,2q-1)\in K$ as claimed. ∎    Proof of Proposition A.1.
+Assume first that $q\leq 1$. Then we have $E(q,y)\leq{\theta}y+E(q,0)=1+{\theta}y=M(q,y)$. Assume next that $1\leq q\leq\frac{1-{\theta}}{1-2{\theta}}$. Then we have $E(q,(q-1)/{\theta})\leq q$ by Lemma A.6. If $y\leq(q-1)/{\theta}$, this implies $E(q,y)\leq E(q,(q-1)/{\theta})\leq q$, and if $y\geq(q-1)/{\theta}$, this implies $E(q,y)\leq{\theta}(y-(q-1)/{\theta})+E(q,(q-1)/{\theta})\leq 1+{\theta}y$. In both cases we find $E(q,y)\leq M(q,y)$. Finally, if $q\geq\frac{1-{\theta}}{1-2{\theta}}$, we have by Lemma A.7 that $E(q,2q-1)\leq q$, and by an argument similar to the proof of Proposition A.2, we obtain $E(q,y)\leq q+\max(0,{\theta}(y-2q+1))=M(q,y)$. In all cases, we get $E(q,y)\leq M(q,y)$ as claimed. ∎
+References
+[1]  E. Assing, V. Blomer, J. Li, Uniform Titchmarsh divisor problems, Adv. Math. 393 (2021), 108076.
+[2]  V. Blomer, G. Harcos, P. Michel, A Burgess-like subconvex bound for twisted $L$-functions, Forum Math. 19 (2007), 61–105, Appendix 2 by Z. Mao.
+[3]  E. Bombieri, H. Davenport, Small differences between prime numbers, Proc. Roy. Soc. Ser. A 239 (1966), 1–18.
+[4]  E. Bombieri, J. Friedlander, H. Iwaniec, Primes in arithmetic progressions to large moduli, Acta Math. 156 (1986), 203–251.
+[5]  E. Bombieri, J. Friedlander, H. Iwaniec, Primes in arithmetic progressions to large moduli. II, Math. Ann. 277 (1987), 361–393,
+[6]  Y.C. Cai, M.G. Lu, On the upper bound for $\pi_{2}$(x), Acta Arith. 110 (2003), 275–298.
+[7]  J.R. Chen, On the representation of a larger even integer as the sum of a prime and the product of at most two primes, Sci. Sinica 16 (1973), 157–176.
+[8]  J.R. Chen, On the Goldbach’s problem and the sieve methods, Sci. Sinica 21 (1978), 701–739.
+[9]  J.-M. Deshouillers, H. Iwaniec, Kloosterman sums and Fourier coefficients of cusp forms, Invent. Math. 70 (1982), 219–288.
+[10]  S. Drappeau. Théorèmes de type Fouvry–Iwaniec pour les entiers friables. Compos. Math. 151 (2015), 828–862.
+[11]  S. Drappeau, Sums of Kloosterman sums in arithmetic progressions, and the error term in the dispersion method, Proc. Lond. Math. Soc. 114 (2017), 684–732.
+[12]  S. Drappeau, K. Pratt and M. Radziwiłł, One-level density estimates for Dirichlet L-functions with extended support, 17 (2023), 805–830.
+[13]  P. D. T. A. Elliott, H. Halberstam, A conjecture in prime number theory, Symposia Mathematica, Vol. IV, Academic Press, London, (1970), 59–72.
+[14]  É. Fouvry, Autour du théorème de Bombieri–Vinogradov, Acta Math. 152 (1984), 219–244.
+[15]  É. Fouvry, H. Iwaniec. Primes in arithmetic progressions, Acta Arith., 42 (1983), 197–218
+[16]  É. Fouvry, F. Grupp, On the switching principle in sieve theory, J. reine angew. Math. 370 (1986), 101–125.
+[17]  É. Fouvry, G. Tenenbaum, Répartition statistique des entiers sans grand facteur premier dans les progressions arithmétiques, Proc. London Math. Soc. 72 (1996), 481–514.
+[18]  J. Friedlander, H. Iwaniec, Opera de Cribro Amer. Math. Soc. Colloquium Publications, 57 (2010).
+[19]  H. H. Kim, Functoriality for the exterior square of $GL_{4}$ and the symmetric fourth of $GL_{2}$, J. Amer. Math. Soc. 16 (2003), 139–183, With appendix 1 by D. Ramakrishnan and appendix 2 by H. H. Kim and P. Sarnak.
+[20]  C. D. Pan, A new application of the Yu. V. Linnik large sieve method, Chinese Math. Acta 5 (1964), 642–652.
+[21]  G. H. Hardy, J. E. Littlewood, Some Problems of ‘Partitio Numerorum.’ III. On the Expression of a Number as a Sum of Primes, Acta Math. 44 (1923), 1–70.
+[22]  D. R. Heath-Brown. Prime numbers in short intervals and a generalized Vaughan identity, Canadian J. Math., 34 (1982), 1365–1377.
+[23]  H. Iwaniec. A new form of the error term in the linear sieve, Acta Arith., 37 (1980), 307–320.
+[24]  H. Iwaniec, E. Kowalski. Analytic number theory, Amer. Math. Soc. Colloquium Publications, 53 (2004).
+[25]  J. D. Lichtman, A modification of the linear sieve, and the count of twin primes, submitted.
+[26]  J. D. Lichtman, Primes in arithmetic progressions to large moduli, and shifted primes without large prime factors, submitted.
+[27]  J. Maynard, Primes in arithmetic progressions to large moduli I: Fixed residue classes, Mem. Amer. Math. Soc., to appear.
+[28]  J. Maynard, Primes in arithmetic progressions to large moduli II: well-factorable estimates, Mem. Amer. Math. Soc., to appear.
+[29]  J. Maynard, Primes in arithmetic progressions to large moduli II: Uniform residue classes, Mem. Amer. Math. Soc., to appear.
+[30]  H. Riesel, R.C. Vaughan, On sums of primes, Ark. Mat. 21 (1983), 45–74.
+[31]  Z. Rudnick, P. Sarnak, Zeros of principal L-functions and random matrix theory, Duke Math J. 82 (1996), 269–322.
+[32]  A. Selberg, On elementary methods in prime number theory and their limitations, in: 11 Skand. Mat. kongr., Trondheim 1949, 13–22.
+[33]  P. Shiu, A Brun–Titchmarsh theorem for multiplicative functions, J. Reine Angew. Math. 313 (1980), 161–170.
+[34]  H. Siebert, Montgomery’s weighted sieve for dimension two, Monatsh. Math. 82 (1976), 327–336.
+[35]  J. Wu, Sur la suite des nombres premiers jumeaux, Acta Arith. 55 (1990), 365–394.
+[36]  J. Wu, Chen’s double sieve, Goldbach’s conjecture and the twin prime problem, Acta Arith. 114 (2004), 215–273.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

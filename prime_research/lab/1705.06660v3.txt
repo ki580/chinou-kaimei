@@ -1,0 +1,294 @@
+A logarithmic improvement in the Bombieri-Vinogradov theorem              Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract
+1 Introduction
+1.1 Effectivity
+2 Proof of Theorem
+References      License: arXiv.org perpetual non-exclusive license   arXiv:1705.06660v3 [math.NT] 27 Dec 2017
+A logarithmic improvement in the Bombieri-Vinogradov theorem   Alisa Sedunova  Abstract
+In this paper we improve the best known to date result of [3], getting $(\log x)^{2}$ instead of $(\log x)^{\frac{5}{2}}$. We use a weighted form of Vaughan’s identity, allowing a smooth truncation inside the procedure, and an estimate due to Barban-Vehov [2] and Graham [6] related to Selberg’s sieve. We give effective and non-effective versions of the result. From that one can derive the fully effective Bombieri-Vinogradov theorem for $q\leq x^{\frac{1}{2}-\varepsilon}$. The ineffectivity is avoided by applying an effective result by Landau and Page for small moduli $q$ instead using Siegel-Walfisz theorem. 11 1 MSC: 11N3, 11N37, 11N60
+1 Introduction
+For integer number $a$ and $q\geq 1$, let
+$\psi(x;q,a)=\sum_{\begin{subarray}{c}n\leq x\\
+{n\equiv a(\mmod{q})}\end{subarray}}\Lambda(n),$
+where $\Lambda(n)$ is the von Mangoldt function. The Bombieri-Vinogradov theorem is an estimate for the error terms in the prime number theorem for arithmetic progressions averaged over all $q$ up to $x^{1/2}$, or, rather almost all $q$ up to $x^{\frac{1}{2}}$.   Theorem (Bombieri-Vinogradov).
+Let $A$ be a given positive number and $Q\leq\frac{x^{1/2}}{(\log{x})^{B}},$ where $B=B(A)$. Then
+$\sum_{q\leq Q}\max_{2\leq y\leq x}{\max_{\genfrac{}{}{0.0pt}{}{a}{(a,q)=1}}}\left|\psi(y,q,a)-\frac{y}{\varphi(q)}\right|\ll_{A}\frac{x}{(\log{x})^{A}}.$
+The implied constant in this theorem is not effective, since we have to take care of characters associated with those $q$ that have small prime factors. At the same time, effective versions - in which the effect of an exceptional character is avoided in one way or another - have been known since [9] and [15], and, very recently, [10]. We state the main result of this paper.   Theorem 1 (Bombieri-Vinogradov, ineffective).
+Let $A$ be a positive number and $Q\leq\frac{x^{1/2}}{(\log x)^{A}}$. Then we have the following bound
+$\begin{split}\sum_{q\leq Q}\max_{2\leq y\leq x}{\max_{\genfrac{}{}{0.0pt}{}{a}{(a,q)=1}}}\left|\psi(y,q,a)-\frac{y}{\varphi(q)}\right|\ll_{A}\frac{x}{(\log x)^{A-2}}.\end{split}$
+The implied constant in Theorem 1 is ineffective. We give an effective version of the result above together with its applications in Section 1.1.
+Previously, the best result of the type of Theorem 1 in the literature followed from [3]; it had $A-5/2$ instead of $A-2$. While [3] does not state the result in full – focusing on estimating a crucial sum – a complete form can be found in [14] (together with a fully explicit version). It is
+$\sum_{\genfrac{}{}{0.0pt}{}{q\leq Q }{ l(q)>Q_1}}\max_{2\leq y\leq x}\max_{\genfrac{}{}{0.0pt}{}{a}{(a,q)=1}}\left|\psi(y;q,a)-\frac{\psi(y)}{\varphi(q)}\right|\leq C\left(\frac{x}{Q_{1}}+x^{\frac{1}{2}}Q+x^{\frac{2}{3}}Q^{\frac{1}{2}}+x^{\frac{5}{6}}\log\frac{Q}{Q_{1}}\right)(\log x)^{\frac{7}{2}},$
+where $C$ is an explicit absolute constant (a similar fully explicit result was proven in [1] with $(\log x)^{\frac{9}{2}}$ instead of $(\log x)^{\frac{7}{2}}$). Another effective variant without explicit constants is given by Lenstra and Pomerance [9, Lemma 11.2] (with bigger power of $\log$) in their work on Gaussian periods.   Remark.
+Define
+$\pi(x)=\sum_{p\leq x}1\qquad\text{ and }\qquad\pi(x;q,a)=\sum_{\genfrac{}{}{0.0pt}{}{p \leq x}{ p \equiv a (\mmod{q}) }}1.$
+For $x\geq 4$, $1\leq Q_{1}\leq Q\leq x^{\frac{1}{2}}$ and any $\varepsilon>0$ we have
+$\sum_{\genfrac{}{}{0.0pt}{}{q\leq Q }{ l(q)>Q_1}}\max_{2\leq y\leq x}\max_{\genfrac{}{}{0.0pt}{}{a}{(a,q)=1}}\left|\pi(y;q,a)-\frac{\pi(y)}{\varphi(q)}\right|\ll x^{\frac{1}{2}}Q(\log x)^{2}+\frac{x}{Q_{1}}(\log x)^{3}+x^{\frac{13}{14}+\varepsilon}(\log x)^{4}.$
+The proof of the remark is exactly the same as in [1], we just have to change the power of $\log x$.
+The key tool for the proof of Theorem 1 is Vaughan’s identity, which we have to get in an explicit version for our goal. Define
+$\psi(y,\chi)=\sum_{n\leq y}\Lambda(n)\chi(n),$
+the twisted summatory function for the von Mangoldt function $\Lambda$ and a Dirichlet character $\chi$ modulo $q$. The key tool in getting Theorem 1 is the following estimate.   Proposition 1 (Vaughan’s inequality, improved).
+For $x\geq 4$ and any $\varepsilon>0$ we have
+$\sum_{q\leq Q}\frac{q}{\varphi(q)}\sideset{}{{}^{*}}{\sum}_{\chi(q)}\max_{y\leq x}|\psi(y,\chi)|\ll\left(x+Q^{2}x^{\frac{1}{2}}+Qx^{\frac{13}{14}+\varepsilon}\right)(\log x)^{2},$
+where $Q$ is any positive real number and $\sideset{}{{}^{*}}{\sum}_{\chi(q)}$ means a sum over all primitive characters $\chi(\mmod q)$.
+The improvement here consists in having a factor of $(\log x)^{2}$, rather than $(\log x)^{\frac{5}{2}}$ or $(\log x)^{3}$. In order to prove Proposition 1 we use the weighted version of Vaughan’s identity (see Lemma 1) and an estimate due to Barban-Vehov [2] and Graham [6]. While Graham uses the Siegel-Walfisz theorem, there is an effective (and explicit) version of it in [7]. We follow methods developed in [7] in the proof.
+Proposition 1 allows us to prove the Bombieri-Vinogradov theorem in the form of Theorem 1 and, hence, Corollary 1. In addition to Theorem 1, the proof uses the Siegel-Walfisz theorem, which states that
+$\psi(x,\chi)-\delta(\chi)x\ll_{A}xe^{-c\sqrt{\log x}}$
+uniformly for $q\leq(\log x)^{A}$. Here $A>0$ is a fixed real number, $c$ is an absolute positive constant, and $\delta(\chi)=1$ if $\chi$ is principal and is zero otherwise. The implied constant in the Bombieri-Vinogradov theorem is ineffective since the implied constant in the Siegel-Walfisz theorem is ineffective. To prove Corollary 1 we use the Siegel-Walfisz theorem to deal with moduli $q\leq Q$ having small prime divisors and Theorem 1 to deal with the sum over the remaining moduli.
+1.1 Effectivity
+We formulate the corollary of the main result.   Corollary 1 (Bombieri-Vinogradov, with exceptional character taken out).
+Let $x\geq 4$, $1\leq Q_{1}\leq Q\leq x^{\frac{1}{2}}$. Denote by $l(q)$ the smallest prime divisor of $q$. Then for any positive $\varepsilon>0$ we have
+$\sum_{\genfrac{}{}{0.0pt}{}{q\leq Q }{ l(q)>Q_1}}\max_{2\leq y\leq x}\max_{\genfrac{}{}{0.0pt}{}{a}{(a,q)=1}}\left|\psi(y;q,a)-\frac{\psi(y)}{\varphi(q)}\right|\ll x^{\frac{1}{2}}Q(\log x)^{2}+\frac{x}{Q_{1}}(\log x)^{3}+x^{\frac{13}{14}+\varepsilon}(\log x)^{4}.$
+The implied constant is effective and can be made explicit using [7] together with the best available constant in Pólya-Vinogradov inequality given in [5]. The effectivity is attained by getting rid of those moduli that have small prime divisors, thus of a possible exceptional character.
+The recent work of Liu [10] gives us a genunely effective Bombiei-Vinogradov theorem. This is ultimately due to the fact that we can use an effective Landau-Page result (see [12], [8] and also [17, Chapter 10]), which is non-trivial up to $(\log x)^{2}$ instead of making a standard ineffective step on applying Siegel-Walfisz theorem.   Theorem (Liu, 2017).
+There exists an effective positive constant $B$ such that
+$\sum_{q\leq x^{1/2}/(\log x)^{B}}\max_{y\leq x}\max_{(a,q)=1}\left|\psi(y;q,a)-\frac{\Li y}{\varphi(q)}\right|\ll x\frac{(\log\log x)^{9}}{\log x}.$
+In [10] various applications of the statement above are considered, such as an asymptotic formula for the representation of a large integer as the sum of two squares and a prime and Titchmarsh divisor problem (both results obviously become effective).
+Acknowledgements
+The author is grateful to Henryk Iwaniec for his crucial advice. The author also thanks her former supervisor Harald Helfgott for his help.
+2 Proof of Theorem 1
+Auxiliary lemmas
+We start with a so-called weighted Vaughan identity. It allows us to get cancellation in type II sums.   Lemma 1 (Weighted Vaughan identity).
+Let $U,V\geq 1$, $n>U$. Define a function $\eta(t):\mathbb{Z}^{+}\to\mathbb{R}$ with $\eta(t)=1$ for $t\leq V$. We have
+$\Lambda(n)=\lambda_{0}(n)+\lambda_{1}(n)+\lambda_{2}(n)+\lambda_{3}(n),$
+where $\lambda_{0}(n)=\Lambda(n)$ for $n\leq U$ and equals to $0$ for $n\leq U$, and
+$\begin{split}&\lambda_{1}(n)=\sum_{d|n}\mu(d)\eta(d)\log\frac{n}{d},\;\;\;\;\;\;\;\;\;\;\;\;\;\;\lambda_{2}(n)=-\sum_{c\leq U}\sum_{dc|n}\mu(d)\Lambda(c)\eta(d),\\
+&\lambda_{3}(n)=\sum_{c>U}\sum_{dc|n}\mu(d)\Lambda(c)(1-\eta(d)).\\
+\end{split}$      Proof.
+Let $n>U$, since otherwise the statement is trivial. Define the following quantities
+$\begin{split}&\Lambda_{1}(n)=\sum_{\genfrac{}{}{0.0pt}{}{d|n}{d \leq V}}\mu(d)\log\frac{n}{d}=\lambda_{1}(n)-\sum_{\genfrac{}{}{0.0pt}{}{d|n}{d>V}}\mu(d)\eta(d)\log\frac{n}{d}=\lambda_{1}(n)+\lambda_{1}^{\prime}(n),\\
+&\Lambda_{2}(n)=-\sum_{c\leq U}\sum_{\genfrac{}{}{0.0pt}{}{dc|n}{d \leq V}}\mu(d)\Lambda(c)=\lambda_{2}(n)+\sum_{c\leq U}\sum_{\genfrac{}{}{0.0pt}{}{dc|n}{d>V}}\mu(d)\Lambda(c)\eta(d)=\lambda_{2}(n)+\lambda_{2}^{\prime}(n),\\
+&\Lambda_{3}(n)=\sum_{c>U}\sum_{\genfrac{}{}{0.0pt}{}{dc|n}{d > V}}\mu(d)\Lambda(c)=\lambda_{3}(n)+\sum_{c>U}\sum_{\genfrac{}{}{0.0pt}{}{dc|n}{d>V}}\mu(d)\Lambda(c)\eta(d)=\lambda_{3}(n)+\lambda_{3}^{\prime}(n).\end{split}$
+Vaughan’s identity in its classical form is
+$\Lambda(n)=\Lambda_{1}(n)+\Lambda_{2}(n)+\Lambda_{3}(n),$
+so it remains to show that $\lambda_{1}^{\prime}(n)+\lambda_{2}^{\prime}(n)+\lambda_{3}^{\prime}(n)=0$ for every $n$. Let us rewrite this sum
+$\begin{split}\sum_{i=1}^{3}\lambda_{i}^{\prime}(n)&=\sum_{\genfrac{}{}{0.0pt}{}{d|n}{d>V}}\left(-\mu(d)\eta(d)\log\frac{n}{d}+\sum_{\genfrac{}{}{0.0pt}{}{c | \frac{n}{d}}{c \leq U}}\mu(d)\Lambda(c)\eta(d)+\sum_{\genfrac{}{}{0.0pt}{}{c | \frac{n}{d}}{c > U}}\mu(d)\Lambda(c)\eta(d)\right)\\
+&=\sum_{\genfrac{}{}{0.0pt}{}{d|n}{d>V}}\left(-\mu(d)\eta(d)\log\frac{n}{d}+\mu(d)\eta(d)\sum_{c|\frac{n}{d}}\Lambda(c)\right)=0,\\
+\end{split}$
+where in the last equality we used the fact that $\sum_{x|y}\Lambda(x)=\log y$. ∎    Lemma 2 (Graham [6]).
+Let $1\leq N_{1}\leq N_{2}\leq N$ and define
+$f_{i}(d)=\begin{cases}\mu(d)\log\frac{N_{i}}{d},&d\leq N_{i},\\
+0,&d>N_{i}.\\
+\end{cases}$
+We have
+$\sum_{n=1}^{N}\left(\sum_{d_{1}|n}f_{1}(d_{1})\right)\left(\sum_{d_{2}|n}f_{2}(d_{2})\right)=N\log N_{1}+O(N).$
+From the lemma above one can deduce   Corollary 2.
+Define a function $\eta(t)$, that is equal to $1$ for $t\leq V$, to $0$ for $t>V_{0}$ and
+$\eta(t)=\frac{\log\frac{V_{0}}{t}}{\log\frac{V_{0}}{V}},\;\;V<t\leq V_{0}.$
+Then
+$\sum_{k\leq Y}\left|\sum_{d|k}\mu(d)\eta(d)\right|^{2}\ll\frac{Y}{\log\frac{V_{0}}{V}}.$
+The constant here can be made explicit using [7].
+We also need the large sieve inequality as stated in a classical form in, for example [11, p.561],
+$\displaystyle\sum_{q\leq Q}\frac{q}{\varphi(q)}{\sideset{}{{}^{*}}{\sum}_{\chi(q)}}\left|\sum_{m=m_{0}+1}^{m_{0}+M}a_{m}\chi(m)\right|^{2}\leq(M+Q^{2})\sum_{m=m_{0}+1}^{m_{0}+M}|a_{m}|^{2},$  (1)
+from which it follows that   Lemma 3 (Large sieve inequality).
+Let $a_{m}$, $b_{n}$ be arbitrary complex numbers. Then
+$\begin{split}&\sum_{q\leq Q}\frac{q}{\varphi(q)}{\sideset{}{{}^{*}}{\sum}_{\chi(q)}}\max_{y}\left|\sum_{m=m_{0}}^{M}\sum_{\genfrac{}{}{0.0pt}{}{n = n_0}{mn \leq y}}^{N}a_{m}b_{n}\chi(mn)\right|\leq\\
+&c_{3}(M^{\prime}+Q^{2})^{\frac{1}{2}}(N^{\prime}+Q^{2})^{\frac{1}{2}}\left(\sum_{m=m_{0}}^{M}|a_{m}|^{2}\right)^{\frac{1}{2}}\left(\sum_{n=n_{0}}^{N}|b_{n}|^{2}\right)^{\frac{1}{2}}L(M,N),\end{split}$
+where $c_{3}=2.64...$, $L(M,N)=\log(2MN)$ and $M^{\prime}=M-m_{0}+1$, $N^{\prime}=N-n_{0}+1$ are the number of terms in the sums over $m$ and $n$ respectively.
+For the proof see [1, Lemma 6.1].
+Proof of Proposition 1
+We proceed now with the proof of Proposition 1. Fix arbitrary real numbers $Q>0$ and $x\geq 4$. Without loss of generality we can assume that $2\leq Q\leq x^{1/2}$ and decompose the von Mangoldt function using a weighted form of Vaughan’s identity, namely Lemma 1.
+$\Lambda(n)=\lambda_{0}(n)+\lambda_{1}(n)+\lambda_{2}(n)+\lambda_{3}(n),$
+where $\lambda_{i}(n)$, $i=0,1,2,3$ are as in the statement of the lemma and $U,V,V_{0}$ are parameters. Notice also that we are free to choose $\eta(t)$ as we wish, we only need to fulfill the conditions stated in Lemma 1.
+Assume $y\leq x$, $q\leq Q$, and $\chi$ is a character mod $q$. We use the above decomposition to write
+$\psi(y,\chi)=s_{0}+s_{1}+s_{2}+s_{3},$
+where
+$s_{i}=\sum_{n\leq y}\lambda_{i}(n)\chi(n).$
+Denote the contributions to our main sum by
+$S_{i}=\sum_{q\leq Q}\frac{q}{\varphi(q)}\sideset{}{{}^{*}}{\sum}_{\chi(q)}\max_{y\leq x}|s_{i}|.$
+Easily we obtain
+$\sum_{q\leq Q}\frac{q}{\varphi(q)}\sideset{}{{}^{*}}{\sum}_{\chi(q)}\max_{y\leq x}|\psi(y,\chi)|\leq S_{0}+S_{1}+S_{2}+S_{3},$
+where
+$\begin{split}&S_{0}\ll UQ^{2},\\
+&s_{1}=\sum_{d\leq y}\mu(d)\chi(d)\eta(d)\sum_{h\leq\frac{y}{d}}\chi(h)\log h,\\
+&s_{2}=-\sum_{\genfrac{}{}{0.0pt}{}{dcr \leq y}{ c \leq U}}\chi(dcr)\mu(d)\Lambda(c)\eta(d),\\
+&s_{3}=\sum_{n\leq y}\chi(n)\sum_{c>U}\sum_{dc|n}\mu(d)\Lambda(c)(1-\eta(d)).\end{split}$  (2)
+Here in bounding $S_{0}$ we used Chebychev’s estimate
+$|s_{0}|\leq\sum_{n\leq U}\Lambda(n)\ll U.$
+In what follows we choose $\eta(\cdot)$ from the paper by Graham, see [6]:
+$\eta(d)=\frac{\log\frac{V_{0}}{d}}{\log\frac{V_{0}}{V}},\;\;\;V\leq d\leq V_{0}.$
+We remind that $\eta(d)=1$ for $d\leq V$ and $\eta(d)=0$ for $d>V_{0}$. This choice allows us to win $\log^{\frac{1}{2}}$ in the last sum, that is of type II.
+Type I sums
+We start with linear sums among $s_{i}$ and work with $s_{1}$ first. Write
+$\sum_{h\leq\frac{y}{d}}\chi(h)\log h=\sum_{h\leq\frac{y}{d}}\chi(h)\int_{1}^{h}\frac{du}{u}$
+and exchange the sum and the integral
+$\begin{split}s_{1}&=\sum_{d\leq V_{0}}\mu(d)\chi(d)\eta(d)\int_{1}^{\frac{y}{d}}\sum_{u\leq h\leq\frac{y}{d}}\chi(h)\frac{du}{u}\\
+&=\int_{1}^{y}\sum_{d\leq\min(V_{0},\frac{y}{u})}\mu(d)\chi(d)\eta(d)\sum_{u\leq h\leq\frac{y}{d}}\chi(h)\frac{du}{u}\\
+&\;=\int_{1}^{y}\left(\sum_{d\leq V_{0}}\mu(d)\chi(d)\eta(d)\sum_{u\leq h\leq\frac{y}{d}}\chi(h)\right)\frac{du}{u}\\
+&\;=\int_{1}^{y}\left(\sum_{d\leq V}\mu(d)\chi(d)\sum_{u\leq h\leq\frac{y}{d}}\chi(h)\right)\frac{du}{u}\\
+&+\frac{1}{\log\frac{V_{0}}{V}}\int_{1}^{y}\left(\sum_{d\leq V_{0}}\mu(d)\chi(d)\log\frac{V_{0}}{d}\sum_{u\leq h\leq\frac{y}{d}}\chi(h)\right)\frac{du}{u}.\end{split}$
+Denote the summands $\sigma_{1}$ and $\sigma_{2}$. Then
+$\begin{split}|\sigma_{1}|\leq\sum_{d\leq V}\max_{1\leq u\leq y}\left|\sum_{u\leq h\leq\frac{y}{d}}\chi(h)\right|\int_{1}^{y}\frac{du}{u}\leq(\log y)\sum_{d\leq V}\max_{1\leq u\leq y}\left|\sum_{u\leq h\leq\frac{y}{d}}\chi(h)\right|.\end{split}$
+If $q=1$, then we have only trivial $\chi\mmod q$ and
+$|\sigma_{1}|\leq(\log y)\sum_{d\leq V}\frac{1}{d}\leq x(\log xV)^{2}.$
+If $q>1$ and $\chi$ is a primitive character $\mmod q$, we use the Pólya-Vinogradov inequality(see [5] for explicit results): for all $x,y$ we have
+$\left|\sum_{x\leq n\leq y}\chi(n)\right|<q^{\frac{1}{2}}\log q.$
+Then
+$|\sigma_{1}|<(\log y)\sum_{d\leq V}\max_{1\leq u\leq y}q^{\frac{1}{2}}\log q<q^{\frac{1}{2}}V(\log xV)^{2}.$
+Further
+$|\sigma_{2}|\leq\frac{\log V_{0}}{\log\frac{V_{0}}{V}}|\sigma_{1}|$
+and
+$\begin{split}S_{1}&\leq\left(\log\frac{V_{0}}{V}\right)^{-1}\log\frac{V_{0}^{2}}{V}\left(\sideset{}{{}^{*}}{\sum}_{\chi\mmod q=1}\max_{y\leq x}|s_{1}|+\sum_{1<q\leq Q}\frac{q}{\varphi(q)}\sideset{}{{}^{*}}{\sum}_{\chi(q)}\max_{y\leq x}|s_{1}|\right)\\
+&\leq\left(\log\frac{V_{0}}{V}\right)^{-1}\log\frac{V_{0}^{2}}{V}\left(x(\log xV)^{2}+V(\log xV)^{2}\sum_{1<q\leq Q}\frac{q^{\frac{3}{2}}}{\varphi(q)}\sideset{}{{}^{*}}{\sum}_{\chi(q)}1\right)\\
+&\leq(x+Q^{\frac{5}{2}}V)(\log xV)^{2}\left(\log\frac{V_{0}}{V}\right)^{-1}\log\frac{V_{0}^{2}}{V}.\end{split}$
+Type II sums
+Now we work with $s_{2}$ and want to use dyadic decomposition. Write
+$\begin{split}s_{2}&=-\sum_{\genfrac{}{}{0.0pt}{}{cdr \leq y}{c \leq U}}\Lambda(c)\mu(d)\eta(d)\chi(cdr)=-\sum_{\genfrac{}{}{0.0pt}{}{ct \leq y}{c \leq U}}\sum_{d|t}\Lambda(c)\mu(d)\eta(d)\chi(ct)\\
+&=-\sum_{c\leq w}-\sum_{w<c\leq U}=s_{2}^{\prime}+s_{2}^{\prime\prime},\end{split}$
+where we introduced a new parameter $w$, that should be smaller than $U$ and will be chosen later. We deal first with the linear part of $s_{2}$, namely $s_{2}^{\prime}$. Write
+$s_{2}^{\prime}=-\sum_{c\leq w}\Lambda(c)\chi(c)\sum_{t\leq\frac{y}{c}}\sum_{d|t}\mu(d)\eta(d)\chi(t).$
+Since we have the bound
+$\left|\sum_{\genfrac{}{}{0.0pt}{}{cd=t}{c \leq w}}\Lambda(c)\mu(d)\eta(d)\chi(t)\right|\leq\sum_{c|t}\Lambda(c)=\log t,$
+then proceeding as for $s_{1}$ via Pólya-Vinogradov inequality and using the fact that $cd=t\leq wV_{0}$ we get
+$|S_{2}^{\prime}|\leq(x+Q^{\frac{5}{2}}wV_{0})(\log(xwV_{0}))^{2},$
+where the $x$ term comes from the contribution of $q=1$ and $Q^{\frac{5}{2}}wV_{0}$ from the remaining $q\neq 1$.
+Next consider $s_{2}^{\prime\prime}$. Writing $s_{2}^{\prime\prime}$ as a dyadic sum we have
+$s_{2}^{\prime\prime}=\sum_{\genfrac{}{}{0.0pt}{}{M = 2^{\alpha}}{\frac{1}{2}w < M \leq U}}\sum_{\genfrac{}{}{0.0pt}{}{w < c \leq U}{ M < c \leq 2M}}\sum_{{t\leq\frac{y}{c}}}\sum_{d|t}\Lambda(c)\mu(d)\eta(d)\chi(ct).$
+Using the triangle inequality
+$S_{2}^{\prime\prime}\leq\sum_{\genfrac{}{}{0.0pt}{}{M = 2^{\alpha} }{ \frac{1}{2}w < M \leq U}}\sum_{q\leq Q}\frac{q}{\varphi(q)}\sideset{}{{}^{*}}{\sum}_{\chi(q)}\max_{y\leq x}\left|\sum_{\genfrac{}{}{0.0pt}{}{w < c \leq U}{M < c \leq 2M}}\sum_{t\leq\frac{y}{c}}\sum_{{d|t}}\Lambda(c)\mu(d)\eta(d)\chi(ct)\right|.$
+By the large sieve inequality we get
+$\begin{split}S_{2}^{\prime\prime}\ll\sum_{\genfrac{}{}{0.0pt}{}{M = 2^{\alpha} }{ \frac{1}{2}w < M \leq U}}(M^{\prime}+Q^{2})^{\frac{1}{2}}(K^{\prime}+Q^{2})^{\frac{1}{2}}\sigma_{1}(M)^{\frac{1}{2}}\sigma_{2}(M)^{\frac{1}{2}}L(M),\end{split}$
+where $M^{\prime}$ and $K^{\prime}$ are the number of terms in sums over $c$ and $t$ respectively and
+$\begin{split}&\sigma_{1}(M)=\sum_{\genfrac{}{}{0.0pt}{}{w < c <U}{M < c \leq 2M}}\Lambda(c)^{2},\\
+&\sigma_{2}(M)=\sum_{t\leq\frac{y}{M}}\left|\sum_{d|t}\mu(d)\eta(d)\right|^{2},\\
+\end{split}$
+and
+$\begin{split}&L(M)=\log\left(\frac{2x}{M}\min\left(U,2M\right)\right)\ll\log x,\\
+\end{split}$
+By Chebyshev’s estimate
+$\sigma_{1}(M)\ll M\log U,$
+then using the estimates $M^{\prime}\leq M$, $K^{\prime}\leq\frac{x}{M}$ we have
+$\begin{split}&S_{2}^{\prime\prime}\ll(\log x)(\log U)^{\frac{1}{2}}\sum_{\genfrac{}{}{0.0pt}{}{M = 2^{\alpha}}{\frac{1}{2}w < M \leq U}}(M+Q^{2})^{\frac{1}{2}}\left(\frac{x}{M}+Q^{2}\right)^{\frac{1}{2}}M^{\frac{1}{2}}\sigma_{2}(M)^{\frac{1}{2}}.\end{split}$
+To bound $\sigma_{2}(M)$ we use a result of Corollary 2 and get
+$\begin{split}\sigma_{2}(M)\ll\frac{y}{M\log\frac{V_{0}}{V}}.\end{split}$
+Putting it together we obtain
+$\begin{split}S_{2}^{\prime\prime}&\ll(\log x)(\log U)^{\frac{1}{2}}x^{\frac{1}{2}}\sum_{\genfrac{}{}{0.0pt}{}{M = 2^{\alpha}}{\frac{1}{2}w < M \leq U }}(M+Q^{2})^{\frac{1}{2}}\left(\frac{x}{M}+Q^{2}\right)^{\frac{1}{2}}\left(\log\frac{V_{0}}{V}\right)^{-\frac{1}{2}}\\
+&\ll(\log x)\frac{(\log U)^{\frac{1}{2}}}{\left(\log\frac{V_{0}}{V}\right)^{\frac{1}{2}}}(\log(Uw))\left(x+\sqrt{2}Qxw^{-\frac{1}{2}}+Q^{2}x^{\frac{1}{2}}+U^{\frac{1}{2}}Qx^{\frac{1}{2}}\right),\end{split}$
+where we applied the bound
+$\sum_{\genfrac{}{}{0.0pt}{}{M = 2^{\alpha}}{\frac{1}{2}w < M \leq U }}1\leq\frac{\log(2Uw)}{\log 2}.$
+We continue with an estimate for $S_{3}$ and use of the large sieve inequality (3) and properties of $\eta(\cdot)$ from Lemma 2. Writing $s_{3}$ as a dyadic sum we have
+$s_{3}=-\sum_{\genfrac{}{}{0.0pt}{}{M = 2^{\alpha}}{\frac{1}{2}U < M \leq x/V}}\sum_{\genfrac{}{}{0.0pt}{}{U < m \leq x/V}{ M < m \leq 2M}}\sum_{\genfrac{}{}{0.0pt}{}{V < k \leq x/M}{ mk \leq y}}\Lambda(m)\left(\sum_{\genfrac{}{}{0.0pt}{}{d \mid k}{ d \leq V}}\mu(d)(1-\eta(d))\right)\chi(mk).$
+Using the triangle inequality
+$S_{3}\leq\sum_{\genfrac{}{}{0.0pt}{}{M = 2^{\alpha} }{ \frac{1}{2}U < M \leq x/V}}\sum_{q\leq Q}\frac{q}{\varphi(q)}\sideset{}{{}^{*}}{\sum}_{\chi(q)}\max_{y\leq x}\left|\sum_{\begin{subarray}{c}U<m\leq x/V\\
+M<m\leq 2M\end{subarray}}\sum_{\begin{subarray}{c}V<k\leq x/M\\
+mk\leq y\end{subarray}}a_{m}c_{k}\chi(mk)\right|,$
+where $a_{m}=\Lambda(m)$ and $c_{k}=\sum_{{d|k},\;{d\leq V}}\mu(d)(1-\eta(d))$. Now apply the large sieve inequality (3) to get
+$S_{3}\ll\sum_{\genfrac{}{}{0.0pt}{}{M = 2^{\alpha}}{\frac{1}{2}U < M \leq x/V }}(M^{\prime}+Q^{2})^{\frac{1}{2}}(K^{\prime}+Q^{2})^{\frac{1}{2}}\sigma_{1}(M)^{\frac{1}{2}}\sigma_{2}(M)^{\frac{1}{2}}L(M)$
+where
+$\begin{split}&\sigma_{1}(M)=\sum_{\genfrac{}{}{0.0pt}{}{V < k \leq x/M }{}}|c_{k}|^{2},\\
+&\sigma_{2}(M)=\sum_{\genfrac{}{}{0.0pt}{}{U < m \leq x/V }{ M < m \leq 2M}}|a_{m}|^{2},\\
+\end{split}$
+and
+$\begin{split}&L(M)=\log\left(\frac{2x}{M}\min\left(\frac{x}{V},2M\right)\right)\ll\log x,\\
+\end{split}$
+where $M^{\prime}$ and $K^{\prime}$ denote the number of terms in the sums over $m$ and $k$, respectively. From the definition of $M^{\prime}$ and $N^{\prime}$ we conclude
+$\begin{split}&M^{\prime}=\min\left(2M,\frac{x}{V}\right)-\max\left(M+1,U+1\right)\leq M,\\
+&K^{\prime}=\frac{x}{M}-(V+1)+1\leq\frac{x}{M}.\end{split}$
+By Chebyshev’s estimate we have an upper bound
+$\sigma_{2}(M)\leq\sum_{m\leq 2M}\Lambda(m)^{2}\leq\psi(2M)\log 2M\ll M\log M.$
+Thus by Cauchy inequality
+$\begin{split}&S_{3}\ll(\log x)\sum_{\genfrac{}{}{0.0pt}{}{M = 2^{\alpha}}{\frac{1}{2}U < M \leq x/V }}(M+Q^{2})^{\frac{1}{2}}\left(\frac{x}{M}+Q^{2}\right)^{\frac{1}{2}}(M\log M)^{\frac{1}{2}}\sigma_{1}(M)^{\frac{1}{2}}.\end{split}$
+Further
+$M(M+Q^{2})\left(\frac{x}{M}+Q^{2}\right)=Mx+Q^{2}x+M^{2}Q^{2}+MQ^{4}$
+and
+$(\log M)^{\frac{1}{2}}\leq\left(\log\frac{x}{V}\right)^{\frac{1}{2}}.$
+Thus we have
+$\begin{split}&S_{3}\ll(\log x)\left(\log\frac{x}{V}\right)^{\frac{1}{2}}\sum_{\genfrac{}{}{0.0pt}{}{M = 2^{\alpha}}{\frac{1}{2}U < M \leq x/V }}(Mx+Q^{2}x+M^{2}Q^{2}+MQ^{4})^{\frac{1}{2}}\sigma_{1}(M)^{\frac{1}{2}}.\end{split}$
+We take $\eta(\cdot)$ from the paper by Graham, see Corollary 2 and [6]:
+$\eta(d)=\begin{cases}1,&d\leq V,\\
+\frac{\log V_{0}/d}{\log V_{0}/V},&V\leq d\leq V_{0},\\
+0,&d\geq V_{0}.\end{cases}$
+so that
+$1-\eta(d)=1-\frac{\log\frac{V_{0}}{d}}{\log\frac{V_{0}}{V}}=\frac{\log\frac{d}{V}}{\log\frac{V_{0}}{V}}.$
+On applying Lemma 2 we obtain
+$\begin{split}\sigma_{1}(M)&=\sum_{V<k\leq\frac{x}{M}}\left(\sum_{d|k}\mu(d)-\sum_{d|k}\mu(d)\eta(d)\right)^{2}\ll\frac{\log V}{\left(\log\frac{V_{0}}{V}\right)^{2}}\frac{x}{M}\end{split}$
+that implies
+$S_{3}\ll(\log x)\left(\log\frac{x}{V}\right)^{\frac{1}{2}}\frac{\left(\log V\right)^{\frac{1}{2}}}{\log\frac{V_{0}}{V}}\sum_{\genfrac{}{}{0.0pt}{}{M=2^{\alpha}}{\frac{1}{2}U < M \leq\frac{x}{V}}}\left(x^{2}+\frac{Q^{2}x^{2}}{M}+MQ^{2}x+Q^{4}x\right)^{\frac{1}{2}}.$
+Since
+$\sum_{\genfrac{}{}{0.0pt}{}{M = 2^{\alpha}}{\frac{1}{2}U < M \leq x/V }}1\leq\frac{\log\frac{2x}{V}}{\log 2},$
+then
+$S_{3}\ll\frac{\log x}{\log\frac{V_{0}}{V}}\left(\log\frac{x}{V}\right)^{\frac{3}{2}}\left(\log V\right)^{\frac{1}{2}}\left(x+\sqrt{2}QxU^{-\frac{1}{2}}+QxV^{-\frac{1}{2}}+Q^{2}x^{\frac{1}{2}}\right).$
+Finally we have to adjust the parameters $U,V,V_{0},w$. We repeat our previous estimates
+$\begin{split}S_{0}&\ll UQ^{2},\\
+S_{1}&\leq(x+Q^{\frac{5}{2}}V)(\log xV)^{2}\left(\log\frac{V_{0}}{V}\right)^{-1}\log\frac{V_{0}^{2}}{V},\\
+S_{2}^{\prime}&\leq(x+Q^{\frac{5}{2}}wV_{0})(\log(xwV_{0}))^{2},\\
+S_{2}^{\prime\prime}&\ll(\log x)\frac{(\log U)^{\frac{1}{2}}}{\left(\log\frac{V_{0}}{V}\right)^{\frac{1}{2}}}(\log(2Uw))(x+\sqrt{2}Qxw^{-\frac{1}{2}}+Q^{2}x^{\frac{1}{2}}+U^{\frac{1}{2}}Qx^{\frac{1}{2}}),\\
+S_{3}&\ll\frac{\log x}{\log\frac{V_{0}}{V}}\left(\log\frac{x}{V}\right)^{\frac{3}{2}}(\log V)^{\frac{1}{2}}(x+\sqrt{2}QxU^{-\frac{1}{2}}+QxV^{-\frac{1}{2}}+Q^{2}x^{\frac{1}{2}}).\end{split}$
+Combining the results above and taking $U=V$ we get
+$S=\sum_{q\leq Q}\frac{q}{\varphi(q)}{\sideset{}{{}^{*}}{\sum}}_{\chi(q)}\max_{y\leq x}|\psi(y,\chi)|\ll\Pol(x,Q,w,V,V_{0})\Log(x,w,V,V_{0}),$  (3)
+where
+$\begin{split}\Pol(x,Q,w,V,V_{0})&=4x+Q^{2}V+Q^{\frac{5}{2}}(V+wV_{0})+Qx\left(\frac{\sqrt{2}}{w^{\frac{1}{2}}}+\frac{1+\sqrt{2}}{V^{\frac{1}{2}}}\right)\\
+&+2Q^{2}x^{\frac{1}{2}}+V^{\frac{1}{2}}Qx^{\frac{1}{2}},\\
+\Log(x,Q,w,V,V_{0})&=\max\{(\log xV)^{2}\frac{\log\frac{V_{0}^{2}}{V}}{\log\frac{V_{0}}{V}},(\log(xwV_{0}))^{2},(\log(Vw))\frac{(\log V)^{\frac{1}{2}}}{\left(\log\frac{V_{0}}{V}\right)^{\frac{1}{2}}}\log x,\\
+&\left(\log\frac{2x}{V}\right)^{\frac{3}{2}}\frac{\log 4x}{\log\frac{V_{0}}{V}}(\log V)^{\frac{1}{2}}\}.\end{split}$
+Now let’s specify $V$ and $V_{0}$. We introduce a parameter $0<\alpha<\frac{1}{2}$ to be chosen later. We subdivide into two cases
+1.
+$x^{\alpha}\leq Q\leq x^{\frac{1}{2}}$,
+2.
+$Q\leq x^{\alpha}$
+and denote $\Pol(x,Q,w,V,V_{0})$, $\Log(x,w,V,V_{0})$ as $\Pol_{1},\Pol_{2}$ and, respectively $\Log_{1}$ and $\Log_{2}$. If $x^{\alpha}\leq Q\leq x^{\frac{1}{2}}$, then $V=\frac{x^{\beta_{1}}}{Q}$. We choose $V_{0}=\frac{x^{\delta_{1}}}{Q}$ and $w=\frac{x^{\gamma_{1}}}{Q}$. Then putting that into previous expression $\Pol(x,Q,w,V,V_{0})$ we get for the factor
+$\begin{split}\Pol_{1}(x,Q)&\ll x+Qx^{\beta_{1}}+Q^{\frac{3}{2}}x^{\beta_{1}}+Q^{\frac{1}{2}}x^{\gamma_{1}+\delta_{1}}+Q^{\frac{3}{2}}x^{1-\frac{\gamma_{1}}{2}}\\
+&+Q^{\frac{3}{2}}x^{1-\frac{\beta_{1}}{2}}+Q^{2}x^{\frac{1}{2}}+Q^{\frac{1}{2}}x^{\frac{1+\beta_{1}}{2}}.\end{split}$
+If $Q\leq x^{\alpha}$, we let $V=x^{\beta_{2}}$, $V_{0}=x^{\delta_{2}}$, $w=x^{\gamma_{2}}$ and get
+$\begin{split}\Pol_{2}(x,Q)&\ll x+Q^{2}x^{\beta_{2}}+Q^{\frac{5}{2}}x^{\beta_{2}}+Q^{\frac{5}{2}}x^{\gamma_{2}+\delta_{2}}+Qx^{1-\frac{\gamma_{2}}{2}}+Qx^{1-\frac{\beta_{2}}{2}}+Q^{2}x^{\frac{1}{2}}+Qx^{\frac{1+\beta_{2}}{2}}.\end{split}$
+Let $0<\varepsilon<\frac{1}{14}$. We keep in mind conditions $\alpha<\frac{1}{2}$, $\gamma_{1}<\beta_{1}$, $\delta_{1}>\beta_{1}$ and put
+$\begin{split}&\alpha=\frac{3}{7}+\varepsilon,\;\;\beta_{1}=\frac{4}{7},\;\;\gamma_{1}=\frac{4}{7}-\varepsilon,\;\;\delta_{1}=\frac{4}{7}+\frac{5\varepsilon}{2}.\\
+\end{split}$
+Then
+$\begin{split}\Pol_{1}(x,Q)&\ll x+Qx^{\frac{4}{7}}+Q^{\frac{3}{2}}x^{\frac{4}{7}}+Q^{\frac{1}{2}}x^{\frac{8}{7}+\frac{3\varepsilon}{2}}+Q^{\frac{3}{2}}x^{\frac{5}{7}+\frac{\varepsilon}{2}}+Q^{\frac{3}{2}}x^{\frac{5}{7}}+Q^{2}x^{\frac{1}{2}}+Q^{\frac{1}{2}}x^{\frac{9}{14}}\\
+&\ll x+Q^{2}x^{\frac{1}{2}},\end{split}$
+where we used
+$\begin{split}&Qx^{\frac{4}{7}}\leq Q^{2}x^{\frac{4}{7}-\frac{3}{7}-\varepsilon}<Q^{2}x^{\frac{1}{2}},\\
+&Q^{\frac{3}{2}}x^{\frac{4}{7}}\leq Q^{2}x^{\frac{4}{7}-\frac{3}{14}-\frac{\varepsilon}{2}}<Q^{2}x^{\frac{1}{2}},\\
+&Q^{\frac{1}{2}}x^{\frac{8}{7}+\frac{3\varepsilon}{2}}\leq Q^{2}x^{\frac{8}{7}+\frac{3\varepsilon}{2}-\frac{3}{2}\left(\frac{3}{7}+\varepsilon\right)}=Q^{2}x^{\frac{1}{2}},\\
+&Q^{\frac{3}{2}}x^{\frac{5}{7}+\frac{\varepsilon}{2}}\leq Q^{2}x^{\frac{5}{7}+\frac{\varepsilon}{2}-\frac{3}{14}-\frac{\varepsilon}{2}}=Q^{2}x^{\frac{1}{2}},\\
+&Q^{\frac{3}{2}}x^{\frac{5}{7}}\leq Q^{2}x^{\frac{5}{7}-\frac{1}{2}\left(\frac{3}{7}+\varepsilon\right)}=Q^{2}x^{\frac{1}{2}-\frac{\varepsilon}{2}}<Q^{2}x^{\frac{1}{2}},\\
+&Q^{\frac{1}{2}}x^{\frac{9}{14}}\leq Q^{2}x^{\frac{9}{14}-\frac{3}{2}\left(\frac{3}{7}+\varepsilon\right)}<Q^{2}x^{\frac{1}{2}}.\end{split}$
+Similarly to satisfy $\gamma_{2}<\beta_{2}$, $\delta_{2}>\beta_{2}$ we put
+$\beta_{2}=\frac{1}{7},\;\;\gamma_{2}=\frac{1}{7}-\varepsilon,\;\;\delta_{2}=\frac{1}{7}+\frac{\varepsilon}{2}$
+we obtain
+$\begin{split}\Pol_{2}(x,Q)&\ll x+Q^{2}x^{\frac{1}{7}}+Q^{\frac{5}{2}}x^{\frac{1}{7}}+Q^{\frac{5}{2}}x^{\frac{2}{7}-\frac{\varepsilon}{2}}+Qx^{\frac{13}{14}+\frac{\varepsilon}{2}}+Qx^{\frac{13}{14}}+Q^{2}x^{\frac{1}{2}}+Qx^{\frac{4}{7}}\\
+&\ll x+Q^{2}x^{\frac{1}{2}}+Qx^{\frac{13}{14}+\frac{\varepsilon}{2}},\end{split}$
+where we used
+$\begin{split}&Q^{\frac{5}{2}}x^{\frac{1}{7}}\leq Q^{2}x^{\frac{1}{7}+\frac{3}{14}+\frac{\varepsilon}{2}}=Q^{2}x^{\frac{5}{14}+\frac{\varepsilon}{2}}<Q^{2}x^{\frac{1}{2}},\\
+&Q^{\frac{5}{2}}x^{\frac{2}{7}-\frac{\varepsilon}{2}}\leq Q^{2}x^{\frac{2}{7}-\frac{\varepsilon}{2}+\frac{3}{14}+\frac{\varepsilon}{2}}=Q^{2}x^{\frac{1}{2}}.\end{split}$
+Now we bound $\Log(x,Q,w,V,V_{0})$. We notice that with our choice of parameters above $\log\frac{V_{0}}{V}\gg\log x$, where the implied constant depends on $\beta_{i},\delta_{i}$. Thus $\Log_{1}\ll(\log x)^{2}$ and similarly $\Log_{2}\ll(\log x)^{2}$. Finally, we have
+$\sum_{q\leq Q}\frac{q}{\varphi(q)}\sideset{}{{}^{*}}{\sum}_{\chi(q)}\max_{y\leq x}|\psi(y,\chi)|\ll(x+Q^{2}x^{\frac{1}{2}}+Qx^{\frac{13}{14}+\frac{\varepsilon}{2}})(\log x)^{2}.$
+The power $\frac{13}{14}+\frac{\varepsilon}{2}$ is optimal here. Indeed, let us show first that $\alpha>\frac{3}{7}$. The system
+$\begin{cases}Q^{\frac{1}{2}}x^{\gamma_{1}+\delta_{1}}\leq Q^{2}x^{\frac{1}{2}},\\
+Q^{\frac{3}{2}}x^{1-\frac{\gamma_{1}}{2}}\leq Q^{2}x^{\frac{1}{2}},\end{cases}$
+brings us to
+$\begin{cases}\gamma_{1}+\delta_{1}-\frac{3\alpha}{2}\leq\frac{1}{2},\\
+1-\frac{\gamma_{1}}{2}-\frac{\alpha}{2}\leq\frac{1}{2}.\end{cases}$
+Solving this we obtain $\delta_{1}\leq\frac{5\alpha}{2}-\frac{1}{2}$. Further since $Q^{\frac{3}{2}}x^{1-\frac{\beta_{1}}{2}}\leq Q^{2}x^{\frac{1}{2}}$, we get
+$1-\alpha\leq\beta_{1}<\delta_{1}\leq\frac{5\alpha}{2}-\frac{1}{2}.$
+Thus $\alpha>\frac{3}{7}$. We use that to obtain the fact that the term $Qx^{A}$ has $A>\frac{13}{14}$. Since $Q^{\frac{5}{2}}x^{\gamma_{2}+\delta_{2}}\leq Q^{2}x^{\frac{1}{2}}$, we get $\gamma_{2}+\delta_{2}\leq\frac{1}{2}-\frac{\alpha}{2}<\frac{2}{7}$. The inequality $Qx^{1-\frac{\beta_{2}}{2}}\leq Qx^{A}$ gives us $\delta_{2}>\beta_{2}\geq 2(1-A)$. Similarly for $\gamma_{2}$ we obtain $\gamma_{2}\geq 2(1-A)$ because of the term $Qx^{1-\frac{\gamma_{2}}{2}}\leq Qx^{A}$. Combining all of this we get
+$4(1-A)<\gamma_{2}+\delta_{2}<\frac{2}{7}$
+and thus $A>\frac{13}{14}$.
+References
+[1]  A. Akbary and K. Hambrook.  A variant of the Bombieri-Vinogradov theorem with explicit constants and applications.  Mathematics of Computation, 84(294):1901–1932, 2014.
+[2]  M. Barban and P. Vekhov.  An extremal problem.  Trudy Moscov. Mat. Obsc., 18:83–90, 1968.
+[3]  F. Dress, H. Iwaniec, and G. Tenenbaum.  Sur une somme liee a la fonction de Mobius.  J. Reine Angew. Math., 340:53–58, 1983.
+[4]  J. Friedlander and H. Iwaniec.  Opera de Cribro.  American Mathematical Society, 2010.
+[5]  D. A. Frolenkov and K. Soundararajan.  A generalization of the Polya-Vinogradov inequality.  Ramanujan Journal, 31(3):271–279, 2013.
+[6]  S. Graham.  An asymptotic extimate related to Selberg’s sieve.  Journal of Number Theory, 10:83–94, 1978.
+[7]  H. Helfgott.  The ternary Goldbach problem.  Princeton University Press, submitted, preprint available arXiv:1501.05438.
+[8]  E. Landau.  Über Ideale und Primideale in Idealklassen.  Mathematische Zeitschrift, 2(1-2):52–154, 1918.
+[9]  H. Lenstra and C. Pomerance.  Primality testing with Gaussian periods.  preprint, pages 1–47, 2016.
+[10]  H.-Q. Liu.  An effective Bombieri–Vinogradov theorem and its applications.  Acta Mathematica Hungarica, 153(1):230–235, 2017.
+[11]  H. L. Montgomery.  The analytic principle of the large Sieve.  Bulletin of the American Mathematical Society, 84(4):547–567, 1978.
+[12]  A. Page.  On the number of primes in an arithmetic progression.  Proc. London Math. Soc. S2-39, 1:116, 1933.
+[13]  O. Ramaré.  Explicit estimates on several summatory functions involving the Moebius function.  Mathematics of Computation, 84(293):1359–1387, 2014.
+[14]  A. Sedunova.  A variant of the Bombieri-Vinogradov theorem with explicit constants.  Publications Mathématiques de Besançon, accepted, preprint arXiv:1610.05344, 2016.
+[15]  N. Timofeev.  The Vinogradov-Bombieri theorem.  Mat. Zametki, 38(6):801–809, 1985.
+[16]  R. C. Vaughan.  Mean value theorems in prime number theory.  J. London Math. Soc., 10:153–162, 1975.
+[17]  I. M. Vinogradov.  The method of triginometrical sums in the theory of numbers.  Interscience, New York, 1954.
+Vivatgasse 7, 53111, MPIM, Bonn, Germany e-mail: alisa.sedunova@phystech.edu       Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

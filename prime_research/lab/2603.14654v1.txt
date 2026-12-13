@@ -1,0 +1,833 @@
+Hilbert cubes in sets with arithmetic properties               Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+1.1 The first framework
+1.2 The second framework
+1.3 Applications of new frameworks
+2 Applications of new frameworks to Hilbert cubes in arithmetic sets
+2.1 Hilbert cubes in powerful numbers
+2.2 Hilbert cubes in perfect powers
+2.3 Hilbert cubes in smooth numbers
+2.4 Other applications: Hilbert cubes in primes, squarefree numbers
+3 The first framework: arithmetic progressions and sumsets
+3.1 Proof of Theorem (a)
+3.2 Proof of Theorem (b) and (c)
+4 Hilbert cubes in powerful numbers
+4.1 A local version
+4.2 Proof of Proposition
+4.3 Proof of Theorem
+5 The second framework: local to global
+5.1 Local version
+5.2 Proof of second framework
+6 Hilbert cubes in perfect powers
+6.1 Preliminaries
+6.2 Number of $k$-th powers in an arithmetic progression: Proof of Theorem
+6.3 Arithmetic progressions in perfect powers: Proof of Theorem
+6.4 Sumsets in shifted perfect powers
+6.4.1 A bound for arbitrary $a_{0}$
+6.4.2 Improved bounds under extra assumptions
+6.5 Applications to Hilbert cubes in perfect powers
+7 Hilbert cubes in smooth numbers
+References      License: arXiv.org perpetual non-exclusive license   arXiv:2603.14654v1 [math.NT] 15 Mar 2026
+Hilbert cubes in sets with arithmetic properties   Ernie Croot  Address: School of Mathematics Georgia Institute of Technology Atlanta, GA 30332 United States  Email address: ernest.croot@math.gatech.edu  ,  Junzhe Mao  Address: School of Mathematics Georgia Institute of Technology Atlanta, GA 30332 United States  Email address: jmao87@gatech.edu   and  Chi Hoi Yip  Address: School of Mathematics Georgia Institute of Technology Atlanta, GA 30332 United States  Email address: cyip30@gatech.edu  Abstract.
+In this paper, we introduce new general frameworks for estimating the maximal dimension of Hilbert cubes contained in finite truncations of arbitrary sets. As applications, we investigate Hilbert cubes in a range of arithmetic sets, including perfect powers, powerful numbers, primes, smooth numbers, and squarefree numbers. Along the way, we substantially sharpen several earlier results of Dietmann–Elshotlz, Erdős–Sárközy–Stewart, Hajdu, and Sárközy, and we obtain bounds that are sharp up to the implied constant in several cases. Additionally, we prove conditional results of independent interest, including an almost sharp uniform upper bound on the number of $k$-th powers in an arithmetic progression for each $k\geq 4$, assuming the ABC conjecture.   Key words and phrases: Hilbert cube, subset sum, arithmetic progression, sumset, powerful number, prime, perfect power, smooth number  2020 Mathematics Subject ClassificationPrimary 11B30, 11P70; Secondary 11B25, 11N36
+1. Introduction
+Let $G$ be a finite additive group. Let $a_{1},a_{2},\ldots,a_{d}\in G\setminus\{0\}$, where $a_{1},a_{2},\ldots,a_{d}$ are not necessarily distinct. Let $A=\{a_{1},a_{2},\ldots,a_{d}\}$ be a multiset, the set of sub(multi)set sums of $A$ is defined to be
+$\Sigma(A)=\bigg\{\sum_{i=1}^{d}\varepsilon_{i}a_{i}:\varepsilon_{i}\in\{0,1\}\bigg\},$
+sometimes we exclude the empty sum (which is defined to be $0$) and instead consider
+$\Sigma^{*}(A)=\bigg\{\sum_{i=1}^{d}\varepsilon_{i}a_{i}:\varepsilon_{i}\in\{0,1\},\sum_{i=1}^{d}\varepsilon_{i}>0\bigg\}.$
+If $a_{0}\in G$ and $a_{1},a_{2},\ldots,a_{d}\in G\setminus\{0\}$, we define the Hilbert cube
+$H(a_{0};a_{1},a_{2},\ldots,a_{d})=a_{0}+\{0,a_{1}\}+\{0,a_{2}\}+\cdots+\{0,a_{d}\}=a_{0}+\Sigma(A);$
+when $a_{0}=0$, we instead define $H(0;a_{1},a_{2},\ldots,a_{d})=\Sigma^{*}(A)$ to exclude the empty sum.
+Exploring the arithmetic structure of subset sums and Hilbert cubes plays a fundamental role in arithmetic combinatorics and number theory. For example, the connection between Hilbert cubes and arithmetic progressions has been famously studied by Szemerédi [50], Gowers [23], Szemerédi–Vu [51, 52], and Green–Tao [24].
+One important question in the study of Hilbert cubes is the following.   Question 1.1.
+Let $R$ be a finite subset of positive integers (often with some arithmetic structure). What is the maximum possible dimension of a Hilbert cube in $R$? More precisely, what is the largest integer $d$, such that there exist a nonnegative integer $a_{0}$, and positive integers $a_{1},a_{2},\ldots,a_{d}$, such that $H(a_{0};a_{1},a_{2},\ldots,a_{d})\subseteq R$? What if we additionally assume that $a_{1},a_{2},\ldots,a_{d}$ are distinct?
+Question 1.1 has been studied extensively. For example, we refer to the following (listed in chronological order): Pomerance–Sárközy–Stewart [39], Erdős–Sárközy–Stewart [19], Hegyvári–Sárközy [29], Hegyvári [28], Gyarmati–Sárközy–Stewart [26], and Dietmann–Elshotlz [13, 14].
+In this paper, we develop new frameworks to study Question 1.1. As applications, we focus on the case that $R=S\cap[N]$, where $S$ is a given infinite arithmetic set of special interest, and we would like to predict how $d$ grows asymptotically with $N$ 11 1 Alternatively, we may assume $R$ is an infinite subset of positive integer and impose the assumptions that $a_{1},\ldots,a_{d}\in[N]$ (sometimes we also assume that $a_{0}\in[N]$).. Moreover, for some $S$, the upper bound on the dimension produced from our new frameworks matches (in magnitude) with the lower bound from the arithmetic progression construction, and is thus sharp (up to the implied constant). Arithmetic progressions are special Hilbert cubes and thus studying the longest possible length of an arithmetic progression contained in $R$ yields lower bounds for Question 1.1. More precisely, if $q,\ell$ are positive integers such that $\{a_{0}+q,a_{0}+2q,\ldots,a_{0}+\ell q\}$ is an arithmetic progression contained in $R$, then the multiset $A$ consisting of the element $q$ with multiplicity $\ell$ satisfies that $a_{0}+\Sigma^{*}(A)=\{a_{0}+q,a_{0}+2q,\ldots,a_{0}+\ell q\}\subseteq R$, and the set $A^{\prime}=\{q,2q,\ldots,\lfloor\sqrt{2\ell}\rfloor q\}$ satisfies that $a_{0}+\Sigma^{*}(A^{\prime})=\{a_{0}+q,a_{0}+2q,\ldots,a_{0}+\ell q\}\subseteq R$. This justifies the term arithmetic progression construction.
+In the next two subsections, we motivate and describe our new frameworks. We then discuss applications of these frameworks to Hilbert cubes contained in specific arithmetic sets of interest in Section 2. In particular, improving substantially on several previous results, we study the cases where $S$ is given by each of the following sets: perfect powers, powerful numbers, primes, smooth numbers, and squarefree numbers. Our proofs combine various ideas from arithmetic combinatorics, Diophantine equations, and sieve methods.
+1.1. The first framework
+Let $S$ be a fixed infinite set. Our goal is to bound the dimension of Hilbert cubes contained in $S\cap[N]$. Our first framework utilizes the information of arithmetic progressions (measured by $G(N)$, the longest length of an arithmetic progression in $S\cap[N]$) and sumsets contained in a set $S$. This can be measured by the function $F_{2}(N)$: consider all the sumsets $A+B\subseteq S$ with $A,B\subseteq[N]$ and $|A|\leq|B|$, we define $F_{2}(N)$ to be the maximum size of such $A$. By writing a Hilbert cube contained in $S\cap[N]$ as a sumset, it follows that its dimension is at most $2F_{2}(N)+1$. More generally, for $k$-fold sumsets, we define a similar function $F_{k}(N)$ (see the precise definition in the theorem below) and it is easy to see that the dimension of a Hilbert cube contained in $S\cap[N]$ is at most $kF_{k}(N)+k-1$.
+These two functions $G(N)$ and $F_{2}(N)$ each apply to two opposite extremes for Hilbert cubes contained in $S\cap[N]$, where on one extreme such a Hilbert cube can be a long arithmetic progression (making $G(N)$ large), and on the other extreme it could be a set of distinct subset sums $\Sigma^{*}(A)$ (making $F_{2}(N)$ large). As discussed above, the maximal dimension of a Hilbert cube in $S\cap[N]$ lies in the interval $[G(N),2F_{2}(N)+1]$. While it is not obvious how $G(N)$ can be leveraged to give an upper bound on the maximal dimension, our theorem demonstrates that the dimension can be “essentially bounded” by $G(N)$.   Theorem 1.2.
+Let $S\subset\mathbb{N}$ and $k\geq 2$ be a positive integer. For each $N\in\mathbb{N}$, define the following:
+(1)
+$F_{k}(N)$ is the smallest integer at least $2$ such that whenever $B_{1},B_{2},\ldots,B_{k}$ are subsets of $[N]$ such that $\sum_{i\in I}B_{i}\subseteq S$ for all nonempty subsets $I$ of $[k]$, we have
+$\min_{1\leq i\leq k}|B_{i}|\leq F_{k}(N).$
+(2)
+$G(N)$ is the longest possible length of an arithmetic progression contained in $S\cap[N]$.
+If $a_{0}$ is a nonnegative integer, and $A\subseteq\mathbb{N}$ is a multiset such that $a_{0}+\Sigma^{*}(A)\subseteq S\cap[N]$, then
+(a)
+$|A|\ll kG(N)\log F_{k}(N)$, where the implied constant is absolute.
+(b)
+Assume that $F_{k}(N)\to\infty$ as $N\to\infty$. For any $\varepsilon>0$, we have
+$|A|\ll_{k,\varepsilon}\max\{F_{k}(N)^{\varepsilon},G(N)\}.$
+(c)
+Assume that $F_{k}(N)\to\infty$ as $N\to\infty$, and additionally that $A$ is a set. Then for any $\varepsilon>0,$ there exists some $\delta=\delta(k,\varepsilon)\in(0,1)$ such that
+$|A|\ll_{k,\varepsilon}\max\{F_{k}(N)^{\varepsilon},G(N)^{1-\delta}\}.$
+We refer to Theorem 3.1 for a more general version of Theorem 1.2. This approach is especially powerful when applied to sets $S$ that exhibit no rich additive structure. Indeed, for most of our applications in this paper, $S$ is a multiplicatively defined set; therefore, one generally expects $S$ to lack a rich additive structure due to the sum-product phenomenon. For these sets $S$, we expect that additive patterns in $S$ are essentially “controlled” by arithmetic progressions in $S$, and the maximal dimension of a Hilbert cube contained in $S\cap[N]$ should have the same magnitude as $G(N)$.   Remark 1.3.
+We compare the above bounds and discuss the sharpness of part (b).
+(1)
+Some special cases of Theorem 1.2(a) have appeared implicitly in Dietmann and Elsholtz [14]. In particular, Theorem 1.2(a) strengthens their result [14, Theorem 1.3], where they showed that $|A|\ll G(N)\log N$ under the same condition.
+(2)
+If there is a fixed $\varepsilon>0$ such that $F_{k}(N)^{\varepsilon}\ll G(N)$, equivalently, $\log F_{k}(N)/\log G(N)$ is bounded above, then Theorem 1.2(b) implies that $|A|\ll G(N)$. This bound is sharp up to the implied constant, as demonstrated by taking $S$ to be an infinite arithmetic progression. Beyond this trivial case, we will see in Theorem 2.13 that Theorem 1.2(b) is nontrivially sharp for sets of certain smooth numbers. We also show in Remark 3.2 that it is sharp for a random set almost surely.
+(3)
+It would be desirable to improve the bound $G(N)^{1-\delta}$ in Theorem 1.2(c) to $\sqrt{G(N)}$ in view of the lower bound from the arithmetic progression construction. Nevertheless, Theorem 1.2(c) provides a nontrivial power saving on the bound $G(N)$ compared to the multiset setting.
+(4)
+For most sets $S$ (including perfect powers, powerful numbers, primes, smooth numbers, and squarefree numbers) we consider in this paper, since they possess a strong multiplicative property but no obvious additive structure, we expect that $F_{k}$ and $G$ in Theorem 1.2 satisfy that $F_{k}(N)=G(N)^{O(1)}$ and $G(N)=(\log N)^{O(1)}$, so that Theorem 1.2(b) would be stronger compared to Theorem 1.2(a) and might lead to a sharp bound.
+1.2. The second framework
+Our first framework is powerful, however, for many arithmetic sets $S$, the current known techniques are not sufficient to provide a reasonably good bound on $F_{k}(N)$ (in fact, typically the best known bound on $F_{k}(N)$ is of the form $N^{O(1)}$, for a fixed $k$). This barrier motivates us to develop our second framework, which employs an approach that avoids $F_{k}(N)$.
+Many arithmetic sets $S$ are characterized by their $q$-divisibility for various primes or prime powers $q.$ This naturally motivates the use of sieve methods to study Hilbert cubes in $S\cap[N].$ Our second framework is devoted to combining the larger sieve with tools from the theory of zero-sum-free and incomplete sequences in finite abelian groups. Although we formulate the core results in terms of subset sums, we will generalize their application to the setting of Hilbert cubes. We also note that, as shown in subsequent sections, several results derived from this framework are optimal.
+Below, we present several theorems that play the role of Theorem 1.2 in this new framework, providing upper bounds on $|A|$ using an auxiliary set $B$ associated to $\Sigma^{*}(A)$. This idea was inspired by Erdős, Sárközy, and Stewart [19]. Our following theorem has the same setting as their paper.   Theorem 1.4.
+There exists an absolute constant $c>0$, such that if $A\subseteq[N]$ is a set and $B$ is a subset of $[1,c|A|^{2}]$ consisting of pairwise coprime integers none of which divides a member of $\Sigma^{*}(A)$, then
+$|A|\sum_{b\in B}\frac{\log b}{b}\ll\log N.$
+This provides a uniform treatment of [19, Theorem 1 and 2] in their paper. In particular, it implies [19, Theorem 1] as an immediate corollary: Under the same assumption as in Theorem 1.4,
+(1)  $\sum_{b\in B}\frac{\log b}{\sqrt{b}}\ll\log N.$
+Indeed, inequality (1) follows from Theorem 1.4 since $b^{1/2}\ll|A|$ for all $b\in B$. It also refines [19, Theorem 2], where they showed a weaker bound $|A|\sum_{b\in B}1/b\ll\log N$ under the stronger assumption that $B\subseteq[1,C|A|^{2}/\log|A|]$ (where $C$ is an absolute constant).
+We remark that Theorem 1.4 is optimal up to the constant $c$ by considering the following example. If $C$ is a sufficiently large constant, $A=[\lfloor\log N\rfloor]$, and $B$ is the set of primes in $[2(\log N)^{2},C(\log N)^{2}]\subseteq[1,C|A|^{2}]$, then none of the elements in $B$ divides a member of $\Sigma^{*}(A)$, and we have
+$|A|\sum_{b\in B}\frac{\log b}{b}\geq\frac{\log C\cdot\log N}{2}$
+for all sufficiently large $N$.
+We also provide the following strengthening of Theorem 1.4 when $B$ consists of prime powers that are pairwise coprime.   Theorem 1.5.
+For any $\varepsilon>0,$ there exists a constant $c=c(\varepsilon)>0$, such that if $A\subseteq[N]$ is a set and $B$ is a subset of $[1,c|A|^{2}]$ consisting of pairwise coprime prime powers, such that for each $b\in B$, the members of $\Sigma^{*}(A)$ do not run over all residue classes modulo $b$, then
+$|A|\sum_{b\in B^{\prime}}\frac{\log b}{b}\ll_{\varepsilon}\log N$
+provided that $B^{\prime}=B\setminus[1,X]$, where $X$ is the smallest integer such that $\sum_{b\in B,b\leq X}\Lambda(b)>(1+\varepsilon)\log N$.
+For our applications to Hilbert cubes, Theorem 1.5 is more flexible compared to Theorem 1.4. One key ingredient of our proofs are new results about zero-sum-free sequences (Theorem 5.3) and incomplete sequences (Theorem 5.5) in finite abelian groups, which are of independent interest. We also prove a multiset version of Theorem 1.5.   Theorem 1.6.
+Let $\varepsilon>0$. Let $A\subseteq[N]$ be a multiset and $B$ be a set consisting of pairwise coprime prime powers, such that for each $b\in B$, the members of $\Sigma^{*}(A)$ do not run over all residue classes modulo $b$. If $\sum_{b\in B}\Lambda(b)>(1+\varepsilon)\log N$, then $|A|\leq(1+\varepsilon^{-1})\max_{b\in B}b$.
+1.3. Applications of new frameworks
+In the next section, we discuss some applications of new frameworks to Hilbert cubes in arithmetic sets in detail. We improve several results in the literature, and some of our new results are almost sharp. In particular, we employ our first framework to study Hilbert cubes in perfect powers, our second framework to Hilbert cubes in powerful numbers, and a mixture of the two frameworks to Hilbert cubes in smooth numbers. We also discuss some quick applications of our second framework to Hilbert cubes in primes and squarefree numbers.
+Notation. We follow standard notation in arithmetic combinatorics and analytic number theory. In this paper, $p$ always denotes a prime, and $\sum_{p}$ and $\prod_{p}$ represent sums and products over all primes; $N$ always denotes a positive integer and $[N]$ denotes the set $\{1,2,\ldots,N\}$. Given two sets $A,B\subseteq\mathbb{Z}$, we write $A+B=\{a+b:a\in A,b\in B\}$ and $AB=\{ab:a\in A,b\in B\}$. We use the Vinogradov notation $\ll$; we write $X\ll Y$ or $Y\gg X$ if there is an absolute constant $C>0$ so that $|X|\leq CY$. For a positive integer $q$, we use $\mathbb{Z}_{q}$ to denote the cyclic group $\mathbb{Z}/q\mathbb{Z}$. We use $\Lambda$ to denote the von Mangoldt function.
+Organization of the paper. In Section 2, we discuss applications of our new frameworks to Hilbert cubes in various arithmetic sets of interest. In Section 3, we prove Theorem 1.2, our first framework. In Section 4, we discuss Hilbert cubes in powerful numbers. In Section 5, we prove the results within our second framework. In Section 6, we study Hilbert cubes in perfect powers. Finally, in Section 7, we consider Hilbert cubes in smooth numbers.
+2. Applications of new frameworks to Hilbert cubes in arithmetic sets
+2.1. Hilbert cubes in powerful numbers
+A positive integer $n$ is powerful if $p^{2}\mid n$ for each prime $p$ dividing $n$. Gyarmati, Sárközy, and Stewart [26] initiated the study of a set $A\subseteq[N]$ such that $\Sigma^{*}(A)$ is contained in the set of powerful numbers. They showed that for maximal such $A$,
+(2)  $(\log N)^{1/2}\ll|A|\ll\frac{(\log N)^{3}}{(\log\log N)^{1/2}}.$
+Dietmann and Elshotlz [14] studied the same question for Hilbert cubes. They showed that if $a_{0}$ is a non-negative integer and $a_{1},a_{2},\ldots,a_{d}$ are positive integers such that $H(a_{0};a_{1},a_{2},\ldots,a_{d})$ is contained in the intersection of the set of powerful numbers and $[N]$, then $d\ll(\log N)^{2}$, improving the upper bound in inequality (2). We further improve their results in the following more general setting, where we enlarge the set of powerful numbers to $W_{\mathcal{P}}$ defined below.   Theorem 2.1.
+Suppose $\mathcal{P}$ is a subset of primes, $a_{0}$ is a non-negative integer and $a_{1},a_{2},\ldots,a_{d}\in[N]$ are positive integers such that $H(a_{0};a_{1},a_{2},\ldots,a_{d})$ is contained in the set $W_{\mathcal{P}},$ where
+$W_{\mathcal{P}}=\{n\in\mathbb{N}:p\mid n\Rightarrow p^{2}\mid n\ \text{for any }p\in\mathcal{P}\}.$
+(a)
+If there exist some constants $C,C^{\prime}>1$ such that
+(3)  $\sum_{\begin{subarray}{c}p\leq C\log N\\
+p\in\mathcal{P}\end{subarray}}\log p\geq C^{\prime}\log N,$
+then $d\ll\frac{C(C^{\prime}+1)}{C^{\prime}-1}\log N$, where the implied constant is absolute.
+(b)
+If the $a_{i}$’s are distinct, and there exist some constants $C,C^{\prime}>0$ such that
+(4)  $\sum_{\begin{subarray}{c}p\leq C\log N\\
+p\in\mathcal{P}\end{subarray}}\log p>2\log N\quad\text{and}\quad\sum_{\begin{subarray}{c}C\log N<p\leq(\log N)^{1.5}\\
+p\in\mathcal{P}\end{subarray}}\frac{\log p}{p}\geq C^{\prime}\log\log N,$
+then $d\ll\frac{\log N}{C^{\prime}\log\log N}$, where the implied constant is absolute.
+By the prime number theorem, taking $\mathcal{P}$ to be the set of all primes immediately yields the following corollary for powerful numbers.   Corollary 2.2.
+Suppose $a_{0}$ is a non-negative integer and $a_{1},a_{2},\ldots,a_{d}\in[N]$ are positive integers such that $H(a_{0};a_{1},a_{2},\ldots,a_{d})$ is contained in the set of powerful numbers, then $d\ll\log N$. If $a_{1},\ldots,a_{d}$ are distinct, then $d\ll\frac{\log N}{\log\log N}$.
+Theorem 2.1(a) is sharp (up to the implied constant) because we have the following simple matching lower bound construction. Let $d$ be a positive integer and $a_{0}=a_{1}=a_{2}=\ldots=a_{d}=\prod_{p\leq d+1}p^{2}$. Then the Hilbert cube
+$H(a_{0};a_{1},a_{2},\ldots,a_{d})=\left\{j\prod_{p\leq d+1}p^{2}:1\leq j\leq d+1\right\}$
+is contained in the set of powerful numbers. By the prime number theorem, we can choose $d\gg\log N$ so that $\prod_{p\leq d+1}p^{2}\leq N$.
+We also note that the condition $C,C^{\prime}>1$ in Theorem 2.1(a) is necessary. Indeed, if $\varepsilon>0$ and $\mathcal{P}=\{p:p\leq(1-\varepsilon)\log N\}$ with $N$ sufficiently large, then Hilbert cubes contained in $W_{\mathcal{P}}$ do not have bounded dimension. For example, for each $m\in\mathbb{N}$, $W_{\mathcal{P}}$ contains the Hilbert cube $1+\Sigma^{*}(A)$, where $A$ is the multiset consisting of the element $a$ with multiplicity $m$, where
+$a=\prod_{p\leq(1-\varepsilon)\log N}p.$
+The proof of Theorem 2.1 is based on similar considerations of local versions (that is, modulo $p^{2}$) from our second framework, but our second framework does not apply directly. In fact, our second framework is inspired by the proof of Theorem 2.1.
+2.2. Hilbert cubes in perfect powers
+In this section, we use our first framework to study Hilbert cubes in perfect powers. For convenience, we use $\operatorname{PP}$ to denote the set of perfect powers.
+To apply the first framework, a key step is to bound the length of an arithmetic progression consisting of perfect powers. Euler [35, p.21] showed that there is no 4-term arithmetic progression consisting of squares, and Darmon and Merel [11] showed that there is no 3-term arithmetic progression consisting of $k$-th powers if $k\geq 3$. Arithmetic progressions consisting of perfect powers have also been studied [14, 26, 27]. The best-known result, proved by Dietmann and Elshotlz [14], is summarized in the following lemma.   Lemma 2.3.
+(a)
+([14, Lemma 4.8]) The maximum length of a homogeneous arithmetic progression contained in $\operatorname{PP}\cap[N]$ is $\asymp\frac{\log\log N}{\log\log\log N}$.
+(b)
+([14, Section 3]) If $a,q$ are positive integers such that the arithmetic progression $\{a+qj:0\leq j\leq\ell-1\}$ is contained in $\operatorname{PP}\cap[N]$, then $\ell\ll\log N$.
+Inhomogeneous arithmetic progressions consisting of perfect powers are much harder to study. In particular, Lemma 2.3(b) is believed to be far from sharp. Hajdu [27] showed that, under the ABC conjecture, the bound in (b) of the above lemma can be bounded in terms of $\gcd(a,q)$; in fact, his proof led to a bound of tower type in $\gcd(a,q)$. The following theorem significantly improves his result; moreover, it is sharp by Lemma 2.3(a).   Theorem 2.4.
+Assume the ABC conjecture. If $a,q,\ell$ are positive integers such that the arithmetic progression $\{a+jq:0\leq j\leq\ell-1\}$ is contained in $\operatorname{PP}$, then
+$\ell\ll\frac{\log\log a}{\log\log\log a},$
+where the implied constant is absolute.
+A key ingredient of our proof of Theorem 2.4 is to study the number of $k$-th powers (for a fixed $k$) contained in an arithmetic progression, which is of independent interest. For each $k\geq 2$, $N,q\geq 1$ and $a\in\mathbb{Z}$, let $Q_{k}(N;q,a)$ denote the number of $k$-th powers in the arithmetic progression $a+q,a+2q,\ldots,a+Nq$. Let $Q_{k}(N)$ be the maximum number of $k$-th powers which can appear in an arithmetic progression of length $N$, that is, $Q_{k}(N)=\max_{q\geq 1,a\geq 0}Q_{k}(N;q,a)$. By taking $a=0$ and $q=1$, it follows that $Q_{k}(N)\gg N^{1/k}$. It is widely believed that $Q_{k}(N)\ll N^{1/k+o(1)}$ for each fixed $k\geq 2$, however this conjecture is widely open. Bombieri, Granville, and Pintz [4] showed that $Q_{2}(N)\ll N^{2/3}(\log N)^{O(1)}$, and Bombieri and Zannier [5] further improved their result to $Q_{2}(N)\ll N^{3/5}(\log N)^{O(1)}$. In [4], the authors remarked that they expected that their proof techniques could be adapted to show that $Q_{3}(N)\ll N^{3/5+o(1)}$ and $Q_{k}(N)\ll N^{1/2+o(1)}$ for each fixed $k\geq 4$; however, they also mentioned that there might be “further complications” in adapting their approach to $Q_{k}(N)$ with $k\geq 3$. Recently, Shkredov and Solymosi [45] showed that under the uniformity conjecture, $Q_{3}(N)\ll N^{2/3}\exp(-O((\log N)^{\alpha}))$ for each fixed $\alpha<\frac{1}{11}$, and $Q_{k}(N)\ll N^{1/2}\exp(-O((\log N)^{1/3}))$ for each fixed $k\geq 4$.
+While we are not able to improve the above results from the literature, our next theorem gives an almost sharp upper bound on $Q_{k}(N)$ for $k\geq 4$, conditional on the ABC conjecture.   Theorem 2.5.
+Assume the ABC conjecture. Then there is an absolute constant $C$, such that
+$Q_{k}(N)\leq N^{1/k}\exp\bigg(Ck\frac{\log N}{\log\log N}\bigg)$
+holds for all $k\geq 4$ and $N\geq 1$.    Remark 2.6.
+[9, Section 9] contains some discussions related to the connection of the ABC conjecture and bounds on $Q_{2}(N)$. It would be interesting to see if Theorem 2.5 holds for $k\in\{2,3\}$.
+For Hilbert cubes contained in perfect powers, the best known results are due to Dietmann and Elsholtz. They showed in [14, Corollary 1.6] that if $H(a_{0};a_{1},a_{2},\ldots,a_{d})\subset[N]\cap\operatorname{PP}$, then $d\ll(\log N)^{2}$. Since perfect powers are powerful, Corollary 2.2 already implies a stronger bound $d\ll\log N$. They also showed a much stronger bound for subset sums in perfect powers in [14, Theorem 1.7]: if $H(0;a_{1},a_{2},\ldots,a_{d})\subset[N]\cap\operatorname{PP}$, then $d\ll\frac{(\log\log N)^{4}}{(\log\log\log N)^{2}}$.
+Our next result can be viewed as an extension of [14, Theorem 1.7]. We show that if $a_{0}$ has a ”small” prime factor and $a_{1},a_{2},\ldots,a_{d}$ are distinct, then we can get a power saving from the $(\log N)^{1-o(1)}$ bound in Corollary 2.2.   Theorem 2.7.
+Let $c>0$. Let $a_{0}$ be a positive integer that has a prime factor $\leq(\log N)^{1-c}$, and $a_{1},a_{2},\ldots,a_{d}\in[N]$ be distinct, such that $H(a_{0};a_{1},a_{2},\ldots,a_{d})\subset\operatorname{PP}$. Then $d\ll_{c}(\log N)^{1-c^{\prime}}$, where $c^{\prime}>0$ only depends on $c$.
+We also provide several conditional improvements on [14, Theorem 1.7] and Theorem 2.7.   Theorem 2.8.
+Assume the ABC conjecture.
+(a)
+If $a_{0}$ is a nonnegative integer with a prime factor $p$, and $a_{1},a_{2},\ldots,a_{d}\in[N]$ such that $H(a_{0};a_{1},a_{2},\ldots,a_{d})\subset[N]\cap\operatorname{PP}$, then
+$d\ll p+\frac{(\log\log N)^{2}}{\log\log\log N}.$
+In particular, if $H(0;a_{1},a_{2},\ldots,a_{d})\subset[N]\cap\operatorname{PP}$, then
+$d\ll\frac{(\log\log N)^{2}}{\log\log\log N}.$
+(b)
+If $H(a_{0};a_{1},a_{2},\ldots,a_{d})\subset[N]\cap\operatorname{PP}$, then
+$d\ll\frac{(\log\log N)^{3}}{\log\log\log N}.$
+Furthermore, assuming Conjecture 6.3, we have the stronger bound
+$d\ll\frac{(\log\log N)^{2}}{\log\log\log N}.$
+Conjecture 6.3, mentioned in the above theorem, states that if $k$ is sufficiently large, then the set of $k$-th powers forms a Sidon set. It is a special case of the Lander–Parkin–Selfridge conjecture [33] on sums of perfect powers (see Conjecture 6.2).
+2.3. Hilbert cubes in smooth numbers
+To improve the bound in Corollary 2.2 in the setting of sets, we examine our lower bound construction more closely. For any $A_{0}\subseteq[\sqrt{N}]$ with $\Sigma^{*}(A_{0})$ being $0.1\log N$-smooth, if we define
+$A=\bigg(\prod_{p\leq 0.1\log N}p^{2}\bigg)\cdot A_{0},$
+then $A\subseteq[N]$ and $\Sigma(A)$ is contained in the set of powerful numbers. The lower bound in (2) is obtained by taking $A_{0}=[0.1\sqrt{\log N}]$. A larger $A_{0}$ would immediately lead to an improvement on the lower bound. This raises the natural question: What is the maximum size of $A\subseteq[\sqrt{N}]$ such that $\Sigma^{*}(A)$ is contained in $0.1\log N$-smooth numbers? More generally, given some function $y:\mathbb{N}\rightarrow\mathbb{N}$, what is the maximum size of $A\subseteq[N]$ so that $a_{0}+\Sigma^{*}(A)$ is contained in $y(N)$-smooth numbers for some nonnegative integer $a_{0}$? When the function $y$ is bounded, Hegyvári and Sárközy [29, Theorem 4] showed that the size of $A$ must be absolutely bounded, although they did not provide a quantitative bound. Here we focus on the case that $y$ is an increasing function in $N$.
+For any finite $A\subseteq\mathbb{N},$ define $P(A)$ to be the greatest prime factor of $\prod_{a\in A}a.$ Erdős, Sárközy, and Stewart [19] made two conjectures about $P(\Sigma^{*}(A)),$ which we state here.   Conjecture 2.9.
+For $A\subseteq\mathbb{N},$ $\lim_{|A|\rightarrow\infty}\frac{P(\Sigma^{*}(A))}{|A|}=\infty.$    Conjecture 2.10.
+There is an absolute constant $c>0$ such that $P(\Sigma^{*}(A))>c|A|^{2}.$
+In our setting, these two conjectures correspond to $|A|=o(y(N))$ and $|A|\ll y(N)^{1/2}$, which we are able to partially justify under some assumption on the growth of $y(N)$. More precisely, when $y(N)$ is large, our second framework applies and gives the following two corollaries.   Corollary 2.11.
+Suppose $y(N)\geq(\log N)^{2}.$ If $a_{0}$ is a nonnegative integer and $A\subseteq[N]$ is a set such that $a_{0}+\Sigma^{*}(A)$ is contained in the set of $y(N)$-smooth numbers, then
+(5)  $|A|\ll y(N)^{1/2}.$
+Under the same setting, if $A\subseteq[N]$ is a multiset, then
+(6)  $|A|\ll y(N).$      Corollary 2.12.
+Suppose $\log N\leq y(N)\leq(\log N)^{2-\varepsilon}$ for some fixed $\varepsilon>0.$ If $a_{0}$ is a nonnegative integer and $A\subseteq[N]$ is a set such that $a_{0}+\Sigma^{*}(A)$ is contained in the set of $y(N)$-smooth numbers, then
+$|A|\ll_{\varepsilon}\frac{\log N}{\log\log N}.$
+Under the same setting, if $A\subseteq[N]$ is a multiset, then
+(7)  $|A|\ll y(N).$
+We remark that estimate (5) in Corollary 2.11 is certainly optimal up to the implied constant, and was essentially established in [19, Corollary 1]. For smaller $y(N)$, namely, $y(N)=(\log N)^{\alpha}$ with $\alpha\in(0,1]$, we have the following refinement of Corollary 2.12 based on our first framework.   Theorem 2.13.
+Let $\alpha\in(0,1],K>0.$ There exist $\delta=\delta(\alpha)\in(0,1)$ and $C=C(\alpha,K)>0$ such that for any integer $0\leq a_{0}\leq N^{K}$ and any set $A\subseteq[N]$, if $a_{0}+\Sigma^{*}(A)$ is contained in $(\log N)^{\alpha}$-smooth numbers, then
+$|A|\leq C(\log N)^{(1-\delta)\alpha}.$
+Under the same setting, if $A\subseteq[N]$ is a multiset, then
+(8)  $|A|\leq C(\log N)^{\alpha}.$
+We briefly discuss the sharpness of the results above. Our bounds (6), (7), (8) are optimal up to the implied constant, as can be seen from the example where $a_{0}=0$ and $A$ is a multiset consisting of the element $1$ with multiplicity $y(N)$.
+2.4. Other applications: Hilbert cubes in primes, squarefree numbers
+In this section, we present several straightforward applications of our new frameworks, with complete proofs.
+For sets $S$ like primes or squarefree numbers, the question about the largest $A$ with $\Sigma^{*}(A)\subseteq S$ becomes trivial since a simple application of the pigeonhole principle would give $|A|\leq 3$. Hence, it is more meaningful to consider Hilbert cubes in primes and squarefree numbers.
+Hilbert cubes in primes. Additive patterns in primes have been studied extensively, with many conjectures remaining unsolved. We refer the reader to [1, 16, 24, 54] for some recent developments. Hegyvári and Sárközy [29] considered the question of Hilbert cubes contained in the set of primes. Theorems 1.5 and 1.6 readily recover the best-known bound due to Woods [57, Theorem 2] (independently by Elsholtz [15]) when $A$ is a set, and imply a conditionally sharp upper bound on $|A|$ when $A$ is a multiset.   Corollary 2.14.
+If $A\subseteq[N]$ is a multiset such that there is a nonnegative integer $a_{0}$ such that $a_{0}+\Sigma^{*}(A)$ is contained in the set of primes, then $|A|\ll\log N.$ If $A$ is assumed to be a set, then $|A|\ll\frac{\log N}{\log\log N}$.    Proof.
+Let $A$ be a multiset $\{a_{1},a_{2},\ldots,a_{d}\}$. We may assume that $d$ is even without loss of generality. Let $a_{0}^{\prime}=a_{0}+\sum_{j=d/2+1}^{d}a_{j}\geq d/2$ and let $A^{\prime}=\{a_{1},a_{2},\ldots,a_{d/2}\}$. Note that $a_{0}^{\prime}+\Sigma^{*}(A^{\prime})\subset a_{0}+\Sigma^{*}(A)$. If $p<d/2$ is a prime, then the members of $\Sigma^{*}(A^{\prime})$ do not run over all residue classes modulo $p$. Indeed, if $a_{0}^{\prime}+\Sigma^{*}(A^{\prime})$ contains an element $x$ such that $x$ is a multiple of $p$, then $x$ is not a prime since $x\geq d/2>p$.
+We may assume that $d\geq 12\log N$ for otherwise we are done. Let $B=\{p:p\leq 12\log N\}$. We have
+$\sum_{p<d/2}\log p\geq\sum_{p<6\log N}\log p\geq 2\log N.$
+It follows from Theorem 1.6 that
+$d/2=|A^{\prime}|\leq 2\max_{b\in B}b\leq 24\log N,$
+that is, $d\ll\log N$.
+Finally, assume that $a_{1},a_{2},\ldots,a_{d}$ are distinct. Then we have $a_{0}^{\prime}>d^{2}/4$ and a similar argument as above shows that if $p\leq d^{2}/4$ is a prime, then the members of $\Sigma^{*}(A^{\prime})$ do not run over all residue classes modulo $p$. We may assume $d\geq\log N/\log\log N$ for otherwise we are done. Then we can apply Theorem 1.5 with $B=\{p:p<2\log N\}$ to get the desired upper bound on $|A|$. ∎
+For the lower bound construction, Woods [57, Theorem 19] constructed a set $A=\{j\prod_{p\leq d^{2}}p:1\leq j\leq d\}\subseteq[N]$ with $d\gg(\log N)^{1/2}$ such that for any prime $p$, $\Sigma^{*}(A)$ does not cover all residue classes modulo $p$. He then pointed out that assuming the linear case of Schinzel’s Hypothesis H [43], for such a set $A$, we can find a positive integer $a_{0}$ such that $a_{0}+\Sigma^{*}(A)$ is contained in the set of primes. If we allow repetition, then we can instead take $A$ to be the multiset consisting of a single element $\prod_{p\leq d}p$ with multiplicity $d\gg\log N$; again, assuming Schinzel’s Hypothesis H, we can see that there exists some $a_{0}>0$ so that $a_{0}+\Sigma^{*}(A)$ is contained in the set of primes.
+A slight modification of such a construction also works for primes in arithmetic progressions. For example, let $A$ be the multiset consisting of a single element $4\prod_{p\leq d}p$ with multiplicity $d\gg\log N$. Consider linear polynomials
+$f_{j}(x)=4x+1+4j\prod_{p\leq d}p,\qquad 1\leq j\leq d.$
+Assuming Schinzel’s Hypothesis H, there exists some positive integer $n$ such that $f_{j}(n)$’s are simultaneously primes congruent to $1\pmod{4}$. This also provides a conditional lower bound construction for Hilbert cubes in $E=\{a^{2}+b^{2}:a,b\in\mathbb{Z}\}$. As for the upper bound, choosing $\mathcal{P}$ to be the set of primes congruent to $3\pmod{4}$ in Theorem 2.1 immediately implies the following corollary.   Corollary 2.15.
+If $A\subseteq[N]$ is a multiset such that there is a nonnegative integer $a_{0}$ with $a_{0}+\Sigma^{*}(A)\subseteq E$, then $|A|\ll\log N.$ If $A$ is assumed to be a set, then $|A|\ll\frac{\log N}{\log\log N}$.
+As discussed above, in the multiset setting, the upper bound is conditionally sharp.
+Hilbert cubes in squarefree numbers. Sumsets contained in squarefree numbers were studied by Erdős and Sárközy [18], G. Sárközy [42], Konyagin [31], and very recently van Doorn and Tao [55]. In particular, Konyagin [31, Theorem 4] showed that the length of a longest arithmetic progression in the set of squarefree numbers up to $N$ is of the order $(\log N)^{2}$. As for Hilbert cubes, Bergelson and Ruzsa [2] used ergodic theory to show that the set of squarefree numbers contains an infinite Hilbert cube (they proved a stronger result about $\overline{\mathrm{IP}}$ set in translations of squarefree numbers). This motivates us to study Hilbert cubes contained in finite truncations of the set of squarefree numbers. In fact, Theorem 1.6 implies the following corollary.   Corollary 2.16.
+If $A\subseteq[N]$ is a multiset and there exists a nonnegative integer $a_{0}$ such that $a_{0}+\Sigma^{*}(A)$ is contained in the set of squarefree numbers, then $|A|\ll(\log N)^{2}.$    Proof.
+Let $B=\{p^{2}:p\leq 6\log N\}$. Since $a_{0}+\Sigma^{*}(A)$ is contained in the set of squarefree numbers, for any $b\in B,$ the members of $\Sigma^{*}(A)$ do not run over all residue classes modulo $b.$ Notice that
+$\sum_{b\in B}\Lambda(b)=\sum_{p\leq 6\log N}\log p>2\log N,$
+thus it follows from Theorem 1.6 that
+$|A|\leq 2\max_{b\in B}b\leq 72(\log N)^{2}.\qed$
+The bound above is sharp up to the implied constant. One may wonder what bound we can get for a set $A\subseteq[N]$. Unfortunately, our Theorem 1.5 only produces a bound of the same shape $O((\log N)^{2})$ with a better implied constant.
+3. The first framework: arithmetic progressions and sumsets
+In this section, we prove the following strengthening of Theorem 1.2 concerning Hilbert cubes of the form $a_{0}+\Sigma^{*}(A)$ with $a_{0}$ fixed. Note that in the following, the functions $f$ and $g$ depend on $a_{0}$. Indeed, for certain $a_{0}$, one can take advantage of the arithmetic property of $a_{0}$ to obtain stronger bounds on $f$ and $g$; we refer to the discussion on Hilbert cubes in perfect powers in Section 6.   Theorem 3.1.
+Let $S$ be a subset of positive integers, $k\geq 2$ be a positive integer, and $a_{0}$ be a nonnegative integer. Let $f,g$ be functions defined on $\mathbb{N}$ such that $f(N)\geq 2$ and the following two conditions are satisfied for all $N\in\mathbb{N}$:
+(1)
+For any sets $B_{1},B_{2},\ldots,B_{k}\subseteq[N]$ satisfying $a_{0}+\sum_{i\in I}B_{i}\subseteq S$ for all nonempty subsets $I$ of $[k]$, we have
+$\min_{1\leq i\leq k}|B_{i}|\leq f(N).$
+(2)
+$S\cap[a_{0},a_{0}+N]$ contains no arithmetic progression of length $g(N)$.
+Then we have the following:
+(a)
+If $A\subseteq\mathbb{N}$ is a multiset with $a_{0}+\Sigma^{*}(A)\subseteq S\cap[a_{0},a_{0}+N]$, then we have
+(9)  $|A|\ll kg(N)\log f(N),$
+where the implied constant is absolute.
+(b)
+Assume that $f(N)\to\infty$ as $N\to\infty$. For any $\varepsilon>0,$ if $A\subseteq\mathbb{N}$ is a multiset with $a_{0}+\Sigma^{*}(A)\subseteq S\cap[a_{0},a_{0}+N],$ then
+(10)  $|A|\ll_{k,\varepsilon}\max\{f(N)^{\varepsilon},g(N)\}.$
+(c)
+Assume that $f(N)\to\infty$ as $N\to\infty$. For any $\varepsilon>0,$ if $A\subseteq\mathbb{N}$ is a set with $a_{0}+\Sigma^{*}(A)\subseteq S\cap[a_{0},a_{0}+N],$ we have
+(11)  $|A|\ll_{k,\varepsilon}\max\{f(N)^{\varepsilon},g(N)^{1-\delta}\},$
+where we can take
+$\delta=\frac{1}{(\lfloor 2(3k/\varepsilon-1)\rfloor+1)!}.$
+Next, we briefly explain why part (b) is sharp for a random set almost surely.   Remark 3.2.
+Let $S$ be a random set formed by picking each positive integer independently with probability $1/2$. Next, we show that almost surely, $F_{2}(N)\leq G(N)^{4}$ whenever $N>N_{0}(S)$. It then follows from Theorem 1.2(b) that almost surely, all Hilbert cubes in $S\cap[N]$ have dimension bounded above by $CG(N)$ for some absolute constant $C$, thereby confirming that Theorem 1.2(b) is sharp up to the implied constant almost surely in this setting.
+By the Borel-Cantelli Lemma, to show the required estimate, it suffices to prove that
+(12)  $\sum_{N=1}^{\infty}\mathbf{P}(F_{2}(N)>(\log N)^{3})<\infty\quad\text{and}\quad\sum_{N=1}^{\infty}\mathbf{P}(G(N)<c\log N)<\infty$
+for some sufficiently small absolute constant $c>0$. To prove the estimate related to $F_{2}$, we use a result of Mrazović on the expansion property of random Cayley sum graphs over finite groups. From [36, Section 3], by viewing $S\cap[N]$ as a subset of $\mathbb{Z}_{N}$, when $N$ is sufficiently large, we have
+$\mathbf{P}(F_{2}(N)>(\log N)^{3})\ll N^{2}e^{-10\log N}=N^{-8}.$
+The estimate related to $G$ in inequality (12) is implicit in a paper of Erdős and Rényi [20], and here we provide a short proof. If $G(N)<c\log N,$ then each subinterval of length $c\log N$ cannot be contained in $S$. Therefore by dividing $[N]$ into disjoint subintervals of length $c\log N$ and independence property, we have
+$\mathbf{P}(G(N)<c\log N)\leq\left(1-\bigg(\frac{1}{2}\bigg)^{c\log N}\right)^{\lfloor N/c\log N\rfloor}\ll\exp\bigg(-\frac{N^{1-c\log 2}}{c\log N}\bigg)\leq N^{-2}$
+when $c=1/2$ and $N$ is large. This finishes the proof of the estimate (12), as required.
+3.1. Proof of Theorem 3.1(a)
+We begin with a proof of Theorem 3.1(a). We need the following cube lemma by Dietmann and Elshotlz [14, Lemma 1.4]; see also Schoen [44, Section 2.2].   Lemma 3.3 (Dietmann and Elshotlz).
+Let $t\geq 3$ be a positive integer, and let $S$ be a set of integers without an arithmetic progression of length $r$. Moreover, let $a_{0}$ be an integer and $a_{1},\ldots,a_{d}$ be non-zero integers. If $H=H(a_{0};a_{1},a_{2},\ldots,a_{d})\subseteq S$, then
+$|H|\geq 2(r/(r-1))^{d-1}-1.$
+Now we are ready to prove Theorem 3.1(a).   Proof of Theorem 3.1(a).
+Let $A=\{a_{1},a_{2},\ldots,a_{d}\}\subset\mathbb{N}$ be a multiset with $a_{0}+\Sigma^{*}(A)\subseteq S\cap[a_{0},a_{0}+N]$. We may assume that $d\geq 2k$, for otherwise we are done. For each $1\leq i\leq k$, set
+$B_{i}=\Sigma^{*}(\{a_{j}:(i-1)\lfloor d/k\rfloor+1\leq j\leq i\lfloor d/k\rfloor\})\subseteq[N].$
+Then condition (1) implies that $\min_{1\leq i\leq k}|B_{i}|\leq f(N)$, say $|B_{1}|\leq f(N)$. Then we have
+$H=H(a_{0};a_{1},a_{2},\ldots,a_{\lfloor d/k\rfloor})\subseteq(S\cap[a_{0},a_{0}+N])\cup\{a_{0}\}.$
+By condition (2), $(S\cap[a_{0},a_{0}+N])\cup\{a_{0}\}$ contains no arithmetic progression of length $g(N)+1$. Thus, Lemma 3.3 implies that
+$2((g(N)+1)/g(N))^{\lfloor d/k\rfloor-1}-1\leq|H|\leq f(N)+1.$
+It follows that $d/(kg(N))\ll\log f(N)$, that is, $d\ll kg(N)\log f(N)$. ∎    Remark 3.4.
+Let $m\geq 2$ and let $S_{m}$ be the set of $m$-th powers. Theorem 3.1(a) quickly implies that if $a_{0}$ is a non-negative integer and $A\subseteq[N]$ is a multiset with $a_{0}+\Sigma^{*}(A)\subseteq S_{m}$, then $|A|\ll_{m}\log\log N$, which recovers [13, Theorem 1] and [14, Theorem 1.1] by Dietmann and Elsholtz. Indeed, We can take $g(N)=4$ as mentioned in Section 2.2; for $k=2$, a standard application of Gallagher’s larger sieve shows that $f(N)\ll_{m}\log N$ (see for example Gyarmati [25, Theorem 9]).
+On the other hand, it is a folklore conjecture that for each $m\geq 2$, the dimension of a Hilbert cube contained in $S_{m}$ is absolutely bounded [7, 47]. For example, the conjecture readily follows from the uniformity conjecture [8].
+3.2. Proof of Theorem 3.1(b) and (c)
+The proofs of Theorem 3.1(b) and (c) are much more involved. The following is an outline of the proof strategy:
+(a)
+Assume that $|A|\geq f(N)^{\varepsilon}$. Deduce that $|\Sigma^{*}(A)|=|A|^{O_{k,\varepsilon}(1)}$ using condition (1).
+(b)
+Use an inverse Littlewood-Offord theorem to show that $A$ is “close to” a generalized arithmetic progression.
+(c)
+Deduce that $\Sigma^{*}(A)$ contains an arithmetic progression of length $|A|^{1/(1-\delta)}$ (when $A$ is a set) or $O(|A|)$ (when $A$ is a multiset). Comparing this with condition (2), we obtain the desired bound in terms of $g(N)$.
+We first recall some basic terminology on generalized arithmetic progressions. For a positive integer $m$, a generalized arithmetic progression over $\mathbb{Z}^{m}$ is of the form
+$P=\bigg\{\sum_{i=1}^{r}n_{i}v_{i}:M_{i}\leq n_{i}\leq N_{i}\text{ for all }1\leq i\leq r\bigg\},$
+where $v_{1},\ldots,v_{r}\in\mathbb{Z}^{m}$, and $M_{1},N_{1},\ldots,N_{r}$ are integers. The rank of $P$ is $r$ and the volume of $P$ is $\operatorname{vol}(P)=\prod_{i=1}^{r}(N_{i}-M_{i}+1)$. Moreover, we say $P$ is proper if $|P|=\operatorname{vol}(P)$, and $P$ is symmetric if $M_{i}=-N_{i}$ for all $1\leq i\leq r$.
+Another important tool in our proof is the Freiman isomorphism, whose definition is stated below.   Definition 3.5.
+Let $s$ be a positive integer, and $A,B$ be subsets of some abelian groups. We say a function $\psi:A\rightarrow B$ is a Freiman $s$-homomorphism if for any $x_{1},\ldots,x_{s},y_{1},\ldots,y_{s}\in A,$ if
+$x_{1}+\cdots+x_{s}=y_{1}+\cdots+y_{s},$
+then
+$\psi(x_{1})+\cdots+\psi(x_{s})=\psi(y_{1})+\cdots+\psi(y_{s}).$
+If $\psi$ is bijective with $\psi^{-1}$ also being a Freiman $s$-homomorphism, then we say $\psi$ is a Freiman $s$-isomorphism.
+As preparation, we need several structural results in additive combinatorics. The first ingredient is an optimal inverse Littlewood-Offord theorem due to Nguyen and Vu [37, Theorem 2.1].   Theorem 3.6 (Nguyen and Vu).
+Let $\eta_{i},i=1,\dots,n$ be iid Bernoulli random variables, taking values $\pm 1$ with probability $\frac{1}{2}$. Given a multiset $V$ of $n$ integers $v_{1},\dots,v_{n}$, define the concentration probability as
+$\rho(V):=\sup_{x}\operatorname{Pr}(v_{1}\eta_{1}+\dots v_{n}\eta_{n}=x).$
+Let $C$ and $1>\varepsilon$ be positive constants. There is a constant $c_{1}=c_{1}(\varepsilon,C)$ such that the following holds: if $\rho(V)\geq n^{-C}$, then there exists a proper symmetric generalized arithmetic progression $Q$ of rank $r=O_{C,\varepsilon}(1)$ which contains all but at most $\varepsilon n$ elements of $V$ (counting multiplicity), where
+$|Q|=O_{C,\varepsilon}(\rho(V)^{-1}n^{-\frac{r}{2}}).$      Corollary 3.7.
+Let $C>0$ be a constant, $A=\{a_{1},\ldots,a_{n}\}$ be a multiset of integers satisfying $|\Sigma(A)|\leq n^{C}.$ Then there is a proper symmetric generalized arithmetic progression $Q$ of rank $r\leq O_{C}(1)$ that contains at least half of the elements in $A$ (counting multiplicity), where
+$|Q|=O_{C}(n^{C-r/2}).$      Proof.
+For each subset $I$ of $[n]$, let $\eta_{i}=1$ if $i\in I$, and $\eta_{i}=-1$ otherwise; observe that
+$\sum_{i\in I}a_{i}=\sum_{i=1}^{n}\frac{\eta_{i}+1}{2}a_{i}=\frac{1}{2}\sum_{i=1}^{n}\eta_{i}a_{i}+\frac{1}{2}\sum_{i=1}^{n}a_{i}.$
+The observation implies that
+$\rho(A)=\sup_{x}\operatorname{Pr}\bigg(\sum_{i\in I}a_{i}=x\bigg),$
+where $I$ is a random subset of $[n]$. Since $|\Sigma(A)|\leq n^{C}$, by pigeonhole principle, it follows that $\rho(A)\geq n^{-C}$. The corollary then follows from Theorem 3.6. ∎
+The second result is due to Szemerédi and Vu [51, Theorem 7.1].   Theorem 3.8 (Szemerédi and Vu).
+For any fixed positive integer $d$, there are positive constants $C$ and $c$ depending on $d$ such that the following holds: if $n,\ell$ are positive integers and a set $A\subseteq[n]$ satisfy $\ell\leq|A|/2$ and $\ell^{d}|A|\geq Cn,$ then
+$\ell^{*}A=\bigg\{\sum_{i=1}^{\ell}a_{i}:a_{1},a_{2},\ldots,a_{\ell}\in A\text{ are distinct}\bigg\}$
+contains a proper generalized arithmetic progression of rank $d^{\prime}$ and volume at least $c\ell^{d^{\prime}}|A|$, for some integer $1\leq d^{\prime}\leq d.$
+As a corollary, we can find a long arithmetic progression in $\Sigma^{*}(A)$ as long as $|A|$ is not too small.   Corollary 3.9.
+For any fixed positive integer $d\geq 2$, there are positive constants $C$ and $c$ depending on $d$ such that the following holds: if $n$ is a positive integer and a set $A\subseteq[n]$ satisfy $|A|^{d}\geq Cn,$ then $\Sigma^{*}(A)$ contains an arithmetic progression of length at least $c|A|^{1+1/(d-1)}.$    Proof.
+Without loss of generality, we may assume that $|A|$ is even. Let $\ell=|A|/2$. Let $C_{d-1}$ and $c_{d-1}$ be the constants from Theorem 3.8 for $d-1$. If $|A|^{d}\geq 2^{d-1}C_{d-1}n$, then $\ell^{d-1}|A|=|A|^{d}/2^{d-1}\geq C_{d-1}n$. Since $\ell^{*}A\subseteq\Sigma^{*}(A)$, Theorem 3.8 implies that $\Sigma^{*}(A)$ contains a proper generalized arithmetic progression of rank $d^{\prime}$ and volume at least $c_{d-1}\ell^{d^{\prime}}|A|$ for some integer $1\leq d^{\prime}\leq d-1.$ It follows that $\Sigma^{*}(A)$ contains an arithmetic progression of length at least
+$(c_{d-1}\ell^{d^{\prime}}|A|)^{1/d^{\prime}}=c_{d-1}^{1/d^{\prime}}\ell|A|^{1/d^{\prime}}\geq\frac{c_{d-1}^{1/d}}{2}|A|^{1+1/(d-1)},$
+as required. ∎
+The next lemma serves as a high-dimensional version of Corollary 3.9.   Lemma 3.10.
+For any fixed positive integers $r\geq 2$ and $d,$ there are positive constants $C$ and $c$ depending on $d$ and $r$ such that the following holds: for any positive integers $M_{1},M_{2},\ldots,M_{d}$ and any set $A\subseteq[M_{1}]\times[M_{2}]\times\cdots\times[M_{d}]$ satisfying $|A|\geq C(M_{1}M_{2}\cdots M_{d})^{(d+1)/r}$, $\Sigma^{*}(A)$ contains an arithmetic progression of length $c|A|^{1+1/(r-1)}.$    Proof.
+The strategy is to construct a Freiman 2-isomorphism from a larger cube to a subset of $\mathbb{Z},$ and then apply Corollary 3.9 to locate a long arithmetic progression.
+Let $L=M_{1}M_{2}\cdots M_{d}.$ We define a sequence $a_{n}$ by taking $a_{1}=1$ and $a_{n}=2L\sum_{i=1}^{n-1}a_{i}M_{i}+1$ for all $2\leq n\leq d.$ Let $B=[M_{1}L]\times[M_{2}L]\times\cdots\times[M_{d}L]$. Now we can construct the map $\psi:B\rightarrow\mathbb{Z}$ as
+$\psi(x_{1},x_{2},\ldots,x_{d})=\sum_{i=1}^{d}a_{i}x_{i}.$
+It is easy to check $\psi(B)$ is a subset of $[4^{d}(M_{1}M_{2}\cdots M_{d})^{d+1}]$ and $\psi:B\to\psi(B)$ is a Freiman 2-isomorphism. Since $A\subseteq[M_{1}]\times[M_{2}]\times\cdots\times[M_{d}],$ we have $|\psi(A)|=|A|.$ It follows from Corollary 3.9 that there exist positive constants $C$ and $c$ such that if $|\psi(A)|\geq C(M_{1}M_{2}\cdots M_{d})^{\frac{d+1}{r}},$ then $\Sigma^{*}(\psi(A))$ contains an arithmetic progression $P$ of length $c|\psi(A)|^{1+1/(r-1)}.$ Notice that $\Sigma^{*}(A)\subseteq[M_{1}L]\times[M_{2}L]\times\cdots\times[M_{d}L]=B,$ thus $\Sigma^{*}(\psi(A))=\psi(\Sigma^{*}(A))$ and $\Sigma^{*}(A)$ contains an arithmetic progression $\psi^{-1}(P)$, which has the same length as $P.$ ∎
+We also need a multiset version of Lemma 3.10. To achieve that, we need the following result of Szemerédi and Vu [51, Corollary 5.2].   Theorem 3.11 (Szemerédi and Vu).
+For any fixed positive integer $d$, there are positive constants $C$ and $c$ depending on $d$ such that the following holds: if $n,\ell$ are positive integers and $A_{1},\ldots,A_{\ell}$ are subsets of $[n]$ of size $m$ such that $\ell^{d}m\geq Cn$, then $A_{1}+\cdots+A_{\ell}$ contains an arithmetic progression of length $c\ell m^{1/d}.$    Corollary 3.12.
+For any fixed positive integer $d$, there are positive constants $C$ and $c$ depending on $d$ such that the following holds: if $A\subseteq[n]$ is a multiset satisfying $|A|^{d}\geq Cn,$ then $\Sigma^{*}(A)$ contains an arithmetic progression of length at least $c|A|.$    Proof.
+Without loss of generality, we may assume that $|A|$ is even. Let $\ell=|A|/2$. If the multiset $A$ contains an element $a$ of multiplicity at least $\ell$, then the arithmetic progression $\{a,2a,\ldots,\ell a\}$ is contained in $\Sigma^{*}(A)$ and we are done. In the other case, we can partition $A$ into $\ell$ sets $A_{1},\ldots,A_{\ell}$ such that each $A_{i}$ consists of exactly $2$ distinct elements. Now the sumset $A_{1}+\cdots+A_{\ell}$ is a subset of $\Sigma^{*}(A)$. Since $2\ell^{d}>(|A|/2)^{d}=2^{-d}|A|^{d},$ by choosing $C$ and $c$ accordingly based on Theorem 3.11, we conclude that $\Sigma^{*}(A)$ contains an arithmetic progression of length $c|A|.$ ∎
+Similar to the proof of Lemma 3.10, we have the following high-dimensional version of Corollary 3.12.   Lemma 3.13.
+For any fixed positive integers $r$ and $d,$ there are positive constants $C$ and $c$ depending on $d$ and $r$ such that the following holds: for any positive integers $M_{1},M_{2},\ldots,M_{d}$ and any multiset $A\subseteq[M_{1}]\times[M_{2}]\times\cdots\times[M_{d}]$ satisfying $|A|\geq C(M_{1}M_{2}\cdots M_{d})^{(d+1)/r}$, $\Sigma^{*}(A)$ contains an arithmetic progression of length $c|A|.$
+Finally, we need the following lemma on proper symmetric generalized arithmetic progressions.   Lemma 3.14 ([53, Theorem 3.40]).
+Let $P$ be a symmetric generalized arithmetic progression of rank $r$ in $\mathbb{Z}.$ If $r\geq 2$ and $P$ is not proper, then $P$ is contained in a proper symmetric generalized arithmetic progression $Q$ of rank at most $r-1$ and $|Q|\leq r^{Cr^{3}}|P|$, where $C$ is an absolute constant.
+Now we are ready to prove Theorem 3.1(b) and (c).   Proof of Theorem 3.1(b) and (c).
+Let $A\subseteq\mathbb{N}$ be a multiset with $a_{0}+\Sigma(A)\subseteq S\cap[a_{0},a_{0}+N]$. We may assume that $|A|\geq f(N)^{\varepsilon}$, for otherwise we are done. In particular, we can assume $A$ is sufficiently large by the assumption $f(N)\to\infty$ as $N\to\infty$.
+We claim that there exists a partition of $A$ into $k$ submultisets $A_{1},A_{2},\ldots,A_{k}$ such that
+$\min_{1\leq i\leq k}|\Sigma(A_{i})|\geq 2^{1/k-1}|\Sigma(A)|^{1/k}.$
+To see this, pick $A_{1}\subseteq A$ to be minimal with the property that $|\Sigma(A_{1})|\geq 2^{1/k-1}|\Sigma(A)|^{1/k},$ and inductively for $2\leq i\leq k-1,$ pick $A_{i}\subseteq A\setminus(\cup_{j=1}^{i-1}A_{j})$ to be minimal with the property that $|\Sigma(A_{i})|\geq 2^{1/k-1}|\Sigma(A)|^{1/k}$. Observe that for each $1\leq i\leq k-1$, we have
+$2^{1/k-1}|\Sigma(A)|^{1/k}\leq|\Sigma(A_{i})|\leq 2^{1/k}|\Sigma(A)|^{1/k}.$
+Let $A_{k}=A\setminus(\cup_{i=1}^{k-1}A_{k}).$ Since
+$|\Sigma(A)|=|\Sigma(A_{1})+\cdots+\Sigma(A_{k})|\leq|\Sigma(A_{1})|\cdots|\Sigma(A_{k})|,$
+it follows that $|\Sigma(A_{k})|\geq 2^{1/k-1}|\Sigma(A)|^{1/k},$ which finishes the proof of the claim.
+Since $a_{0}+\Sigma(A)\subseteq S\cap[a_{0},a_{0}+N]$, we have $\Sigma^{*}(A_{i})\subseteq[N]$ for all $i\in[k]$ and
+$a_{0}+\sum_{i\in I}(\Sigma^{*}(A_{i}))\subseteq a_{0}+\Sigma^{*}(A)\subseteq S$
+for all nonempty $I\subseteq[k].$ Thus it follows from condition (1) that $\min_{i}|\Sigma(A_{i})|\leq f(N)+1.$ Hence
+$|\Sigma(A)|\leq 2^{k-1}\min_{i}|\Sigma(A_{i})|^{k}\leq 2^{k-1}(f(N)+1)^{k}<4^{k}|A|^{k/\varepsilon}\leq|A|^{3k/\varepsilon},$
+where we used the assumption that $|A|^{1/\varepsilon}\geq f(N)\geq 2$.
+Next, we first assume that $A$ is a set and focus on proving (c). It follows from Corollary 3.7 that there is a proper symmetric generalized arithmetic progression $Q$ of rank $r$ such that $|Q\cap A|\geq|A|/2$ and $|Q|\ll_{k,\varepsilon}|A|^{3k/\varepsilon-r/2}.$ In particular we have $r\leq 2(3k/\varepsilon-1).$ Since $Q$ is proper and symmetric, we can write $Q=\{\sum_{i=1}^{r}x_{i}v_{i}:|x_{i}|\leq M_{i}\}$ for some positive integers $M_{1},M_{2},\ldots,M_{r}$ and some nonzero integers $v_{1},v_{2},\ldots,v_{r}$. We can partition $Q$ into $3^{r}$ sets according to the sign pattern of $(x_{1},x_{2},\ldots,x_{r})$. In particular, by pigeonhole and relabeling of indices, there is an integer $1\leq r^{\prime}\leq r$, such that the proper generalized arithmetic progression $Q^{\prime}=\{\sum_{i=1}^{r^{\prime}}x_{i}w_{i}:x_{i}\in[M_{i}]\}$ satisfies that $|Q^{\prime}\cap A|\geq|Q\cap A|/3^{r}$, where $w_{i}\in\{v_{i},-v_{i}\}$ for each $1\leq i\leq r^{\prime}$. Let $A^{\prime}=Q^{\prime}\cap A$; then we have
+$A^{\prime}\subseteq Q^{\prime},\quad|A^{\prime}|\geq|A|/(2\cdot 3^{r})\gg_{k,\varepsilon}|A|,\quad\text{and}\quad|Q^{\prime}|\ll_{k,\varepsilon}|A^{\prime}|^{3k/\varepsilon-r/2}.$
+Let $\psi:[M_{1}]\times[M_{2}]\times\cdots\times[M_{r^{\prime}}]\rightarrow Q^{\prime}$ be the Freiman 2-homomorphism such that
+$\psi(x_{1},x_{2},\ldots,x_{r^{\prime}})=\sum_{i=1}^{r^{\prime}}x_{i}w_{i}.$
+Since $Q^{\prime}$ is proper, $\psi$ is bijective. Thus,
+$|\psi^{-1}(A^{\prime})|=|A^{\prime}|\gg_{k,\varepsilon}|Q^{\prime}|^{\frac{1}{3k/\varepsilon-r/2}}=(M_{1}M_{2}\cdots M_{r^{\prime}})^{\frac{1}{3k/\varepsilon-r/2}}.$
+Given an integer $s\geq 2$ with
+$\frac{1}{3k/\varepsilon-r/2}>\frac{r+1}{s}\geq\frac{r^{\prime}+1}{s},$
+it follows from Lemma 3.10 that $\Sigma^{*}(\psi^{-1}(A^{\prime}))$ contains an arithmetic progression $P$ of length $\gg_{k,\varepsilon,s}|A|^{1+1/(s-1)}.$ Since $\psi$ can be extended to a group homomorphism from $\mathbb{Z}^{r^{\prime}}$ to $\mathbb{Z}$ in a natural way, we have
+$\psi(\Sigma^{*}(\psi^{-1}(A^{\prime})))=\Sigma^{*}(\psi(\psi^{-1}(A^{\prime})))=\Sigma^{*}(A^{\prime}).$
+Hence $\Sigma^{*}(A^{\prime})$ contains the arithmetic progression $\psi(P).$ Let $(t_{1},t_{2},\ldots,t_{r^{\prime}})$ be the step of $P.$ Note that $|t_{i}|\leq M_{i}L,$ where $L=M_{1}M_{2}\cdots M_{r^{\prime}}.$ Next we consider two cases.
+If $\psi(t_{1},t_{2},\ldots,t_{r^{\prime}})\neq 0,$ then
+$|a_{0}+\psi(P)|=|P|\gg_{k,\varepsilon,s}|A|^{1+1/(s-1)}.$
+Since $a_{0}+\psi(P)\subseteq a_{0}+\Sigma(A)\subseteq S\cap[a_{0},a_{0}+N],$ we know from condition (2) that $|a_{0}+\psi(P)|\leq g(N),$ which implies $|A|\ll_{k,\varepsilon,s}g(N)^{\frac{s-1}{s}}.$
+If $\psi(t_{1},t_{2},\ldots,t_{r^{\prime}})=0,$ that is,
+$t_{1}w_{1}+t_{2}w_{2}+\cdots+t_{r^{\prime}}w_{r^{\prime}}=0.$
+Then the symmetric generalized arithmetic progression
+$Q^{\prime\prime}=\{y_{1}w_{1}+y_{2}w_{2}+\cdots+y_{r^{\prime}}w_{r^{\prime}}:|y_{i}|\leq M_{i}L\}$
+is not proper. It follows from Lemma 3.14 that $Q^{\prime\prime}$ is contained in a proper symmetric generalized arithmetic progression $R$ of rank at most $r^{\prime}-1$ and
+$|R|\ll_{r}|Q^{\prime\prime}|\ll_{r}L^{r+1}\ll_{k,\varepsilon}|A|^{(r+1)(3k/\varepsilon-r/2)}.$
+Since $A^{\prime}\subseteq Q^{\prime}\subseteq R,$ we can replace $Q$ by $R$ and repeat the above argument. This procedure must terminate because a (nontrivial) arithmetic progression is always proper. In the worst case, we end up with
+$|A|\ll_{k,\varepsilon,s}g(N)^{\frac{s-1}{s}}$
+where $s\in\mathbb{N}$ satisfies
+$\frac{1}{(3k/\varepsilon-r/2)\cdot(r+1)!}>\frac{1}{s},$
+where we recall that $r\leq 2(3k/\varepsilon-1).$ The left-hand side of the above inequality is minimal when $r$ is maximal. Thus, we can choose $s=(\lfloor 2(3k/\varepsilon-1)\rfloor+1)!$ and $\delta=1/s$ to complete the proof.
+Finally, we briefly explain how to prove (b). Since Corollary 3.7 also applies to multisets, the proof of (b) is very similar to the proof of (c) above, except we use Lemma 3.13 in place of Lemma 3.10. We also need to come up with appropriate multiset analogues of the sets and set relations appearing in the above proof. For example, we need to view $Q^{\prime}\cap A$ as the multiset $\{a:a\in A^{\prime},a\in Q\}$, view $\psi^{-1}(A^{\prime})$ as the multiset $\psi^{-1}(A^{\prime})=\{\psi^{-1}(a):a\in A^{\prime}\}$, and interpret $A^{\prime}\subseteq Q^{\prime}$ as $a\in Q^{\prime}$ for each $a\in A^{\prime}$. ∎    Remark 3.15.
+Note that in the above proof of Theorem 3.1, we actually only used condition (1) for sets $B_{i}$ of the form $\Sigma^{*}(A_{i})$, where $A_{i}\subseteq A$. Thus, if we know in advance that all the elements in $A$ are multiples of a fixed prime $p$, then to get the same conclusion of Theorem 3.1, it suffices to assume that condition (1) holds for $B_{i}$ consisting of multiples of $p$. This observation will be useful for our applications to Hilbert cubes in perfect powers in Section 6.
+As a by-product of the proof, we have the following inverse theorem for maximal Hilbert cubes in $S\cap[N]$.   Theorem 3.16.
+Let $A\subseteq\mathbb{N}$ be a maximal multiset so that $a_{0}+\Sigma^{*}(A)\subseteq S\cap[N]$ for some nonnegative integer $a_{0}$. Suppose for some fixed $k$ and $l\geq 1$, we have $f(N)\ll g(N)^{l}$ and $\lim_{N\rightarrow\infty}f(N)=\infty$, where $f$ and $g$ are defined in Theorem 3.1. Then, when $N$ is sufficiently large, there is a proper symmetric generalized arithmetic progression $Q$ of rank $r\leq 2(kl-1)$ such that $|Q\cap A|\geq|A|/2$ and $|Q|\ll|A|^{kl-r/2+0.2}.$    Proof.
+Since $A$ is maximal, we must have $|A|\geq g(N)$ due to the arithmetic progression construction. From the assumption $f(N)\ll g(N)^{l}$, when $N$ is sufficiently large, we have
+$|A|\geq g(N)\geq(f(N)+1)^{k/(kl+0.1)}.$
+It follows from the argument in the proof above that we can take $\varepsilon=k/(kl+0.1)$ and obtain
+$|\Sigma(A)|\leq 2^{k-1}(f(N)+1)^{k}\leq|A|^{kl+0.2}$
+for sufficiently large $N.$ Now Corollary 3.7 implies that there is a proper symmetric generalized arithmetic progression $Q$ of rank $r$ such that $|Q\cap A|\geq|A|/2$ and $|Q|\ll|A|^{kl-r/2+0.2}$. In particular, we must have $r\leq 2(kl-1).$ ∎
+When $A$ is a maximal set with $a_{0}+\Sigma^{*}(A)\subseteq S\cap[N],$ we also have an inverse theorem with a similar conclusion, except that the bound on the rank of $Q$ becomes $r\leq 2(2kl-1).$
+4. Hilbert cubes in powerful numbers
+In this section, we prove the results stated in Section 2.1.
+4.1. A local version
+We aim to study Hilbert cubes in powerful numbers. Note that if $n$ is a powerful number, then for each prime $p$, either we have $p\nmid n$ or $p^{2}\mid n$, so $n\notin\{p,2p,\ldots,(p-1)p\}\pmod{p^{2}}$. This motivates the setting of the following local version.   Proposition 4.1.
+There are positive constants $K,K^{\prime}$ such that the following holds: for any prime $p$ and any $a_{0}\in\mathbb{Z}_{p^{2}}$, if $A$ is a multiset in $\mathbb{Z}_{p^{2}}\setminus\{0,p,2p,\ldots,(p-1)p\}$ so that $a_{0}+\Sigma^{*}(A)$ is disjoint from $\{p,2p,\ldots,(p-1)p\},$ then
+(1)
+$\alpha(m)\leq K\sqrt{p/m}$ for all $1\leq m\leq 2p$;
+(2)
+$\alpha(2p+1)=0$;
+(3)
+$|A|\leq K^{\prime}p$;
+(4)
+If $|A|\geq p^{0.51}$, then $\sum_{k=1}^{2p}k\alpha(k)\gg|A|^{3}/p$, where the implicit constant is absolute.
+Here $\alpha(m)$ denotes the number of elements in $\mathbb{Z}_{p}$ that appears at least $m$ times in $A$.    Remark 4.2.
+Our bound $\alpha(m)\ll\sqrt{p/m}$ is pointwise optimal up to the constant, and $\sum_{k}k\alpha(k)\gg|A|^{3}/p$ is also optimal up to the constant. To see this, for fixed $1\leq m\leq p,$ let $a_{0}=0$ and $A=\{1,2,\ldots,\lfloor\sqrt{p/m}\rfloor\}$ where each element has multiplicity $m.$ Then $a_{0}+\Sigma(A)$ is disjoint from $\{p,2p,\ldots,(p-1)p\}$ and $\alpha(m)=\lfloor\sqrt{p/m}\rfloor.$ Moreover, in this case,
+$|A|=m\lfloor\sqrt{p/m}\rfloor,\ \sum_{k=2}^{m}k\alpha(k)\asymp m^{2}\lfloor\sqrt{p/m}\rfloor\asymp|A|^{3}/p.$
+The bound in Proposition 4.1(3) is also optimal up to the constant $K.$ For example, we can take $a_{0}=0$ and $A$ to be the multiset which contains a single element $1$ with multiplicity $p-1.$ As another example, let $a_{0}=0$ and $A=\{1,2+p,3+p,\ldots,\lfloor p^{1/2}/2\rfloor+p\}$ where $1$ has multiplicity $\lfloor p/4\rfloor$ and all the other elements have multiplicity exactly $1$.
+A key ingredient in the proof of Proposition 4.1 is the expansion property of subset sums in finite abelian groups. Such property has been studied extensively and we refer to a nice survey [22]. In particular, we will apply the following lemma due to DeVos, Goddyn, Mohar, Šámal [12, Theorem 1.6]. Recall that for a subset $S$ of a finite abelian group $G$, the stabilizer of $S$ is $\operatorname{stab}(S)=\{g\in G:g+S=S\}$; note $\operatorname{stab}(S)$ is a subgroup of $G$.   Lemma 4.3 (DeVos, Goddyn, Mohar, Šámal).
+Let $G$ be a finite abelian group. If $A\subseteq G\setminus\{0\}$ is a multiset and $H=\operatorname{stab}(\Sigma(A))$, then
+$|\Sigma^{*}(A)|\geq|H|+\frac{|H|}{64}\cdot\sum_{j\in\mathbb{N}}\rho_{j}^{2},$
+where $\rho_{j}$ is the number of nontrivial $H$-cosets of $G$ which contain at least $j$ elements of $A$.
+4.2. Proof of Proposition 4.1
+(1) Fix $1\leq m\leq 2p$. Let $a_{1},\ldots,a_{d}\in\mathbb{Z}_{p}$ be all the distinct residues that appear in $A\pmod{p}$. We partition $A$ into multisets $B_{1},B_{2},\ldots,B_{d}$ such that all elements in $B_{i}$ are congruent to $a_{i}$ modulo $p.$ Note that those $B_{i}$’s with size less than $m$ do not contribute to $\alpha(m)$, and we may simply drop those $B_{i}$’s. Thus, we may also assume that $|B_{i}|\geq m$ for $1\leq i\leq d$.
+For $1\leq i\leq d$, let $\Delta(B_{i})$ be the number of distinct elements in $B_{i}$. Let
+$I:=\{1\leq i\leq d:\Delta(B_{i})\geq 2\}.$
+For each $i\in I,$ by the pigeonhole principle, we can take a submultiset $C_{i}$ of $B_{i}$ such that $|B_{i}|/2\leq|C_{i}|<|B_{i}|$ and $C_{i}\cap(B_{i}\setminus C_{i})=\emptyset.$
+First, we show that $|I|<(128p/m)^{1/2}.$ Suppose otherwise that $|I|\geq(128p/m)^{1/2}$. We claim that $a_{0}+\Sigma^{*}(\bigcup_{i\in I}C_{i})$ contains an element that is $0\pmod{p}$. Indeed, if this is not the case, then $a_{0}+\Sigma^{*}(\bigcup_{i\in I}C_{i})$ has trivial stabilizer in $\mathbb{Z}_{p}$; thus, applying Lemma 4.3 with $G=\mathbb{Z}_{p}$ and $H=\{0\}$ gives that $\Sigma^{*}(\bigcup_{i\in I}C_{i})$ runs over at least $\frac{1}{64}|I|^{2}\cdot\frac{m}{2}\geq p$ distinct residue classes modulo $p$, a contradiction. Also, note that none of the sums in $a_{0}+\Sigma^{*}(\bigcup_{i\in I}C_{i})$ is $0\pmod{p}$ but not $0\pmod{p^{2}}$. In particular, there is a sum in $a_{0}+\Sigma^{*}(\bigcup_{i\in I}C_{i})$ that is $0\pmod{p^{2}}$; say one of the element in the summand (other than $a_{0}$) is in $C_{i}$ for some $i\in I$, then we can just replace that element by an element in $B_{i}\setminus C_{i}$ to get a sum that is $0\pmod{p}$ but not $0\pmod{p^{2}}$, which again gives a contradiction. Therefore we have $|I|<(128p/m)^{1/2}.$
+Next, we estimate the size of $[d]\setminus I.$ For any $i\in[d]\setminus I,$ $B_{i}$ contains a unique residue class modulo $p^{2},$ say $b_{i},$ with multiplicity at least $m.$ Suppose $|[d]\setminus I|\geq 2\cdot(64p/m)^{1/2}+2,$ pick $I^{\prime}\subseteq[d]\setminus I$ with $|I^{\prime}|=\lceil(64p/m)^{1/2}\rceil,$ by Lemma 4.3 with $G=\mathbb{Z}_{p^{2}}$, we have
+$\bigg|\Sigma^{*}\bigg(\bigcup_{i\in I^{\prime}}B_{i}\bigg)\bigg|\geq\min\{p^{2},1+\frac{m}{64}|I^{\prime}|^{2}\}>p.$
+Thus, by the pigeonhole principle, we can find two distinct nonempty submultisets $D_{1}$ and $D_{2}$ of $\cup_{i\in I^{\prime}}B_{i}$ such that
+$\sum_{x\in D_{1}}x\not\equiv\sum_{x\in D_{2}}x\pmod{p^{2}},\quad\sum_{x\in D_{1}}x\equiv\sum_{x\in D_{2}}x\pmod{p}.$
+However, since $|[d]\setminus(I\cup I^{\prime})|>(64p/m)^{1/2}$, similar to the argument in the previous paragraph, we know $\Sigma^{*}(\cup_{i\notin I\cup I^{\prime}}B_{i})$ runs over all residue classes modulo $p.$ In particular, there is a nonempty submultiset $D_{3}$ of $\cup_{i\notin I\cup I^{\prime}}B_{i}$ such that $\sum_{x\in D_{3}}x\equiv-a_{0}-\sum_{x\in D_{1}}x\pmod{p}$. It follows that $D_{1}\cup D_{3}$ and $D_{2}\cup D_{3}$ are different submultisets of $\cup_{i\notin I}B_{i}$ with the property that
+$\sum_{x\in D_{1}\cup D_{3}}x\not\equiv\sum_{x\in D_{2}\cup D_{3}}x\pmod{p^{2}},\quad\sum_{x\in D_{1}\cup D_{3}}x\equiv\sum_{x\in D_{2}\cup D_{3}}x\equiv-a_{0}\pmod{p}.$
+In particular,
+$\big(a_{0}+\Sigma^{*}(\cup_{i\notin I}B_{i})\big)\cap\{p,2p,\ldots,(p-1)p\}\neq\emptyset,$
+a contradiction. Hence we have $|[d]\setminus I|\leq 2\cdot(64p/m)^{1/2}+2$. Combining the above estimates we obtain $\alpha(m)\ll(p/m)^{1/2}$ since $m\leq 2p$.
+(2) Suppose otherwise that there is an integer $1\leq\theta\leq p-1$ and integers $b_{1},b_{2},\ldots,b_{2p+1}$ with $0\leq b_{i}\leq p-1$, such that the multiset $\{b_{1}p+\theta,b_{2}p+\theta,\ldots,b_{2p+1}p+\theta\}$ is contained in $A$. Choose an integer $1\leq\ell\leq p$ such that $\theta\ell\equiv-a_{0}\pmod{p}$.
+We claim that $b_{1},\ldots,b_{2p+1}$ are all the same. Suppose otherwise that they are not; by relabeling, we may assume $b_{\ell}\neq b_{\ell+1}$. Observe that
+$a_{0}+\sum_{i=1}^{\ell}(b_{i}p+\theta)\equiv a_{0}+\sum_{i=1}^{\ell-1}(b_{i}p+\theta)\ +(b_{\ell+1}p+\theta)\equiv 0\pmod{p}.$
+Since
+$\sum_{i=1}^{\ell}b_{i}\not\equiv\sum_{i=1}^{\ell-1}b_{i}\ +b_{\ell+1}\pmod{p},$
+it follows that
+(13)  $a_{0}+\sum_{i=1}^{\ell}(b_{i}p+\theta)\not\equiv a_{0}+\sum_{i=1}^{\ell-1}(b_{i}p+\theta)+(b_{\ell+1}p+\theta)\pmod{p^{2}}.$
+Note that both the sum in the left-hand side or the right-hand side of equation (13) are in $a_{0}+\Sigma^{*}(A)$, while one of them in $\{p,2p,\ldots,(p-1)p\}$, violating the assumption.
+Now consider
+$a_{0}+\sum_{i=1}^{\ell}(b_{i}p+\theta)=a_{0}+\ell\theta+\ell b_{1}p,\quad a_{0}+\sum_{i=1}^{\ell+p}(b_{i}p+\theta)=a_{0}+(\ell+p)\theta+(\ell+p)b_{1}p.$
+Note that
+$a_{0}+\sum_{i=1}^{\ell}(b_{i}p+\theta)\equiv a_{0}+\sum_{i=1}^{\ell+p}(b_{i}p+\theta)\equiv 0\pmod{p},$
+while
+$a_{0}+\sum_{i=1}^{\ell}(b_{i}p+\theta)\not\equiv a_{0}+\sum_{i=1}^{\ell+p}(b_{i}p+\theta)\pmod{p^{2}},$
+again a contradiction by the same reason as above.
+(3) By (1)(2), we have
+$|A|=\sum_{m=1}^{2p}\alpha(m)\leq K\sum_{m=1}^{2p}\sqrt{p/m}\ll p.$
+(4) By (1) and (2), we have $\alpha(k)\leq K\sqrt{p/k}$ for all positive integer $k$. Since $|A|\geq p^{0.51}$, by the rearrangement inequality, we have
+$\sum_{k\geq 2}k\alpha(k)\gg\sum_{k\leq T}\sqrt{pk}\gg\sqrt{p}T^{3/2},$
+where $T$ is the largest integer such that $\sum_{k\leq T}(p/k)^{1/2}\leq|A|$. We have $T\gg|A|^{2}/p$ and thus $\sum_{k}k\alpha(k)\gg|A|^{3}/p$.
+4.3. Proof of Theorem 2.1  Proof.
+(1). Given $a_{1},a_{2},\ldots,a_{d}\in[N],$ we claim that there is a prime $p\in\mathcal{P}$ so that $p\leq C\log N$ and $p$ does not divide at least $(C^{\prime}-1)d/(C^{\prime}+1)$ of the $a_{i}$’s. For the sake of contradiction, suppose that for any prime $p\in\mathcal{P}$, $p\leq C\log N$, $p$ divides more than $2d/(C^{\prime}+1)$ of the $a_{i}$’s. Then
+$\prod_{i=1}^{d}a_{i}\geq\prod_{\begin{subarray}{c}p\leq C\log N\\
+p\in\mathcal{P}\end{subarray}}p^{2d/(C^{\prime}+1)}.$
+By our assumption,
+$\sum_{\begin{subarray}{c}p\leq C\log N\\
+p\in\mathcal{P}\end{subarray}}\log p\geq C^{\prime}\log N.$
+Hence
+$N^{d}\geq\prod_{i=1}^{d}a_{i}\geq\exp\bigg(\frac{2C^{\prime}d\log N}{C^{\prime}+1}\bigg)=N^{\frac{2C^{\prime}d}{C^{\prime}+1}},$
+which is a contradiction since $C^{\prime}>1$. This finishes the proof of the claim.
+Now pick such a prime $p_{0}\in\mathcal{P}$ and without loss of generality, assume $p_{0}\nmid a_{i}$ for all $1\leq i\leq\lceil(C^{\prime}-1)d/(C^{\prime}+1)\rceil.$ Consider $a_{0},a_{1},\ldots,a_{\lceil(C^{\prime}-1)d/(C^{\prime}+1)\rceil}$ as residue classes modulo $p_{0}^{2}.$ It is easy to see that they satisfy the condition of Proposition 4.1. Therefore Proposition 4.1(3) implies that
+$\lceil(C^{\prime}-1)d/(C^{\prime}+1)\rceil\leq K^{\prime}p_{0},$
+where $K^{\prime}$ is an absolute constant, that is,
+$d\leq\frac{C^{\prime}+1}{C^{\prime}-1}K^{\prime}p_{0}\ll\frac{C(C^{\prime}+1)}{C^{\prime}-1}\log N.$
+(2). Let $\mathcal{B}$ be the set of primes $p\in\mathcal{P}$ such that at least half of the $a_{i}$’s are divisible by $p$. We claim that $\mathcal{B}$ is “small”. Indeed, we have
+$N^{|A|}\geq\prod_{a\in A}a\geq\prod_{p\in\mathcal{B}}p^{|A|/2}$
+and thus $\sum_{p\in\mathcal{B}}\log p\leq 2\log N$. Note that the function $\frac{\log x}{x}$ is decreasing when $x\geq 3$, thus
+$\sum_{p\in\mathcal{B}}\frac{\log p}{p}\leq\sum_{\begin{subarray}{c}p\leq X\\
+p\in\mathcal{P}\end{subarray}}\frac{\log p}{p},$
+where $X$ is the largest prime such that $\sum_{p\leq X,p\in\mathcal{P}}\log p\leq 2\log N$. From inequality (4), we have $X\leq C\log N$ and thus
+(14)  $\sum_{p\in\mathcal{B}}\frac{\log p}{p}\leq\sum_{\begin{subarray}{c}p\leq C\log N\\
+p\in\mathcal{P}\end{subarray}}\frac{\log p}{p}.$
+Now we take advantage of the assumption that the elements in $A$ are distinct. Assume that $|A|>(\log N)^{0.9}$, for otherwise we are done. For each prime $p\in\mathcal{P}$ and each $0\leq i\leq p-1$, let $r(i,p)$ be the number of elements in $A$ that are congruent to $i\pmod{p}$. Following the proof of Gallagher’s larger sieve [21], we have
+$N^{|A|^{2}}\geq\prod_{a,b\in A,a\neq b}|a-b|\geq\prod_{p\in\mathcal{P}\setminus\mathcal{B}}p^{\sum_{i=1}^{p-1}r(i,p)(r(i,p)-1)}$
+Let $p\in\mathcal{P}\setminus\mathcal{B}$ with $p\leq(\log N)^{1.5}$. Let $A^{\prime}=\{x\in A:p\nmid x\}$. Then we have $|A^{\prime}|\geq|A|/2\geq p^{0.51}$. For each $k\in\mathbb{N}$, let $\alpha(k)$ be the number of elements $0\leq a\leq p-1$ such that at least $k$ elements in $A^{\prime}$ are congruent to $a$ modulo $p$. By applying Proposition 4.1(4) to $A^{\prime}$, we get
+$\displaystyle\sum_{i=1}^{p-1}r(i,p)(r(i,p)-1)$ $\displaystyle=\sum_{k\geq 1}k(k-1)(\alpha(k)-\alpha(k+1))$
+$\displaystyle=\sum_{k\geq 2}2(k-1)\alpha(k)\gg\sum_{k\geq 2}k\alpha(k)\gg|A^{\prime}|^{3}/p\gg|A|^{3}/p,$
+where the implied constant is absolute.
+We thus have
+$\exp(|A^{2}|\log N)=N^{|A|^{2}}\geq\prod_{\begin{subarray}{c}p\leq(\log N)^{1.5}\\
+p\in\mathcal{P}\setminus\mathcal{B}\end{subarray}}p^{c|A|^{3}/p}=\exp\left(c|A|^{3}\sum_{\begin{subarray}{c}p\leq(\log N)^{1.5}\\
+p\in\mathcal{P}\setminus\mathcal{B}\end{subarray}}\frac{\log p}{p}\right)$
+for some constant $c>0$. It then follows from inequalities (4) and (14) that
+$\displaystyle\sum_{\begin{subarray}{c}p\leq(\log N)^{1.5}\\
+p\in\mathcal{P}\setminus\mathcal{B}\end{subarray}}\frac{\log p}{p}$ $\displaystyle\geq\sum_{\begin{subarray}{c}p\leq(\log N)^{1.5}\\
+p\in\mathcal{P}\end{subarray}}\frac{\log p}{p}-\sum_{p\in\mathcal{B}}\frac{\log p}{p}$
+$\displaystyle\geq\sum_{\begin{subarray}{c}C\log N<p\leq(\log N)^{1.5}\\
+p\in\mathcal{P}\end{subarray}}\frac{\log p}{p}\geq C^{\prime}\log\log N.$
+Combining the above two estimates, we conclude that
+$|A|\ll\frac{\log N}{C^{\prime}\log\log N},$
+where the implied constant is absolute. ∎
+5. The second framework: local to global
+In this section, we prove the theorems in our second framework by adapting the techniques used in Section 4.
+5.1. Local version
+We begin by proving the following lemma related to zero-sum-free sequences in an arbitrary finite abelian group.   Lemma 5.1.
+Let $G$ be a finite abelian group, $A=\{a_{1},a_{2},\ldots,a_{d}\}\subseteq G$ be a multiset where each $a_{k}$ has multiplicity $n_{k}.$ For any positive integer $m\in\mathbb{N},$ define
+(15)  $\alpha(m)=|\{1\leq k\leq d:n_{k}\geq m\}|.$
+If $0\notin\Sigma^{*}(A)$, then $\alpha(m)\leq 32\sqrt{|G|/m}$ for all $m$.    Proof.
+We prove by induction on $|G|.$ For $|G|=1,2,$ the result is trivial. Suppose the statement of the lemma is true for all abelian groups with order less than $q.$ Fix an abelian group $G$ with $|G|=q\geq 3$ and $m\in\mathbb{N}.$ Without loss of generality, we may assume $m<q$ since otherwise $\alpha(m)=0$ and the inequality follows immediately. Choose a submultiset $A^{\prime}\subseteq A$ such that $A^{\prime}=\{a_{1}^{\prime},\ldots,a_{\alpha(m)}^{\prime}\}$, where each $a_{i}^{\prime}\in G\setminus\{0\}$ and $a_{i}^{\prime}$ has multiplicity $m.$ Let $H$ be the stabilizer of $\Sigma(A^{\prime})\subseteq G.$ If $H=G,$ then $\Sigma(A^{\prime})=G,$ and from our assumption we must have $\Sigma^{*}(A^{\prime})=G\setminus\{0\}.$ It follows that $\Sigma^{*}(A^{\prime}\setminus\{a_{1}^{\prime}\})\neq G\setminus\{0\},$ which implies $\Sigma(A^{\prime}\setminus\{a_{1}^{\prime}\})\neq G$ and $\operatorname{stab}(\Sigma(A^{\prime}\setminus\{a_{1}^{\prime}\}))\neq G.$ Therefore we may assume $H\neq G$ at the cost of reducing $\alpha(m)$ by $1.$
+Now consider the multiset $A^{\prime}\cap H=\{b_{1},\ldots,b_{s}\},$ where each element $b_{i}$ has multiplicity $m.$ Since $A^{\prime}\cap H$ is zero-sum-free in $G,$ it is also zero-sum-free in $H.$ Moreover, $[G:H]\geq 2,$ thus from induction hypothesis we get $s\leq 32\sqrt{|H|/m}\leq 32\sqrt{|G|/2m}.$
+Let $r=[G:H]$, $c_{1},\ldots,c_{r}$ be the coset representatives in the quotient group $G/H$. For each $1\leq i\leq r$, let $m_{i}$ be the number of elements $x$ in $A^{\prime}\setminus H$ such that $x$ and $c_{i}$ belongs to the same $H$-coset, that is, $x+H=c_{i}+H$. For any $k\in\mathbb{N},$ we define $\beta(k)=|\{1\leq i\leq r:m_{i}\geq k\}|.$ Then
+$\sum_{k\geq 1}\beta(k)=\sum_{i=1}^{r}m_{i}=m\alpha(m)-|A^{\prime}\cap H|\geq m\alpha(m)-32\sqrt{|G|m/2}.$
+If $m\alpha(m)\leq 32\sqrt{|G|m/2},$ then $\alpha(m)\leq 32\sqrt{|G|/2m}<32\sqrt{|G|/m}$ and we are done. Otherwise, for each $1\leq i\leq r,$ there are at most $|H|$ distinct elements in $G$ that belong to the coset $c_{i}+H$. Hence $m_{i}\leq m|H|,$ which implies $\beta(k)=0$ for all $k>m|H|.$ Now, by Cauchy-Schwarz, we get
+$m|H|\cdot\sum_{k\geq 1}\beta(k)^{2}\geq(\sum_{k\geq 1}\beta(k))^{2}\geq m^{2}\bigg(\alpha(m)-32\sqrt{|G|/2m}\bigg)^{2}.$
+By Lemma 4.3, we have
+$|G|\geq|\Sigma(A^{\prime})|\geq\frac{|H|}{64}\sum_{k\geq 1}\beta(k)^{2}.$
+Therefore
+$m^{2}\bigg(\alpha(m)-32\sqrt{|G|/2m}\bigg)^{2}\leq m|H|\cdot\frac{64|G|}{|H|}\Rightarrow\alpha(m)\leq(8+16\sqrt{2})\sqrt{|G|/m}.$
+In all cases, we have
+$\alpha(m)\leq 1+(8+16\sqrt{2})\sqrt{|G|/m}\leq(9+16\sqrt{2})\sqrt{|G|/m}<32\sqrt{|G|/m}.$
+This finishes the induction step. ∎
+Lemma 5.1 implies the following corollary, first proved by Szemerédi [49], readily.   Corollary 5.2.
+Let $G$ be a finite abelian group. If $A\subseteq G$ is a multiset such that $A$ contains at least $32\sqrt{|G|}$ distinct elements from $G$, then $\Sigma^{*}(A)$ contains $0\in G$.
+Corollary 5.2 is sharp up to the constant since one can take $G=\mathbb{Z}_{q}$ and $A=[\lfloor\sqrt{q}\rfloor]$. This also shows that Lemma 5.1 is sharp up to the constant without extra assumptions.
+Next, we use Lemma 5.1 to deduce the following theorem, which refines a result of Sárközy [41, Theorem 7] (we remove the $\log q$ factor from the assumptions in [41, Theorem 7]). This theorem can also be viewed as a multiset strengthening of Szemerédi’s theorem stated in Corollary 5.2.   Theorem 5.3.
+Let $G$ be an abelian group, $H$ be a subgroup of $G$ with finite index, and $q=[G:H].$ Suppose $A\subseteq G$ is finite. For each element $k\in G/H$, let $n_{k}=|\pi^{-1}(k)\cap A|,$ where $\pi:G\rightarrow G/H$ is the group homomorphism. If $|A|>256\sqrt{q}$ and
+$\sum_{k\in G/H}n_{k}^{2}<\frac{|A|^{3}}{10^{5}q},$
+then $\pi(\Sigma^{*}(A))$ contains the identity.    Proof.
+Suppose $0\notin\pi(\Sigma^{*}(A)).$ By viewing $A$ as a multiset in $G/H,$ we may define $\alpha(m)$ as in equation (15). Then Lemma 5.1 applied to $G/H$ implies that $\alpha(m)\leq 32\sqrt{q/m}$ for all $m\in\mathbb{N}$. Notice that
+$|A|=\sum_{k\in G/H}n_{k}=\sum_{m\geq 1}\alpha(m);\ \sum_{k\in G/H}n_{k}^{2}=\sum_{m\geq 1}(2m-1)\alpha(m).$
+If $|A|>256\sqrt{q},$ then
+$\sum_{k\in G/H}n_{k}^{2}\geq\sum_{m\geq 1}m\alpha(m)\geq 32\sum_{1\leq m\leq T}\sqrt{qm}>21\sqrt{q}\cdot T^{3/2},$
+where $T$ is the largest integer such that $32\sum_{m\leq T}\sqrt{q/m}\leq|A|.$ Obviously $T\geq 8$. Since
+$32\sum_{m\leq T}\sqrt{q/m}\leq 64\sqrt{qT},$
+we have $T\geq\lfloor|A|^{2}/64^{2}q\rfloor$ and hence
+$\sum_{k\in G/H}n_{k}^{2}\geq 21\sqrt{q}\cdot\frac{|A|^{3}}{128^{3}q^{3/2}}\geq\frac{|A|^{3}}{10^{5}q},$
+a contradiction. ∎
+We have similar results for incomplete sequences in $\mathbb{Z}_{q}.$   Lemma 5.4.
+Let $q$ be a positive integer, $A=\{a_{1},a_{2},\ldots,a_{d}\}\subseteq\mathbb{Z}_{q}$ be a multiset where each $a_{k}$ has multiplicity $n_{k}$ and $\gcd(a_{k},q)=1.$ For any positive integer $m\in\mathbb{N},$ define
+$\alpha(m)=|\{1\leq k\leq d:n_{k}\geq m\}|.$
+If $\Sigma^{*}(A)\neq\mathbb{Z}_{q},$ then $\alpha(m)\leq 9\sqrt{q/m}$ for all $m.$    Proof.
+From our assumption $\gcd(a_{k},q)=1,$ we may assume $m<q$ since otherwise $\alpha(m)=0$ and the inequality follows immediately. Choose a submultiset $A^{\prime}\subseteq A$ such that $A^{\prime}=\{a_{1}^{\prime},\ldots,a_{\alpha(m)}^{\prime}\}$, where each $a_{i}^{\prime}\in\mathbb{Z}_{q}\setminus\{0\}$ and $a_{i}^{\prime}$ has multiplicity $m.$ Let $H$ be the stabilizer of $\Sigma(A^{\prime})\subseteq\mathbb{Z}_{q}.$ Same as the proof of Lemma 5.1, we may assume $H\neq\mathbb{Z}_{q}$ at the cost of reducing $\alpha(m)$ by $1.$ Then from the assumption on $\gcd$ again we conclude $A^{\prime}\cap H=\emptyset.$
+Let $r=[\mathbb{Z}_{q}:H]$, $c_{1},\ldots,c_{r}$ be the coset representatives in the quotient group $\mathbb{Z}_{q}/H$. For each $1\leq i\leq r$, let $m_{i}$ be the number of elements $x$ in $A^{\prime}$ such that $x$ and $c_{i}$ belong to the same $H$-coset. For any $k\in\mathbb{N},$ we define $\beta(k)=|\{1\leq i\leq r:m_{i}\geq k\}|.$ Then
+$\sum_{k\geq 1}\beta(k)=\sum_{i=1}^{r}m_{i}=m\alpha(m).$
+For each $1\leq i\leq r,$ there are at most $|H|$ distinct elements in $\mathbb{Z}_{q}$ that belong to the coset $c_{i}+H$. Hence $m_{i}\leq m|H|,$ which implies $\beta(k)=0$ for all $k>m|H|.$ Now by Cauchy-Schwarz, we get
+$m|H|\cdot\sum_{k\geq 1}\beta(k)^{2}\geq\bigg(\sum_{k\geq 1}\beta(k)\bigg)^{2}=m^{2}\alpha(m)^{2}.$
+By Lemma 4.3, we have
+$q\geq|\Sigma(A^{\prime})|\geq\frac{|H|}{64}\sum_{k\geq 1}\beta(k)^{2}.$
+Therefore
+$m^{2}\alpha(m)^{2}\leq m|H|\cdot\frac{64q}{|H|}\Rightarrow\alpha(m)\leq 8\sqrt{q/m}.$
+In all cases, we have
+$\alpha(m)\leq 1+8\sqrt{q/m}\leq 9\sqrt{q/m}.\qed$      Theorem 5.5.
+Let $q\in\mathbb{N}$, $A$ be a finite set of positive integers that are coprime to $q$. For each positive integer $k,$ let $n_{k}$ denote the number of elements of $A$ that are congruent to $k$ modulo $q.$ If $|A|>72\sqrt{q}$ and
+$\sum_{k=1}^{q}n_{k}^{2}<\frac{|A|^{3}}{7776q},$
+then $\Sigma^{*}(A)$ covers all residue classes modulo $q.$    Proof.
+Let $\alpha(m)$ be defined as in equation (15). Then Lemma 5.4 implies that $\alpha(m)\leq 9\sqrt{q/m}$ for all $m\in\mathbb{N}$. Notice that
+$|A|=\sum_{k=1}^{q}n_{k}=\sum_{m\geq 1}\alpha(m);\ \sum_{k=1}^{q}n_{k}^{2}=\sum_{m\geq 1}(2m-1)\alpha(m).$
+If $|A|>72\sqrt{q},$ then
+$\sum_{k=1}^{q}n_{k}^{2}\geq\sum_{m\geq 1}m\alpha(m)\geq 9\sum_{1\leq m\leq T}\sqrt{qm}>6\sqrt{q}\cdot T^{3/2},$
+where $T$ is the largest integer such that $9\sum_{m\leq T}\sqrt{q/m}\leq|A|.$ Obviously $T\geq 8$. Since
+$9\sum_{m\leq T}\sqrt{q/m}\leq 18\sqrt{qT},$
+we have $T\geq\lfloor|A|^{2}/18^{2}q\rfloor$ and hence
+$\sum_{k=1}^{q}n_{k}^{2}\geq 6\sqrt{q}\cdot\frac{|A|^{3}}{36^{3}q^{3/2}}\geq\frac{|A|^{3}}{7776q},$
+a contradiction. ∎
+5.2. Proof of second framework
+Next we use Theorems 5.3 and 5.5 and sieve techniques to prove Theorems 1.4 and 1.5.   Proof of Theorem 1.4.
+Let $c=1/(256^{2}+1)$. For each $b\in B\subseteq[1,c|A|^{2}]$ and each $1\leq i\leq b$, let $n_{b,i}$ denote the number of elements of $A$ congruent to $i$ modulo $b$.
+Let $b\in B$. By assumption, $\Sigma^{*}(A)$ does not contain an element that is divisible by $b$. Since $c>0$ is sufficiently small, we have $|A|>256\sqrt{c}|A|\geq 256\sqrt{b}$. Thus, by Theorem 5.3, we have
+(16)  $\sum_{i=1}^{b}n_{b,i}^{2}\geq\frac{|A|^{3}}{10^{5}b}.$
+By Lemma 5.1, the number of $1\leq i\leq b$ with $n_{b,i}=1$ is at most $32\sqrt{b}$. For each $i$ with $n_{b,i}\geq 2$, note that $\binom{n_{b,i}}{2}\geq\frac{1}{4}n_{b,i}^{2}$. Thus, it follows from inequality (16) that
+$\sum_{i=1}^{b}\binom{n_{b,i}}{2}\geq\frac{1}{4}\bigg(\sum_{i=1}^{b}n_{b,i}^{2}-32\sqrt{b}\bigg)\geq\frac{|A|^{3}}{4\cdot 10^{5}b}-8\sqrt{b}\geq\frac{|A|^{3}}{Cb}$
+for some absolute constant $C$ (for example, we can take $C=5\cdot 10^{5}$).
+Since the elements in $B$ are pairwise coprime, following the proof of a generalization of Gallagher’s larger sieve [19, Lemma 3], we have
+$N^{|A|^{2}}\geq\prod_{a,a^{\prime}\in A,a<a^{\prime}}(a^{\prime}-a)\geq\prod_{b\in B}b^{\sum_{i=1}^{b}\binom{n_{b,i}}{2}}\geq\prod_{b\in B}b^{|A|^{3}/Cb}.$
+Taking the logarithm on both sides of the above inequality, it follows that
+$|A|^{2}\log N\geq\frac{|A|^{3}}{C}\sum_{b\in B}\frac{\log b}{b},$
+as required. ∎    Proof of Theorem 1.5.
+Let $c=(\frac{\varepsilon}{73(1+\varepsilon)})^{2}.$ For any $b\in B,$ define $A(b)=\{a\in A:\gcd(a,b)=1\}.$ Let $B^{\prime}=\{b\in B:|A(b)|\geq\varepsilon|A|/(1+\varepsilon)\}.$ For each $b\in B^{\prime}\subseteq[1,c|A|^{2}]$ and each $1\leq i\leq b,$ let $n_{b,i}$ denote the number of elements of $A$ congruent to $i$ modulo $b.$
+Let $b\in B^{\prime}$. By assumption, $b$ is a prime power and $\Sigma^{*}(A(b))$ does not cover all residue classes modulo $b$. Since $c>0$ is sufficiently small, we have
+$|A(b)|\geq\varepsilon|A|/(1+\varepsilon)>72\sqrt{c}|A|\geq 72\sqrt{b}.$
+Thus, by Theorem 5.5, we have
+(17)  $\sum_{i=1}^{b}n_{b,i}^{2}\geq\frac{|A(b)|^{3}}{7776b}\geq\bigg(\frac{\varepsilon}{1+\varepsilon}\bigg)^{3}\frac{|A|^{3}}{7776b}.$
+By Lemma 5.4, the number of $1\leq i\leq b$ with $n_{b,i}=1$ is at most $9\sqrt{b}$. For each $i$ with $n_{b,i}\geq 2$, note that $\binom{n_{b,i}}{2}\geq\frac{1}{4}n_{b,i}^{2}$. Thus, it follows from inequality (17) that
+$\sum_{i=1}^{b}\binom{n_{b,i}}{2}\geq\frac{1}{4}\bigg(\sum_{i=1}^{b}n_{b,i}^{2}-9\sqrt{b}\bigg)\geq\bigg(\frac{\varepsilon}{1+\varepsilon}\bigg)^{3}\frac{|A|^{3}}{31104b}-\frac{9}{4}\sqrt{b}\geq\frac{|A|^{3}}{Cb}$
+for some constant $C=C(\varepsilon)$ (for example, we can take $C=4\cdot 10^{4}(\frac{1+\varepsilon}{\varepsilon})^{3}$).
+Since the elements in $B^{\prime}$ are pairwise coprime, following the proof of a generalization of Gallagher’s larger sieve [19, Lemma 3], we have
+$N^{|A|^{2}}\geq\prod_{a,a^{\prime}\in A,a<a^{\prime}}(a^{\prime}-a)\geq\prod_{b\in B^{\prime}}b^{\sum_{i=1}^{b}\binom{n_{b,i}}{2}}\geq\prod_{b\in B^{\prime}}b^{|A|^{3}/Cb}.$
+Taking the logarithm on both sides of the above inequality, it follows that
+$|A|^{2}\log N\geq\frac{|A|^{3}}{C}\sum_{b\in B^{\prime}}\frac{\log b}{b},$
+which implies
+$|A|\sum_{b\in B^{\prime}}\frac{\log b}{b}\leq C\log N.$
+To get the desired inequality, we need to obtain a lower bound on $\sum_{b\in B^{\prime}}\log b/b.$ Notice that for any $b\in B\setminus B^{\prime},$ $|\{a\in A:\gcd(a,b)>1\}|=|A\setminus A(b)|>|A|/(1+\varepsilon).$ Hence
+$|A|\log N\geq\sum_{a\in A}\log a\geq\frac{|A|}{1+\varepsilon}\sum_{b\in B\setminus B^{\prime}}\Lambda(b).$
+Equivalently, it suffices to find the maximum value of $\sum_{b\in\tilde{B}}(\log b)/b$ subject to the constraint $\sum_{b\in\tilde{B}}\Lambda(b)\leq(1+\varepsilon)\log N.$ Since the function $(\log x)/x$ is decreasing when $x\geq 3,$ it is clear that the maximum is achieved when $\tilde{B}=B\cap[1,X],$ where $X$ is the largest integer such that
+$\sum_{b\in B,b\leq X}\Lambda(b)\leq(1+\varepsilon)\log N.$
+Therefore
+$|A|\sum_{b\in B^{\prime\prime}}\frac{\log b}{b}\leq|A|\sum_{b\in B^{\prime}}\frac{\log b}{b}\leq C\log N,$
+where $B^{\prime\prime}=B\setminus[1,X+1].$ ∎
+To prove Theorem 1.6, we need the following lemma by Vu [56].   Lemma 5.6 (Vu).
+Let $n$ be a positive integer. Let $A$ be a multiset consisting of some elements in $\mathbb{Z}_{n}$ that are coprime to $n$. If $|A|\geq n$, then $\Sigma^{*}(A)=\mathbb{Z}_{n}$.    Proof of Theorem 1.6.
+For any $b\in B,$ define $A(b)=\{a\in A:\gcd(a,b)=1\}.$ Let $B^{\prime}=\{b\in B:|A(b)|\geq\varepsilon|A|/(1+\varepsilon)\}.$ We claim that $B^{\prime}\neq\emptyset.$ Note that for each $b\in B\setminus B^{\prime},$ we have
+$|\{a\in A:\gcd(a,b)>1\}|=|A\setminus A(b)|>|A|/(1+\varepsilon).$
+Hence
+$|A|\log N\geq\sum_{a\in A}\log a\geq\frac{|A|}{1+\varepsilon}\sum_{b\in B\setminus B^{\prime}}\Lambda(b),$
+which implies
+$\sum_{b\in B\setminus B^{\prime}}\Lambda(b)\leq(1+\varepsilon)\log N.$
+Given the assumption that $\sum_{b\in B}\Lambda(b)>(1+\varepsilon)\log N,$ there must exist some $b_{0}\in B^{\prime}.$ By viewing $A(b_{0})$ as a multiset modulo $b_{0},$ it follows from Lemma 5.6 that $|A(b_{0})|<b_{0}.$ Hence
+$|A|\leq\frac{1+\varepsilon}{\varepsilon}|A(b_{0})|\leq(1+\varepsilon^{-1})b_{0}\leq(1+\varepsilon^{-1})\max_{b\in B}b.\qed$
+6. Hilbert cubes in perfect powers
+In this section, we apply our first framework to prove the results stated in Section 2.2. To apply the framework, we first estimate the length of an arithmetic progression contained in $\operatorname{PP}\cap[N]$, and then study sumsets in $\operatorname{PP}\cap[N]$. Recall $\operatorname{PP}$ stands for the set of perfect powers.
+6.1. Preliminaries
+There are many conjectures related to sums of perfect powers. Next, we recall the ABC conjecture and the Lander–Parkin–Selfridge conjecture [33], which will be assumed in some results in this section. Recall that for a nonzero integer $n$, its radical is $\operatorname{rad}(n)=\prod_{p\mid n}p$.   Conjecture 6.1 (ABC conjecture).
+For each $\varepsilon>0$, there is a constant $K_{\varepsilon}$, such that whenever $a,b,c$ are nonzero integers with $\gcd(a,b,c)=1$ and $a+b=c$, we have
+$\max\{|a|,|b|,|c|\}\leq K_{\varepsilon}\operatorname{rad}(abc)^{1+\varepsilon}.$      Conjecture 6.2 (Lander–Parkin–Selfridge conjecture).
+Let $m,n,k$ be positive integers. If
+$\sum_{i=1}^{n}a_{i}^{k}=\sum_{j=1}^{m}b_{j}^{k},$
+where $a_{1},a_{2},\ldots,a_{n},b_{1},b_{2},\ldots,b_{m}$ are positive integers such that $a_{i}\neq b_{j}$ for all $1\leq i\leq n$ and $1\leq j\leq m$, then $m+n\geq k$.
+For our purpose, we only need the following special case of Conjecture 6.2. The case $k=5$ of this conjecture was first formulated by Erdős.   Conjecture 6.3 (Lander–Parkin–Selfridge conjecture, special case).
+There is $k_{0}$, such that whenever $k\geq k_{0}$ is an integer, there do not exist positive integers $a_{1},a_{2},b_{1},b_{2}$ such that $a_{1}^{k}+a_{2}^{k}=b_{1}^{k}+b_{2}^{k}$ and $\{a_{1},a_{2}\}\neq\{b_{1},b_{2}\}$. Equivalently, if $k$ is sufficiently large, then the set of $k$-th powers forms a Sidon set.
+In Section 6.4, we will use some basic tools from graph theory. Recall that a bipartite graph $G$ with bipartition $(A,B)$ is a graph with vertex set $A\cup B$ such that no two vertices in $A$ (resp. $B$) are adjacent. $K_{s,t}$ denotes a complete bipartite graph with bipartition $(A,B)$, where $|A|=s$ and $|B|=t$, that is, there is an edge between $a$ and $b$ for all $a\in A$ and $b\in B$. The following is the Kövári–Sós–Turán theorem [32], a fundamental result in extremal graph theory.   Lemma 6.4 (Kövári–Sós–Turán theorem).
+Let $G$ be a bipartite graph with bipartition $(U,V)$ such that $|U|=m$ and $|V|=n$. Assume that there does not exist a set $X\subseteq U$ with size $s$ and a set $Y\subseteq V$ with size $t$, such that $x$ and $y$ are adjacent for all $x\in X$ and $y\in Y$. Then the number of edges of $G$ is at most $(s-1)^{1/t}(n-t+1)m^{1-1/t}+(t-1)m.$
+6.2. Number of $k$-th powers in an arithmetic progression: Proof of Theorem 2.5
+Recall that for each $k\geq 2$, $N,q\geq 1$ and $a\in\mathbb{Z}$, $Q_{k}(N;q,a)$ is the number of $k$-th powers in the arithmetic progression $a+q,a+2q,\ldots,a+Nq$. Also recall that $Q_{k}(N)=\max_{q\geq 1,a\geq 0}Q_{k}(N;q,a)$.
+In this subsection, we prove Theorem 2.5. A key ingredient of our proof is the following result of Bourgain and Demeter [6] on the upper bound of $Q_{k}(N;q,a)$. For the sake of completeness, we make their upper bound explicit.   Proposition 6.5 (Bourgain-Demeter).
+For each polynomial $P_{k}\in\mathbb{Z}[x]$ of degree $k\geq 1$ and each $a\in\mathbb{Z}$ and $N,q\geq 1$, we have
+$\#\{1\leq j\leq N:a+jq\in P_{k}(\mathbb{Z})\}\leq(4\tau(q))^{k-1}N^{1/k},$
+where $\tau(q)$ denotes the number of divisors of $q$. In particular,
+$Q_{k}(N;q,a)\leq(4\tau(q))^{k-1}N^{1/k}$
+for each $k\geq 2$, $a\geq 0$, and $q,N\geq 1$.    Proof.
+We prove the result by induction on $k$. The case $k=1$ is trivial. Assume the statement holds for $k$ and let $P_{k+1}$ be a polynomial of degree $k+1$. If there is no $t\in\mathbb{Z}$ such that $P_{k+1}(t)\in\{a+q,a+2q,\ldots,a+Nq\}$, then we are done. Next assume that $t_{0}$ is the smallest integer such that $P_{k+1}(t_{0})\in\{a+q,a+2q,\ldots,a+Nq\}$. Then we can write
+$P_{k+1}(x)-P_{k+1}(t_{0})=(x-t_{0})P_{k}(x)$
+for some polynomial $P_{k}\in Z[x]$ with degree $k$. It follows that for each $t\in\mathbb{Z}$ with $P_{k+1}(t)\neq P_{k+1}(t_{0})$ and $P_{k+1}(t)\in\{a+q,a+2q,\ldots,a+Nq\}$, we have
+$P_{k+1}(t)-P_{k+1}(t_{0})=(t-t_{0})P_{k}(t)\in q\mathbb{Z},$
+where $t-t_{0}=n_{1}q_{1}$ and $P_{k}(t)=n_{2}q_{2}$ for some nonzero integers $n_{1},n_{2},q_{1},q_{2}$ with $q_{1}q_{2}=q$, $n_{1}\geq 1$, and $n_{1}|n_{2}|\leq N$. It follows that either $n_{1}\leq N^{1/(k+1)}$ or $|n_{2}|\leq N^{k/(k+1)}$.
+Fix a pair $(q_{1},q_{2})$. In the first case, that is, $n_{1}\leq N^{1/(k+1)}$, there are at most $N^{1/(k+1)}$ possible values of $t$. In the second case, by considering the case $n_{2}>0$ and $n_{2}<0$ separately, there are at most
+$2(4\tau(q_{2}))^{k-1}(N^{k/(k+1)})^{1/k}\leq 2(4\tau(q))^{k-1}N^{1/(k+1)}$
+possible values of $t$ by the inductive hypothesis.
+Since these are $\tau(q)$ possible pairs $(q_{1},q_{2})$, we conclude that
+$\#\{1\leq j\leq N:a+jq\in P_{k}(\mathbb{Z})\}\leq\tau(q)(N^{1/(k+1)}+2(4\tau(q))^{k-1}N^{1/(k+1)})+1\leq(4\tau(q))^{k}N^{1/(k+1)},$
+as required. ∎
+The following lemma shows to estimate $Q_{k}(N)$, it suffices to consider those $Q_{k}(N;q,a)$ with $\gcd(a,q)=1$.   Lemma 6.6.
+Let $k\geq 2$ and $N\geq 1$. If $a\in\mathbb{Z}$ and $q\geq 1$ such that $\gcd(a,q)>1$, then there exist $a^{\prime}\in\mathbb{Z}$ and $q^{\prime}\geq 1$ such that $Q_{k}(N;q,a)\leq Q_{k}(N;q^{\prime},a^{\prime})$ and $\gcd(a^{\prime},q^{\prime})<\gcd(a,q)$.    Proof.
+We may assume that $Q_{k}(N;q,a)\geq 2$, otherwise the lemma is trivial. Since $\gcd(a,q)>1$, we can find a prime $p\mid\gcd(a,q)$. Note that if $p^{k}\mid\gcd(a,q)$, then $Q_{k}(N;q,a)=Q_{k}(N;q/p^{k},a/p^{k})$ and we are done. Next assume that $p^{k}\nmid\gcd(a,q)$. Let $j$ be the smallest integer such that $a+jq$ is a $k$-th power. Let $j^{\prime}>j$ be an integer such that $a+j^{\prime}q$ is a $k$-th power. Since $p\mid\gcd(a+jq,a+j^{\prime}q)$, it follows that $p^{k}\mid\gcd(a+jq,a+j^{\prime}q)\mid(j^{\prime}-j)q$. Thus, $\tilde{q}\mid(j^{\prime}-j)q$, where $\tilde{q}=\operatorname{lcm}(p^{k},q)$. This shows that all $k$-th powers in the progression $a+q,a+2q,\ldots,a+Nq$ are actually contained in the progression $a+jq,a+jq+\tilde{q},a+jq+2\tilde{q},\ldots,a+jq+(N-1)\tilde{q}$, that is, $Q_{k}(N;q,a)\leq Q_{k}(N;\tilde{q},a+jq-\tilde{q})$. Since $p^{k}\mid\gcd(\tilde{q},a+jq)$, by the same observation, we have $Q_{k}(N;q,a)\leq Q_{k}(N;q^{\prime},a^{\prime})$, where $q^{\prime}=\tilde{q}/p^{k}$ and $a^{\prime}=(a+jq-\tilde{q})/p^{k}$. Note that
+$\gcd(a^{\prime},q^{\prime})=\gcd(a+jq-\tilde{q},\tilde{q})/p^{k}=\gcd(a+jq,\operatorname{lcm}(p^{k},q))/p^{k}\mid\gcd(a+jq,q)=\gcd(a,q).$
+Also, note that $p^{k}\nmid q$ since $p^{k}\mid(a+jq)$ and $p^{k}\nmid\gcd(a,q)$. It follows that $p\nmid q^{\prime}$ and thus $\gcd(a^{\prime},q^{\prime})\leq\gcd(a,q)/p$, as required. ∎    Lemma 6.7.
+Assume the ABC conjecture. If $k\geq 4$, $q\geq 1,a\geq 0$, $\gcd(a,q)=1$, and $Q_{k}(N;q,a)\geq 3$, then $q\leq KN^{60}$, where $K$ is an absolute constant.    Proof.
+Assume that $a+j_{1}q,a+j_{2}q,a+j_{3}q$ are $k$-th powers with $1\leq j_{1}<j_{2}<j_{3}\leq N$. Say $a+j_{i}q=x_{i}^{k}$ for $1\leq i\leq 3$. Then
+$(j_{3}-j_{2})x_{1}^{k}+(j_{1}-j_{3})x_{2}^{k}=(j_{1}-j_{2})a+j_{3}(j_{1}-j_{2})q=(j_{1}-j_{2})x_{3}^{k}.$
+On the other hand, since $\gcd(a,q)=1$, it follows that
+$\gcd(x_{1}^{k},x_{2}^{k})=\gcd(a+j_{1}q,a+j_{2}q)=\gcd(a+j_{1}q,(j_{2}-j_{1})q)=\gcd(a+j_{1}q,j_{2}-j_{1})\leq j_{2}-j_{1}\leq N$
+and thus
+$D=\gcd((j_{3}-j_{2})x_{1}^{k},(j_{1}-j_{3})x_{2}^{k})\leq(j_{3}-j_{2})(j_{3}-j_{1})\gcd(x_{1}^{k},x_{2}^{k})\leq N^{3}.$
+Let
+$A=(j_{3}-j_{2})x_{1}^{k}/D,B=(j_{1}-j_{3})x_{2}^{k}/D,C=(j_{1}-j_{2})x_{3}^{k}/D.$
+Then we have $A+B=C$ and $\gcd(A,B)=1$. Let $K=K_{1/6}$ from the ABC conjecture stated in Conjecture 6.1. It follows that
+$\frac{x_{1}^{k}x_{2}^{k}x_{3}^{k}}{N^{9}}\leq|ABC|\leq(K_{1/6}\operatorname{rad}(ABC)^{1+\frac{1}{6}})^{3}\leq K_{1/6}^{3}(N^{3}x_{1}x_{2}x_{3})^{7/2}.$
+Thus,
+$q^{3/8}\leq q^{3(k-7/2)/k}\leq(x_{1}x_{2}x_{3})^{k-7/2}\leq K_{1/6}^{3}N^{20},$
+and it follows that $q\ll N^{60}$, as required. ∎
+Now we are ready to conclude the proof of Theorem 2.5.   Proof of Theorem 2.5.
+By Lemma 6.6 and Lemma 6.7, if $Q_{k}(N)\geq 3$, then
+$Q_{k}(N)=\max\{Q_{k}(N;q,a):1\leq q\leq KN^{60},a\geq 0,\gcd(a,q)=1\},$
+where $K$ is the absolute constant from Lemma 6.7. The theorem then follows from applying Proposition 6.5 for each $Q_{k}(N;q,a)$ in the above set, and the well-known upper bound on the divisor function [38]. ∎
+Observe that the upper bound on $Q_{k}(N)$ is trivial in Theorem 2.5 when $k>C^{\prime}\log\log N$ for some constant $C^{\prime}$. For our applications in perfect powers, $k$ is not fixed, and we record the following bound that is more suitable for this purpose.   Proposition 6.8.
+Assume the ABC conjecture. We have $Q_{k}(N)\leq CN^{61/k}$ for all $k\geq 2$ and $N\geq 1$, where $C$ is an absolute constant.    Proof.
+The result is trivial for $k\leq 60$, so we may assume that $k\geq 61$. Let $K$ be the absolute constant from Lemma 6.7. Note that if $a\geq 0$ and $q\leq KN^{60}$, then $\{a+jq:1\leq j\leq N\}\subseteq\{a+\ell:1\leq\ell\leq KN^{61}\}$ and thus
+$Q_{k}(N;q,a)\leq(a+KN^{61})^{1/k}-a^{1/k}+1\leq(KN^{61})^{1/k}+1\leq 2KN^{61/k}.$
+The proposition then follows from Lemma 6.6 and Lemma 6.7. ∎    Remark 6.9.
+Here, we do not attempt to optimize the constant $61$ in the exponent of the above proposition. It can certainly be improved by optimizing the parameters in Lemma 6.7 and the above proof.
+We end the subsection with a brief remark on another upper bound on $Q_{k}(N)$ conditional on Conjecture 6.3.   Remark 6.10.
+If $k\geq 5$, then Conjecture 6.3 implies that $Q_{k}(N)\leq\sqrt{N}+N^{1/4}+1$. Indeed, consider an arithmetic progression $a+d,a+2d,\ldots,a+Nd$ and let $S=\{1\leq j\leq N:a+jd\text{ is a $k$-th power}\}.$ Then Conjecture 6.3 implies that $S$ is a Sidon set and thus the upper bound on $|S|$ follows from a classical result of Lindström [34] on Sidon sets contained in $[N]$.
+6.3. Arithmetic progressions in perfect powers: Proof of Theorem 2.4
+As mentioned in the introduction, under the ABC conjecture, Hajdu [27] showed that if an arithmetic progression $\{a+qj:1\leq j\leq\ell\}$ is contained in the set of perfect powers, then $\ell$ can be bounded in terms of a tower type in $\gcd(a,q)$. In the next proposition, we show that if $\gcd(a,q)>1$, then his bound can be significantly improved unconditionally; we also obtain an even better upper bound conditional on the ABC conjecture.   Proposition 6.11.
+Assume that an arithmetic progression $\{a+qj:1\leq j\leq\ell\}$ is contained in the set of perfect powers with $\Delta=\gcd(a,q)>1$. Let $r$ be a prime divisor of $\Delta$ and let $r^{\alpha}\mid\mid\Delta$. Then $\ell\leq\exp(C(\log\omega(\alpha))^{9})$, where $C$ is an absolute constant and $\omega(\alpha)$ counts the number of prime divisors of $\alpha$. Moreover, we have the stronger bound $\ell\ll\omega(\alpha)$ under the ABC Conjecture.    Proof.
+For each $1\leq j\leq\ell$, since $a+qj$ is a perfect power, we can write $a+qj=x_{j}^{y_{j}}$, where $x_{j}$ is a positive integer and $y_{j}$ is a prime. For each $1\leq j\leq\ell-1$, since
+$\gcd(x_{j}^{y_{j}},x_{j+1}^{y_{j+1}})=\gcd(a+qj,a+q(j+1))=\gcd(a+qj,q)=\Delta,$
+it follows that $r^{\alpha}\mid\mid x_{j}^{y_{j}}$ or $r^{\alpha}\mid\mid x_{j+1}^{y_{j+1}}$, and thus $y_{j}\mid\alpha$ or $y_{j+1}\mid\alpha$. Equivalently, for each $1\leq j\leq\ell-1$, at least one of $y_{j}$ and $y_{j+1}$ is a prime divisor of $\alpha$. It follows that
+(18)  $\ell\ll\sum_{p\mid\alpha}Q_{p}(\ell;q,a).$
+Since there is no $4$-term arithmetic progression consisting of squares (see Section 2.2), by Szemerédi’s theorem [50], $Q_{2}(\ell;q,a)=o(\ell)$. For each $p\geq 3$, since there is no $3$-term arithmetic progression consisting of $p$-th powers (see Section 2.2), by the best-known quantitative bound on Roth’s theorem due to Bloom and Sisask [3], there exists a positive absolute constant $c$ such that
+$Q_{p}(\ell;q,a)\leq\frac{\ell}{\exp(c(\log\ell)^{1/9})}.$
+Thus, inequality (18) implies that
+$\ell\ll\omega(\alpha)\frac{\ell}{\exp(c(\log\ell)^{1/9})}$
+and we conclude that
+$\ell\leq\exp(C(\log\omega(\alpha))^{9}),$
+where $C$ is an absolute constant.
+Next, we assume the ABC conjecture. We bound the right-hand side of inequality (18) by dividing primes into the following three groups:
+(19)  $\ell\ll\sum_{p\mid\alpha}Q_{p}(\ell;q,a)\leq\sum_{p\leq 61}Q_{p}(\ell;q,a)+\sum_{67\leq p\leq 61\log_{2}\ell}Q_{p}(\ell;q,a)+\sum_{\begin{subarray}{c}p\mid\alpha\\
+p>61\log_{2}\ell\end{subarray}}Q_{p}(\ell;q,a).$
+For each $p\leq 61$, since there is no $4$-term arithmetic progression consisting of $p$-th powers, by Szemerédi’s theorem, $Q_{p}(\ell;q,a)=o(\ell)$. It follows the first sum $\sum_{p\leq 61}Q_{p}(\ell;q,a)$ on the right-hand side of inequality (19) is $o(\ell)$. For the second sum and the third sum, Proposition 6.8 implies that
+$\sum_{67\leq p\leq 61\log_{2}\ell}Q_{p}(\ell;q,a)\ll\ell^{61/67}\log\ell,\quad\sum_{\begin{subarray}{c}p\mid\alpha\\
+p>61\log_{2}\ell\end{subarray}}Q_{p}(\ell;q,a)\ll\omega(\alpha).$
+We conclude that $\ell\ll\omega(\alpha)$, as required. ∎
+Now we are ready to prove Theorem 2.4.   Proof of Theorem 2.4.
+Let $\Delta=\gcd(a_{0},q)$. If $\Delta=1$, we know that $\ell\ll 1$ by Hajdu’s result [27]. Next, assume that $\Delta>1$. Let $p$ be a divisor of $\Delta$ and let $p^{\alpha}\mid\mid\Delta$. Then $\alpha\ll\log a_{0}$. By Proposition 6.11,
+$\ell\ll\omega(\alpha)\ll\frac{\log\alpha}{\log\log\alpha}\ll\frac{\log\log a_{0}}{\log\log\log a_{0}},$
+as required. ∎
+6.4. Sumsets in shifted perfect powers
+In view of the general framework we have developed in Theorem 3.1, we need to bound $f(N)$. When $a_{0}=0$, by adapting the techniques used in Gyarmati, Sárközy, and Stewart [26, Section 4], Dietmann and Elshotlz [14, Proposition 4.6] showed that $f(N)\ll(\log N)^{L}$ by taking $k=5$. However, their techniques do not extend to the general setting where $a_{0}>0$. We obtain a bound for $f(N)$ for a general $a_{0}$ in Section 6.4.1, and for some specific $a_{0}$ in Section 6.4.2.
+6.4.1. A bound for arbitrary $a_{0}$
+Recently, inspired by questions related to generalizations of Diophantine tuples, the first and the third author studied product sets in shifted perfect powers [10]. Here we study sumsets in shifted perfect powers following a similar approach. The following proposition is an additive analogue of [10, Theorem 2.2].   Proposition 6.12.
+Let $B_{1},B_{2}\subseteq[N]$ and $a_{0}\geq 0$. If $a_{0}+B_{1}+B_{2}\subset\operatorname{PP}$, then
+$\min\{|B_{1}|,|B_{2}|\}\ll\exp(L(\log\log(a_{0}+N))^{2}),$
+where $L$ is an absolute constant, and the implied constant is absolute. Moreover, further assuming Conjecture 6.3, we have the stronger bound that
+$\min\{|B_{1}|,|B_{2}|\}\ll(\log(a_{0}+N))^{L}.$
+The proof of the proposition is very similar to the proof of [10, Theorem 2.2], so we only sketch the proof. A key ingredient of the proof is the following lemma related to sumsets in $k$-th powers, which can be viewed as an additive analogue of [10, Theorem 2.7]. It can be proved by combining tools from character sum estimates over finite fields and sieve methods. The proof is almost identical to the proof of [10, Theorem 2.7] presented in [10, Section 6.2] (see also [17]), and thus we omit the details.   Lemma 6.13.
+Assume that $A_{1},A_{2}\subseteq[N]$ and $a_{0}\geq 0$ such that $a_{0}+A_{1}+A_{2}$ is contained in the set of $k$-th powers, where $2\leq k\leq 3\log(a_{0}+N)$. Then there are two absolute constants $L_{1},L_{2}$ such that either $|A_{1}|\leq L_{1}\log\log(a_{0}+N)$ or $|A_{2}|\leq(\log(a_{0}+N))^{L_{2}}$.
+Now we are ready to prove Proposition 6.12.   Proof of Proposition 6.12.
+Let $G$ be the complete bipartite graph with bipartition $(B_{1},B_{2})$. By definition, for each $b_{1}\in B_{1}$ and $b_{2}\in B_{2}$, $a_{0}+b_{1}+b_{2}$ is a perfect power; thus, we can write $a_{0}+b_{1}+b_{2}=x^{p}$ for some positive integer $x$ and a prime $p$, and we color the edge $b_{1}b_{2}$ by the smallest such $p$. Note that each prime $p$ we used to color some edge satisfies that $p\leq\log_{2}(a_{0}+2N)\leq 3\log M$, where $M=a_{0}+N$. Let $L_{1},L_{2}$ be the two absolute constants from Lemma 6.13. Then it follows from Lemma 6.13 that $G$ does not contain a monochromatic $K_{\lfloor(\log M)^{L_{2}}\rfloor+1,\lfloor L_{1}\log\log M\rfloor+1,}$ as a subgraph. Thus, for each prime $p\leq 3\log M$, Lemma 6.4 implies that the number of edges in $G$ with color $p$ is at most
+$(\log M)^{L_{2}/(L_{1}\log\log M)}|B_{2}||B_{1}|^{1-1/\lceil L_{1}\log\log M\rceil}+(L_{1}\log\log M)|B_{1}|.$
+Since the total number of edges in $G$ is $|B_{1}||B_{2}|$, it follows that
+$|B_{1}||B_{2}|\leq 3\log M\bigg(((\log M)^{L_{2}/(L_{1}\log\log M)}|B_{2}||B_{1}|^{1-1/\lceil L_{1}\log\log M\rceil}+(L_{1}\log\log M)|B_{1}|\bigg).$
+It follows that either $|B_{2}|\ll\log M\log\log M$ or
+$|B_{1}|\ll(3\log M)^{\lceil L_{1}\log\log M\rceil+L_{2}}\leq\exp(L_{3}(\log\log(a_{0}+N))^{2}),$
+where $L_{3}$ is an absolute constant, as required.
+Next, let $k_{0}$ be the constant from Conjecture 6.3. For each $k_{0}\leq p\leq 3\log M$, we claim that $G$ does not contain a monochromatic $K_{2,2}$ in color $p$ as a subgraph. Indeed, suppose otherwise there exist $a_{1},a_{2}\in A$ and $b_{1},b_{2}\in B$ with $a_{1}<a_{2}$ and $b_{1}<b_{2}$ such that $a_{0}+a_{i}+b_{j}$ is a $p$-th power for $i,j\in\{1,2\}$, then we have
+$(a_{0}+a_{1}+b_{1})+(a_{0}+a_{2}+b_{2})=(a_{0}+a_{1}+b_{2})+(a_{0}+a_{2}+b_{1})$
+with $a_{0}+a_{1}+b_{1}<\min\{a_{0}+a_{1}+b_{2},a_{0}+a_{2}+b_{1}\}$, violating Conjecture 6.3. Thus, for each prime $k_{0}\leq p\leq 3\log M$, Lemma 6.4 implies that the number of edges in $G$ with color $p$ is at most $|B_{2}||B_{1}|^{1/2}+|B_{1}|.$ By considering the contributions of edges in $G$ with color $p<k_{0}$ and $p\geq k_{0}$ separately, we have
+$|B_{1}||B_{2}|\ll k_{0}(\log M)^{L_{2}/(L_{1}\log\log M)}|B_{2}||B_{1}|^{1-1/\lceil L_{1}\log\log M\rceil}+\log M(|B_{2}||B_{1}|^{1/2}+|B_{1}|).$
+It then follows that $|B_{2}|\ll\log M$ or $|B_{1}|\ll(\log M)^{L_{2}}+(\log M)^{2}$, as required. ∎
+We also prove the following version of Proposition 6.12, where we obtain an improved upper bound by imposing a stronger assumption.   Proposition 6.14.
+Let $B_{1},B_{2}\subseteq[N]$ and $a_{0}\geq 0$. Let $g$ be a positive integer with $g\leq\log_{2}N$. If for each $b_{1}\in B_{1}$ and $b_{2}\in B_{2}$, there is a positive integer $x$ and a prime factor $p$ of $g$ such that $a_{0}+b_{1}+b_{2}=x^{p}$, then
+$\min\{|B_{1}|,|B_{2}|\}\ll(\log N)^{L},$
+where $L$ is an absolute constant, and the implied constant is absolute.
+A key ingredient is the following finite field model, which has appeared in [14, Lemma 14.7].   Lemma 6.15.
+Let $\varepsilon>0$. Let $g$ be a positive integer and $p\equiv 1\pmod{g}$ be a prime. If $A_{p},B_{p}\subseteq\mathbb{Z}_{p}$ such that for each $a\in A_{p}$ and $b\in B_{p}$, there is $y\in\mathbb{Z}_{p}$ and a prime factor $q$ of $g$ such that $a+b=y^{q}$. Then $|A_{p}||B_{p}|\ll_{\varepsilon}p^{1+\varepsilon}$.
+Now we are ready to prove Proposition 6.14.   Proof of Proposition 6.14.
+Let $A=a_{0}+B_{1}$ and let $B=B_{2}$. Then $A\subseteq a_{0}+[N]$ and $B\subseteq[N]$.
+For each prime $p\equiv 1\pmod{g}$, let $A_{p}$ be the image of $A$ modulo $p$ and view $A_{p}$ as a subset of $\mathbb{Z}_{p}$, and define $B_{p}$ similarly. Then by assumption, for each $a\in A_{p}$ and $b\in B_{p}$, there is $y\in\mathbb{Z}_{p}$ and a prime factor $q$ of $g$ such that $a+b=y^{q}$. Thus, Lemma 6.15 implies that $|A_{p}||B_{p}|\ll_{\varepsilon}p^{1+\varepsilon}$. In particular, $\min\{|A_{p}|,|B_{p}|\}\ll p^{3/4}$.
+By a quantitative version of Linnik’s theorem (see, for example, [30, Corollary 18.8]), there exists an absolute constant $L$ such that if $Q\geq g^{L}$, then
+$\sum_{\begin{subarray}{c}p\leq Q\\
+p\equiv 1\pmod{g}\end{subarray}}\log p\gg\frac{Q}{\phi(g)\sqrt{g}},$
+where the implied constant is absolute and $\phi$ is Euler’s totient function. Let $\mathcal{P}=\{p\equiv 1\pmod{g}:p\leq Q\}$, where $Q=(100\log N)^{L+100}$. Since $g\leq\log_{2}N$, we have $Q\geq g^{L}$. We partition the set $\mathcal{P}$ into two subsets:
+$\mathcal{P}_{A}=\{p\in\mathcal{P}:|A_{p}|\leq|B_{p}|\},\quad\mathcal{P}_{B}=\{p\in\mathcal{P}:|A_{p}|>|B_{p}|\}.$
+Without loss of generality, we may assume that
+$\sum_{p\in\mathcal{P_{A}}}\frac{\log p}{|A_{p}|}\geq\sum_{p\in\mathcal{P_{B}}}\frac{\log p}{|B_{p}|}.$
+It follows from the quantitative Linnik’s theorem that
+$\displaystyle\sum_{p\in\mathcal{P}}\frac{\log p}{|A_{p}|}\gg\sum_{p\in\mathcal{P_{A}}}\frac{\log p}{|A_{p}|}+\sum_{p\in\mathcal{P_{B}}}\frac{\log p}{|B_{p}|}=\sum_{p\in\mathcal{P}}\frac{\log p}{\min\{|A_{p}|,|B_{p}|\}}\gg\sum_{p\in\mathcal{P}}\frac{\log p}{p^{3/4}}\gg\frac{Q^{1/4}}{g^{3/2}}.$
+Therefore, from the prime number theorem and Gallagher’s larger sieve [21], we have
+$|A|\leq\frac{\sum_{p\in\mathcal{P}}\log p-\log N}{\sum_{p\in\mathcal{P}}\frac{\log p}{|A_{p}|}-\log N}\ll_{\varepsilon}\frac{Q}{\frac{Q^{1/4}}{g^{3/2}}-\log N}\ll(\log N)^{L^{\prime}},$
+where $L^{\prime}$ is an absolute constant. ∎
+6.4.2. Improved bounds under extra assumptions
+In this section, we provide an improvement on Proposition 6.12 under some extra assumptions. We will see in Section 6.5 that these assumptions are ultimately satisfied if $a_{0}$ has a “small” prime factor. For a prime $p$ and a positive integer $n$, we use $v_{p}(n)$ to denote the largest integer $m$ with $p^{m}\mid n$ (equivalently, $p^{m}\mid\mid n$).
+First, we consider the case where $a_{0}$ is even.   Proposition 6.16.
+There exists a positive constant $L$ with the following property: if $a_{0}\geq 0$ is even, and $B_{1},B_{2},\ldots,B_{13}\subseteq[N]$ such that $a_{0}+\sum_{i\in I}B_{i}\subset\operatorname{PP}$ for each $I\subseteq[13]$ with $|I|\in\{2,4\}$, then $\min_{i}|B_{i}|\ll(\log N)^{L}$, where the implied constant is absolute.    Proof.
+If $a_{0}=0$, this has been proved in [14, Proposition 4.6]. Next, assume that $a_{0}\geq 2$.
+Note that each element in $[N]$ can be uniquely written as $2^{k}(4\ell+\varepsilon)$ where $k,\ell,\varepsilon$ are integers with $0\leq k\leq\lfloor\log_{2}N\rfloor$ and $\varepsilon\in\{-1,1\}$.
+We may assume that for each $i\in[13]$, there is $0\leq k_{i}\leq\log_{2}N$ and $\varepsilon_{i}\in\{-1,1\}$, such that all elements in $B_{i}$ are of the form $2^{k_{i}}(4\ell+\varepsilon_{i})$. Indeed, by the pigeonhole principle, we may pass each $B_{i}$ to a subset $B_{i}^{\prime}$ with $|B_{i}^{\prime}|\geq|B_{i}|/(4\log N)$ and the factor $\log N$ can be absorbed in our estimate.
+Applying pigeonhole again, by relabeling the indices, we may assume that there is $\varepsilon_{0}\in\{1,-1\}$, such that all elements in $B_{i}$ have the form $2^{k_{i}}(4\ell+\varepsilon_{0})$ for each $i\in[7]$.
+We claim that $k_{i}\geq 1$ for at least 4 different $i\in[7]$. Suppose otherwise, without loss of generality, we may assume $k_{1}=k_{2}=k_{3}=k_{4}=0$. If $4\mid a_{0}$, then for $b_{1}\in B_{1}$ and $b_{2}\in B_{2}$, we have $a_{0}+b_{1}+b_{2}\equiv 2\pmod{4}$ and in particular $a_{0}+b_{1}+b_{2}$ is not a perfect power. Thus, we have $a_{0}\equiv 2\pmod{4}$. In that case, for $b_{1}\in B_{1},b_{2}\in B_{2},b_{3}\in B_{3},b_{4}\in B_{4}$, we have $a_{0}+b_{1}+b_{2}+b_{3}+b_{4}\equiv 2\pmod{4}$ and in particular $a_{0}+b_{1}+b_{2}+b_{3}+b_{4}$ is not a perfect power, a contradiction. This proves the claim.
+By the claim, without loss of generality, assume that $1\leq k_{1}\leq k_{2}\leq k_{3}\leq k_{4}$. Let $b_{1}\in B_{1},b_{2}\in B_{2},b_{3}\in B_{3},b_{4}\in B_{4}$. Let $k=v_{2}(a_{0})$. We consider the following cases:
+Case 1: There exist $1<i<j$ such that $k,k_{i},k_{j}$ are distinct. In this case, we have $v_{2}(a_{0}+b_{i}+b_{j})=\min\{k,k_{i},k_{j}\}\leq k_{4}$.
+Assume next Case 1 does not hold. Then there are at most $2$ distinct elements in $\{k_{1},k_{2},k_{3},k_{4}\}$.
+Then we have the following cases:
+Case 2a: $k_{1}=k_{2}=k_{3}=k_{4}$. We have $v_{2}(b_{1}+b_{2})=k_{1}+1$ and $v_{2}(b_{1}+b_{2}+b_{3}+b_{4})\geq k_{1}+2$. If $k\neq k_{1}+1$, then we have $v_{2}(a_{0}+b_{1}+b_{2})=\min\{k,k_{1}+1\}\leq k_{1}+1$; if $k=k_{1}+1$, then we have $v_{2}(a_{0}+b_{1}+b_{2}+b_{3}+b_{4})=k_{1}+1$.
+Case 2b: there are precisely $2$ distinct elements in $\{k_{1},k_{2},k_{3},k_{4}\}$ and $k\in\{k_{1},k_{2},k_{3},k_{4}\}$.
+(a)
+If $k=k_{i}=k_{j}$ for some $1\leq i<j\leq 4$, then we have $v_{2}(b_{i}+b_{j})=k_{i}+1$ and $v_{2}(a_{0}+b_{i}+b_{j})=k_{i}$.
+(b)
+Otherwise, $k=k_{i}$ for some unique $i\in[4]$. Note that $k_{1}\neq k_{4}$ and $k\in\{k_{1},k_{4}\}$. If $k=k_{1}$, then $k_{1}<k_{2}$ and thus $v_{2}(a_{0}+b_{2}+b_{3})=k_{1}$; if $k=k_{4}$, then $k_{3}<k_{4}$ and thus $v_{2}(a_{0}+b_{3}+b_{4})=k_{3}$.
+In all of these cases, we can find a set $I\subseteq[7]$ with size 2 or $4$, such that there exists a constant $1\leq g\leq\log_{2}N$, with the property that for each choice of $b_{i}\in B_{i}$, $v_{2}(a_{0}+\sum_{i\in I}b_{i})=g$; since $a_{0}+\sum_{i\in I}b_{i}$ is a perfect power, this implies that $g\geq 2$ and there is a prime divisor $p$ of $g$ and a positive integer $x$ such that $a_{0}+\sum_{i\in I}b_{i}=x^{p}$. Thus, we can apply Proposition 6.14 to get the required estimate. ∎
+Next, we use a similar strategy to prove the following proposition.   Proposition 6.17.
+There exists a positive constant $L$ with the following property: if $p$ is an odd prime, $a_{0}$ is a positive integer with $p\mid a_{0}$, and $B_{1},B_{2},\ldots,B_{9}\subseteq[N]$ consisting of multiples of $p$, such that $a_{0}+\sum_{i\in I}B_{i}\subset\operatorname{PP}$ for each $I\subseteq[9]$ with $|I|\in\{2,3\}$, then $\min_{i}|B_{i}|\ll(\log N)^{L}$, where the implied constant is absolute.    Proof.
+Let $a_{0}=p^{u}(kp+\delta_{0})$, where $u,k,\delta_{0}$ are integers with $1\leq\delta_{0}\leq p-1$. Similar to the proof of Proposition 6.16, we are only going to analyze $v_{p}(a_{0}+\sum_{i\in I}B_{i})$, so without loss of generality, we may assume that $\delta_{0}=1$.
+Note that each element $b\in[N]$ can be uniquely written as $p^{u}(\ell p+\delta)$ where $u,\ell,\delta$ are integers with $0\leq u\leq\lfloor\log_{p}N\rfloor$ and $1\leq\delta\leq p-1$. Consider the following three blocks: $C_{1}=\{1,2,\ldots,\frac{p-3}{2}\}$, $C_{2}=\{\frac{p-1}{2}\}$, and $C_{3}=\{\frac{p+1}{2},\ldots,p-1\}$. We define $\psi(b)=j\in\{1,2,3\}$ if $\delta\in C_{j}$.
+We may assume that for each $i\in[9]$, there is $1\leq u_{i}\leq\log_{2}N$ and $t_{i}\in\{1,2,3\}$, such that all elements in $B_{i}$ are of the form $p^{u_{i}}(kp+\delta)$ with $\psi(\delta)=t_{i}$. Indeed, by the pigeonhole principle, we may pass each $B_{i}$ to a subset $B_{i}^{\prime}$ with $|B_{i}^{\prime}|\geq|B_{i}|/(3\log_{2}N)$ and the factor $\log N$ can be absorbed in our estimate.
+Next, we consider a few different cases.
+Case 1: there exist at least 3 distinct numbers among $u_{1},u_{2},\ldots,u_{9}$. In this case, we can pick $1\leq i<j\leq 9$ such that $u,u_{i},u_{j}$ are distinct. In this case, $v_{p}(a_{0}+b_{i}+b_{j})=\min\{u,u_{i},u_{j}\}\leq u_{i}$ for all $b_{i}\in B_{i}$ and $b_{j}\in B_{j}$.
+Case 2: there are at most $2$ distinct numbers among $u_{1},u_{2},\ldots,u_{9}$. By the pigeonhole, we may assume that $u_{1}=u_{2}=\ldots=u_{5}$.
+Case 2a: $u\neq u_{1}$. By pigeonhole, we may assume that $\psi(B_{1})=\psi(B_{2})$. Let $b_{1}\in B_{1}$ and $b_{2}\in B_{2}$. Note that $v_{p}(b_{1}+b_{2})=u_{1}$ and thus $v_{p}(a_{0}+b_{1}+b_{2})=\min\{u,u_{1}\}\leq u_{1}$.
+Case 2b: $u=u_{1}$.
+(a)
+Suppose there are 3 $B_{i}$’s with $\psi(B_{i})=2$ and $i\leq 5$, say $B_{1},B_{2},B_{3}$. Then we have $v_{p}(a_{0}+b_{1}+b_{2}+b_{3})=u_{1}$ for all $b_{1}\in B_{1}$, $b_{2}\in B_{2}$, and $b_{3}\in B_{3}$.
+(b)
+Otherwise, by pigeonhole, we can find $1\leq i<j\leq 5$ with $\psi(B_{i})=\psi(B_{j})\in\{1,3\}$, say $B_{1},B_{2}$. Then we have $v_{p}(a_{0}+b_{1}+b_{2})=u_{1}$ for all $b_{1}\in B_{1}$ and $b_{2}\in B_{2}$.
+In all of these cases, we can find a set $I\subseteq[7]$ with size 2 or $3$, such that there exists a constant $1\leq g\leq\log_{2}N$, with the property that for each choice of $b_{i}\in B_{i}$, $v_{p}(a_{0}+\sum_{i\in I}b_{i})=g$. Similar to the proof of Proposition 6.16, Proposition 6.14 implies the required estimate. ∎
+6.5. Applications to Hilbert cubes in perfect powers
+We combine all the ingredients we have so far to prove Theorems 2.7 and 2.8.   Proof of Theorem 2.7.
+Consider the set $A=\{a_{1},a_{2},\ldots,a_{d}\}\subseteq[N]$. Since $a_{0}+\Sigma^{*}(A)\subset PP$ and all perfect powers are powerful, for each prime $p$, we can apply Proposition 4.1 to those elements in $A$ which are not multiples of $p$.
+Let $p$ be a prime factor of $a_{0}$ such that $p\leq(\log N)^{1-c}$. By Proposition 4.1(3), the number of elements in $A$ that are not multiples of $p$ is $\leq K^{\prime}p\leq K^{\prime}(\log N)^{1-c}$, where $K^{\prime}$ is an absolute constant. Thus, we may assume that all the elements in $A$ are multiples of $p$, for otherwise we are done; indeed, we can remove all elements in $A$ that are not divisible by $p$ at a cost of at most $K^{\prime}(\log N)^{1-c}$. The theorem follows from applying Theorem 3.1 (c) (with Remark 3.15 in mind) with $k=13$, $f(N)\ll(\log N)^{L}$ from Propositions 6.16 and 6.17, and $g(N)\ll\log N$ from Lemma 2.3(b). ∎    Proof of Theorem 2.8.
+(a) The proof is similar to that of Theorem 2.7. We may assume that all elements $a_{1},a_{2},\ldots,a_{d}$ are multiples of $p$, for otherwise we are done by Proposition 4.1. The theorem follows from applying Theorem 3.1(a) (with Remark 3.15 in mind) with $k=2$, $g(N)\ll\frac{\log\log N}{\log\log\log N}$ from Theorem 2.4, and $f(N)\ll(\log N)^{L}$ from Propositions 6.16 and 6.17.
+(b) By Theorem 3.1(a), we have $d\ll g(N)\log f(N)$ with $k=2$. The theorem follows from the following conditional bounds on $f(N)$ and $g(N)$. Under the ABC conjecture, Theorem 2.4, and Proposition 6.12 imply that
+$f(N)\leq\exp(O(\log\log N)^{2}),\quad g(N)\ll\frac{\log\log N}{\log\log\log N};$
+under Conjecture 6.3, Proposition 6.12 implies the stronger bound that $f(N)\ll(\log N)^{L}$. ∎
+7. Hilbert cubes in smooth numbers
+In this section, we prove the results mentioned in Section 2.3 about Hilbert cubes in $y(N)$-smooth numbers. Here we apply a mixture of our two frameworks.
+First, we use Theorems 1.5 and 1.6 to deduce Corollaries 2.11 and 2.12.   Proof of Corollary 2.11.
+Let $c>0$ be the constant from Theorem 1.5 with $\varepsilon=1$. Assume $|A|\geq 10(y(N)/c)^{1/2}$, for otherwise we are already done. Let $B$ be the set of primes in $[y(N)+1,c|A|^{2}]$. Note that $c|A|^{2}\geq 100y(N)$. Since $a_{0}+\Sigma^{*}(A)$ is contained in the set of $y(N)$-smooth integers, for any $b\in B,$ the members of $\Sigma^{*}(A)$ do not run over all residue classes modulo $b.$ It follows from Theorem 1.5 that
+$y(N)^{1/2}\geq\log N\gg|A|\sum_{X<p\leq 100y(N)}\frac{\log p}{p},$
+where $X$ is the smallest integer such that
+$\sum_{y(N)<p\leq X}\log p\geq 2\log N.$
+Obviously we must have $X\leq 10y(N).$ Hence
+$\sum_{X<p\leq 100y(N)}\frac{\log p}{p}\geq\sum_{10y(N)<p\leq 100y(N)}\frac{\log p}{p}\gg 1.$
+When $A$ is a multiset, let $B$ be the set of primes in $[y(N)+1,2y(N)]$. Since
+$\sum_{p\in B}\log p\geq\frac{1}{10}y(N)>2\log N,$
+it follows from Theorem 1.6 that
+$|A|\leq 2\max_{b\in B}b\leq 4y(N).\qed$      Proof of Corollary 2.12.
+We may assume that $|A|\geq\frac{\log N}{\log\log N}$, otherwise we are already done. Let $B$ be the set of primes in $[(\log N)^{2-\varepsilon},(\log N)^{2-\varepsilon/2}]\subseteq[1,c|A|^{2}]$. Since $a_{0}+\Sigma^{*}(A)$ is contained in the set of $y(N)$-smooth integers and $y(N)\leq(\log N)^{2-\varepsilon}$, for any $b\in B,$ the members of $\Sigma^{*}(A)$ do not run over all residue classes modulo $b.$ It follows from Theorem 1.5 that
+$\log N\gg|A|\sum_{X<p<(\log N)^{2-\varepsilon/2}}\frac{\log p}{p},$
+where $X$ is the smallest integer such that
+$\sum_{(\log N)^{2-\varepsilon}<p\leq X}\log p\geq 2\log N.$
+Obviously we must have $X\leq 2(\log N)^{2-\varepsilon}.$ Thus
+$\sum_{X<p<(\log N)^{2-\varepsilon/2}}\frac{\log p}{p}\geq\sum_{2(\log N)^{2-\varepsilon}<p<(\log N)^{2-\varepsilon/2}}\frac{\log p}{p}\gg\varepsilon\log\log N.$
+When $A$ is a multiset, let $B$ be the set of primes in $[y(N)+1,10y(N)]$. Since
+$\sum_{p\in B}\log p>2y(N)\geq 2\log N,$
+it follows from Theorem 1.6 that
+$|A|\leq 2\max_{b\in B}b\leq 20y(N).\qed$
+Finally, we present the proof of Theorem 2.13. A main ingredient is the following result of Ruzsa [40] about the greatest prime factor of a sumset.   Lemma 7.1 (Ruzsa).
+Let $A,B$ be sets of integers, $|A|=|B|=k.$ Let $M=\max\{|a+b|:a\in A,b\in B\}.$ If $0\notin A+B,$ then
+$P(A+B)\geq c\frac{k\log k}{\log M}\log\bigg(\frac{\log M}{\log k}\bigg)$
+for some absolute constant $c>0.$    Proof of Theorem 2.13.
+In view of Theorem 3.1(b), it suffices to show that $f(N)=(\log N)^{O(1)}$ and $g(N)\ll(\log N)^{\alpha}$ in the setting of Theorem 3.1. For any $B_{1},B_{2}\subseteq[N],$ if $a_{0}+B_{1}+B_{2}$ is contained in $(\log N)^{\alpha}$-smooth integers, then from Lemma 7.1 we get
+$(\log N)^{\alpha}>c\frac{\min(|B_{1}|,|B_{2}|)}{\log(a_{0}+2N)}.$
+Since $a_{0}\leq N^{K},$ we can take
+$f(N)=\frac{2(2+K)}{c}(\log N)^{\alpha+1}.$
+Consider an arithmetic progression $Q=\{a+id:0\leq i\leq k-1\}\subseteq\mathbb{N}$ with $k\geq 3$. If $d=1,$ a classical result of Sylvester [48] states that $P(Q)>k$ whenever $a\geq k+1$; if $d\geq 2,$ Shorey and Tijdeman [46] showed that $P(Q)>k$ with the only exception $(a,d,k)=(2,7,3).$ These results imply that the length of the longest arithmetic progression in $(\log N)^{\alpha}$-smooth numbers is bounded by $O((\log N)^{\alpha}).$ Thus we can take $g(N)\asymp(\log N)^{\alpha}.$ ∎
+We end the paper with some plausible thoughts on further improving Theorem 2.13 in the setting of sets. Whenever $y(N)\geq(\log N)^{\alpha}$ for some $\alpha>0,$ Lemma 7.1 enables us to deduce an inverse theorem as a corollary of Theorem 3.16, and the bound on the rank gets better when $y(N)$ gets larger.   Corollary 7.2.
+Suppose $y(N)\geq(\log N)^{\alpha}$ for some $\alpha>0,$ $A\subseteq\mathbb{N}$ is a maximal multiset so that $a_{0}+\Sigma^{*}(A)\subseteq S\cap[N]$ for some nonnegative integer $a_{0}$, where $S$ is the set of $y(N)$-smooth numbers. Then, when $N$ is sufficiently large, there is a proper symmetric generalized arithmetic progression $Q$ of rank $r\leq 2(2\lceil 1+\alpha^{-1}\rceil-1)$ such that $|Q\cap A|\geq|A|/2$ and $|Q|\ll|A|^{2\lceil 1+\alpha^{-1}\rceil-r/2+0.2}.$    Proof.
+In the above proof, we have shown that $f(N)\ll(\log N)^{\alpha+1}$ and $g(N)\asymp(\log N)^{\alpha}.$ It follows directly from Theorem 3.16 with $k=2$ and $l=\lceil 1+\alpha^{-1}\rceil$. ∎
+In particular, if $y(N)\geq\log N,$ we get $r\leq 6$ when $A$ is a multiset and $r\leq 14$ when $A$ is a set; if $y(N)\geq N^{c}$ for some $c\in(0,1),$ we can essentially get $r\leq 2$ when $A$ is a multiset and $r\leq 6$ when $A$ is a set. We finish by noting that when $A$ is a set, a strong inverse theorem in the sense of Corollary 7.2 with $r=1$ would give us a sharp bound on $|A|$. To see this, let $A\subseteq[N]$ be maximal so that $\Sigma^{*}(A)$ is contained in $\log N$-smooth numbers. Theorem 2.13 implies that $|A|\ll\log N$. By Lemma 5.4, for each $p>\log N$, we have $|A_{p}|\ll\sqrt{p}$. Suppose there is a symmetric arithmetic progression $Q$ such that $|Q\cap A|\geq|A|/2$ and $|Q|=O(|A|^{8-\frac{1}{2}})=O((\log N)^{15/2}).$ Then $Q=\{jd:-k\leq j\leq k\}$ for some $d\in\mathbb{N}$ with $k=O((\log N)^{15/2}).$ Now we can apply Gallagher’s larger sieve [21] with $A\cap Q$ and $\mathcal{P}=\{\log N<p<100\log N:(p,d)=1\}$ to get
+$|A|\ll\frac{\underset{p\in\mathcal{P}}{\sum}\log p-\log k}{\underset{p\in\mathcal{P}}{\sum}\frac{\log p}{|A_{p}|}-\log k}\ll\frac{\underset{p\in\mathcal{P}}{\sum}\log p-\log k}{\underset{p\in\mathcal{P}}{\sum}\frac{\log p}{\sqrt{p}}-\log k}\ll(\log N)^{1/2}.$
+The key point here is that after taking out powers of $d$ from $\prod|a_{i}-a_{j}|$, we can use the fact that $Q$ is a short arithmetic progression and $d$ has few prime divisors of size $\gg\log N$.
+Acknowledgments
+The third author thanks Ilya Shkredov for helpful discussions on $k$-th powers in arithmetic progressions, and Christian Elsholtz for sharing a copy of [15].
+References
+[1]  A. Balog, J. Rivat, and A. Sárközy.  On arithmetic properties of sumsets.  Acta Math. Hungar., 144(1):18–42, 2014.
+[2]  V. Bergelson and I. Ruzsa.  Squarefree numbers, IP sets and ergodic theory.  In Paul Erdős and his mathematics, I (Budapest, 1999), volume 11 of Bolyai Soc. Math. Stud., pages 147–160. János Bolyai Math. Soc., Budapest, 2002.
+[3]  T. F. Bloom and O. Sisask.  An improvement to the Kelley-Meka bounds on three-term arithmetic progressions, 2023.  arXiv:2309.02353.
+[4]  E. Bombieri, A. Granville, and J. Pintz.  Squares in arithmetic progressions.  Duke Math. J., 66(3):369–385, 1992.
+[5]  E. Bombieri and U. Zannier.  A note on squares in arithmetic progressions. II.  Atti Accad. Naz. Lincei Cl. Sci. Fis. Mat. Natur. Rend. Lincei (9) Mat. Appl., 13(2):69–75, 2002.
+[6]  J. Bourgain and C. Demeter.  On the number of $k$th powers inside arithmetic progressions, 2018.  arXiv:1811.11919.
+[7]  T. C. Brown, P. Erdös, and A. R. Freedman.  Quasi-progressions and descending waves.  J. Combin. Theory Ser. A, 53(1):81–95, 1990.
+[8]  L. Caporaso, J. Harris, and B. Mazur.  Uniformity of rational points.  J. Amer. Math. Soc., 10(1):1–35, 1997.
+[9]  J. Cilleruelo and A. Granville.  Lattice points on circles, squares in arithmetic progressions and sumsets of squares.  In Additive combinatorics, volume 43 of CRM Proc. Lecture Notes, pages 241–262. Amer. Math. Soc., Providence, RI, 2007.
+[10]  E. Croot and C. H. Yip.  Diophantine tuples and product sets in shifted powers.  J. Lond. Math. Soc. (2), 113(3):Paper No. e70499, 2026.
+[11]  H. Darmon and L. Merel.  Winding quotients and some variants of Fermat’s last theorem.  J. Reine Angew. Math., 490:81–100, 1997.
+[12]  M. DeVos, L. Goddyn, B. Mohar, and R. Šámal.  A quadratic lower bound for subset sums.  Acta Arith., 129(2):187–195, 2007.
+[13]  R. Dietmann and C. Elsholtz.  Hilbert cubes in progression-free sets and in the set of squares.  Israel J. Math., 192(1):59–66, 2012.
+[14]  R. Dietmann and C. Elsholtz.  Hilbert cubes in arithmetic sets.  Rev. Mat. Iberoam., 31(4):1477–1498, 2015.
+[15]  C. Elsholtz.  Hilbert cubes in the set of primes.  talk at the workshop “Elementary and Analytic Number Theory”, Mathematisches Forschungsinstitut Oberwolfach, Report no. 12/2003.
+[16]  C. Elsholtz and A. J. Harper.  Additive decompositions of sets with restricted prime factors.  Trans. Amer. Math. Soc., 367(10):7403–7427, 2015.
+[17]  C. Elsholtz and L. Wurzinger.  Sumsets in the set of squares.  Q. J. Math., 75(4):1243–1254, 2024.
+[18]  P. Erdős and A. Sárközy.  On divisibility properties of integers of the form $a+a^{\prime}$.  Acta Math. Hungar., 50(1-2):117–122, 1987.
+[19]  P. Erdős, A. Sárközy, and C. L. Stewart.  On prime factors of subset sums.  J. London Math. Soc. (2), 49(2):209–218, 1994.
+[20]  P. Erdös and A. Rényi.  On a new law of large numbers.  J. Analyse Math., 23:103–111, 1970.
+[21]  P. X. Gallagher.  A larger sieve.  Acta Arith., 18:77–81, 1971.
+[22]  W. Gao and A. Geroldinger.  Zero-sum problems in finite abelian groups: a survey.  Expo. Math., 24(4):337–369, 2006.
+[23]  W. T. Gowers.  A new proof of Szemerédi’s theorem.  Geom. Funct. Anal., 11(3):465–588, 2001.
+[24]  B. Green and T. Tao.  The primes contain arbitrarily long arithmetic progressions.  Ann. of Math. (2), 167(2):481–547, 2008.
+[25]  K. Gyarmati.  On a problem of Diophantus.  Acta Arith., 97(1):53–65, 2001.
+[26]  K. Gyarmati, A. Sárközy, and C. L. Stewart.  On sums which are powers.  Acta Math. Hungar., 99(1-2):1–24, 2003.
+[27]  L. Hajdu.  Perfect powers in arithmetic progression. A note on the inhomogeneous case.  Acta Arith., 113(4):343–349, 2004.
+[28]  N. Hegyvári.  On the dimension of the Hilbert cubes.  J. Number Theory, 77(2):326–330, 1999.
+[29]  N. Hegyvári and A. Sárközy.  On Hilbert cubes in certain sets.  Ramanujan J., 3(3):303–314, 1999.
+[30]  H. Iwaniec and E. Kowalski.  Analytic number theory, volume 53 of American Mathematical Society Colloquium Publications.  American Mathematical Society, Providence, RI, 2004.
+[31]  S. V. Konyagin.  Problems of the set of square-free numbers.  Izv. Ross. Akad. Nauk Ser. Mat., 68(3):63–90, 2004.
+[32]  T. Kövari, V. T. Sós, and P. Turán.  On a problem of K. Zarankiewicz.  Colloq. Math., 3:50–57, 1954.
+[33]  L. J. Lander, T. R. Parkin, and J. L. Selfridge.  A survey of equal sums of like powers.  Math. Comp., 21:446–459, 1967.
+[34]  B. Lindström.  An inequality for $B_{2}$-sequences.  J. Combinatorial Theory, 6:211–212, 1969.
+[35]  L. J. Mordell.  Diophantine equations, volume Vol. 30 of Pure and Applied Mathematics.  Academic Press, London-New York, 1969.
+[36]  R. Mrazović.  Extractors in Paley graphs: a random model.  European J. Combin., 54:154–162, 2016.
+[37]  H. Nguyen and V. Vu.  Optimal inverse Littlewood-Offord theorems.  Adv. Math., 226(6):5298–5319, 2011.
+[38]  J.-L. Nicolas and G. Robin.  Majorations explicites pour le nombre de diviseurs de $N$.  Canad. Math. Bull., 26(4):485–492, 1983.
+[39]  C. Pomerance, A. Sárközy, and C. L. Stewart.  On divisors of sums of integers. III.  Pacific J. Math., 133(2):363–379, 1988.
+[40]  I. Z. Ruzsa.  Large prime factors of sums.  Studia Sci. Math. Hungar., 27(3-4):463–470, 1992.
+[41]  A. Sárközy.  Finite addition theorems. II.  J. Number Theory, 48(2):197–218, 1994.
+[42]  G. N. Sárközy.  On a problem of P. Erdős.  Acta Math. Hungar., 60(3-4):271–282, 1992.
+[43]  A. Schinzel and W. Sierpiński.  Sur certaines hypothèses concernant les nombres premiers.  Acta Arith., 4:185–208; erratum 5 (1958), 259, 1958.
+[44]  T. Schoen.  Arithmetic progressions in sums of subsets of sparse sets.  Acta Arith., 147(3):283–289, 2011.
+[45]  I. Shkredov and J. Solymosi.  The uniformity conjecture in additive combinatorics.  SIAM J. Discrete Math., 35(1):307–321, 2021.
+[46]  T. N. Shorey and R. Tijdeman.  On the greatest prime factor of an arithmetical progression.  In A tribute to Paul Erdős, pages 385–389. Cambridge Univ. Press, Cambridge, 1990.
+[47]  J. Solymosi.  Elementary additive combinatorics.  In Additive combinatorics, volume 43 of CRM Proc. Lecture Notes, pages 29–38. Amer. Math. Soc., Providence, RI, 2007.
+[48]  J. J. Sylvester.  On arithmetical series. I, II.  Mess. (2) 21, 1-19 (1892); 21, 87-120 (1892)., 1892.
+[49]  E. Szemerédi.  On a conjecture of Erdős and Heilbronn.  Acta Arith., 17:227–229, 1970.
+[50]  E. Szemerédi.  On sets of integers containing no $k$ elements in arithmetic progression.  Acta Arith., 27:199–245, 1975.
+[51]  E. Szemerédi and V. Vu.  Long arithmetic progressions in sumsets: thresholds and bounds.  J. Amer. Math. Soc., 19(1):119–169, 2006.
+[52]  E. Szemerédi and V. H. Vu.  Finite and infinite arithmetic progressions in sumsets.  Ann. of Math. (2), 163(1):1–35, 2006.
+[53]  T. Tao and V. H. Vu.  Additive combinatorics, volume 105 of Cambridge Studies in Advanced Mathematics.  Cambridge University Press, Cambridge, paperback edition, 2010.
+[54]  T. Tao and T. Ziegler.  Infinite partial sumsets in the primes.  J. Anal. Math., 151(1):375–389, 2023.
+[55]  W. van Doorn and T. Tao.  Growth rates of sequences governed by the squarefree properties of its translates, 2025.  arXiv:2512.01087.
+[56]  V. H. Vu.  Some new results on subset sums.  J. Number Theory, 124(1):229–233, 2007.
+[57]  A. R. Woods.  Subset sum “cubes” and the complexity of primality testing.  Theoret. Comput. Sci., 322(1):203–219, 2004.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

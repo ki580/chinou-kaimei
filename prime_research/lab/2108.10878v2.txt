@@ -1,0 +1,240 @@
+Refinements to the prime number theorem for arithmetic progressions              Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction and statement of results
+1.1 Main result
+1.2 Connections with classical results
+2 Proof of
+3 Further refinements
+3.1 Powerful moduli
+3.2 Comparison with work of Gallagher
+4 A flexible prime number theorem: Proof of
+References      License: CC BY 4.0   arXiv:2108.10878v2 [math.NT] 21 Sep 2021
+Refinements to the prime number theorem for arithmetic progressions   Jesse Thorner  Address: Department of Mathematics, University of Illinois, Urbana, IL 61801, United States  Email address: jesse.thorner@gmail.com   and  Asif Zaman  Address: Department of Mathematics, University of Toronto, 40 St. George Street, Toronto, ON, Canada M5S 2E4  Email address: zaman@math.toronto.edu  Abstract.
+We prove a version of the prime number theorem for arithmetic progressions that is uniform enough to deduce the Siegel–Walfisz theorem, Hoheisel’s asymptotic for intervals of length $x^{1-\delta}$, a Brun–Titchmarsh bound, and Linnik’s bound on the least prime in an arithmetic progression as corollaries. Our proof uses the Vinogradov–Korobov zero-free region, a log-free zero density estimate, and the Deuring–Heilbronn zero repulsion phenomenon. Improvements exist when the modulus is sufficiently powerful.
+1. Introduction and statement of results
+1.1. Main result
+Let $q\geq 2$. The prime number theorem for arithmetic progressions states that as $x\to\infty$, the primes $p\leq x$ equidistribute in the $\varphi(q)$ residue classes $a\,(\mathrm{mod}{\,q})$ with $\gcd(a,q)=1$. Under the generalized Riemann hypothesis (GRH), primes in intervals of length $h$ equidistribute in residue classes modulo $q$ once $h/\varphi(q)\geq\sqrt{x}(\log x)^{2}$; that is,
+(1.1)  $\sum_{\begin{subarray}{c}x-h<p\leq x\\
+p\equiv a\,(\mathrm{mod}{\,q})\end{subarray}}\log p=\frac{h}{\varphi(q)}+O(\sqrt{x}(\log x)^{2}),\hskip 18.49988ptx\geq q.$
+Unconditional progress towards (1.1) has classical origins; the latest benchmarks are described in Section 1.2. Each such result usually addresses a specific feature: long intervals (e.g., $h=x$), short intervals (e.g., $h=x^{1-\delta}$), small moduli (e.g., $q\leq(\log x)^{100}$), or large moduli (e.g., $q\leq x^{\delta}$). We prove a version of the prime number theorem for arithmetic progressions that interpolates these benchmarks, giving the most uniform progress towards (1.1) that current results on Dirichlet $L$-functions permit. A major obstacle to uniformity is the possible existence of real zeros of Dirichlet $L$-functions near $s=1$. It follows from work of McCurley [10] that $\prod_{\chi\,(\mathrm{mod}{\,q})}L(s,\chi)\neq 0$ in the region $\mathrm{Re}(s)\geq 1-1/(13\log(q(|\mathrm{Im}(s)|+3)))$ apart from at most one real zero, say $\beta_{1}$. If $\beta_{1}$ exists, then it is simple, and there exists a unique nontrivial real Dirichlet character $\chi_{1}\,(\mathrm{mod}{\,q})$ such that $L(\beta_{1},\chi_{1})=0$.   Theorem 1.1.
+Let $q\geq 2$ and $a$ be coprime integers and $4\leq h\leq x$. Define $\lambda$ and $\theta$ by
+$\lambda=\lambda(x,q,a,h):=\begin{cases}\displaystyle\frac{1}{h}\int_{x-h}^{x}(1-\chi_{1}(a)t^{\beta_{1}-1})dt&\mbox{if $\beta_{1}$ exists,}\\
+1&\mbox{otherwise,}\end{cases}\qquad\theta:=\begin{cases}32/37&\mbox{if $\beta_{1}$ exists,}\\
+7/12&\mbox{otherwise.}\end{cases}$
+For all $0<\varepsilon<1-\theta$, there is a constant $=\Cr{main}(\varepsilon)>0$ such that if $\lambda h/\varphi(q)\geq x^{\theta+\varepsilon}$, then
+$\sum_{\begin{subarray}{c}x-h<p\leq x\\
+p\equiv a\,(\mathrm{mod}{\,q})\end{subarray}}\log p=\frac{\lambda h}{\varphi(q)}\Big[1+O_{\varepsilon}\Big(\exp\Big(\frac{-\Cr{main}\log x}{\log q+(\log\frac{x}{h})^{\frac{2}{3}}(\log^{+}\log\frac{x}{h})^{\frac{1}{3}}+(\log x)^{\frac{2}{5}}(\log\log x)^{\frac{1}{5}}}\Big)\Big)\Big].$
+The implied constant and $\Cr{main}$ are effectively computable, and $\log^{+}(u)=\max\{0,\log u\}$.    Remark 1.2.
+Let $A\geq 1$. If $\beta_{1}$ exists and $q\leq(\log x)^{A}$, then Theorem 1.1 holds with $\theta=\frac{7}{12}$, but at a cost: $\Cr{main}$ will depend ineffectively on $A$. We justify this in Section 4 using Siegel’s theorem [2, Ch. 21]: For all $\varepsilon>0$, there exists a constant $b_{\varepsilon}>0$ such that
+(1.2)  $1-\beta_{1}\geq b_{\varepsilon}q^{-\varepsilon}.$
+The constant $b_{\varepsilon}$ is effectively computable when $\varepsilon\geq\frac{1}{2}$ [13, Thm 3].    Remark 1.3.
+If there exists a constant $>0$, independent of $q$, such that $\beta_{1}\leq 1-\frac{\Cr{relative}}{\log q}$, then one may take $\lambda=1$ and $\theta=\frac{7}{12}$ in Theorem 1.1. The implied constant and $\Cr{main}$ will depend effectively on $\Cr{relative}$. We justify these assertions in Section 4.
+If $\beta_{1}$ does not exist, then $\lambda=1$ and $\frac{h}{\varphi(q)}$ is the main term in Theorem 1.1. If $\beta_{1}$ exists, then the notion of a “main term” and an “error term” in Theorem 1.1 depends on how one views the role of $\beta_{1}$. We suggest the perspective of viewing
+(1.3)  $\frac{\lambda h}{\varphi(q)}=\frac{h}{\varphi(q)}-\frac{\chi_{1}(a)}{\varphi(q)}\frac{x^{\beta_{1}}-(x-h)^{\beta_{1}}}{\beta_{1}}$
+as the sum of a “primary main term” and a “secondary main term”, leaving
+(1.4)  $\frac{\lambda h}{\varphi(q)}\exp\Big(\frac{-\Cr{main}\log x}{\log q+(\log\frac{x}{h})^{\frac{2}{3}}(\log^{+}\log\frac{x}{h})^{\frac{1}{3}}+(\log x)^{\frac{2}{5}}(\log\log x)^{\frac{1}{5}}}\Big)$
+as an “error term”. A similar perspective is implicit in Linnik’s work on the least prime $p\equiv a\,(\mathrm{mod}{\,q})$ [9]. In light of our piecewise definition of $\lambda$, this perspective accommodates all ranges of $q$ and $h$ under our consideration, regardless of whether $\beta_{1}$ exists.
+If $\beta_{1}$ exists, then there exists $\xi\in(x-h,x)$ such that
+(1.5)  $\lambda=1-\chi_{1}(a)\xi^{\beta_{1}-1}.$
+Furthermore, if there exists $A\geq 1$ such that $q\leq(\log x)^{A}$, then (1.2) with $\varepsilon=\frac{1}{3A}$ shows that
+(1.6)  $\lambda=1+O(\exp(-b_{\frac{1}{3A}}(\log x)^{2/3})).$
+The $O$-term in (1.6) is readily absorbed by (1.4). When $q$ is larger, we allow the contribution from $\beta_{1}$ in (1.3) to function as a “secondary main term” rather than attempt to push the contribution into any sort of “error term”. This permits Theorem 1.1 to effectively count primes in arithmetic progressions modulo $q$ as long as the expected number of primes congruent to $a\,(\mathrm{mod}{\,q})$ in the interval $(x-h,x]$, namely $\lambda h/\varphi(q)$, exceeds $x^{\theta+\varepsilon}$. If, in addition, one has $(\log x)/(\log q)\to\infty$, then the expected number of primes becomes an effective asymptotic count, even if $\beta_{1}$ exists. The point is that (1.3) and (1.4) are each scaled by $\lambda$, so the existence of $\beta_{1}$ proportionally affects both quantities. This differs from traditional presentations of the prime number theorem for arithmetic progressions (e.g., [2]) where the contribution from $\beta_{1}$ is viewed as an “error term” instead of a “secondary main term.”
+Even if $\beta_{1}$ exists, we can always effectively estimate $\lambda$ using the effective upper bound $\beta_{1}\leq 1-b_{1/2}q^{-1/2}$ from (1.2) as well as the bounds
+(1.7)  $\tfrac{1}{8}\min\{1,(1-\beta_{1})\log x\}<\lambda<2,$
+which we prove in Section 4. Therefore, even in the most restrictive case, for all $0<\varepsilon<1-\theta$, there exists an effectively computable constant $=\Cr{range_{c}onst}(\varepsilon)>0$ such that the condition $\lambda h/\varphi(q)\geq x^{\theta+\varepsilon}$ in Theorem 1.1 is satisfied when $x\geq\Cr{range_{c}onst}$ and
+(1.8)  $h\geq x^{1-\delta_{1}},\qquad q\leq x^{\delta_{2}},\qquad\delta_{1}+\frac{3}{2}\delta_{2}\leq 1-\theta-\varepsilon.$
+If $\beta_{1}$ does not exist, then the $\frac{3}{2}$ can be replaced by $1$.
+Taking $h=x$ and $\varepsilon=\frac{1}{555}$ in Theorem 1.1, we arrive at the following result using (1.8).   Corollary 1.4.
+There exists a constant $>0$ such that if $q\geq 2$ and $a$ are coprime integers, $x\geq q^{12}$, and $\lambda=\lambda(x,q,a,x)$ is as in Theorem 1.1, then
+$\sum_{\begin{subarray}{c}p\leq x\\
+p\equiv a\,(\mathrm{mod}{\,q})\end{subarray}}\log p=\dfrac{\lambda x}{\varphi(q)}\Big[1+O\Big(\exp\Big(-\Cr{cor_{l}ong_{2}}\frac{\log x}{\log q}\Big)+\exp\Big(-\Cr{cor_{l}ong_{2}}\frac{(\log x)^{3/5}}{(\log\log x)^{1/5}}\Big)\Big)\Big].$
+The implied constant and $\Cr{cor_{l}ong_{2}}$ are absolute and effectively computable.    Remark 1.5.
+If $\beta_{1}$ exists, then $\lambda(x,q,a,x)=1-\chi_{1}(a)x^{\beta_{1}-1}/\beta_{1}$.
+1.2. Connections with classical results
+To display the uniformity of Theorem 1.1, we deduce the Siegel–Walfisz theorem with the best known error term, Hoheisel’s asymptotic prime number theorem for short intervals with the best known error term, a Brun–Titchmarsh type bound for short intervals, and Linnik’s bound on the least prime in an arithmetic progression as corollaries of Theorem 1.1, the ineffective bound (1.6), and the effective bound (1.7). While all of these results can be proved individually, the point here is that Theorem 1.1 provides a single asymptotic result that is uniform enough to deduce all of them. These deductions, which require no information on $\beta_{1}$ except for (1.2) and the effective computability of $b_{1/2}$, showcase the flexibility of Theorem 1.1 in handling any combination of large, medium, or small moduli with short, medium, or long intervals.
+If $A\geq 1$, and $q\leq(\log x)^{A}$, then (1.6) and Theorem 1.1 with $h=x$ imply that there exists an ineffective constant $c_{A}>0$ such that
+$\sum_{\begin{subarray}{c}p\leq x\\
+p\equiv a\,(\mathrm{mod}{\,q})\end{subarray}}\log p=\frac{x}{\varphi(q)}\Big(1+O\Big(\exp\Big(-c_{A}\frac{(\log x)^{3/5}}{(\log\log x)^{1/5}}\Big)\Big)\Big).$
+(See also Koukoulopoulos [8, Thm 1.1].) If $\varepsilon>0$ and one adds the condition that $h\geq x^{7/12+\varepsilon}(\log x)^{A}$, then (1.6), Theorem 1.1, and Remark 1.2 recover the strongest known version of Hoheisel’s short interval prime number theorem [4] for arithmetic progressions to moduli $q\leq(\log x)^{A}$: There exists an ineffective constant $c_{A,\varepsilon}>0$ such that
+$\sum_{\begin{subarray}{c}x-h<p\leq x\\
+p\equiv a\,(\mathrm{mod}{\,q})\end{subarray}}\log p=\frac{h}{\varphi(q)}\Big(1+O_{\varepsilon}\Big(\exp\Big(-c_{A,\varepsilon}\frac{(\log x)^{1/3}}{(\log\log x)^{1/3}}\Big)\Big)\Big).$
+Consider now the situation where $q$ is large. Applying Theorem 1.1 with $\varepsilon=\frac{3}{110}$, we find that if $\lambda h/\varphi(q)\geq x^{4/5}$ and $(\log x)/(\log q)\to\infty$, then
+$\sum_{\begin{subarray}{c}x-h<p\leq x\\
+p\equiv a\,(\mathrm{mod}{\,q})\end{subarray}}\log p\sim\frac{\lambda h}{\varphi(q)}.$
+If $\beta_{1}$ exists, then $\lambda$ satisfies (1.7). Consequently, for all fixed $\delta>0$, there exists an effectively computable constant $=\Cr{BT1}(\delta)>0$ such that if $x\geq q^{\Cr{BT1}}$, then
+$\frac{h}{\varphi(q)}(1-\beta_{1})\log x\ll\sum_{\begin{subarray}{c}x-h<p\leq x\\
+p\equiv a\,(\mathrm{mod}{\,q})\end{subarray}}\log p\leq(2+\delta)\frac{h}{\varphi(q)}.$
+When $\beta_{1}$ does not exist, the $(1-\beta_{1})\log x$ factor is deleted, and $2+\delta$ becomes $1+\delta$. The upper bound is a weak form of the Brun–Titchmarsh theorem for short intervals (cf. [12, Theorem 1.2]). Since $\beta_{1}<1$, the lower bound implies that there exists a prime $p\leq q^{\Cr{BT1}}$ such that $p\equiv a\,(\mathrm{mod}{\,q})$, as Linnik proved [9].
+Organization
+In Section 2, we state a new version of the prime number theorem for arithmetic progressions (Theorem 2.3) that depends only on a zero-free region for $\prod_{\chi\,(\mathrm{mod}{\,q})}L(s,\chi)$. The proof of Theorem 2.3 uses a certain log-free zero density estimate (Theorem 2.1) and the Vinogradov–Korobov zero-free region for Dirichlet $L$-functions. In Section 3, we use Theorem 2.3 and a zero-free region for $\prod_{\chi\,(\mathrm{mod}{\,q})}L(s,\chi)$ due to Iwaniec to refine Theorem 1.1 when $q$ is sufficiently “powerful” and provide an application to primes with prescribed digits. We also contrast our results with those of Gallagher [3]. We prove Theorem 2.3 in Section 4.
+Acknowledgements
+We thank Kevin Ford, Andrew Granville, Kannan Soundararajan, and Joni Teräväinen for their encouragement and helpful conversations. We especially thank Roger Heath-Brown for his comments regarding the proof of Theorem 2.1.
+2. Proof of Theorem 1.1
+Let $q\geq 2$, $T\geq 1$ and $0\leq\sigma\leq 1$. For all Dirichlet characters $\chi\,(\mathrm{mod}{\,q})$, we define
+$N_{\chi}(\sigma,T):=|\{\rho=\beta+i\gamma\colon\beta,\gamma\in\mathbb{R},~\beta\geq\sigma,~|\gamma|\leq T,~L(\rho,\chi)=0\}|.$
+If $\beta_{1}$ exists, then we define
+$N_{\chi_{1}}^{*}(\sigma,T):=|\{\rho=\beta+i\gamma\colon\beta,\gamma\in\mathbb{R},~\beta\geq\sigma,~|\gamma|\leq T,~\rho\neq\beta_{1}~L(\rho,\chi)=0\}|.$
+Let
+$N_{q}(\sigma,T):=\sum_{\chi\,(\mathrm{mod}{\,q})}N_{\chi}(\sigma,T).$
+If $\beta_{1}$ exists, then let
+$N_{q}^{*}(\sigma,T):=\sum_{\begin{subarray}{c}\chi\,(\mathrm{mod}{\,q})\\
+\chi\neq\chi_{1}\end{subarray}}N_{\chi}(\sigma,T)+N_{\chi_{1}}^{*}(\sigma,T).$
+Along with the standard theory of Dirichlet $L$-functions [2], we use a log-free zero density estimate that encodes the phenomenon that if $\beta_{1}$ exists, then $\beta_{1}$ repels all other zeros of $\prod_{\chi\,(\mathrm{mod}{\,q})}L(s,\chi)$.   Theorem 2.1.
+Let $\varepsilon>0$. Let $T\geq 1$, $q\geq 2$, and $0\leq\sigma\leq 1$. We have the unconditional bound
+(2.1)  $N_{q}(\sigma,T)\ll_{\varepsilon}(qT)^{(\frac{12}{5}+\varepsilon)(1-\sigma)}.$
+If $\beta_{1}$ exists and $\nu(U):=\min\{1,(1-\beta_{1})\log U\}$, then
+(2.2)  $N_{q}^{*}(\sigma,T)\ll_{\varepsilon}\nu(qT)(qT)^{(\frac{37}{5}+\varepsilon)(1-\sigma)}.$      Remark 2.2.
+Bombieri’s original proof in [1, Ch. 6] of the existence of an absolute and effectively computable constant $>0$ such that $N_{q}^{*}(\sigma,T)\ll\nu(qT)(qT)^{\Cr{bomb}(1-\sigma)}$ is fairly complicated. In an earlier version of this manuscript, we had pushed Bombieri’s strategy to its limit, proving that one can take $\Cr{bomb}$ to be slightly smaller than $\frac{75}{4}$. The idea behind the simple proof below, which has the added benefit of producing stronger numerical exponents, was later communicated to us by Heath-Brown.    Proof.
+It is well-known that (2.1) follows from the work of Huxley [5] and Jutila [7]. To deduce (2.2), let $0<\varepsilon<1$ and let $\nu_{\varepsilon}$ an effectively computable and sufficiently small positive constant depending only on $\varepsilon$. If $\nu(qT)>\nu_{\varepsilon}$, then the conclusion follows from (2.1) by inflating the implied constant if necessary. Therefore, we assume that $\nu(qT)\leq\nu_{\varepsilon}$, in which case our effective lower bound for $\beta_{1}$ implies that $qT$ is sufficiently large (depending only on $\varepsilon$). The version of the Deuring–Heilbronn phenomenon proved by Jutila [7, Thm 2] implies that if $\sigma>\frac{5}{6}$ and
+(2.3)  $\nu(qT)<\frac{1}{8}(qT)^{-(2+\varepsilon)(1-\sigma)/(6\sigma-5)}(6\sigma-5),$
+then $N^{*}_{q}(\sigma,T)=0$. Hence, (2.2) holds under these assumptions. For the remaining cases, our starting point is a trivial consequence from (2.1), namely
+$N_{q}^{*}(\sigma,T)\leq N_{q}(\sigma,T)\ll_{\varepsilon}\nu(qT)^{-1}\nu(qT)(qT)^{(\frac{12}{5}+\varepsilon)(1-\sigma)}.$
+Since we can rescale $\varepsilon$ accordingly, it therefore suffices to show $\nu(qT)\gg q^{-(5+3\varepsilon)(1-\sigma)}$ to complete the proof of (2.2). If $\sigma\leq\frac{9}{10}$, then our effective lower bound for $\beta_{1}$ implies that $\nu(qT)\gg q^{-1/2}\geq q^{-5(1-\sigma)}$, as required. Otherwise, if $\sigma>\frac{9}{10}$ and (2.3) does not hold, then
+$\nu(qT)\gg(qT)^{-(2+\varepsilon)(1-\sigma)\frac{10}{4}}\gg(qT)^{-(5+3\varepsilon)(1-\sigma)},$
+as required. This proves (2.2). ∎
+Using Theorem 2.1, we prove a highly uniform version of the prime number theorem for arithmetic progressions that depends only on a zero-free region for Dirichlet $L$-functions.   Theorem 2.3.
+Let $q\geq 2$ and $a$ be coprime integers, and let $4\leq h\leq x$. Let $\lambda$ and $\theta$ be as in Theorem 1.1. Let $0<\varepsilon<1-\theta$, and let $\delta:[1,\infty)\to[0,1]$ be a function such that for all $T\geq e$, the product $\prod_{\chi\,(\mathrm{mod}{\,q})}L(s,\chi)$ does not vanish in the region
+$\{s\in\mathbb{C}\colon\mathrm{Re}(s)\geq 1-\delta(T),~|\mathrm{Im}(s)|\leq T\}$
+except possibly for $\beta_{1}$, if it exists. If $\lambda h/\varphi(q)\geq x^{\theta+\varepsilon}$, then
+$\sum_{\begin{subarray}{c}x-h<p\leq x\\
+p\equiv a\,(\mathrm{mod}{\,q})\end{subarray}}\log p=\frac{\lambda h}{\varphi(q)}\Big\{1+O_{\varepsilon}\Big(\sqrt{\frac{x}{h}}\frac{\log x}{\log q}\sup\Big\{\frac{x^{-\varepsilon^{2}\delta(t)}}{\sqrt{t}}\colon\frac{ex}{h}\leq t\leq\frac{x^{(1-\theta)(1-\varepsilon)}}{q}\Big\}+x^{-\varepsilon\theta/2}\Big)\Big\}.$
+The implied constant is effectively computable and depends at most on $\varepsilon$.    Remark 2.4.
+If $\beta_{1}$ exists (resp. does not exist) and the exponent $\frac{22}{5}$ (resp. $\frac{12}{5}$) in Theorem 2.1 is improved to some constant $>0$, then Theorem 2.3 holds with $\theta=1-\frac{1}{\Cr{improved_{Z}DE}}$.    Proof of Theorem 1.1.
+We use the Vinogradov–Korobov zero-free region for Dirichlet $L$-functions [11, Ch. 9] in Theorem 2.3. In particular, there exists an absolute and effectively computable constant $>0$ such that for $t\geq e$,
+(2.4)  $\delta(t)\geq\Cr{ZFR-VK}/(\log q+(\log t)^{2/3}(\log^{+}\log t)^{1/3}).$
+Since $e^{-\frac{1}{u+v}}\leq e^{-\frac{1}{2\max\{u,v\}}}\leq e^{-\frac{1}{2u}}+e^{-\frac{1}{2v}}$ for $u,v>0$, it follows that
+$\dfrac{x^{-\varepsilon^{2}\delta(t)}}{\sqrt{t}}\leq\exp\Big(-\frac{\varepsilon^{2}\Cr{ZFR-VK}\log x}{2\log q}-\frac{1}{2}\log t\Big)+\exp\Big(-\frac{\varepsilon^{2}\Cr{ZFR-VK}\log x}{2(\log t)^{2/3}(\log^{+}\log t)^{1/3}}-\frac{1}{2}\log t\Big)$
+for $t\geq e$. We maximize these two exponentials over $t\in[\frac{ex}{h},\infty)$. The first exponential is maximized at the leftmost endpoint $t=ex/h$. For the second exponential, notice $\frac{1}{2}\log t$ and $\frac{\varepsilon^{2}\Cr{ZFR-VK}\log x}{2(\log t)^{2/3}(\log^{+}\log t)^{1/3}}$ are the same order of magnitude when $\log t\asymp(\log x)^{3/5}(\log\log x)^{-1/5}$. Thus, the second exponential is maximized on the interval $[\frac{ex}{h},\infty)$ for a value of $t=t_{0}$ such that either $t_{0}=ex/h$, or $\log t_{0}\asymp_{\varepsilon}(\log x)^{3/5}(\log\log x)^{-1/5}$ and $t_{0}\geq ex/h$. This implies that
+$\displaystyle\sup_{t\geq ex/h}\Big\{\dfrac{x^{-\varepsilon^{2}\delta(t)}}{\sqrt{t}}\Big\}$ $\displaystyle\leq\sqrt{\frac{h}{x}}\exp\Big(-\frac{\varepsilon^{2}\Cr{ZFR-VK}\log x}{2\log q}\Big)+\sqrt{\frac{h}{x}}\exp\Big(-\frac{\varepsilon^{2}\Cr{ZFR-VK}\log x}{2(\log t_{0})^{2/3}(\log^{+}\log t_{0})^{1/3}}\Big)$
+$\displaystyle\leq 2\sqrt{\frac{h}{x}}\exp\Big(-\frac{\varepsilon^{2}\Cr{ZFR-VK}\log x}{2\log q+2(\log t_{0})^{2/3}(\log^{+}\log t_{0})^{1/3}}\Big),$
+since $e^{-\frac{1}{u}}+e^{-\frac{1}{v}}\leq 2e^{-\frac{1}{u+v}}$ for $u,v>0$. Therefore, by the conditions on $t_{0}$, there exists an effectively computable constant $\Cr{main}=\Cr{main}({\varepsilon})>0$, depending at most on $\varepsilon$, such that
+(2.5)   $\displaystyle\sqrt{\frac{x}{h}}\frac{\log x}{\log q}\sup\Big\{\frac{x^{-\varepsilon^{2}\delta(t)}}{\sqrt{t}}\colon\frac{ex}{h}\leq t\leq\frac{x^{(1-\theta)(1-\varepsilon)}}{q}\Big\}+x^{-\varepsilon\theta/2}$
+$\displaystyle\leq\frac{2\log x}{\log q}\exp\Big(-\frac{\varepsilon^{2}\Cr{ZFR-VK}\log x}{2\log q+2(\log t_{0})^{2/3}(\log^{+}\log t_{0})^{1/3}}\Big)+x^{-\varepsilon\theta/2}$
+$\displaystyle\ll_{\varepsilon}\exp\Big(-\frac{\Cr{main}\log x}{\log q+(\log\frac{x}{h})^{2/3}(\log^{+}\log\frac{x}{h})^{1/3}+(\log x)^{2/5}(\log\log x)^{1/5}}\Big).$
+Inserting this estimate in the conclusion of Theorem 2.3 proves Theorem 1.1. ∎
+The quality of the zero-free region does not impose constraints on the range of $q$ or the length of the interval $(x-h,x]$. These ranges are determined only by the log-free zero density estimate in Theorem 2.1. The zero-free region only influences quality of the $O$-term.
+3. Further refinements
+Zero-free regions other than (2.4) can be used with Theorem 2.3. In some situations, this substitution can lead to improvements over Theorem 1.1. We consider two such examples.
+3.1. Powerful moduli
+Let $q\geq 2$, and let $d=d(q)=\prod_{p|q}p$ be the squarefree part of $q$. It follows from work of Iwaniec [6] that in Theorem 2.3, we may take
+(3.1)  $\delta(t)\geq 1/(4\cdot 10^{4}(\log d+(\log qt)^{3/4}(\log^{+}\log(qt))^{3/4})).$
+Inserting (3.1) into Theorem 2.3, we immediately obtain another highly uniform version of the prime number theorem for arithmetic progressions.   Corollary 3.1.
+Let $q\geq 2$ and $a$ be coprime integers and let $3\leq h<x$. Let $d=\prod_{p\mid q}p$ be the squarefree part of $q$, let $\lambda$ and $\theta$ be as in Theorem 1.1. For all $\varepsilon>0$, there exists a constant $=\Cr{powerful}(\varepsilon)>0$ such that if $\lambda h/\varphi(q)\geq x^{\theta+\varepsilon}$ then
+$\sum_{\begin{subarray}{c}x-h<p\leq x\\
+p\equiv a\,(\mathrm{mod}{\,q})\end{subarray}}\log p=\frac{\lambda h}{\varphi(q)}\Big[1+O_{\varepsilon}\Big(\exp\Big(\frac{-\Cr{powerful}\log x}{\log d+(\log\frac{qx}{h})^{\frac{3}{4}}(\log^{+}\log\frac{qx}{h})^{\frac{3}{4}}+(\log x)^{\frac{3}{7}}(\log\log x)^{\frac{3}{7}}}\Big)\Big)\Big].$
+The implied constant and $\Cr{powerful}$ are effectively computable.
+Corollary 3.1 is a substantial improvement over Theorem 1.1 when $q$ is sufficiently large relative to $d$, in which case $q$ is “powerful.” If $\beta_{1}$ exists, then by [15, Lem 6.2], there exists an absolute and effectively computable constant $>0$ such that $\beta_{1}<1-\Cr{Swaenepoel}/(\sqrt{d}(\log d)^{2})$. Thus, if $q>\exp(\sqrt{d}(\log d)^{2}/(50\Cr{Swaenepoel}))$, then $\beta_{1}$ does not exist, $\lambda=1$, and if $h/\varphi(q)\geq x^{7/12+\varepsilon}$, then there exists an effectively computable congmstant $=\Cr{powerful2}(d)>0$ such that
+(3.2)  $\sum_{\begin{subarray}{c}x-h<p\leq x\\
+p\equiv a\,(\mathrm{mod}{\,q})\end{subarray}}\log p=\frac{h}{\varphi(q)}\Big[1+O_{d,\varepsilon}\Big(\exp\Big(\frac{-\Cr{powerful2}\log x}{(\log\frac{qx}{h})^{\frac{3}{4}}(\log^{+}\log\frac{qx}{h})^{\frac{3}{4}}+(\log x)^{\frac{3}{7}}(\log\log x)^{\frac{3}{7}}}\Big)\Big)\Big].\hskip-5.56448pt$
+This can be used to study primes with prescribed digits. Namely, one can asymptotically count primes while simultaneously specifying 41.6% of the first and last digits.   Corollary 3.2.
+Let $A,B,N\geq 1$ and $\ell\geq 2$ be integers with $A+B<N$. Let $\mathcal{P}_{\ell}(N)$ be the set of primes with $N$ digits in their base $\ell$ expansions. For a prime $p\in\mathcal{P}_{\ell}(N)$, write its base $\ell$ expansion as $\sum_{j=0}^{N-1}d_{j}(p)\ell^{j}$. Fix $d_{0},d_{1},\ldots,d_{A-1},d_{N-B},d_{N-B+1},\ldots,d_{N-1}\in\{0,1,\ldots,\ell-1\}$, with $d_{N-1}\neq 0$ and $\gcd(d_{1},\ell)=1$. For all $0<\varepsilon<\frac{5}{12}$, there exists a constant $=\Cr{digits}(\varepsilon,\ell)>0$ such that if $A+B\leq(\frac{5}{12}-\varepsilon)N$, then
+$\#\{p\in\mathcal{P}_{\ell}(N)\colon\textup{$d_{j}(p)=d_{j}$ for $0\leq j\leq A-1$ and $N-B+1\leq j\leq N-1$}\}\\
+=\frac{\ell^{N-A-B}}{\varphi(\ell)}\Big(1+O_{\varepsilon,\ell}\Big(\exp\Big(-\frac{\Cr{digits}N^{1/4}}{(\log N)^{3/4}}\Big)\Big)\Big)\Big).$
+The implied constant and $\Cr{digits}$ are effectively computable.
+The proof is nearly immediate from (3.2). The arithmetic progression condition prescribes the $A$ least significant digits, while the short interval condition prescribes the $B$ most significant digits. Corollary 3.2 complements work of Swaenepoel [15] wherein a small proportion of the digits can be prescribed without any restriction on how significant the digits are.
+3.2. Comparison with work of Gallagher
+As far as the authors know, the result closest to Theorem 1.1 in the existing literature follows from the seminal work of Gallagher [3, Thm 7], which we now describe using our notation. Recall the definition of $\lambda$ in Theorem 1.1. With the effective bounds in (1.7), Gallagher’s work implies that there exist absolute and effectively computable constants $,>0$ such that if
+(3.3)  $x/q\leq h\leq x,\qquad\exp(\sqrt{\log x})\leq q\leq x^{\Cr{Gal1}},$
+then
+(3.4)  $\Big|1-\frac{\varphi(q)}{\lambda h}\sum_{\begin{subarray}{c}x-h<p\leq x\\
+p\equiv a\,(\mathrm{mod}{\,q})\end{subarray}}\log p\Big|\ll\begin{cases}\displaystyle(1-\beta_{1})(\log q)\exp\Big(-\Cr{Gal2}\frac{\log x}{\log q}\Big)&\mbox{if $\beta_{1}$ exists,}\\
+\displaystyle\exp\Big(-\Cr{Gal2}\frac{\log x}{\log q}\Big)&\mbox{otherwise.}\end{cases}$
+The proof of (3.4) uses a log-free bound on $N_{q}(\sigma,T)$ as in Theorem 2.1, the “standard” zero-free region $\beta_{1}\neq\beta\leq 1-\frac{}{\log(q(|\gamma|+3))}$ and, when $\beta_{1}$ exists, the zero-free region (2.3) derived from the zero repulsion phenomenon of Deuring and Heilbronn [3, (27)]. This contrasts with our use of $N_{q}^{*}(\sigma,T)$ when $\beta_{1}$ exists and the Vinogradov–Korobov zero-free region (2.4).
+When $\beta_{1}$ does not exist and $q\geq\exp(\sqrt{\log x})$, Theorem 1.1 achieves the asymptotic (3.4) in a stronger range than (3.3). When $\beta_{1}$ exists, an exact comparison of (3.4) with Theorem 1.1 depends on how large $\beta_{1}$ is as an explicit function of $q$. We observe here that we can estimate (2.5) using both the Vinogradov–Korobov zero-free region and (2.3). This observation leads to a mutual refinement of Theorem 1.1 and (3.4) in a range that improves upon (3.3).   Corollary 3.3.
+Let $q\geq 2$ and $a$ be coprime integers and $4\leq h\leq x$. If $\beta_{1}$ exists and $\lambda$ is as in Theorem 1.1, then there exist $,\in(0,1)$ such that if $\lambda h/\varphi(q)\geq x^{\Cr{Gal_{c}or}}$, then
+$\Big|1-\frac{\varphi(q)}{\lambda h}\sum_{\begin{subarray}{c}x-h<p\leq x\\
+p\equiv a\,(\mathrm{mod}{\,q})\end{subarray}}\log p\Big|\ll(1-\beta_{1})(\log q)\exp\Big(\frac{-\Cr{Gal_{c}or2}\log x}{\log q+(\log\frac{x}{h})^{\frac{2}{3}}(\log^{+}\log\frac{x}{h})^{\frac{1}{3}}+(\log x)^{\frac{2}{5}}(\log\log x)^{\frac{1}{5}}}\Big).$
+The implied constant, $\Cr{Gal_{c}or}$, and $\Cr{Gal_{c}or2}$ are absolute and effectively computable.    Proof.
+Let $\theta$ be defined as in Theorem 1.1 and let $0<\varepsilon<1-\theta$. Without loss of generality, we may assume that $\lambda h/\varphi(q)\geq x^{\theta+\varepsilon}$ and that $q$ is sufficiently large. The Deuring–Heilbronn zero-free region (2.3) implies that there exists an absolute and effectively computable constant $>0$ such that $\delta(t)\geq(\Cr{DH2}\log^{+}(\frac{1}{(1-\beta_{1})\log(qt)}))/(\log(qt))\geq(\Cr{DH2}\log^{+}(\frac{1}{(1-\beta_{1})\log x}))/(10\log(qt))$ for $e\leq t\leq\frac{x}{q}$. Consequently, if $e\leq t\leq\frac{x}{q}$, then
+$\frac{x^{-\varepsilon^{2}\delta(t)}}{\sqrt{t}}\leq\sqrt{q}\exp\Big(-\frac{\varepsilon^{2}\Cr{DH2}\log^{+}\big(\frac{1}{(1-\beta_{1})\log x}\big)\log x}{10\log(qt)}-\frac{1}{2}\log(qt)\Big).$
+The maximum value of this exponential over $t\in[\frac{ex}{h},\infty)$ occurs at a value $t=t_{1}$ such that either $t_{1}=ex/h$, or $\log(qt_{1})\asymp_{\varepsilon}(\log^{+}(\frac{1}{(1-\beta_{1})\log x})\log x)^{1/2}$ and $t_{1}\geq ex/h$. Therefore, there exists an effectively computable constant $=\Cr{DH-2}({\varepsilon})>0$ such that if $\lambda h/\varphi(q)\geq x^{\theta+\varepsilon}$, then
+(3.5)   $\displaystyle\sqrt{\frac{x}{h}}\frac{\log x}{\log q}\sup\Big\{\frac{x^{-\varepsilon^{2}\delta(t)}}{\sqrt{t}}\colon\frac{ex}{h}\leq t\leq\frac{x^{(1-\theta)(1-\varepsilon)}}{q}\Big\}+x^{-\varepsilon\theta/2}$
+$\displaystyle\ll_{\varepsilon}\frac{\log x}{\log q}\exp\Big(-\frac{\Cr{DH-2}\log^{+}(\tfrac{1}{(1-\beta_{1})\log x})\log x}{\log\frac{qx}{h}+\big(\log^{+}(\tfrac{1}{(1-\beta_{1})\log x})\log x\big)^{1/2}}\Big)+x^{-\varepsilon\theta/2}.$
+This estimate, in conjunction with (2.5), leads to the best bound that Theorem 2.3 and (2.3) allow. We slightly weaken this bound for easy comparison with (3.4). Let $0<\eta<1-\theta-\varepsilon$. Henceforth, assume that $\lambda h/\varphi(q)\geq x^{1-\eta^{2}}$, in which case (1.7) implies
+$\log q\leq\log(qx/h)\leq(1+\varepsilon)\log(\varphi(q)x/h)+O_{\varepsilon}(1)\leq(1+\varepsilon)\eta^{2}\log x+O_{\varepsilon}(1).$
+Using $(1-\beta_{1})\log q\gg q^{-1/2}$ in (1.2), we obtain the bounds
+$\log^{+}\Big(\frac{1}{(1-\beta_{1})\log x}\Big)\leq\log^{+}\Big(\frac{1}{(1-\beta_{1})\log q}\Big)+O(1)\ll\log q,\qquad x^{-1}\ll\big((1-\beta_{1})\log q)^{1/\eta^{2}}.$
+Collecting these estimates, we deduce that there exists effectively computable constant $\Cr{DH-3}=\Cr{DH-3}(\varepsilon)>0$ such that (3.5) is $\ll_{\eta,\varepsilon}\frac{\log x}{\log q}((1-\beta_{1})\log x)^{/\eta}=(\frac{\log x}{\log q})^{3}((1-\beta_{1})\log q)^{2}$. The last equality follows upon fixing $\eta=\frac{\Cr{DH-3}}{2}$. Taking the minimum of this estimate for (3.5) and the unconditional bound (2.5), the result follows since $\min\{u,v\}\leq u^{1/2}v^{1/2}$ for $u,v>0$. Powers of $\frac{\log x}{\log q}$ are absorbed by the exponential when $\Cr{Gal_{c}or2}$ is chosen to be suitably small. ∎
+4. A flexible prime number theorem: Proof of Theorem 2.3
+We provide the details in the most complicated case where $\beta_{1}$ exists using $N_{q}^{*}(\sigma,T)$ and $\theta=\frac{32}{37}$. All implied constants here are effectively computable. We begin by proving (1.7).   Lemma 4.1.
+If $\beta_{1}$ exists and $4\leq x^{1/2}\leq h\leq x$, then $\frac{1}{8}\min\{1,(1-\beta_{1})\log x\}<\lambda<2$.    Proof.
+If $\beta_{1}$ exists, then $\beta_{1}\geq 1-\frac{1}{13\log(3q)}$ per the aforementioned work of McCurley [10]. If $q\leq 2\times 10^{6}$ and $\chi\,(\mathrm{mod}{\,q})$ is primitive, then $L(s,\chi)$ has no real nontrivial zeros [14]. Therefore, if $\beta_{1}$ exists, then $\frac{99}{100}<\beta_{1}<1$. If $\xi\in(x-h,x)$ satisfies (1.5), then we have the explicit equality $\xi=x(\frac{\beta_{1}h/x}{1-(1-h/x)^{\beta_{1}}})^{1/(1-\beta_{1})}$. The bounds $\frac{x}{3}<\xi<x$ follow from our ranges for $\beta_{1}$ and $h$. Since $x\geq 4$, we have $\xi>1$ and $\log x\leq 5\log\xi$, which we will use repeatedly.
+To bound $\lambda$ from above, we have $\lambda=1-\chi_{1}(a)\xi^{\beta_{1}-1}<1+(x/3)^{\beta_{1}-1}<2$. For lower bounds, we use casework. If $\chi_{1}(a)=-1$, then $\min\{1,(1-\beta_{1})\log x\}\leq 1<1+\xi^{\beta_{1}-1}=\lambda$. Recall that $\nu(U)=\min\{1,(1-\beta_{1})\log U\}$, so $0<\nu(\xi)\leq 1$. If $\chi_{1}(a)=1$ and $\nu(\xi)=1$, then
+$\min\{1,(1-\beta_{1})\log x\}\leq 5\nu(\xi)=5<5(1-e^{-1})\leq 5(1-\xi^{\beta_{1}-1})=5\lambda.$
+If $\chi_{1}(a)=1$ and $0<\nu(\xi)<1$, then $\lambda=1-e^{-\nu(\xi)}$, and the bound
+$\min\{1,(1-\beta_{1})\log x\}\leq 5\nu(\xi)<5\Big(1+\frac{\nu(\xi)}{2}+\frac{\nu(\xi)^{2}}{12}\Big)(1-e^{-\nu(\xi)})<\frac{95}{12}(1-e^{-\nu(\xi)})<8\lambda$
+follows from the Taylor expansion of $\frac{t}{1-e^{-t}}$ at $t=0$. These cases exhaust all possibilities. ∎    Proof of Theorem 2.3.
+It suffices to consider $h\leq x-1$. Fix $0<\varepsilon<1-\theta$, and assume that
+(4.1)  $\lambda h/\varphi(q)\geq x^{\theta+\varepsilon}.$
+The explicit formula [2, Ch. 17–20] implies that if $q,T,x\geq 2$, then
+$\sum_{k=1}^{\infty}\sum_{\begin{subarray}{c}p^{k}\leq x\\
+p\equiv a\,(\mathrm{mod}{\,q})\end{subarray}}\log p=\frac{x}{\varphi(q)}-\frac{\chi_{1}(a)}{\varphi(q)}\frac{x^{\beta_{1}}}{\beta_{1}}-\sum_{\chi}\frac{\bar{\chi}(a)}{\varphi(q)}\Big(\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\beta>0\\
+|\gamma|\leq T\end{subarray}}\frac{x^{\rho}}{\rho}-\sum_{|\gamma|<1}\frac{1}{\rho}\Big)\\
++O\Big(\frac{1}{\varphi(q)}\Big(\frac{x\log x+T}{T}\log q+\log x+\frac{x(\log x)(\log T)}{T}\Big)+(\log x)(\log q)+\frac{x(\log x)^{2}}{T}\Big),$
+where $\sum_{\chi}$ is a sum over characters $\chi\,(\mathrm{mod}{\,q})$ and $\sum^{\prime}$ is a sum over non-trivial zeros $\rho=\beta+i\gamma\neq\beta_{1}$ of $L(s,\chi)$. The contribution from $p^{k}\leq x$ with $k\geq 2$ is trivially bounded by $\ll\sqrt{x}$ using Chebyshev’s bound $\sum_{p\leq x}\log p\ll x$, leading to the equation
+(4.2)  $\sum_{\begin{subarray}{c}p\leq x\\
+p\equiv a\,(\mathrm{mod}{\,q})\end{subarray}}\log p=\frac{x}{\varphi(q)}-\frac{\chi_{1}(a)}{\varphi(q)}\frac{x^{\beta_{1}}}{\beta_{1}}-\sum_{\chi}\frac{\bar{\chi}(a)}{\varphi(q)}\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\beta>0\\
+|\gamma|\leq T\end{subarray}}\Big(\frac{x^{\rho}}{\rho}-\sum_{|\gamma|<1}\frac{1}{\rho}\Big)\\
++O\Big(\frac{1}{\varphi(q)}\Big(\frac{x\log x+T}{T}\log q+\log x+\frac{x(\log x)(\log T)}{T}\Big)+(\log x)(\log q)+\frac{x(\log x)^{2}}{T}+\sqrt{x}\Big).$
+We apply (4.2) twice with $T=x^{(1-\theta)(1-\varepsilon)}$ (once with $p\leq x$ and once with $p\leq x-h$). Our assumption (4.1) then yields
+$\displaystyle\mathcal{E}:=\Big|\frac{\lambda h}{\varphi(q)}-\sum_{\begin{subarray}{c}x-h<p\leq x\\
+p\equiv a\,(\mathrm{mod}{\,q})\end{subarray}}\log p\Big|\ll_{\varepsilon}\frac{1}{\varphi(q)}\sum_{\chi}~\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\beta>0\\
+|\gamma|\leq x^{(1-\theta)(1-\varepsilon)}\end{subarray}}\Big|\frac{x^{\rho}-(x-h)^{\rho}}{\rho}\Big|+\frac{\lambda h}{\varphi(q)}x^{-\varepsilon\theta/2}.$
+Recall that $h\leq x-1$. Using the bounds
+$\displaystyle\Big|\frac{x^{\rho}-(x-h)^{\rho}}{\rho}\Big|=\Big|\int_{x-h}^{x}\tau^{\rho-1}d\tau\Big|\ll\int_{x-h}^{x}\tau^{\beta-1}d\tau\ll h(x-h)^{\beta-1},\qquad\Big|\frac{x^{\rho}-(x-h)^{\rho}}{\rho}\Big|\ll\frac{x^{\beta}}{|\rho|}$
+as well as Taylor’s theorem for $\frac{x^{s}-(x-h)^{s}}{s}$ when $|s|\leq\frac{1}{\log x}$, we find that
+$\Big|\frac{x^{\rho}-(x-h)^{\rho}}{\rho}\Big|\ll\begin{cases}hx^{\beta-1}\log x&\mbox{if $0<\beta<\frac{1}{4}$ and $|\gamma|\leq ex/h$,}\\
+hx^{\beta-1}&\mbox{if $\beta\geq\frac{1}{4}$ and $|\gamma|\leq ex/h$,}\\
+x^{\beta}/|\gamma|&\mbox{if $|\gamma|>ex/h$.}\end{cases}$
+(Separately consider the cases where $h\leq\frac{x}{2}$ and $\frac{x}{2}<h\leq x-1$.) For $t\in\mathbb{R}$, there are $\ll\log(q(|t|+1))$ zeros of $L(s,\chi)$ such that $|t-\gamma|\leq 1$ [2, §16]. Once we use this to trivially estimate the contribution from the $\rho$ with $\beta\leq\theta+\varepsilon-\varepsilon\theta$, it follows from (4.1) that
+(4.3)  $\mathcal{E}\ll_{\varepsilon}\frac{1}{\varphi(q)}\sum_{\chi}~\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\beta>\theta+\varepsilon-\varepsilon\theta\\
+|\gamma|\leq ex/h\end{subarray}}\frac{x^{\beta}}{x/h}+\frac{1}{\varphi(q)}\sum_{\chi}~\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\beta>\theta+\varepsilon-\varepsilon\theta\\
+ex/h<|\gamma|\leq x^{(1-\theta)(1-\varepsilon)}\end{subarray}}\frac{x^{\beta}}{|\gamma|}+\frac{\lambda h}{\varphi(q)}x^{-\varepsilon\theta/2}.$
+We dyadically decompose $[ex/h,x^{(1-\theta)(1-\varepsilon)}]$ into $O(\log x)$ subintervals, so that (4.3) leads to
+(4.4)  $\mathcal{E}\ll_{\varepsilon}\frac{1}{\varphi(q)}\sum_{k=\lceil\log(ex/h)\rceil}^{\lceil(1-\theta)(1-\varepsilon)\log x\rceil}\Big(\sum_{\chi}~\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\beta>\theta+\varepsilon-\varepsilon\theta\\
+|\gamma|\leq e^{k}\end{subarray}}\frac{x^{\beta}}{e^{k}}\Big)+\frac{\lambda h}{\varphi(q)}x^{-\varepsilon\theta/2}.$
+We claim that if $ex/h\leq T\leq ex^{(1-\theta)(1-\varepsilon)}$, then
+(4.5)  $\sum_{\chi}~\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\beta>\theta+\varepsilon-\varepsilon\theta\\
+|\gamma|\leq T\end{subarray}}\frac{x^{\beta}}{T}\ll_{\varepsilon}\lambda\frac{\log x}{\log q}\Big(\frac{x}{\sqrt{T}}\sup\Big\{\frac{x^{-\varepsilon^{2}\delta(t)}}{\sqrt{t}}\colon\frac{ex}{h}\leq t\leq\frac{x^{(1-\theta)(1-\varepsilon)}}{q}\Big\}+qx^{\theta+\varepsilon-\varepsilon\theta}\log x\Big).\hskip-7.31238pt$
+Assuming this claim, we sum over $k$, applying (4.4) and (4.5), to obtain
+$\mathcal{E}\ll_{\varepsilon}\frac{\lambda h}{\varphi(q)}\Big(\sqrt{\frac{x}{h}}\frac{\log x}{\log q}\sup\Big\{\frac{x^{-\varepsilon^{2}\delta(t)}}{\sqrt{t}}\colon\frac{ex}{h}\leq t\leq\frac{x^{(1-\theta)(1-\varepsilon)}}{q}\Big\}+\frac{qx^{\theta+\varepsilon-\varepsilon\theta}\log x}{h}+x^{-\varepsilon\theta/2}\Big).$
+Notice that $x^{\theta+\varepsilon}\leq\frac{\lambda h}{\varphi(q)}<\frac{2h}{\varphi(q)}$ by Lemma 4.1 and (4.1). Also, since $h\leq x$, it follows that $\log q\ll_{\varepsilon}\log x$, hence $q\ll_{\varepsilon}\varphi(q)x^{\varepsilon\theta/4}$. Overall, this shows that $qx^{\theta+\varepsilon-\varepsilon\theta}\log x\ll_{\varepsilon}hx^{-\varepsilon\theta/2}$. This establishes Theorem 2.3 subject to our claim, which we now prove.
+Let $ex/h\leq T\leq ex^{(1-\theta)(1-\varepsilon)}$. By partial summation and Theorem 2.1, we find that
+$\displaystyle\sum_{\chi}~\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\beta>\theta+\varepsilon-\varepsilon\theta\\
+|\gamma|\leq T\end{subarray}}\frac{x^{\beta}}{T}$ $\displaystyle\leq\frac{x^{\theta+\varepsilon-\varepsilon\theta}}{T}N_{q}^{*}(\theta+\varepsilon-\varepsilon\theta,T)+\frac{x\log x}{T}\int_{\theta+\varepsilon-\varepsilon\theta}^{1-\delta(T)}N_{q}^{*}(\sigma,T)x^{\sigma-1}\mathrm{d}\sigma$
+$\displaystyle\ll_{\varepsilon}\nu(qT)\Big(\frac{x^{\theta+\varepsilon-\varepsilon\theta}}{T}(qT)^{(\frac{1+\varepsilon}{1-\theta})(1-\theta-\varepsilon+\varepsilon\theta)}+\frac{x\log x}{T}\int_{\theta+\varepsilon-\varepsilon\theta}^{1-\delta(T)}\Big(\frac{(qT)^{\frac{1+\varepsilon}{1-\theta}}}{x}\Big)^{1-\sigma}\mathrm{d}\sigma\Big)$
+$\displaystyle\ll_{\varepsilon}\nu(qT)\Big(q^{1-\varepsilon^{2}}x^{\theta+\varepsilon-\varepsilon\theta}\log x+\frac{x\log x}{|\log(x/(qT)^{\frac{1+\varepsilon}{1-\theta}})|+1}\cdot\frac{1}{T}\Big(\frac{(qT)^{\frac{1+\varepsilon}{1-\theta}}}{x}\Big)^{\delta(T)}\Big).$
+Since $T\leq ex^{(1-\theta)(1-\varepsilon)}$ and $\log q\ll_{\varepsilon}\log x$, the definition of $\nu$ implies that $\nu(qT)\ll_{\varepsilon}\nu(q)\frac{\log x}{\log q}$. The bounds for $\lambda$ in (1.7) and the inequality $q^{1-\varepsilon^{2}}<q$ then imply that
+(4.6)  $\sum_{\chi}~\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\beta>\theta+\varepsilon-\varepsilon\theta\\
+|\gamma|\leq T\end{subarray}}\frac{x^{\beta}}{T}\ll_{\varepsilon}\lambda\frac{\log x}{\log q}\Big(qx^{\theta+\varepsilon-\varepsilon\theta}\log x+\frac{x\log x}{|\log(x/(qT)^{\frac{1+\varepsilon}{1-\theta}})|+1}\cdot\frac{1}{T}\Big(\frac{(qT)^{\frac{1+\varepsilon}{1-\theta}}}{x}\Big)^{\delta(T)}\Big).$
+To estimate the second term in the parentheses, consider cases depending on the size of $T$. First, suppose that $x^{(1-\theta)(1-\varepsilon)}/q\leq T\leq ex^{(1-\theta)(1-\varepsilon)}$. In this range, the ratio $(qT)^{\frac{1+\varepsilon}{1-\theta}}/x$ may exceed $1$. Since $0\leq\delta(T)\leq 1-\theta-\varepsilon<(1-\theta)(1-\varepsilon)$, this implies that
+$\displaystyle\frac{x\log x}{|\log(x/(qT)^{\frac{1+\varepsilon}{1-\theta}})|+1}\frac{1}{T}\Big(\frac{(qT)^{\frac{1+\varepsilon}{1-\theta}}}{x}\Big)^{\delta(T)}$ $\displaystyle\ll\frac{x\log x}{T}\min\Big[1,\Big(\frac{(qT)^{\frac{1+\varepsilon}{1-\theta}}}{x}\Big)^{(1-\theta)(1-\varepsilon)}\Big]$
+$\displaystyle\ll_{\varepsilon}\min\Big[\frac{x\log x}{T},q^{1-\varepsilon^{2}}x^{\theta+\varepsilon-\varepsilon\theta}T^{-\varepsilon^{2}}\Big]\ll_{\varepsilon}qx^{\theta+\varepsilon-\varepsilon\theta}\log x,$
+because $T\geq x^{(1-\theta)(1-\varepsilon)}/q$ and $T\geq e$ by assumption. This proves the claim (4.5) when $x^{(1-\theta)(1-\varepsilon)}/q\leq T\leq ex^{(1-\theta)(1-\varepsilon)}$. Finally, if $ex/h\leq T<x^{(1-\theta)(1-\varepsilon)}/q$, then
+$\frac{(x/T)\log x}{|\log(x/(qT)^{\frac{1+\varepsilon}{1-\theta}})|+1}\Big(\frac{(qT)^{\frac{1+\varepsilon}{1-\theta}}}{x}\Big)^{\delta(T)}\ll_{\varepsilon}\frac{x^{1-\varepsilon^{2}\delta(T)}}{T}\ll_{\varepsilon}\frac{x}{\sqrt{T}}\sup\Big\{\frac{x^{-\varepsilon^{2}\delta(t)}}{\sqrt{t}}\colon\frac{ex}{h}\leq t\leq\frac{x^{(1-\theta)(1-\varepsilon)}}{q}\Big\}.$
+These observations and (4.6) complete the proof of the claim. ∎
+Remark 1.2 follows by using (1.6) instead of (1.7) to deduce (4.6). Remark 1.3 follows by using the bound for $N_{q}(\sigma,T)$ in Theorem 2.1 instead of $N_{q}^{*}(\sigma,T)$ in our proof of Theorem 2.3; the point is that $\nu(qT)\asymp 1$ when there exists a fixed constant $\Cr{relative}>0$ such that $\beta_{1}\leq 1-\frac{\Cr{relative}}{\log q}$.
+References
+[1]  E. Bombieri.  Le grand crible dans la théorie analytique des nombres.  Asterisque, (18):103, 1987.
+[2]  H. Davenport.  Multiplicative number theory, volume 74 of Graduate Texts in Mathematics.  Springer-Verlag, New York, third edition, 2000.  Revised and with a preface by Hugh L. Montgomery.
+[3]  P. X. Gallagher.  A large sieve density estimate near $\sigma=1$.  Invent. Math., 11:329–339, 1970.
+[4]  G. Hoheisel.  Primzahl probleme in der Analysis.  S.-B. Preuss. Akad. Wiss., 8:580–588, 1930.
+[5]  M. N. Huxley.  Large values of Dirichlet polynomials. III.  Acta Arith., 26(4):435–444, 1974/75.
+[6]  H. Iwaniec.  On zeros of Dirichlet’s $L$ series.  Invent. Math., 23:97–104, 1974.
+[7]  M. Jutila.  On Linnik’s constant.  Math. Scand., 41(1):45–62, 1977.
+[8]  D. Koukoulopoulos.  Pretentious multiplicative functions and the prime number theorem for arithmetic progressions.  Compos. Math., 149(7):1129–1149, 2013.
+[9]  U. V. Linnik.  On the least prime in an arithmetic progression. I. The basic theorem.  Rec. Math. [Mat. Sbornik] N.S., 15(57):139–178, 1944.
+[10]  K. S. McCurley.  Explicit zero-free regions for Dirichlet $L$-functions.  J. Number Theory, 19(1):7–32, 1984.
+[11]  H. L. Montgomery.  Ten lectures on the interface between analytic number theory and harmonic analysis, volume 84 of CBMS Regional Conference Series in Mathematics.  Published for the Conference Board of the Mathematical Sciences, Washington, DC; by the Amer. Math. Soc., Providence, RI, 1994.
+[12]  H. L. Montgomery and R. C. Vaughan.  The large sieve.  Mathematika, 20:119–134, 1973.
+[13]  J. Pintz.  Elementary methods in the theory of $L$-functions. II. On the greatest real zero of a real $L$-function.  Acta Arith., 31(3):273–289, 1976.
+[14]  D. J. Platt.  Numerical computations concerning the GRH.  Math. Comp., 85(302):3009–3027, 2016.
+[15]  C. Swaenepoel.  Prime numbers with a positive proportion of preassigned digits.  Proc. Lond. Math. Soc. (3), 121(1):83–151, 2020.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

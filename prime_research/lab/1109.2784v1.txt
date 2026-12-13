@@ -1,0 +1,377 @@
+Moebius-Walsh correlation bounds and an estimate of Mauduit and Rivat              Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+References      License: arXiv.org perpetual non-exclusive license   arXiv:1109.2784v1 [math.NT] 13 Sep 2011
+Moebius-Walsh correlation bounds and an estimate of Mauduit and RivatThanks: This research was partially supported by NSF grants DMS-0808042 and DMS-0835373.   J. Bourgain  Address: Institute for Advanced Study 1 Einstein Drive Princeton, NJ 08540  Abstract.
+We establish small correlation bounds for the Moebius function and the Walsh system, answering affirmatively a question posed by G. Kalai [Ka]. The argument is based on generalizing the approach of Mauduit and Rivat [M-R] in order to treat Walsh functions of ‘large weight’, while the ‘small weight’ case follows from recent work due to B. Green [Gr]. The conclusion is an estimate uniform over the full Walsh system. A similar result also holds for the Liouville function.
+§0. Introduction
+Fix a large integer $\lambda$ and restrict the Moebius function $\mu$ to the interval $[1,2^{\lambda}]\cap\mathbb{Z}=\Omega$. Identifying $\Omega$ with the Boolean cube $\{0,1\}^{\lambda}$ by binary expansion $x=\sum_{0\leq j<\lambda}x_{j}2^{j}$, the Walsh system $\big\{w_{A};A\subset\{0,\ldots,\lambda-1\}\big\}$ is defined by $w_{\phi}=1$ and
+$$  $w_{A}(x)=\prod_{j\in A}(1-2x_{j})=e^{i\pi\sum_{j\in A}x_{j}}.$
+The Walsh functions on $\Omega$ form an orthonormal basis (the character group of $(\mathbb{Z}/2\mathbb{Z})^{\lambda}$) and given a function $f$ on $\Omega$, we write
+$$  $f=\sum_{A\subset\{0,\ldots,\lambda-1\}}\hat{f}(A)w_{A}$
+where $\hat{f}(A)=2^{-\lambda}\sum_{n\in\Omega}f(n)w_{A}(n)$ are the Fourier-Walsh coefficients of $f$. Understanding the size and distribution of those coefficients is well-known to be important to various issues, in particular in complexity theory and computer science. Roughly speaking, a $F-W$ spectrum which is ‘spread out’ indicates a high level of complexity for the function $f$. We do not elaborate on this theory here and refer the reader to the extensive literature on the subject; see also the preprint of B. Green [Gr], which motivated this Note.
+Returning to the Moebius function and the so-called ‘Moebius randomness law’ it seems therefore reasonable to expect that $\mu|_{\Omega}$ will have a $F-W$ spectrum that is not localized. More precisely, we establish the following uniform bound on its $F-W$ coefficients, answering affirmatively a question posed by G. Kalai.   Theorem 1.
+For $\lambda$ large enough,
+$$  $\max_{A\subset\{0,\ldots,\lambda-1\}}\Big|\sum_{n<2^{\lambda}}\mu(n)w_{A}(n)\Big|<2^{\lambda-\lambda^{1/10}}$
+(a similar estimate is also valid for the Liouville function).
+The proof of (0.3) involves different arguments, depending on the size $|A|$. Roughly speaking, one distinguishes between the case $|A|=o(\sqrt{\lambda})$ and $|A|\gtrsim\sqrt{\lambda}$. In the first case, B. Green already obtained an estimate of the type (0.3), see [Gr]. Part of the technique used in [Gr] is borrowed from Harman and Katai’s work [H-K] on prescribing binary digits of the primes. Let us point out that in this range the problem of estimating the correlation of $\mu$ with a Walsh function is reduced to estimates on the usual Fourier spectrum of $\mu$ (by an expansion of $w_{A}$ in the trigonometric system). The latter is then achieved either by means of Dirichlet $L$-function theory (when the argument $\alpha$ is close to a rational $\frac{a}{q}$ with sufficiently small denominator $q$) or by Vinogradov’s estimate when $q$ is large. At the other end of the spectrum, when $A=\{0,\ldots,\lambda\}$, Mauduit and Rivat proved that
+$$  $\Big|\sum_{n<2^{\lambda}}\Lambda(n)\widehat{w_{A}}(n)\Big|<2^{(1-\varepsilon)\lambda}$
+for some $\varepsilon>0$.
+Here $\Lambda(n)$ stands for the Van Mangold function ([M-R]). Their motivation was the solution to a problem of Gelfond on the uniform distribution of the sum of the binary digits of the primes. Of course, their argument gives a similar bound for the Moebius function as well. Thus
+$$  $\Big|\sum_{n<2^{\lambda}}\mu(n)\widehat{w}_{\{0,\ldots,\lambda-1\}}(n)\Big|<2^{(1-\varepsilon)\lambda}.$
+A remarkable feature of the [M-R] method is that the usual type-I, type-II sum approach in the study of sums
+$\sum_{n<X}\Lambda(n)f(n)\text{ or }\sum_{n<X}\mu(n)f(n)$
+is applied directly to $f=w_{\{1,\ldots,\lambda\}}$ without an initial conversion to additive characters (as done in [H-K] and [Gr]). The main idea in what follows is to generalize the Mauduit-Rivat argument in order to treat all Walshes $w_{A}$ provided $A$ is not to small (the latter case being captured by [Gr]).
+Needless to say, the $2^{-\lambda^{1/10}}$-saving in (0.3) can surely be improved (this is an issue concerning the treatment of low-weight Walsh functions) and no effort has been made in this respect. We also observe that, assuming $GRH$, (0.3) may be improved to   Theorem 2.
+Under $GRH$, assuming $\lambda$ large, we have
+$$  $\max_{A\subset\{0,\ldots,\lambda-1\}}\Big|\sum_{n<2^{\lambda}}\mu(n)w_{A}(n)\Big|<2^{\lambda\big(1-\frac{c}{(\log\lambda)^{2}}\big)}.$
+We will assume the reader familiar with the basic technique, going back to Vinogradov, of type-I and type-II sums, to which sums $\sum_{n<X}\mu(n)f(n)$ may be reduced; see [I-K] or [M-R]. In fact, we will rely here on the same version as used in [M-R] (see [M-R], Lemma 1). Otherwise, besides referring to the work of B. Green for $|A|$ small, our presentation is basically selfcontained. In particular, all the required lemmas pertaining to bounds on Fourier coefficients of Walsh functions are proven (they include estimates similar to those needed in [M-R] and also some additional ones) and are presented in §1 of the paper.
+1. Estimates on Fourier coefficients of Walsh functions
+For $A\subset\{0,\ldots,\lambda-1\}$ and $x=\sum_{j}x_{j}2^{j}\in[1,2^{\lambda}]\cap\mathbb{Z}$
+$$  $w_{A}(x)=\prod_{j\in A}(1-2x_{j})=e^{i\pi\sum\limits_{j\in A}x_{j}}=\prod_{j\in A}h\left(\frac{x}{2^{j+1}}\right)$
+where $h:\mathbb{R}\to\{1,-1\}$ is the 1-periodic function
+$\begin{cases}h=1&\text{ if }0\leq x<\frac{1}{2}\\
+h=-1&\text{ if }\frac{1}{2}\leq x<1\end{cases}$
+For $x\in\mathbb{Z}$,
+$h\left(\frac{x}{2^{j+1}}\right)=\sum\limits_{|r|<2^{j+1}}a_{r,j}\ e\left(\frac{rx}{2^{j+1}}\right)\text{
+with $\sum|a_{r}|\lesssim j$}.$
+It follows that   Lemma 1.
+$w_{A}(x)=\sum\limits_{k<2^{\lambda}}\widehat{w}_{A}(k)\,e\left(\frac{kx}{2^{\lambda}}\right)$ with
+$$  $\sum|\widehat{w}_{A}(k)|<(C\lambda)^{|A|}.$
+From the second equality in (1.0), also
+$\widehat{w}_{A}(k)=2^{-\lambda}\sum_{\{x_{j}\}}e^{i\pi\sum\limits_{j\in A}x_{j}}\,e^{2\pi i\frac{k}{2^{\lambda}}\sum x_{j}2^{j}}=\prod_{j\not\in A}\left(\frac{1+e(k2^{j-\lambda})}{2}\right)\prod_{j\in A}\left(\frac{1-e(k2^{j-\lambda})}{2}\right)$
+and
+$$  $|\widehat{w}_{A}(k)|=\prod_{j\not\in A}|\cos\pi k2^{j-\lambda}|\prod_{j\in A}|\sin\pi k2^{j-\lambda}|$     Lemma 2.
+$$  $\|\widehat{w}_{A}\|_{\infty}\lesssim 2^{-c|A|}\text{ for some constant $c>0$}.$      Proof.
+Use (1.2).
+Taking some $i_{0}\in A$ and assuming
+$\left|\sin\pi\frac{k}{2^{\lambda-i_{0}}}\right|\approx 1,\text{ \rm hence }\ \left\|\frac{k}{2^{\lambda-i_{0}}}-\frac{1}{2}\right\|\approx 0$
+it follows that either
+$\left\|\frac{k}{2^{\lambda-i_{0}-1}}-\frac{1}{4}\right\|\approx 0$
+or
+$\left\|\frac{k}{2^{\lambda-i_{0}-1}}-\frac{3}{4}\right\|\approx 0$
+and in either case
+$\left|\cos\pi\frac{k}{2^{\lambda-i_{0}-1}}\right|,\left|\sin\pi\frac{k}{2^{\lambda-i_{0}-1}}\right|\sim\frac{1}{\sqrt{2}}.$
+The conclusion follows from (1.2). ∎
+In addition to (1.1), we have the bound   Lemma 3.
+$$  $\sum_{k<2^{\lambda}}|\widehat{w}_{A}(k)|\lesssim 2^{(\frac{1}{2}-c)\lambda}.$
+for some constant $c>0$.    Proof.
+We have to estimate
+$$  $\sum_{k\in\mathbb{Z}/2^{\lambda}\mathbb{Z}}\ \,\prod_{i\leq\lambda}\left|\cos\pi\left(\frac{u_{i}}{2}+\frac{k}{2^{\lambda-i}}\right)\right|$
+where $u_{i}=1$ if $i\in A$ and $u_{i}=0$ if $i\not\in A$.
+Perform a shift $k\to k+c2^{\lambda-2}+d2^{\lambda-1}$ with $c,d=0,1$.
+This gives
+$$  $\sum_{k\in\mathbb{Z}/2^{\lambda-2}\mathbb{Z}}\ \,\prod_{2\leq i\leq\lambda}\left|\cos\pi\left(\frac{u_{i}}{2}+\frac{k}{2^{\lambda-i}}\right)\right|.$
+with
+$$  $\displaystyle(*)$ $\displaystyle=\frac{1}{4}\sum_{c,d=0,1}\left|\cos\pi\left(\frac{u_{0}}{2}+\frac{k}{2^{\lambda}}+\frac{c}{4}+\frac{d}{2}\right)\right|\ \left|\cos\pi\left(\frac{u_{1}}{2}+\frac{k}{2^{\lambda-1}}+\frac{c}{2}\right)\right|$
+$\displaystyle=\frac{1}{4}\sum_{c=0,1}\left(\left|\cos\pi\left(\frac{u_{0}}{2}+\frac{k}{2^{\lambda}}+\frac{c}{4}\right)\right|+\left|\sin\pi\left(\frac{u_{0}}{2}+\frac{k}{2^{\lambda}}+\frac{c}{4}\right)\right|\right)\left|\cos\pi\left(\frac{u_{1}}{2}+\frac{k}{2^{\lambda-1}}+\frac{c}{2}\right)\right|$
+$\displaystyle=\frac{1}{4}\left\{\left(|\cos\phi|+|\sin\phi|\right).\left|\cos\left(\frac{\pi u_{1}}{2}+2\phi\right)\right|+\right.$
+$\displaystyle\frac{1}{\sqrt{2}}(|\cos\phi-\sin\phi\left|+\left|\sin\phi+\cos\phi\right|\right).\left|\sin\left(\frac{\pi u_{1}}{2}+2\phi\right)\right|\Big\}$
+where $\phi=\pi\left(\frac{u_{0}}{2}+\frac{k}{2^{\lambda}}\right)$. Clearly
+$\displaystyle(1.6)$ $\displaystyle\leq\frac{1}{4}\left\{(1+|\sin 2\phi|)^{\frac{1}{2}}\left|{\cos\atop\sin}(2\phi)\right|+(1+|\cos 2\phi|)^{\frac{1}{2}}\left|{\sin\atop\cos}(2\phi)\right|\right\}$
+$\displaystyle\leq\frac{1}{4}\sqrt{2+\sqrt{2}}.$
+Iterating, we obtain the bound
+$\leq\left(\sqrt{2+\sqrt{2}}\right)^{\lambda/2}$
+and hence (1.4). ∎    Lemma 4.
+Let $r<\lambda$, $a=0,1,\ldots,2^{r}-1$. Then
+$$  $\sum_{k\equiv a(\text{mod\,}2^{r})}|\widehat{w}_{A}(k)|\lesssim 2^{(\frac{1}{2}-c)(\lambda-r)}.$      Proof.
+Writing $k=a+2^{r}k_{1}$ with $k_{1}<2^{\lambda-r}$,
+$|\widehat{w}_{A}(k)|=\prod_{i<\lambda-r}\left|\cos\pi\left(\frac{u_{i}}{2}+\frac{a}{2^{\lambda-i}}+\frac{k_{1}}{2^{\lambda-i-r}}\right)\right|\prod_{i\geq\lambda-r}\left|\cos\pi\left(\frac{u_{i}}{2}+\frac{a}{2^{\lambda-i}}\right)\right|$
+$$  $\leq\prod_{i<\lambda-r}\left(\left|\cos\pi\left(\frac{u_{i}}{2}+\frac{k_{1}}{2^{\lambda-r-i}}\right)\right|+2^{-\lambda+i+r}\right).\qquad\qquad$
+For fixed $k_{1}$, denote
+$B(k_{1})=\left\{i<\lambda-r;\left|\cos\pi\left(\frac{u_{i}}{2}+\frac{k_{1}}{2^{\lambda-r-i}}\right)\right|<\left(\frac{1}{\sqrt{2}}\right)^{\lambda-r-i}\right\}$
+Hence, if $i\not\in B_{k_{1}}$
+$\left|\cos\pi\left(\frac{u_{i}}{2}+\frac{k_{1}}{2^{\lambda-r-i}}\right)\right|+2^{-\lambda+r+i}<\left(1+\left(\frac{1}{\sqrt{2}}\right)^{\lambda-r-i}\right)\left|\cos\pi\left(\frac{u_{i}}{2}+\frac{k_{1}}{2^{\lambda-r-i}}\right)\right|$
+and if $i\in B_{k_{1}}$
+$\left|\cos\pi\left(\frac{u_{i}}{2}+\frac{k_{1}}{2^{\lambda-r-i}}\right)\right|+2^{-\lambda+r+i}<\left(\frac{1}{\sqrt{2}}\right)^{\lambda-r-i}\left(1+2\left(\frac{1}{\sqrt{2}}\right)^{\lambda-r-i}\right)\left|\sin\pi\left(\frac{u_{i}}{2}+\frac{k_{1}}{2^{\lambda-r-i}}\right)\right|.$
+Thus certainly
+$$  $|\widehat{w}_{A}(k)|\lesssim\sum_{B\subset\{0,1,\ldots,\lambda-r-1\}}\left(\frac{1}{\sqrt{2}}\right)^{\sum\limits_{i\in B}(\lambda-r-i)}\prod_{\begin{subarray}{c}i\not\in B\\
+i<\lambda-r\end{subarray}}\left|\cos\pi\left(\frac{u_{i}}{2}+\frac{k_{1}}{2^{\lambda-r-i}}\right)\right|\prod_{i\in B}\left|\sin\pi\left(\frac{u_{i}}{2}+\frac{k_{1}}{2^{\lambda-r-i}}\right)\right|.$
+Given $B\subset[0,\lambda-r-1[$, define $B_{1}\subset[0,\lambda-r-1[$ as
+$B_{1}=(B\cap[u_{i}=0])\cup(B^{c}\cap[u_{i}=1]).$
+Hence
+$$  $(1.9)=\sum\limits_{B}\left(\frac{1}{\sqrt{2}}\right)^{\sum\limits_{i\in B}(\lambda-r-i)}|\widehat{w}_{B_{1}}(k_{1})|.$
+Summation of (1.10) over $k_{1}<2^{\lambda-r}$ and using the bound (1.4) with $\lambda$ replaced by $\lambda-r$ clearly gives (1.7) ∎
+Next, we also need the following ‘approximation property’ for shifts   Lemma 5.
+Let $A\subset[\lambda-\sigma,\lambda]\cap\mathbb{Z}$.
+Then
+$$  $\sum_{k<2^{\lambda}}|\widehat{w}_{A}(k)|<C^{(\log\lambda)^{2}}(2^{\sigma})^{\frac{1}{2}-c}.$
+Moreover, there is a bounded function $W_{A}$ on $[0,\lambda]\cap\mathbb{Z}$ satisfying $|\widehat{W}_{A}|\leq|\widehat{w}_{A}|$ and
+$$  $\left(2^{-\lambda}\sum_{x<2^{\lambda}}|W_{A}(x)-w_{A}(x)|^{2}\right)^{1/2}<2^{-ct}$
+$$  $\widehat{W}_{A}(k)=0\ \text{ if }\ |k|>2^{\sigma+t}$
+Here $t\in\mathbb{Z}$ is a parameter satisfying $C(\log\lambda)^{2}<t<\frac{1}{2}(\lambda-\sigma)$.
+Proof.
+Writing $k=k_{0}+2^{\sigma}k_{1}$ with $k_{0}<2^{\sigma},|k_{1}|<2^{\lambda-\sigma-1}$ and setting again $u_{i}=1$ if $i\in A$, $u_{i}=0$ if $i\not\in A$, we obtain
+$$  $|\widehat{w}_{A}(k)|=\prod_{i<\lambda-\sigma}\left|\cos\pi\left(\frac{k_{0}+2^{\sigma}k_{1}}{2^{\lambda-i}}\right)\right|.\prod_{\lambda-\sigma\leq i<\lambda}\left|\cos\pi\left(\frac{u_{i}}{2}+\frac{k_{0}}{2^{\lambda-i}}\right)\right|$
+$$  $=(1.14).|\widehat{w}_{A-\lambda+\sigma}(k_{0})|.$
+where
+$A-\lambda+\sigma\subset[0,\sigma]\cap\mathbb{Z}.$
+We treat (1.14) as in the proof of Lemma 4, obtaining a bound
+$$  $|(1.14)|<\sum\limits_{B\subset\{0,1,\ldots,\lambda-\sigma-1\}}\left(\frac{1}{\sqrt{2}}\right)^{\sum\limits_{i\in B}(\lambda-\sigma-i)}|\widehat{w}_{B}(k_{1})|.$
+From (1.1), certainly
+$$  $\sum_{k_{1}<2^{\lambda-\sigma}}|\widehat{w}_{B}(k_{1})|<(C\lambda)^{|B|}$
+and substitution of (1.17) in (1.16) implies by (1.15)
+$\displaystyle\|\widehat{w}_{A}\|_{1}$ $\displaystyle\leq\|\widehat{w}_{A-\lambda+\sigma}\|_{1}\,.\,\sum\limits_{B}\left(\frac{1}{\sqrt{2}}\right)^{\sum\limits_{i\in B}(\lambda-\sigma-i)}(C\lambda)^{|B|}$
+$\displaystyle\overset{\text{Lemma 3}}{<}(2^{\sigma})^{\frac{1}{2}-c}\ C^{(\log\lambda)^{2}}$
+which is (1.11).
+Next, let $C(\log\lambda)^{2}<\rho<\frac{1}{2}(\lambda-\sigma)$ and estimate
+$$  $\sum_{k_{1}}\ \sum_{\min B\leq\lambda-\sigma-\rho}\left(\frac{1}{\sqrt{2}}\right)^{\sum\limits_{i\in B}(\lambda-\sigma-i)}|\widehat{w}_{B}(k_{1})|\lesssim 2^{-\rho/4}.$
+If
+$$  $B\subset[\lambda-\sigma-\rho,\lambda-\sigma]$
+we establish a bound on $\widehat{w}_{B}(k_{1})$. Write
+$\left|\widehat{w}_{B}(k_{1})\right|=\prod_{i<\lambda-\sigma-\rho}\left|\cos\pi\frac{k_{1}}{2^{\lambda-\sigma-i}}\right|.\prod_{\lambda-\sigma-\rho\leq i<\lambda-\sigma}\left|\cos\pi\left(\frac{v_{i}}{2}+\frac{k_{1}}{2^{\lambda-\sigma-i}}\right)\right|$
+with $v_{i}=0,1$ if $i\not\in B$, $i\in B$. Hence, for $4^{\rho}<k_{1}<2^{\lambda-\sigma-1}$
+$$  $|\widehat{w}_{B}(k_{1})|\leq\prod_{\rho<j\leq\lambda-\sigma}\left|\cos\pi\frac{k_{1}}{2^{j}}\right|<k_{1}^{-c}$
+for some $c<0$, as we verify by dyadic expansion of $k_{1}$.
+It follows that for $4^{\rho}\leq K_{1}<2^{\lambda-\sigma}$
+$\sum_{K_{1}<|k_{1}|<2^{\lambda-\sigma}}\left\{\sum_{B(1.19)}\left(\frac{1}{\sqrt{2}}\right)^{\sum\limits_{i\in B}(\lambda-\sigma-i)}|\widehat{w}_{B}(k_{1})|\right\}^{2}<$
+$<C\sum_{B(1.19)}\sum_{K_{1}<|k_{1}|<2^{\lambda-\sigma}}\left(\frac{1}{\sqrt{2}}\right)^{\sum\limits_{i\in B}(\lambda-\sigma-i)}|\widehat{w}_{B}(k_{1})|^{2}\qquad$
+$\overset{(1.20)}{<}K_{1}^{-c}\sum\limits_{B}\left(\frac{1}{\sqrt{2}}\right)^{\sum\limits_{i\in B}(\lambda-\sigma-i)}\|\widehat{w}_{B}\|_{1}\qquad$
+$$  $\overset{(1.17)}{<}K_{1}^{-c}C^{(\log\lambda)^{2}}.\qquad\qquad\qquad$
+Define $W_{A}$ as Fourier restriction of $w_{A}$. More specifically, let
+$$  $W_{A}(x)=\sum\eta(k)\widehat{w}_{A}(k)\ e\left(\frac{kx}{2^{\lambda}}\right)$
+where $\eta:\mathbb{R}\to[0,1]$ is trapezoidal with $\eta(z)=1$ for $|z|<K_{1}2^{\sigma},\eta(z)=0$ for $|z|\geq 2K_{1}2^{\sigma}$. Hence $\|W_{A}\|_{\infty}\leq 3$ and $\hat{W}_{A}(k)=\hat{w}_{A}(k)$ for $|k|\leq K_{1}2^{\sigma},\hat{W}_{A}(k)=0$ for $|k|\geq 2K_{1}2^{\sigma}$.
+From the preceding
+$\|\widehat{W}_{A}-\widehat{w}_{A}\|^{2}_{2}\leq\sum_{k_{0}<2^{\sigma}}|\widehat{w}_{A-\lambda-\sigma}(k_{0})|^{2}\sum_{K_{1}\leq|k_{1}|<2^{\lambda-\sigma}}(1.16)^{2}$
+$$  $\overset{(1.18),(1.21)}{<}2^{-\rho/2}+K_{1}^{-c}\ C^{(\log\lambda)^{2}}.\qquad\qquad$
+Taking $K_{1}=2^{t-1},\rho=\frac{t-1}{2}$, Lemma 5 follows. ∎
+The role of $W_{A}$ is to provide a substitute for $w_{A}$ with localized Fourier transform.   Lemma 6.
+If $J\subset[1,2^{\lambda}[$ is an interval, there is a bound
+$$  $\sum_{k\in J}|\widehat{w}_{A}(k)|\lesssim|J|^{\frac{1}{2}-c}.$      Proof.
+Write
+$|\widehat{w}_{A}(k)|=\prod_{i<\lambda}\left|\cos\pi\left(\frac{u_{i}}{2}+\frac{k}{2^{\lambda-i}}\right)\right|$
+with $u_{i}=0(u_{i}=1)$ if $i\not\in A$ $(i\in A)$.
+Assume $2^{m}\sim|J|<2^{m}$. Obviously
+$\displaystyle|\widehat{w}_{A}(k)|\leq\prod_{\lambda-m\leq i<\lambda}\left|\cos\pi\left(\frac{u_{i}}{2}+\frac{k}{2^{\lambda-i}}\right)\right|$ $\displaystyle=\prod_{0\leq i_{1}<m}\left|\cos\pi\left(\frac{u_{i_{1}+\lambda-m}}{2}+\frac{k}{2^{m-i_{1}}}\right)\right|$
+$\displaystyle=|\widehat{w}_{A_{1}}(k)|$
+where
+$A_{1}=\{0\leq i_{1}<m;\ i_{1}\in A+m-\lambda\}.$
+Hence, since $\hat{w}_{A_{1}}$ is $2^{m}$-periodic
+$\sum_{k\in J}|\widehat{w}_{A}(k)|\leq\sum_{k\in J}|\widehat{w}_{A_{1}}(k)|\leq\sum_{k<2^{m}}|\widehat{w}_{A_{1}}(k)|\leq\|\hat{w}_{A_{1}}\|_{1}<2^{m(\frac{1}{2}-c)}$
+by Lemma 3. ∎
+2. Type-II sums
+Let $X=2^{\lambda}$, $S\subset\{0,\ldots,\lambda-1\}$, $w_{S}(x)=\prod_{i\in S}(1-2x_{i})$ with $x=\sum x_{i}2^{i}$.
+Specify ranges $M\sim 2^{\mu},N\sim 2^{\nu}$ such that $M\leq N$ and $M.N\sim X$.
+Our goal is to bound bilinear sums of the form $\sum_{\begin{subarray}{c}m\sim M\\
+n\sim N\end{subarray}}\alpha_{m}\beta_{n}w_{S}(m.n)$, where $|\alpha_{m}|,|\beta_{n}|\leq 1$ are arbitrary coefficients.
+We fix a relatively small dyadic integer $L=2^{\rho}$ (to be specified). We assume $\rho<\frac{\mu}{100}$, noting that otherwise our final estimate (2.29) is trivial.
+Following [M-R], we proceed with the initial reduction of the problem, crucial to our analysis.
+Estimate
+$$  $\left|\sum_{\begin{subarray}{c}m\sim M\\
+n\sim N\end{subarray}}\alpha_{m}\beta_{n}w_{S}(m.n)\right|\leq\sum_{m\sim M}\left|\sum_{n\sim N}\beta_{n}w(m.n)\right|.$
+Fix $K$, such that $L2^{K}<N$ and write using Cauchy’s inequality
+$\displaystyle\left|\sum_{n\sim N}\beta_{n}w(m.n)\right|\leq\frac{1}{L}\sum_{n\sim N}\left|\sum^{L}_{\ell=1}\beta_{n+\ell 2^{K}}\ w\big(m(n+\ell 2^{K})\big)\right|$
+$\displaystyle\left|\sum_{n\sim N}\beta_{n}w(m.n)\right|^{2}\lesssim\frac{N}{L}\left[\sum_{\begin{subarray}{c}n\sim N\\
+|\ell|<L\end{subarray}}\beta_{n}.\overline{\beta}_{n+\ell.2^{K}}w(m.n)\ w\big(m(n+\ell 2^{K})\big)\right].$
+Hence, by another application of Cauchy’s inequality, we obtain
+$$  $(2.1)^{2}\lesssim\frac{M.N}{L}\sum_{\begin{subarray}{c}n\sim N\\
+|\ell|<L\end{subarray}}\left|\sum_{m\sim M}w_{S}(m.n)\ w_{S}\big(m(n+\ell 2^{K})\big)\right|.$
+Comparing the binary expansions of $mn$ and $mn+\ell m2^{K}$, the $K$ first digits remain and we can assume that also digits $j>K+\mu+\rho+\varepsilon\rho$ are unchanged provided in (2.2) we introduce an additional error term of the order $2^{-\varepsilon\rho}M^{2}N^{2}$ (cf. Lemma 5 in [M-R]). Here $\varepsilon>0$ remains to be specified and we assume $\varepsilon\rho\in\mathbb{Z}_{+}$.
+Therefore we may write, up to above error
+$w_{S}(mn)w_{S}\big(m(n+\ell 2^{K})\big)\text{ `=' }w_{S^{\prime}}(mn)w_{S^{\prime}}\big(m(n+\ell 2^{K})\big)$
+with
+$S^{\prime}=S\cap[K,K+\mu+\rho^{\prime}]\text{ and }\rho^{\prime}=(1+\varepsilon)\rho$
+and in (2.2) we may replace $w=w_{S}$ by $w_{S^{\prime}}$.
+We will either choose $K=0$ or $\mu-\rho\leq K<\lambda-\mu-\rho$. Hence, by varying $K$, the intervals $[K,K+\mu+\rho]$ will cover $[0,\lambda[$.
+For $K\not=0$, we approximate $w_{S^{\prime}}$ by $W_{S^{\prime}}$ given by Lemma 5, applied with $\lambda$ replaced by $K+\mu+\rho^{\prime}$ and $\sigma$ by $\mu+\rho^{\prime}$.
+Take $t=\varepsilon\rho$ where $\rho$ is certainly assumed to satisfy
+$\frac{\mu}{100}>\rho\gg(\log\lambda)^{2}.$
+Thus from (1.12)
+$\sum_{x<X}|w_{S^{\prime}}(x)-W_{S^{\prime}}(x)|^{2}<2^{-ct}X.$
+From the preceding (since $W_{S^{\prime}}$ is bounded)
+$$  $(2.2)\lesssim\frac{X}{L}\sum_{\begin{subarray}{c}n\sim N\\
+|\ell|<L\end{subarray}}\left|\sum_{m\sim M}W_{S^{\prime}}(m.n)W_{S^{\prime}}\big(m(n+\ell 2^{K})\big)\right|$
+$$  $+X\sum_{\begin{subarray}{c}m\sim M\\
+n\sim N\end{subarray}}\left|w_{S^{\prime}}(mn)-W_{S^{\prime}}(m.n)\right|\quad$
+$+X^{2}L^{-\varepsilon}\qquad\qquad\qquad\qquad\qquad$
+where
+$\displaystyle(2.4)$ $\displaystyle<X\left(\sum_{x<X}|w_{S^{\prime}}(x)-W_{S^{\prime}}(x)|^{2}\right)^{\frac{1}{2}}\left(\sum_{x\in X}d(x)^{2}\right)^{\frac{1}{2}}$
+$\displaystyle<L^{-c\varepsilon}X^{2}(\log X)^{C}<L^{-c\varepsilon}X^{2}.$
+For $K=0$,
+$$  $w_{S^{\prime}}(x)=\sum_{k<2^{\mu+\rho^{\prime}}}\widehat{w}_{S^{\prime}}(k)\,e\left(\frac{kx}{2^{\mu+\rho^{\prime}}}\right)$
+where, from Lemma 2 and Lemma 3 applied with $\lambda$ replaced by $\mu+\rho^{\prime}$
+$$  $\|\widehat{w}_{S^{\prime}}\|_{\infty}<2^{-c|S^{\prime}|}$
+and
+$$  $\|\widehat{w}_{S^{\prime}}\|_{1}<2^{(\frac{1}{2}-c)(\mu+\rho^{\prime})}<2^{(\frac{1}{2}-c)(\mu+\rho)}$
+for $\varepsilon$ small enough.
+For $K\not=0$,
+$$  $W_{S^{\prime}}(x)=\sum_{|k|<2^{\mu+\rho^{\prime}+t}}\widehat{W}_{S^{\prime}}(k)\,e\left(\frac{kx}{2^{\mu+\rho^{\prime}+K}}\right)$
+where
+$$  $\|\widehat{W}_{S^{\prime}}\|_{\infty}\leq\|\widehat{w}_{S^{\prime}}\|_{\infty}<2^{-c|S^{\prime}|}$
+and by (1.11) and our choice of $\rho$
+$$  $\|\widehat{W}_{S^{\prime}}\|_{1}<2^{(\frac{1}{2}-c)(\mu+\rho)}.$
+Denoting by $w$ either $w_{S^{\prime}}$ when $K=0$ or $W_{S^{\prime}}$ for $\mu+\rho\leq K<\lambda-\mu-\rho$, substitution of (2.5), (2.8) and applying a smoothened $m$-summation gives for (2.3), with $M_{1}=M^{1-\varepsilon_{1}}$
+$$  $\frac{M^{2}N}{L}\sum_{\begin{subarray}{c}|\ell|\lesssim L\\
+n\sim N\end{subarray}}\ \,\sum_{k,k^{\prime}}|\widehat{w}(k)|\ |\widehat{w}(k^{\prime})|1_{\big[\|\frac{kn}{2^{\mu+\rho^{\prime}+K}}-\frac{k^{\prime}(n+\ell 2^{K})}{2^{\mu+\rho^{\prime}+K}}\|<\frac{1}{M_{1}}\big]}$
+up to a negligible error term.
+The condition
+$$  $\left\|\frac{(k-k^{\prime})n}{2^{\mu+\rho^{\prime}+K}}-\frac{k^{\prime}\ell}{2^{\mu+\rho^{\prime}}}\right\|<\frac{1}{M_{1}}$
+has to be analyzed.
+For $k=k^{\prime}$ the contribution is
+$$  $\frac{M^{2}N^{2}}{L}\sum_{|\ell|\lesssim L}\ \sum_{|k|<2^{\mu+\rho^{\prime}+t}}|\widehat{w}(k)|^{2}\ 1_{\big[\|\frac{k\ell}{2^{\mu+\rho^{\prime}}}\|<\frac{1}{M_{1}}\big]}.$
+The $\ell=0$ contribution in (2.2) is at most $\frac{M^{2}N^{2}}{L}$.
+For $\ell\not=0$, we get a bound
+$$  $M^{2+\varepsilon_{1}}N^{2}2^{\rho^{\prime}+t}\|\widehat{w}\|_{\infty}^{2}<M^{2}N^{2}L^{2}|\widehat{w}\|^{2}_{\infty}<X^{2}L^{2}2^{-c|S^{\prime}|}$
+from (2.6), (2.9) and choosing $\varepsilon_{1}>0$ small enough to ensure $\varepsilon_{1}\lambda<\varepsilon\rho$.
+In the sequel, we assume $k\not=k^{\prime}$, $\ell\not=0$.
+Also, if in (2.11) for given $k,k^{\prime},\ell$ there are at most $O(1)$ values of $n$ satisfying (2.12), the resulting contribution is at most
+$$  $M^{2}N\|\widehat{w}\|^{2}_{1}\operatornamewithlimits{<}\limits_{\begin{subarray}{c}(2.7)\\
+(2.10)\end{subarray}}M^{2}N(ML)^{1-2c}<X^{2}LN^{-c}$
+since $M\leq N$.
+Returning to (2.11), consider first the case $K=0$.
+We estimate the contribution for
+$(k-k^{\prime},2^{\mu+\rho^{\prime}})=2^{r}.$
+Thus $k-k^{\prime}=k_{1}2^{r}$, $(k_{1},2)=1$ and (2.12) becomes
+$$  $\left\|\frac{k_{1}n}{2^{\mu+\rho^{\prime}-r}}-\frac{k^{\prime}\ell}{2^{\mu+\rho^{\prime}}}\right\|<\frac{1}{M_{1}}$
+implying also
+$$  $\left\|\frac{k^{\prime}\ell}{2^{r}}\right\|<\frac{L^{1+2\varepsilon}}{2^{r}}.$
+It follows from (2.17) that there are at most $L^{1+2\varepsilon}$ possibilities for $k^{\prime}$ $(\text{mod\,}2^{r})$ and hence for $(k,k^{\prime})$ $(\text{mod\,}2^{r})$.
+For fixed $k,k^{\prime},\ell$, (2.16) determines $n$ $(\text{mod\,}2^{\mu+\rho^{\prime}-r})$ up to $1+L^{1+2\varepsilon}2^{-r}$ possibilities and hence $n$ up to $\frac{N2^{r}}{ML}(1+L^{1+2\varepsilon}2^{-r})$ possibilities.
+Thus the corresponding contribution to (2.11) is at most
+$$   $\displaystyle\frac{M^{2}N}{L}\sum_{|\ell|\lesssim L}L^{1+2\varepsilon}\frac{N2^{r}}{ML}(1+L^{1+2\varepsilon}2^{-r})\max_{a}\sum_{\begin{subarray}{c}k\equiv a(\text{mod\,}2^{r})\\
+k^{\prime}\equiv a(\text{mod\,}2^{r})\end{subarray}}|\widehat{w}(k)|\ |\widehat{w}(k^{\prime})|$
+$\displaystyle\lesssim MN^{2}(L+2^{r})L^{2\varepsilon}\max_{a}\Bigg[\sum_{\begin{subarray}{c}k<2^{\mu+\rho^{\prime}}\\
+k\equiv a(\text{mod\,}2^{r})\end{subarray}}|\widehat{w}(k)|\Bigg]^{2}.$
+From Lemma 4 applied with $\lambda$ replaced by $\mu+\rho^{\prime}$
+$$  $\displaystyle(2.18)$ $\displaystyle\lesssim MN^{2}(L+2^{r})(2^{\mu+\rho^{\prime}-r})^{1-c}L^{2\varepsilon}$
+$\displaystyle=M^{2}N^{2}(L^{2}2^{-r}+L)(ML2^{-r})^{-c}L^{3\varepsilon}.$
+Hence, assuming
+$$  $ML2^{-r}>L^{C}$
+we obtain the bound
+$\frac{X^{2}}{L}.$
+Next, assume
+$$  $ML2^{-r}<L^{C}.$
+From the preceding, there are at most $L^{1+4\varepsilon}(ML2^{-r})^{2}<L^{C}$ possibilities for $(k,k^{\prime})$.
+This gives the contribution
+$M^{2}N^{2}L^{C}\|\widehat{w}\|^{2}_{\infty}<L^{C}X^{2}2^{-c|S^{\prime}|}$
+and in conclusion $(K=0)$ the bound
+$$  $X^{2}(L^{-1}+L^{C}2^{-c|S^{\prime}|}).$
+Next, assume
+$$  $K\geq\mu-\rho.$
+Return to (2.11). Fix $\ell,k,k^{\prime}$ with $|k-k^{\prime}|\sim\Delta k<ML^{2}$. Letting $n$ range over an interval of size $\frac{ML2^{K}}{\Delta k}$, the number of possibilities for $n$ in that interval is at most
+$1+\frac{L^{1+2\varepsilon}2^{K}}{\Delta k}.$
+Assume
+$N\gtrsim\frac{ML2^{K}}{\Delta k}.$
+The number of $n$’s satisfying (2.12) is at most (since $L2^{K}\geq M>\frac{\Delta K}{L^{2}}$ by (2.23))
+$\frac{N\Delta k}{ML2^{K}}\left(1+\frac{L^{1+2\varepsilon}2^{K}}{\Delta k}\right)<\frac{N}{M}L^{2}.$
+This gives the contribution in (2.11)
+$$  $L^{2}MN^{2}\|\widehat{w}\|^{2}_{1}\underset{(2.10)}{<}L^{2}MN^{2}(ML^{2})^{1-c}<X^{2}L^{3}M^{-c}.$
+Next, assume
+$N\ll\frac{ML2^{K}}{\Delta k}.$
+From (2.12), for $\ell,k,k^{\prime}$ given, there are at most
+$1+\frac{2^{K}L^{3}}{\Delta k}\sim\frac{2^{K}L^{3}}{\Delta k}$
+values of $n$.
+Also
+$\left\|\frac{k^{\prime}\ell}{2^{\mu+\rho^{\prime}}}\right\|<\frac{1}{M_{1}}+\frac{\Delta k.N}{M.2^{\rho^{\prime}}.2^{K}}.$
+Since $|k^{\prime}\ell|<2^{\mu+\rho}L^{2}$, there is some integer $\ell_{1},|\ell_{1}|<L^{2}$ s.t.
+$\left|\frac{k^{\prime}\ell}{2^{\mu+\rho^{\prime}}}-\ell_{1}\right|<\frac{1}{M_{1}}+\frac{\Delta k.N}{M.2^{\rho^{\prime}}.2^{K}}$
+hence
+$\left|k^{\prime}-\ell_{1}\frac{2^{\mu+\rho^{\prime}}}{\ell}\right|<L^{1+2\varepsilon}+\frac{\Delta k.N}{2^{K}}.$
+This restricts $k^{\prime}$ to at most $L^{2}$ intervals of size $L^{1+2\varepsilon}+\frac{\Delta k.N}{2^{K}}$.
+Using Lemma 6, we obtain the following bound for the contribution to (2.11)
+$M^{2}N.L^{2}\left(L^{1+2\varepsilon}+\frac{\Delta k.N}{2^{K}}\right)^{1-c}\frac{2^{K}{L^{3}}}{\Delta k}\lesssim$
+$$  $\frac{M^{2}NL^{7}2^{K}}{\Delta k}+M^{2}N^{2}L^{5}\left(\frac{\Delta k.N}{2^{K}}\right)^{-c}<M^{2}N^{2}L^{7}\left(\frac{2^{K}}{N.\Delta k}\right)^{c}.$
+If we assume
+$\frac{N.\Delta k}{2^{K}}>L^{C}$
+(2.25) gives the bound
+$$  $\frac{X^{2}}{L}.$
+Assume next
+$\frac{N.\Delta k}{2^{K}}<L^{C}.$
+From the preceding, $k^{\prime}$ is restricted to $L^{C}$ values and the corresponding contribution to (2.11) is bounded by
+$$  $M^{2}N^{2}L^{C}\|\widehat{w}\|_{\infty}^{2}<X^{2}L^{C}2^{-c|S^{\prime}|}.$
+Collecting previous bounds gives
+$$  $(2.11)<X^{2}\left(\frac{1}{L}+L^{3}M^{-c}+L^{C}2^{-c|S^{\prime}|}\right)$
+and recalling (2.3), (2.4)
+$$  $(2.1)<X\left(L^{-c\varepsilon}+L^{2}M^{-c}+L^{C}2^{-c|S^{\prime}|}\right).$
+In the estimate (2.29), $S^{\prime}$ depends on the choice of $K$.
+Recall that either $K=0$ or $\mu-\rho\leq K<\lambda-\mu-\rho$ and hence, varying $K$, the intervals $[K,K+\mu+\rho]$ will cover $[0,\lambda-1]$. Thus we may choose $K$ as to ensure that
+$$  $|S^{\prime}|\geq\max|S\cap J|\gtrsim\frac{\mu}{\lambda}|S|$
+with max taken over intervals $J\subset[0,\lambda-1]$ of size $\mu$, in particular (2.29) implies
+$$  $(2.1)<X\big(L^{-c\varepsilon}+L^{2}M^{-c}+L^{C}2^{-c\frac{\mu}{\lambda}|S|}\big)$
+where $L$ is a parameter.
+For $|S|\leq\frac{\lambda^{1/2}}{H}$ with $H\gg 1$ a parameter, we apply B. Green’s estimate (see [Gr])
+$$  $\left|\sum_{x<2^{\lambda}}w_{S}(x)\mu(x)\right|<\lambda e^{-cH}.$
+Thus we assume $|S|>\frac{\lambda^{\frac{1}{2}}}{H}$. Taking $L=2^{H}$, it follows from (2.29), (2.31) that
+$$  $(2.1)\lesssim X.2^{-c\varepsilon H}$
+assuming either that
+$$  $M>2^{CH^{2}\lambda^{1/2}}$
+or
+$$  $M>C^{H}\text{ and }|S^{\prime}|>CH\ \big(S^{\prime}\text{ satisfying (2.30)}\big).$
+3. Type-I sums and conclusion
+We use Lemma 1 from [M-R] but treat also some of the type-I sums as type-II sums. Indeed, according to (2.33), (2.34), only the range $M<C^{H^{2}\lambda^{1/2}}$ remains to be treated.
+Thus we need to bound
+$$  $\sum_{m\sim M}\left|\sum_{n\sim N}w_{S}(mn)\right|$
+where $M.N\sim X=2^{\lambda},M<C^{H^{2}\lambda^{1/2}}$. We assume $|S|>\frac{\lambda^{1/2}}{H}$.
+Expanding in Fourier and using a suitable mollifier in the $n$-summation, we obtain
+$(3.1)\leq\sum_{m\sim M}\ \sum_{k<X}|\widehat{w}_{S}(k)|\ \left|\sum_{n\sim N}\,e\left(\frac{kmn}{2^{\lambda}}\right)\right|$
+$$  $<N\sum_{\begin{subarray}{c}m\sim M\\
+k<X\end{subarray}}|\widehat{w}_{S}(k)|\,1_{\big[\|\frac{km}{2^{\lambda}}\|<\frac{\lambda^{2}}{N}\big]}+o(1)\quad$
+$$  $<NM^{2}\lambda^{2}\|\widehat{w}_{S}\|_{\infty}\ \qquad\qquad\qquad$
+$$  $<XM2^{-c\lambda^{1/2}H^{-1}}\lambda^{2}.\qquad\qquad\ $
+Taking $H<\lambda^{1/10}$, (3.3) is certainly conclusive if $M<C^{H}$. Hence recalling (2.35), we can assume that
+$$  $\mu>H\text{ and }\ \max|S\cap J|<CH$
+for any interval $J\subset\{0,\ldots,\lambda-1\}$ of size $\mu$, where $M\sim 2^{\mu}$.
+Assumption (3.4) will provide further information on $\hat{w}_{S}$ that will be useful in exploiting (3.2).
+Write
+$S=S_{1}\cup S_{2}$
+where $S_{1}=S\cap[0,\lambda-2\mu]$ and $S_{2}=S\cap[\lambda-2\mu,\lambda]$. Hence by (3.4),
+$|S_{2}|<CH.$
+Thus
+$w_{S_{2}}(x)\overset{(1.0)}{=}\prod_{j\in S_{2}}h\left(\frac{x}{2^{j+1}}\right)$
+$$  $\qquad=\sum_{k_{2}\in\mathcal{A}_{2}}\widehat{w}_{S_{2}}(k_{2})\,e\left(\frac{k_{2}x}{2^{\lambda}}\right)+O_{L^{1}}(2^{-H})$
+where the set $\mathcal{A}_{2}$ may be taken of size
+$$  $|\mathcal{A}_{2}|<2^{H|S_{2}|}<C^{H^{2}}$
+(obtained by truncation of the Fourier expansion of $h$).
+On the other hand
+$w_{S_{1}}(x)=\sum_{k_{1}<2^{\lambda-2\mu}}\widehat{w}_{S_{1}}(k_{1})\,e\left(\frac{k_{1}x}{2^{\lambda-2\mu}}\right)$
+and hence
+$$  $w_{S}(x)=\sum_{\begin{subarray}{c}k_{1}<2^{\lambda-2\mu}\\
+k_{2}\in\mathcal{A}_{2}\end{subarray}}\widehat{w}_{S_{1}}(k_{1})\widehat{w}_{S_{2}}(k_{2})\,e\left(\frac{2^{2\mu}k_{1}+k_{2}}{2^{\lambda}}x\right)+O_{L^{1}}(2^{-H}).$
+The bound (3.2) becomes now
+$N\sum_{\begin{subarray}{c}m\sim M\\
+k_{1}<2^{\lambda-2\mu}\\
+k_{2}\in\mathcal{A}_{2}\end{subarray}}|\widehat{w}_{S_{1}}(k_{1})|\ |\widehat{w}_{S_{2}}(k_{2})|\ 1_{\big[\big\|\frac{2^{2\mu}k_{1}+k_{2}}{2^{\lambda}}m\big\|<\frac{\lambda^{2}}{N}\big]}$
+$$  $<N|\mathcal{A}_{2}|\ \|\widehat{w}_{S_{1}}\|_{\infty}.\max_{k_{2}}\sum_{m\sim M}\left|\left\{k_{1}<2^{\lambda-2\mu};\left\|{\frac{2^{2\mu}k_{1}+k_{2}}{2^{\lambda}}}m\right\|<\frac{\lambda^{2}}{N}\right\}\right|.$
+Clearly
+$\displaystyle\sum_{m\sim M}\left|\left\{k_{1}<2^{\lambda-2\mu};\left\|\frac{k_{1}m}{2^{\lambda-2\mu}}\right\|<\frac{2\lambda^{2}}{N}\right\}\right|=$
+$\displaystyle\sum_{m\sim M}\left|\left\{k_{1}<2^{\lambda-2\mu};k_{1}m\equiv 0(\text{mod\,}2^{\lambda-2\mu})\right\}\right|\lesssim\mu.M$
+and therefore, since $|S_{1}|\gtrsim\frac{\lambda^{1/2}}{H}$ and (3.6)
+$(3.8)<\mu C^{H^{2}}2^{-c\lambda^{1/2}H^{-1}}NM$
+$$  $\,<2^{-c\lambda^{1/2}H^{-1}}X.\qquad$
+From (2.33) and (3.9), we can claim a uniform bound
+$$  $\left|\sum_{x<X}\mu(x)w_{S}(x)\right|\lesssim X.2^{-c\lambda^{1/10}}$
+hence obtaining Theorem 1.
+Under GRH, (3.10) can be improved of course.
+First, from a result due to Baker and Harman [B-H], there is a uniform bound
+$$  $\left\|\sum_{n\in X}\mu(n)e(n\theta)\right\|_{\infty}\ll X^{\frac{3}{4}+\varepsilon}.$
+Hence
+$$  $\left|\sum_{n<X}\mu(n)w_{S}(n)\right|<\|\hat{w}_{S}\|_{1}\,X^{\frac{3}{4}+\varepsilon^{\prime}}<(\log X)^{|S|}\,X^{\frac{3}{4}+\varepsilon^{\prime}}$
+and we may assume
+$$  $|S|>c\,\frac{\log X}{\log\log X}.$
+If (3.13), apply the type-I-II analysis above.
+From (2.31), assuming
+$$  $M\sim 2^{\mu}>X^{c_{1}\frac{1}{\log\log X}}$
+and choosing $L$ appropriately, we obtain
+$$  $(2.1)<X.2^{-c\frac{\log X}{(\log\log X)^{2}}}.$
+If $M$ fails (3.14) the type-I bound (3.2’) gives
+$\displaystyle(3.1)$ $\displaystyle<X.M\|\hat{w}_{S}\|_{\infty}$
+$\displaystyle\overset{(1.3)}{<}X.X^{c_{1}\frac{1}{\log\log X}}\ 2^{-c^{\prime}\frac{\log X}{\log\log X}}$
+$$  $<X^{1-c_{2}\frac{1}{\log\log X}}\qquad$
+for appropriate choice of $c_{1}$ in (3.14).
+In either case
+$$  $\left|\sum_{n<X}\mu(n)w_{S}(n)\right|<X^{1-\frac{c}{(\log\log X)^{2}}}$
+which is Theorem 2.
+References
+[B-H]  R. Baker, G. Harman, Exponential sums formed with the Möbius function, JLMS. (2), 43 (1991), no 2, 193–198.
+[Gr]  B. Green, On (not) computing the Möbius function using bounded depth circuits, preprint, March 2011.
+[H-K]  G. Harman, I. Katai, Primes with preassigned digits II, Acta Arith. 133 (2008), no 2, 171–184.
+[I-K]  H. Iwaniec, E. Kowalski, Analytic Number Theory, AMS, 2004.
+[Ka]  G. Kalai, Private communication.
+[M-R]  C. Mauduit, J. Rivat, Sur un problème de Gelfond: la somme des chiffres des nombres premiers, Annals Math (2), 171 (2010), no 3, 1591–1646.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

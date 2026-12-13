@@ -1,0 +1,419 @@
+Notes on the Szegő minimum problem. II. Singular measures              Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract
+1 Introduction
+2 Limit-invariant measures and the Nevai conjecture
+2.1 Limit-invariant measures
+2.2 Is the relative Szegő asymptotics always possible?
+2.2.1 Proof of Theorem
+2.2.2 Proof of Theorem
+3 Discrete measures on $\mathbb{T}$
+3.1 Examples to Theorem
+3.1.1
+3.1.2
+3.1.3
+3.2 Proof of estimate (i)
+3.3 Proof of estimate (ii)
+3.3.1 The outer function $F$
+3.3.2 The trigonometric polynomial $q$ well concentrated near the origin
+3.3.3 The algebraic polynomial $P$
+3.4 Proof of estimate (iii)
+4 Measures with super-exponential decay of $e_{n}$
+4.1 Proof of Theorem
+4.1.1 Proof of (A)
+4.1.2 Proof of (B)
+4.2 Proof of Theorem
+4.2.1 Proof of (A)
+4.2.2 Proof of (B)
+4.2.3 Proof of Lemma
+5 Riesz products
+5.1 Proof of Theorem
+5.1.1 Proof of the lower bound:
+5.1.2 Proof of the upper bound:
+References      License: arXiv.org perpetual non-exclusive license   arXiv:1902.00872v2 [math.CV] 10 Oct 2019
+Notes on the Szegő minimum problem. II. Singular measures   Alexander Borichev ††thanks: Supported by a joint grant of Russian Foundation for Basic Research and CNRS (projects 17-51-150005-NCNI-a and PRC CNRS/RFBR 2017-2019) and by the project ANR-18-CE40-0035.   Anna Kononova ††thanks: Supported by a joint grant of Russian Foundation for Basic Research and CNRS (projects 17-51-150005-NCNI-a and PRC CNRS/RFBR 2017-2019).   Mikhail Sodin ††thanks: Supported by ERC Advanced Grant 692616 and ISF Grant 382/15. Abstract
+In this note, we prove several quantitative results concerning with the Szegő minimum problem for classes of measures on the unit circle concentrated on small subsets. As a by-product, we refute a long-standing conjecture of Nevai.
+This note can be read independently from the first one.
+1 Introduction
+In this note we will demonstrate several simple estimates of the quantity
+$e_{n}(\rho)^{2}=\min_{q_{0},\ldots,q_{n-1}}\,\int_{\mathbb{T}}\bigl|t^{n}+q_{n-1}t^{n-1}+\ldots+q_{1}t+q_{0}\bigr|^{2}\,{\rm d}\rho(t)$
+for measures $\rho$ supported by small subsets of the unit circle $\mathbb{T}$.
+We start with a straightforward lower bound for $e_{n}(\rho)$ for measures $\rho$ of the form
+$\rho=\sum_{k\geqslant 1}a_{k}\rho_{k}\,,$
+where $a_{k}\geqslant 0$, $\sum_{k}a_{k}=1$, and $\rho_{k}$ are probability measures, $\rho_{k}$ is invariant w.r.t. rotation of the circle by $2\pi/2^{k}$ radians. This lower bound yields a simple counter-example to the Nevai conjecture raised in [11] and then discussed by Rakhmanov in [13] and by Simon in [15, Sections 2.9, 9.4, 9.10].
+Our second result (Theorem 6) deals with discrete probability measures
+$\rho=\sum_{j}a_{j}\delta_{\lambda_{j}},\qquad\sum_{j}a_{j}=1,\ (\lambda_{j})\subset\mathbb{T}.$
+Given a sequence $(a_{j})$, we estimate the quantity $\displaystyle\sup_{(a_{j})\subset\mathbb{T}}e_{n}(\rho)$. Our proof relies on ideas from Denisov’s work [3].
+Then we bring two results (Theorems 8 and 9) which provide conditions for super-exponential decay of $e_{n}$. Note that [16, Chapter 4] contains a number of delicate conditions for sub-exponential decay of the sequence $e_{n}(\rho)$ obtained by Erdős–Turán, Widom, Ullman, and Stahl–Totik.
+We conclude this note with a discussion of the singular continuous Riesz products for which $e_{n}(\rho)$ can be estimated in a simple and straightforward manner.
+As in the first note, we use here the following notation: for positive $A$ and $B$, $A\lesssim B$ means that there is a positive numerical constant $C$ such that $A\leqslant CB$, while $A\gtrsim B$ means that $B\lesssim A$, and $A\simeq B$ means that both $A\lesssim B$ and $B\lesssim A$.
+Acknowledgements
+We had several enlightening discussions of the Szegő minimum problem with Sergei Denisov, Leonid Golinskii, Fedor Nazarov, and Eero Saksman. It was Leonid Golinskii who told us about the Nevai conjecture. We thank all of them.
+2 Limit-invariant measures and the Nevai conjecture
+2.1 Limit-invariant measures
+We say that a measure $\rho$ on $\mathbb{T}=\mathbb{R}/2\pi\mathbb{Z}$ is $\alpha$-invariant if it is invariant under the rotation $\theta\mapsto\theta+2\pi\alpha$ $\mod 2\pi$.   Lemma 1.
+Let $\rho$ be a $\frac{1}{k}$-invariant measure with $k\in\mathbb{N}$. Then $e_{s}(\rho)^{2}=\rho(\mathbb{T})$, $s<k$.
+Proof of Lemma 1: Suppose that $k>1$ (for $k=1$ the statement is obvious). By the $\frac{1}{k}$-invariance of the measure $\rho$, its moments of order $1\leqslant|\ell|\leqslant k-1$ vanish. Thus, the measures $\rho$ and $\rho(\mathbb{T})m$ (here and elsewhere, $m$ is the normalized Lebesgue measure on $\mathbb{T}$) have the same moments of order $0\leqslant|\ell|\leqslant k-1$, and therefore,
+$e_{s}(\rho)^{2}=e_{s}(\rho(\mathbb{T})m)^{2}=\rho(\mathbb{T})e_{s}(m)^{2}=\rho(\mathbb{T}),\qquad s<k,$
+completing the proof. $\Box$   Lemma 2.
+Suppose that $\rho$ is a probability measure on $\mathbb{T}$ of the form
+$\rho=\sum_{k\geqslant 1}a_{k}\rho_{k},$
+where $(\rho_{k})$ is a sequence of probability measures such that $\rho_{k}$ is $2^{-k}$-invariant, and $(a_{k})$ is a sequence of non-negative numbers such that $\sum_{k}a_{k}=1$. Then
+$e_{2^{n}}(\rho)^{2}\geqslant\sum_{k\geqslant n+1}a_{k}.$
+Proof of Lemma 2: The tail $\upsilon_{n}=\sum_{k\geqslant n+1}a_{k}\rho_{k}$ is a $2^{-(n+1)}$-invariant measure, so that
+$e_{2^{n}}(\rho)^{2}\geqslant e_{2^{n}}(\upsilon_{n})^{2}=\sum_{k\geqslant n+1}a_{k},$
+proving the lemma. $\Box$
+It is curious to observe that, generally speaking, the lower bound from Lemma 2 cannot be significantly improved:   Lemma 3.
+Let $\Lambda_{2^{k}}=\bigl\{\lambda\colon\lambda^{2^{k}}=1\bigr\}$, let the sequence $(a_{k})$ be as in Lemma 2, let
+$\rho_{k}=\frac{1}{2^{k}}\sum_{\lambda\in\Lambda_{2^{k+1}}\setminus\Lambda_{2^{k}}}\delta_{\lambda},\qquad k\geqslant 0,$
+and let $\rho=\sum_{k\geqslant 0}a_{k}\rho_{k}$. Then
+$\sum_{k\geqslant n+1}a_{k}\leqslant e_{2^{n}}(\rho)^{2}\leqslant 4\sum_{k\geqslant n}a_{k}\,.$
+Proof of Lemma 3: The measure $\rho_{k}$ is $2^{-k}$-invariant, hence, the lower bound follows from Lemma 2.
+To prove the upper bound, we put $Q_{2^{n}}(z)=z^{2^{n}}-1$. Since $Q_{2^{n}}$ vanishes at $\Lambda_{2^{k}}$ with $k\leqslant n$ and $|Q_{2^{n}}|\leqslant 2$ everywhere on $\mathbb{T}$, we have
+$e_{2^{n}}^{2}(\rho)\leqslant\|Q_{2^{n}}\|_{L^{2}(\rho)}^{2}\leqslant 4\sum_{k\geqslant n}a_{k}\rho_{k}(\mathbb{T})=4\sum_{k\geqslant n}a_{k}\,,$
+proving the upper bound. $\Box$
+2.2 Is the relative Szegő asymptotics always possible?
+Note that Lemma 2 yields the existence of singular measures $\rho$ with an arbitrary slow decay of the sequence $e_{n}(\rho)$ (as we will see later in Theorem 13, the Riesz products provide another construction of singular measures with such property). Thus, taking an arbitrary measure $\mu$ with divergent logarithmic integral
+$\int_{\mathbb{T}}\log\mu^{\prime}\,{\rm d}m=-\infty,\quad\mu^{\prime}=\frac{{\rm d}\mu}{{\rm d}m}\,>0,$  (1)
+and adding to $\mu$ a singular measure $\rho$ as in Lemma 2, one can make the sequence $e_{n}(\mu+\rho)$ decaying incomparably slower than the sequence $e_{n}(\mu)$. It is not too difficult to achieve the same effect choosing an absolutely continuous $\rho$ such that $\mu+\rho=w\mu$ with $\log w\in L^{1}(m)$, or even with $\log w\in L^{p}(m)$ with any $p<\infty$.   Theorem 4.
+Suppose that $\mu$ is an absolutely continuous measure on $\mathbb{T}$ with $\mu^{\prime}>0$ $m$-a.e., and with divergent logarithmic integral (1). Then, for any sequence $\varepsilon_{n}\to 0$, there exists a positive function $w$ such that, for any $p<\infty$, $\log w\in L^{p}(m)$, while $e_{n}(w\mu)/\varepsilon_{n}\to\infty$ as $n\to\infty$.
+This theorem answers negatively to a question raised by Nevai in [11], where he conjectured that for any measure $\mu$ with $\mu^{\prime}>0$ $m$-a.e. and for any positive function $w$ with $\log w\in L^{1}(m)$, one has
+$\lim_{n\to\infty}\frac{e_{n}(w\mu)}{e_{n}(\mu)}=\exp\Bigl(\frac{1}{2}\int_{\mathbb{T}}\log w\,{\rm d}m\Bigr).$  (2)
+Note that when $\mu=m$ this becomes Szegő’s theorem. Nevai proved that this conjecture is correct when $w$ satisfies additional regularity assumptions. Further results in that direction were obtained by Rakhmanov [13] and Máté–Nevai–Totik [9]. In [13] (see the very end of Section 3) Rakhmanov discusses a similar question, and guesses that it may have a positive answer at least when $\mu$ has a smooth density and $\log w\in L^{p}(m)$ with some $p>2$ (this is also refuted by Theorem 4). One can find a thorough discussion of the Nevai conjecture and related topics in the Simon treatise [15, Sections 2.9, 9.4, 9.10].
+In the situation described in Theorem 4, relation (2) fails because for some unbounded $w$ with convergent logarithmic integral, we can have $e_{n}(w\mu)/e_{n}(\mu)\to\infty$, $n\to\infty$. It turns out that for bounded $w$ with convergent logarithmic integral and for some $\mu$, we can have $e_{n}(w\mu)/e_{n}(\mu)\to 0$, $n\to\infty$, which gives a different example of failure of (2).   Theorem 5.
+There exist an absolutely continuous measure $\mu$ and a function $w$ on $\mathbb{T}$ such that $0<\mu^{\prime}<1$, $0<w\leqslant 1$ $m$-a.e., $\int_{\mathbb{T}}\log w\,\,{\rm d}m>-\infty$, and
+$\lim_{n\to\infty}\frac{e_{n}(w\mu)}{e_{n}(\mu)}=0.$
+2.2.1 Proof of Theorem 4
+Let $\mu=e^{-H}\,m$ be a measure satisfying the assumptions of Theorem 4, and set $\mu_{0}=e^{-H_{+}}\,m\leqslant\mu$; here and later on, $H_{+}=\max(H,0)$, $H_{-}=\max(-H,0)$. Then $\mu_{0}$ is an absolutely continuous measure on $\mathbb{T}$ with $\mu_{0}^{\prime}>0$ $m$-a.e., and with divergent logarithmic integral (1).
+The idea of the proof is straightforward: we start with the same discrete measure $\rho$ as above, i.e.,
+$\rho=\sum_{k\geqslant 1}a_{k}\rho_{k},\qquad\rho_{k}=2^{-k}\sum_{\lambda\in\Lambda_{2^{k+1}}\setminus\Lambda_{2^{k}}}\delta_{\lambda},$
+and spread slightly each of the measures $\rho_{k}$ retaining the $2^{-k}$-invariance. First, using that $H_{+}<\infty$ a.e. on $\mathbb{T}$, we fix $A_{k}$ so that
+$m\bigl\{t\in\mathbb{T}\colon|\arg(t)|<2^{-k}\pi,\ \operatornamewithlimits{max\vphantom{p}}_{\lambda\in\Lambda_{2^{k+1}}\setminus\Lambda_{2^{k}}}H_{+}(\bar{\lambda}t)>A_{k}\bigr\}<2^{-k-1},$
+and then choose a measurable set $X_{k}\subset\{t\in\mathbb{T}\colon|\arg(t)|<2^{-k}\pi\}$ of measure $m(X_{k})=\eta_{k}>0$ so that
+$\sup_{t\in X_{k}}\,\operatornamewithlimits{max\vphantom{p}}_{\lambda\in\Lambda_{2^{k+1}}\setminus\Lambda_{2^{k}}}H_{+}(\bar{\lambda}t)\leqslant A_{k}.$
+We choose $\eta_{k}$ in such a way that the sequence $(\eta_{k})$ is decreasing.
+Note that, given $k$, the sets $\lambda X_{k}$, $\lambda\in\Lambda_{2^{k+1}}\setminus\Lambda_{2^{k}}$, are disjoint. Then we set
+$E_{k}=\bigcup_{\lambda\in\Lambda_{2^{k+1}}\setminus\Lambda_{2^{k}}}\lambda X_{k},\qquad E=\bigcup_{k\geqslant 1}E_{k},$
+and
+$\widetilde{\rho}=\sum_{k\geqslant 1}a_{k}\widetilde{\rho}_{k},\qquad\widetilde{\rho}_{k}=\frac{1}{2^{k}\eta_{k}}{1\hskip-2.5pt{\rm l}}_{E_{k}}\cdot m$
+for some sequence $(a_{n})$ of positive numbers to be chosen later on, of sum $1$ (and observe that the measures $\widetilde{\rho}_{k}$ are $2^{-k}$-invariant probability measures). Then we define a function $w_{0}$ by
+$\mu_{0}+\widetilde{\rho}=e^{-H_{+}}w_{0}\cdot m=w_{0}\cdot\mu_{0},$
+i.e.,
+$w_{0}=1+(e^{H_{+}}{1\hskip-2.5pt{\rm l}}_{E})\cdot\sum_{k\geqslant 1}\frac{a_{k}}{2^{k}\eta_{k}}{1\hskip-2.5pt{\rm l}}_{E_{k}}.$
+Put $w=\max(1,w_{0}e^{-H_{-}})$. Then
+$w\cdot\mu=\max(1,w_{0}e^{-H_{-}})e^{-H_{+}+H_{-}}\cdot m\geqslant w_{0}e^{-H_{+}}\cdot m=w_{0}\cdot\mu_{0},$
+and
+$0\leqslant\log w\leqslant\log w_{0}\leqslant H_{+}{1\hskip-2.5pt{\rm l}}_{E}+\log_{+}\Bigl(\sum_{k\geqslant 1}\frac{a_{k}}{2^{k}\eta_{k}}{1\hskip-2.5pt{\rm l}}_{E_{k}}\Bigr)+\log 2.$
+We need to choose the parameters $\eta_{k}$ to guarantee that both terms on the RHS are integrable in any power $p<\infty$. Furthermore, putting
+$\widetilde{\upsilon}_{n}=\sum_{k\geqslant n+1}a_{k}\widetilde{\rho}_{k},$
+recalling that the measures $\widetilde{\rho_{k}}$ are $2^{-k}$-invariant, and applying Lemma 1, we get
+$e_{2^{n}}(w\mu)^{2}\geqslant e_{2^{n}}(w_{0}\mu_{0})^{2}=e_{2^{n}}(\mu_{0}+\widetilde{\rho}\,)^{2}\geqslant e_{2^{n}}(\widetilde{\rho}\,)^{2}\geqslant e_{2^{n}}(\widetilde{\upsilon}_{n}\,)^{2}=\widetilde{\upsilon}_{n}(\mathbb{T})=\sum_{k\geqslant n+1}a_{k}.$
+To complete the proof of Theorem 4, we choose the sequence $a_{k}$ so that
+$\varepsilon_{n}=o\Bigl(\sum_{k\geqslant\log_{2}n+1}a_{k}\Bigr),\qquad n\to\infty\,.$
+It remains to show that the functions $(H_{+}{1\hskip-2.5pt{\rm l}}_{E})^{p}$ and $\displaystyle\log_{+}^{p}\bigl(\,\sum_{k\geqslant 1}\frac{a_{k}}{2^{k}\eta_{k}}{1\hskip-2.5pt{\rm l}}_{E_{k}}\bigr)$ are integrable for any $p<\infty$.
+We have
+$\int_{E}H_{+}^{p}\,{\rm d}m\leqslant\sum_{k\geqslant 1}\int_{E_{k}}H_{+}^{p}\,{\rm d}m\leqslant\sum_{k\geqslant 1}A_{k}^{p}\,m(E_{k})=\sum_{k\geqslant 1}A_{k}^{p}\,2^{k}\eta_{k}<\infty,$
+provided that $\eta_{k}$ were chosen sufficiently small with respect to $A_{k}$.
+The second estimate is also not difficult:
+$\displaystyle\int_{E}\log_{+}^{p}\bigl(\sum_{k\geqslant 1}\frac{a_{k}}{2^{k}\eta_{k}}{1\hskip-2.5pt{\rm l}}_{E_{k}}\bigr)\,{\rm d}m$ $\displaystyle=\sum_{r\geqslant 1}\int_{E_{r}\setminus\bigcup_{s>r}E_{s}}\log_{+}^{p}\bigl(\sum_{k\geqslant 1}\frac{a_{k}}{2^{k}\eta_{k}}{1\hskip-2.5pt{\rm l}}_{E_{k}}\bigr)\,{\rm d}m$
+$\displaystyle=\sum_{r\geqslant 1}\int_{E_{r}\setminus\bigcup_{s>r}E_{s}}\log_{+}^{p}\bigl(\sum_{k=1}^{r}\frac{a_{k}}{2^{k}\eta_{k}}{1\hskip-2.5pt{\rm l}}_{E_{k}}\bigr)\,{\rm d}m$
+$\displaystyle\leqslant\sum_{r\geqslant 1}\int_{E_{r}}\log^{p}\bigl(\frac{1}{\eta_{r}}\bigr)\,{\rm d}m$
+$\displaystyle\leqslant\sum_{r\geqslant 1}2^{r}\eta_{r}\log^{p}\frac{1}{\eta_{r}}<\infty,$
+provided that $\eta_{r}$ tend to zero sufficiently fast. This finishes off the proof of Theorem 4. $\Box$
+2.2.2 Proof of Theorem 5
+Given $0<\beta<\alpha<1/2$, we set $h_{\alpha,\beta}(e^{2\pi{\rm i}\theta})=\alpha{1\hskip-2.5pt{\rm l}}_{[0,\alpha]}(\theta)+\beta{1\hskip-2.5pt{\rm l}}_{(\alpha,1/2]}(\theta)$, $g_{\alpha}(e^{2\pi{\rm i}\theta})={1\hskip-2.5pt{\rm l}}_{[0,\alpha]}(\theta)$.
+Choose $N_{k}=2^{4^{k}}$ (so that $N_{k+1}=N_{k}^{4}$). Next, choose $\alpha_{k}=e^{-N_{k-2}}$, $\beta_{k}=e^{-N_{k+2}}$, and define
+$\mu=\Big(\sum_{k\geqslant 2}h_{\alpha_{k},\beta_{k}}(e^{2\pi{\rm i}N_{k}\theta})\Big)\cdot m.$
+(a) Clearly, $0<\mu^{\prime}<1$ $m$-a.e. .
+(b) For every $k\geqslant 1$,
+$\mu\geqslant\nu_{k}=\alpha_{k}{1\hskip-2.5pt{\rm l}}_{[0,\alpha_{k}]}(e^{2\pi{\rm i}N_{k}\theta})\,m.$
+Since the measure $\nu_{k}$ is $1/N_{k}$-invariant, by Lemma 1, we have
+$e^{2}_{s}(\mu)\geqslant\nu_{k}(\mathbb{T})=\alpha_{k}^{2},\qquad 0\leqslant s<N_{k}.$
+(c) Set
+$w(e^{2\pi{\rm i}\theta})=\exp\Big(\sum_{k\geqslant 2}\log\frac{\beta_{k}}{\alpha_{k}}\cdot g_{\alpha_{k}}(e^{2\pi{\rm i}N_{k}\theta})\Big).$
+Then $0<w\leqslant 1$ $m$-a.e. and
+$\int_{\mathbb{T}}\log(1/w)\,{\rm d}m=\sum_{k\geqslant 2}\alpha_{k}\log\frac{\alpha_{k}}{\beta_{k}}=\sum_{k\geqslant 2}e^{-N_{k-2}}(N_{k+2}-N_{k-2})=\sum_{k\geqslant 2}N_{k-2}^{256}e^{-N_{k-2}}<\infty.$
+(d) Given $k\geqslant 3$, by construction, we have $w\mu^{\prime}<2\beta_{k}$ on the arc $J=\bigl(e^{2\pi{\rm i}\theta}:1-\frac{1}{2N_{k-1}}<\theta<1\bigr)$ of length $\pi/N_{k-1}$ (and, in fact, on $N_{k-1}2^{-k+3}-1$ other arcs of the same length; we will not use this fact). Then, by [2, Lemma 11], there exists a monic polynomials $T_{k}$ of degree $N_{k}$ such that
+$|T_{k}(e^{2\pi{\rm i}\theta})|\leqslant 2\cos^{N_{k}}\Bigl(\frac{\pi}{2N_{k-1}}\Bigr)<e^{-cN_{k}/N^{2}_{k-1}},\qquad e^{2\pi{\rm i}\theta}\in\mathbb{T}\setminus J.$
+Furthermore, say, by the Remez inequality, we have
+$|T_{k}(e^{2\pi{\rm i}\theta})|\leqslant e^{CN_{k}m(J)}=e^{CN_{k}/N_{k-1}},\qquad e^{2\pi{\rm i}\theta}\in J.$
+Let $N_{k}\leqslant n<N_{k+1}$. Then
+$e_{n}(w\mu)\leqslant e_{N_{k}}(w\mu)\leqslant\int_{\mathbb{T}}|T_{k}|^{2}\,w\mu^{\prime}\,{\rm d}m\\
+\leqslant 2\beta_{k}e^{CN_{k}/N_{k-1}}m(J)+e^{-cN_{k}/N^{2}_{k-1}}\\
+=\frac{1}{N_{k-1}}e^{-N_{k+2}}e^{CN_{k}/N_{k-1}}+e^{-cN_{k}/N^{2}_{k-1}}\leqslant e^{-cN^{1/2}_{k}}.$
+On the other hand,
+$e_{n}(\mu)\geqslant e_{N_{k+1}-1}(\mu)\geqslant\alpha_{k+1}=e^{-N_{k-1}}=e^{-N^{1/4}_{k}}.$
+We conclude that
+$\lim_{n\to\infty}\frac{e_{n}(w\mu)}{e_{n}(\mu)}=0,$
+which completes the proof of Theorem 5. $\Box$
+3 Discrete measures on $\mathbb{T}$
+Given a sequence of positive numbers $a=(a_{j})$ with $\sum_{j}a_{j}=1$, and a sequence $(\lambda_{j})\subset\mathbb{T}$, consider the discrete measure
+$\rho=\sum_{j\geqslant 1}a_{j}\delta_{\lambda_{j}}.$
+Let
+$e^{*}_{n}(a)=\sup_{(\lambda_{j})\subset\mathbb{T}}\,e_{n}(\rho),$
+and $s_{k}=\sum_{j>k}a_{j}$.   Theorem 6.
+(i) Suppose that the sequence $a$ is monotonic, i.e., $a_{1}\geqslant a_{2}\geqslant\,\ldots\ $. Then
+$e^{*}_{n}(a)^{2}\geqslant(n+1)\,\sum_{j\geqslant 1}a_{j(n+1)}.$
+In particular, $e_{n}^{*}(a)^{2}\geqslant(n+1)a_{n+1}$.
+(ii) Given $\gamma\in(0,1)$, suppose that
+$k|\log s_{k}|^{1+\frac{1}{\gamma}}\lesssim n.$
+Then $e_{n}^{*}(a)^{2}\leqslant C(\gamma)s_{k}$.
+(iii) Given $\sigma\in(0,\tfrac{1}{2}]$, suppose that
+$k^{2}|\log s_{k}|^{-1}\leqslant\tfrac{1}{8}\sigma n.$
+Then $e_{n}^{*}(a)^{2}\leqslant s_{k}^{1-\sigma}$.
+As we have already mentioned, the proofs of parts (ii) and (iii) follow ideas from Denisov’s paper [3].
+3.1 Examples to Theorem 6
+The following examples show that a combination of estimates from Theorem 6 provides relatively tight bounds.
+3.1.1
+Let $a=(2^{-j})_{j\geqslant 1}$. Then
+$2^{-n}\leqslant e_{n}^{*}(a)^{2}\leqslant 2^{-cn},\quad n\in\mathbb{N}.$
+Proof: The lower bound is a straightforward consequence of (i). To get the upper bound, we note that in this case $s_{k}=2^{-k}$ so we can apply estimate (iii) with $\sigma=\tfrac{1}{2}$ and $k\geqslant cn$. $\Box$
+3.1.2
+Let $a=(c(p)j^{-p})_{j\geqslant 1}$ with $p>1$. Then
+$c(p)\frac{1}{n^{p-1}}\leqslant e_{n}^{*}(a)^{2}\leqslant C(p)\Bigl(\frac{\log^{3}n}{n}\Bigr)^{p-1}.$
+Proof: The lower bound is again a straightforward consequence of (i). To prove the upper bound, first, we note that $s_{k}\simeq c(p)k^{1-p}$, so we can apply estimate (ii) with $\gamma=\tfrac{1}{2}$, and $k=C(p)n(\log n)^{-3}$. $\Box$
+Remark:  Taking $\gamma$ closer to $1$, one can improve $\log^{3}n$ on the RHS to $\log^{b}n$ with any $b>2$. On the other hand, it is not clear whether the logarithmic factor is needed at all.
+3.1.3
+Let $a=(c(p)j^{-1}\log^{-p}(j+1))_{j\geqslant 1}$ with $p>1$. Then
+$\frac{c(p)}{(\log n)^{p-1}}\leqslant e_{n}^{*}(a)^{2}\leqslant\frac{C(p)}{(\log n)^{p-1}}.$
+Proof: To prove the lower bound we note that
+$\sum_{j\geqslant 1}\frac{1}{j(n+1)\log^{p}(j(n+1)+1)}\gtrsim\frac{1}{n\log^{p}n}\,\sum_{1\leqslant j\leqslant n}\frac{1}{j}\gtrsim\frac{1}{n\log^{p-1}n}\,.$
+To prove the upper bound, first, we note that $s_{k}\geqslant c(p)(\log k)^{1-p}$. This allows us to apply estimate (ii) with $\gamma=\tfrac{1}{2}$, $k=C(p)n(\log\log n)^{-3}$, for which $s_{k}=C(p)(\log n)^{1-p}$. $\Box$
+3.2 Proof of estimate (i)
+Consider the measure
+$\rho=\sum_{k=1}^{n+1}\Bigl(\sum_{j\geqslant 0}a_{k+j(n+1)}\Bigr)\delta_{e^{2\pi{\rm i}k/(n+1)}}\,,$
+By the monotonicity of the sequence $a$,
+$\min_{1\leqslant k\leqslant n+1}\,\sum_{j\geqslant 0}a_{k+j(n+1)}=\sum_{j\geqslant 1}a_{j(n+1)}.$
+Hence,
+$\rho\geqslant\Bigl(\sum_{j\geqslant 1}a_{j(n+1)}\Bigr)\sum_{\lambda^{n+1}=1}\delta_{\lambda},$
+and Lemma 1 yields estimate (i). $\Box$
+3.3 Proof of estimate (ii)
+Given a measure $\rho=\sum_{j\geqslant 1}a_{j}\delta_{\lambda_{j}}$, we take $k$ and $\varepsilon$ so that $\varepsilon k\ll 1\ll\varepsilon n$ (their values will be chosen at the end of the proof), let $E=\{\lambda_{1},\ldots,\lambda_{k}\}$, and, denoting by $E_{+\varepsilon}$ the $\varepsilon$-neighbourhood of the set $E$, note that $m(E_{+\varepsilon})\leqslant 2k\varepsilon$.
+Our goal is to construct a polynomial $P$ of degree at most $n$ such that $|P(0)|\simeq 1$, $\max_{\mathbb{T}}|P|\lesssim 1$, and $P$ is very small on $E$. Then
+$e_{n}(\rho)^{2}\lesssim\rho(\mathbb{T}\setminus E)+\max_{E}|P|^{2}\,.$
+The polynomial $P$ will be constructed in several steps.
+3.3.1 The outer function $F$
+Let $F=\exp\bigl[-m(E_{+\varepsilon})^{-1}\bigl({1\hskip-2.5pt{\rm l}}_{E_{+\varepsilon}}+{\rm i}\widetilde{1\hskip-2.5pt{\rm l}}_{E_{+\varepsilon}}\bigr)\,\bigr]$, where ${1\hskip-2.5pt{\rm l}}_{E_{+\varepsilon}}$ is the indicator function of the set $E_{+\varepsilon}$, and $\widetilde{1\hskip-2.5pt{\rm l}}_{E_{+\varepsilon}}$ is its harmonic conjugate. Then, we have
+(a)
+$\sup_{\mathbb{T}}|F|=1$;
+(b)
+$\displaystyle|F(0)|=\exp\Bigl(\int_{\mathbb{T}}\log|F|\,{\rm d}m\Bigr)=\frac{1}{e}\,$;
+(c)
+$\sup_{E_{+\varepsilon}}|F|=\exp\bigl(-m(E_{+\varepsilon})^{-1}\bigr)$.
+3.3.2 The trigonometric polynomial $q$ well concentrated near the origin
+Next, given $\gamma\in(0,1)$, we construct a trigonometric polynomial
+$q(x)=\sum_{|\ell|<n}\widehat{q}(\ell)e^{{\rm i}\ell x}$
+with the following properties:
+(A)
+$\widehat{q}(0)=1$;
+(B)
+$\displaystyle\int_{-\pi}^{\pi}|q(x)|\,{\rm d}x\leqslant C(\gamma)$;
+(C)
+for $s\geqslant 1$, $\displaystyle\int_{\frac{s}{n}\leqslant|x|\leqslant\pi}|q(x)|\,{\rm d}x\leqslant C(\gamma)s^{1-\gamma}e^{-s^{\gamma}}$.
+First, we take an entire function $g$ satisfying
+$\widehat{g}\in C_{0}^{\infty}(-1,1),\quad\widehat{g}(0)=1,\quad{\rm and}\quad|g(x)|\leqslant C(\gamma)e^{-|x|^{\gamma}};$
+the construction of such entire functions is classical, see for instance [4, Section IVD]. Then, we let $g_{n}(x)=ng(nx)$, note that the Fourier transform $\widehat{g}_{n}(\xi)=\widehat{g}(\xi/n)$ is supported by the interval $(-n,n)$, and consider the periodization of $g_{n}$
+$q(x)=\sum_{j\in\mathbb{Z}}g_{n}(x-2\pi j)=\sum_{|\ell|<n}\widehat{g}(\ell/n)e^{{\rm i}\ell x}$
+(the second equation is just the Poisson summation formula). The RHS is a trigonometric polynomial of degree less than $n$. It is easy to see that $q$ possesses the properties (A), (B), and (C).
+3.3.3 The algebraic polynomial $P$
+Take the Laurent polynomial $Q(e^{{\rm i}\theta})=q(\theta)$, i.e., $Q(t)=\sum_{|\ell|<n}\widehat{q}(\ell)t^{\ell}$, and set $P=F*Q$. This is an algebraic polynomial of degree less than $n$, $|P(0)|=|F(0)|\cdot|\widehat{q}(0)|=e^{-1}$, and $\max_{\mathbb{T}}|P|\leqslant\|F\|_{\infty,\mathbb{T}}\cdot\|Q\|_{L^{1}(m)}\leqslant C(\gamma)$.
+To estimate $\sup_{E}|P|$, we take $t=e^{{\rm i}\tau}\in E$, and proceed as follows:
+$\displaystyle|P(t)|\leqslant\int_{-\pi}^{\pi}|F(e^{{\rm i}(\tau-\theta)}|$ $\displaystyle\cdot|q(\theta))|\,\frac{{\rm d}\theta}{2\pi}$
+$\displaystyle\leqslant\sup_{\mathbb{T}}|F|\cdot\int_{|\theta|\geqslant\varepsilon}|q|+\sup_{E_{+\varepsilon}}|F|\cdot\int_{-\pi}^{\pi}|q|$
+$\displaystyle\leqslant C(\gamma)\Bigl[(\varepsilon n)^{1-\gamma}e^{-(\varepsilon n)^{\gamma}}+e^{-m(E_{+\varepsilon})^{-1}}\Bigr].$
+Hence, $\sup_{E}|P|\leqslant C(\gamma)\bigl[e^{-\frac{1}{2}(\varepsilon n)^{\gamma}}+e^{-\frac{1}{2}(\varepsilon k)^{-1}}\bigr]$, provided that $\varepsilon n\geqslant 1$. Thus,
+$e_{n}(\rho)^{2}\lesssim\max_{\mathbb{T}}|P|^{2}\,\rho(\mathbb{T}\setminus E)+\max_{E}|P|^{2}\leqslant C(\gamma)\Bigl[s_{k}+e^{-(\varepsilon n)^{\gamma}}+e^{-(\varepsilon k)^{-1}}\Bigr].$
+At last, we set $\varepsilon=(k|\log s_{k}|)^{-1}$, balancing the terms $e^{-(\varepsilon k)^{-1}}$ and $s_{k}$, and since $k|\log s_{k}|^{1+\frac{1}{\gamma}}\lesssim n$, we have $e^{-(\varepsilon n)^{\gamma}}\lesssim s_{k}$. $\Box$
+3.4 Proof of estimate (iii)
+Here we will use the following lemma:   Lemma 7 (Halász [5]).
+For any $d\in\mathbb{N}$, there exists a polynomial $H_{d}$ of degree at most $d$ such that $H_{d}(0)=1$, $H_{d}(1)=0$, and $\max_{\mathbb{T}}|H_{d}|\leqslant 1+\frac{2}{d}$.
+Note that though more general and precise estimate are known (see, for instance, [6, 1]), the Halász original version suffices for our purposes.
+To prove estimate (iii), we fix $k\leqslant\tfrac{1}{2}n$ (to be chosen momentarily), let $d=[n/k]$, and consider the polynomial $P(z)=\prod_{j=1}^{k}H_{d}(z\bar{\lambda}_{j})$, where $H_{d}$ is the Halász polynomial of degree $d$ from Lemma 7. Clearly, $\mathop{\rm deg}\nolimits P\leqslant n$ and $P(0)=1$. Furthermore,
+$\max_{\mathbb{T}}|P|\leqslant\Bigl(1+\frac{2}{d}\Bigr)^{k}\leqslant e^{2k/d}\leqslant e^{4k^{2}/n}\qquad\qquad\bigl(\,{\rm since\ }d\geqslant\frac{n}{k}-1\geqslant\frac{n}{2k}\,\bigr).$
+Thus,
+$e_{n}(\rho)^{2}\leqslant\int_{\mathbb{T}}|P|^{2}\,{\rm d}\rho\leqslant\bigl(\max_{\mathbb{T}}|P|^{2}\bigr)\cdot\sum_{j>k}a_{j}<e^{8k^{2}/n}\,s_{k}\leqslant s_{k}^{1-\sigma},$
+provided that $e^{8k^{2}/n}\leqslant s_{k}^{-\sigma}$, that is, $k^{2}/(\log s_{k}^{-1})\leqslant\tfrac{1}{8}\sigma n$. $\Box$
+4 Measures with super-exponential decay of $e_{n}$
+Here we bring two results, which provide conditions for super-exponential decay of the sequence $e_{n}(\rho)$.   Theorem 8.
+Let $\rho$ be a probability measure on $\mathbb{T}$, red and let $n\geqslant 3$ be an integer.
+(A) Suppose that $e_{n}(\rho)\leqslant e^{-\Omega}$ with $\Omega\geqslant 16n\log n$. Then there are $p\leqslant n$ closed arcs $I_{1}$, …, $I_{p}$ on $\mathbb{T}$ such that
+$\sum_{\ell=1}^{p}\frac{1}{\log\frac{1}{|I_{\ell}|}}\leqslant 8\,\frac{n\log n}{\Omega}\quad{\rm and}\quad\rho\bigl(\mathbb{T}\setminus\bigcup_{1\leqslant\ell\leqslant p}I_{\ell}\bigr)\leqslant e^{-\Omega}.$
+(B) Suppose that there are $p\leqslant n/2$ closed arcs $I_{1}$, …, $I_{p}$ on $\mathbb{T}$ such that
+$\sum_{\ell=1}^{p}\frac{1}{\log\frac{1}{|I_{\ell}|}}\leqslant\frac{n}{2\Omega}\quad{\rm and\quad}\rho\bigl(\mathbb{T}\setminus\bigcup_{1\leqslant\ell\leqslant p}I_{\ell}\bigr)\leqslant e^{-\Omega}.$
+Then $e_{n}(\rho)\leqslant 2e^{-\frac{1}{2}\Omega}$, provided that $\Omega\geqslant 4n$.
+Using the logarithmic capacity (which we denote by $\rm{cap}$) we get upper and lower bounds for $e_{n}(\rho)$, which are tighter than the ones given in Theorem 8.   Theorem 9.
+Let $\rho$ be a probability measure on $\mathbb{T}$ and let $n\geqslant 2$ be a positive integer.
+(A) Suppose that $e_{n}(\rho)\leqslant e^{-\Omega}$. Then there are $p\leqslant n$ closed arcs $I_{1}$, …, $I_{p}$ on $\mathbb{T}$ such that
+${\rm cap}\Bigl(\bigcup_{1\leqslant\ell\leqslant p}I_{\ell}\Bigr)\leqslant e^{-\frac{1}{2}\frac{\Omega}{n}}\quad{\rm and\quad}\rho\bigl(\mathbb{T}\setminus\bigcup_{1\leqslant\ell\leqslant p}I_{\ell}\bigr)\leqslant e^{-\Omega}.$
+(B) Suppose that there are $p\leqslant n$ closed arcs $I_{1}$, …, $I_{p}$ on $\mathbb{T}$ such that
+${\rm cap}\Bigl(\bigcup_{1\leqslant\ell\leqslant p}I_{\ell}\Bigr)\leqslant e^{-\frac{\Omega}{n}}\quad{\rm and\quad}\rho\bigl(\mathbb{T}\setminus\bigcup_{1\leqslant\ell\leqslant p}I_{\ell}\bigr)\leqslant e^{-\Omega}$
+with $\Omega\geqslant C_{1}n$. Then $e_{Cn}(\rho)\leqslant e^{-\Omega/4}$. Here $C$ and $C_{1}$ are positive numerical constants.
+Theorem 9 immediately yields a necessary and sufficient condition for super-exponential decay of the sequence $e_{n}(\rho)$, cf. [16, Chapter 4].   Theorem 10.
+Let $\rho$ be a positive measure on $\mathbb{T}$. Then the following are equivalent:
+(a) the sequence $e_{n}(\rho)$ decays super-exponentially, i.e., $n^{-1}\log e_{n}(\rho)\to-\infty$ as $n\to\infty$;
+(b) for any positive $\varepsilon$ and $A$, there exists $n_{0}$ such that for every $n\geqslant n_{0}$ there exists a set $E\subset\mathbb{T}$, which is a union of at most $n$ arcs, such that
+$\operatorname{cap}(E)<\varepsilon\quad{\rm and}\quad\rho(\mathbb{T}\setminus E)<e^{-An}.$
+Proof of Theorem 10:
+(a) $\Longrightarrow$ (b): Suppose that the sequence $e_{n}(\rho)$ decays super-exponentially fast and fix $\varepsilon$ and $A$. Choose $A_{1}\geqslant A$ such that $e^{-A_{1}/2}\leqslant\varepsilon$. Then, we choose $n_{0}$ so that $e_{n}(\rho)<e^{-A_{1}n}$ for $n\geqslant n_{0}$. Applying part (A) of Theorem 9 with $\Omega=A_{1}n$, we get the set $E\subset\mathbb{T}$ which is a union of at most $n$ arcs such that $\operatorname{cap}(E)<e^{-A_{1}/2}\leqslant\varepsilon$ and $\rho(\mathbb{T}\setminus E)<e^{-A_{1}n}\leqslant e^{-An}$.
+(b) $\Longrightarrow$ (a): Given an $A\geqslant C_{1}$ with $C_{1}$ as in Theorem 9, choose $\varepsilon\in(0,e^{-A})$. By hypothesis, for every $n\geqslant n_{0}$ there exists a set $E\subset\mathbb{T}$, which is a union of at most $n$ arcs, such that $\operatorname{cap}(E)<\varepsilon$ and $\rho(\mathbb{T}\setminus E)<e^{-An}$. Set $\Omega=An$. By part (B) of Theorem 9, for $n\geqslant n_{0}$, we have $e_{Cn}\leqslant e^{-\Omega/4}=e^{-(A/4)n}$. Since $A$ can be chosen arbitrary large, we conclude that the sequence $e_{n}$ decays super-exponentially fast. $\Box$
+4.1 Proof of Theorem 8
+4.1.1 Proof of (A)
+Here, we will use the classical Boutroux–Cartan lower estimate of monic polynomials outside an exceptional set. We will bring it in the version given by Lubinsky [8, Theorem 2.1].   Lemma 11 (Boutroux–H. Cartan).
+Given a monic polynomial $P$ of degree $n$ and an increasing sequence $0<r_{1}<r_{2}<\ldots<r_{n}$, there exist positive integers $p\leqslant n$ and $(\lambda_{j})_{j=1}^{p}$, $\sum_{j=1}^{p}\lambda_{j}=n$, and closed disks $(\bar{D}_{j})_{j=1}^{p}$ of radii $2r_{\lambda_{j}}$ such that $\bigl\{|P|\leqslant\prod_{j=1}^{n}r_{j}\bigr\}\subset\bigcup_{j=1}^{p}\bar{D}_{j}$.
+Putting $r_{j}=\varepsilon j(n!)^{-1/n}$ one gets a more customary version of this lemma [7, Chapter I, Theorem 10], which says that for any monic polynomial $P$ of degree $n$ and any $\varepsilon>0$, the set $\bigl\{|P|<\varepsilon^{n}\bigr\}$ can be covered by at most $n$ closed disks with the sum of radii not exceeding $2e\varepsilon$.
+Now, turning to the proof of (A), we suppose that $Q$ is an extremal polynomial of degree $n$. Then,
+$e^{-2\Omega}\geqslant e_{n}^{2}(\rho)\geqslant e^{-\Omega}\rho\bigl\{|Q|\geqslant e^{-\frac{1}{2}\Omega}\bigr\}\,,$
+whence, $\rho\bigl\{|Q|\geqslant e^{-\frac{1}{2}\Omega}\bigr\}\leqslant e^{-\Omega}$.
+Consider the set $\bigl\{|Q|<e^{-\frac{1}{2}\Omega}\bigr\}$. Put
+$r_{j}=\exp\Bigl(-\frac{1}{4}\,\frac{\Omega}{j\log n}\Bigr),\quad j=1,2,\ldots n,$
+and note that
+$\prod_{j=1}^{n}r_{j}=\exp\Bigl(-\frac{1}{4}\,\frac{\Omega}{\log n}\sum_{j=1}^{n}\frac{1}{j}\Bigr)>e^{-\frac{1}{2}\Omega}\,.$
+Then, by the Bourtoux–Cartan estimate, the set $\bigl\{|Q|<e^{-\frac{1}{2}\Omega}\bigr\}$ can be covered by $p\leqslant n$ arcs $I_{1}$, …, $I_{p}$ of lengths $|I_{\ell}|=4r_{m_{\ell}}$, where $\sum_{\ell}m_{\ell}=n$. Observing that
+$4r_{m_{\ell}}<\exp\Bigl(-\frac{1}{4}\,\frac{\Omega}{m_{\ell}\,\log n}+2\Bigr)<\exp\Bigl(-\frac{1}{8}\,\frac{\Omega}{m_{\ell}\,\log n}\Bigr)\qquad({\rm since\ }\Omega>16m_{\ell}\,\log n),$
+we conclude that
+$\sum_{\ell=1}^{p}\frac{1}{\log\frac{1}{|I_{\ell}|}}=\sum_{\ell=1}^{p}\frac{1}{\log\frac{1}{4r_{m_{\ell}}}}<\sum_{\ell=1}^{p}\frac{8m_{\ell}\log n}{\Omega}=\frac{8n\log n}{\Omega}\,,$
+proving (A).  $\Box$
+4.1.2 Proof of (B)
+Let $z_{\ell}$ be the center of the arc $I_{\ell}$, $\ell=1,2,\ldots,p$. For each $\ell$ put
+$m_{\ell}=\Bigl[\frac{\Omega}{\log\frac{1}{|I_{\ell}|}}\Bigr]$
+and note that $\sum_{\ell}m_{\ell}\leqslant\Omega\,\sum_{\ell}\,(\log\frac{1}{|I_{\ell}|})^{-1}\leqslant\tfrac{1}{2}n$. Consider the polynomial $P(z)=\prod_{\ell=1}^{p}(z-z_{\ell})^{m_{\ell}+1}$ of degree $\sum_{\ell}m_{\ell}+p\leqslant n$. On $I_{\ell}$ we have
+$|P|<2^{n}|I_{\ell}|^{m_{\ell}+1}\leqslant 2^{n}\exp\Bigl(\frac{\Omega}{\log\frac{1}{|I_{\ell}|}}\cdot\log|I_{\ell}|\Bigr)=2^{n}\,e^{-\Omega}<e^{-\frac{1}{2}\Omega}\,.$
+Hence,
+$e_{n}^{2}(\rho)\leqslant\int_{\mathbb{T}}|P|^{2}\,{\rm d}\rho=\Bigl(\int_{\cup_{\ell}I_{\ell}}+\int_{\mathbb{T}\setminus\cup_{\ell}I_{\ell}}\Bigr)|P|^{2}\,{\rm d}\rho\\
+\leqslant\max_{\bigcup_{\ell}I_{\ell}}|P|^{2}+4^{n}\rho\bigl(\mathbb{T}\setminus\bigcup_{\ell}I_{\ell}\bigr)<e^{-\Omega}+4^{n}\,e^{-\Omega}<2e^{-\frac{1}{2}\Omega},$
+proving (B). $\Box$
+4.2 Proof of Theorem 9
+4.2.1 Proof of (A)
+Suppose that $Q$ is an extremal polynomial of degree $n$ for the measure $\rho$. Then $\rho\bigl\{|Q|>e^{-\frac{1}{2}\Omega}\bigr\}\leqslant e^{-\Omega}$. Consider the set
+$E_{Q}=\bigl\{|Q|\leqslant e^{-\frac{1}{2}\Omega}\bigr\}\cap\mathbb{T}=\bigl\{|Q|^{2}\leqslant e^{-\Omega}\bigr\}\cap\mathbb{T}\,.$
+Since $|Q|^{2}$ is a trigonometric polynomial of degree $2n$, the set $E_{Q}$ is a union of $p\leqslant n$ closed arcs. By a basic property of logarithmic capacity (see [14, Theorem 5.5.4]), ${\rm cap}(E_{Q})\leqslant e^{-\frac{1}{2}\frac{\Omega}{n}}$.
+4.2.2 Proof of (B)
+The proof of (B) needs the following lemma.   Lemma 12.
+Suppose $E\subset\mathbb{T}$ is a union of at most $n\geqslant 14$ arcs. Then there exists a monic polynomial $P$ of degree at most $28n$ with zeros on the unit circle such that
+$|P|\leqslant(\operatorname{cap}(E))^{n}\,2^{42n}$
+everywhere on $E$.
+Lemma 12 immediately yields (B). Indeed, for $n\geqslant 14$, $C=28$, and $C_{1}=80$ we have
+$e_{28n}^{2}(\rho)\leqslant\int_{\mathbb{T}}|P|^{2}\,{\rm d}\rho=\Bigl(\int_{E}+\int_{\mathbb{T}\setminus E}\Bigr)|P|^{2}\,{\rm d}\rho\\
+\leqslant\max_{E}|P|^{2}+\max_{\mathbb{T}}|P|^{2}\,\rho(\mathbb{T}\setminus E)\leqslant e^{-2\Omega}\,4^{42n}+4^{28n}\,e^{-\Omega}<e^{-\frac{1}{2}\Omega},$
+provided that $2\cdot 4^{56n}<e^{\Omega}$. The latter condition holds whenever $\Omega>80n$. For $n<14$ we just increase $C$ and $C_{1}$. $\Box$
+4.2.3 Proof of Lemma 12
+Let $\nu$ be the equilibrium measure of the set $E=\bigcup_{1\leqslant j\leqslant p}I_{j}$, $I_{j}=\{e^{{\rm i}\theta}\colon\alpha_{j}\leqslant\theta\leqslant\alpha^{\prime}_{j}\}$, $1\leqslant j\leqslant p\leqslant n$, and let
+$U^{\nu}(e^{{\rm i}\theta})=\int_{E}\log|e^{{\rm i}\theta}-e^{{\rm i}t}|\,{\rm d}\nu(e^{{\rm i}t})$
+be its logarithmic potential. We assume that the measure $\nu$ is normalized by the condition $\nu(E)=n$. Then
+$U^{\nu}\bigr|_{E}=n\log\operatorname{cap}(E)$
+(and is $>n\log\operatorname{cap}(E)$ on $\mathbb{C}\setminus E$). We will construct a monic polynomial $P$ of degree $2N$, $N\leqslant 14n$, so that $\log|P|\leqslant U^{\nu}+(3\log 2)N$ everywhere on $E$.
+For this purpose, we will replace the measure $\nu$ by the sum of point masses $\sum_{j=1}^{2N}\delta_{s_{j}}$. It is well known (see e.g. [12, Lemma 4.1] or [17, Lemma 3.5]) that ${\rm d}\nu(e^{{\rm i}\theta})=\varphi(\theta)\,{\rm d}\theta$, $e^{{\rm i}\theta}\in E$, where
+$\varphi(\theta)=\frac{n}{2\pi}\,\prod_{j=1}^{p}\frac{|e^{{\rm i}\theta}-e^{{\rm i}\beta_{j}}|}{\sqrt{|e^{{\rm i}\theta}-e^{{\rm i}\alpha_{j}}|\cdot|e^{{\rm i}\theta}-e^{{\rm i}\alpha^{\prime}_{j}}|}}$  (3)
+with a sequence of points $e^{{\rm i}\beta_{j}}$ interlacing with the arcs $I_{j}$. Since
+$\varphi(\theta)^{4}=\frac{n^{4}}{(2\pi)^{4}}\prod_{j=1}^{p}\frac{(e^{{\rm i}\theta}-e^{{\rm i}\beta_{j}})^{2}(1-e^{{\rm i}\theta-{\rm i}\beta_{j}})^{2}}{(e^{{\rm i}\theta}-e^{{\rm i}\alpha_{j}})(1-e^{{\rm i}\theta-{\rm i}\alpha_{j}})(e^{{\rm i}\theta}-e^{{\rm i}\alpha^{\prime}_{j}})(1-e^{{\rm i}\theta-{\rm i}\alpha^{\prime}_{j}})}$
+is a rational function of $z=e^{{\rm i}\theta}$ of degree $4p$, it has at most $8p-1$ critical points. Hence, $\varphi^{\prime}$ has at most $8p-1$ zeros on $[0,2\pi]$. Thus, we can represent $E$ as a union of at most $9p-1+4n-1\leqslant 13n-2$ arcs $\Delta^{\prime}_{j}$, with disjoint interiors such that $\int_{\Delta^{\prime}_{j}}\varphi\leqslant 1/4$ and $\varphi^{\prime}$ has a constant sign on $\Delta^{\prime}_{j}$. After that we split the arcs $\Delta_{j}^{\prime}$ of length larger than or equal to $\pi/8$ into smaller arcs so that the length of each new arc is less than $\pi/8$. Finally, we get $N\leqslant 14n$ arcs $\Delta_{j}=\{e^{{\rm i}\theta}\colon\gamma_{j}\leqslant\theta\leqslant\gamma^{\prime}_{j}\}$ with $|\gamma_{j}^{\prime}-\gamma_{j}|<\pi/8$ such that $\int_{\Delta_{j}}\varphi\leqslant 1/4$ and $\varphi^{\prime}$ has a constant sign on $\Delta_{j}$.
+Set
+$P(z)=\prod_{1\leqslant j\leqslant N}(z-e^{{\rm i}\gamma_{j}})(z-e^{{\rm i}\gamma^{\prime}_{j}})\,,\qquad\mathop{\rm deg}\nolimits P=2N\leqslant 28n.$
+We need to show that
+$\log|P(z)|\leqslant U^{\nu}(z)+(3\log 2)N,\quad z\in E\,.$  (4)
+Fix a point $z=e^{{\rm i}\theta}\in\Delta_{j}$ at which we will check this bound. Then
+$\log|P(z)|=\log\bigl(|z-e^{{\rm i}\gamma_{j}}|\cdot|z-e^{{\rm i}\gamma_{j}^{\prime}}|\bigr)\\
++\Bigl(\ \sum_{\begin{subarray}{c}{\rm dist}(z,\Delta_{k})\leqslant\frac{1}{2},\\
+k\neq j\end{subarray}}+\sum_{{\rm dist}(z,\Delta_{k})>\frac{1}{2}}\ \Bigr)\log\bigl(|z-e^{{\rm i}\gamma_{k}}|\cdot|z-e^{{\rm i}\gamma_{k}^{\prime}}|\bigr)$
+The last sum does not exceed $(\log 4)N$.
+If ${\rm dist}(z,\Delta_{k})\leqslant\tfrac{1}{2}$, $k\neq j$, then $\Delta_{k}\subset D(z,1)$, and ${\rm dist}(z,\Delta_{k})=|z-e^{{\rm i}\widetilde{\gamma}_{k}}|$, where $\widetilde{\gamma}_{k}$ is one of two points $\gamma_{k}$, $\gamma_{k}^{\prime}$. Then, recalling that $\nu(\Delta_{k})\leqslant 1/4<1$ and using monotonicity of the logarithm function, we see that
+$\log\bigl(|z-e^{{\rm i}\gamma_{k}}|\cdot|z-e^{{\rm i}\gamma_{k}^{\prime}}|\bigr)\leqslant\log|z-e^{{\rm i}\widetilde{\gamma}_{k}}|\\
+\leqslant\int_{\Delta_{k}}\log|z-e^{{\rm i}\widetilde{\gamma}_{k}}|\,{\rm d}\nu(e^{{\rm i}t})\leqslant\int_{\Delta_{k}}\log|z-e^{{\rm i}t}|\,{\rm d}\nu(e^{{\rm i}t}),$
+Hence, letting $E_{0}=\cup_{{\rm dist}(z,\Delta_{k})\leqslant\frac{1}{2},\,k\neq j}\Delta_{k}$, $E_{1}=E\setminus(E_{0}\cup\Delta_{j})$, we obtain that
+$\displaystyle\sum_{{\rm dist}(z,\Delta_{k})\leqslant\frac{1}{2},\,k\neq j}$ $\displaystyle\log\bigl(|z-e^{{\rm i}\gamma_{k}}|\cdot|z-e^{{\rm i}\gamma_{k}^{\prime}}|\bigr)$
+$\displaystyle\leqslant\int_{E_{0}}\log|z-e^{{\rm i}t}|\,{\rm d}\nu(e^{{\rm i}t})$
+$\displaystyle\leqslant\int_{E_{0}}\log|z-e^{{\rm i}t}|\,{\rm d}\nu(e^{{\rm i}t})$
+$\displaystyle+\int_{E_{1}\cap D(z,1)}\log|z-e^{{\rm i}t}|\,{\rm d}\nu(e^{{\rm i}t})+(\log 2)\nu(E_{1}\cap D(z,1))$
+$\displaystyle+\int_{E_{1}\setminus D(z,1)}\log|z-e^{{\rm i}t}|\,{\rm d}\nu(e^{{\rm i}t})$
+$\displaystyle\leqslant\int_{E\setminus\Delta_{j}}\log|z-e^{{\rm i}t}|\,{\rm d}\nu(e^{{\rm i}t})+(\log 2)N.$
+That is,
+$\log|P(z)|\leqslant\log\bigl(|z-e^{{\rm i}\gamma_{j}}|\cdot|z-e^{{\rm i}\gamma_{j}^{\prime}}|\bigr)+\int_{E\setminus\Delta_{j}}\log|z-e^{{\rm i}t}|\,{\rm d}\nu(e^{{\rm i}t})+(3\log 2)N.$
+To complete the proof of (4), it remains to show that
+$\log\bigl(|z-e^{{\rm i}\gamma_{j}}|\cdot|z-e^{{\rm i}\gamma_{j}^{\prime}}|\bigr)<\int_{\Delta_{j}}\log|z-e^{{\rm i}t}|\,{\rm d}\nu(e^{{\rm i}t})\,.$  (5)
+To do this, we are going to prove that
+$4\int_{\gamma_{j}}^{\gamma_{j}^{\prime}}\varphi(t)\,\log\frac{1}{|t-\theta|}\,{\rm d}t\leqslant 3\log\frac{1}{|\theta-\gamma_{j}|\cdot|\theta-\gamma_{j}^{\prime}|}+2,\qquad\gamma_{j}<\theta<\gamma_{j}^{\prime},$  (6)
+with the function $\varphi$ defined in (3).
+First, we verify that (6) yields (5). Since ${\rm d}\nu(e^{{\rm i}t})=\varphi(t)\,{\rm d}t$, $\nu(\Delta_{j})\leqslant 1/4$, and $\tfrac{1}{\pi}|\theta-t|\leqslant|e^{{\rm i}\theta}-e^{{\rm i}t}|$, $\theta,t\in\Delta_{j}$, estimate (6) yields
+$4\int_{\Delta_{j}}\log\frac{1}{|z-e^{{\rm i}t}|}\,{\rm d}\nu(e^{{\rm i}t})\leqslant 3\log\frac{1}{|\theta-\gamma_{j}|\cdot|\theta-\gamma_{j}^{\prime}|}+\log\pi+2\,,$
+where $z=e^{{\rm i}\theta}$. Furthermore, since the length of each arc $\Delta_{j}$ does not exceed $\pi/8$, we have
+$|\theta-\gamma_{j}|\cdot|\theta-\gamma_{j}^{\prime}|\leqslant\frac{1}{4}\,(\gamma_{j}-\gamma_{j}^{\prime})^{2}\leqslant\frac{1}{4}\,\Bigl(\frac{\pi}{8}\Bigr)^{2},$
+and then,
+$\log\frac{1}{|\theta-\gamma_{j}|\cdot|\theta-\gamma_{j}^{\prime}|}\geqslant\log\Bigl(4\cdot\Bigl(\frac{8}{\pi}\Bigr)^{2}\Bigr).$
+Since $e^{2}\cdot\pi^{3}<256$, the RHS of the last displayed formula is bigger than $\log\pi+2$, which gives us
+$4\int_{\Delta_{j}}\log\frac{1}{|z-e^{{\rm i}t}|}\,{\rm d}\nu(e^{{\rm i}t})<4\log\frac{1}{|\theta-\gamma_{j}|\cdot|\theta-\gamma_{j}^{\prime}|}<4\log\frac{1}{|z-e^{{\rm i}\gamma_{j}}|\cdot|z-e^{{\rm i}\gamma_{j}^{\prime}}|}\,,$
+which is (5). Thus, it remains to verify (6).
+Set $\beta=\theta-\gamma_{j}$, $\beta^{\prime}=\gamma^{\prime}_{j}-\theta$, and $\psi(t)=4\varphi(t+\theta)$. Then $\beta,\beta^{\prime}\in(0,1)$ and $\displaystyle\int_{-\beta}^{\beta^{\prime}}\psi(t)\,{\rm d}t\leqslant 1$. We need to show that
+$\int_{-\beta}^{\beta^{\prime}}\psi(t)\,\log\frac{1}{|t|}\,{\rm d}t\leqslant 3\log\frac{1}{\beta\cdot\beta^{\prime}}+2\,.$
+We assume that $\psi$ increases on $(-\beta,\beta^{\prime})$, and set $\displaystyle\psi_{1}(x)=\int_{0}^{x}\psi(t)\,{\rm d}t$. Note that the function $\psi_{1}$ is convex, vanishes at the origin, and $\psi_{1}(\beta^{\prime})\leqslant 1$, so $0\leqslant\psi_{1}(x)\leqslant x/\beta^{\prime}$ on $[0,\beta^{\prime}]$ and $\psi(0)=\psi_{1}^{\prime}(0)\leqslant 1/\beta^{\prime}$. Then, integrating by parts, we get
+$\int_{0}^{\beta^{\prime}}\psi(t)\log\frac{1}{t}\,{\rm d}t=\psi_{1}(\beta^{\prime})\log\frac{1}{\beta^{\prime}}+\int_{0}^{\beta^{\prime}}\frac{\psi_{1}(t)}{t}\,{\rm d}t\leqslant\log\frac{1}{\beta^{\prime}}+1.$
+If $\beta^{\prime}<\beta$, then
+$\int_{0}^{\beta}\psi(-t)\log\frac{1}{t}\,{\rm d}t=\Bigl(\int_{0}^{\beta^{\prime}}+\int_{\beta^{\prime}}^{\beta}\Bigr)\psi(-t)\log\frac{1}{t}\,{\rm d}t\\
+\leqslant\psi(0)\bigl(\beta^{\prime}+\beta^{\prime}\log\frac{1}{\beta^{\prime}}\bigr)+\log\frac{1}{\beta^{\prime}}<2\log\frac{1}{\beta^{\prime}}+1,$
+while for $\beta^{\prime}\geqslant\beta$, we have
+$\int_{0}^{\beta}\psi(-t)\log\frac{1}{t}\,{\rm d}t\leqslant\psi(0)\,\bigl(\beta+\beta\log\frac{1}{\beta}\bigr)\leqslant\log\frac{1}{\beta}+1.$
+That is,
+$\int_{-\beta}^{\beta^{\prime}}\log\frac{1}{|t|}\,\psi(t)\,{\rm d}t\leqslant 3\log\frac{1}{\beta\cdot\beta^{\prime}}+2\,,$
+proving (6) and completing the proof of Lemma 12. $\Box$
+5 Riesz products
+Our last results concern with a family of singular continuous measures introduced by F. Riesz and called the Riesz products. These measures have a variety of applications in harmonic analysis, see e.g. [10, §13] and the references therein. Our attention to the Riesz products in the context of this work was attracted by a discussion of Khruschev’s work in [15, Section 2.11].
+To define the Riesz products, consider a sequence of probability measures
+${\rm d}\rho_{n}(e^{{\rm i}\theta})=\prod_{j=0}^{n}\bigl(1+\alpha_{j}\cos(\ell_{j}\theta)\bigr)\,\frac{{\rm d}\theta}{2\pi},$
+where $-1\leqslant\alpha_{j}\leqslant 1$, and $\ell_{j}$ are positive integers such that $\ell_{j+1}\geqslant 3\ell_{j}$. The sequence of measures $\rho_{n}$ has a weak limit $\rho$ called the Riesz product. The measure $\rho$ is singular continuous iff
+$\sum\limits_{j=0}^{\infty}\alpha^{2}_{j}=\infty$
+(otherwise, it is absolutely continuous).   Theorem 13.
+Let $\rho$ be a Riesz product generated by the sequences $(\alpha_{j})$ and $(\ell_{j})$, and let $N_{n}=\sum_{j=0}^{n}\ell_{j}$. Then
+$\prod_{j=0}^{n}\frac{1}{2}\,\Bigl(1+\sqrt{1-\alpha_{j}^{2}}\,\Bigr)\leqslant e_{N_{n}}(\rho)^{2}\leqslant\prod_{j=0}^{n}\Bigl(1-\frac{\alpha_{j}^{2}}{4}\,\Bigr).$
+In particular, for $\alpha_{j}\to 0$, we have
+$2\log e_{N_{n}}(\rho)=-\frac{1}{4}\sum_{j=0}^{n}\alpha_{j}^{2}+O\Bigl(\sum_{j=0}^{n}\alpha_{j}^{4}\,\Bigr),$
+while, for $\alpha_{j}=1$, $j\in\mathbb{Z}_{+}$, we get
+$-(n+1)\log 2\leqslant 2\log e_{N_{n}}(\rho)\leqslant-(n+1)\log\frac{4}{3}\,.$
+5.1 Proof of Theorem 13
+First, we note that the moments of the measures $\rho$ and $\rho_{n}$ coincide up to the order $N_{n}=\sum_{j=0}^{n}\ell_{j}$. So the corresponding orthogonal polynomials (as well as their $L^{2}(\rho)$- and $L^{2}(\rho_{n})$-norms) coincide too: $Q_{N_{n}}(\rho)=Q_{N_{n}}(\rho_{n})$, and $e_{N_{n}}(\rho)=e_{N_{n}}(\rho_{n})$.
+5.1.1 Proof of the lower bound:
+The proof is straightforward and uses a familiar integral
+$\int_{-\pi}^{\pi}\log\bigl(1+\alpha\cos\theta\bigr)\,\frac{{\rm d}\theta}{2\pi}=\log\Bigl(\frac{1}{2}\bigl(1+\sqrt{1-\alpha^{2}}\bigr)\,\Bigr).$
+Since the measure $\rho_{n}$ has a convergent logarithmic integral, by Szegő’s theorem, for every $k\in\mathbb{N}$, we have
+$\log e_{k}(\rho_{n})\geqslant\frac{1}{2}\int_{-\pi}^{\pi}\log\biggl\{\prod_{j=0}^{n}\bigl(1+\alpha_{j}\cos\bigl(\ell_{j}\theta\bigr)\vphantom{)}\bigr)\biggr\}\frac{{\rm d}\theta}{2\pi}\\
+=\frac{1}{2}\sum_{j=0}^{n}\log\Bigl(\frac{1}{2}\bigl(1+\sqrt{1-\alpha_{j}^{2}}\bigr)\Bigr),$
+whence,
+$\log e_{N_{n}}(\rho)=\log e_{N_{n}}(\rho_{n})\geqslant\frac{1}{2}\,\sum_{j=0}^{n}\log\Bigl(\frac{1}{2}\bigl(1+\sqrt{1-\alpha_{j}^{2}}\bigr)\Bigr),$
+proving the lower bound. $\Box$
+5.1.2 Proof of the upper bound:
+Consider the monic polynomial
+$P_{N_{n}}(z):=\prod_{j=0}^{n}\left(z^{l_{j}}-\alpha_{j}/2\right)$
+of degree $N_{n}$. Then
+$\displaystyle e_{N_{n}}^{2}(\rho)$ $\displaystyle=e_{N_{n}}^{2}(\rho_{n})\leqslant\|P_{N_{n}}\|^{2}_{L^{2}(\rho_{n})}$
+$\displaystyle=\int_{-\pi}^{\pi}\prod_{j=0}^{n}|e^{{\rm i}\ell_{j}\theta}-\tfrac{1}{2}\,\alpha_{j}|^{2}\,(1+\alpha_{j}\cos(\ell_{j}\theta))\,\frac{{\rm d}\theta}{2\pi}$
+$\displaystyle=\int_{-\pi}^{\pi}\prod_{j=0}^{n}\bigl(1-\tfrac{1}{4}\,\alpha_{j}^{2}+\tfrac{1}{8}\,\alpha_{j}^{3}(e^{{\rm i}\ell_{j}\theta}+e^{-{\rm i}\ell_{j}\theta})-\tfrac{1}{4}\,\alpha_{j}^{2}(e^{2{\rm i}\ell_{j}\theta}+e^{-2{\rm i}\ell_{j}\theta})\bigr)\,\frac{{\rm d}\theta}{2\pi}.$
+Observe that due to the growth condition $\ell_{j+1}\geqslant 3\ell_{j}$, the constant term of the product under the integral sign, and hence, the whole integral on the RHS is equal to
+$\prod_{j=0}^{n}\left(1-\frac{\alpha_{j}^{2}}{4}\right).$
+This completes the proof of the upper bound. $\Box$
+References
+[1]  V. Andrievskii, H.-P. Blatt, Polynomials with prescribed zeros on an analytic curve. Acta Math. Hungar. 128 (2010), 221–238.
+[2]  A. Borichev, A. Kononova, M. Sodin, Notes on the Szegő minimum problem. I. Measures with deep zeroes.
+[3]  S. Denisov, On the size of the polynomials orthonormal on the unit circle with respect to a measure which is a sum of the Lebesgue measure and $p$ point masses. Proc. Amer. Math. Soc. 144 (2016), 1029–1039.
+[4]  P. Koosis, The Logarithmic Integral, I. Cambridge University Press, Cambridge, 1988.
+[5]  G. Halász, On the first and second main theorem in Turán’s theory of power sums. In: Studies in pure mathematics, 259–269, Birkhäuser, Basel, 1983.
+[6]  M. Lachance, E. Saff, R. Varga, Inequalities for polynomials with a prescribed zero. Math. Z. 168 (1979), 105–116.
+[7]  B. Ya. Levin, Distribution of zeros of entire functions. American Mathematical Society, Providence, R.I., 1980.
+[8]  D. Lubinsky, Small values of polynomials: Cartan, Pólya and others. J. Inequal. Appl. 1 (1997), 199–222.
+[9]  A. Máté, P. Nevai, V. Totik, Extensions of Szegő’s theory of orthogonal polynomials. II, Constr. Approx. 3 (1987), 51–72.
+[10]  P. Mattila, Fourier Analysis and Hausdorff Dimension. Cambridge University Press, Cambridge, 2015.
+[11]  P. Nevai, Extensions of Szegő’s theory of orthogonal polynomials. In: Orthogonal polynomials and applications (Bar-le-Duc, 1984), 230–238, Lecture Notes in Math., 1171, Springer, Berlin, 1985.
+[12]  F. Peherstorfer, R. Steinbauer, Strong asymptotics of orthonormal polynomials with the aid of Green’s function. SIAM Journal on Mathematical Analysis 32 (2000), 385–402.
+[13]  E. Rakhmanov, Asymptotic properties of polynomials orthogonal on the circle with weights not satisfying the Szegő condition. Math. USSR-Sb. 58 (1986), 149–167.
+[14]  T. Ransford, Potential theory in the complex plane. London Mathematical Society Student Texts, 28. Cambridge University Press, Cambridge, 1995.
+[15]  B. Simon, Orthogonal polynomials on the unit circle (in two parts). Amer. Math. Soc. Colloquium Publ., 54, 2005.
+[16]  H. Stahl, V. Totik, General Orthogonal Polynomials. Cambridge University Press, Cambridge, 1992.
+[17]  V. Totik, Bernstein- and Markov-type inequalities for trigonometric polynomials on general sets. Int. Math. Res. Not. (2015), 2986–3020.
+[18]  M. Tsuji, Potential theory in modern function theory. Maruzen Co., Ltd., Tokyo, 1959.
+A.B.: Institut de Mathematiques de Marseille, Aix Marseille Université, CNRS, Centrale Marseille, I2M, Marseille, France alexander.borichev@math.cnrs.fr
+A.K.: Department of Mathematics and Mechanics, St. Petersburg State University, St. Petersburg, Russia a.kononova@spbu.ru
+M.S.: School of Mathematics, Tel Aviv University, Tel Aviv, Israel sodin@tauex.tau.ac.il       Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

@@ -1,0 +1,3179 @@
+arXiv:1902.07334v3  [math.CO]  5 Jan 2021
+Fourier and Circulant Matrices are Not Rigid
+Zeev Dvir∗
+Allen Liu
+Abstract
+The concept of matrix rigidity was ﬁrst introduced by Valiant in 1977. Roughly speaking, a matrix
+is rigid if its rank cannot be reduced signiﬁcantly by changing a small number of entries. There has been
+considerable interest in the explicit construction of rigid matrices as Valiant showed in his MFCS’77
+paper that explicit families of rigid matrices can be used to prove lower bounds for arithmetic circuits.
+In a surprising recent result, Alman and Williams (FOCS’19) showed that the 2n × 2n Walsh–
+Hadamard matrix, which was conjectured to be rigid, is actually not very rigid.
+This line of work
+was extended by Dvir and Edelman (Theory of Computing, 2019) to a family of matrices related to
+the Walsh–Hadamard matrix, but over ﬁnite ﬁelds. In the present paper we take another step in this
+direction and show that for any abelian group G and function f : G →C, the G-circulant matrix, given
+by Mxy = f(x −y) for x, y ∈G, is not rigid over C.
+Our results also hold if we replace C with a
+ﬁnite ﬁeld Fq and require that gcd(q, |G|) = 1. En route to our main result, we show that circulant and
+Toeplitz matrices (over ﬁnite ﬁelds or C) and Discrete Fourier Transform (DFT) matrices (over C) are
+not suﬃciently rigid to carry out Valiant’s approach to proving circuit lower bounds. This complements
+a recent result of Goldreich and Tal (Comp. Complexity, 2018) who showed that Toeplitz matrices are
+nontrivially rigid (but not enough for Valiant’s method). Our work diﬀers from previous non-rigidity
+results in that those papers considered matrices whose underlying group of symmetries was of the form
+Zn
+p with p ﬁxed and n tending to inﬁnity, while in the families of matrices we study, the underlying group
+of symmetries can be any abelian group and, in particular, the cyclic group ZN, which has very diﬀerent
+structure. Our results also suggest natural new candidates for rigidity in the form of matrices whose
+symmetry groups are highly non-abelian.
+∗Research supported by NSF CAREER award DMS-1451191 and NSF grant CCF-1523816.
+1
+
+Contents
+1
+Introduction
+3
+1.1
+Background . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3
+1.2
+Our contribution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4
+1.3
+Overview of the proof
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5
+1.3.1
+Generalized Walsh–Hadamard matrices
+. . . . . . . . . . . . . . . . . . . . . . . . . .
+5
+1.3.2
+DFT matrices . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6
+1.3.3
+G-circulant matrices . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7
+1.4
+Rigidity over diﬀerent ﬁelds . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7
+1.5
+Organization
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7
+2
+Preliminaries
+8
+2.1
+Basic notation
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+8
+2.2
+Special families of matrices
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+8
+2.3
+Matrix rigidity
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+9
+2.4
+Preliminary results . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+9
+3
+Non-rigidity of generalized Walsh–Hadamard matrices
+11
+4
+Non-rigidity of DFT matrices of well-factorable size
+14
+4.1
+Structure of generalized Walsh–Hadamard and DFT matrices . . . . . . . . . . . . . . . . . .
+16
+4.2
+Proof of Theorem 4.7 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+18
+5
+Non-rigidity of all circulant matrices
+21
+6
+Non-rigidity of G-circulant matrices for abelian groups
+23
+7
+Finite ﬁeld case
+25
+7.1
+Preliminaries about Galois theory and ﬁnite ﬁelds
+. . . . . . . . . . . . . . . . . . . . . . . .
+25
+7.2
+Modiﬁcations to the main proofs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+27
+8
+G-circulant matrices over ﬁnite ﬁelds
+31
+9
+Final remarks and open questions
+37
+2
+
+1
+Introduction
+1.1
+Background
+A major goal in complexity theory is to prove lower bounds on the size and depth of arithmetic circuits
+that compute certain functions. One speciﬁc problem that remains open despite decades of eﬀort is to ﬁnd
+functions for which we can show super-linear size lower bounds for circuits of logarithmic depth. In [19],
+Valiant introduced the notion of matrix rigidity as a possible method of proving such lower bounds for
+arithmetic circuits.
+More precisely, over a ﬁeld F, an m × n matrix M is said to be (r, s)-rigid if any
+m × n matrix of rank at most r diﬀers from M in at least s entries. Valiant showed that for any linear
+function f : Fn →Fn that can be computed by an arithmetic circuit of size O(n) and depth O(log n), the
+corresponding matrix can be reduced to rank O(
+n
+log log n) by changing O(n1+ǫ) entries for any ǫ > 0. Thus,
+to prove a circuit lower bound for a function f, it suﬃces to lower bound the rigidity of the corresponding
+matrix at rank O(
+n
+log log n). We call a matrix Valiant-rigid if it is
+
+O(
+n
+log log n), Ω(n1+ǫ)
+
+-rigid for some ǫ > 0,
+i.e., suﬃciently rigid for Valiant’s method to yield circuit lower bounds. Over any inﬁnite ﬁeld, Valiant shows
+that almost all n × n matrices are (r, (n −r)2)-rigid for any r, while over a ﬁnite ﬁeld one can get a similar
+result with a logarithmic loss in the sparsity parameter. Despite much eﬀort, explicit constructions of rigid
+matrices have remained elusive.
+Over inﬁnite (or very large) ﬁelds, there are ways to construct highly rigid matrices using either alge-
+braically independent entries or entries that have exponentially large description (see [12,15,16]).1 However,
+these constructions are not considered to be fully explicit as they do not tell us anything about the computa-
+tional complexity of the corresponding function. Ideally, we would be able to construct rigid (0, 1)-matrices,
+but even a construction where the entries are in a reasonably simple ﬁeld (such as the mth cyclotomic ﬁeld
+for a small value of m) would be a major breakthrough. The best known constructions of such matrices are
+(r, Ω( n2
+r log n
+r ))-rigid (see [9,18]). There has also been work towards constructing semi-explicit rigid matrices.
+Semi-explicit constructions which require O(n) bits of randomness (instead of the usual O(n2)) would still
+yield circuit lower bounds through Valiant’s approach.2 The best result in this realm (see [11]) shows that
+random Toeplitz matrices are (r,
+n3
+r2 log n)-rigid with high probability for r ≥Ω(√n).
+Note that both of these bounds become trivial when r is n/ log log n. Other variants of semi-explicit
+constructions have also been studied. [1] gives a construction of (2(log n)1/4−o(1), Ω(n2))-rigid matrices using
+an NP-oracle. This construction is not in the regime for Valiant-rigidity.
+Many well-known families of matrices, such as Hadamard matrices (square matrices with ±1 entries whose
+rows are orthogonal) and DFT (Discrete Fourier Transform) matrices, have been conjectured to be Valiant-
+rigid [17]. However, a recent line of work (see [2,7]) shows that certain well-structured matrices are not rigid.
+Alman and Williams show in [2] that the Walsh–Hadamard matrix, i.e., the 2n × 2n Hadamard matrix given
+by Hxy = (−1)⟨x,y⟩as x and y range over {0, 1}n, is not Valiant-rigid over Q. Along similar lines, Dvir and
+Edelman show in [7] that G-circulant matrices for the additive group of Fn
+p, given by Mxy = f(x −y) where
+f : Fn
+p →Fp and x, y range over Fn
+p, are not Valiant-rigid over Fp (where we view p as ﬁxed and n goes to
+inﬁnity). The Walsh–Hadamard matrix and the G-circulant matrices for the additive group of Fn
+p have the
+property that for any ǫ > 0, there exists an ǫ′ > 0 such that it is possible to change at most N 1+ǫ entries
+and reduce the rank to N 1−ǫ′ (where N denotes the size of the matrix). The proofs of both results rely on
+constructing a matrix determined by a polynomial P(x, y) that agrees with the given matrix on almost all
+entries and then arguing that the constructed matrix has low rank.
+1It remains open to construct a matrix that is Valiant-rigid, even if we only require that the entries live in a number ﬁeld of
+dimension polynomial in the size of the matrix.
+2Note however, that it is easy to construct rigid matrices with O(n1+ǫ) bits of randomness for any ǫ > 0 (for example by
+taking a random matrix with at most nǫ non-zeros per row) but this is not suﬃcient for Valiant’s approach.
+3
+
+1.2
+Our contribution
+Deﬁnition 1.1 (G-circulant matrices). Let G be a ﬁnite abelian group, F a ﬁeld, and f : G →F a function.
+The G-circulant matrix M(f) is deﬁned as the |G| × |G| matrix whose rows and columns are labeled by the
+elements of G and whose (x, y) entry is f(x −y) (for x, y ∈G).
+In this paper we prove that for an abelian group G, over any ﬁnite ﬁeld with characteristic relatively prime
+to |G| and over the complex numbers, G-circulant matrices are not Valiant-rigid (Theorem 1.4). En route
+to our main result, we prove that the following commonly studied families of matrices are not Valiant-rigid:
+• DFT matrices (over C).
+• Circulant matrices (over ﬁnite ﬁelds and C): matrices whose rows are obtained by cyclically shifting
+the top row.
+• Toeplitz matrices (over ﬁnite ﬁelds and C): matrices with constant diagonals.3
+Remark. For circulant and Toeplitz matrices over ﬁnite ﬁelds, we do not require any additional conditions,
+i.e. we do not require that the size of the matrix and the characteristic of the ﬁeld are relatively prime. See
+the beginning of Section 8 for a more in-depth discussion about why we require such a condition for general
+abelian groups.
+The families of matrices we consider in our paper have very diﬀerent underlying group structure than those
+considered in previous work. Both [2] and [7] analyze matrices constructed from an underlying group of
+the form Zn
+p with p a ﬁxed prime number and n tending to inﬁnity. In this paper we study matrices whose
+underlying symmetry group can be any abelian group. In fact, the core of our proof is handling the case
+when the underlying group is cyclic.
+Circulant matrices are the special case of G-circulants for cyclic groups G. Similarly, the DFT matrices
+are the special case of the DFTG matrices (where DFTG is the matrix given by the character table of an
+abelian group G) when G is cyclic. The Walsh–Hadamard matrices are another special case of the DFTG
+matrices, where G is the group Zn
+2 . We use the fact, that every ﬁnite abelian group can be decomposed into
+the direct product of cyclic groups, to extend our results to all abelian groups, although this extension is by
+no means immediate. While most natural constructions of matrices are highly symmetric, our results show
+that matrices that are symmetric under abelian groups are not rigid and that perhaps we should look toward
+less structured matrices, or matrices whose symmetry group is non-abelian, as candidates for rigidity.
+We now move into a more technical overview of our paper. We begin with a few deﬁnitions.
+Deﬁnition 1.2. Deﬁne the regular-rigidity rF
+A(r) of a matrix A over a ﬁeld F as the minimum value of s
+such that it is possible to change at most s entries in each row and column of A to obtain a matrix of rank
+at most r.
+When the ﬁeld is clear from context, we will omit the superscript.The notion of regular-rigidity is weaker
+than the usual notion of rigidity (and is also weaker than the commonly used notion of row-rigidity) as if A
+is an n × n matrix and A is (r, ns)-rigid then rA(r) ≥s. Note that this actually makes our results stronger
+as we will show that the matrices we consider are not regular-rigid.
+To simplify the exposition, we deﬁne a qualitative notion of non-rigidity we call QNR (quasipolynomial
+non-rigidity).
+Deﬁnition 1.3. We say that a family A of matrices is quasipolynomially non-rigid (QNR) over a ﬁeld F
+if there are constants c1, c2 > 0 such that for any ǫ > 0, all suﬃciently large matrices M ∈A satisfy
+rF
+M
+
+N
+exp (ǫc1(log N)c2)
+
+≤N ǫ ,
+where M is an N × N matrix.
+3It is not hard to see that rigidity of circulant and Toeplitz matrices is essentially the same question so for the sake of
+consistency with our (group theoretic) approach we will primarily consider circulant matrices.
+4
+
+We will prove that various families of matrices are QNR. Note that this immediately implies that they
+are not Valiant-rigid. Our main results are stated below.
+Theorem 1.4. Let G be an abelian group. The family of G-circulant matrices is QNR over C. For a ﬁnite
+ﬁeld Fq, if gcd(|G|, q) = 1, then the family of G-circulant matrices is QNR over Fq.
+The formal statement and proof of this result can be found in Section 6 (see Theorem 6.2) for the complex
+numbers and Section 8 (see Theorem 8.5) for ﬁnite ﬁelds.
+Theorem 1.5. Let G be an abelian group of order N. Then there exists m = ˜O(N 3), depending only on G,
+such that the rational G-circulant matrices are QNR over the mth cyclotomic ﬁeld. The same also holds for
+the matrix DFTG.
+The formal statement and proof of this result can be found in Section 6 (see Theorem 6.3).
+In addition to the aforementioned results for circulant, Toeplitz and DFT matrices, our main theorem
+has a few more consequences that are worth mentioning. The following two corollaries to our main result
+were pointed out by Babai and Kivva [4]:
+• The Paley–Hadamard matrices are QNR over C.
+• The Vandermonde matrices Vn(x1, . . . , xn) whose generators x1, . . . , xn form a geometric progression
+are QNR over C.
+1.3
+Overview of the proof
+We now take a more detailed look at the techniques used in the proof of Theorem 1.4.
+In general, matrices that we deal with will be over C except in Sections 7 and 8 where we extend our
+results to matrices over ﬁnite ﬁelds. First we deﬁne two families of matrices that we will use extensively.
+Deﬁnition 1.6 (Generalized Walsh–Hadamard (GWH) matrices). The generalized Walsh–Hadamard (GWH)
+matrix Hd,n is a dn×dn complex matrix that has rows and columns indexed by Zn
+d and entries (Hd,n)I,J = ωI·J
+where ω = e2πi/d.
+Next we deﬁne the Discrete Fourier Transform (DFT) matrices.
+Deﬁnition 1.7 (DFT matrix). The (x, y) entry of the N × N matrix DFTN
+(0 ≤x, y ≤N −1) is ωxy
+where ω = e2πi/N.
+Note DFTN = HN,1 and Hd,n = DFTd ⊗· · · ⊗DFTd
+|
+{z
+}
+n
+where ⊗denotes the Kronecker product.
+One key idea in our argument is the observation that, if all members of a family A of matrices are
+simultaneously diagonalizable by a matrix M, then the rigidity of any matrix A ∈A implies the rigidity of
+the matrix M (Lemma 2.21). This situation happens, e.g., when A is the family of circulant matrices and
+M is the DFT matrix. This simple, yet crucial observation allows us to deduce the non-rigidity of a larger
+family of matrices.4
+1.3.1
+Generalized Walsh–Hadamard matrices
+The ﬁrst step in the proof of Theorem 1.4 is proving that the generalized Walsh–Hadamard matrices are not
+rigid in the following sense, which is stronger than QNR.
+Theorem 1.8 (Generalized Walsh–Hadamard matrices are not rigid). For ﬁxed d and 0 < ǫ < 0.01, there
+exists an ǫ′ such that for all suﬃciently large n, rHd,n
+
+dn(1−ǫ′)
+≤dnǫ.
+4The observation that DFT matrices diagonalize circulant matrices has similar algorithmic implications as if there were,
+say, linear-size circuits for computing the DFT matrix then we would be able to obtain linear-size circuits for computing any
+convolution.
+5
+
+Note that Theorem 1.8 generalizes the main result of [2] (which deals with d = 2). The result of [2] is
+stronger in the sense that it holds over Q while our results for GWH matrices require working over a ﬁeld
+extension. See Section 1.4 for a discussion on rigidity over diﬀerent ﬁelds.
+Also, given any dn × dn matrix of the form Mxy = f(x −y) with f : Zn
+d →C, we can permute its rows so
+that it is diagonalized by Hd,n. Thus, we can apply the diagonalization trick mentioned above and obtain
+the following result, which extends the results in [7] to matrices over C.
+Corollary 1.9. Let f be a function from Zn
+d →C and let M be a dn × dn matrix with Mxy = f(x −y).
+Then for any ﬁxed d and 0 < ǫ < 0.01, there exists an ǫ′ > 0 such that for all suﬃciently large n, we have
+rM
+
+dn(1−ǫ′)
+≤dnǫ.
+1.3.2
+DFT matrices
+Equipped with the machinery for Generalized Walsh–Hadamard (GWH) matrices, the next step is to prove
+non-rigidity for DFT matrices. The result we prove is the following.
+Theorem 1.10 (DFT Matrices are Not Rigid). The family of DFT matrices DFTN where N ∈N is QNR
+over C.
+Our proof consists of two steps. First we show that for integers N of a very special form, the N × N
+DFT matrix is not rigid because it can be decomposed into submatrices with GWH-type structure. We say
+an integer N is well-factorable if it is a product of distinct primes q1, . . . , ql such that qi −1 has no large
+prime power divisors for all i. We will make this notion more precise later, but informally, the ﬁrst step is
+as follows.
+Theorem 1.11. Let A denote the family of DFT matrices DFTN where N is well-factorable. Then the
+family A is QNR over C.
+The main intuition is that if N is a product of distinct primes q1, . . . , ql, then within the DFT matrix
+DFTN, we can ﬁnd submatrices whose rows and columns can be indexed by F×
+q1 × · · · × F×
+ql where F×
+denotes the multiplicative group of the ﬁeld F. This multiplicative structure can be replaced by the additive
+structure of Zq1−1×· · ·×Zql−1. We can then factor each additive group Zqi−1 into prime power components.
+If q1 −1, . . . , ql −1 all have no large prime power divisors, we expect prime powers to be repeated many
+times when all of the terms are factored. This allows us to ﬁnd submatrices with Zl
+d additive structure to
+which we can apply tools such as Theorem 1.8 and Corollary 1.9 to reduce the rank while changing a small
+number of entries. We then bound the rank and total number of entries changed over all submatrices to
+deduce that DFTN is not rigid.
+The second step of our proof that DFT matrices are not rigid involves extending Theorem 1.11 to all
+values of N. The diagonalization trick gives that N × N circulant matrices are not rigid when N is well-
+factorable. We then show that for N ′ < N
+2 , we can rescale the columns of the N ′ × N ′ DFT matrix and
+embed it into an N × N circulant matrix. As long as N ′ is not too much smaller than N (say N ′ >
+N
+(log N)2 ),
+we get that the N ′ × N ′ DFT matrix is not rigid. Thus, for each well-factorable N and all N ′ in the range
+N
+(log N)2 < N ′ < N
+2 , the N ′×N ′ DFT matrix is not rigid. We then use a number theoretic result of Baker and
+Harman [5] to show that the multiplicative gaps between well-factorable integers are not too large. Thus,
+the above intervals cover all integers as N runs over all well-factorable numbers, ﬁnishing the proof.
+As a corollary to Theorem 1.10 (due to the diagonalization trick), we get that circulant matrices are not
+rigid.
+Theorem 1.12 (Circulant Matrices are not Rigid). Let A denote the family of circulant matrices. Then A
+is QNR over C.
+Also notice that since any Toeplitz matrix of size at most N
+2 can be embedded in an N × N circulant
+matrix, the above implies an analogous result for all Toeplitz matrices. While [11] shows nontrivial rigidity
+lower bounds for rank much smaller than N, our results imply that there are actually no nontrivial rigidity
+lower bounds for rank close to N.
+6
+
+1.3.3
+G-circulant matrices
+We extend our results for DFT and circulant matrices to DFTG and G-circulant matrices for ﬁnite abelian
+groups G by using the fundamental theorem of ﬁnite abelian groups to write G as a direct product of cyclic
+groups.
+Note that any G-circulant matrix is diagonalized by the DFTG matrix which is the Kronecker
+product of the DFT matrices for the individual cyclic groups. If there are many small cyclic groups in the
+product, then we can use the same techniques that we use for GWH-matrices while if there are enough large
+cyclic groups, then we can rely on our results for DFT matrices.
+1.4
+Rigidity over diﬀerent ﬁelds
+There are several interesting questions that arise when considering rigidity over diﬀerent ﬁelds. Our results
+for circulant and DFT matrices require working over a ﬁeld extension. The matrix DFTN is deﬁned over the
+N-th cyclotomic ﬁeld Q[ω] where ω is a primitive N th root of unity. But we are not able to show non-rigidity
+of this matrix over Q[ω], only over a larger ﬁeld that includes additional roots of unity. Therefore the same
+holds for circulant matrices over Q whose non-rigidity we derived from the non-rigidity of DFTN. The degree
+of the extension is ˜O(N 2) (so combined with ω, the entire extension of Q has degree ˜O(N 3)). See Theorem
+6.3 for more details.
+We leave it as an open question whether our results for ﬁelds of characteristic 0 still hold without ﬁeld
+extensions or for extensions of lower degree.
+In Section 7 we extend our results for complex-valued matrices to any ﬁnite ﬁeld, Fq. The main idea is
+to ﬁrst work over an extension, say Fq[α], where the matrices are not rigid, and then sum over the matrices
+obtained by replacing α with its conjugates. A key ingredient in our proof is that over ﬁnite ﬁelds, primitive
+nth roots of unity may have minimal polynomial with very low degree, even subpolynomial in n. However,
+over Q, the primitive nth roots of unity have minimal polynomial with degree φ(n) (which is n1−o(1)) so our
+argument does not generalize to this case. We leave it as an open question whether circulant matrices are
+rigid over Q. It is worth noting that the result of Alman and Williams in [2] does hold over Q while the
+result of Dvir and Edelman in [7] holds only when the ﬁeld is a ﬁnite ﬁeld related to the group structure of
+the matrix.
+Finally, over a ﬁnite ﬁeld Fq, our result for G-circulant matrices requires that gcd(q, |G|) = 1. Our result
+for circulant matrices (i.e. cyclic groups) over ﬁnite ﬁelds does not require this assumption. The reason that
+we need gcd(q, |G|) = 1 for general abelian groups is that our techniques do not deal with groups such as
+G = Zp2 × · · · × Zp2 (where p is the characteristic of Fq) because pth roots of unity do not exist over any
+extension of Fq so we cannot diagonalize G-circulant matrices even if we lift to a ﬁeld extension. This is not
+an issue for large cyclic groups because for a cyclic group, say ZN, we can embed a ZN-circulant matrix in
+a circulant matrix of any given size at least 2N. We only require the condition gcd(q, |G|) = 1 to rule out
+the case when G contains a direct product of many copies of the same small cyclic group whose order is not
+relatively prime to q. See Section 8 for more details. We leave it as an open question whether our results for
+G-circulant matrices still hold without the condition that gcd(q, |G|) = 1. The results of Dvir and Edelman
+in [7] deal with a special case where gcd(q, |G|) > 1, namely when G is a direct product of many copies of
+Zp where p is the characteristic of Fq.
+1.5
+Organization
+In Section 2, we introduce notation and prove several basic results that we will use throughout the paper.
+In Section 3, we show that GWH matrices and several closely related families of matrices are not rigid.
+In Section 4, we show that N × N DFT matrices are not rigid when N satisﬁes certain number-theoretic
+conditions. In Section 5, we complete the proof that no (suﬃciently large) DFT matrix is rigid. We then
+deduce that Toeplitz matrices are not rigid. In Section 6, we use the results from the previous section to
+show that G-circulant matrices for abelian groups G are not rigid. From Section 2 through Section 6, we
+work with matrices over C for ease of exposition. In Section 7 and Section 8, we sketch how to modify the
+7
+
+proofs in the previous sections to deal with “missing” roots of unity in a ﬁnite ﬁeld. Finally, in Section 9,
+we discuss a few open questions and possible directions for future work.
+2
+Preliminaries
+Throughout this paper, we let d ≥2 be an integer and ω = e2πi/d be a primitive dth root of unity. When we
+consider an element of Zn
+d, we will view it as an ordered n-tuple with entries in the range [0, d −1]. When
+we say a list of dn elements x1, . . . , xdn is indexed by Zn
+d, we mean that each xi is labeled with an element
+of Zn
+d such that all labels are distinct and the labels of x1, . . . , xdn are in lexicographical order.
+2.1
+Basic notation
+We will frequently work with ordered tuples, say I = (i1, . . . , in) ∈Zn
+d. Below we introduce some notation
+for dealing with ordered tuples that will be used later on.
+Deﬁnition 2.1. For an ordered tuple I, we let I(i) denote its ith entry. For instance if I = (i1, . . . , in) then
+I(k) = ik.
+Deﬁnition 2.2. For an ordered n-tuple I = (i1, i2, . . . , in), deﬁne the polynomial in n variables xI =
+xi1
+1 · · · xin
+n .
+Deﬁnition 2.3. For ω a dth root of unity and an ordered n-tuple I = (i1, i2, . . . , in) ∈Zn
+d, we deﬁne
+ω[I] = (ωi1, . . . , ωin).
+Deﬁnition 2.4. For a function f : Zn
+d →C, deﬁne the n-variable polynomial Pf as
+Pf =
+X
+I∈Zn
+d
+f(I)xI .
+Deﬁnition 2.5. For an ordered n-tuple I = (i1, i2, . . . , in), we deﬁne the set perm(I) to be a set of ordered
+n-tuples consisting of all distinct permutations of the entries of I. Similarly, for a set of ordered n-tuples S,
+we deﬁne perm(S) to be the set of all ordered n-tuples that can be obtained by permuting the entries of some
+element of S.
+Deﬁnition 2.6. We say a set S ⊆Zn
+d is symmetric if perm(I) ⊆S for any I ∈S.
+Deﬁnition 2.7. For a set of ordered n-tuples S, let red(S) denote the set of equivalence classes under
+permutation of entries in S. Let rep(S) be a set of ordered n-tuples formed by taking one representative
+from each equivalence class in red(S) (note rep(S) is not uniquely determined but this will not matter for
+our purposes).
+Note that if rep(S) = {I1, . . . , Ik}, then the sets perm(I1), perm(I2), . . . , perm(Ik) are disjoint and their
+union contains S. If the set S is symmetric then their union is exactly S.
+2.2
+Special families of matrices
+We now deﬁne notation for working with a few special families of matrices.
+Deﬁnition 2.8. An N × N matrix M is called a Toeplitz matrix if Mij depends only on i −j. An N × N
+matrix M is called a Hankel matrix if Mij depends only on i + j. Note that the rows of any Toeplitz matrix
+can be permuted to obtain a Hankel matrix so any non-rigidity results we show for one family also hold for
+the other.
+8
+
+Deﬁnition 2.9 (Adjusted G-circulant matrices). For an abelian group G and a function f : G →C, let
+MG(f) denote the |G| × |G| matrix (over C) whose rows and columns are indexed by elements x, y ∈G and
+whose entries are given by Mxy = f(x + y). When it is clear what G is from context, we will simply write
+M(f). We let VG denote the family of matrices MG(f) as f ranges over all functions from G to C. We
+call VG the family of adjusted G-circulant matrices for the group G. When G is a cyclic group, we call the
+matrices in VG adjusted-circulant.
+Compared to the usual G-circulant (and circulant) matrices deﬁned by Mxy = f(x −y), the matrix
+MG(f) diﬀers only in a permutation of the rows. In the subsequent sections, we will work with MG(f) for
+technical reasons, but it is clear that the same non-rigidity results hold for the usual G-circulant matrices.
+Similarly, we will use adjusted-circulant and Hankel matrices as it is clear that the same non-rigidity results
+hold for circulant and Toeplitz matrices. Also note that adjusted-circulant matrices are a special case of
+Hankel matrices.
+Recall that a character of an abelian group G is a homomorphism from G to C×, the multiplicative group
+of complex numbers.
+Deﬁnition 2.10 (Discrete Fourier Transfrom matrices). For a ﬁnite abelian group G, we deﬁne DFTG,
+the DFT matrix for G, as the |G| × |G| matrix whose rows correspond to elements of G and whose columns
+correspond to the characters of the group. To simplify notation, we will write DFTN for DFTZN, the classical
+N × N Fourier Transform matrix (for the cyclic group ZN).
+The following is immediate from the deﬁnition.
+Fact 2.11. For a ﬁnite abelian group G, if G = H × K where H and K are subgroups, there is an ordering
+of the rows and columns of G so that DFTG = DFTH ⊗DFTK. In particular, if G = Zn1 × Zn2 × · · · × Zna
+then
+DFTG = DFTn1 ⊗· · · ⊗DFTna .
+2.3
+Matrix rigidity
+Here, we review basic notation for matrix rigidity.
+Deﬁnition 2.12. For a matrix M and a real number r, we deﬁne RM(r) to be the smallest number s for
+which there exists a matrix A with at most s nonzero entries and a matrix B of rank at most r such that
+M = A + B. If RM(r) ≥s, we say M is (r, s)-rigid.
+Deﬁnition 2.13. For a matrix M and a real number r, we deﬁne rM(r) to be the smallest number s for
+which there exists a matrix A with at most s nonzero entries in each row and column and a matrix B of
+rank at most r such that M = A + B. If rM(r) ≥s, we say M is (r, s)-regular rigid.
+It is clear that if a matrix is (r, ns)-rigid, then it must be (r, s)-regular rigid. In the following sections,
+we will show that various matrices are not (
+N
+log log N , N ǫ)-regular rigid for any ǫ > 0 and this will imply that
+Valiant’s method for showing circuit lower bounds in [19] cannot be applied for these matrices.
+2.4
+Preliminary results
+Next, we mention several basic results that will be useful in the proofs later on.
+Deﬁnition 2.14. For an m × n matrix A and p × q matrix B, the Kronecker product A ⊗B is the mp × nq
+matrix given by
+
+
+a11B
+. . .
+a1nB
+...
+...
+...
+am1B
+. . .
+amnB
+
+
+where aij are the entries of A.
+9
+
+Fact 2.15. For matrices A, B, C, D such that matrix products AC and BD are deﬁned,
+(A ⊗B)(C ⊗D) = (AC) ⊗(BD) .
+Claim 2.16. Hd,n = DFTd ⊗· · · ⊗DFTd
+|
+{z
+}
+n
+where ⊗denotes the Kronecker product.
+Proof. This can easily be veriﬁed from the deﬁnition.
+Claim 2.17. Hd,nH∗
+d,n = dnI where H∗
+d,n is the conjugate transpose of Hd,n and I is the identity matrix.
+Proof. We verify that DFTd DFT∗
+d = dI, and then use Claim 2.17 and Fact 2.15.
+Claim 2.18. Let f : Zn
+d →C be a function. Let ω be a primitive dth root of unity and set Pf = P
+I∈Zn
+d f(I)xI
+(see Deﬁnition 2.2).
+Let D = Hd,nMZn
+d (f)Hd,n.
+Then D is a diagonal matrix with diagonal entries
+dnPf(ω[J]) as J ranges over Zn
+d.
+Proof. First, we analyze the product MZn
+d (f)Hd,n. This is a dn × dn matrix and its rows and columns can
+naturally be indexed by ordered tuples I, J ∈Zn
+d. The entry with row indexed by I and column indexed by
+J is
+X
+I′∈Zn
+d
+f(I + I′)ωI′·J = ω−I·J X
+I′∈Zn
+d
+f(I + I′)ω(I′+I)·J = ω−I·JPf(ω[J]) .
+Therefore, the columns of MZn
+d (f)Hd,n are multiples of the columns of H∗
+d,n.
+In fact, the column of
+MZn
+d (f)Hd,n indexed by J is Pf(ω[J]) times the corresponding column of H∗
+d,n.
+Since Hd,nH∗
+d,n = dnI,
+we deduce that D must be a diagonal matrix whose entries on the diagonal are dnPf(ω[J]) as J ranges over
+Zn
+d.
+Claim 2.19. Let M be a d × d adjusted-circulant matrix. Then DFTd ·M · DFTd is a diagonal matrix.
+Proof. Plug n = 1 into the above.
+Claim 2.18 gives us a characterization of the rank of matrices of the form MZn
+d (f).
+Claim 2.20. Let f : Zn
+d →C be a function. Let ω be a dth root of unity and assume Pf = P
+I∈Zn
+d f(I)xI
+has C roots among the set {(ωi1, . . . , ωin) | (i1, . . . , in) ∈Zn
+d} . Then rank(MZn
+d (f)) = dn −C.
+Proof. Consider the product D = Hd,nMZn
+d (f)Hd,n. Note that Hd,n is clearly invertible by Claim 2.17.
+Therefore, it suﬃces to compute the rank of D. By Claim 2.18, D must be a diagonal matrix whose entries
+on the diagonal are dnPf(ω[J]) as J ranges over Zn
+d. The rank of D is the number of nonzero diagonal entries
+which is simply dn −C.
+As mentioned in the introduction, we can relate the rigidity of a matrix to the rigidity of matrices that
+it diagonalizes.
+Lemma 2.21. If B = A∗DA where D is a diagonal matrix and rA(r) ≤s then rB(2r) ≤s2. The same
+inequality holds also for B′ = ADA.
+Proof. Let E be the matrix with at most s nonzero entries in each row and column such that A −E has
+rank at most r. We have
+B −E∗DE = A∗D(A −E) + (A∗−E∗)DE .
+Since rank(A −E) ≤r, we get that rank(B −E∗DE) ≤2r. Also, E∗DE has at most s2 nonzero entries
+in each row and column so rB(2r) ≤s2. The second part can be proved in the exact same way with A∗
+replaced by A.
+10
+
+In light of Lemma 2.21, Claim 2.19, and Claim 2.18, proving non-rigidity for d × d circulant matrices
+reduces to proving non-rigidty for DFTd and proving non-rigidity for G-circulant matrices for G = Zn
+d reduces
+to proving non-rigidity for Hd,n. Below, we show that these statements are actually equivalent.
+Claim 2.22. It is possible to rescale the rows and columns of Hd,n to get a matrix of the form MZn
+d (f) for
+some symmetric function f : Zn
+d →C. In particular, it is possible to rescale the rows and columns of DFTd
+to get an adjusted-circulant matrix.
+Proof. Let ζ be such that ζ2 = ω. Multiply each row of Hd,n by ζ(I·I) and each column by ζ(J·J) to get a
+matrix H′. We have
+H′
+IJ = ζ(I+J)·(I+J) .
+For an ordered tuple x = (x1, . . . , xn) ∈Zn
+d, we deﬁne f(x) = ζx2
+1+···+x2
+n.
+To complete the proof, it
+suﬃces to show that f : Zn
+d →C is well deﬁned. To do this, we will show that ζx2 depends only on the
+residue of x mod d. If d is odd, we can choose ζ to be a dth root of unity and the claim is clear. If d
+is even ζ(x+d)2 = ζx2ζ2dx+d2 but since 2dx + d2 is a multiple of 2d, we get that ζ2dx+d2 = 1 and thus
+ζ(x+d)2 = ζx2.
+3
+Non-rigidity of generalized Walsh–Hadamard matrices
+In this section, we show that the GWH matrix Hd,n becomes highly non-rigid for large values of n. The
+precise result is stated below.
+Theorem 3.1. Let N = dn for positive integers d, n. Let 0 < ǫ < 0.01 and assume n ≥1/ψ where
+ψ =
+ǫ2
+400 log2(1/ǫ)d log d .
+Then
+rHd,n
+ N 1−ψ
+≤N ǫ .
+First we prove a few lemmas about symmetric polynomials that we will use in the proof of Theorem 3.1.
+Lemma 3.2. Let Tm denote the set of ordered tuples in Zn
+d such that at least m entries are equal to 0. Let
+rep(Tm) = {I1, . . . , Ik}. Consider the polynomials P1(x1, . . . , xn), . . . , Pk(x1, . . . , xn) deﬁned by
+Pi(x1, . . . , xn) =
+X
+I∈perm(Ii)
+xI .
+For any complex numbers y1, . . . , ym, and any polynomial Q(xm+1, . . . xn) that is symmetric and degree at
+most d −1 in each of its variables, there exist coeﬃcients c1, . . . , ck such that
+Q(xm+1, . . . , xn) =
+X
+ciPi(y1, . . . ym, xm+1, . . . , xn) .
+Proof. It suﬃces to prove the statement for all Q of the form
+X
+I′′∈perm(I′)
+xI′′
+where I′ ∈Zn−m
+d
+. We will prove this by induction on the degree. Clearly one of the Ii is (0, 0 . . .0), so one
+of the polynomials Pi(x1, . . . , xn) is constant. This ﬁnishes the case when Q has degree 0. Now we do the
+induction step. Note that we can extend I′ to an element of Tm by setting the ﬁrst m entries equal to 0.
+Call this extension I and say that I ∈perm(Ii). We have
+X
+I′′∈perm(I′)
+xI′′ = Pi(y1, . . . , ym, xm+1, . . . , xn) −R(y1, . . . , ym, xm+1, . . . xn) .
+11
+
+R(y1, . . . , ym, xm+1, . . . xn), when viewed as a polynomial in xm+1, . . . , xn (since y1, . . . , ym are complex
+numbers that we can plug in), is symmetric and of lower degree than the left hand side. Thus, using the
+induction hypothesis, we can write R in the desired form. This completes the induction step.
+The key ingredient in the proof of Theorem 3.1 is the following lemma which closely resembles the main
+result in [7], but deals with matrices over C.
+Lemma 3.3. Let f : Zn
+d →C be a symmetric function on the n variables. Let N = dn. Let 0 < ǫ < 0.01
+and assume n ≥1/ψ where
+ψ =
+ǫ2
+400 log2(1/ǫ)d log d .
+Then
+rM(f)
+ N 1−ψ
+≤N ǫ .
+Let
+δ =
+ǫ
+10 log(1/ǫ),
+and
+m =
+
+n
+ 1 −δ
+d
+
+and let S denote the set of all ordered tuples (i1, i2, . . . , in) ∈Zn
+d such that the entries indexed 1, 2, . . ., m
+are equal to 0, the entries indexed m + 1, . . . , 2m are equal to 1 and in general for 0 ≤i ≤d −1, the entries
+indexed im + 1, . . . , (i + 1)m are equal to i. Note |S| = dn−dm ≈dδn = N ǫ2 (since n −dm is approximately
+δn).
+The main idea will be to change f in a small number of locations so that it has many zeros in the set
+{ω[I] | I ∈Zn
+d} in order to make use of Claim 2.20. More precisely, ﬁrst we will change f to f ′ by changing
+its values in at most N ǫ places so that f ′ is still symmetric in all of the variables and
+∀I ∈S,
+Pf ′
+
+ω[I]
+= 0 .
+Note that although the size of S is small, the fact that f ′ is symmetric implies that f ′ also vanishes on
+perm(S), which covers almost all of Zn
+d.
+Once we have shown the above, we quantitatively bound the
+number of entries changed between M(f) and M(f ′) and also the rank of M(f ′) to complete the proof of
+Lemma 3.3. To do the ﬁrst part, we need the following sub-lemma.
+Lemma 3.4. Let T denote the set of all ordered tuples (i1, i2, . . . , in) ∈Zn
+d such that at least n
+ 1 −δ
+
+of the
+entries are 0. By changing the values of f only on elements of T , we can obtain f ′ satisfying
+∀I ∈S,
+Pf ′
+
+ω[I]
+= 0 .
+(1)
+Proof. We interpret (1) as a system of linear equations where the unknowns are the values of f ′ at various
+points. Let rep(T ) = {J1, J2, . . . , Jk} for J1, J2, . . . Jk ∈T . Since we must maintain that f ′ is symmetric,
+there are essentially k variables each corresponding to an equivalence class of ordered tuples under permuta-
+tions. Each equivalence class is of the form perm(Jj) and we denote the corresponding variable by mj. The
+system of equations in (1) can be rewritten in the form
+∀I ∈S
+k
+X
+j=1
+mj
+X
+J∈perm(Jj)
+ωI·J +
+X
+J′ /∈T
+f(J′)ωI·J′ = 0 .
+If we let rep(S) = {I1, I2, . . . , Il}, the system has exactly l distinct equations corresponding to each element
+of rep(S) due to our symmetry assumptions.
+Let M denote the l × k coeﬃcient matrix represented by
+Mij = P
+J∈perm(Jj) ωIi·J. To show that the system has a solution, it suﬃces to show that the column span
+12
+
+of M is full. This is equivalent to showing that for each i = 1, 2, . . . , l there exist coeﬃcients a1, a2, . . . , ak
+such that
+k
+X
+j=1
+aj ·
+X
+J∈perm(Jj)
+ωIi·J ̸= 0 ,
+∀i′ ̸= i
+k
+X
+j=1
+aj ·
+X
+J∈perm(Jj)
+ωIi′ ·J = 0 .
+Fix an index i0. We can view each equation above as a polynomial in ω[Ii] given by
+P(x1, . . . , xn) =
+k
+X
+j=1
+aj
+X
+J∈perm(Jj)
+xJ
+and the problem becomes equivalent to constructing a polynomial that vanishes on ω[Ii] if and only if i ̸= i0.
+Note that only the entries xdm+1, . . . , xn matter as we have
+x1 = · · · = xm = 1, . . . , x(d−1)m+1 = · · · = xdm = ωd−1
+for all points we consider.
+For Ii = (i1, i2, . . . in), let I′
+i denote the (ordered) sub-tuple (idm+1, . . . , in). The problem is equivalent
+to constructing a polynomial
+Q(xdm+1, . . . , xn) = P(1, 1, . . . , ωd−1, . . . , ωd−1, xdm+1, . . . xn)
+such that Q vanishes on ω[I′
+i] if and only if i ̸= i0.
+Lemma 3.2 implies that by choosing the coeﬃcients a1, . . . , ak, we can make Q be any polynomial that
+is symmetric in xdm+1, . . . , xn and degree at most d −1 in each of the variables.
+Now consider the polynomial
+Qi0(xdm+1, . . . , xn) =
+X
+I′∈perm(I′
+i0 )
+
+xd
+dm+1 −1
+xdm+1 −ωI′(1)
+
+· · ·
+
+xd
+n −1
+xn −ωI′(n−dm)
+
+.
+Note this is a polynomial with coeﬃcients in C since each of the factors reduces to a degree d−1 polynomial.
+It is clear that the above polynomial is symmetric in all of the variables and satisﬁes the degree constraint
+so we know we can choose suitable coeﬃcients a1, . . . , ak. We claim that the polynomial we construct does
+not vanish on ω[I′
+i0 ] but vanishes on ω[I′
+i] for i ̸= i0. Indeed, the product
+
+xd
+dm+1 −1
+xdm+1 −ωI′(1)
+
+· · ·
+
+xd
+n −1
+xn −ωI′(n−dm)
+
+is 0 if and only if (xdm+1, . . . , xn) ̸= I′. However, there is exactly one I′ ∈perm(I′
+i0) with I′ = I′
+i0 and none
+with I′ = I′
+i for i ̸= i0 since I1, I2, . . . , Il are representatives of distinct equivalence classes under permutation
+of entries. This means that the polynomial Qi0 we constructed has the desired properties and completes the
+proof that the system is solvable.
+Proof of Lemma 3.3. Since M(f) = (M(f)−M(f ′))+M(f ′), to complete the proof of Lemma 3.3, it suﬃces
+to bound the number of nonzero entries in M(f) −M(f ′) and the rank of M(f ′).
+The number of nonzero entries in each row and column of (M(f)−M(f ′)) is at most |T |. This is exactly
+the number of elements of Zn
+d with at least n
+ 1 −δ
+
+entries equal to 0. Using standard tail bounds on the
+13
+
+binomial distribution (see [3]), the probability of a random ordered n-tuple having at least that many 0s is
+at most
+exp
+
+−nD
+
+1 −δ || 1
+d
+
+= exp
+
+−n
+
+(1 −δ) log(d(1 −δ)) + δ log
+ dδ
+d −1
+
+= d−n(1−δ) exp
+
+−n
+
+(1 −δ) log(1 −δ) + δ log
+ dδ
+d −1
+
+where
+D(a || b) = a log a
+b + (1 −a) log 1 −a
+1 −b
+denotes the KL-divergence between Bernoulli distributions with means a and b.
+For δ < 0.01, the above is at most d−n(1−4δ log(1/δ)). Since 4δ log(1/δ) < ǫ, we change at most dǫn entries
+in each row and column.
+By Claim 2.20, the rank of M(f ′) is at most dn −|perm(S)|. Equivalently, this is the number of ordered
+n-tuples such that some element in {0, 1, . . ., d−1} appears less than (1−δ)n
+d
+times. We use the multiplicative
+Chernoﬀbound and then union bound over the d possibilities to get the probability that a randomly chosen
+ordered n-tuple in Zn
+d is outside perm(S) is at most
+d exp
+
+−δ2n
+2d
+
+= exp
+
+−δ2n
+2d + log d
+
+.
+When n > 4d(log d)
+δ2
+, the above is at most d−(δ2n)/(4d log d) and thus the rank of M(f ′) is at most d(1−ψ)n
+where
+ψ =
+ǫ2
+400 log2(1/ǫ)d log d ,
+completing the proof of Lemma 3.3.
+Proof of Theorem 3.1. Combine Claim 2.22 and Lemma 3.3.
+Using Theorem 3.1, Lemma 2.21, and Claim 2.18, we get the following result which extends Lemma 3.3
+to matrices where f is not symmetric.
+Corollary 3.5. For any function f : Zn
+d →C and any 0 < ǫ < 0.01 such that n ≥1/ψ where
+ψ =
+ǫ2
+400 log2(1/ǫ)d log d ,
+we have
+rM(f)
+ 2N 1−ψ
+≤N 2ǫ
+where N = dn.
+4
+Non-rigidity of DFT matrices of well-factorable size
+Our goal in this section is to show that we can ﬁnd inﬁnitely many values of N for which the DFT matrix
+DFTN is highly non-rigid. The integers N we analyze will be products of many distinct primes qi with the
+property that qi −1 is smooth (has all prime factors small). For these values of N, we can decompose the
+matrix DFTN into several submatrices that are closely related to Hadamard matrices. We then apply the
+results from the previous section to show that each submatrix is non-rigid and aggregate over the submatrices
+to conclude that DFTN is non-rigid.
+We ﬁrst show precisely how to construct N. We rely on the following number theoretic result, found
+in [5], that allows us to ﬁnd a large set of primes qi for which qi −1 is smooth.
+14
+
+Deﬁnition 4.1. For a positive integer m, let ρ+(m) denote the largest prime factor of m. For a ﬁxed
+positive integer a, let
+πa(x, y) = |{p | a < p ≤x, ρ+(p −a) ≤y}|
+where p ranges over all primes. In other words, πa(x, y) is the number of primes at most x such that p −a
+is y-smooth.
+Theorem 4.2 ([5]). There exist constants x0, C such that for β = 0.2961, x > x0 and y ≥xβ we have 5
+π1(x, y) >
+x
+(log x)C .
+Throughout the remainder of this paper, set C0 = C + 1 where C is the constant in Theorem 4.2. The
+properties that we want N to have are stated in the following two deﬁnitions.
+Deﬁnition 4.3. We say a prime q is (α, x)-good if the following conditions hold.
+•
+x
+(log x)C0 ≤q ≤x.
+• All prime powers dividing q −1 are at most xα.
+Deﬁnition 4.4. We say an integer N is (l, α, x)-factorable if the following conditions hold.
+• N = q1 · · · ql where q1, . . . , ql are distinct primes.
+• q1, . . . , ql are all (α, x)-good.
+To show the existence of (l, α, x)-factorable integers, it suﬃces to show that there are many (α, x)-good
+primes. This is captured in the following lemma.
+Lemma 4.5. For a ﬁxed constant C0, any parameter α > 0.2961, and suﬃciently large x (possibly depending
+on α), there are at least 10x/(log x)C0 distinct (α, x)-good primes.
+Proof of Lemma 4.5. Let y = xβ where β = 0.2961. By Theorem 4.2, for suﬃciently large x, we can ﬁnd at
+least
+
+x
+(log x)C −
+x
+(log x)C0
+
+primes p1, . . . , pl between x/(log x)C0 and x such that all prime factors of pi −1 are at most xβ. Eliminate
+all of the pi such that one of the prime powers in the prime factorization of pi −1 is more than xα. Note
+that there are at most xβ log x integers in the range [xα, x] that are powers of primes smaller than xβ. Each
+of these prime powers can divide at most x1−α of the elements {p1 −1, . . . , pl −1}, so in total, we eliminate
+at most x1−α+β log x of the pi. Thus, for suﬃciently large x, the number of (α, x)-good primes is at least
+x
+(log x)C −
+x
+(log x)C0 −x1−α+β log x ≥
+x
+2(log x)C .
+For simplicity, we will set α = 0.3 by default.
+Deﬁnition 4.6. We say a prime is x-good if it is (0.3, x)-good. We say an integer N is (l, x)-factorable if
+it is (l, 0.3, x)-factorable.
+Lemma 4.5 implies that for all suﬃciently large x and l ≤
+x
+(log x)C0 (where C0 is an absolute constant),
+we can ﬁnd (l, x)-factorable integers.
+We now show that if we choose x suﬃciently large and N to be
+(l, x)-factorable for some
+x
+(log x)C0+100 ≤l ≤
+x
+(log x)C0+10 ,
+then DFTN is highly non-rigid.
+5 [5] proves the same inequality with πa(x, y) for any integer a where x0 may depend on a and C is an absolute constant.
+15
+
+Theorem 4.7. Let 0 < ǫ < 0.01 be some constant. For x suﬃciently large and N a (l, x)-factorable number
+with
+x
+(log x)C0+100 ≤l ≤
+x
+(log x)C0+10 ,
+we must have
+rDFTN
+
+N
+exp (ǫ6(log N)0.36)
+
+≤N 7ǫ .
+In order to prove Theorem 4.7, we will ﬁrst prove a series of preliminary results that characterize the
+structure of DFT and GWH matrices.
+4.1
+Structure of generalized Walsh–Hadamard and DFT matrices
+Lemma 4.8. Let n = x1x2 · · · xj for pairwise relatively prime positive integers x1, . . . , xj. There exists a
+permutation of the rows and columns of DFTn, say DFT′, such that
+DFT′ = DFTx1 ⊗· · · ⊗DFTxj ,
+where ⊗denotes the Kronecker product.
+Proof. This follows from Fact 2.11.
+Lemma 4.9. Let M = A ⊗B where A is an m × m matrix and B is an n × n matrix. For any two integers
+r1, r2 we have
+rM(r1n + r2m) ≤rA(r1)rB(r2) .
+Proof. The proof of this lemma is similar to the proof of Lemma 2.21. There are matrices E, F with at most
+rA(r1) and rB(r2) nonzero entries respectively such that rank(A + E) ≤r1 and rank(B + F) ≤r2. We will
+now show that rank(M −E ⊗F) ≤r1n + r2m. Indeed
+M −E ⊗F = (A + E) ⊗B −E ⊗(B + F)
+and the right hand side of the above has rank at most r1n + r2m since rank multiplies under the Kronecker
+product. Clearly E ⊗F has at most rA(r1)rB(r2) nonzero entries in each row and column so we are done.
+Lemma 4.10. Consider the matrix
+A = (DFTt1 ⊗· · · ⊗DFTt1
+|
+{z
+}
+a1
+) ⊗· · · ⊗(DFTtn ⊗· · · ⊗DFTtn
+|
+{z
+}
+an
+) .
+Let 0 < ǫ < 0.01 be some chosen parameter and D be some suﬃciently large constant (possibly depending
+on ǫ). Assume t1 ≤t2 ≤· · · ≤tn and ai ≥max
+
+t2
+i (log ti)2
+ǫ10
+, D
+
+for all i. Let P = ta1
+1 · · · tan
+n
+and L =
+⌈2 log log P⌉. Then
+rA
+
+P 1−ǫ6/(10L t2
+n log tn)
+≤P 5ǫ .
+Proof. First, we consider the case when there exists an integer B such that B ≤ta1
+1 , . . . , tan
+n
+≤B2. Note
+that
+(DFTti ⊗· · · ⊗DFTti
+|
+{z
+}
+ai
+) = Hti,ai .
+By Theorem 3.1, for each i there exists a matrix Ei such that Ei has at most tǫai
+i
+nonzero entries in each
+row and column and
+rank(Hti,ai −Ei) ≤t
+ai(1−ǫ4/(t2
+i log ti))
+i
+.
+16
+
+Let Ai = Hti,ai −Ei. Then
+(DFTt1 ⊗· · · ⊗DFTt1
+|
+{z
+}
+a1
+) ⊗· · · ⊗(DFTtn ⊗· · · ⊗DFTtn
+|
+{z
+}
+an
+) = (E1 + A1) ⊗· · · ⊗(En + An)
+=
+X
+S⊂[n]
+ O
+i∈S
+Ai
+!
+⊗
+ O
+i′ /∈S
+Ei′
+!
+=
+X
+S⊂[n],|S|≥ǫn
+ O
+i∈S
+Ai
+!
+⊗
+ O
+i′ /∈S
+Ei′
+!
++
+X
+S⊂[n],|S|<ǫn
+ O
+i∈S
+Ai
+!
+⊗
+ O
+i′ /∈S
+Ei′
+!
+.
+Let the ﬁrst term above be N1 and the second term be N2. We bound the rank of N1 and the number of
+nonzero entries in each row and column of N2. Note that by grouping terms in the sum for N1, we can ﬁnd
+matrices ES for all S ⊂[n] with |S| = ǫn and write
+N1 =
+X
+S⊂[n],|S|=ǫn
+ O
+i∈S
+Ai
+!
+⊗ES .
+Now we have
+rank(N1) ≤
+X
+S⊂[n],|S|=ǫn
+P
+Y
+i∈S
+1
+t
+aiǫ4/(t2
+i log ti)
+i
+≤
+ n
+ǫn
+
+P
+ Bǫ4/(t2n log tn)ǫn
+≤(n)ǫn
+  ǫn
+3
+ǫn
+P
+ Bǫ4/(t2n log tn)ǫn ≤
+3
+ǫ
+ǫn
+P
+Bǫ5n/(t2n log tn) .
+Since we assumed ai ≥max
+
+t2
+i (log ti)2
+ǫ10
+, D
+
+, we get
+Bǫ4/(t2
+n log tn) ≥tanǫ4/(2t2
+n log tn)
+n
+≥max
+
+t0.5 log tn
+n
+, tDǫ4/(2t2
+n log tn)
+n
+
+.
+Either the ﬁrst term is larger than (3/ǫ)2 or tn is bounded above by some function of ǫ in which case if we
+choose D suﬃciently large, the second term will be larger than (3/ǫ)2. In any case we get
+rank(N1) ≤
+P
+  ǫ
+3 · Bǫ4/(t2n log tn)ǫn ≤
+P
+Bǫ5n/(2t2n log tn) ≤P 1−ǫ5/(4t2
+n log tn) .
+Now we bound the number of nonzero entries in each row and column of N2. This number is at most
+2nB2ǫnP ǫ ≤2nP 3ǫ ≤P 4ǫ .
+Thus, when we have B ≤ta1
+1 , . . . , tan
+n ≤B2,
+rA
+
+P 1−ǫ5/(4t2
+n log tn)
+≤P 4ǫ .
+Now we move on to the case where we no longer have control over the range of values ta1
+1 , . . . , tan
+n . Fix
+k = 2D and consider the intervals I1 = [k, k2), I2 = [k2, k4), . . . , Ij = [k2j−1, k2j), . . . and so on. Note
+A =
+O
+i∈[L]
+
+
+
+O
+t
+aj
+j ∈Ii
+(DFTtj ⊗· · · ⊗DFTtj
+|
+{z
+}
+aj
+)
+
+
+.
+For an integer i, let Pi = Q
+t
+aj
+j ∈Ii taj
+j . Let T be the set of indices i ∈[L] such that Pi ≥P ǫ/(2L). Then
+A =
+
+
+
+O
+i∈T
+
+
+
+O
+t
+aj
+j ∈Ii
+(DFTtj ⊗· · · ⊗DFTtj
+|
+{z
+}
+aj
+)
+
+
+
+
+
+⊗
+
+
+
+O
+i/∈T
+
+
+
+O
+t
+aj
+j ∈Ii
+(DFTtj ⊗· · · ⊗DFTtj
+|
+{z
+}
+aj
+)
+
+
+
+
+
+= B ⊗C
+17
+
+where naturally B denotes the ﬁrst term and C denotes the second.
+Note that the dimension of the matrix C, which we denote by |C|, is at most
+ P ǫ/(2L)L = P ǫ/2. We
+now apply Lemma 4.9 repeatedly to bound the rigidity of B. Let
+Bi =
+
+
+
+O
+t
+aj
+j ∈Ii
+(DFTtj ⊗· · · ⊗DFTtj
+|
+{z
+}
+aj
+)
+
+
+.
+Then we have,
+rB
+  Y
+i∈T
+Pi
+!  X
+i∈T
+1
+P ǫ5/(4t2n log tn)
+i
+!!
+≤
+ Y
+i∈T
+Pi
+!4ǫ
+.
+From the above inequality, the fact that Pi ≥P ǫ/(2L) for all i ∈T , and |C| ≤P ǫ/2 we deduce
+rA
+
+P 1−ǫ6/(10L t2
+n log tn)
+≤rA
+
+LP 1−ǫ6/(8L t2
+n log tn)
+≤|C|rB
+ 
+LP 1−ǫ6/(8L t2
+n log tn)
+|C|
+!
+≤P 5ǫ .
+4.2
+Proof of Theorem 4.7
+To complete the proof of Theorem 4.7, we will break DFTN into submatrices, show that each submatrix
+is non-rigid using techniques from the previous section, and then combine our estimates to conclude that
+DFTN is non-rigid. Recall that N is (l, x)-factorable with
+x
+(log x)C0+100 ≤l ≤
+x
+(log x)C0+10 ,
+meaning N = q1q2 · · · ql for some distinct primes q1, . . . , ql where qi −1 has no large prime power divisors
+for all i. Let γ be a primitive N th root of unity.
+Deﬁnition 4.11. For a subset S ⊂[l] deﬁne multN(S) = Q
+s∈S qs and factN(S) = Q
+s∈S(qs −1).
+Deﬁnition 4.12. For all S ⊂[l] we will deﬁne TS as the subset of [N] × [N] indexed by (i, j) such that
+∀s ∈S
+ij ̸≡0
+mod qs ,
+∀s /∈S
+ij ≡0
+mod qs .
+Note that as S ranges over all subsets of [l], the sets TS form a partition of [N] × [N].
+For each S, we will divide the set TS into submatrices such that when ﬁlled with the corresponding entries
+of DFTN , we can apply Lemma 4.10 to show that each submatrix is nonrigid. The key intuition is that for
+a given prime qi, once we restrict to nonzero residues, the multiplicative subgroup actually has the additive
+structure of Zqi−1. Since qi −1 is smooth, Zqi−1 is a direct sum of cyclic groups of small order.
+Deﬁnition 4.13. For all S ⊂[l], we deﬁne the factN(S) × factN(S) matrix M(S) as follows. Let RS be the
+set of residues modulo multN(S) that are relatively prime to multN(S). Note that |RS| = factN(S). Each
+row and each column of M(S) is indexed by an element of RS and the entry in row i and column j is θi·j
+where θ is a primitive multN(S) root of unity. The exact order of the rows and columns will not matter for
+our uses. Note that replacing θ with θk for k relatively prime to multN(S) simply permutes the rows so it
+does not matter which root of unity we choose.
+Lemma 4.14. Consider the set of entries in DFTN indexed by elements of TS. We can partition this set
+into Q
+s/∈S(2qs −1) submatrices each of size factN(S) × factN(S) that are equivalent to M(S) up to some
+permutation of rows and columns.
+18
+
+Proof. In TS, for each prime qs with s /∈S, there are 2qs −1 choices for what i and j are
+mod qs. Now
+ﬁx the choice of i, j mod qs for all s /∈S. We restrict to indices with i ≡c1 mod Q
+s/∈S qs and j ≡c2
+mod Q
+s/∈S qs for some c1, c2.
+We are left with a factN(S) × factN(S) matrix, call it A, where i and j run over all residues modulo
+multN(S) that are relatively prime to multN(S). Naturally, label all rows and columns of this matrix by
+what the corresponding indices i and j are modulo multN(S). For a row labeled a and a column labeled
+b, we compute the entry Aab. The value is γa′·b′ where a′ is the unique element of ZN such that a′ ≡a
+mod multN(S) and a′ ≡c1 mod Q
+s/∈S qs and b′ is deﬁned similarly. We have
+a′ · b′ ≡ab
+mod multN(S) ,
+a′ · b′ ≡c1c2 ≡0
+mod
+Y
+s/∈S
+qs .
+Therefore
+a′b′ ≡k
+Y
+s/∈S
+qsab
+mod multN(S)
+where k is deﬁned as an integer such that k Q
+s/∈S qs ≡1 mod multN(S). Note that k clearly exists since
+Q
+s/∈S qs and multN(S) are relatively prime. Since γk Q
+s/
+∈S qs is a primitive multN(S) root of unity, the matrix
+A is equivalent to M(S) up to some permutation, as desired.
+Lemma 4.15. For a subset S ⊂[l] with |S| = k and M(S) (as deﬁned in Deﬁnition 4.13) a factN(S) ×
+factN(S) matrix as described above. we have
+rM(S)
+
+factN(S)
+exp (ǫ6x0.37)
+
+≤(factN(S))6ǫ
+as long as k ≥
+x
+(log x)C0+200 .
+Proof. Without loss of generality S = {1, 2, . . ., k}. Consider the factorizations of q1 −1, . . . , qk −1 into
+prime powers. For each prime power pei
+i ≤x0.3, let c(pei
+i ) be the number of indices j for which pei
+i
+appears
+(exactly) in the factorization of qj −1. Consider all prime powers pei
+i for which c(pei
+i ) < x0.62.
+Y
+t,c(t)≤x0.62
+tc(t) ≤
+
+(x0.3)x0.62x0.3
+≤xx0.92 .
+Now consider all prime powers say t1, . . . , tn for which c(ti) ≥x0.62. Let P = tc(t1)
+1
+· · · tc(tn)
+n
+. From the above
+we know that as long as x is suﬃciently large
+P ≥factN(S)
+xx0.92
+≥(factN(S))(1−ǫ)
+
+x
+(log x)C0+1
+ǫk
+xx0.92
+≥(factN(S))(1−ǫ) .
+(2)
+We will use the prime powers ti and Theorem 3.1 to show that M(S) is not rigid.
+Note that we
+can associate each row and column of M(S) with an ordered k-tuple (a1, . . . , ak) where ai ∈Zqi−1 as
+follows. First, it is clear that each row and column of M(S) can be associated with an ordered k-tuple
+(z1, . . . , zk) ∈F×
+q1 × · · · × F×
+qk. Now Z×
+qi can be viewed as a cyclic group on qi −1 elements. This allows us
+to create a bijection between the rows and columns of M(S) and elements of Zq1−1 × · · · × Zqk−1.
+Also note that for a row indexed by A = (a1, . . . , ak) and a column indexed by B = (b1, . . . , bk), the entry
+M(S)AB is dependent only on A + B. We will now decompose M(S) into several P × P submatrices. In
+particular, we can write qi −1 = diTi where Ti is a product of some subset of {t1, . . . , tn} and di is relatively
+prime to Ti. We have T1T2 · · · Tk = P. For each A′, B′ ∈Zd1 ×· · ·×Zdk, we can construct a P ×P submatrix
+M(S, A′, B′) consisting of all entries M(S)AB of M(S) such that A ≡A′, B ≡B′ (where the equivalence is
+19
+
+over Zd1 × · · · × Zdk). This gives us d2 diﬀerent submatrices where d = d1 · · · dk. Naturally, we can associate
+each row and column of a submatrix M(S, A′, B′) with an element of ZT1 × · · · × ZTk such that for a row
+labeled I and a column labeled J, the entry M(S, A′, B′)IJ only depends on I + J. In particular, this means
+that X (M(S, A′, B′)) X is diagonal where X = DFTT1 ⊗· · · ⊗DFTTk . Now, using Lemma 4.8, we can
+rewrite
+X = (DFTt1 ⊗· · · ⊗DFTt1
+|
+{z
+}
+c(t1)
+) ⊗· · · ⊗(DFTtn ⊗· · · ⊗DFTtn
+|
+{z
+}
+c(tn)
+) .
+Since for x suﬃciently large, c(ti) ≥x0.62 ≥t2
+i (log ti)2/ǫ10, we can use Lemma 4.10 and get that
+rX
+
+P 1−ǫ6/(20(log log P )x0.62)
+≤P 5ǫ .
+Let E be the matrix of changes to reduce the rank of X according to the above. We have that E has at
+most P ǫ nonzero entries in each row and column, and
+rank(X −E) ≤P 1−ǫ6/(20(log log P )x0.62) .
+We can write M(S) in block form as
+
+
+M(S, A1, B1)
+M(S, A1, B2)
+. . .
+M(S, A1, Bd)
+M(S, A2, B1)
+M(S, A2, B2)
+. . .
+M(S, A1, Bd)
+...
+...
+...
+...
+M(S, Ad, B1)
+M(S, Ad, B2)
+. . .
+M(S, Ad, Bd)
+
+
+where A1, . . . , Ad and B1, . . . , Bd range over the elements of Zd1 × · · · × Zdk. We can rearrange the above as
+
+
+M(S, A1, B1)
+. . .
+M(S, A1, Bd)
+...
+...
+...
+M(S, Ad, B1)
+. . .
+M(S, Ad, Bd)
+
+=
+
+
+XD11X
+. . .
+XD1dX
+...
+...
+...
+XDd1X
+. . .
+XDddX
+
+
+where the Dij are diagonal matrices. Now consider the matrix
+E(S) =
+
+
+ED11E
+. . .
+ED1dE
+...
+...
+...
+EDd1E
+. . .
+EDddE
+
+.
+We have
+M(S) −E(S) =
+
+
+XD11X −ED11E
+. . .
+XD1dX −ED1dE
+...
+...
+...
+XDd1X −EDd1E
+. . .
+XDddX −EDddE
+
+=
+
+
+XD11(X −E)
+. . .
+XD1d(X −E)
+...
+...
+...
+XDd1(X −E)
+. . .
+XDdd(X −E)
+
++
+
+
+(X −E)D11E
+. . .
+(X −E)D1dE
+...
+...
+...
+(X −E)Dd1E
+. . .
+(X −E)DddE
+
+.
+In the above expression, each of the two terms has rank at most
+dP 1−ǫ6/(20(log log P )x0.62) =
+factN(S)
+P ǫ6/(20(log log P )x0.62) ≤1
+2
+
+factN(S)
+exp (ǫ6x0.37)
+
+.
+Note that when computing the rank, we only multiply by d (and not d2) because the small blocks are all
+multiplied by the same low rank matrix on either the left or right. The number of nonzero entries in each
+row and column of E(S) is at most P 5ǫd = factN (S)
+P 1−5ǫ . Since P ≥(factN(S))1−ǫ, we conclude
+rM(S)
+
+factN(S)
+exp (ǫ6x0.37)
+
+≤(factN(S))6ǫ .
+20
+
+We are now ready to complete the analysis of the non-rigidity of the DFT matrix DFTN .
+Proof of Theorem 4.7. Set the threshold m = x0.365 and k0 = l−m. The sets TS, as S ranges over all subsets
+of [l], form a partition of [N]×[N]. For each S ⊂[l] with |S| ≥k0, we will divide TS into factN(S)×factN(S)
+submatrices using Lemma 4.14 and change entries to reduce the rank of every submatrix according to Lemma
+4.15. We will not touch the entries in sets TS for |S| < k0. Call the resulting matrix M ′. We now estimate
+the rank of M ′ and then the maximum number of entries changed in any row or column.
+We remove all rows and columns corresponding to integers divisible by at least m
+2 of the primes q1, . . . , ql.
+The number of rows and columns removed is at most
+N
+
+
+X
+S⊂[l],|S|= m
+2
+Y
+i∈S
+1
+qi
+
+≤
+N
+
+x
+(log x)C0
+m/2
+ l
+m/2
+
+< N
+ 
+l
+x
+(log x)C0
+!m/2
+≤
+N
+(log x)x0.365 .
+The remaining entries must be subdivided into matrices of the form M(S) for various subsets S ⊂[l]
+with |S| ≥k0. Let q1 < q2 < · · · < ql. The number of such submatrices is at most
+N 2
+((q1 −1) · · · (qk0 −1))2 ≤(qk0+1 · · · ql)2
+
+q1 · · · qk0
+(q1 −1) · · · (qk0 −1)
+2
+≤3(qk0+1 · · · ql)2 ≤3x2m .
+Each one of the submatrices has rank at most
+N
+exp (ǫ6x0.37) ,
+so in total the rank is at most
+N
+3x2m
+exp (ǫ6x0.37) ≤
+N
+exp (ǫ6x0.369) .
+Combining the two parts we easily get
+rank(M ′) ≤
+N
+exp (ǫ6x0.365) .
+Now we bound the number of entries changed. The number of entries changed in each row or column is
+at most
+N
+((q1 −1) · · · (qk0 −1))N 6ǫ ≤(qk0+1 · · · ql)
+
+q1 · · · qk0
+(q1 −1) · · · (qk0 −1)
+
+N 6ǫ ≤3N 6ǫ+1.1m/l ≤N 7ǫ .
+As exp
+ ǫ6x0.365
+≥exp
+ ǫ6(log N)0.36
+for suﬃciently large x, we conclude
+rDFTN
+
+N
+exp (ǫ6(log N)0.36)
+
+≤N 7ǫ .
+5
+Non-rigidity of all circulant matrices
+In the previous section, we showed that there exists an inﬁnite set of DFT matrices that are not Valiant-rigid.
+In this section, we will bootstrap the results from Section 4 to show that in fact, no (suﬃciently large) DFT
+matrix is rigid.
+The ﬁrst ingredient will be a stronger form of Lemma 4.5. Recall that a prime q is deﬁned to be x-good
+if x/(log x)C0 ≤q ≤x and all prime powers dividing q −1 are at most x0.3 and that an integer N is deﬁned
+to be (l, x)-factorable if it can be written as the product of l distinct x-good primes.
+To simplify our formulas we use the following notation.
+21
+
+Notation 5.1. Deﬁne
+gk(x) =
+x
+(log x)C0+k .
+Lemma 5.2. For all suﬃciently large integers K, there exist l, x, N such that the following conditions hold:
+• g100(x) ≤l ≤g10(x),
+• N is (l, x)-factorable,
+• K < N < K(log K)2.
+Proof. Call an N well-factorable if it is (l, x)-factorable for some x and g100(x) ≤l ≤g10(x). Let N0 be the
+largest integer that is well-factorable with N0 ≤K. Assume N0 is (l, x)-factorable.
+We have N0 = q1 · · · ql where q1, . . . , ql are distinct, x-good primes. If l < ⌊g10(x)⌋then by Lemma 4.5,
+we can ﬁnd another x-good prime ql+1. We can then replace N0 with ql+1N0. ql+1N0 > K by the maximality
+of N0 and also ql+1N0 ≤N0x ≤N0(log N0)2 so ql+1N0 satisﬁes the desired conditions.
+We now consider the case where l = ⌊g10(x)⌋. First, if q1, . . . , ql are not the l largest x-good primes then
+we can replace one of them say q1 with q′
+1 > q1. The number N ′ = q′
+1q2 · · · ql is well-factorable and between
+N0 and N0(log x)C0. Using the maximality of N0, we deduce that N ′ must be in the desired range.
+On the other hand if q1, . . . , ql are the l largest x-good primes, we know they are actually all between
+3x/(log x)C0 and x. This is because by Lemma 4.5, there are at least 10x/(log x)C0 distinct x-good primes.
+Let x′ = 2x. The above implies that q1, . . . , ql are x′-good and clearly g100(x′) ≤l ≤g10(x′). Furthermore,
+g10(x′) > g10(x) + 1 so l = ⌊g10(x)⌋< ⌊g10(x′)⌋and we can now repeat the argument from the ﬁrst case.
+We can now complete the proof that circulant matrices are not rigid.
+Theorem 5.3. Let 0 < ǫ < 0.01 be a given parameter. For all suﬃciently large N, if M is an N × N
+circulant (or Toeplitz) matrix, then
+rM
+
+N
+exp (ǫ6(log N)0.35)
+
+≤N 15ǫ .
+Proof. First we analyze circulant matrices of size N0 where N0 is (l, x)-factorable for some g100(x) ≤l ≤
+g10(x). Theorem 4.7 and Lemma 2.21 imply that for M0 an N0 × N0 circulant matrix where N0 satisﬁes the
+previously mentioned conditions,
+rM0
+
+2N0
+exp (ǫ6(log N0)0.36)
+
+≤N 14ǫ
+0
+.
+Now for a circulant matrix M of arbitrary size N × N, note that it is possible to embed an M in the
+upper left corner of a circulant matrix of any size at least 2N. By Lemma 5.2, there exists an N0 that is
+(l, x)-factorable for some g100(x) ≤l ≤g10(x) such that
+N0
+(log N0)2 ≤N ≤N0
+2 .
+We deduce
+rM
+
+2N0
+exp (ǫ6(log N0)0.36)
+
+≤N 14ǫ
+0
+.
+Rewriting the bounds in terms of N we get
+rM
+
+N
+exp (ǫ6(log N)0.35)
+
+≤N 15ǫ .
+Remark. Note that our proof actually shows something slightly stronger, namely that the changes to reduce
+the rank of a circulant matrix are actually ﬁxed linear combinations of the entries. See Deﬁnition 8.1 and
+Claim 8.2 for a more precise statement.
+22
+
+From the above and Claim 2.22, we immediately deduce that DFT matrices are not rigid.
+Theorem 5.4. Let 0 < ǫ < 0.01 be a given parameter. For all suﬃciently large N,
+rDFTN
+
+N
+exp (ǫ6(log N)0.35)
+
+≤N 15ǫ .
+6
+Non-rigidity of G-circulant matrices for abelian groups
+Using the results from the previous section, we can show that DFTG and G-circulant matrices are not
+Valiant-rigid for any inﬁnite class of ﬁnite abelian groups G. Our proof follows the same strategy as the
+proof of Lemma 4.10.
+Theorem 6.1. Let 0 < ǫ < 0.01 be ﬁxed. Let G be an abelian group and f : G →C be a function. If |G| is
+suﬃciently large then
+rDFTG
+
+|G|
+exp (ǫ8(log |G|)0.32)
+
+≤|G|19ǫ .
+Proof. By the Fundamental Theorem of Finite Abelian Groups we can write G = Zn1 × · · · × Zna . By Fact
+2.11, we have DFTG = DFTn1 ⊗· · · ⊗DFTna. Let us write F = DFTG.
+Without loss of generality, n1 ≤n2 ≤· · · ≤na. We will choose k to be a ﬁxed, suﬃciently large positive
+integer. By Theorem 5.4, we can ensure that for N > k
+rDFTN
+
+N
+exp (ǫ6(log N)0.35)
+
+≤N 15ǫ .
+Consider the ranges I1 = [k, k2), I2 = [k2, k4), . . . Ij = [k2j−1, k2j) . . . and so on. Let Sj be a multiset deﬁned
+by Sj = Ij ∩{n1, . . . , na}. Fix a j and let the elements of Sj be x1 ≤· · · ≤xb. By Theorem 5.4, for each
+xi, there are matrices Exi and Axi such that DFTxi = Axi + Exi , Exi has at most x15ǫ
+i
+nonzero entries in
+each row and column, and
+rank(Axi) ≤
+xi
+exp (ǫ6(log xi)0.35) .
+Now we can write
+Mj = DFTx1 ⊗· · · ⊗DFTxb = (Ax1 + Ex1) ⊗· · · ⊗(Axb + Exb) =
+X
+S⊂[b]
+ O
+i∈S
+Axi
+!
+⊗
+ O
+i′ /∈S
+Ex′
+i
+!
+=
+X
+S⊂[b],|S|≥ǫb
+ O
+i∈S
+Axi
+!
+⊗
+ O
+i′ /∈S
+Ex′
+i
+!
++
+X
+S⊂[b],|S|<ǫb
+ O
+i∈S
+Axi
+!
+⊗
+ O
+i′ /∈S
+Ex′
+i
+!
+.
+Let the ﬁrst term above be N1 and the second term be N2. We will bound the rank of N1 and the number
+of nonzero entries in each row and column of N2. Note that by grouping the terms in the sum for N1 we
+can write it in the form
+X
+S⊂[b],|S|=⌈ǫb⌉
+O
+i∈S
+Axi ⊗ES
+where ES is some matrix for each S. This implies that
+rank(N1) ≤
+ b
+⌈ǫb⌉
+
+x1 · · · xb
+(exp (ǫ6(log x1)0.35))⌈ǫb⌉≤
+b⌈ǫb⌉
+( ǫb
+3 )⌈ǫb⌉
+x1 · · · xb
+(exp (ǫ6(log x1)0.35))⌈ǫb⌉
+= x1 · · · xb
+
+3
+ǫ exp (ǫ6(log x1)0.35)
+⌈ǫb⌉
+.
+23
+
+As long as k is suﬃciently large, we have
+rank(N1) ≤x1 · · · xb
+
+3
+ǫ exp (ǫ6(log x1)0.35)
+⌈ǫb⌉
+≤x1 · · · xb
+
+1
+exp (ǫ6(log x1)0.34)
+⌈ǫb⌉
+≤
+x1 · · · xb
+exp (ǫ7(log x1 · · · xb)0.33)
+where in the last step we used the fact that xi ≤x2
+1 for all i. The number of nonzero entries in each row or
+column of N2 is at most
+2bxb · · · xb−⌊ǫb⌋+1(xb−⌊ǫb⌋· · · x1)15ǫ = 2b(x1 · · · xb)15ǫ(xb · · · xb−⌊ǫb⌋+1)1−15ǫ ≤(x1 · · · xb)18ǫ .
+Note in the last step above, we used the fact that xi ≤x2
+1.
+For each integer c between 2 and k, let mc be the number of copies of c in the set {n1, . . . , na}. If
+mc ≥k2(log k)2/ǫ4 then by Theorem 3.1, if we deﬁne Ac = DFTc ⊗· · · ⊗DFTc
+|
+{z
+}
+mc
+then
+rAc
+
+cmc(1−ǫ4/(k2 log k))
+≤cmcǫ .
+Let L = ⌈2 log log |G|⌉and ensure that |G| is suﬃciently large so that L > k. Let T be the set of integers c
+between 2 and k such that cmc ≥|G|ǫ/(2L) (note that as long as |G| is suﬃciently large, all elements of T
+must satisfy mc ≥k2(log k)2/ǫ4). Let R be the set of indices j for which Q
+x∈Sj x ≥|G|ǫ/(2L). Since Sj is
+clearly empty for j ≥L, the matrix F can be written as
+F =
+
+O
+2≤c<k
+
+DFTc ⊗· · · ⊗DFTc
+|
+{z
+}
+mc
+
+
+
+⊗
+
+O
+1≤j≤L
+Mj
+
+.
+Deﬁne
+B =
+
+O
+c/∈T
+
+DFTc ⊗· · · ⊗DFTc
+|
+{z
+}
+mc
+
+
+
+⊗
+
+O
+j /∈R
+Mj
+
+.
+Note that the size of B is at most
+
+|G|ǫ/(2L)k+L
+≤|G|ǫ .
+Also F = B ⊗D where
+D =
+
+O
+c∈T
+
+DFTc ⊗· · · ⊗DFTc
+|
+{z
+}
+mc
+
+
+
+⊗
+
+O
+j∈R
+Mj
+
+.
+For any rank r, we have rM(|B|r) ≤|B|rD(r). Applying Lemma 4.9 iteratively, we get
+rD
+
+|G|
+|B|
+
+X
+c∈T
+1
+cmcǫ4/(k2 log k) +
+X
+j∈R
+1
+exp
+
+ǫ7(log Q
+x∈Sj x)0.33
+
+
+
+
+≤
+|G|
+|B|
+18ǫ
+.
+Note that
+
+X
+c∈T
+1
+cmcǫ4/(k2 log k) +
+X
+j∈R
+1
+exp
+
+ǫ7(log Q
+x∈Sj x)0.33
+
+
+≤
+k
+|G|ǫ5/(2Lk2 log k) +
+L
+exp (ǫ8(log |G|/2L)0.33)
+≤
+1
+exp (ǫ8(log |G|)0.32) .
+Overall, we conclude
+rF
+
+|G|
+exp (ǫ8(log |G|)0.32)
+
+≤|B|
+|G|
+|B|
+18ǫ
+≤|G|19ǫ .
+24
+
+Theorem 6.2. Let 0 < ǫ < 0.01 be ﬁxed. Let G be an abelian group and f : G →C be a function. Let
+M = MG(f) be a G-circulant matrix. If |G| is suﬃciently large then
+rM
+
+2|G|
+exp (ǫ8(log |G|)0.32)
+
+≤|G|38ǫ .
+Proof. Note DFTG diagonalizes M.
+Thus, combining Theorem 6.1 with Lemma 2.21 gives the desired
+conclusion.
+The rigidity results we proved hold over C. By examining the proofs more carefully, we can actually show
+that when G is an abelian group, the same results hold for G-circulant matrices over an abelian extension
+of Q of degree ˜O(N 3).
+Theorem 6.3. Let G be an abelian group of order N. Then there exists m = ˜O(N 3), depending only on G,
+such that G-circulant matrices with entries in Q satisfy
+rM
+
+2|G|
+exp (ǫ8(log |G|)0.32)
+
+≤|G|38ǫ
+over the mth cyclotomic ﬁeld. The same bound holds for the matrix DFTG.
+Proof. First note that it is immediate from our proof that the GWH matrix Hd,n is not rigid over Q[ω]
+where ω is a dth primitive root of unity. Now for well-factorable integers N = p1p2 · · · pk, the additional
+roots of unity that we need to adjoin for non-rigidity of DFTN are all roots of unity with order dividing
+(p1 −1)(p2 −1) · · · (pk −1). Thus, DFTN is not rigid over an extension Q[ω][α] where α is a root of unity
+of order at most N. Finally for other values of N, we ﬁnd a well-factorable integer N ′ = ˜O(N) and embed
+DFTN into an N ′ × N ′ circulant matrix. It is now immediate from Lemma 2.21 that DFTN is not rigid over
+a cyclotomic ﬁeld of order ˜O(N 3). The proof in Theorem 6.2 for DFTG and G-circulant matrices generalizes
+directly.
+7
+Finite ﬁeld case
+In this section, we sketch how to modify the proofs in the previous sections to deal with matrices over a
+ﬁnite ﬁeld. The main diﬃculty that arises when attempting to extend the above methods to ﬁnite ﬁelds
+is that the entries of the corresponding DFT matrix might not exist in the ﬁeld. Furthermore, for a ﬁnite
+ﬁeld Fq and integer k with gcd(k, q) > 1, there are no primitive kth roots of unity in any extension of Fq.
+Because this section involves a signiﬁcant amount of abstract algebra, we begin by giving a brief overview
+of the algebraic tools that we will use.
+7.1
+Preliminaries about Galois theory and ﬁnite ﬁelds
+Our standard reference for ﬁeld extensions, Galois theory, and ﬁnite ﬁelds is Chapters V and VI of Lang’s
+Algebra [13]. The monograph by Lidl and Niederreiter [14] is entirely dedicated to ﬁnite ﬁelds.
+Deﬁnition 7.1. A ﬁeld extension K/F means that K is a ﬁeld and F is a subﬁeld.
+The degree of the
+extension is the dimension of K as a vector space over F. Given a ﬁeld extension K/F, we say that α ∈K
+is algebraic over F if α is a root of some nonzero polynomial P with coeﬃcients in F. We say that K/F is
+an algebraic extension if every element of K is algebraic over F. A ﬁnite extension is an extension of ﬁnite
+degree.
+Fact 7.2. Every ﬁnite extension is algebraic.
+Deﬁnition 7.3. Given a ﬁeld extension K/F and α ∈K that is algebraic over F, we say that the polynomial
+P over F is the minimal polynomial of α if P is monic and has minimal degree among all nonzero polynomials
+over F that have α as a root. The degree of α over F is the degree of its minimal polynomial.
+25
+
+It is not diﬃcult to see that P exists, is unique, and must be irreducible over F.
+Fact 7.4. Given a ﬁeld extension K/F, let α ∈K be algebraic over F. The set F[α], deﬁned as the set of all
+polynomials of α with coeﬃcients in F, is a ﬁeld. The degree of the extension F[α]/F is the degree of α over
+F.
+F[α1, α2] denotes F[α1][α2].
+Deﬁnition 7.5. Let K/F be a ﬁeld extension and let α ∈K be algebraic over F. Let P be the minimal
+polynomial of α. The conjugates of α are the roots of P (including α itself) in an extension of K over which
+P decomposes into linear factors.
+Deﬁnition 7.6 (Galois extensions). An algebraic ﬁeld extension K/F is normal if for every irreducible
+polynomial P over F, if P has a root in K then P splits into linear factors over K. The extension K/F is
+Galois if it is normal and for all α ∈K, all roots of the minimal polynomial of α over F are distinct.
+Fact 7.7 ( [13, Ch. V, Thm. 5.5]). If K is a ﬁnite ﬁeld then every extension K/F is Galois.
+Deﬁnition 7.8 (Galois group). For a Galois extension K/F we write Gal(K/F) to denote the set of those
+automorphisms of K that ﬁx F elementwise.
+We begin by stating some basic facts.
+Fact 7.9. Let K/F be a ﬁnite Galois extension of degree g and let α ∈K have degree m. Let G = Gal(K/F).
+Then the following hold.
+(i) |G| = g.
+(ii)
+m | g.
+(iii) The conjugates of α ∈K are the elements π(α) for all π ∈Gal(K/F). The list (π(α) | π ∈G) includes
+each conjugate of α exactly g/m times. In particular, if K = F[α] (i.e., m = g) then the degree of this
+extension is the number of conjugates of α.
+(iv) F is precisely the set of common ﬁxed points of Gal(K/F).
+The following consequence of item (iv) is immediate.
+Fact 7.10. Let K/F be a Galois extension. Let α ∈K and let α1, . . . , αm be the conjugates of α with α1 = α.
+Then Q(α1, . . . , αm) ∈F for any symmetric polynomial Q.
+Fact 7.11 ( [13, Ch. V, Thm. 5.4]). Let K be a ﬁnite ﬁeld and F a subﬁeld. If F = Fq then Gal(K/F) is a
+cyclic group, generated by the Frobenius automorphism x 7→xq.
+We have the following consequence.
+Fact 7.12. Let K be a ﬁnite ﬁeld and F = Fq a subﬁeld. Let α ∈K. Then the conjugates of α over F are
+precisely the elements of the form αqj for nonnegative integers j. In particular, if K = Fqm = F[α] then m
+is the degree of α over F and the conjugates of α are exactly {αq0, αq1, . . . , αqm−1}. Moreover, if n is the
+order of α in the multiplicative group of K then m = ordq(n), the order of q modulo n.
+Now we introduce the concept of primitive roots of unity over ﬁnite ﬁelds and prove some of their basic
+properties.
+Fact 7.13 ( [13, Ch. V, Thm. 5.3]). The multiplicative group of a ﬁnite ﬁeld is cyclic. (In fact, the ﬁnite
+subgroups of the multiplicative group of any ﬁeld are cyclic.)
+Deﬁnition 7.14. Let F be a ﬁeld. We say that α ∈F is an nth root of unity if αn = 1. We say that α ∈F
+is a primitive nth root of unity if α ̸= 0 and the order of α in F× is n.
+26
+
+Fact 7.15 ( [14, Thm. 2.47(ii)]). A primitive nth root of unity exists in the ﬁnite ﬁeld of order q if and only
+if n | q −1.
+Fact 7.16. Let F be a ﬁnite ﬁeld of order q and let n | q −1. Then the number of nth roots of unity is
+precisely n, they are the powers of any primitive nth root of unity, and their sum is 0 if n ≥2 and 1 if n = 1.
+Proof. The nth roots of unity are precisely the roots of the polynomial xn −1. They form a multiplicative
+group which is therefore cyclic. The primitive nth roots of unity in F are precisely the generators of this
+group. The sum of the roots of xn −1 is the negative of the coeﬃcient of xn−1 in xn −1.
+Fact 7.17. Let Fq be the ﬁnite ﬁeld of order q and let n be an integer with gcd(q, n) = 1. Let ω be a primitive
+nth root of unity in some extension ﬁeld of Fq. Then the degree of the minimal polynomial of ω over Fq is
+ordq(n), the order of q modulo n. The conjugates of ω are
+ω, ωq, . . . , ωqordq(n)−1 .
+Proof. Immediate from Fact 7.12.
+7.2
+Modiﬁcations to the main proofs
+In this section, we sketch how to modify the main proofs to work over ﬁnite ﬁelds. We work over a ﬁnite
+ﬁeld Fq where q is a ﬁxed constant (when we say parameters are chosen to be suﬃciently large, they may
+be chosen in terms of q). We will ﬁrst deﬁne the DFT matrices over ﬁnite ﬁelds.
+Deﬁnition 7.18. Let Fq be a ﬁnite ﬁeld and N be an integer with gcd(N, q) = 1. Pick a canonical primitive
+N th root of unity ω in some extension of Fq. The (x, y) entry of the N×N matrix DFTN,Fq (0 ≤x, y ≤N−1)
+is ωxy. We will omit the second subscript Fq and just write DFTN when the base ﬁeld is clear from context.
+Remark. The matrix DFTN,Fq is well-deﬁned over any extension of Fq that contains ω. It can easily be
+veriﬁed that the properties proved in Section 2 (namely that DFTN diagonalizes circulant matrices) also hold
+in the ﬁnite ﬁeld setting.
+The ﬁrst lemma in this section allows us to lift to a ﬁeld extension and then argue that if a matrix is
+highly non-rigid over some low-degree extension then it also cannot be rigid over the base ﬁeld.
+Lemma 7.19. Consider a ﬁnite ﬁeld Fq and a ﬁnite extension Fq[γ] where γ ̸= 0. If the degree of γ over
+Fq is g then for any matrix M ∈Fn×n
+q
+and any positive integer r,
+rFq
+M(gr) ≤rFq[γ]
+M
+(r) .
+Proof. Let the conjugates of γ be γ1, . . . , γg where γ1 = γ. Let k be a positive integer such that γk
+1 +· · ·+γk
+g ̸=
+0. Such 0 ≤k ≤g−1 exists because the columns of the Vandermonde matrix generated by the γi are linearly
+independent. Let s = rFq[γ]
+M
+(r). There must be a matrix E ∈Fq[γ]n×n with at most s nonzero entries in each
+row and column such that rankFq[γ](M −E) ≤r. Now consider the g matrices E1 = E, E2, . . . , Eg where Ei
+is obtained by taking E and replacing γ with its ith conjugate, γi. While naturally, we would like to consider
+the matrix (E1 + · · · + Eg)/g and write
+M −E1 + · · · + Eg
+g
+= M −E1
+g
++ · · · + M −Eg
+g
+,
+the above expression is only valid when gcd(g, q) = 1 so we will need a slight modiﬁcation. Deﬁne the matrix
+E′ as follows.
+E′ =
+1
+γk
+1 + · · · + γkg
+·
+ γk
+1 E1 + · · · + γk
+g Eg
+
+.
+27
+
+Note that γk
+1 + · · · + γk
+g ∈Fq and also γk
+1E1 + · · · + γk
+g Eg ∈Fn×n
+q
+since the entries are symmetric
+polynomials in (γ1, . . . , γg). Thus E′ ∈Fn×n
+q
+and E′ clearly has at most s nonzero entries in each row and
+column. Next we observe that
+M −E′ =
+1
+γk
+1 + · · · + γkg
+·
+ γk
+1 (M −E1) + · · · + γk
+g (M −Eg)
+
+.
+Note that rankFq[γi](M −Ei) ≤r for all i. This is because the determinant of every r × r submatrix of
+M −E can be written as a formal polynomial in γ with coeﬃcients in Fq and since γ is a root of each of
+these polynomials, γi must be as well, implying that the determinant of each of the r × r submatrices of
+M −Ei is 0. Thus, we conclude that rankFq(M −E′) ≤gr. Writing M = (M −E′) + E′, we immediately
+get the desired conclusion.
+Following the proof of Theorem 3.1, we can prove an analogue over ﬁnite ﬁelds. All we needed in Theorem
+3.1 was that we were working over a ﬁeld that contained the roots of unity in the deﬁnition of the GWH
+matrix. Over ﬁnite ﬁelds, it suﬃces to work over an extension that contains the necessary roots of unity.
+Theorem 7.20. Let Fq be a ﬁnite ﬁeld and N = dn for positive integers d, n, q with gcd(d, q) = 1. Let ω be
+a primitive dth root of unity in some extension of Fq. Let 0 < ǫ < 0.01 and assume n ≥1/ψ where
+ψ =
+ǫ2
+400 log2(1/ǫ)d log d .
+Let Hd,n = DFTd ⊗· · · ⊗DFTd
+|
+{z
+}
+n
+. Then
+rFq[ω]
+Hd,n
+ N 1−ψ
+≤N ǫ .
+With the above, we can now prove a ﬁnite ﬁeld version of Lemma 4.10. The proof is the same as the
+proof of Lemma 4.10, using Theorem 7.20 in place of Theorem 3.1. The only necessary change is that we
+need to work over an extension of Fq that contains all of the necessary roots of unity.
+Lemma 7.21. Let 0 < ǫ < 0.01 be some chosen parameter, Fq be a ﬁxed ﬁnite ﬁeld, and D be some
+suﬃciently large constant (possibly depending on ǫ and q).
+Consider positive integers t1 ≤t2 · · · ≤tn
+with gcd(ti, q) = 1 for all i.
+Also assume ai ≥max
+
+t2
+i (log ti)2
+ǫ10
+, D
+
+for all i.
+Let P = ta1
+1 · · · tan
+n
+and
+L = ⌈2 log log P⌉. Consider the ﬁeld extension Fq[ω1, . . . , ωn] where ωi is a primitive tith root of unity.6 Let
+DFTti be the ti × ti DFT matrix with entries in the ﬁeld extension. Let
+A = (DFTt1 ⊗· · · ⊗DFTt1
+|
+{z
+}
+a1
+) ⊗· · · ⊗(DFTtn ⊗· · · ⊗DFTtn
+|
+{z
+}
+an
+) .
+Then we have
+rFq[ω1,...,ωn]
+A
+
+P 1−ǫ6/(10L t2
+n log tn)
+≤P 5ǫ .
+We also need a slight modiﬁcation in the proof of Lemma 4.15. We will use the following deﬁnitions from
+Section 4.
+• x is a suﬃciently large integer.
+• l is an integer such that
+g100(x) ≤l ≤g10(x)
+where gk(x) is deﬁned as in Notation 5.1.
+• N is (l, x)-factorable.
+6The ωi need not be distinct. We only need Fq[ω1, . . . , ωn] to be an extension that contains all of ω1, . . . , ωn.
+28
+
+• multN(S), factN(S) are deﬁned as in Deﬁnition 4.11 and the matrix M(S) is deﬁned as in Deﬁnition
+4.13.
+Remark. Note that since x is suﬃciently large and N is (l, x)-factorable, gcd(N, q) = 1.
+This will be
+important later on.
+Remark. Note that if γ is a primitive N th root of unity, the matrix M(S) is deﬁned over the extension
+Fq[γ] for all subsets S.
+Lemma 7.22. Let Fq be a ﬁxed ﬁnite ﬁeld. Let x be suﬃciently large and N = q1q2 · · · ql be an (l, x)-
+factorable number with gcd(N, q) = 1 and g100(x) ≤l ≤g10(x). Let t1, . . . , ta be the set of prime powers at
+most x0.3 that are relatively prime to q. Let ω1, . . . , ωa be primitive t1th, . . . , tath roots of unity and let γ be
+a primitive N th root of unity. For a subset S ⊂[l] with |S| = k and M(S) (as deﬁned in Deﬁnition 4.13) a
+factN(S) × factN(S) matrix, we have
+rFq[γ,ω1,...,ωa]
+M(S)
+
+factN(S)
+exp (ǫ6x0.37)
+
+≤(factN(S))6ǫ
+as long as k ≥
+x
+(log x)C0+200 .
+Proof Sketch. Without loss of generality S = {1, 2, . . ., k}. Recall that in the proof of Lemma 4.15, we
+argued that the matrix M(S) is Zq1−1 × · · · × Zqk−1 circulant. Then, using the prime factorizations of each
+of q1 −1, . . . , qk −1, we wrote Zq1−1 × · · · × Zqk−1 as a direct product of cyclic groups of prime power order.
+Since each qi −1 must factor into prime powers that are at most x0.3, we argued that some of these cyclic
+groups must appear many times in the direct product and then we could apply Lemma 4.10. Over ﬁnite
+ﬁelds, the only necessary change in the proof of Lemma 4.15 is due to the fact that for an integer b with
+gcd(b, q) > 1, primitive bth roots of unity do not exist over an extension of Fq. Thus, in the direct product
+of cyclic groups of prime power order, we cannot use those factors whose order is not relatively prime to q
+(because we cannot diagonalize Zb-circulant matrices when gcd(b, q) > 1). To deal with this, we will use
+a more precise bound than (2) where prime powers not relatively prime to q are also excluded from the
+product on the left hand side.
+Consider the factorizations of q1 −1, . . . , qk −1 into prime powers.
+For each prime power pei
+i
+with
+pei
+i ≤x0.3, let c(pei
+i ) be the number of indices j for which pei
+i appears (exactly) in the factorization of qj −1.
+Also let p be the characteristic of the ﬁnite ﬁeld Fq that we are working over (so q is a power of p). Note
+that
+(q1 −1) · · · (qk −1) =
+Y
+t
+tc(t) = pc(p)p2c(p2) · · · pfc(pf)
+Y
+gcd(t,p)=1
+tc(t) ,
+where t ranges over all prime powers at most x0.3 and pf is the largest power of p that is at most x0.3. For
+a power of p, say pi, let d(pi) be the number of indices j such that qj −1 is divisible (not necessarily exactly
+divisible) by pi. Let L = ⌊(1000 + C0) logp log x⌋. Then we have
+pc(p)p2c(p2) · · · pfc(pf) = pd(p)+d(p2)+···+d(pf) ≤p
+PL
+i=1 d(pi)+Pf
+i=L+1 d(pi) ≤pLk+fx/(log x)1000+C0
+≤(log x)(1000+C0)kxx/(log x)1000+C0 .
+Next, consider all prime powers pei
+i
+for which c(pei
+i ) < x0.62. These satisfy
+Y
+t,c(t)≤x0.62
+tc(t) ≤
+
+(x0.3)x0.62x0.3
+≤xx0.92 .
+Now without loss of generality, say {t1, . . . , tn} is the subset of {t1, . . . , ta} (n ≤a) consisting of the set of
+prime powers for which gcd(ti, p) = 1 and c(ti) ≥x0.62. Let P = tc(t1)
+1
+· · · tc(tn)
+n
+. From the above we know
+that as long as x is suﬃciently large
+P ≥
+factN(S)
+xx0.92(log x)(1000+C0)kxg1000(x) ≥(factN(S))(1−ǫ) ·
+
+x
+(log x)C0+1
+ǫk
+xx0.92(log x)(1000+C0)kxg1000(x) ≥(factN(S))(1−ǫ) .
+29
+
+Recall g1000(x) = x/(log x)1000+C0 is as deﬁned in Notation 5.1. The remainder of the proof can be completed
+in the same way as Lemma 4.15 using Lemma 7.21 in place of Lemma 4.10.
+Using the above we can prove the following analogue of Theorem 4.7.
+Theorem 7.23. Let Fq be a ﬁxed ﬁnite ﬁeld and 0 < ǫ < 0.01 be some constant. Let x be suﬃciently large
+and N = q1q2 · · · ql be an (l, x)-factorable number with gcd(N, q) = 1 and g100(x) ≤l ≤g10(x). Let t1, . . . , ta
+be the set of prime powers at most x0.3 that are relatively prime to q. Let ω1, . . . , ωa be primitive t1th, . . . , tath
+roots of unity and let γ be a primitive N th root of unity. Then
+rFq[γ,ω1,...,ωn]
+DFTN
+
+N
+exp (ǫ6(log N)0.36)
+
+≤N 7ǫ .
+Proof. As in the proof of Theorem 4.7, we can subdivide the matrix DFTN into submatrices of the form
+M(S) for various subsets S ⊂[l] using Lemma 4.14 (it is easily veriﬁed that Lemma 4.14 also holds over
+ﬁnite ﬁelds). We can remove all of the rows and columns corresponding to integers divisible by too many of
+the primes q1, . . . , ql because the contribution of these rows and columns is low-rank. The remaining entries
+can be subdivided into matrices of the form M(S) where |S| is suﬃciently large so we can then apply Lemma
+7.22 to change a small number of entries in each row and column to reduce the rank signiﬁcantly. The precise
+computations are exactly the same as in Theorem 4.7.
+We will now combine Theorem 7.23 with Lemma 7.19 to get our main theorem for circulant matrices
+over ﬁnite ﬁelds.
+Theorem 7.24. Let 0 < ǫ < 0.01 be a given parameter and Fq be a ﬁxed ﬁnite ﬁeld. For all suﬃciently
+large N, if M is an N × N circulant or Toeplitz matrix then
+rFq
+M
+
+N
+exp (ǫ6(log N)0.35)
+
+≤N 15ǫ .
+Proof. First we analyze circulant matrices of size N0 where N0 is (l, x)-factorable for some
+g100(x) ≤l ≤g10(x) .
+Note that as long as x is suﬃciently large, N0 must be relatively prime to q. Since DFT matrices diagonalize
+circulant matrices (even over ﬁnite ﬁelds), Theorem 7.23 and Lemma 2.21 imply that for M0, an N0 × N0
+circulant matrix where N0 satisﬁes the previously mentioned conditions,
+rFq[γ,ω1,...,ωa]
+M0
+
+2N0
+exp (ǫ6(log N0)0.36)
+
+≤N 14ǫ
+0
+where γ is a primitive N th root of unity and ω1, . . . , ωa are primitive t1th, . . . , tath roots of unity for t1, . . . , ta
+being the set of prime powers at most x0.3 that are relatively prime to q. Now we analyze the degree of
+the extension Fq[γ, ω1, . . . , ωa]. Note Fq[γ, ω1, . . . , ωa] ⊂Fq[η] where η is a primitive root of unity of order
+C = N0 lcm(t1, t2, . . . ta). By Fact 7.17, the degree of the extension Fq[η] is the order of q modulo C. Since
+N0 factors into a product of distinct x-good primes, by Fermat’s little theorem, the order of q modulo N0
+divides
+ x0.3
+!. Also, all prime powers dividing lcm(t1, t2, . . . , ta) are at most x0.3. Thus, the order of q
+modulo C divides
+ x0.3
+!. Overall, the order of q mod C is at most
+ x0.3
+! < x0.3x0.3 ≤exp
+ (log N0)0.31
+.
+Thus the degree of the extension Fq[γ, ω1, . . . , ωa] is at most exp
+ (log N0)0.31
+. By Lemma 7.19
+rFq
+M0
+
+N0
+exp (ǫ6(log N0)0.359)
+
+≤N 14ǫ
+0
+.
+30
+
+To complete the proof, we can simply repeat the arguments in the proof of Theorem 5.3. For a circulant
+matrix M of arbitrary size N × N, note that it is possible to embed an M in the upper left corner of a
+circulant matrix of any size at least 2N. By Lemma 5.2, there exists an N0 that is (l, x)-factorable for some
+g100(x) ≤l ≤g10(x) such that
+N0
+(log N0)2 ≤N ≤N0
+2 .
+We deduce
+rFq
+M
+
+N0
+exp (ǫ6(log N0)0.359)
+
+≤N 14ǫ
+0
+.
+Rewriting the bounds in terms of N we get
+rFq
+M
+
+N
+exp (ǫ6(log N)0.35)
+
+≤N 15ǫ .
+8
+G-circulant matrices over ﬁnite ﬁelds
+We will now generalize Theorem 6.2 to matrices over a ﬁnite ﬁeld Fq except we will require the additional
+condition that gcd(|G|, q) = 1. Write the underlying abelian group G as a direct product of cyclic groups
+Zn1 × · · · × Zna. While for matrices with entries in C, it suﬃced to work with the Kronecker product of the
+DFT matrices DFTn1 ⊗· · · ⊗DFTna, we require slightly diﬀerent techniques for rigidity over a ﬁxed ﬁnite
+ﬁeld as an extension containing all of the necessary roots of unity could have too high degree. Instead of
+working through DFT matrices, we will work directly with the G-circulant matrices themselves.
+While for suﬃciently large cyclic groups, we did not require the condition that gcd(|G|, q) = 1 (see
+Theorem 7.24), we require the condition for general abelian groups because we need to use Theorem 7.20 to
+deal with the case when G contains the direct product of many copies of a small cyclic group. In particular,
+our techniques do not handle a group such as Zp2 × · · · × Zp2 where p is equal to the characteristic of the
+ﬁeld Fq. It is an interesting open question to see if the condition that gcd(|G|, q) = 1 can be eliminated. The
+work in [7] deals with the case where q = pa for a prime p and G is a direct product of many cyclic groups of
+order p but not the case when G is a direct product of many cyclic groups of order p2 (or some other power
+of p).
+The ﬁrst important observation is that Theorem 5.3 can be slightly strengthened so that to reduce
+the rank of any circulant matrices, the locations to be changed are ﬁxed and the changes are ﬁxed linear
+combinations of the entries of the circulant matrix. More precisely, we make the following deﬁnition.
+Deﬁnition 8.1. Given a group G of order |G| = n, we say G is (r, s)-reducible over Fq if the following
+condition holds. There exist
+• a set S ⊂[n] × [n] of positions where S contains at most s positions in each row and column,
+• matrices A, B ∈Fn×n
+q
+where rank(A), rank(B) ≤r,
+• matrices E1, . . . , En ∈Fn×n
+q
+with all nonzero entries in S, and
+• matrices Y1, . . . , Yn, Z1, . . . , Zn ∈Fn×n
+q
+such that for any G-circulant matrix M with top row (x1, . . . , xn), we have
+M = A(x1Y1 + · · · + xnYn) + (x1Z1 + · · · + xnZn)B + (x1E1 + · · · + xnEn) .
+In such a decomposition, the matrices A, B will be called (r, s)-reduction matrices and the matrices
+Y1, . . . , Yn, Z1, . . . , Zn, E1, . . . , En will be called (r, s)-reduction helpers. We write YM = x1Y1 + · · · + xnYn
+and similarly for ZM and EM.
+31
+
+Following the proof of Theorem 5.3, we can show that ZN is
+
+N
+exp (ǫ6(log N)0.35) , N 15ǫ
+
+reducible over C. We now prove an analogue of this result for ﬁnite ﬁelds.
+Claim 8.2. For ﬁxed 0 < ǫ < 0.01 and all suﬃciently large N, the group ZN is
+
+N
+exp (ǫ6(log N)0.35), N 15ǫ
+
+reducible over Fq.
+Proof. First consider an integer N0 that is (l, x)-factorable for some g100(x) ≤l ≤g10(x). As long as x
+is suﬃciently large, gcd(N0, q) = 1. Let M0 be a N0 × N0 circulant matrix (i.e., a G-circulant matrix for
+G = ZN0) over Fq and let the entries in its top row be x1, . . . , xN0. Let γ be a primitive N0th root of unity
+and t1, . . . tn be the set of prime powers at most x0.3 that are relatively prime to q. Let ω1, . . . , ωn be roots
+of unity of order t1, . . . , tn respectively. By Theorem 7.23, there exists a matrix E over Fq[γ, ω1, . . . , ωn] with
+at most N 7ǫ
+0
+nonzero entries in each row and column such that
+rank(DFTN0 −E) ≤
+N0
+exp (ǫ6(log N0)0.36) .
+Now write
+M0 = DFT∗
+N0 ·D · DFTN0 = (DFTN0 −E)∗D · DFTN0 +E∗D(DFTN0 −E) + E∗DE
+where D is a diagonal matrix whose entries are linear combinations of x1, . . . , xN0. Note that all of the
+above matrices have entries contained in Fq[γ, ω1, . . . , ωn] ⊆Fq[η] where η is a primitive root of unity of
+order C = N0 lcm(t1, . . . , tn). As argued before in the proof of Theorem 7.24, the degree of the extension
+is at most exp
+ (log N0)0.31
+. Let the conjugates of η be η1 = η, η2, . . . , ηm. Let DFT1
+N0, . . . , DFTm
+N0 be
+obtained by taking DFTN0 and replacing η with its conjugates. Deﬁne D1, . . . , Dm, E1, . . . , Em similarly.
+As in the proof of Lemma 7.19, there exists an integer k such that ηk
+1 + · · · + ηk
+m ̸= 0. We now have
+M0 =
+1
+ηk
+1 + · · · + ηkm
+ m
+X
+i=1
+ηk
+i (DFTi
+N0 −Ei)∗Di · DFTi
+N0 +
+m
+X
+i=1
+ηk
+i Ei∗Di(DFTi
+N0 −Ei) +
+m
+X
+i=1
+ηk
+i Ei∗DiEi
+!
+.
+Note that 1/(ηk
+1 +· · ·+ηk
+m) ∈Fq and all three of the sums are matrices whose entries are linear combinations
+of x1, . . . , xN0 with coeﬃcients in Fq. The last term satisﬁes the desired sparsity constraint as it has at most
+N 14ǫ
+0
+nonzero entries in each row and column and the locations of these entries are independent of M0.
+It remains to argue that the ﬁrst two terms satisfy the desired rank constraint. Note that the span of
+the columns of (DFT1
+N0 −E1), . . . , (DFTm
+N0 −Em) has dimension at most
+mN0
+exp (ǫ6(log N0)0.36) ≤
+N0
+exp (ǫ6(log N0)0.359)
+over Fq[η]N0. Therefore, the dimension of the intersection of this subspace with FN0
+q , say V , has dimension
+at most
+N0
+exp (ǫ6(log N0)0.359) .
+In particular we can write
+m
+X
+i=1
+ηk
+i (DFTi
+N0 −Ei)∗Di · DFTi
+N0 = x1C1 + · · · + xN0CN0
+32
+
+for some ﬁxed matrices C1, . . . , CN0 with entries in Fq. Also all columns of C1, . . . , CN0 must be in V so
+each can be written as AYi where A is a ﬁxed matrix with rank at most
+mN0
+exp (ǫ6(log N0)0.36) .
+Thus there exists ﬁxed matrices Y1, . . . , YN0 ∈Fn×n
+q
+and a matrix A satisfying the desired rank constraint
+such that
+m
+X
+i=1
+ηk
+i (DFTi
+N0 −Ei)∗Di · DFTi
+N0 = A(x1Y1 + · · · + xN0YN0) .
+A similar argument shows that the second term can also be written in the desired form.
+Now to extend to arbitrary N (not necessarily (l, x)-factorable), simply note that any circulant matrix of
+size N can be embedded into a circulant matrix of any given size at least 2N where each entry of the larger
+matrix is equal to some entry of the original matrix. We can then apply Lemma 5.2 and complete the proof
+in the same way as Theorem 5.3.
+Claim 8.2 allows us to deal with large cyclic groups. We will also need a way of dealing with a direct
+product of many copies of a small cyclic group.
+Claim 8.3. Let Fq be a ﬁnite ﬁeld and N = dn for positive integers d, n, q with gcd(d, q) = 1. Let 0 < ǫ < 0.01
+and assume n ≥2/ψ where
+ψ =
+ǫ2
+400 log2(1/ǫ)d log d .
+Let G = Zd ⊗· · · ⊗Zd
+|
+{z
+}
+n
+. Then G is
+ N 1−ψ/2, N 2ǫ
+reducible over Fq.
+Proof. Let ω be a primitive dth root of unity in some extension of Fq. We use Theorem 7.20 to ﬁnd a sparse
+matrix E with entries in Fq[ω] such that Hd,n −E has low rank where
+Hd,n = DFTd ⊗· · · ⊗DFTd
+|
+{z
+}
+n
+.
+We can then repeat the same argument as in the proof of Claim 8.2, using the fact that Hd,n diagonalizes
+any G-circulant matrix.
+Now we introduce the main technical result of this section that allows us to deal with direct products of
+diﬀerent groups without going through the corresponding DFT matrices.
+Claim 8.4. Consider a list of abelian groups, G1, . . . , Ga, such that |Gi| = ni. Assume for each 1 ≤i ≤a ,
+Gi is (ri, si)-reducible over Fq. Let G = G1 × · · · × Ga and |G| = n = n1n2 · · · na. Then the group G is
+(r, s)-reducible over Fq where
+r =
+X
+S⊂[a],|S|=l
+2l Y
+i∈S
+√rini
+Y
+i′ /∈S
+ni′ ,
+s =
+X
+S⊂[a],|S|<l
+2|S| Y
+i∈S
+ni
+Y
+i′ /∈S
+si′ .
+Proof. Let M be a G-circulant matrix. For each 1 ≤i ≤a, let Ai, Bi be the (ri, si)-reduction matrices for
+the group Gi. Note that the reducibility assumption means that any Gi-circulant matrix can be written
+as a sum of three matrices where the ﬁrst contains a ﬁxed high dimensional subspace in its left nullspace,
+the second contains a ﬁxed high dimensional subspace in its right nullspace, and the third is sparse. The
+ﬁrst step in our proof will involve writing M as a sum of 3a matrices. Roughly, each of these 3a matrices
+33
+
+corresponds to choosing one of the three possible components (large left nullspace, large right nullspace, or
+sparse) for each of the groups Gi.
+More formally, for each i ∈[a], consider the group Gi. Let its (ri, si)-reduction helpers be {Ygi}, {Zgi},
+{Egi} for gi ∈Gi. Let Y (gi) = AiYgi, Z(gi) = ZgiBi and E(gi) = Egi. By deﬁnition, for a G-circulant
+matrix MGi with top row given by {xg} for g ∈Gi,
+MGi =
+X
+gi∈G
+(Y (gi) + Z(gi) + E(gi))xgi .
+Thus, for ﬁxed gi, hi, ki ∈Gi, the entry of Y (gi)+Z(gi)+E(gi) indexed by (hi, ki) is equal to 1 if hi+ki = gi
+(in the group Gi) and 0 otherwise.
+We index the rows and columns of M with ordered tuples (h1, . . . , ha) and (k1, . . . , ka) respectively (where
+hi, ki ∈Gi). Let the entries in the top row of M be xg1,...,ga where (g1, . . . , ga) ranges over G1 × · · · × Ga.
+Now for each ordered tuple I = (i1, . . . , ia) ∈{1, 2, 3}a, we will construct a |G| × |G| matrix MI.
+Let
+S1(I), S2(I), S3(I) ⊂[a] denote the subsets of locations where the entry of I is 1, 2 or 3 respectively. We
+deﬁne
+MI =
+X
+(g1,...,ga)
+xg1,...,ga
+
+O
+i∈S1(I)
+Y (gi)
+
+⊗
+
+O
+i∈S2(I)
+Z(gi)
+
+⊗
+
+O
+i∈S3(I)
+E(gi)
+
+
+where the sum is over all (g1, . . . , ga) ∈G1 × · · · × Ga. The ﬁrst important observation is that
+M =
+X
+I∈{1,2,3}a
+MI .
+(3)
+To see this, it suﬃces to note that the coeﬃcients of xg1,...,ga on the right hand side for ﬁxed g1, . . . , ga are
+given by the matrix
+X
+I∈{1,2,3}a
+
+O
+i∈S1(I)
+Y (gi)
+
+⊗
+
+O
+i∈S2(I)
+Z(gi)
+
+⊗
+
+O
+i∈S3(I)
+E(gi)
+
+=
+O
+i∈[a]
+(Y (gi) + Z(gi) + E(gi)) .
+The entry indexed by (h1, . . . , ha) and (k1, . . . , ka) on the right hand side is equal to 1 if hi + ki = gi for all
+i and 0 otherwise. This completes the proof of (3).
+We would like to write M as a sum of three matrices, say P1, P2, P3, whose entries are linear forms in the
+variables xg1,...,ga and such that P1 = AY, P2 = ZB for some ﬁxed low-rank matrices A, B and P3 is sparse.
+Write
+M =
+X
+I∈{1,2,3}a
+|S3(I)|≤a−l
+MI +
+X
+I∈{1,2,3}a
+|S3(I)|>a−l
+MI .
+We will prove that P1, P2 can be obtained by splitting the ﬁrst sum and we can set P3 to be equal to the
+second sum. For each 1 ≤i ≤a, there exists a set of linearly independent vectors vi
+1, . . . , vi
+ni−ri such that
+vi
+jAi = 0 and a set of linearly independent vectors ui
+1, . . . , ui
+ni−ri such that Biui
+j = 0 for all 1 ≤j ≤ni −ri.
+We can complete the set {vi
+1, . . . , vi
+ni−ri} to a basis {vi
+1, . . . , vi
+ni} and similar for {ui
+1, . . . , ui
+ni}. Consider the
+basis of Fn
+q consisting of the vectors v1
+j1 ⊗v2
+j2 ⊗· · · ⊗va
+ja where (j1, . . . , ja) ∈[n1] × · · · × [na]. Now assume
+we are given a matrix MI with I ∈{1, 2, 3}a. The key observation is that if ji ≤ni −ri for some index
+i ∈S1(I), then
+ v1
+j1 ⊗v2
+j2 ⊗· · · ⊗va
+ja
+
+MI = 0 .
+(4)
+This is because Y (gi) = AiYgi so by construction, vi
+jiY (gi) = 0 for all gi ∈Gi. Using this observation and
+examining the deﬁnition of MI, we immediately get (4). Similarly, we get that if ji ≤ni −ri for some index
+i ∈S2(I) then
+MI
+ u1
+j1 ⊗u2
+j2 ⊗· · · ⊗ua
+ja
+
+= 0 .
+34
+
+Let R1 ⊂{1, 2, 3}a be the set of ordered tuples I such that
+Y
+i∈S1(I)
+ri
+ni
+≤
+Y
+i∈S2(I)
+ri
+ni
+.
+Let R2 = {1, 2, 3}a\R1. We now write
+X
+I∈{1,2,3}a
+|S3(I)|≤a−l
+MI =
+X
+I∈R1
+|S3(I)|≤a−l
+MI +
+X
+I∈R2
+|S3(I)|≤a−l
+MI
+and will argue that the ﬁrst term, which we call P1, has a ﬁxed, high dimensional subspace contained in its
+left nullspace while the second term, which we call P2, has a ﬁxed, high dimensional subspace contained in
+its right nullspace. We work with the basis v1
+j1 ⊗v2
+j2 ⊗· · · ⊗va
+ja where (j1, . . . , ja) ∈[n1] × · · · × [na] and
+count the number of these basis vectors that are not in the left nullspace of P1. For each I ∈R1, by (4), MI
+contributes at most
+Y
+i∈S1(I)
+ri
+Y
+i∈[a]\S1(I)
+ni
+basis vectors for which vMI is nonzero. Furthermore if S1(I) ⊂S1(I′) for two distinct ordered tuples I
+and I′, the contributions of MI′ are redundant with the contributions of MI. Thus, we can ignore the
+contributions of MI for ordered tuples I for which |S3(I)| < a −l. Overall, the number of basis vectors
+outside the left nullspace of P1 is at most
+X
+I∈R1
+|S3(I)|=a−l
+Y
+i∈S1(I)
+ri
+Y
+i∈[a]\S1(I)
+ni ≤
+X
+I∈{1,2,3}a
+|S3(I)|=a−l
+Y
+i∈[a]\S3(I)
+√rini
+Y
+i∈S3(I)
+ni =
+X
+S⊂[a],|S|=l
+2l Y
+i∈S
+√rini
+Y
+i′ /∈S
+ni′
+(5)
+where to obtain the above inequality, we ﬁrst used the fact that I ∈R1 and then used that for a ﬁxed set S3(I),
+there are 2l possible ordered tuples I. Note that the basis v1
+j1⊗v2
+j2⊗· · ·⊗va
+ja where (j1, . . . , ja) ∈[n1]×· · ·×[na]
+is ﬁxed (i.e., independent of the entries of M). Thus we can write P1 = AX where the entries of X are
+linear forms in the entries of M and A is a ﬁxed matrix with rank bounded above by the expression in (5).
+A similar argument allows us to write P2 = Y B for a ﬁxed matrix B with the desired rank.
+Now it remains to bound the sparsity of
+X
+I∈{1,2,3}a
+|S3(I)|>a−l
+MI .
+We claim that the number of nonzero entries in each row and column of MI is at most
+Y
+i∈S3(I)
+si
+Y
+i∈[a]\S3(I)
+ni .
+To see this, note that for each i, the matrices E(gi), as gi ranges over all of Gi, have all of their nonzeros
+contained in a ﬁxed set Si where Si contains at most si distinct locations in each row and column. For each
+ﬁxed subset S3(I), there are exactly 2|S3(I)| possible ordered tuples I. Thus the number of nonzero entries
+in each row and column of the sum is at most
+X
+I∈{1,2,3}a
+|S3(I)|>a−l
+Y
+i∈S3(I)
+si
+Y
+i∈[a]\S3(I)
+ni =
+X
+S⊂[a],|S|<l
+2|S|
+Y
+i∈[a]\S
+si
+Y
+i∈S
+ni .
+This completes the proof that the group G is (r, s)-reducible over Fq.
+We are now ready to prove the main theorem about rigidity of G-circulant matrices over ﬁnite ﬁelds.
+35
+
+Theorem 8.5. Let Fq be a ﬁxed ﬁnite ﬁeld and ǫ < 0.01 be a ﬁxed constant. Let G be an abelian group. As
+long as |G| is suﬃciently large and gcd(|G|, q) = 1, for any G-circulant matrix M over Fq, we have
+rFq
+M
+
+|G|
+exp (ǫ20(log |G|)0.3)
+
+≤|G|100ǫ .
+Proof. By the Fundamental Theorem of Finite Abelian Groups we can write G = Zn1 ×· · ·×Zna. The proof
+will essentially follow the same method as the proof of Theorem 6.1 except using Claim 8.4 to deal with
+direct products of cyclic groups that are roughly the same order.
+Without loss of generality, n1 ≤n2 ≤· · · ≤na. We will choose k to be a ﬁxed, suﬃciently large positive
+integer (possibly depending on q, ǫ). Consider the ranges I1 = [k, k2), I2 = [k2, k4), . . . Ij = [k2j−1, k2j) . . .
+and so on. Let Sj be a multiset deﬁned by Sj = Ij ∩{n1, . . . , na}. Fix a j and let the elements of Sj be
+x1 ≤· · · ≤xb. By Claim 8.2, we have that (since k suﬃciently large) for each xi, the group Zxi is
+
+xi
+exp (ǫ6(log xi)0.35), x15ǫ
+i
+
+(6)
+reducible over Fq. Now we will use Claim 8.4 to argue about the group Gj = Zx1 × · · · × Zxb. Set l = ⌈ǫb⌉in
+Claim 8.4. We get that Gj = Zx1 × · · · × Zxb is (r, s) reducible for some r, s that are obtained by plugging
+(6) into the expressions in Claim 8.4. We bound r and s more carefully below. We have
+r ≤
+ b
+⌈ǫb⌉
+
+2⌈ǫb⌉x1 · · · xb
+(exp (ǫ6(log x1)0.35))⌈ǫb⌉/2 ≤(2b)⌈ǫb⌉
+( ǫb
+3 )⌈ǫb⌉
+x1 · · · xb
+(exp (ǫ6(log x1)0.35))⌈ǫb⌉/2
+= x1 · · · xb
+
+36
+ǫ2 exp (ǫ6(log x1)0.35)
+⌈ǫb⌉/2
+.
+As long as k is suﬃciently large, we have
+r ≤x1 · · · xb
+
+36
+ǫ2 exp (ǫ6(log x1)0.35)
+⌈ǫb⌉/2
+≤x1 · · · xb
+
+1
+exp (ǫ6(log x1)0.34)
+⌈ǫb⌉/2
+≤
+x1 · · · xb
+exp (ǫ7(log x1 · · · xb)0.33)
+where in the last step we used the fact that xi ≤x2
+1 for all i. Next we bound the sparsity s. We have
+s ≤4bxb · · · xb−⌊ǫb⌋+1(xb−⌊ǫb⌋· · · x1)15ǫ = 4b(x1 · · · xb)15ǫ(xb · · · xb−⌊ǫb⌋+1)1−15ǫ ≤(x1 · · · xb)18ǫ
+where in the last step above, we used the fact that xi ≤x2
+1 for all i. Thus, we have shown that the group
+Gj = Zx1 × · · · × Zxb is
+
+x1 · · · xb
+exp (ǫ7(log x1 · · · xb)0.33), (x1 · · · xb)18ǫ
+
+reducible over Fq.
+The above allows us to deal with direct products of large cyclic groups that are all of roughly the same
+order. In the direct product G = Zn1 × · · · × Zna, we will split the terms into cyclic groups of small order,
+which can be dealt with using Claim 8.3, and several products of large cyclic groups that can each be dealt
+with using the above. We now formalize this argument. For each integer c between 2 and k with gcd(c, q) = 1,
+let mc be the number of copies of c in the set {n1, . . . , na}. If mc ≥k2(log k)2/ǫ4 then by Claim 8.3, the
+group Zc × · · · × Zc
+|
+{z
+}
+mc
+is
+
+cmc(1−ǫ4/(k2(log k)2), c2mcǫ
+reducible over Fq. Let L = ⌈2 log log |G|⌉and ensure that |G| is suﬃciently large so that L > k. Let T be
+the set of integers c between 2 and k with gcd(c, q) = 1 such that cmc ≥|G|ǫ/(2L). Note that as long as |G| is
+36
+
+suﬃciently large, all elements of T must satisfy mc ≥k2(log k)2/ǫ4. Let R be the set of indices j for which
+Q
+x∈Sj x ≥|G|ǫ/(2L). Note that Sj is clearly empty for j ≥L. Recall that gcd(|G|, q) = 1 so the group G
+can be written as
+G =
+
+
+
+×
+2≤c<k
+gcd(c,q)=1
+
+Zc × · · · × Zc
+|
+{z
+}
+mc
+
+
+
+
+
+×
+ 
+×
+1≤j≤L
+Gj
+!
+.
+Deﬁne
+B =
+
+×
+c/∈T
+
+Zc × · · · × Zc
+|
+{z
+}
+mc
+
+
+
+×
+
+O
+j /∈R
+Gj
+
+.
+Note that
+|B| ≤
+
+|G|ǫ/(2L)k+L
+≤|G|ǫ .
+Also G = B × D where
+D =
+
+×
+c∈T
+
+Zc ⊗· · · ⊗Zc
+|
+{z
+}
+mc
+
+
+
+×
+ 
+×
+j∈R
+Gj
+!
+.
+Now we apply Claim 8.4 again on D where we view D as a direct product of groups of the form Zc ⊗· · · ⊗Zc
+|
+{z
+}
+mc
+and Gj and we set l = 1. We get that D is (rD, sD) reducible over Fq where
+rD ≤2|D|
+
+X
+c∈T
+1
+cmcǫ4/(2k2 log k) +
+X
+j∈R
+1
+exp
+
+0.5ǫ7(log Q
+x∈Sj x)0.33
+
+
+≤
+|D|
+exp (ǫ8(log |G|)0.32) ,
+sD ≤|D|18ǫ .
+Finally, note that the group B is trivially (0, |B|) reducible over Fq. Thus, by Claim 8.4, G = B × D is
+(rG, sG) reducible over Fq for
+rG ≤
+2|D| · |B|
+exp (0.5ǫ8(log |G|)0.32) ≤
+|G|
+exp (ǫ8(log |G|)0.31) ,
+sG ≤|B| · |D|18ǫ ≤|G|19ǫ .
+The above immediately implies that for any G-circulant matrix M with gcd(|G|, q) = 1,
+rFq
+M
+
+|G|
+exp (ǫ20(log |G|)0.3)
+
+≤|G|100ǫ .
+This completes the proof.
+9
+Final remarks and open questions
+Our main results, Theorems 6.2, 6.3, and 8.5, naturally raise some open questions. Recall that the N × N
+DFT (Discrete Fourier Transform) matrix is the matrix (ωij) (i, j = 0, . . . , N −1) where ω is a primitive
+N th root of unity.
+37
+
+• Are the N × N DFT matrices rigid over the N th cyclotomic ﬁeld Q[ω] (where ω is a primitive N th
+root of unity) ? (Compare this question with Theorem 6.3.)
+• Do there exist circulant matrices, or G-circulant matrices for some class of abelian groups G, that are
+rigid over Q ? (Again, compare with Theorem 6.3.)
+• Does there exist a ﬁnite ﬁeld Fq and G-circulant matrices for some class of abelian groups G with
+gcd(|G|, q) > 1 that are rigid over Fq ? (Compare this question with Theorem 8.5.)
+• Do there exist rigid G-circulant matrices over C for some class of (necessarily non-abelian) groups G ?
+When G is non-abelian, it is no longer possible to simultaneously diagonalize the matrices MG(f) for
+all f but there is a change of basis matrix A such that AMG(f)A∗is block-diagonal where the diagonal
+blocks correspond to the irreducible representations of G. When all of the irreducible representations of G
+have small degree (dimension), it may be possible to use similar techniques to the ones used here. On the
+other hand, this suggests that perhaps MG(f) is a candidate for rigidity when all irreducible representations
+of G have large degree. Frobenius proved in 1896 that the group SL2(Fp) of 2 × 2 matrices over Fp with
+determinant 1 has no nontrivial irreducible representations of degree less than (p −1)/2 over C and thus
+has highly nonabelian structure [10]. (See [6] for an accessible presentation.) Thus we make the following
+conjecture.
+Conjecture 9.1. For large primes p, a random G-circulant (0, 1)-matrix MG(f) for G = SL2(Fp) is Valiant-
+rigid over C with high probability. Here by “random” we mean the function f : SL2(Fp) →{0, 1} is chosen
+randomly.
+Acknowledgments
+We thank Lajos R´onyai for suggesting the literature references cited in Section 7.1. We would like to thank
+Laci Babai and the editorial team at ToC for many important comments.
+References
+[1] Josh Alman and Lijie Chen. Eﬃcient construction of rigid matrices using an NP oracle. pages 1034–1055,
+2019.
+[2] Josh Alman and Ryan Williams. Probabilistic rank and matrix rigidity. pages 17:1–17:23, 2017.
+[3] Richard Arratia and Louis Gordon. Tutorial on large deviations for the binomial distribution. Bull.
+Mathematical Biology, 51(1):125–131, 1989.
+[4] L´aszl´o Babai and Bohdan Kivva, Matrix rigidity: More conjectures refuted. In preparation.
+[5] Roger C. Baker and Glyn Harman. Shifted primes without large prime factors. Acta Arithmetica,
+83(4):331–361, 1998.
+[6] Giuliana Davidoﬀ, Peter Sarnak, and Alain Valette. Elementary Number Theory, Group Theory, and
+Ramanujan Graphs, volume 55 of LMS Student Texts. 2003.
+[7] Zeev Dvir and Benjamin Edelman. Matrix rigidity and the Croot-Lev-Pach lemma. Theory of Comput-
+ing, 15(8):1–7, 2019.
+[8] Zeev Dvir and Allen Liu. Fourier and circulant matrices are not rigid. In 34th Computational Complexity
+Conference (CCC 2019). Schloss Dagstuhl-Leibniz-Zentrum fuer Informatik, 2019.
+[9] Joel Friedman. A note on matrix rigidity. 13(2):235–239, 1993.
+38
+
+[10] Ferdinand Georg Frobenius. ¨Uber Gruppencharaktere. Sitzungsberichte der Preußischen Akademie der
+Wissenschaften zu Berlin, 39:985–1021, 1896.
+[11] Oded Goldreich and Avishay Tal. Matrix rigidity of random Toeplitz matrices. 27(2):305–350, 2018.
+[12] Abhinav Kumar, Satyanarayana V. Lokam, Vijay M. Patankar, and M. N. Jayalal Sarma. Using elimi-
+nation theory to construct rigid matrices. 23(4):531–563, 2014.
+[13] Serge Lang. Algebra, volume 211 of Grad. Texts in Math. 3rd edition, 1996.
+[14] Rudolf Lidl and Harald Niederreiter. Finite Fields. Encycl. Math. Appl. 2nd edition, 1996.
+[15] Satyanarayana V. Lokam. On the rigidity of Vandermonde matrices. Theoretical Computer Science,
+237(1–2):477–483, 2000.
+[16] Satyanarayana V. Lokam. Quadratic lower bounds on matrix rigidity. In Internat. Conf. on Theory
+and Appl. of Models of Computation (TAMC’06), pages 295–307, 2006.
+[17] Satyanarayana V. Lokam. Complexity lower bounds using linear algebra. Foundations and Trends in
+Theoretical Computer Science, 4(1–2):1–155, 2009.
+[18] Mohammad Amin Shokrollahi, Daniel A. Spielman, and Volker Stemann. A remark on matrix rigidity.
+Information Processing Letters, 64(6):283–285, 1997.
+[19] Leslie G. Valiant. Graph-theoretic arguments in low-level complexity. In Math. Found. Comp. Sci.
+(MFCS’77), pages 162–176, 1977.
+39

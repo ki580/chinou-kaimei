@@ -1,0 +1,512 @@
+Counting rationals and diophantine approximation in missing-digit Cantor sets               Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+1.1 Counting rational numbers in missing-digit sets
+1.2 Extrinsic approximation
+1.3 Organisation of the paper
+2 Fourier $\ell^{1}$ dimension and applications
+3 Rationals in the support of AD-regular measures
+3.1 From counting rationals to intrinsic approximation
+3.2 From Fourier $\ell^{1}$ dimension to counting rationals
+4 Approximating Fourier $\ell^{1}$ dimension
+4.1 Lower bound
+4.2 Comparing two Riemann sums
+4.3 Completing the proofs
+5 Analytic bounds
+6 Numerical estimates
+A Code
+References      License: arXiv.org perpetual non-exclusive license   arXiv:2402.18395v2 [math.NT] 16 Jan 2026
+Counting rationals and diophantine approximation in missing-digit Cantor setsThanks: SC was supported by EPSRC Fellowship Grant EP/S00226X/2, and by the Swedish Research Council under grant no. 2016-06596. PV and HY have received funding from the European Research Council (ERC) under the European Union’s Horizon 2020 research and innovation programme (grant agreement No. 803711). PV has also received funding from the Royal Society. HY has also received funding from the University of Cambridge and Corpus Christi College, Cambridge, as well as from the Leverhulme Trust (ECF-2023-186).   Sam Chow and Péter P. Varjú and Han Yu  Address: SC, Mathematics Institute, Zeeman Building, University of Warwick, Coventry CV4 7AL, UK  Email address: Sam.Chow@warwick.ac.uk  Address: PV, Centre for Mathematical Sciences, Wilberforce Road, Cambridge CB3 0WA, UK  Email address: pv270@dpmms.cam.ac.uk  Address: HY, College of Mathematics and Statistics, Center of Mathematics, Chongqing University, Chongqing, 401331, China  Email address: han.yu.2@cqu.edu.cn  Abstract.
+We establish a new upper bound for the number of rationals up to a given height in a missing-digit set, making progress towards a conjecture of Broderick, Fishman, and Reich. This enables us to make novel progress towards another conjecture of those authors about the corresponding intrinsic diophantine approximation problem. Moreover, we make further progress towards conjectures of Bugeaud–Durand and Levesley–Salp–Velani on the distribution of diophantine exponents in missing-digit sets.
+A key tool in our study is Fourier $\ell^{1}$ dimension introduced by the last named author in [H. Yu, Rational points near self-similar sets, arXiv:2101.05910]. An important technical contribution of the paper is a method to compute this quantity.   Key words and phrases: diophantine approximation, fractals, Fourier series  2020 Mathematics Subject Classification11J83 (primary); 28A78, 28A80, 42A16 (secondary)
+1. Introduction
+In this paper, we study the distribution of rational numbers around missing-digit sets. Let $b\geqslant 2$ be an integer, and let $D$ be a subset of $\{0,1,\dots,b-1\}$ with $|D|\geqslant 2$. Let $K_{b,D}$ be the set of real numbers in $[0,1]$ having at least one base $b$ expansion with digits only from the set $D$. We call such a set $K_{b,D}$ a missing-digit set with base $b$ and digit set $D.$ For example, the set $K_{3,\{0,2\}}$ is the middle-third Cantor set.
+Furthermore, let $p=(p_{0},\dots,p_{b-1})$ be a probability vector. Let $D_{1},D_{2},\ldots$ be an i.i.d sequence where $D_{i}$ takes the value $j$ with probability $p_{j}$. The missing-digit measure $\nu_{p}$ associated to $p$ is the distribution of the random sum
+$\sum_{i\geqslant 1}D_{i}b^{-i}.$
+When $\mathrm{supp}(p):=\{j\in\{0,\dots,b-1\}:p_{j}\neq 0\}=D$, the measure $\nu_{p}$ is supported on $K_{b,D}$. The case when $p$ is the uniform probability vector on $D$, that is, it gives weight $\#D^{-1}$ to each element of $D$, is of special importance to us. In this case, we call the associated measure the natural measure on $K_{b,D}$ and denote it by $\nu_{b,D}$.
+Our main results are Theorems 1.2, 1.4 and 1.8. Further results can be found in §2.
+Notation
+We use the Vinogradov notations $\ll,\gg,\asymp$, as well as the Bachmann–Landau notation $O(\cdot)$. Let $f,g$ be complex-valued functions. We write $f\ll g$ or $f=O(g)$ if $|f|\leqslant C|g|$ pointwise, for some constant $C>0$. We write $f\asymp g$ if $f\ll g$ and $g\ll f$.
+We denote by $\mathrm{dim}_{\mathrm{H}}(B)$ the Hausdorff dimension of a Borel set $B$.
+1.1. Counting rational numbers in missing-digit sets
+Let $K\subset\mathbb{R}$ be compact. For each integer $T\geqslant 1,$ we define
+$\mathcal{N}_{K}(T)=\#\{x\in K:qx\in\mathbb{Z}\text{ for some }1\leqslant q\leqslant T\}.$
+The following is a natural extension of a conjecture due to Broderick, Fishman and Reich [2].   Conjecture 1.1.
+Let $K$ be a missing-digit set, and let $\kappa=\mathrm{dim}_{\mathrm{H}}(K).$ Then, for each $\varepsilon>0$, we have
+$\mathcal{N}_{K}(T)\ll T^{\kappa+\varepsilon}.$
+In [2], this conjecture was stated only for $K$ being the middle third Cantor set. See also [10, Conjecture 1 and Proposition 3.2]. Following [10, Proposition 3.3] and [11, Theorem 4.1], it can be shown that
+$T^{\kappa}\log T\ll\mathcal{N}_{K}(T)\ll T^{2\kappa}.$  (1.1)
+To our knowledge, these are the strongest known bounds on this counting function, prior to this work.
+One can view Conjecture 1.1 as an analogue of Serre’s dimension growth conjecture, which has been proved by Salberger, see [4]. This asserts that an integral projective variety $X$ of degree $d\geqslant 2$ over $\mathbb{Q}$ has $O_{X,\varepsilon}(T^{\mathrm{dim}(X)+\varepsilon})$ rational points of height at most $T$.
+Our first result is a sharper upper bound for $\mathcal{N}_{K}(T)$ for a class of missing-digit sets, wherein one digit is missing.   Theorem 1.2 (Main Theorem 1).
+Let $K=K_{b,D}$ be such that
+(i)
+$b\geqslant 5$ and $\#D=b-1$, or
+(ii)
+$b=4$ and $D=\{0,1,2\}$ or $\{1,2,3\}$.
+Then there exists an effectively-computable constant $\varrho>0$ such that
+$\mathcal{N}_{K}(T)\ll T^{2{\kappa}-\varrho}.$  (1.2)
+This has implications for intrinsic diophantine approximation, as we now explain. Let $K$ be a closed subset of $\mathbb{R}$. For ${\alpha}\geqslant 1$, denote by $W_{K}({\alpha})$ the set of $x\in\mathbb{R}$ for which
+$|x-p/q|<q^{-{\alpha}},\qquad p/q\in K$
+has infinitely many solutions $(p,q)\in\mathbb{Z}\times\mathbb{N}$. The set of intrinsically very well approximable numbers is
+$\qquad\mathbf{VWA}_{K}:=\bigcup_{{\alpha}>1}W_{K}({\alpha}).$     Conjecture 1.3 (Broderick, Fishman and Reich [2]).
+Let $K$ be a missing-digit set with natural measure $\nu$. Then
+$\nu(\mathbf{VWA}_{K})=0.$
+Equivalently, if ${\alpha}>1$ then
+$\nu(W_{K}({\alpha}))=0.$
+Conjecture 1.1 implies Conjecture 1.3, as discussed in [2]. Weiss [13] showed that
+$\nu(W_{K}({\alpha}))=0\qquad({\alpha}>2).$  (1.3)
+We are able to improve (1.3) for a large class of missing-digit sets.   Theorem 1.4 (Main Theorem 2).
+Let $K=K_{b,D}$ be such that $b\geqslant 5$ and $\#D=b-1$ or $b=4$ and $D=\{1,2,3\}$ or $\{0,1,2\}$. Let $\nu$ be the natural measure on $K.$ Then there exists an effectively-computable $\varrho>0$ such that
+$\nu(W_{K}(2-\varrho))=0.$      Remark 1.5.
+What if we choose $K=[0,1]$ and let $\nu$ be the Lebesgue measure? Dirichlet’s approximation theorem implies that $W_{[0,1]}(2)$ contains $[0,1]$ and therefore $\nu(W_{[0,1]}(2))=1.$ Thus, we see that the metric theory of intrinsic diophantine approximation for $[0,1]$ is very different to that of a proper missing-digit set, i.e. a missing-digit set which is not the whole interval $[0,1].$
+Some readers may have seen a variant of the problem in which the intrinsic denominator is used for the middle-third Cantor set $K$. A rational number $p/q\in K$ must have preperiodic ternary expansion. If its initial block has length $i_{0}\in\mathbb{Z}_{\geqslant 0}$ and its period is $\ell\in\mathbb{N}$, then its intrinsic denominator is
+$q_{\mathrm{int}}=3^{i_{0}}(3^{\ell}-1).$
+Counting rationals in $K$ by intrinsic height is a simpler task, and by a short calculation
+$\#\{p/q\in K:q_{\mathrm{int}}\leqslant T\}\ll T^{{\kappa}+\varepsilon}.$
+The metric theory of intrinsic diophantine approximation with this height is complete, owing to the efforts of Fishman–Simmons [5] and Tan–Wang–Wu [12].
+1.2. Extrinsic approximation
+Our next result concerns approximation of elements of missing-digit sets with rationals that are not necessarily contained in the missing-digit set. We consider a natural generalisation of a conjecture by Bugeaud and Durand [3, Conjecture 1], which was originally made for the middle-third Cantor set. See also [14, Conjecture B].   Conjecture 1.6.
+Let $K$ be a missing-digit set of Hausdorff dimension ${\kappa}$. Then, for ${\alpha}\geqslant 2$, we have
+$\mathrm{dim}_{\mathrm{H}}(W_{\mathbb{R}}({\alpha})\cap K)=\max\left\{\frac{2}{{\alpha}}+{\kappa}-1,\frac{{\kappa}}{{\alpha}}\right\}.$  (1.4)
+Taking ${\alpha}\to 2^{+}$ gives rise to the following natural generalisation of the conjecture [8, Equation (29)] of Levesley, Salp and Velani, as stated for the middle-third Cantor set in [14, Conjecture A]. Recall that the set of very well approximable numbers is
+$\mathbf{VWA}:=\bigcup_{{\alpha}>2}W_{\mathbb{R}}({\alpha}).$
+Notice that the union is taken for exponents greater than $2$ rather than $1$ as in the previous section. The reason for this is that now we consider approximations by all rationals not by only those that are contained in $K$, which makes the critical threshold for the exponent larger.   Conjecture 1.7.
+Let $K$ be a missing-digit set. Then
+$\mathrm{dim}_{\mathrm{H}}(\mathbf{VWA}\cap K)=\mathrm{dim}_{\mathrm{H}}(K).$  (1.5)
+The last named author made progress towards these conjectures in [14, Theorem A and Remark A], showing that Conjecture 1.6 holds for missing-digit sets with base exceeding $10^{7}$, few missing digits and ${\alpha}$ being sufficiently close to $2.$ We are able to extend this result to missing-digit sets that may not have large bases.   Theorem 1.8 (Main Theorem 3).
+Let $K=K_{b,D}$ with $b\geqslant 7$ and $\#D=b-1$. Let $\kappa=\mathrm{dim}_{\mathrm{H}}(K)$. Then there is an effectively-computable $\varrho>0$ such that
+$\mathrm{dim}_{\mathrm{H}}(W_{\mathbb{R}}({\alpha})\cap K)=\frac{2}{{\alpha}}+\kappa-1$
+holds for ${\alpha}\in[2,2+\varrho)$. In particular, this implies (1.5).
+1.3. Organisation of the paper
+In §2, we recall the notion of Fourier $\ell^{1}$ dimension from [14], and explain its role in the proof of the main results. In §3, we prove results that reduce the main theorems to estimating the Fourier $\ell^{1}$ dimensions of missing-digit measures. We give upper and lower bounds on the Fourier $\ell^{1}$ dimension of missing digit measures in §4. This leads to an algorithm to compute Fourier $\ell^{1}$ dimension to arbitrary precision. In §5, we use the bounds in §4 to prove the main results for large $b$. In §6, we carry out numerical calculations for the bounds in §4 to prove the main results for the remaining small values of $b$.
+Acknowledgements
+First and foremost, we thank Demi Allen for many productive discussions, which greatly contributed to our project. We also thank her for helpful comments on an earlier draft.
+We thank Dmitry Kleinbock for a helpful suggestion. We thank Fredrik Johansson for helpful advice on numerical computations involving interval arithmetic. Finally, we thank an anonymous referee for a careful reading of the paper.
+Rights
+For the purpose of open access, the authors have applied a Creative Commons Attribution (CC-BY) licence to any Author Accepted Manuscript version arising from this submission.
+2. Fourier $\ell^{1}$ dimension and applications
+Theorems 1.2, 1.4, 1.8 are all proved via a Fourier analytic method. We now introduce the notion of Fourier $\ell^{1}$ dimension. We write
+$e(x)=e^{2\pi ix}$  (2.1)
+throughout. Let $\nu$ be a Borel probability measure supported on $[0,1]$. For $\xi\in\mathbb{Z}$, the $\xi^{\mathrm{th}}$ Fourier coefficient of $\nu$ is
+$\hat{\nu}(\xi)=\int_{0}^{1}e(-\xi x){\,{\rm d}}\nu(x),$
+see for instance [6]. For $t\geqslant 1$, the Fourier $\ell^{t}$ dimension of $\nu$ is
+$\hat{\kappa}_{t}(\nu)=\sup\left\{s\geqslant 0:\sum_{\xi=0}^{Q}|\hat{\nu}(\xi)|^{t}\ll_{\nu,s}Q^{1-s}\right\}.$
+This concept was introduced in [14]. Note that $\hat{\kappa}_{t}(\nu)$ is increasing as a function of $t$.
+Our next result gives a sufficient condition in terms of the Fourier $\ell^{1}$ dimension of the natural measure for the conclusions of Theorems 1.2 and 1.4 to hold. This result holds in greater generality, and we introduce the relevant terminology. Let $\nu$ be a Borel measure on $\mathbb{R}$. For $s>0$, the measure $\nu$ is $s$-regular, or AD-regular with exponent $s$, if there is a constant $C>1$ such that if $x\in\mathrm{supp}(\nu)$ and $r>0$ is sufficiently small then
+$C^{-1}r^{s}\leqslant\nu(B_{r}(x))\leqslant Cr^{s},$
+where $B_{r}(x)$ is the interval of radius $r$ and centre $x$. For an AD-regular measure $\nu$, the exponent is easily seen to be
+$s=\mathrm{dim}_{\mathrm{H}}(\mathrm{supp}(\nu)),$
+and we define
+$\mathrm{dim}_{\mathrm{H}}(\nu)=\mathrm{dim}_{\mathrm{H}}(\mathrm{supp}(\nu)).$
+Moreover, for any AD-regular measure $\nu$, we have the following discrete analogue of an estimate from [9, Subsection 3.8]:
+$\hat{\kappa}_{2}(\nu)=\mathrm{dim}_{\mathrm{H}}(\nu).$
+Missing-digit measures are AD-regular, as discussed in [14, Section 3].   Theorem 2.1.
+Let ${\kappa}\in(0,1)$, let $\nu$ be a ${\kappa}$-regular Borel probability measure such that $\hat{\kappa}_{1}(\nu)>1/2$, and let $K=\mathrm{supp}(\nu)$. Then the following hold.
+(a)
+There exists an effectively-computable $\varrho>0$ such that
+$\mathcal{N}_{K}(T)\ll T^{2{\kappa}-\varrho}$
+(b)
+There exists an effectively-computable $\varrho>0$ such that
+$\nu(W_{K}(2-\varrho))=0.$        Remark 2.2.
+Since Fourier $\ell^{1}$ dimension is invariant under affine translations, and our proofs of Theorems 1.2 and 1.4 rely only on Theorem 2.1 and lower bounds on $\hat{\kappa}_{1}(\nu)$, Theorems 1.2 and 1.4 also hold for any translates of the missing-digit sets for which they are stated.
+The last named author gave a sufficient condition, in terms of the Fourier $\ell^{1}$ dimension of the natural measure, for the conclusion of Theorem 1.8 to hold.   Theorem 2.3 (Yu [14]*Theorem 9.5).
+Let $K$ be a missing-digit set, and suppose its natural measure $\nu$ satisfies
+$\hat{\kappa}_{1}(\nu)\mathrm{dim}_{\mathrm{H}}(\nu)>1/2.$
+Then there exists $\varrho>0$ such that
+$\mathrm{dim}_{\mathrm{H}}(W_{\mathbb{R}}({\alpha})\cap K)=\frac{2}{{\alpha}}+{\kappa}-1$
+holds for ${\alpha}\in[2,2+\varrho)$.
+These two results reduce our main theorems, Theorems 1.2, 1.4 and 1.8, to proving suitable estimates for the Fourier $\ell^{1}$ dimension of missing-digit measures. Specifically, we will prove the following results, which will complete the proofs of the main theorems.   Proposition 2.4.
+Let $b\geqslant 5$ and $D\subset\{0,1,\ldots,b-1\}$ with $\#D=b-1$, or let $b=4$ and $D=\{0,1,2\}$ or $\{1,2,3\}$. Then $\hat{\kappa}_{1}(\nu_{b,D})>1/2$.    Proposition 2.5.
+Let $b\geqslant 7$ and $D\subset\{0,1,\ldots,b-1\}$ with $\#D=b-1$. Then
+$\hat{\kappa}_{1}(\nu_{b,D})\mathrm{dim}_{\mathrm{H}}(\nu_{b,D})>1/2.$
+In §4, we give sequences of easily computable lower and upper bounds for the Fourier $\ell^{1}$ dimension of missing-digit measures. We also show that the lower and upper bounds converge to the same limit, which yields an algorithm that allows us to compute $\hat{\kappa}_{1}(\nu)$ to arbitrary precision. See Theorem 4.2 for more details. This result will also be used to prove Propositions 2.4 and 2.5, and we will also deduce the following.   Theorem 2.6.
+Let $b\geqslant 3$ be an integer, and let
+$D=\{kd+a:k=0,\ldots,l-1\},$
+for some integers $a\geqslant 0$, $d\geqslant 1$ and $l\geqslant 2$. Assume $D$ is a proper subset of $\{0,\ldots,b-1\}$. Let $\nu$ be the natural missing-digit measure on $K_{b,D}$. Then
+$\mathrm{dim}_{\mathrm{H}}(\nu)\geqslant\hat{\kappa}_{1}(\nu)\geqslant\mathrm{dim}_{\mathrm{H}}(\nu)-\frac{\log(4+\log 2l)}{\log b}.$
+3. Rationals in the support of AD-regular measures
+In this section, we establish Theorem 2.1.
+3.1. From counting rationals to intrinsic approximation
+The next lemma reduces part (b) of Theorem 2.1 to proving part (a).   Lemma 3.1.
+Let $\nu$ be a ${\kappa}$-regular Borel probability measure supported on $K\subset\mathbb{R}$, and let ${\alpha},{\beta}$ be positive constants such that ${\alpha}>{\beta}/{\kappa}$. If $\mathcal{N}_{K}(T)\ll_{K,{\beta}}T^{\beta}$ then $\nu(W_{K}({\alpha}))=0$.    Proof.
+Observe that
+$W_{K}({\alpha})=\limsup_{n\to\infty}A_{n},$
+where
+$A_{n}=\bigcup_{\begin{subarray}{c}p/q\in K\\
+e^{n}<q\leqslant e^{n+1}\end{subarray}}\left(\frac{p}{q}\>-q^{-{\alpha}},\frac{p}{q}+q^{-{\alpha}}\right)\qquad(n\in\mathbb{N}).$
+If $\mathcal{N}_{K}(T)\ll T^{\beta}$, then, by the AD-regularity of $\nu$, we have
+$\nu(A_{n})\ll(e^{{\beta}-{\kappa}{\alpha}})^{n},$
+so
+$\sum_{n=1}^{\infty}\nu(A_{n})<\infty.$
+By the first Borel–Cantelli lemma, we then have $\nu(W_{K}({\alpha}))=0$. ∎
+3.2. From Fourier $\ell^{1}$ dimension to counting rationals
+Throughout this subsection, let $\nu$ be a ${\kappa}$-regular Borel probability measure supported on a compact set $K\subset\mathbb{R}$, where ${\kappa}<1$. We prove the following result, which completes the proof of Theorem 2.1.   Proposition 3.2.
+Suppose $\hat{\kappa}_{1}(\nu)>1/2$. Then we have
+$\mathcal{N}_{K}(T)\ll T^{2\kappa-\rho}$
+for some $\varrho>0$.
+We begin with two lemmata. For $q\in\mathbb{N}$ and ${\delta}\in(0,1/2)$, set
+$A(q,{\delta})=\{x\in\mathbb{R}:\|qx\|\leqslant{\delta}\},$
+where $\|\cdot\|$ denotes distance to the nearest integer.   Lemma 3.3.
+Let $v$ be a number in the range $\hat{\kappa}_{1}(\nu)>v>1/2$. Then
+$\sum_{Q\leqslant q\leqslant 2Q}\nu(A(q,{\delta}))\ll{\delta}Q,$  (3.1)
+for $Q\in\mathbb{N}$ and ${\delta}\geqslant Q^{-v/(1-v)}$.    Proof.
+We may assume that $Q$ is large. Put $\varepsilon=\hat{\kappa}_{1}(\nu)-v>0$. For an upper bound, we may replace the indicator function of $A(q,\delta)$ by
+$x\mapsto\sum_{a\in\mathbb{Z}}\phi\left(\frac{qx-a}{{\delta}}\right).$
+Here $\phi:[0,\infty)$ is a Schwartz function such that $\phi\geqslant 1$ on $[-1,1]$ and $\hat{\phi}$ is supported on $[-1,1]$, a construction of which is given in [9, Example 3.2]. Applying Parseval’s formula — see [14, Theorem 4.1] for details — gives
+$\nu(A(q,{\delta}))\ll{\delta}\sum_{\begin{subarray}{c}|\xi|\leqslant 2q/{\delta}\\
+\xi\equiv 0\,\,\text{mod}\,\,q\end{subarray}}|\hat{\nu}(\xi)|,$
+and so
+$\displaystyle\sum_{Q\leqslant q\leqslant 2Q}\nu(A(q,{\delta}))$ $\displaystyle\ll{\delta}\Big(Q|\hat{\nu}(0)|+\sum_{0<|\xi|\leqslant 4Q/{\delta}}\tau(\xi)|\hat{\nu}(\xi)|\Big)$
+$\displaystyle\ll{\delta}\Big(Q+(Q/{\delta})^{\varepsilon/2}\sum_{|\xi|\leqslant 4Q/{\delta}}|\hat{\nu}(\xi)|\Big)$
+$\displaystyle\ll{\delta}(Q+(Q/{\delta})^{\varepsilon+1-\hat{\kappa}_{1}(\nu)})$
+$\displaystyle\ll\delta(Q+(Q/\delta)^{1-v}).$
+Here $\tau(\xi)$ denotes the number of divisors of $\xi$. We thus have (3.1) as long as ${\delta}\geqslant Q^{-u}$, where
+$u=\frac{1}{1-v}-1=\frac{v}{1-v}.$
+∎
+It is convenient to define
+$\mathcal{N}_{K}^{*}(T)=\#\{(p,q)\in\mathbb{Z}^{2}:T/2\leqslant q\leqslant T,p/q\in K\}$
+for $T\geqslant 3$, this being a dyadic variant of $\mathcal{N}_{K}(T)$.   Lemma 3.4.
+Let $v$ be a number in the range $\hat{\kappa}_{1}(\nu)>v>1/2$. Then
+$\mathcal{N}_{K}^{*}(2Q)\ll_{v}Q^{E},$
+where
+$E=2{\kappa}-\frac{(1-{\kappa})(2v-1)}{1-v}.$      Proof.
+We may assume that $Q$ is large in terms of $v$. Put
+${\delta}=Q^{-v/(1-v)}<1/(8Q).$
+If $a_{1}/q_{1}\neq a_{2}/q_{2}$ for some $a_{1},a_{2}\in\mathbb{Z}$ and $Q\leqslant q_{1},q_{2}\leqslant 2Q$, then
+$|a_{1}/q_{1}-a_{2}/q_{2}|\geqslant 1/(q_{1}q_{2})\geqslant 1/(4Q^{2})>2\delta/Q$
+and hence the intervals
+$\left(\frac{a_{1}-{\delta}}{q_{1}},\frac{a_{1}+{\delta}}{q_{1}}\right),\left(\frac{a_{2}-{\delta}}{q_{2}},\frac{a_{2}+{\delta}}{q_{2}}\right)$
+are disjoint.
+By AD-regularity of $\nu$ and (3.1), we now have
+$\mathcal{N}_{K}^{*}(2Q)({\delta}/Q)^{\kappa}\ll\sum_{Q\leqslant q\leqslant 2Q}\nu(A(q,{\delta}))\ll{\delta}Q,$
+so
+$\mathcal{N}_{K}^{*}(2Q)\ll{\delta}^{1-{\kappa}}Q^{1+{\kappa}}=Q^{1+{\kappa}-(1-{\kappa})v/(1-v)}.$
+The exponent is
+$1+{\kappa}-\>\frac{(1-{\kappa})v}{1-v}=2{\kappa}-\>\frac{(1-{\kappa})(2v-1)}{1-v}.$
+∎    Proof of Proposition 3.2.
+We have
+$\displaystyle\mathcal{N}_{K}(T)$ $\displaystyle=\mathcal{N}_{K}^{*}(T)+\mathcal{N}_{K}^{*}(T/2)+\mathcal{N}_{K}^{*}(T/4)+\ldots$
+$\displaystyle\ll T^{E}+(T/2)^{E}+(T/4)^{E}+\ldots\ll T^{E}$
+by Lemma 3.4. Therefore, the proposition holds for any
+$\varrho\leqslant\frac{(1-{\kappa})(2v-1)}{1-v},$
+and the right hand side is positive. ∎
+4. Approximating Fourier $\ell^{1}$ dimension
+In this section, we approximate the Fourier $\ell^{1}$ dimension of missing-digit measures by quantities that are easy to evaluate numerically. This yields an algorithm to approximate $\hat{\kappa}_{1}(\nu)$ to arbitrary precision, and it will also be the basis of all of our results about estimating the Fourier $\ell^{1}$ dimension of specific measures.
+We begin by introducing some notation. Let $b\geqslant 2$ be an integer, and let $p=(p_{0},\ldots,p_{b-1})$ be a probability vector. We allow some of the coordinates to vanish, but we assume that $p\neq(b^{-1},\ldots,b^{-1})$. Let $\nu$ be the associated missing-digit measure, that is the distribution of the random variable
+$\sum_{j=1}^{\infty}\xi_{j}b^{-j},$
+where $\xi_{j}$ is a sequence of independent random variables with distribution $p$.
+Writing $\mu_{p}$ for the measure on $\{0,\ldots,b-1\}$ corresponding to $p$, we have
+$\hat{\nu}(x)=\prod_{j=1}^{\infty}\hat{\mu}_{p}(b^{-j}x),$
+since the Fourier transform of the distribution of sums of independent random variable is the product of the Fourier transform of the distributions of the terms.
+Let $g:\mathbb{R}/\mathbb{Z}\to[0,1]$ be defined by
+$g(x)=|\hat{\mu}_{p}(x)|=\left|\sum_{j=0}^{b-1}p_{j}e(jx)\right|.$  (4.1)
+Then
+$|\hat{\nu}(x)|=\prod_{j=1}^{\infty}g(b^{-j}x).$  (4.2)
+The purpose of this section is to prove the following two results. The first result establishes that the Fourier $\ell^{1}$ dimension of the self-similar measures we consider can be expressed as certain limits.   Proposition 4.1.
+With the above notation, the Fourier $\ell^{1}$ dimension of $\nu$ is equal to
+$\displaystyle\hat{\kappa}_{1}(\nu)=$ $\displaystyle\lim_{Q\to\infty}\frac{-\log\Big(Q^{-1}\sum_{n=0}^{Q-1}|\hat{\nu}(n)|\Big)}{\log Q}$
+$\displaystyle=$ $\displaystyle\lim_{N\to\infty}\frac{-\log\Big(\int_{0}^{1}\prod_{j=0}^{N-1}g(b^{j}x){\,{\rm d}}x\Big)}{\log b^{N}}.$
+The second result provides a way to approximate the Fourier $\ell^{1}$ dimension. We introduce the notation
+$S_{L}(x)=\prod_{j=0}^{L-1}g(b^{j}x).$  (4.3)    Theorem 4.2.
+With the above notation, for all $L\in\mathbb{N}$, we have
+$\displaystyle\frac{-\log\Big(\max_{x}b^{-L}\sum_{i=0}^{b^{L}-1}S_{L}(x+i/b^{L})\Big)}{\log b^{L}}$
+$\displaystyle\qquad\qquad\qquad\qquad\leqslant\hat{\kappa}_{1}(\nu)$
+$\displaystyle\qquad\qquad\qquad\qquad\leqslant\frac{-\log\Big(\min_{x}b^{-L}\sum_{i=0}^{b^{L}-1}S_{L}(x+i/b^{L})\Big)}{\log b^{L}}.$
+Moreover, the above upper and lower bounds converge to the same limit as $L\to\infty$.
+Proposition 4.5 below provides an explicit estimate for the difference between the upper and lower bounds.
+The rest of this section is devoted to the proof of the above two results. First we give a short direct proof of the lower bound in Theorem 4.2 in Section 4.1, and then we present the full proof of both results starting in Section 4.2. The full proofs will not rely on Section 4.1 in any way, and the reader may skip that section. Our reasons for presenting a separate proof of the lower bound are twofold. First, it allows us to present the main ideas without the technicalities of the full proofs. Second, Propositions 2.4 and 2.5 and therefore the main results of the paper only rely on this lower bound.
+4.1. Lower bound
+The purpose of this section is to give a short direct proof of the lower bound
+$\frac{-\log\Big(\max_{x}b^{-L}\sum_{i=0}^{b^{L}-1}S_{L}(x+i/b^{L})\Big)}{\log b^{L}}\leqslant\hat{\kappa}_{1}(\nu)$
+claimed in Theorem 4.2.
+We first show that we can assume without loss of generality that $L=1$. Indeed, if $L>1$, we can replace $b$ by $b^{L}$ and the probability vector $p$ by the distribution of
+$\sum_{j=0}^{L-1}\xi_{j}b^{j},$
+where the $\xi_{j}$ are independent random variables distributed according to $p$. This leaves the missing-digit measure $\nu$ unchanged, and it replaces $S_{L}$ by $S_{1}=g$.
+From now on we assume $L=1$. By the definition of $\hat{\kappa}_{1}$, it is enough to prove the following.   Lemma 4.3.
+Let
+$s=\frac{-\log\Big(\max_{x}b^{-1}\sum_{i=0}^{b-1}g(x+i/b)\Big)}{\log b}.$
+Then
+$\sum_{\xi=0}^{Q}|\hat{\nu}(\xi)|\ll Q^{1-s}$
+for all $Q\in\mathbb{Z}_{>0}$.    Proof.
+We observe that from the claim for $Q=b^{N}-1$, we can deduce it for all $Q\in[b^{N-1},b^{N})$, so it is enough to prove it for $Q=b^{N}-1$ for $N\in\mathbb{Z}_{>0}$.
+We prove the following inequality by induction on $N$. For $N\in\mathbb{Z}_{\geqslant 0}$ and $y\in\mathbb{R}$, we have
+$\sum_{\xi=0}^{b^{N}-1}|\hat{\nu}(y+\xi)|\leqslant\Big(\max_{x}\sum_{\xi=0}^{b-1}g(x+\xi/b)\Big)^{N}=b^{N(1-s)}.$
+From this the lemma follows.
+For $N=0$, the claim follows from the fact that $|\hat{\nu}(y)|\leqslant 1$ for all $y$. We assume that $N>0$, and the claim holds for $N-1$. By (4.2), we have
+$|\hat{\nu}(\xi)|=g(b^{-1}\xi)|\hat{\nu}(b^{-1}\xi)|.$
+Writing $\xi=\xi_{1}+b\xi_{2}$, we have
+$\sum_{\xi=0}^{b^{N}-1}|\hat{\nu}(y+\xi)|\leqslant\sum_{\xi_{1}=0}^{b-1}\sum_{\xi_{2}=0}^{b^{N-1}-1}g(b^{-1}y+b^{-1}\xi_{1}+\xi_{2})|\hat{\nu}(b^{-1}y+b^{-1}\xi_{1}+\xi_{2})|.$
+Using that $g$ is $\mathbb{Z}$-periodic, we can write
+$\sum_{\xi=0}^{b^{N}-1}|\hat{\nu}(y+\xi)|\leqslant\sum_{\xi_{1}=0}^{b-1}g(b^{-1}y+b^{-1}\xi_{1})\sum_{\xi_{2}=0}^{b^{N-1}-1}|\hat{\nu}(b^{-1}y+b^{-1}\xi_{1}+\xi_{2})|.$
+By the induction hypothesis, we now have
+$\displaystyle\sum_{\xi=0}^{b^{N}-1}|\hat{\nu}(y+\xi)|$ $\displaystyle\leqslant\sum_{\xi_{1}=0}^{b-1}g(b^{-1}y+b^{-1}\xi_{1})\Big(\max_{x}\sum_{\xi=0}^{b-1}g(x+\xi/b)\Big)^{N-1}$
+$\displaystyle\leqslant\Big(\max_{x}\sum_{\xi=0}^{b-1}g(x+\xi/b)\Big)^{N}.$
+This completes the proof. ∎
+Observe that the same proof cannot be used to prove the upper bound in Theorem 4.2. Indeed, the initial step of the induction would require the bound $|\hat{\nu}(y)|\geqslant 1$, which is not true for all $y$. The proof of the upper bound and the fact that the two bounds converge to the same limit as $L\to\infty$ is more subtle and it is affected by the location of the zeros of the function $g$.
+4.2. Comparing two Riemann sums
+In what follows we prove Proposition 4.1 and Theorem 4.2 without using anything from Subsection 4.1. We begin with some preparations. The purpose of this section is to prove a result estimating the ratio of two Riemann sums of the function $S_{L}$. This will be key for the proofs of both Proposition 4.1 and Theorem 4.2.
+Before stating this, we record some simple properties of the function $g$, which we will use repeatedly. We denote by $Z$ the multiset of zeros of $g$. We define the functions $f$ and $P$ implicitly by
+$g(x)=f(x)\prod_{z\in Z}\dist(x,z)=f(x)P(x).$
+Here $\dist(\cdot)$ refers to the natural distance in $\mathbb{R}/\mathbb{Z}$. We regard $b$ and $p$ as fixed, so the constants $c_{0}$, $C_{0}$, $C_{1}$ and $C_{2}$ below are allowed to depend on them.   Lemma 4.4.
+The following hold:
+(1)
+$g(0)=1$,
+(2)
+$|Z|\leqslant b-1$,
+(3)
+there is a constant $C_{0}>0$ such that $g(x)\geqslant\exp(-C_{0}x^{2})$ for all $x\in[-1/(2b),1/(2b)]$,
+(4)
+there is a constant $c_{0}\in(0,1/2]$ such that for all $x\in\mathbb{R}/\mathbb{Z}$, there are at most $b-2$ values of $a\in\{0,\ldots,b-1\}$ such that $\dist(x+a/b,Z)\leqslant c_{0}/b$,
+(5)
+$f^{\prime}$ exists and is continuous apart from finitely many singularities, where $f^{\prime}$ has a jump,
+(6)
+there is a constant $C_{1}$ such that $|f^{\prime}(x)|/f(x)\leqslant C_{1}$ for all $x\in\mathbb{R}/\mathbb{Z}$,
+(7)
+there is a constant $C_{2}$ such that $f(x)\leqslant C_{2}$ for all $x\in\mathbb{R}/\mathbb{Z}$.      Proof.
+Item (1) holds because $p$ is a probability vector. Item (2) holds because, $g(x)=|Q(e(x))|$ for a polynomial $Q$ of degree at most $b-1$.
+For Item (3), since $g(0)=1$, we may by symmetry assume that $0<x\leqslant 1/(2b)$. Observe that $\operatorname{Im}(e(jx))>0$ for all $j\in\{1,\ldots,b-1\}$, hence
+$\operatorname{Im}\left(\sum_{j=0}^{b-1}p_{j}e(jx)\right)>0$
+unless $p_{0}=1$. In either case, we have $|g(x)|>0$ for $|x|\leqslant 1/(2b)$. The existence of $C_{0}$ follows from the smoothness of $g$ at $0$, continuity, and compactness.
+We turn to Item (4). We first show that $g$ cannot vanish along an arithmetic progression of step $1/b$ and length $b-1$ in $\mathbb{R}/\mathbb{Z}$. Suppose for a contradiction that $g$ vanishes at $x+a/b$ for some $x\in\mathbb{R}/\mathbb{Z}$ and all $a\in\{1,\ldots,b-1\}$. Then
+$g(x)=|Q(e(x))|,$
+where
+$Q(z)=\sum_{j=0}^{b-1}p_{j}z^{j}$
+is a polynomial of degree at most $b-1$ that vanishes at $e(x+a/b)$ for $a=1,\ldots,b-1$. It follows that
+$\displaystyle Q(z)$ $\displaystyle=\widetilde{c}\prod_{a=1}^{b-1}(z-e(x+a/b))=\widetilde{c}e(x)^{b-1}\prod_{a=1}^{b-1}(e(-x)z-e(a/b))$
+$\displaystyle=\widetilde{c}e(x)^{b-1}\sum_{j=0}^{b-1}(e(-x)z)^{j},$
+for some $\widetilde{c}\in\mathbb{C}$. Since $p$ is a probability vector, this forces $e(-x)=1$ and $\widetilde{c}=1/b$. However, we explicitly excluded $p=(1/b,\ldots,1/b)$, so this is not possible. This contradiction proves our claim. The existence of $c_{0}$ follows again by continuity and compactness.
+Items (5) and (6) are immediate from the definitions.
+Item (7) holds because $g(x)/P(x)$ is a continuous function on $\mathbb{R}/\mathbb{Z}$. Indeed, by considering the Taylor series expansion of $g$ around each point $z\in Z$, it can be seen that $g(x)=O(\dist(x,z)^{m})$, where $m$ is the multiplicity of $z$ in $Z$. ∎
+In what follows, we continue to use $c_{0}$, $C_{0}$, $C_{1}$ and $C_{2}$ to denote constants for which Lemma 4.4 holds. Now we state the main result of this subsection.   Proposition 4.5.
+Let $x_{1},x_{2}\in\mathbb{R}/\mathbb{Z}$ and let
+$\mathcal{X}_{j}=\{x_{j}+a/b^{L}:a=0,\ldots,b^{L}-1\}$
+for $j=1,2$. Then for $L\geqslant 2^{21}b^{8}(1+\log C_{2}/\log b)$, we have
+$\frac{\sum_{x\in\mathcal{X}_{1}}S_{L}(x)}{\sum_{x\in\mathcal{X}_{2}}S_{L}(x)}\leqslant 4b\exp(b^{2}L^{3/4}(C_{1}+\log L+\log c_{0}^{-1}+2b)).$
+We introduce some notation needed in the proof of Proposition 4.5. Fix $j_{0}\in\mathbb{N}$ such that $L^{3/4}\leqslant b^{j_{0}}<bL^{3/4}$. Write $\mathcal{J}$ for the collection of intervals of the form
+$[a/b^{L-1-j_{0}},(a+1)/b^{L-1-j_{0}})$
+for $a=0,\ldots,b^{L-1-j_{0}}-1$. We partition $\mathcal{J}$ into two subsets $\mathcal{J}^{(1)}$ and $\mathcal{J}^{(2)}$ as follows. Let $J\in\mathcal{J}$. We set $J\in\mathcal{J}^{(1)}$ if the number of $n\in\{0,\ldots,L-1\}$ such that there is $x$ with $\dist(x,J)\leqslant Lb^{-L}$ and $b^{n}x\in Z$ is less than $L^{3/4}/(2b)$. Otherwise we put $J\in\mathcal{J}^{(2)}$.
+Let us briefly outline the proof of Proposition 4.5, which occupies the rest of this section. If $J\in\mathcal{J}^{(1)}$, we show that the values of $S_{L}$ on $J$ are comparable to each other within a multiplicative error of the rough size specified in the proposition except for points in small neighbourhoods of the zeros of $S_{L}$. We will also show that among the points $x\in\mathcal{X}_{2}\cap J$, a substantial proportion are not too close to a zero of $S_{L}$ in the above sense. If $J\in\mathcal{J}^{(2)}$, we will show that $S_{L}$ is very small on $J$ making the contribution of $\mathcal{X}_{1}\cap J$ negligible.
+We begin by estimating the contribution of the intervals in $\mathcal{J}^{(1)}$.   Lemma 4.6.
+Let $J\in\mathcal{J}^{(1)}$, and let $x_{1},x_{2}\in J$. Suppose that $\dist(b^{n}x_{2},Z)\geqslant\alpha b^{n-L}$ for some $\alpha\in(0,1/2]$ and for all $n=0,\ldots,L-1$. Then
+$\frac{S_{L}(x_{1})}{S_{L}(x_{2})}\leqslant\exp(b^{2}L^{3/4}(C_{1}+\log L+\log\alpha^{-1}+2b)).$      Proof.
+We write
+$G_{L}(x)=\prod_{n=0}^{L-1}f(b^{n}x).$
+We note that
+$\frac{|G_{L}^{\prime}(x)|}{G_{L}(x)}\leqslant\sum_{n=0}^{L-1}b^{n}\frac{|f^{\prime}(b^{n}x)|}{f(b^{n}x)}\leqslant\frac{b^{L}-1}{b-1}C_{1}.$
+This means that
+$\displaystyle|\log(G_{L}(x_{2}))-\log(G_{L}(x_{1}))|$ $\displaystyle\leqslant\Big|\int_{x_{1}}^{x_{2}}\frac{G_{L}^{\prime}(x)}{G_{L}}{\,{\rm d}}x\Big|\leqslant|x_{1}-x_{2}|\frac{b^{L}-1}{b-1}C_{1}$
+$\displaystyle\leqslant b^{j_{0}+1}C_{1}\leqslant b^{2}L^{3/4}C_{1}.$
+Thus
+$G_{L}(x_{1})\leqslant\exp(b^{2}L^{3/4}C_{1})G_{L}(x_{2}).$
+Now we consider the contribution of the factor $P(b^{n}x)$ in $S_{L}$. We recall that
+$\frac{P(b^{n}x_{1})}{P(b^{n}x_{2})}=\prod_{z\in Z}\frac{\dist(b^{n}x_{1},z)}{\dist(b^{n}x_{2},z)}.$
+By assumption, $\dist(b^{n}x_{2},z)\geqslant\alpha b^{n-L}$. In addition,
+$\dist(b^{n}x_{1},z)\leqslant b^{n}\dist(x_{1},x_{2})+\dist(b^{n}x_{2},z)\leqslant b^{n-L+2}L^{3/4}+\dist(b^{n}x_{2},z).$
+Therefore,
+$\frac{\dist(b^{n}x_{1},z)}{\dist(b^{n}x_{2},z)}\leqslant 1+\alpha^{-1}b^{2}L^{3/4}.$
+So we get
+$\frac{P(b^{n}x_{1})}{P(b^{n}x_{2})}\leqslant(1+\alpha^{-1}b^{2}L^{3/4})^{b}.$
+We improve on this for those $n\in\{0,\ldots,L-1\}$ such that there is no $x$ with $\dist(x,J)\leqslant Lb^{-L}$ and $b^{n}x\in Z$. If $n$ has this property, then $\dist(b^{n}x_{2},z)\geqslant Lb^{n-L}$ for all $z\in Z$, and estimating as above, we get
+$\frac{P(b^{n}x_{1})}{P(b^{n}x_{2})}\leqslant\prod_{z\in Z}\frac{\dist(b^{n}x_{1},z)}{\dist(b^{n}x_{2},z)}\leqslant(1+L^{-1}b^{2}L^{3/4})^{b}\leqslant\exp(b^{3}L^{-1/4}).$
+Putting the two estimates together, and using the defining property of $\mathcal{J}^{(1)}$, gives
+$\displaystyle\frac{\prod_{n=0}^{L-1}P(b^{n}x_{1})}{\prod_{n=0}^{L-1}P(b^{n}x_{2})}\leqslant$ $\displaystyle\exp(b^{3}L^{-1/4})^{L}(1+\alpha^{-1}b^{2}L^{3/4})^{bL^{3/4}}$
+$\displaystyle\leqslant$ $\displaystyle\exp(bL^{3/4}(\log L+\log\alpha^{-1}+2b)).$
+Combining the estimates for $G_{L}$ and $\prod(P(b^{n}x))$, we get the claim. ∎    Lemma 4.7.
+Let $J\in\mathcal{J}^{(1)}$ and let $x_{0}\in J$. Let
+$\mathcal{X}=\{x_{0}+a/b^{L}:a=0,\ldots,b^{L}-1\}\cap J.$
+Then
+$|\{x\in\mathcal{X}:\text{ $\dist(b^{n}x,Z)\geqslant c_{0}b^{n-L}$ for all $0\leqslant n\leqslant L-1$}\}|\geqslant b^{j_{0}}/2.$      Proof.
+Fix some $n\in\{0,\ldots,L-1\}$. Let $x_{1},x_{2}\in\mathcal{X}$ and $z\in Z$. If
+$\dist(b^{n}x_{1},z),\dist(b^{n}x_{2},z)<c_{0}b^{n-L},$
+then $\dist(b^{n}x_{1},b^{n}x_{2})<2c_{0}b^{n-L}$. Since $c_{0}\leqslant 1/2$, this is possible only if $b^{n}x_{1}=b^{n}x_{2}$. This means that
+$\displaystyle|\{x\in\mathcal{X}:\text{ $\dist(b^{n}x,z)<c_{0}b^{n-L}$}\}|$ $\displaystyle\leqslant\max\Big(\frac{b^{-(L-1-j_{0})}}{b^{-n}},1\Big)$
+$\displaystyle=\max(b^{n-L+1+j_{0}},1),$
+since $b^{-(L-1-j_{0})}$ is the length of the interval $J$ and $b^{-n}$ is the spacing between the points in question.
+We sum this up for all $z\in Z$ and $n=0,\ldots,L-1$ taking into account that $|Z|\leqslant b-1$ and that, for $n=L-1$, the number of $z\in Z$ such that there is $x\in\mathcal{X}$ with $\dist(b^{L-1}x,z)\leqslant c_{0}b^{-1}$ is at most $b-2$. (This is by Item (4) in Lemma 4.4.) We also use that $J\in\mathcal{J}^{(1)}$, hence the number of $n\in\{0,\ldots,L-1\}$ for which $\{x\in\mathcal{X}:\text{ $\dist(b^{n}x,z)<c_{0}b^{n-L}$}\}$ is non-empty is at most $L^{3/4}/(2b)\leqslant b^{j_{0}-1}/2$. We then get
+$\displaystyle|\{x\in\mathcal{X}:$ $\displaystyle\text{ $\dist(b^{n}x,Z)<c_{0}b^{n-L}$ for some $0\leqslant n\leqslant L-1$}\}|$
+$\displaystyle\leqslant(b-2)b^{j_{0}}+(b-1)\Big(\sum_{n=L-j_{0}}^{L-2}b^{n-L+1+j_{0}}+b^{j_{0}-1}/2\Big)$
+$\displaystyle\leqslant b^{j_{0}+1}-b^{j_{0}}+b^{j_{0}}/2=b^{j_{0}+1}-b^{j_{0}}/2.$
+Now we note that $|\mathcal{X}|=b^{j_{0}+1}$, and the claim follows. ∎    Proposition 4.8.
+Let $J\in\mathcal{J}^{(1)}$, and let $x_{1},x_{2}\in J$ lie within distance $b^{-L}$ of the left endpoint of $J$. Then
+$\frac{\sum_{a=0}^{b^{j_{0}+1}-1}S_{L}(x_{2}+a/b^{L})}{\sum_{a=0}^{b^{j_{0}+1}-1}S_{L}(x_{1}+a/b^{L})}\leqslant 2b\exp(b^{2}L^{3/4}(C_{1}+\log L+\log c_{0}^{-1}+2b)).$      Proof.
+Combining Lemmata 4.6 and 4.7, it follows that there are at least $b^{j_{0}}/2$ terms in the denominator that are at least
+$\exp(-b^{2}L^{3/4}(C_{1}+\log L+\log c_{0}^{-1}+2b))$
+times the maximum of the terms in the numerator. There are $b^{j_{0}+1}$ terms in total, so the claim follows. ∎
+Now we turn to the intervals in $\mathcal{J}^{(2)}$.   Lemma 4.9.
+Let $J\in\mathcal{J}^{(2)}$. Suppose $L\geqslant 2^{21}b^{8}$. Then
+$S_{L}(x)\leqslant C_{2}^{L}b^{-L^{3/2}/(100b^{2})}$
+for all $x\in J$.    Proof.
+Let $n\in\{0,\ldots,L-1\}$ be such that there are $y\in\mathbb{R}/\mathbb{Z}$ and $z\in Z$ with $\dist(J,y)\leqslant Lb^{-L}$ and $b^{n}y=z$. Then
+$P(b^{n}x)\leqslant\dist(b^{n}x,b^{n}y)\leqslant b^{n}\dist(x,y)\leqslant b^{n-L}(L+b^{2}L^{3/4})\leqslant b^{n-L}2Lb^{2}.$
+By the definition of $\mathcal{J}^{(2)}$, this gives
+$\prod_{n=0}^{L-1}P(b^{n}x)\leqslant\prod_{n=L-\lceil L^{3/4}/(2b)\rceil}^{L-1}b^{n-L}\cdot 2Lb^{2}\leqslant b^{-L^{3/2}/8b^{2}}(2Lb^{2})^{L^{3/4}}.$
+Using $\log(2Lb^{2})/\log b\leqslant 4L^{1/2}$, which is true for all $b\geqslant 2$, we get
+$\prod_{n=0}^{L-1}P(b^{n}x)\leqslant b^{-L^{3/2}/8b^{2}+4L^{5/4}}\leqslant b^{-L^{3/2}/(100b^{2})},$
+which implies the claim by item (7) in Lemma 4.4. ∎    Proof of Proposition 4.5.
+By Proposition 4.8, we have
+$\displaystyle\frac{\sum_{J\in\mathcal{J}^{(1)}}\sum_{x\in\mathcal{X}_{1}\cap J}S_{L}(x)}{\sum_{x\in\mathcal{X}_{2}}S_{L}(x)}$ $\displaystyle\leqslant\frac{\sum_{J\in\mathcal{J}^{(1)}}\sum_{x\in\mathcal{X}_{1}\cap J}S_{L}(x)}{\sum_{J\in\mathcal{J}^{(1)}}\sum_{x\in\mathcal{X}_{2}\cap J}S_{L}(x)}$
+$\displaystyle\leqslant 2b\exp(b^{2}L^{3/4}(C_{1}+\log L+\log c_{0}^{-1}+2b)).$
+On the other hand, by Lemma 4.9, we have
+$\sum_{J\in\mathcal{J}^{(2)}}\sum_{x\in\mathcal{X}_{1}\cap J}S_{L}(x)\leqslant C_{2}^{L}b^{L-L^{3/2}/(100b^{2})}\leqslant 1,$
+as $L\geqslant 100^{2}b^{4}(1+\log C_{2}/\log b)$. In addition, by applying Proposition 4.8 with $x_{1}=0$, we get
+$\displaystyle\sum_{x\in\mathcal{X}_{2}}S_{L}(x)$ $\displaystyle\geqslant\sum_{x\in\mathcal{X}_{2}\cap[0,b^{-L-1-j_{0}}]}S_{L}(x)$
+$\displaystyle\geqslant 1\cdot\exp(-b^{2}L^{3/4}(C_{1}+\log L+\log c_{0}^{-1}+2b))/(2b),$
+since $S_{L}(0)=1$. This gives us
+$\frac{\sum_{J\in\mathcal{J}^{(2)}}\sum_{x\in\mathcal{X}_{1}\cap J}S_{L}(x)}{\sum_{x\in\mathcal{X}_{2}}S_{L}(x)}\leqslant 2b\exp(b^{2}L^{3/4}(C_{1}+\log L+\log c_{0}^{-1}+2b)).$
+Combining our estimates for the contributions of $\mathcal{J}^{(1)}$ and $\mathcal{J}^{(2)}$, we get the claim. ∎
+4.3. Completing the proofs
+The next result establishes Theorem 4.2 assuming Proposition 4.1 holds. We will prove Proposition 4.1 afterwards.   Lemma 4.10.
+The limit
+$\lim_{N\to\infty}\frac{-\log\Big(\int_{0}^{1}\prod_{j=0}^{N-1}g(b^{j}x){\,{\rm d}}x\Big)}{\log b^{N}}$
+exists, and for all $L\in\mathbb{N}$, it is between
+$\frac{-\log\Big(\max_{x}b^{-L}\sum_{i=0}^{b^{L}-1}S_{L}(x+i/b^{L})\Big)}{\log b^{L}}$
+and
+$\frac{-\log\Big(\min_{x}b^{-L}\sum_{i=0}^{b^{L}-1}S_{L}(x+i/b^{L})\Big)}{\log b^{L}}.$      Proof.
+Fix some value of $L$. Notice that
+$\prod_{j=1}^{N-1}S_{L}(b^{jL}x)$
+is $b^{-L}$-periodic. This means that
+$\displaystyle\int_{0}^{1}\prod_{j=0}^{N-1}S_{L}(b^{jL}x){\,{\rm d}}x=$ $\displaystyle\int_{0}^{b^{-L}}\Big(\sum_{i=0}^{b^{L}-1}S_{L}(x+i/b^{L})\Big)\prod_{j=1}^{N-1}S_{L}(b^{jL}x){\,{\rm d}}x.$
+As
+$\int_{0}^{b^{-L}}\prod_{j=1}^{N-1}S_{L}(b^{jL}x){\,{\rm d}}x=b^{-L}\int_{0}^{1}\prod_{j=0}^{N-2}S_{L}(b^{jL}x){\,{\rm d}}x,$
+we have
+$\displaystyle\Big(\min_{x}b^{-L}\sum_{i=0}^{b^{L}-1}S_{L}(x+i/b^{L})\Big)\int_{0}^{1}\prod_{j=0}^{N-2}S_{L}(b^{jL}x){\,{\rm d}}x$
+$\displaystyle\leqslant$ $\displaystyle\int_{0}^{1}\prod_{j=0}^{N-1}S_{L}(b^{jL}x){\,{\rm d}}x$
+$\displaystyle\leqslant$ $\displaystyle\Big(\max_{x}b^{-L}\sum_{i=0}^{b^{L}-1}S_{L}(x+i/b^{L})\Big)\int_{0}^{1}\prod_{j=0}^{N-2}S_{L}(b^{jL}x){\,{\rm d}}x.$
+By induction, this leads to
+$\displaystyle\Big(\min_{x}b^{-L}\sum_{i=0}^{b^{L}-1}S_{L}(x+i/b^{L})\Big)^{N}$ $\displaystyle\leqslant\int_{0}^{1}\prod_{j=0}^{N-1}S_{L}(b^{jL}x){\,{\rm d}}x$
+$\displaystyle\leqslant\Big(\max_{x}b^{-L}\sum_{i=0}^{b^{L}-1}S_{L}(x+i/b^{L})\Big)^{N}.$
+Observe that, for all $N\in\mathbb{N}$, we have
+$\int_{0}^{1}\prod_{j=0}^{\lfloor N/L\rfloor-1}S_{L}(b^{jL}x){\,{\rm d}}x\geqslant\int_{0}^{1}\prod_{j=0}^{N-1}g(b^{j}x){\,{\rm d}}x\geqslant\int_{0}^{1}\prod_{j=0}^{\lfloor N/L\rfloor}S_{L}(b^{jL}x){\,{\rm d}}x.$
+Combining this with our previous bounds, we get
+$\liminf_{N\to\infty}\frac{-\log\Big(\int_{0}^{1}\prod_{j=0}^{N-1}g(b^{j}x){\,{\rm d}}x\Big)}{\log b^{N}}\geqslant\frac{-\log\Big(\max_{x}b^{-L}\sum_{i=0}^{b^{L}-1}S_{L}(x+i/b^{L})\Big)}{\log b^{L}}$
+and
+$\displaystyle\limsup_{N\to\infty}$ $\displaystyle\frac{-\log\Big(\int_{0}^{1}\prod_{j=0}^{N-1}g(b^{j}x){\,{\rm d}}x\Big)}{\log b^{N}}$
+$\displaystyle\leqslant\frac{-\log\Big(\min_{x}b^{-L}\sum_{i=0}^{b^{L}-1}S_{L}(x+i/b^{L})\Big)}{\log b^{L}}$
+Proposition 4.5 implies that the lower and upper bounds converge to the same limit as $L\to\infty$, and this completes the proof. ∎    Lemma 4.11.
+Let $N\in\mathbb{N}$ and $x\in[-b^{N}/2,b^{N}/2]$. Then
+$\Big|\log|\hat{\nu}(x)|-\log\Big(\prod_{j=1}^{N}g(b^{-j}x)\Big)\Big|\leqslant C_{0}.$      Proof.
+Note that, for all $j\geqslant N+1$, we have $b^{-j}x\in[-1/(2b),1/(2b)]$. By Item (3) of Lemma 4.4, this gives us
+$\displaystyle\prod_{j=N+1}^{\infty}g(b^{-j}x)\geqslant\exp(-C_{0}\sum_{j=N+1}^{\infty}b^{-2j}x^{2})$ $\displaystyle\geqslant\exp(-C_{0}\sum_{j=1}^{\infty}b^{-2j}/4)$
+$\displaystyle\geqslant\exp(-C_{0}).$
+Now the claim follows from (4.2). ∎    Proof of Proposition 4.1.
+We first prove
+$\displaystyle\lim_{N\to\infty}$ $\displaystyle\frac{-\log\Big(\int_{0}^{1}\prod_{j=0}^{N-1}g(b^{j}x){\,{\rm d}}x\Big)}{\log b^{N}}$
+$\displaystyle=\lim_{N\to\infty}\frac{-\log\Big(b^{-N}\sum_{a=0}^{b^{N}-1}\prod_{j=0}^{N-1}g(b^{j}(a/b^{N}))\Big)}{\log b^{N}}.$
+To this end, we note that
+$\int_{0}^{1}\prod_{j=0}^{N-1}g(b^{j}x){\,{\rm d}}x=\int_{0}^{1}b^{-N}\sum_{a=0}^{b^{N}-1}\prod_{j=0}^{N-1}g(b^{j}(x+a/b^{N})){\,{\rm d}}x.$
+By the intermediate value theorem, there is some $x_{0}\in\mathbb{R}/\mathbb{Z}$ such that
+$\int_{0}^{1}\prod_{j=0}^{N-1}g(b^{j}x){\,{\rm d}}x=b^{-N}\sum_{a=0}^{b^{N}-1}\prod_{j=0}^{N-1}g(b^{j}(x_{0}+a/b^{N})).$
+We apply Proposition 4.5 with $L=N$ and both with $x_{1}=0$, $x_{2}=x_{0}$ and $x_{1}=x_{0}$, $x_{2}=0$. We get that
+$\displaystyle\frac{\Big|\log\Big(\int_{0}^{1}\prod_{j=0}^{N-1}g(b^{j}x){\,{\rm d}}x\Big)-\log\Big(b^{-N}\sum_{a=0}^{b^{N}-1}\prod_{j=0}^{N-1}g(b^{j}(a/b^{N}))\Big)\Big|}{N}$
+$\displaystyle\qquad\qquad\qquad\qquad\qquad\qquad<C/N^{1/4}$
+for some constant $C$. This proves the claim.
+We observe that
+$\sum_{a=0}^{b^{N}-1}\prod_{j=0}^{N-1}g(b^{j}(a/b^{N}))=\sum_{a=0}^{b^{N}-1}\prod_{j=1}^{N}g(b^{-j}a)=\sum_{a=-\lfloor b^{N}/2\rfloor}^{\lceil b^{N}/2\rceil-1}\prod_{j=1}^{N}g(b^{-j}a),$
+where, for the second equality, we used that the function $\prod_{j=1}^{N}g(b^{-j}x)$ is $b^{N}$-periodic. By Lemma 4.11, we now have
+$\Bigg|\log\Bigg(\sum_{a=0}^{b^{N}-1}\prod_{j=0}^{N-1}g(b^{j}(a/b^{N}))\Bigg)-\log\Bigg(\sum_{a=-\lfloor b^{N}/2\rfloor}^{\lceil b^{N}/2\rceil-1}|\hat{\nu}(a)|\Bigg)\Bigg|\leqslant C_{0}.$
+Using this and $|\hat{\nu}(-x)|=|\hat{\nu}(x)|$, we get
+$\lim_{N\to\infty}\frac{-\log\Big(\sum_{a=0}^{b^{N}-1}\prod_{j=0}^{N-1}g(b^{j}(a/b^{N}))\Big)}{\log b^{N}}=\lim_{N\to\infty}\frac{-\log\Big(\sum_{a=0}^{\lceil b^{N}/2\rceil-1}|\hat{\nu}(a)|\Big)}{\log\lceil b^{N}/2\rceil}.$
+For any $Q$, there is $N$ such that $\lceil b^{N}/2\rceil\leqslant Q\leqslant\lceil b^{N+1}/2\rceil$ and
+$\sum_{a=0}^{\lceil b^{N}/2\rceil-1}|\hat{\nu}(a)|\leqslant\sum_{a=0}^{Q-1}|\hat{\nu}(a)|\leqslant\sum_{a=0}^{\lceil b^{N+1}/2\rceil-1}|\hat{\nu}(a)|.$
+This gives
+$\lim_{N\to\infty}\frac{-\log\Big(\lceil b^{N}/2\rceil^{-1}\sum_{a=0}^{\lceil b^{N}/2\rceil-1}|\hat{\nu}(a)|\Big)}{\log\lceil b^{N}/2\rceil}=\lim_{Q\to\infty}\frac{-\log\Big(Q^{-1}\sum_{a=0}^{Q-1}|\hat{\nu}(a)|\Big)}{\log Q}.$
+The existence of this limit implies that it must equal $\hat{\kappa}_{1}(\nu)$, which completes the proof. ∎
+5. Analytic bounds
+The purpose of this section is to prove Proposition 2.4 for $b\geqslant 111$ and Proposition 2.5 for $b\geqslant 112$. We also prove Theorem 2.6.
+To these ends, we prove a simple analytic bound for some exponential sums in the next lemma. The results will follow from this using Theorem 4.2.   Lemma 5.1.
+Let $3\leqslant l\leqslant b$ and $a$ be integers, and let $d\in\mathbb{Z}_{\geqslant 1}$ be coprime to $b$. Then
+$\sum_{j=0}^{b-1}\Big|\sum_{k=0}^{l-1}e((x+j/b)(dk+a))\Big|\leqslant b(1+\log(2l))+3l+2$
+for all $x\in\mathbb{R}$.    Proof.
+We assume, as we may, that $a=0$, for a factor of $e((x+j/b)a)$ can be pulled out of the inner sum, which does not affect its absolute value. Note that
+$\sum_{j=0}^{b-1}\Big|\sum_{k=0}^{l-1}e((x+j/b)dk)\Big|=\sum_{j=0}^{b-1}f(xd+jd/b)=\sum_{j=0}^{b-1}f(xd+j/b),$
+where
+$f(t)=\Big|\sum_{k=0}^{l-1}e(tk)\Big|=\Big|\frac{e(tl)-1}{e(t)-1}\Big|.$
+Here we have used that $d$ is coprime to $b$.
+We record a few estimates for the function $f$. First, for all $t$ we have $0\leqslant f(t)\leqslant l$. Second, using the estimates
+$2\geqslant|e(y)-1|=2\sin(\pi\|y\|)\geqslant 4\|y\|,$
+where $\|y\|$ is the distance of $y$ to the nearest integer, we have
+$f(t)\leqslant\frac{1}{2\|t\|}$
+for all $t$. Third, we have $|e(t)-1|\geqslant 1$ for $t\in[1/6,5/6]$, which gives us
+$f(t)\leqslant 2$
+for all such $t$.
+In what follows, we assume as we may that $xd\in[0,1/b)$. Note that
+$\sum_{j=0}^{b-1}f(xd+j/b){\mathds{1}}(xd+j/b\in[0,1/2l)\cup[1-1/2l,1))\leqslant l(b/l+1).$
+In addition,
+$\displaystyle\sum_{j=0}^{b-1}f(xd+j/b){\mathds{1}}(xd+j/b\in[1/2l,1/6))$ $\displaystyle\leqslant l+b\int_{1/2l}^{1/6}\frac{1}{2t}dt$
+$\displaystyle=l+\frac{b}{2}(\log(2l)-\log 6),$
+and similarly
+$\sum_{j=0}^{b-1}f(xd+j/b){\mathds{1}}(xd+j/b\in[5/6,1-1/2l))\leqslant l+\frac{b}{2}(\log(2l)-\log 6).$
+Finally,
+$\sum_{j=0}^{b-1}f(xd+j/b){\mathds{1}}(xd+j/b\in[1/6,5/6))\leqslant 2(2b/3+1).$
+Putting together our estimates and using that $4/3<\log 6$, we get
+$\sum_{j=0}^{b-1}f(xd+j/b)\leqslant b(1+\log(2l))+3l+2,$
+as required. ∎    Lemma 5.2.
+Let $b\in\mathbb{Z}_{\geqslant 3}$, and suppose $D\subset\{0,1,\ldots,b-1\}$ with $\#D=b-1$. Then
+$\hat{\kappa}_{1}(\nu_{b,D})\geqslant\frac{\log(b-1)}{\log b}-\frac{\log(5+\log(2b)+2/b)}{\log b}.$
+A simple numerical calculation shows that the lemma implies Proposition 2.4 for $b\geqslant 111$ and Proposition 2.5 for $b\geqslant 112$.   Proof.
+Taking $L=1$ in Theorem 4.2, we have
+$\hat{\kappa}_{1}(\nu)\geqslant\frac{-\log\max_{x}b^{-1}\sum_{i=0}^{b-1}g(x+i/b)}{\log b}.$  (5.1)
+We write
+$\sum_{i=0}^{b-1}(b-1)g(x+i/b)=\sum_{i=0}^{b-1}\Big|\sum_{k\in D}e((x+i/b)k)\Big|\leqslant\sum_{i=0}^{b-1}\Big|\sum_{k=0}^{b-1}e((x+i/b)k)\Big|+b.$
+Using Lemma 5.1 with $a=0$, $d=1$ and $l=b$, we get
+$\sum_{i=0}^{b-1}(b-1)g(x+i/b)\leqslant b(5+\log(2b))+2.$
+We plug this into (5.1) and get the claim of the lemma. ∎    Proof of Theorem 2.6.
+The upper bound for $\hat{\kappa}_{1}(\nu)$ is clear because
+$\hat{\kappa}_{1}(\nu)\leqslant\hat{\kappa}_{2}(\nu)=\mathrm{dim}_{\mathrm{H}}(\nu).$
+For the lower bound, we use Lemma 5.1 and get
+$\sum_{i=0}^{b-1}lg(x+i/b)\leqslant b(1+\log(2l))+3l+2.$
+We plug this into (5.1), and get
+$\hat{\kappa}_{1}(\nu)\geqslant\frac{\log l}{\log b}-\frac{\log(1+\log(2l)+(3l+2)/b)}{\log b}.$
+This proves the claim, since $\mathrm{dim}_{\mathrm{H}}\nu=\log l/\log b$ and $3l+2<3b$. ∎
+6. Numerical estimates
+The purpose of this section is to prove Propositions 2.4 and 2.5 in the remaining cases of $b\leqslant 111$. To this end, we estimate $\hat{\kappa}_{1}(\nu)$ numerically using Theorem 4.2. We compute
+$F_{L}(x):=\sum_{i=0}^{b-1}S_{L}(x+i/b^{L})=\sum_{i=0}^{b-1}\prod_{j=0}^{L-1}g(b^{j}(x+i/b^{L}))$  (6.1)
+along a sufficiently dense arithmetic progression, and bound the Lipschitz constant to understand the behaviour between these points. The inequality
+$|e({\theta})-1|\leqslant 2\pi|{\theta}|$
+assures us that ${\mathrm{Lip}}(g)\leqslant 2\pi(b-1)$. As $\|g\|_{\infty}\leqslant 1$, it then follows from the telescoping identity
+$a_{1}\cdots a_{s}-b_{1}\cdots b_{s}=\sum_{i\leqslant s}(a_{i}-b_{i})\prod_{j<i}a_{j}\prod_{j>i}b_{j}$
+that
+${\mathrm{Lip}}(F_{L})\leqslant b^{L}{\mathrm{Lip}}(S_{L})\leqslant b^{L}\sum_{j=0}^{L-1}2\pi(b-1)\cdot b^{j}=2\pi b^{L}(b^{L}-1).$  (6.2)
+For $\delta>0$, denote by $A_{\delta,L}$ the arithmetic progression $k\delta$ for $k=0,\ldots,\lceil(2b^{L}\delta)^{-1}\rceil$. If we show that
+$\max_{x\in A_{\delta,L}}F_{L}(x)<b^{(1-\tau)L}-\delta b^{L}(b^{L}-1)\pi,$  (6.3)
+For some $\tau$, $\delta$ and $L$, then Theorem 4.2 and the above Lipschitz estimate imply that $\hat{\kappa}_{1}(\nu)\geqslant\tau$.
+Using the software SageMath [15], we verified (6.3) for the missing-digit measures $\nu=\nu_{b,\{0,\ldots,b-1\}\backslash\{a\}}$ for $b=4$ and $a=0$, and for
+$b\in\{5,6\},\qquad a\in\{0,\ldots,\lfloor(b-1)/2\rfloor\}$
+with $\tau=1/2$, $L=2$ and $\delta=10^{-5}$, except that for $b=5$, $a=1$, we chose $L=4$ and $\delta=5\cdot 10^{-7}$. We note that the missing-digit measure $\nu_{b,\{0,\ldots,b-1\}\backslash\{b-1-a\}}$ is the image of $\nu_{b,\{0,\ldots,b-1\}\backslash\{a\}}$ under the map $x\mapsto 1-x$, which does not change Fourier $\ell^{1}$ dimension. For this reason, it is enough to do the calculations for $a\in\{0,\ldots,\lfloor(b-1)/2\rfloor\}$. This proves Proposition 2.4 for $b\leqslant 6$.   Remark 6.1.
+We note that $\hat{\kappa}_{1}(\nu)<1/2$ for the remaining choices of parameters, namely
+$(b,a)\in\{(3,0),(3,1),(3,2),(4,1),(4,2)\}.$  (6.4)
+To show this, it is enough to verify
+$\min_{x\in A_{\delta,L}}F_{L}(x)>b^{(1-\tau)L}+\delta\cdot 2b^{L}(b^{L}-1)\pi,$  (6.5)
+for some choices of $L$ and $\delta$ and $\tau=1/2$, due to the upper bound for $\hat{\kappa}_{1}(\nu)$ in Theorem 4.2. We carried this out with $L=2$ and ${\delta}=(10)^{-4}$ in all cases given by (6.4).
+Again using the software SageMath [15], we verified (6.3) with
+$\tau=\log b/(2\log(b-1))$
+in the cases $b\in\{7,8\}$, $a\in\{0,\ldots,\lfloor(b-1)/2\rfloor\}$ with $L=2$, $\delta=10^{-5}$ and in the cases $b\in\{9,\ldots,111\}$, $a\in\{0,\ldots,\lfloor(b-1)/2\rfloor\}$ with $L=1$, $\delta=10^{-4}$. This proves both Propositions 2.4 and 2.5 in the cases $b=7,\ldots,111$. The proofs of both propositions are now complete.
+In the appendix, we provide all of the SageMath code used to carry out the calculations in this section.
+Appendix A Code
+Here we provide the SageMath code we used to carry out the numerical calculations in the paper. The program uses interval arithmetic, which means that instead of storing a single floating point number for a variable, it stores two, a rigorous upper and a rigorous lower bound.
+sage: reset()sage: sage.rings.real_mpfi.printing_style = ’brackets’ # Prints rigorous lower and upper boundssage: pi_=RIF(pi) # Converts pi to an intervalsage: I_= CIF(I) # Converts I to a complex boxsage: def e_ (x): # Computes the function e(x) defnied in (2.1)....: return exp(RIF(2)*I_*pi_*x)sage: def g (a,b,x): # Computes the function g(x) defined # in (4.1) for the natural measure on # K_b,D with D={0,...,b-1}\{a} # First, we compute the sum e_(jx) for j=0..b-1....: if (abs(e_(x)-RIF(1))+RIF(-10^(-10),10^(-10))).contains_zero() : # If x is close to an integer, we just compute the sum....: Su=RIF(0)....:for j in [0..b-1]:....: Su=Su+e_(RIF(j)*x)....: else: # Otherwise, we use the closed formula....: Su=(e_(RIF(b)*x)-RIF(1))/(e_(x)-RIF(1))....: return abs((Su-e_(RIF(a)*x))/RIF(b-1))sage: def S (a,b,L,x): # Computes the function S_L(x) # defined in (4.3)....:Pr=RIF(1)....: for j in [0..L-1]:....: Pr=Pr*g(a,b,RIF(b^j)*x)....:return Prsage: def F (a,b,L,x): # Computes the function F_L(x) # defined in (6.1)....: Su = RIF(0)....: for j in [0..b^L-1] :....: Su = Su+S(a,b,L,x+RIF(j/b^L))....: return Susage: def TEST_6_3 (a,b,L,delta,tau): # Returns a positive value # if (6.3) holds.....: max_ =RIF(0)....: limit=ceil((1/(RIF(2*b^L)*delta)).upper())....: for k in [0..limit]:....: FF=F(a,b,L,RIF(k)*delta)....: if max_ < FF:....: max_ = FF....:return RIF(b)^((RIF(1)-tau)*RIF(L))-delta*RIF(b^L*(b^L-1))*pi_-max_sage: def TEST_6_5 (a,b,L,delta,tau): # Returns a negative value # if (6.5) holds.....: min_ =RIF(b^L)....: limit=ceil((1/(RIF(2*b^L)*delta)).upper())....: for k in [0..limit]:....: FF=F(a,b,L,RIF(k)*delta)....: if min_ < FF:....:min_ = FF....: return RIF(b)^((RIF(1)-tau)*RIF(L))-delta*RIF(b^L*(b^L-1))*pi_-min_# Proving Proposition 2.4 for b<=6sage: L=2sage: delta=RIF(10^(-5))sage: tau=RIF(1/2)sage: for [b,a] in [[4,0], [5,0], [5,2], [6,0], [6,1], [6,2]] :....: print("b=", b,"a=", a,":",TEST_6_3(a,b,L,delta,tau))sage: L=4sage: delta=RIF(5*10^(-7))sage: tau=RIF(1/2)sage: b=5sage: a=1sage: print("b=", b,"a=", a,":",TEST_6_3(a,b,L,delta,tau))# Proving (6.5) for the parameters in (6.4)sage: L=2sage: delta=RIF(10^(-4))sage: tau=RIF(1/2)sage: for [b,a] in [[3,0],[3,1],[4,1]] :....: print("b=", b,"a=", a,":",TEST_6_5(a,b,L,delta,tau))sage: def Tau (b): # Computes the value of tau needed to prove Proposition 2.5....:return log(RIF(b))/(RIF(2)*log(RIF(b-1)))# Proving Proposition 2.5 and the remaining cases of Proposition 2.4sage: L=2sage: delta=RIF(10^(-5))sage: for b in [7,8] :....: for a in [0..floor((b-1)/2)] :....:print("b=", b,"a=", a,":",TEST_6_3(a,b,L,delta,Tau(b)))sage: L=1sage: delta=RIF(10^(-4))sage: for b in [9..111] :....: for a in [0..floor((b-1)/2)] :....: print("b=", b,"a=", a,":",TEST_6_3(a,b,L,delta,Tau(b)))
+References
+[1]  S. Baker, Intrinsic Diophantine Approximation for overlapping iterated function systems, Math. Ann. 388 (2024), 3259–3297.
+[2]  R. Broderick, L. Fishman and A. Reich, Intrinsic approximation on Cantor-like sets, a problem of Mahler, Mosc. J. Comb. Number Theory 1 (2011), 291–300.
+[3]  Y. Bugeaud and A. Durand, Metric Diophantine approximation on the middle-third Cantor set, J. Eur. Math. Soc. 18 (2016), 1233–1272.
+[4]  W. Castryck, R. Cluckers, P. Dittmann and K. H. Nguyen, The dimension growth conjecture, polynomial in the degree and without logarithmic factors, Algebra & Number Theory 14 (2020), 2261–2294.
+[5]  L. Fishman and D. Simmons, Intrinsic approximation for fractals defined by rational iterated function systems: Mahler’s research suggestion, Proc. Lond. Math. Soc. (3) 109 (2014), 189–212.
+[6]  L. Grafakos, Classical Fourier analysis, third edition, Graduate Texts in Mathematics 249, Springer, New York, 2014.
+[7]  O. Khalil and M. Lüthi, Random Walks, Spectral Gaps, and Khintchine’s Theorem on Fractals, Invent. math. 232 (2023), 713–831.
+[8]  J. Levesley, C. Salp and S. Velani, On a problem of K. Mahler: Diophantine approximation and Cantor sets, Math. Ann. 338 (2007), 97–118.
+[9]  P. Mattila, Fourier Analysis and Hausdorff Dimension, Cambridge University Press, 2015.
+[10]  A. Rahm, N. Solomon, T. Trauthwein, B. Weiss, The distribution of rational numbers on Cantor’s middle thirds set, Unif. Distrib. Theory 15 (2020), 73–92.
+[11]  J. Schleischitz, On intrinsic and extrinsic rational approximation to Cantor sets, Ergodic Theory Dynam. Systems 41 (2021), 1560–1589.
+[12]  B. Tan, B. Wang and J. Wu, Mahler’s question for intrinsic diophantine approximation on triadic Cantor set: the divergence theory, Math. Z. 306, 2 (2024).
+[13]  B. Weiss, Almost no points on a Cantor set are very well approximable, R. Soc. Lond. Proc. Ser. A Math. Phys. Eng. Sci. 457 (2001), 949–952.
+[14]  H. Yu, Rational points near self-similar sets, arXiv:2101.05910.
+[15]  P. Zimmermann, A. Casamayou, N. Cohen, G. Connan, T. Dumont, L. Fousse, F. Maltey, M. Meulien, M. Mezzarobba, C. Pernet, N. M. Thiéry, E. Bray, J. Cremona, M. Forets, A. Ghitza, H. Thomas, Computational mathematics with SageMath, Society for Industrial and Applied Mathematics (SIAM), Philadelphia, PA, 2018, pp xiv+464.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

@@ -1,0 +1,1402 @@
+Sums of Kloosterman fractions and applications              Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+1.1 Main results
+1.2 Applications
+1.3 Informal outline
+1.4 Some technical highlights
+1.5 General notation
+2 Preliminaries
+2.1 Standard arithmetic tools
+2.2 Spectral estimates with automorphic forms
+3 From Kloosterman fractions to Kloosterman sums
+3.1 Setup
+3.2 The first Cauchy–Schwarz
+3.3 Switching divisors and swapping moduli
+3.4 Separation of variables
+3.5 The second Cauchy–Schwarz
+3.6 Completion of Kloosterman sums
+3.7 Using the Weil bound
+4 Using the spectral theory of automorphic forms
+4.1 A large sieve with level averaging
+4.2 Spectral bounds for sums of Kloosterman sums
+4.3 Completing the proof
+5 Applications
+5.1 Twisted moments of zeta
+5.2 Convolutions in APs
+5.3 A determinant equation
+References      License: arXiv.org perpetual non-exclusive license   arXiv:2611.34917v1 [math.NT] 25 Nov 2026
+Sums of Kloosterman fractions and applications   Alexandru Pascadi  Address: Mathematisches Institut, Endenicher Allee 60, 53115 Bonn, Germany  Email address: alexpascadi@gmail.com  Abstract.
+We obtain improved bounds for bilinear and trilinear forms with Kloosterman fractions, building on the works of Duke–Friedlander–Iwaniec and Bettin–Chandee. Our results use the spectral theory of automorphic forms, and save $N^{1/12}A^{1/3}$ over the trivial bound when $M=N$ and $A$ is small. In the exceptional Maass spectrum, we rely on a new large sieve inequality with averaging over the levels, which may be of independent interest.
+Applications include an asymptotic for the second moment of the zeta function twisted by a Dirichlet polynomial of length $T^{0.532}$ (improving Bettin–Chandee–Radziwiłł’s $T^{0.515}$ and Dong–Robles–Zeindler’s $T^{0.518}$), as well as an improved level of distribution for unbalanced convolutions (improving results of Fouvry–Radziwiłł, Wright, and Dong–Robles–Zeindler).  Contents
+1 Introduction
+2 Preliminaries
+3 From Kloosterman fractions to Kloosterman sums
+4 Using the spectral theory of automorphic forms
+5 Applications
+References
+1. Introduction
+1.1. Main results
+Let $M,N\in\mathbb{Z}_{+}$, $a\in\mathbb{Z}\setminus\{0\}$, and consider bilinear forms of the shape
+(1.1)  $\mathop{\sum_{m=1}^{M}\sum_{n=1}^{N}}_{(m,n)=1}\alpha_{m}\beta_{n}\,e\left(a\frac{\overline{m}}{n}\right),$
+where $e(t)=e^{2\pi it}$, $\overline{m}m\equiv 1\ (\textnormal{mod }n)$, and $(\alpha_{m}),(\beta_{n})$ are complex sequences. Sums of this kind occur in many arithmetic problems concerning moments of $L$-functions [DFI97a, BCR17], the distribution of convolutions in arithmetic progressions [FR22], and also level-aspect subconvexity11 1 For recent bounds towards subconvexity for $\textnormal{GL}_{2}\times\textnormal{GL}_{2}$ by spectral reciprocity, see Humphries–Yang [HY26]. [AKK+26].
+A bound for 1.1 which only depends on the $\ell^{2}$ norms $\|\alpha\|$, $\|\beta\|$ is equivalent to a bound for the largest singular value22 2 When $M=N$ and $a$ is small, this matrix is essentially self-adjoint, so one can alternatively work with eigenvalues. of the $M\times N$ matrix with entries $e(a\overline{m}/n)\mathbbm{1}_{(m,n)=1}$, giving one way to quantify randomness in the distribution of modular inverses. Indeed, this matrix has at most $\min(M,N)$ nonzero singular values and their sum of squares is $\approx MN$, so the largest singular value must be at least $\approx(M+N)^{1/2}$; this is essentially sharp for a matrix of independent random phases. One may therefore conjecture (see, e.g., [DFI97b, (2.20)]) an upper bound of $(M+N)^{1/2+o(1)}|a|^{o(1)}$ for the largest singular value, which corresponds to square-root cancellation in either $M$ or $N$ in 1.1.
+However, even beating the trivial Cauchy–Schwarz bound of $\|\alpha\|\|\beta\|\sqrt{MN}$ for 1.1 has proven to be very challenging in the balanced regime $M\approx N$. The first power saving in the balanced case was due to Duke–Friedlander–Iwaniec [DFI97b, Theorem 2], who saved a factor of $N^{1/48-o(1)}$ for fixed $a$; their proof used a clever amplification argument along with Cauchy–Schwarz, Fourier analysis, and the Weil bound for Kloosterman sums. Bettin–Chandee [BC18, Theorem 1] improved this saving to $N^{1/20-o(1)}$, using a more efficient second Cauchy–Schwarz step.
+In this paper, we improve the results of Bettin–Chandee [BC18] using the spectral theory of automorphic forms, including new ingredients in the exceptional spectrum which build on previous work of the author [Pas26]. More specifically, we prove a large sieve inequality for exceptional Maass forms with averaging over the levels and sequences that may depend on the level in a specific way; this is given in Theorem 4.1, which may be of independent interest. We discuss its use in Section 1.3.
+Duke–Friedlander–Iwaniec [DFI97b, p. 35, after (3.27)] had raised the possibility of applying the spectral estimates of Deshouillers–Iwaniec [DI82] to the sums of Kloosterman sums obtained in their argument; they pointed out that the level of the resulting automorphic forms grows rapidly with the length of the amplifier (as well as with a square-full part parameter), making the size of the resulting bounds unclear. In the revised version of a preprint, which appeared in the same week as the present manuscript, Dong–Robles–Zeindler [DRZ26] independently pursued a spectral approach and improved the saving in the balanced-sum fixed-$a$ regime to $N^{1/16-o(1)}$. Here we obtain a saving of $N^{1/12-o(1)}$ uniformly in $|a|\ll N^{4/3}$ for the bilinear forms.   Theorem 1.1.
+Let $N\in\mathbb{Z}_{+}$, $a\in\mathbb{Z}\setminus\{0\}$, and $(\alpha_{m})_{m=1}^{N}$, $(\beta_{n})_{n=1}^{N}$ be complex sequences. Then, uniformly in the range $|a|\ll N^{4/3}$, one has
+$\mathop{\sum_{m=1}^{N}\sum_{n=1}^{N}}_{(m,n)=1}\alpha_{m}\beta_{n}\,e\left(a\frac{\overline{m}}{n}\right)\ll\|\alpha\|\|\beta\|N^{11/12+o(1)}.$
+In applications, there is often an additional average over $a\leq A$ with a third sequence $(\nu_{a})$, which was first exploited by Bettin–Chandee [BC18]. Our second result improves their savings (as well as the recent savings of Dong–Robles–Zeindler [DRZ26]) in both the $N$ and $A$ aspects.   Theorem 1.2.
+Let $N,A\in\mathbb{Z}_{+}$ and $(\alpha_{m})_{m=1}^{N}$, $(\beta_{n})_{n=1}^{N}$, $(\nu_{a})_{a=1}^{A}$ be complex sequences. Then, uniformly in the range $A\ll N^{1/14}$, one has
+$\displaystyle\mathop{\sum_{m=1}^{N}\sum_{n=1}^{N}}_{(m,n)=1}\sum_{a=1}^{A}\alpha_{m}\beta_{n}\nu_{a}\,e\left(a\frac{\overline{m}}{n}\right)$ $\displaystyle\ll\|\alpha\|\|\beta\|\|\nu\|N^{11/12+o(1)}A^{1/6}.$
+The trivial Cauchy–Schwarz bound here is $\|\alpha\|\|\beta\|\|\nu\|N\sqrt{A}$. For balanced dyadic ranges $m,n\sim N$ and $A\ll N^{1/14}$, up to factors of $N^{o(1)}$, the savings over this bound given by Bettin–Chandee [BC18, Theorem 1], Dong–Robles–Zeindler [DRZ26, Theorem 1.1], and Theorem 1.2 are, respectively,
+$N^{1/20}A^{3/20},\qquad N^{1/16}A^{1/8},\qquad N^{1/12}A^{1/3}.$
+For the dependence on larger $|a|$ and $A$, see Corollaries 4.9 and 4.10 respectively. In particular, for $N^{1/14}\ll A\ll N^{1/10}$, Corollary 4.10 saves $N^{25/286}A^{79/286}$ over the trivial bound up to $N^{o(1)}$ factors, which continues to improve the saving of $N^{1/16}A^{1/8}$ from [DRZ26] in both aspects.
+Corollary 4.8 gives a more general result interpolating between the settings of Theorems 1.1 and 1.2, by considering a phase $e(\vartheta a\overline{m}/n)$ with an additional integer multiplier $\vartheta$ (with a sum over $a\leq A$ but no sum over $\vartheta$); this follows the formulation of Bettin–Chandee [BC18]. We give more general estimates for potentially-distinct $M,N$ in Theorems 3.10 and 4.7; in particular, Theorem 3.10 records an improvement in the $A$-aspect of the bounds of Bettin–Chandee [BC18] using only the Weil bound. For other ranges of the three lengths, see also the work of Shparlinski [Shp21].
+1.2. Applications
+Our first application concerns the second moment of the Riemann zeta function twisted by a Dirichlet polynomial with arbitrary coefficients. Let $T$ be large, let $w$ be a smooth function supported in $[1,2]$ with $w^{(j)}\ll_{j}(\log T)^{j}$ for $j\geq 0$, and put
+$P_{Y}(s):=\sum_{n\leq Y}\frac{c_{n}}{n^{s}},\qquad c_{n}\ll n^{o(1)}.$     Corollary 1.3.
+Let $Y=T^{\sigma}$ with $0\leq\sigma<207/389$ fixed. Then for some $\delta=\delta(\sigma)>0$ one has
+$\displaystyle\int_{\mathbb{R}}\left|\zeta(\tfrac{1}{2}+it)P_{Y}(\tfrac{1}{2}+it)\right|^{2}w(t/T)\,dt$
+$\displaystyle=\sum_{m,n\leq Y}\frac{c_{m}\overline{c_{n}}}{[m,n]}\int_{\mathbb{R}}\left(\log\frac{t(m,n)^{2}}{2\pi mn}+2\gamma\right)w(t/T)\,dt+O_{\sigma}(T^{1-\delta}),$
+where $\gamma$ is Euler’s constant.
+Balasubramanian–Conrey–Heath-Brown [BCHB85] obtained this asymptotic formula for $\sigma<1/2$, and Bettin–Chandee–Radziwiłł [BCR17, Theorem 1] extended it to33 3 Throughout this subsection, $\approx$ means truncation to 3 digits after the decimal point (so we round from below). $\sigma<17/33\approx 0.515$. In the same range, Pratt–Robles [PR18, Theorem 1.1] allowed shifts of size $O(1/\log T)$ in the two zeta factors. More recently, Dong–Robles–Zeindler [DRZ26, Theorem 1.2] obtained the shifted formula for $\sigma<14/27\approx 0.518$. Our corresponding range is $\sigma<207/389\approx 0.532$; we give the shifted formula with an error term uniform in $Y$ in Theorem 5.1.
+Our second application is to the distribution of unbalanced convolutions in arithmetic progressions.   Corollary 1.4.
+Let $k\in\mathbb{Z}_{+}$, $\varepsilon>0$, $M,N\geq 2$, $Q\geq 1$ and $MN/2\leq x\leq 4MN$. Let $(\alpha_{m})_{m\sim M}$ and $(\beta_{n})_{n\sim N}$ be complex sequences with $|\alpha_{m}|\leq\tau_{k}(m)$ and $|\beta_{n}|\leq\tau_{k}(n)$, where $\tau_{k}$ is the $k$-fold divisor function. Assume that $(\beta_{n})$ satisfies the Siegel–Walfisz condition (recalled in Section 5.2). Suppose that $\exp((\log x)^{\varepsilon})\leq N$ and $1\leq|a|\leq x^{175/389}$ with $a\in\mathbb{Z}$. Then, uniformly for
+$Q\leq x^{207/389-\varepsilon}N^{-468/389},$
+one has, for every $B>0$,
+(1.2)  $\sum_{\begin{subarray}{c}q\sim Q\\
+(q,a)=1\end{subarray}}\Bigg|\mathop{\sum\sum}_{\begin{subarray}{c}m\sim M,n\sim N\\
+x<mn\leq 2x\\
+mn\equiv a\ (\textnormal{mod }q)\end{subarray}}\alpha_{m}\beta_{n}-\frac{1}{\varphi(q)}\mathop{\sum\sum}_{\begin{subarray}{c}m\sim M,n\sim N\\
+x<mn\leq 2x\\
+(mn,q)=1\end{subarray}}\alpha_{m}\beta_{n}\Bigg|\ll_{k,\varepsilon,B}\frac{x}{(\log x)^{B}}.$
+Fouvry–Radziwiłł [FR22, Corollary 1.1(i)] obtained $Q\leq x^{17/33-\varepsilon}N^{-12/11}$, and Wright [Wri26, Corollary 2.2(i)] reduced the exponent $12/11\approx 1.090$ in the denominator to $28/33\approx 0.848$, by exploiting a fixed factor in the modulus of the Kloosterman fraction. Dong–Robles–Zeindler [DRZ26, Theorem 1.4] obtained $|a|^{6}Q^{27}N^{35}\leq x^{14-\varepsilon}$, giving an upper bound for $Q$ of roughly $x^{14/27}|a|^{-2/9}N^{-35/27}$. For fixed $a$ and $N=x^{o(1)}$, the limiting exponent of $Q$ thus increases from $17/33\approx 0.515$ in the first two results and $14/27\approx 0.518$ in the third to $207/389\approx 0.532$ in Corollary 1.4. The exponent of $N$ in our denominator is $468/389\approx 1.203$ (compared to $35/27\approx 1.296$), and the uniformity in the residue extends to $|a|\leq x^{175/389}$; we treat larger residues in Theorem 5.2.
+Finally, consider the determinant equation $m_{1}n_{2}-m_{2}n_{1}=\Delta$, with two smooth weights in $m_{1},m_{2}$ and two arbitrary weights in $n_{1},n_{2}$, as in the work of Duke–Friedlander–Iwaniec [DFI97a]. For fixed $f,g\in C_{c}^{\infty}((1,2))$ and complex sequences $(\alpha_{n})_{n\sim N},(\beta_{n})_{n\sim N}$, put
+$S_{\Delta}(N)=\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N,\ m_{1},m_{2}\in\mathbb{Z}\\
+m_{1}n_{2}-m_{2}n_{1}=\Delta\end{subarray}}\alpha_{n_{1}}\beta_{n_{2}}f(m_{1}/N)g(m_{2}/N).$     Corollary 1.5.
+Let $N\geq 2$. Uniformly for nonzero integers $\Delta$ with $|\Delta|\ll N^{4/3}$, one has
+$\displaystyle\Bigg|S_{\Delta}(N)-\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N\\
+(n_{1},n_{2})\mid\Delta\end{subarray}}\frac{(n_{1},n_{2})}{n_{1}n_{2}}\alpha_{n_{1}}\beta_{n_{2}}\int_{\mathbb{R}}f\left(\frac{x+\Delta}{Nn_{2}}\right)g\left(\frac{x}{Nn_{1}}\right)\,dx\Bigg|\ll_{f,g}\|\alpha\|\|\beta\|N^{11/12+o(1)}.$
+With the same factor of $\|\alpha\|\|\beta\|N^{o(1)}$, Bettin–Chandee [BC18, Corollary 1] obtained an error of $N^{19/20}$, while Dong–Robles–Zeindler [DRZ26, Theorem 1.3] obtained $\min(N^{19/20},|\Delta|^{3/8}N^{15/16})$. We treat larger values of $\Delta$ in Theorem 5.3.
+1.3. Informal outline
+Let us briefly sketch the new ideas behind Theorem 1.2, ignoring many technical points; we use $\lesssim$ to indicate imprecise inequalities which can be made precise by adding smooth weights, GCD constraints, $N^{o(1)}$ factors, and similar details. In the critical ranges, applying Cauchy–Schwarz in $m$ eliminates the $\alpha_{m}$’s and leaves us to bound roughly
+$\sum_{m\sim N}\bigg|\sum_{n\sim N}\sum_{a\sim A}\beta_{n}\nu_{a}\,e\left(a\frac{\overline{m}}{n}\right)\bigg|^{2}\stackrel{{\scriptstyle?}}{{\lesssim}}\|\beta\|^{2}\|\nu\|^{2}\frac{N^{2}A}{S^{2}},$
+where $S$ is the desired saving. Following Duke–Friedlander–Iwaniec [DFI97b], we introduce an amplifier supported on primes $\ell\sim L$. For technical reasons, we use an amplification setup closer to that of Maynard [May25]: we group the products $n\ell$ by their residue modulo $m$ (in fact, modulo a suitable multiple of $m$), and keep this out of Cauchy–Schwarz. On expanding the square, we obtain
+$\sum_{m\sim N}\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N\\
+\ell_{1},\ell_{2}\sim L\\
+n_{1}\ell_{1}\equiv n_{2}\ell_{2}\ (\textnormal{mod }m)\end{subarray}}\beta_{n_{1}}\overline{\beta}_{n_{2}}\sum_{a_{1},a_{2}\sim A}\nu_{a_{1}}\overline{\nu}_{a_{2}}e\left(a_{1}\frac{\overline{m}}{n_{1}}-a_{2}\frac{\overline{m}}{n_{2}}\right)\stackrel{{\scriptstyle?}}{{\lesssim}}\|\beta\|^{2}\|\nu\|^{2}\frac{NAL^{2}}{S^{2}}.$
+The diagonal terms cost roughly $\|\beta\|^{2}\|\nu\|^{2}NL$, allowing a saving of $S\leq(AL)^{1/2}$. Once we have dealt with the terms for which $n_{1}\ell_{1}=n_{2}\ell_{2}$ or $a_{1}\ell_{1}=a_{2}\ell_{2}$, we can replace $m$ by the nonzero complementary divisor $d=(n_{1}\ell_{1}-n_{2}\ell_{2})/m$, and focus on the critical range $d\sim L$. Up to a small Archimedean phase, reciprocity rewrites the exponential as
+$e\left(d(a_{1}\ell_{1}-a_{2}\ell_{2})\frac{\overline{n_{1}\ell_{1}}}{n_{2}\ell_{2}}\right).$
+We then apply Cauchy–Schwarz in $n_{1},n_{2}$ to eliminate the $\beta_{n}$’s. The fact that we keep both $a_{1}$ and $a_{2}$ inside allows us to retain the saving $S\leq(AL)^{1/2}$ from the diagonal terms, unlike in the work of Bettin–Chandee [BC18]. In the off-diagonal terms, writing $d^{\prime},\ell_{1}^{\prime},\ell_{2}^{\prime},a_{1}^{\prime},a_{2}^{\prime}$ for the second copy of the inner variables, Poisson summation in $n_{1}$ brings us to sums of Kloosterman sums like
+(1.3)  $\sum_{h\sim L^{4}}e\left(\frac{ht_{q}}{q}\right)\sum_{n_{2}\sim N}S\left(\Delta\overline{r},h;sn_{2}\right),$
+where
+(1.4)  $r=\ell_{1}\ell_{1}^{\prime}dd^{\prime},\quad s=\ell_{2}\ell_{2}^{\prime},\quad q=rs,\quad\frac{t_{q}}{q}\equiv\frac{\overline{\ell_{1}\ell_{2}^{\prime}d^{\prime}}}{d}+\frac{\overline{\ell_{1}^{\prime}\ell_{2}d}}{d^{\prime}}\ (\textnormal{mod }1),$
+$\Delta=d\ell_{1}^{\prime}\ell_{2}^{\prime}(a_{1}\ell_{1}-a_{2}\ell_{2})-d^{\prime}\ell_{1}\ell_{2}(a_{1}^{\prime}\ell_{1}^{\prime}-a_{2}^{\prime}\ell_{2}^{\prime})\ll AL^{4}.$
+The way that the phase $t_{q}/q$ depends on $d,d^{\prime},\ell_{1},\ell_{1}^{\prime},\ell_{2},\ell_{2}^{\prime}$ will be relevant. Keeping track of the ranges in the Cauchy–Schwarz and Poisson steps, the remaining goal is to bound 1.3, summed over $d,d^{\prime},\ell_{1},\ell_{1}^{\prime},\ell_{2},\ell_{2}^{\prime},a_{1},a_{1}^{\prime},a_{2},a_{2}^{\prime}$, by roughly $\|\nu\|^{4}N^{2}A^{2}L^{8}/S^{4}$.
+The Kuznetsov trace formula relates the inner sums in 1.3 to the Fourier coefficients of automorphic forms $f$ of level $q$ and spectral parameters up to $O(1+X^{-1})$, where in the critical range $\Delta\asymp AL^{4}$,
+$X:=\frac{Ns\sqrt{r}}{\sqrt{|\Delta|L^{4}}}\asymp\frac{N}{\sqrt{A}}\gg 1.$
+Let us first consider the regular spectrum where $f$ is a holomorphic form, Eisenstein series, or a Maass form obeying Selberg’s eigenvalue conjecture. Applying Cauchy--Schwarz44 4 One could, in principle, try to keep $a_{1},a_{1}^{\prime},a_{2},a_{2}^{\prime}$ inside the Cauchy–Schwarz step and use a second large sieve inequality instead of the density theorem, to pursue better savings in the $A$-aspect (up to $A^{1/2}$). However, the technical complications that arise seem extremely tedious, so we have decided not to pursue this improvement. in $d,d^{\prime},\ell_{1},\ell_{1}^{\prime},\ell_{2},\ell_{2}^{\prime}$, $a_{1},a_{1}^{\prime},a_{2},a_{2}^{\prime},f$, and considering each choice of $a_{1},a_{1}^{\prime},a_{2},a_{2}^{\prime}$ separately leaves us with bounding roughly
+$\bigg(\sum_{q\asymp L^{6}}\sum_{f}^{\Gamma_{0}(q)}|\lambda_{f}(\Delta)|^{2}\bigg)\bigg(\sum_{q\asymp L^{6}}\sum_{f}^{\Gamma_{0}(q)}\bigg|\sum_{h\sim L^{4}}e\bigg(\frac{ht_{q}}{q}\bigg)\lambda_{f}(h)\bigg|^{2}\bigg)\lesssim\frac{N^{2}L^{20}}{S^{8}},$
+where the sums are over orthonormal bases, and $\lambda_{f}$ are Fourier coefficients (or Hecke eigenvalues) normalized to be $1$-bounded on average. A standard density theorem (see [Iwa02, Ch. 11]) bounds the sum in the first parenthesis by $L^{6+6}$ provided that $\Delta\lesssim L^{12}$, so $A\lesssim L^{8}$ suffices. The large sieve inequalities of Deshouillers–Iwaniec [DI82, Theorem 2] bound the sum in the second parenthesis by $L^{6+6+4}$, so we need the condition
+$L^{12+16}\lesssim\frac{N^{2}L^{20}}{S^{8}}\qquad\iff\qquad S^{8}\lesssim\frac{N^{2}}{L^{8}}.$
+Combining this with the constraint $S\leq(AL)^{1/2}$ from before, the optimal choice of the amplifier length is $L=N^{1/6}A^{-1/3}$. This gives a final saving of $S\approx N^{1/12}A^{1/3}$, as in Theorem 1.2.
+We are not done: in the exceptional spectrum consisting of Maass forms which fail Selberg’s eigenvalue conjecture, the spectral side of the Kuznetsov formula contains factors of roughly $X^{2\theta_{f}}$, where $\tfrac{1}{4}-\theta_{f}^{2}$ is the Laplacian eigenvalue of $f$ and $\theta_{f}>0$. One has $\theta_{f}\leq\tfrac{7}{64}$ due to Kim–Sarnak [Kim03, Appendix 2], but the potential loss of $X^{2\theta_{\max}}$ (see 2.10) needs to be considered. Following [Pas26], we split $X=X_{0}\sqrt{X_{1}X_{2}}$ and apply Cauchy–Schwarz, keeping $X_{0}^{2\theta_{\max}}$ outside and $X_{1}^{\theta_{f}},X_{2}^{\theta_{f}}$ inside, and aiming to temper the contributions of $X_{1}$ and $X_{2}$ on average over $f$. The aforementioned density theorem (Lemma 2.9) handles $X_{1}\Delta\lesssim L^{12}$, so we may take $X_{1}\approx L^{8}/A$.
+To temper the contribution of $X_{2}$, we need a bound of the shape
+(1.5)  $\sum_{q\asymp L^{6}}\sum_{\begin{subarray}{c}f\\
+\lambda_{f}<\frac{1}{4}\end{subarray}}^{\Gamma_{0}(q)}X_{2}^{2\theta_{f}}\bigg|\sum_{h\sim L^{4}}e\bigg(\frac{ht_{q}}{q}\bigg)\lambda_{f}(h)\bigg|^{2}\stackrel{{\scriptstyle?}}{{\lesssim}}L^{16},$
+for $X_{2}$ as large as possible. Such estimates are known as exceptional-spectrum large sieve inequalities [DI82, Pas26]; note that we have averaging over the levels $q$, but the sequence $e(ht_{q}/q)$ inside the square depends on the level. The results of Deshouillers–Iwaniec [DI82, Theorem 5] would allow taking $X_{2}=L^{2}$, while the author’s previous work [Pas26, Theorem 1.5] would allow $X_{2}=L^{4}$, but neither of these previous results uses the average over $q$. In Theorem 4.1, we prove a large sieve inequality which exploits this averaging, allowing $X_{2}=L^{6}$ in the setting above. This relies on the Kuznetsov formula and Poisson summation to reach a counting problem (similarly as in [Pas26], but with a sum over $q$). The sum over $q$ is then absorbed by a divisor bound; see Example 4.4.
+By combining these exceptional-spectrum estimates, we can completely remove the dependency on $\theta_{\max}$ (i.e., we can take $X_{0}=1$) as long as
+$\sqrt{\frac{L^{8}}{A}\cdot L^{6}}=\sqrt{X_{1}X_{2}}\gtrsim X=\frac{N}{\sqrt{A}}\qquad\iff\qquad N\lesssim L^{7}.$
+With the previous optimal choice $L=N^{1/6}A^{-1/3}$, this happens when $A\lesssim N^{1/14}$, which explains the range in Theorem 1.2. For larger values of $A$, Corollary 4.10 gives a bound which depends on $\theta_{\max}$, but the large sieve inequality from Theorem 4.1 is still useful in reducing this dependency.
+1.4. Some technical highlights
+We need to employ several technical tricks (not present in previous works on this topic) to formally justify the outline from Section 1.3. Below are some examples:
+$(i)$.
+We amplify using residue classes modulo $em$, with $e\sim E$ large enough that the complementary quotient $|n_{1}\ell_{1}-n_{2}\ell_{2}|/(em)$ is less than $L$. This is helpful at various points; e.g., it ensures that neither of $\ell_{1},\ell_{2}$ divides the complementary quotient if it is nonzero.
+$(ii)$.
+When $g=(n_{1},n_{2})>1$, we write $n_{1}=gu_{1}$, $n_{2}=gg_{2}u_{2}$, where $g_{2}\mid g^{\infty}$ and $(u_{2},g)=1$. The reciprocity calculation then produces an extra phase modulo $gg_{2}$. We group terms according to a residue modulo $gg_{2}$ before the second Cauchy–Schwarz, so that equality of these residues supplies an additional congruence on expanding the square.
+$(iii)$.
+A box decomposition in the spirit of Fouvry [Fou84] (see Lemma 2.8) rules out the ‘cross-diagonal’ terms $\ell_{1}=\ell_{2}^{\prime}$ and $\ell_{2}=\ell_{1}^{\prime}$, ensuring some important coprimality relations.
+1.5. General notation
+We write $m\sim M$ for $M<m\leq 2M$, and $m\asymp M$ for $m$ bounded above and below by positive constant multiples of $M$. We use the standard asymptotic notation in analytic number theory, so $\ll$ and $O(\cdot)$ are interchangeable, and subscripts indicate the parameters on which the implied constants may depend. In expressions like $x^{o(1)}$, the exponent denotes a function that tends to $0$ as $x\to\infty$; in an upper bound, factors of $x^{o(1)}$ may be replaced by $O_{\varepsilon}(x^{\varepsilon})$ for every $\varepsilon>0$. In particular, we may absorb factors of the divisor function $\tau(n)$ into $x^{o(1)}$ whenever $1\leq n\ll x^{O(1)}$.
+We write $\tau_{k}$ for the $k$-fold divisor function. We use $(m,n)$ for the greatest common divisor and $[m,n]$ for the least common multiple of $m,n$, and occasionally write $(m;n)$ for an ordered pair. We write $d\mid g^{\infty}$ if every prime divisor of $d$ divides $g$, and $\mathrm{rad}(d)$ for the product of the distinct primes dividing $d$ (so $d\mid g^{\infty}\iff\mathrm{rad}(d)\mid g$). Congruences modulo a negative integer are taken modulo its absolute value. The notation $r\ (\textnormal{mod }g)^{\times}$ restricts $r$ to the invertible residue classes modulo $g$. If $r$ is given modulo $g$, then $(r,d)$ is well-defined for $d\mid g$, and the condition $(r,d)=1$ is well-defined more generally for $d\mid g^{\infty}$. For an integrable function $F$ on $\mathbb{R}^{k}$, we normalize its Fourier transform by $\widehat{F}(\xi):=\int_{\mathbb{R}^{k}}F(x)e(-x\cdot\xi)\,dx$.
+Throughout this paper, we let $\Phi:\mathbb{R}\to[0,\infty)$ be a fixed smooth majorant of the indicator function of the interval $[\tfrac{1}{8},8]$, with the properties
+(1.6)  $\Phi\mathbbm{1}_{[\frac{1}{8},8]}=\mathbbm{1}_{[\frac{1}{8},8]},\qquad\text{supp}(\Phi)\subset[0.1,10],\qquad\Phi^{(j)}\ll_{j}1.$
+Further notation for automorphic forms is introduced in Section 2.2.
+Acknowledgements
+The author would like to thank James Maynard, Valentin Blomer, Jori Merikoski, and Edgar Assing for helpful discussions. The author was supported by the ERC Advanced Grant 101054336 and through Germany’s Excellence Strategy grant EXC-2047/1-390685813.
+AI Statement
+All of the ideas in this manuscript are due to the author, with the key results dating back to mid-2025. ChatGPT Astra was used to check for errors in an earlier version of this manuscript, and to assist with writing during the final stages of this project.
+2. Preliminaries
+2.1. Standard arithmetic tools
+The following results will be used throughout our computations in Section 3.   Lemma 2.1 (Swapping moduli).
+For $a,b\in\mathbb{Z}_{+}$ and $x,y\in\mathbb{Z}$ such that $(a,b)=(x,ab)=1$, one has
+$\frac{\overline{ax}y}{b}+\frac{\overline{bx}y}{a}\equiv\frac{\overline{x}y}{ab}\ (\textnormal{mod }1).$      Proof.
+This is often referred to as Bézout’s identity, and follows from the Chinese Remainder Theorem. ∎    Lemma 2.2 (Integers with specified prime factors).
+For any $g\in\mathbb{Z}_{+}$ and $D\geq 1$, one has
+$\#\{d\leq D:d\mid g^{\infty}\}\ll(Dg)^{o(1)}.$      Proof.
+For any $\varepsilon>0$, we have
+$\#\{d\leq D:d\mid g^{\infty}\}\leq\sum_{d\mid g^{\infty}}\left(\frac{D}{d}\right)^{\varepsilon}=D^{\varepsilon}\prod_{\text{prime }p\mid g}\frac{p^{\varepsilon}}{p^{\varepsilon}-1}.$
+Since we have $p^{\varepsilon}\geq 2$ except for $O_{\varepsilon}(1)$ primes $p$, we conclude that
+$\#\{d\leq D:d\mid g^{\infty}\}\ll_{\varepsilon}D^{\varepsilon}\prod_{\text{prime }p\mid g}p^{\varepsilon}\leq(Dg)^{\varepsilon},$
+which gives the desired bound. ∎    Lemma 2.3 (GCD factors on average).
+Let $a,b\in\mathbb{Z}\setminus\{0\}$ and $M,N\gg 1$. Then one has
+$\sum_{n\sim N}(a,n)\ll|a|^{o(1)}N,$      Proof.
+We write
+$\sum_{n\sim N}(a,n)\leq\sum_{d\mid a}d\sum_{n\sim N}\mathbbm{1}_{d\mid n}\ll\sum_{d\mid a}d\frac{N}{d},$
+and finish using the divisor bound. ∎
+We recall the classical Kloosterman sums: for $c\in\mathbb{Z}_{+}$ and $m,n\in\mathbb{Z}$ (or $\mathbb{Z}/c\mathbb{Z}$), we write
+$S(m,n;c):=\sum_{x\ (\textnormal{mod }c)^{\times}}e\left(\frac{mx+n\overline{x}}{c}\right).$     Lemma 2.4 (Weil–Ramamanujan bound).
+For $c\in\mathbb{Z}_{+}$ and $m,n\in\mathbb{Z}$ (or $\mathbb{Z}/c\mathbb{Z}$), one has
+(2.1)  $S(m,n;c)\ll\tau(c)\sqrt{(m,n,c)c}$
+and
+(2.2)  $|S(0,n;c)|\leq(n,c).$      Proof.
+The first bound is [IK04, Corollary 11.12], while the second bound (for Ramanujan sums) follows from Möbius inversion; see [IK04, (3.2) and (3.3)]. ∎    Lemma 2.5 (Kloosterman completion).
+Let $c,q\in\mathbb{Z}_{+}$ with $(c,q)=1$, $a\in\mathbb{Z}/c\mathbb{Z}$, and $b\in\mathbb{Z}/q\mathbb{Z}$. Let $N,x\gg 1$, and suppose that $c,q,N\ll x^{O(1)}$. Then for $\Phi$ as in 1.6, any $\varepsilon>0$, and any $H\gg x^{\varepsilon}\frac{cq}{N}$, one has
+$\sum_{\begin{subarray}{c}n\in\mathbb{Z}\\
+(n,c)=1\\
+n\equiv b\ (\textnormal{mod }q)\end{subarray}}\Phi\left(\frac{n}{N}\right)e\left(a\frac{\overline{n}}{c}\right)=\frac{N}{cq}\sum_{|h|\leq H}\widehat{\Phi}\left(\frac{hN}{cq}\right)e\left(h\frac{b\overline{c}}{q}\right)S(a\overline{q},h;c)+O_{\varepsilon}\left(x^{-100}\right).$      Proof.
+This is a standard consequence of truncated Poisson summation, which follows directly from [May25, Lemma 13.5], for example. ∎
+Combining Lemmas 2.5 and 2.4 leads to a standard bound for incomplete Kloosterman sums.   Corollary 2.6 (Incomplete Kloosterman bound).
+Let $c\in\mathbb{Z}_{+}$, $a\in\mathbb{Z}/c\mathbb{Z}$, and $N\gg 1$. Then for $\Phi$ as in 1.6, one has
+$\sum_{\begin{subarray}{c}n\in\mathbb{Z}\\
+(n,c)=1\end{subarray}}\Phi\left(\frac{n}{N}\right)e\left(a\frac{\overline{n}}{c}\right)\ll(cN)^{o(1)}\left(\frac{N}{c}(a,c)+\sqrt{\frac{c}{(a,c)}}\right).$      Proof.
+This is [May25, Lemma 16.1]. ∎    Lemma 2.7 ($\textnormal{GL}_{1}$ large sieve).
+Let $A\gg 1$ and $(\nu_{a})_{a\sim A}$ be any complex sequence. Then for any $q\in\mathbb{Z}_{+}$ one has
+$\sum_{x\ (\textnormal{mod }q)}\left|\sum_{a\sim A}\nu_{a}e\left(\frac{ax}{q}\right)\right|^{2}\ll(q+A)\|\nu\|^{2},$
+and for any $Q\gg 1$ one has
+$\sum_{q\sim Q}\sum_{x\ (\textnormal{mod }q)^{\times}}\left|\sum_{a\sim A}\nu_{a}e\left(\frac{ax}{q}\right)\right|^{2}\ll(Q^{2}+A)\|\nu\|^{2}.$      Proof.
+By expanding the square, evaluating the sum over $x$, and Cauchy–Schwarz, the first sum is
+$q\sum_{a_{1},a_{2}\sim A}\nu_{a_{1}}\overline{\nu}_{a_{2}}\mathbbm{1}_{a_{1}\equiv a_{2}\ (\textnormal{mod }q)}=q\sum_{r\ (\textnormal{mod }q)}\Bigg|\sum_{\begin{subarray}{c}a\sim A\\
+a\equiv r\ (\textnormal{mod }q)\end{subarray}}\nu_{a}\Bigg|^{2}\ll q\left(1+\frac{A}{q}\right)\sum_{a\sim A}|\nu_{a}|^{2},$
+which proves the first claim. The second claim is (a particular case of) the classical additive $\textnormal{GL}_{1}$ large sieve, see e.g. [IK04, Theorem 7.11]. ∎    Lemma 2.8 (Box decomposition).
+Let $X\geq 2$ and $B_{X}:=((X,2X]\cap\mathbb{Z})\times((X,2X]\cap\mathbb{Z})$. There exist a positive integer $J_{X}\ll\log X$ and subsets $(B_{X,j})_{1\leq j\leq J_{X}}$ of $B_{X}$ such that for each $j$,
+(2.3)  $\left(\bigcup_{(x;y)\in B_{X,j}}\{x\}\right)\cap\left(\bigcup_{(x;y)\in B_{X,j}}\{y\}\right)=\varnothing,$
+and such that
+(2.4)  $\mathbbm{1}_{B_{X}}=\mathbbm{1}_{B_{X}\cap\{(x;x):x\in\mathbb{Z}\}}+\sum_{j=1}^{J_{X}}\mathbbm{1}_{B_{X,j}}.$
+In other words, the box $B_{X}$ can be written as a disjoint union of its ‘diagonal’ and the sets $B_{X,j}$, where each $B_{X,j}$ has disjoint coordinate-projections.    Proof.
+Our construction is a simpler version of Fouvry’s [Fou84, Lemme 6], and follows Figure 1.
+Let $B=(a,b]\times(a,b]$ be a box in $\mathbb{R}^{2}$, with $a,b\in\mathbb{R}$ such that $a<b$. For any such $B$, we define the four “quarter”-boxes
+$\displaystyle Q_{1}(B)$ $\displaystyle:=\left(a,\tfrac{a+b}{2}\right]\times\left(\tfrac{a+b}{2},b\right],\qquad\quad Q_{2}(B):=\left(\tfrac{a+b}{2},b\right]\times\left(\tfrac{a+b}{2},b\right],$
+$\displaystyle Q_{3}(B)$ $\displaystyle:=\left(a,\tfrac{a+b}{2}\right]\times\left(a,\tfrac{a+b}{2}\right],\qquad\quad Q_{4}(B):=\left(\tfrac{a+b}{2},b\right]\times\left(a,\tfrac{a+b}{2}\right].$
+Note that
+(2.5)  $\left(\bigcup_{(x;y)\in Q_{j}(B)}\{x\}\right)\cap\left(\bigcup_{(x;y)\in Q_{j}(B)}\{y\}\right)=\varnothing,\qquad\qquad\text{for }j\in\{1,4\},$
+and that
+(2.6)  $\left(\bigcup_{(x;y)\in Q_{2}(B)}\{x\}\cup\{y\}\right)\cap\left(\bigcup_{(x;y)\in Q_{3}(B)}\{x\}\cup\{y\}\right)=\varnothing.$
+Moreover, as indicator functions of subsets of $\mathbb{R}^{2}$, one has
+(2.7)  $\mathbbm{1}_{B}=\mathbbm{1}_{Q_{1}(B)}+\mathbbm{1}_{Q_{2}(B)}+\mathbbm{1}_{Q_{3}(B)}+\mathbbm{1}_{Q_{4}(B)}.$
+Given $k\in\mathbb{Z}_{+}$ and indices $i_{1},\ldots,i_{k-1}\in\{2,3\}$ and $i_{k}\in\{1,2,3,4\}$, we write $Q_{i_{k},\ldots,i_{1}}(B):=Q_{i_{k}}(Q_{i_{k-1}}(\cdots Q_{i_{1}}(B)\cdots))$. By recursively expanding $\mathbbm{1}_{Q_{2}(B)}$ and $\mathbbm{1}_{Q_{3}(B)}$ via 2.7, we obtain that for any $J\in\mathbb{Z}_{+}$, one has
+(2.8)  $\mathbbm{1}_{B}=\left(\sum_{j=1}^{J}\sum_{i_{1},\ldots,i_{j-1}\in\{2,3\}}\left(\mathbbm{1}_{Q_{1,i_{j-1},\ldots,i_{1}}(B)}+\mathbbm{1}_{Q_{4,i_{j-1},\ldots,i_{1}}(B)}\right)\right)+\sum_{i_{1},\ldots,i_{J}\in\{2,3\}}\mathbbm{1}_{Q_{i_{J},\ldots,i_{1}}(B)}.$
+We now take $B:=(X,2X]\times(X,2X]$, $J:=\lceil\log_{2}X\rceil$, and for each $j\in\{1,\ldots,J\}$,
+$T_{j}:=\bigcup_{i_{1},\ldots,i_{j-1}\in\{2,3\}}Q_{1,i_{j-1},\ldots,i_{1}}(B),\qquad\quad U_{j}:=\bigcup_{i_{1},\ldots,i_{j-1}\in\{2,3\}}Q_{4,i_{j-1},\ldots,i_{1}}(B),$
+which are disjoint unions. Note that each set $Q_{1,i_{j-1},\ldots,i_{1}}(B)$ has disjoint coordinate-projections due to 2.5, and that two distinct sets of this shape have completely-disjoint coordinate-sets due to 2.6. It follows that 2.3 holds with $B_{X,j}$ replaced by $T_{j}$, and similarly by $U_{j}$.
+Now suppose we have $(x;y)\in Q_{i_{J},\ldots,i_{1}}(B)\cap(\mathbb{Z}\times\mathbb{Z})$ for some $i_{1},\ldots,i_{J}\in\{2,3\}$. An easy induction shows $|x-y|<2^{-J}X\leq 1$, which forces $x=y$. Since $T_{j}$ and $U_{j}$ do not contain any diagonal pairs, it follows that
+$(\mathbb{Z}\times\mathbb{Z})\cap\bigcup_{i_{1},\ldots,i_{J}\in\{2,3\}}Q_{i_{J},\ldots,i_{1}}(B)=B_{X}\cap\{(x;x):x\in\mathbb{Z}\}.$
+Multiplying 2.8 by $\mathbbm{1}_{\mathbb{Z}\times\mathbb{Z}}$ now yields the desired decomposition in 2.4, up to relabeling the sets $(T_{j}\cap\mathbb{Z}^{2})$, $(U_{j}\cap\mathbb{Z}^{2})$ as $(B_{X,j})_{1\leq j\leq J_{X}}$ where $J_{X}:=2J$. ∎
+2.2. Spectral estimates with automorphic forms
+We now discuss the set-up for our spectral arguments from Section 4. We will mostly follow the notation of (and borrow some preliminary results from) [Pas26, §3.2–3.4], which built heavily on the work of Deshouillers–Iwaniec [DI82].
+For a positive integer $q$, we recall the congruence subgroup $\Gamma_{0}(q)=\{\pm\left(\begin{smallmatrix}a&b\\
+c&d\end{smallmatrix}\right)\in\textnormal{PSL}_{2}(\mathbb{Z}):q\mid c\}$. This group acts on the upper-half plane by Möbius transformations, giving rise to the fundamental domain $\Gamma_{0}(q)\backslash\mathbb{H}$, with cusps of the shape $\tfrac{u}{w}$ where $w\mid q$ and $(u,w)=1$. For a cusp $\mathfrak{a}\in\mathbb{Q}\cup\{\infty\}$ equivalent to such $\tfrac{u}{w}$, we write $\mu(\mathfrak{a}):=(w,\tfrac{q}{w})/q$, and also $\Gamma_{\mathfrak{a}}:=\{\sigma\in\Gamma_{0}(q):\sigma\mathfrak{a}=\mathfrak{a}\}$ for its stabilizer. For instance, $\mu(\infty)=q^{-1}$ since $\infty=\left(\begin{smallmatrix}1&0\\
+-q&1\end{smallmatrix}\right)\tfrac{1}{q}$, and $\Gamma_{\infty}=\{\left(\begin{smallmatrix}1&n\\
+0&1\end{smallmatrix}\right):n\in\mathbb{Z}\}$.
+The Kuznetsov trace formula [DI82, Kuz80] relates smooth sums over $c$ of Kloosterman sums $S(m\overline{r},n;sc)$ to the data of automorphic forms of level $q=rs$, including their spectral parameters and their Fourier coefficients at $m,n$. Specifically, the spectral side of the Kuznetsov formula includes Maass cusp forms, holomorphic cusp forms, and Eisenstein series. Since our new inputs lie entirely in the exceptional spectrum, consisting of those Maass cusp forms which might fail the Selberg eigenvalue conjecture, we only need to introduce specific notation for the Maass spectrum.
+The Maass cusp forms of level $q$ are smooth, $\Gamma_{0}(q)$-invariant, square-integrable functions $f\in L^{2}(\Gamma_{0}(q)\backslash\mathbb{H})$, vanishing at the cusps, which are eigenforms of the hyperbolic Laplacian with eigenvalues $\lambda_{f}\in(0,\infty)$. The Selberg eigenvalue conjecture [Sel65, Sar95] asserts that one always has $\lambda_{f}\geq\tfrac{1}{4}$, and the spectral parameter
+$\theta_{f}\in i[0,\infty)\cup\left(0,\frac{7}{64}\right],\qquad\theta_{f}^{2}=\frac{1}{4}-\lambda_{f}$
+measures the failure of Selberg’s conjecture for a given form $f$; the upper bound of $\tfrac{7}{64}$ is due to Kim–Sarnak [Kim03, Appendix 2], using the functoriality of fourth symmetric powers of $\textnormal{GL}_{2}$ forms. We refer to those forms $f$ such that $\lambda_{f}<\tfrac{1}{4}$ (i.e., $\theta_{f}>0$) as exceptional – conjecturally these exceptional forms do not exist, but unconditionally they produce loss factors of the shape $X^{\theta_{f}}$ in bounds for sums of Kloosterman sums. We will often write
+(2.9)  $\sum_{f}^{\Gamma_{0}(q)},\qquad\text{respectively}\qquad\sum_{\begin{subarray}{c}f\\
+\lambda_{f}<\frac{1}{4}\end{subarray}}^{\Gamma_{0}(q)},$
+for a sum over an orthonormal basis (arbitrary, unless specified otherwise) of Maass cusp forms on $\Gamma_{0}(q)\backslash\mathbb{H}$ with respect to the Petersson inner product, respectively for the restriction of such a basis to the exceptional spectrum. We also write
+(2.10)  $\theta_{\max}:=\sup_{q\in\mathbb{Z}_{+}}\sup_{f}^{\Gamma_{0}(q)}\sqrt{\max\left(0,\frac{1}{4}-\lambda_{f}\right)}\in\left[0,\frac{7}{64}\right].$
+Due to invariance under translation by $\left(\begin{smallmatrix}1&1\\
+0&1\end{smallmatrix}\right)$, Maass cusp forms have Fourier expansions around $\infty$. More generally, one can Fourier-expand a Maass cusp form $f$ around any cusp $\mathfrak{a}$, using a scaling matrix $\sigma_{\mathfrak{a}}$ such that $\sigma_{\mathfrak{a}}\infty=\mathfrak{a}$ and $\sigma_{\mathfrak{a}}^{-1}\Gamma_{\mathfrak{a}}\sigma_{\mathfrak{a}}=\Gamma_{\infty}$. We write $\rho_{f\mathfrak{a}}(n)$ for the Fourier coefficient of $f$ at $n\in\mathbb{Z}\setminus\{0\}$ around $\mathfrak{a}$ with an implicit choice of $\sigma_{\mathfrak{a}}$, normalized as in [DI82, Pas26] (in this paper, we will mainly use cusps with $\mu(\mathfrak{a})=q^{-1}$, and one should think of $\rho_{f\mathfrak{a}}(n)$ as having size $\approx q^{-1/2}$ on average). Specifically, for $z=x+iy\in\mathbb{H}$, we have
+$f(\sigma_{\mathfrak{a}}z)=y^{1/2}\sum_{n\in\mathbb{Z}\setminus\{0\}}\rho_{f\mathfrak{a}}(n)\,K_{\theta_{f}}(2\pi|n|y)\,e(nx),$
+with Whittaker functions $K$ normalized as in [DI82, p. 264] (so for example, $\rho_{f\mathfrak{a}}(n)$ is larger by a factor of $2\sqrt{|n|}$ here than in [Iwa02]). Throughout this paper, we use the convention that $\sigma_{\infty}=\left(\begin{smallmatrix}1&0\\
+0&1\end{smallmatrix}\right)$; with this convention, if $f$ is a Hecke eigenform, then for $(n,q)=1$ the Fourier coefficients $\rho_{f\infty}(n)$ are proportional to the Hecke eigenvalues of $f$.
+A key role in the spectral theory of automorphic forms is played by on-average estimates for the Fourier coefficients and spectral parameters of automorphic forms, known as density theorems and large sieve inequalities. Following Deshouillers–Iwaniec [DI82], such results can be proven using trace formulae and bounds for sums of Kloosterman sums55 5 Duality and Rankin–Selberg $L$-functions give rise to an alternative approach to density theorems [LP26] and large sieve inequalities [DK00, TZ21, PT25], which has so far been relevant in higher-rank settings.; this is not circular even if the original goal was to prove bounds for sums of Kloosterman sums via a trace formula, since an application of Cauchy–Schwarz in the middle can prevent circular arguments.
+In the exceptional spectrum, the main feature of density theorems and large sieve inequalities is absorbing a factor of $X^{2\theta_{f}}$ on average over $f$, where $X$ is as large as possible. The first result that we need is classical (best attributed to Iwaniec [Iwa02, Ch. 11]), and follows by combining a trace formula with the Weil bound for Kloosterman sums in 2.1.   Lemma 2.9 (Density theorem).
+With the notation above, for any $q\in\mathbb{Z}_{+}$ and $n\in\mathbb{Z}\setminus\{0\}$, one has
+$\sum_{\begin{subarray}{c}f\\
+\lambda_{f}<\frac{1}{4}\end{subarray}}^{\Gamma_{0}(q)}X^{2\theta_{f}}|\rho_{f\mathfrak{a}}(n)|^{2}\ll_{\varepsilon}(q|n|)^{\varepsilon}\left(1+(q,n)^{1/2}\mu(\mathfrak{a})\sqrt{|n|}\right),$
+for any nonnegative
+$X\ll\max\left(1,\frac{\mu(\mathfrak{a})^{-2}}{(q,n)|n|}\right).$      Proof.
+This is the same as [Pas26, (3.28)], which follows immediately from [Top17, Lemma 2.9] with $q_{0}=1$ (the Fourier coefficients in loc. cit. are normalized to be smaller by a factor $\asymp\sqrt{|n|}$). The case $\mathfrak{a}=\infty$ also follows from [Iwa02, (11.23)]: assume $X>e^{4}$ without loss of generality, and take $L=\tfrac{1}{2}\log X$ in loc. cit.; note that $t_{j}$ corresponds to $-i\theta_{f}$ in our notation, so $(\sin(t_{j}L)/(t_{j}L))^{4}\asymp X^{2\theta_{f}+o(1)}$. ∎
+While Lemma 2.9 shows that $X^{2\theta_{f}}|\rho_{f\mathfrak{a}}(n)|^{2}$ is small on average over $f$, many applications require exploiting cancellation in an additional sum over the $n$-variable; following Deshouillers–Iwaniec [DI82], this can be done through a large sieve inequality. For now, we state a preliminary bound towards exceptional-spectrum large sieve inequalities, which will be used in the proof of Theorem 4.1.   Lemma 2.10 (Towards the exceptional-spectrum large sieve).
+Let $X,N\gg 1$, $(\alpha_{n})$ be a complex sequence supported on $n\asymp N$, and $\Phi:\mathbb{R}\to\mathbb{C}$ be a nonnegative smooth function with $\Phi(x)$ supported in $x\asymp 1$, $\Phi^{(j)}(x)\ll_{j}1$ for all $j\geq 0$, and $\int\Phi(x)dx\gg 1$. Then with the notation above, one has
+$\displaystyle\sum_{\begin{subarray}{c}f\\
+\lambda_{f}<\frac{1}{4}\end{subarray}}^{\Gamma_{0}(q)}X^{2\theta_{f}}\left|\sum_{n}\alpha_{n}\,\rho_{f\infty}(n)\right|^{2}$ $\displaystyle\ll\left|\sum_{c\in\mathbb{Z}_{+}}\frac{1}{cq}\sum_{m,n}\alpha_{m}\overline{\alpha}_{n}S(m,n;cq)\,\Phi\left(\frac{\sqrt{mn}}{cq}X\right)\right|$
+$\displaystyle+\left(1+\frac{N^{1+o(1)}}{q}\right)\|\alpha\|^{2}.$      Proof.
+This follows identically as in [Pas26, Corollary 3.10] (except that here $m,n$ may have support $\asymp N$ rather than $\sim N$), using $\mathfrak{a}=\infty$, $c\leftarrow cq$, and the explicit description of Kloosterman sums in [Pas26, (3.13)]. The result is essentially present in [DI82, p. 271]; it follows from an application of the Kuznetsov trace formula, bounds for Bessel functions, and the regular-spectrum large sieve inequalities of Deshouillers–Iwaniec [DI82, Theorem 2]. ∎
+3. From Kloosterman fractions to Kloosterman sums
+This section requires no knowledge of automorphic forms. On a broad level, the computations here are similar to previous works [DFI97b, BC18], but on a technical level, there are several key differences (summarized in Section 1.4) which make our final results possible.
+3.1. Setup
+Let $M,N,A\geq\tfrac{1}{2}$, $\vartheta\in\mathbb{Z}\setminus\{0\}$, and $(\alpha_{m})_{m\sim M},(\beta_{n})_{n\sim N},(\nu_{a})_{a\sim A}$ be complex sequences; we may extend these with zeroes outside of the ranges $m\sim M$, $n\sim N$, $a\sim A$. We aim to bound the sum
+(3.1)  $\mathscr{S}_{1}:=\mathop{\sum\sum}_{\begin{subarray}{c}m\sim M,n\sim N\\
+(m,n)=1\end{subarray}}\sum_{a\sim A}\alpha_{m}\beta_{n}\nu_{a}\,e\left(\vartheta a\frac{\overline{m}}{n}\right),$
+under the following simplifying assumptions (which will be removed later in the proofs of Theorems 4.7 and 3.10):
+$(i)$.
+One has $|\vartheta|,A\ll(MN)^{O(1)}$.
+$(ii)$.
+$(\beta_{n})$ is supported on integers $n$ with $(n,\vartheta)=1$.
+In anticipation of inserting an amplifier, we also let, for $k\in\mathbb{Z}\setminus\{0\}$,
+(3.2)  $C_{0}+2\log(2|\vartheta|M)\leq L\ll(MN)^{O(1)},\qquad\mathcal{L}:=\{\ell\sim L:\ell\text{ prime}\},\qquad\mathcal{L}_{k}:=\{\ell\in\mathcal{L}:(\ell,k)=1\}.$
+Here $C_{0}$ is a sufficiently large absolute constant. Note that if $2\log|k|\leq L$, one has
+(3.3)  $\frac{L}{\log L}\ll|\mathcal{L}_{k}|\leq|\mathcal{L}|\asymp\frac{L}{\log L}.$
+We also denote, throughout this section,
+(3.4)  $E:=1000\max\left(1,\frac{N}{M}\right)\asymp\frac{M+N}{M},\qquad\mathcal{E}:=\{e\sim E:e\text{ does not have a prime factor $\ell\sim L$}\}.$
+Note that
+(3.5)  $|\mathcal{E}|\geq E-1-\sum_{\text{prime }\ell\sim L}\left\lfloor\frac{2E}{\ell}\right\rfloor\geq E-1-O\left(\frac{E}{\log L}\right)\asymp E.$
+We begin with a preparatory lemma, which will help eliminate some bad ranges in our final proofs.   Lemma 3.1.
+Let $\mathscr{S}_{1}$ be as in 3.1, let $C>0$, and suppose that $(\beta_{n})$ is supported on integers $n$ with
+$\frac{n}{\mathrm{rad}(n)}\geq C.$
+Then, one has
+$\mathscr{S}_{1}^{2}\ll N^{o(1)}\|\alpha\|^{2}\|\beta\|^{2}\|\nu\|^{2}(M+N)\min\left(N+\frac{A}{N},\frac{N+A}{C}\right).$      Proof.
+We apply Cauchy–Schwarz in the $m,n$ variables to obtain
+$\mathscr{S}_{1}^{2}\ll\|\alpha\|^{2}\|\beta\|^{2}\sum_{\begin{subarray}{c}n\sim N\\
+n\geq C\mathrm{rad}(n)\\
+(n,\vartheta)=1\end{subarray}}\ \sum_{\begin{subarray}{c}m\sim M\\
+(m,n)=1\end{subarray}}\left|\sum_{a\sim A}\nu_{a}\,e\left(\vartheta a\frac{\overline{m}}{n}\right)\right|^{2}.$
+Since the inner sum only depends on the residue of $m$ modulo $n$, we can complete the sum in $x=\vartheta\overline{m}$ modulo $n$ (with some overlap if $M>N$) to obtain
+$\mathscr{S}_{1}^{2}\ll\|\alpha\|^{2}\|\beta\|^{2}\left(1+\frac{M}{N}\right)\sum_{\begin{subarray}{c}n\sim N\\
+n\geq C\mathrm{rad}(n)\end{subarray}}\sum_{x\ (\textnormal{mod }n)^{\times}}\left|\sum_{a\sim A}\nu_{a}\,e\left(a\frac{x}{n}\right)\right|^{2}.$
+By Lemma 2.7, we conclude that
+$\mathscr{S}_{1}^{2}\ll\|\alpha\|^{2}\|\beta\|^{2}\|\nu\|^{2}\left(1+\frac{M}{N}\right)\min\Big(N^{2}+A,\sum_{\begin{subarray}{c}n\sim N\\
+n\geq C\mathrm{rad}(n)\end{subarray}}(N+A)\Big)$
+To complete the proof, we bound
+$\sum_{\begin{subarray}{c}n\sim N\\
+\mathrm{rad}(n)\leq\frac{2N}{C}\end{subarray}}1\leq\sum_{r\leq\frac{2N}{C}}\sum_{\begin{subarray}{c}n\sim N\\
+n\mid r^{\infty}\end{subarray}}1\ll\frac{N^{1+o(1)}}{C},$
+by Lemma 2.2. ∎
+3.2. The first Cauchy–Schwarz
+Here we perform the amplification argument.   Proposition 3.2.
+Let $\mathscr{S}_{1}$ be as in 3.1, and let $C\geq\max\{\tfrac{n}{\mathrm{rad}(n)}:\beta_{n}\neq 0\}$. Then recalling 3.2, 3.4 and 1.6, one has
+$\mathscr{S}_{1}^{2}\ll(MN)^{o(1)}\left(\frac{M(M+N)}{L}\left(1+\frac{A^{2}}{N}+\frac{\sqrt{NL}A}{M}\right)\|\alpha\|^{2}\|\beta\|^{2}\|\nu\|^{2}+\frac{\|\alpha\|^{2}M}{L^{2}}\sup_{\begin{subarray}{c}G\leq 30NL/M\\
+G_{2}\leq C\end{subarray}}|\mathscr{S}_{2}|\right),$
+where
+(3.6)  $\displaystyle\mathscr{S}_{2}:=\sum_{e\in\mathcal{E}}\sum_{\begin{subarray}{c}g\sim G\\
+g_{2}\sim G_{2}\\
+g_{2}\mid g^{\infty}\end{subarray}}\sum_{\begin{subarray}{c}u_{1}\sim N/g\\
+u_{2}\sim N/(gg_{2})\\
+(u_{1},g_{2}u_{2})=(u_{2},g)=1\end{subarray}}\beta_{gu_{1}}\overline{\beta}_{gg_{2}u_{2}}$ $\displaystyle\sum_{\begin{subarray}{c}\ell_{1},\ell_{2}\in\mathcal{L}_{\vartheta g}\\
+(u_{1}\ell_{1},u_{2}\ell_{2})=1\\
+a_{1},a_{2}\sim A\\
+a_{1}\ell_{1}\neq a_{2}\ell_{2}\end{subarray}}\nu_{a_{1}}\overline{\nu}_{a_{2}}$
+$\displaystyle\times\sum_{\begin{subarray}{c}m\in\mathbb{Z},\,(m,g)=1\\
+em\mid g(u_{1}\ell_{1}-g_{2}u_{2}\ell_{2})\end{subarray}}\Phi\left(\frac{m}{M}\right)e\left(\vartheta a_{1}\frac{\overline{m}}{gu_{1}}-\vartheta a_{2}\frac{\overline{m}}{gg_{2}u_{2}}\right).$      Proof.
+We amplify in a different way than in [DFI97b, BC18], using residue classes $r\ (\textnormal{mod }em)$ rather than Dirichlet characters modulo $m$, where $e$ is a suitably-chosen integer; this is partly inspired by Maynard [May25]. Recall the set $\mathcal{E}$ from 3.4 and 3.5. Before applying Cauchy–Schwarz, we note that for any $e\in\mathcal{E}$ and any $\ell\in\mathcal{L}_{\vartheta m}$, one has
+$\displaystyle\sum_{\begin{subarray}{c}n\sim N\\
+(n,m)=1\end{subarray}}\beta_{n}\sum_{a\sim A}\nu_{a}\,e\left(\vartheta a\frac{\overline{m}}{n}\right)$ $\displaystyle=\sum_{r\ (\textnormal{mod }em)}\sum_{\begin{subarray}{c}n\sim N\\
+(n,m)=1\\
+n\ell\equiv r\ (\textnormal{mod }em)\end{subarray}}\beta_{n}\sum_{a\sim A}\nu_{a}\,e\left(\vartheta a\frac{\overline{m}}{n}\right)$
+$\displaystyle\ll\frac{1}{E}\sum_{e\in\mathcal{E}}\Bigg|\sum_{r\ (\textnormal{mod }em)}\frac{1}{|\mathcal{L}_{\vartheta m}|}\sum_{\ell\in\mathcal{L}_{\vartheta m}}\sum_{\begin{subarray}{c}n\sim N\\
+(n,m)=1\\
+n\ell\equiv r\ (\textnormal{mod }em)\end{subarray}}\beta_{n}\sum_{a\sim A}\nu_{a}\,e\left(\vartheta a\frac{\overline{m}}{n}\right)\Bigg|.$
+Then, by Cauchy–Schwarz in $m,e,r$, using 3.3 and inserting a smooth majorant in $m$ as in 1.6, we get
+(3.7)  $\displaystyle\mathscr{S}_{1}^{2}$ $\displaystyle\ll\left(\sum_{m\sim M}|\alpha_{m}|\frac{1}{E}\sum_{e\in\mathcal{E}}\sum_{r\ (\textnormal{mod }em)}\frac{1}{|\mathcal{L}_{\vartheta m}|}\Bigg|\sum_{\ell\in\mathcal{L}_{\vartheta m}}\sum_{\begin{subarray}{c}n\sim N\\
+(n,m)=1\\
+n\ell\equiv r\ (\textnormal{mod }em)\end{subarray}}\beta_{n}\sum_{a\sim A}\nu_{a}\,e\left(\vartheta a\frac{\overline{m}}{n}\right)\Bigg|\right)^{2}$
+$\displaystyle\ll(MN)^{o(1)}\frac{1}{E^{2}L^{2}}\|\alpha\|^{2}E^{2}M\sum_{e\in\mathcal{E}}\sum_{m\in\mathbb{Z}}\Phi\left(\frac{m}{M}\right)\sum_{r\ (\textnormal{mod }em)}\Bigg|\sum_{\begin{subarray}{c}n\sim N\\
+\ell\in\mathcal{L}_{\vartheta}\\
+(m,n\ell)=1\\
+n\ell\equiv r\ (\textnormal{mod }em)\end{subarray}}\beta_{n}\sum_{a\sim A}\nu_{a}\,e\left(\vartheta a\frac{\overline{m}}{n}\right)\Bigg|^{2}.$
+By expanding the square and executing the summation over $r$, it follows that
+(3.8)  $\mathscr{S}_{1}^{2}\ll(MN)^{o(1)}\frac{\|\alpha\|^{2}M}{L^{2}}\mathscr{S}_{1}^{\prime},$
+where
+$\displaystyle\mathscr{S}_{1}^{\prime}:=\sum_{e\in\mathcal{E}}\sum_{n_{1},n_{2}\sim N}\beta_{n_{1}}\overline{\beta}_{n_{2}}\sum_{\begin{subarray}{c}\ell_{1},\ell_{2}\in\mathcal{L}_{\vartheta}\\
+a_{1},a_{2}\sim A\end{subarray}}\nu_{a_{1}}\overline{\nu}_{a_{2}}\sum_{\begin{subarray}{c}m\in\mathbb{Z}\\
+(m,n_{1}n_{2}\ell_{1}\ell_{2})=1\\
+em\mid n_{1}\ell_{1}-n_{2}\ell_{2}\\
+\end{subarray}}\Phi\left(\frac{m}{M}\right)e\left(\vartheta a_{1}\frac{\overline{m}}{n_{1}}-\vartheta a_{2}\frac{\overline{m}}{n_{2}}\right).$
+We now split
+(3.9)  $\mathscr{S}_{1}^{\prime}=\mathscr{D}_{1}+\mathscr{E}_{1}+\mathscr{F}_{1}+\mathscr{S}_{1}^{\prime\prime},$
+where:
+$(i)$.
+$\mathscr{D}_{1}$ contains all the terms with $a_{1}\ell_{1}=a_{2}\ell_{2}$ and $n_{1}\ell_{1}=n_{2}\ell_{2}$,
+$(ii)$.
+$\mathscr{E}_{1}$ contains all the terms with $a_{1}\ell_{1}=a_{2}\ell_{2}$ and $n_{1}\ell_{1}\neq n_{2}\ell_{2}$,
+$(iii)$.
+$\mathscr{F}_{1}$ contains all the terms with $a_{1}\ell_{1}\neq a_{2}\ell_{2}$, and $n_{1}\ell_{1}=n_{2}\ell_{2}$,
+$(iv)$.
+$\mathscr{S}_{1}^{\prime\prime}$ contains all the terms with $a_{1}\ell_{1}\neq a_{2}\ell_{2}$ and $n_{1}\ell_{1}\neq n_{2}\ell_{2}$.
+First, we bound $\mathscr{D}_{1}$ by summing trivially over $m,e$, Cauchy–Schwarz and the divisor bound:
+$\displaystyle\mathscr{D}_{1}\ll ME\sum_{a^{*}\leq 4AL}\sum_{n^{*}\leq 4NL}\left(\sum_{\begin{subarray}{c}n\sim N\\
+\ell\sim L\\
+a\sim A\end{subarray}}\mathbbm{1}_{n\ell=n^{*}}\mathbbm{1}_{a\ell=a^{*}}|\beta_{n}\nu_{a}|\right)^{2}$ $\displaystyle\ll ME(NLA)^{o(1)}\sum_{\begin{subarray}{c}n\sim N\\
+\ell\sim L\\
+a\sim A\end{subarray}}\left|\beta_{n}\nu_{a}\right|^{2}$
+$\displaystyle\ll(MN)^{o(1)}MEL\|\beta\|^{2}\|\nu\|^{2}.$
+Secondly, we bound $\mathscr{E}_{1}$ by the divisor bound for $em\mid n_{1}\ell_{1}-n_{2}\ell_{2}$, Cauchy–Schwarz, and the divisor bound again:
+$\displaystyle\mathscr{E}_{1}\ll(NL)^{o(1)}\sum_{n_{1},n_{2}\sim N}|\beta_{n_{1}}\beta_{n_{2}}|\sum_{a^{*}\leq 4AL}\left(\sum_{\begin{subarray}{c}\ell\sim L\\
+a\sim A\end{subarray}}\mathbbm{1}_{a\ell=a^{*}}|\nu_{a}|\right)^{2}$ $\displaystyle\ll(NL)^{o(1)}N\|\beta\|^{2}(LA)^{o(1)}\sum_{\begin{subarray}{c}\ell\sim L\\
+a\sim A\end{subarray}}|\nu_{a}|^{2}$
+$\displaystyle\ll(MN)^{o(1)}NL\|\beta\|^{2}\|\nu\|^{2}.$
+Thirdly, we estimate $\mathscr{F}_{1}$ via Corollary 2.6:
+$\displaystyle\mathscr{F}_{1}$ $\displaystyle\ll E\sum_{n^{*}\leq 4NL}\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N\\
+\ell_{1},\ell_{2}\in\mathcal{L}_{\vartheta}\\
+a_{1},a_{2}\sim A\\
+n_{1}\ell_{1}=n_{2}\ell_{2}=n^{*}\\
+a_{1}\ell_{1}\neq a_{2}\ell_{2}\end{subarray}}|\beta_{n_{1}}\beta_{n_{2}}\nu_{a_{1}}\nu_{a_{2}}|\left|\sum_{\begin{subarray}{c}m\in\mathbb{Z}\\
+(m,n^{*})=1\end{subarray}}\Phi\left(\frac{m}{M}\right)e\left(\vartheta(a_{1}\ell_{1}-a_{2}\ell_{2})\frac{\overline{m}}{n^{*}}\right)\right|$
+$\displaystyle\ll(MN)^{o(1)}E\sum_{n^{*}\leq 4NL}\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N\\
+\ell_{1},\ell_{2}\in\mathcal{L}_{\vartheta}\\
+a_{1},a_{2}\sim A\\
+n_{1}\ell_{1}=n_{2}\ell_{2}=n^{*}\\
+a_{1}\ell_{1}-a_{2}\ell_{2}\neq 0\end{subarray}}|\beta_{n_{1}}\beta_{n_{2}}\nu_{a_{1}}\nu_{a_{2}}|\left(\frac{M}{NL}(\vartheta(a_{1}\ell_{1}-a_{2}\ell_{2}),n^{*})+\sqrt{NL}\right).$
+Since $\mathcal{L}_{\vartheta}$ only contains primes that do not divide $\vartheta$, and since $(\beta_{n})$ were assumed (at the beginning of Section 3) to be supported on integers that are coprime with $\vartheta$, we have $(\vartheta(a_{1}\ell_{1}-a_{2}\ell_{2}),n^{*})=(a_{1}\ell_{1}-a_{2}\ell_{2},n^{*})$; the latter is $O(AL)$ since $a_{1}\ell_{1}\neq a_{2}\ell_{2}$. Using this, Cauchy–Schwarz, and the divisor bound, we get
+$\displaystyle\mathscr{F}_{1}$ $\displaystyle\ll(MN)^{o(1)}E\left(\frac{MA}{N}+\sqrt{NL}\right)\sum_{n^{*}\leq 4NL}A\|\nu\|^{2}\left|\sum_{\begin{subarray}{c}n\sim N\\
+\ell\in\mathcal{L}_{\vartheta}\end{subarray}}\mathbbm{1}_{n\ell=n^{*}}|\beta_{n}|\right|^{2}$
+$\displaystyle\ll(MN)^{o(1)}EA\|\nu\|^{2}L\|\beta\|^{2}\left(\frac{M}{NL}AL+\sqrt{NL}\right).$
+Since $ME\asymp M+N$ by 3.4, we conclude that
+(3.10)  $\mathscr{D}_{1}+\mathscr{E}_{1}+\mathscr{F}_{1}\ll(MN)^{o(1)}(M+N)L\left(1+\frac{A^{2}}{N}+\frac{\sqrt{NL}A}{M}\right)\|\beta\|^{2}\|\nu\|^{2}.$
+Finally, it remains to develop $\mathscr{S}_{1}^{\prime\prime}$. By writing $g:=(n_{1},n_{2})$ and $u_{i}:=n_{i}/g$, we reach
+$\mathscr{S}_{1}^{\prime\prime}=\sum_{e\in\mathcal{E}}\sum_{g\leq 2N}\sum_{\begin{subarray}{c}u_{1},u_{2}\sim N/g\\
+(u_{1},u_{2})=1\end{subarray}}\beta_{gu_{1}}\overline{\beta}_{gu_{2}}\sum_{\begin{subarray}{c}\ell_{1},\ell_{2}\in\mathcal{L}_{\vartheta}\\
+u_{1}\ell_{1}\neq u_{2}\ell_{2}\\
+a_{1},a_{2}\sim A\\
+a_{1}\ell_{1}\neq a_{2}\ell_{2}\end{subarray}}\nu_{a_{1}}\overline{\nu}_{a_{2}}\sum_{\begin{subarray}{c}m\in\mathbb{Z}\\
+(m,gu_{1}u_{2}\ell_{1}\ell_{2})=1\\
+em\mid gu_{1}\ell_{1}-gu_{2}\ell_{2}\end{subarray}}\Phi\left(\frac{m}{M}\right)e\left(\vartheta a_{1}\frac{\overline{m}}{gu_{1}}-\vartheta a_{2}\frac{\overline{m}}{gu_{2}}\right).$
+The (first) payoff of amplification modulo $em$ with $e\in\mathcal{E}$ as in 3.4 is that now, since $m\geq M/10$ on the support of $\Phi(m/M)$, we have $em\geq EM/10\geq 100N$, and hence
+$\frac{|gu_{1}\ell_{1}-gu_{2}\ell_{2}|}{em}\leq\frac{3NL}{100N}<L.$
+In particular, when $u_{1}\ell_{1}\neq u_{2}\ell_{2}$, the primes $\ell_{1},\ell_{2}\sim L$ cannot be among the divisors of $|gu_{1}\ell_{1}-gu_{2}\ell_{2}|/(em)$. Recalling 3.2 and 3.4, we have $(em,\ell_{1}\ell_{2})=1$, so actually $\ell_{1}$ and $\ell_{2}$ cannot divide $gu_{1}\ell_{1}-gu_{2}\ell_{2}$; this implies that $\ell_{1}\neq\ell_{2}$, $\ell_{1}\nmid gu_{2}$, and $\ell_{2}\nmid gu_{1}$. Therefore,
+$\mathscr{S}_{1}^{\prime\prime}=\sum_{e\in\mathcal{E}}\sum_{g\leq 2N}\sum_{u_{1},u_{2}\sim N/g}\beta_{gu_{1}}\overline{\beta}_{gu_{2}}\sum_{\begin{subarray}{c}\ell_{1},\ell_{2}\in\mathcal{L}_{\vartheta g}\\
+(u_{1}\ell_{1},u_{2}\ell_{2})=1\\
+a_{1},a_{2}\sim A\\
+a_{1}\ell_{1}\neq a_{2}\ell_{2}\end{subarray}}\nu_{a_{1}}\overline{\nu}_{a_{2}}\sum_{\begin{subarray}{c}m\in\mathbb{Z}\\
+(m,gu_{1}u_{2}\ell_{1}\ell_{2})=1\\
+em\mid gu_{1}\ell_{1}-gu_{2}\ell_{2}\end{subarray}}\Phi\left(\frac{m}{M}\right)e\left(\vartheta a_{1}\frac{\overline{m}}{gu_{1}}-\vartheta a_{2}\frac{\overline{m}}{gu_{2}}\right).$
+We also note that the condition $(m,gu_{1}u_{2}\ell_{1}\ell_{2})=1$ can now be replaced with $(m,g)=1$. Indeed, given that $(m,g)=1$ and $em\mid gu_{1}\ell_{1}-gu_{2}\ell_{2}$, we must have $m\mid u_{1}\ell_{1}-u_{2}\ell_{2}$, and then the constraint $(u_{1}\ell_{1},u_{2}\ell_{2})=1$ forces $(m,u_{1}\ell_{1})=(m,u_{2}\ell_{2})=1$. Finally, from $m\mid u_{1}\ell_{1}-u_{2}\ell_{2}$, we deduce that
+$1\leq\frac{|u_{1}\ell_{1}-u_{2}\ell_{2}|}{m}\leq\frac{30NL}{gM},$
+so $g\leq 30NL/M$. Finally, we denote
+$g_{2}:=(u_{2},g^{\infty}),$
+and note that $g_{2}\mid\tfrac{gu_{2}}{\mathrm{rad}(gu_{2})}$ (indeed, if a prime power $p^{k}\mid g_{2}$, then $p^{k}\mid u_{2}$ and $p\mid g$, so $p^{k+1}\mid gu_{2}$ and thus $p^{k}\mid\tfrac{gu_{2}}{\mathrm{rad}(gu_{2})}$). Whenever $\beta_{gu_{2}}\neq 0$, we thus have $g_{2}\leq C$ by the assumption of Proposition 3.2.
+By the change of variables $u_{2}\leftarrow g_{2}u_{2}$, we then obtain
+$\displaystyle\mathscr{S}_{1}^{\prime\prime}=\sum_{e\in\mathcal{E}}\sum_{\begin{subarray}{c}g\leq 30NL/M\\
+g_{2}\leq C\\
+g_{2}\mid g^{\infty}\end{subarray}}\sum_{\begin{subarray}{c}u_{1}\sim N/g\\
+u_{2}\sim N/(gg_{2})\\
+(u_{1},g_{2}u_{2})=(u_{2},g)=1\end{subarray}}$ $\displaystyle\beta_{gu_{1}}\overline{\beta}_{gg_{2}u_{2}}\sum_{\begin{subarray}{c}\ell_{1},\ell_{2}\in\mathcal{L}_{\vartheta g}\\
+(u_{1}\ell_{1},u_{2}\ell_{2})=1\\
+a_{1},a_{2}\sim A\\
+a_{1}\ell_{1}\neq a_{2}\ell_{2}\end{subarray}}\nu_{a_{1}}\overline{\nu}_{a_{2}}$
+$\displaystyle\times\sum_{\begin{subarray}{c}m\in\mathbb{Z},\,(m,g)=1\\
+em\mid g(u_{1}\ell_{1}-g_{2}u_{2}\ell_{2})\end{subarray}}\Phi\left(\frac{m}{M}\right)e\left(\vartheta a_{1}\frac{\overline{m}}{gu_{1}}-\vartheta a_{2}\frac{\overline{m}}{gg_{2}u_{2}}\right).$
+Putting $g,g_{2}$ into dyadic ranges gives
+(3.11)  $\mathscr{S}_{1}^{\prime\prime}\ll(NL)^{o(1)}\sup_{\begin{subarray}{c}G\leq 30NL/M\\
+G_{2}\leq C\end{subarray}}|\mathscr{S}_{2}|,$
+where $\mathscr{S}_{2}$ is as in 3.6. Combining 3.8, 3.9, 3.10 and 3.11 then completes our proof. ∎
+3.3. Switching divisors and swapping moduli
+The next step is to replace the summation over $m\asymp M$ with a summation over a complementary divisor $d$. Manipulating the resulting exponential phases becomes a fairly convoluted task, especially due to the presence of the GCD factors $g,g_{2}$.   Proposition 3.3.
+Let $\mathscr{S}_{2}$ be as in 3.6. Then one has
+$\mathscr{S}_{2}\ll(MN)^{o(1)}\left(\frac{|\vartheta|L^{2}A^{2}}{M}\|\beta\|^{2}\|\nu\|^{2}+\sup_{D\leq 30\frac{NL}{GM}}|\mathscr{S}_{3}|\right),$
+where
+(3.12)  $\displaystyle\mathscr{S}_{3}:=\sum_{\begin{subarray}{c}g\sim G\\
+g_{2}\sim G_{2}\\
+g_{2}\mid g^{\infty}\end{subarray}}\sum_{\begin{subarray}{c}u_{1}\sim N/g\\
+u_{2}\sim N/(gg_{2})\\
+(u_{1},g_{2}u_{2})=(u_{2},g)=1\end{subarray}}\beta_{gu_{1}}\overline{\beta}_{gg_{2}u_{2}}\sum_{\begin{subarray}{c}\ell_{1},\ell_{2}\in\mathcal{L}_{\vartheta g}\\
+(u_{1}\ell_{1},u_{2}\ell_{2})=1\\
+a_{1},a_{2}\sim A\\
+a_{1}\ell_{1}\neq a_{2}\ell_{2}\end{subarray}}\nu_{a_{1}}\overline{\nu}_{a_{2}}\sum_{\begin{subarray}{c}|d|\sim D\\
+(u_{1}\ell_{1}-g_{2}u_{2}\ell_{2},gd)=|d|\\
+m:=(u_{1}\ell_{1}-g_{2}u_{2}\ell_{2})/d\end{subarray}}\ \sum_{\begin{subarray}{c}e\in\mathcal{E}\\
+e\mid dg\end{subarray}}$
+$\displaystyle\times\ \Phi\left(\frac{u_{1}\ell_{1}-g_{2}u_{2}\ell_{2}}{dM}\right)e\left(\vartheta d(a_{1}\ell_{1}-a_{2}\ell_{2})\frac{\overline{u_{1}\ell_{1}gg_{2}}}{u_{2}\ell_{2}}+\vartheta(a_{1}\ell_{1}-a_{2}\ell_{2})\frac{\overline{mu_{2}\ell_{2}}}{gg_{2}}\right).$      Proof.
+In the inner summation of 3.6, since $(m,g)=1$, we may denote
+$d:=\frac{u_{1}\ell_{1}-g_{2}u_{2}\ell_{2}}{m}\in\mathbb{Z}\setminus\{0\},\qquad\quad|d|\leq 30\frac{NL}{GM}.$
+Note that $(u_{2}\ell_{1}\ell_{2},gg_{2})=(u_{1}\ell_{1},g_{2}u_{2}\ell_{2})=(m,gg_{2}u_{1}u_{2}\ell_{1}\ell_{2})=1$ and that
+$\overline{u_{1}}\equiv\ell_{1}\overline{g_{2}u_{2}\ell_{2}}\ (\textnormal{mod }m),\qquad\quad\overline{m}\equiv d\overline{u_{1}\ell_{1}}\ (\textnormal{mod }u_{2}\ell_{2}).$
+Using these and Lemma 2.1 three times, the argument of the exponential in 3.6 can thus be rewritten as $\vartheta$ times
+(3.13)   $\displaystyle a_{1}\frac{\overline{m}}{gu_{1}}-a_{2}\frac{\overline{m}}{gg_{2}u_{2}}$
+$\displaystyle\equiv\left(\frac{a_{1}}{mgu_{1}}-a_{1}\frac{\overline{gu_{1}}}{m}\right)-\left(a_{2}\frac{\overline{mgg_{2}}}{u_{2}}+a_{2}\frac{\overline{mu_{2}}}{gg_{2}}\right)$
+$\displaystyle\equiv\frac{a_{1}}{mgu_{1}}-a_{1}\ell_{1}\frac{\overline{gg_{2}u_{2}\ell_{2}}}{m}-da_{2}\frac{\overline{u_{1}\ell_{1}gg_{2}}}{u_{2}}-a_{2}\frac{\overline{mu_{2}}}{gg_{2}}$
+$\displaystyle\equiv\frac{a_{1}}{mgu_{1}}-\left(\frac{a_{1}\ell_{1}}{mgg_{2}u_{2}\ell_{2}}-a_{1}\ell_{1}\frac{\overline{m}}{gg_{2}u_{2}\ell_{2}}\right)-da_{2}\frac{\overline{u_{1}\ell_{1}gg_{2}}}{u_{2}}-a_{2}\frac{\overline{mu_{2}}}{gg_{2}}$
+$\displaystyle\equiv\frac{a_{1}}{mgu_{1}}-\frac{a_{1}\ell_{1}}{mgg_{2}u_{2}\ell_{2}}+\left(a_{1}\ell_{1}\frac{\overline{mgg_{2}}}{u_{2}\ell_{2}}+a_{1}\ell_{1}\frac{\overline{mu_{2}\ell_{2}}}{gg_{2}}\right)-da_{2}\frac{\overline{u_{1}\ell_{1}gg_{2}}}{u_{2}}-a_{2}\frac{\overline{mu_{2}}}{gg_{2}}$
+$\displaystyle\equiv\frac{a_{1}(g_{2}u_{2}\ell_{2}-u_{1}\ell_{1})}{mgg_{2}u_{1}u_{2}\ell_{2}}+da_{1}\ell_{1}\frac{\overline{gg_{2}u_{1}\ell_{1}}}{u_{2}\ell_{2}}+a_{1}\ell_{1}\frac{\overline{mu_{2}\ell_{2}}}{gg_{2}}-da_{2}\ell_{2}\frac{\overline{u_{1}\ell_{1}gg_{2}}}{u_{2}\ell_{2}}-a_{2}\ell_{2}\frac{\overline{mu_{2}\ell_{2}}}{gg_{2}}$
+$\displaystyle\equiv-\frac{da_{1}}{gg_{2}u_{1}u_{2}\ell_{2}}+d(a_{1}\ell_{1}-a_{2}\ell_{2})\frac{\overline{gg_{2}u_{1}\ell_{1}}}{u_{2}\ell_{2}}+(a_{1}\ell_{1}-a_{2}\ell_{2})\frac{\overline{mu_{2}\ell_{2}}}{gg_{2}}\quad\ (\textnormal{mod }1).$
+The first fraction is bounded by
+(3.14)  $\frac{da_{1}}{gg_{2}u_{1}u_{2}\ell_{2}}\ll\frac{\frac{NL}{GM}A}{N^{2}LG^{-1}}=\frac{A}{MN}.$
+It follows from 3.6, 3.13 and 3.14 that
+(3.15)  $\mathscr{S}_{2}=\mathscr{S}_{2}^{\prime}+\mathscr{E}_{2},$
+where
+$\displaystyle\mathscr{S}_{2}^{\prime}:=\sum_{e\in\mathcal{E}}\sum_{\begin{subarray}{c}g\sim G\\
+g_{2}\sim G_{2}\\
+g_{2}\mid g^{\infty}\end{subarray}}\sum_{\begin{subarray}{c}u_{1}\sim N/g\\
+u_{2}\sim N/(gg_{2})\\
+(u_{1},g_{2}u_{2})=(u_{2},g)=1\end{subarray}}\beta_{gu_{1}}\overline{\beta}_{gg_{2}u_{2}}\sum_{\begin{subarray}{c}\ell_{1},\ell_{2}\in\mathcal{L}_{\vartheta g}\\
+(u_{1}\ell_{1},u_{2}\ell_{2})=1\\
+a_{1},a_{2}\sim A\\
+a_{1}\ell_{1}\neq a_{2}\ell_{2}\end{subarray}}\nu_{a_{1}}\overline{\nu}_{a_{2}}\sum_{\begin{subarray}{c}m\in\mathbb{Z},\,(m,g)=1\\
+em\mid g(u_{1}\ell_{1}-g_{2}u_{2}\ell_{2})\\
+d:=(u_{1}\ell_{1}-g_{2}u_{2}\ell_{2})/m\end{subarray}}$
+$\displaystyle\times\ \Phi\left(\frac{m}{M}\right)e\left(\vartheta d(a_{1}\ell_{1}-a_{2}\ell_{2})\frac{\overline{u_{1}\ell_{1}gg_{2}}}{u_{2}\ell_{2}}+\vartheta(a_{1}\ell_{1}-a_{2}\ell_{2})\frac{\overline{mu_{2}\ell_{2}}}{gg_{2}}\right),$
+and, absorbing $e,m$ by the divisor bound,
+(3.16)  $\displaystyle\mathscr{E}_{2}$ $\displaystyle\ll\sum_{e\in\mathcal{E}}\sum_{\begin{subarray}{c}g\sim G\\
+g_{2}\sim G_{2}\\
+g_{2}\mid g^{\infty}\end{subarray}}\sum_{\begin{subarray}{c}u_{1}\sim N/g\\
+u_{2}\sim N/(gg_{2})\\
+(u_{1},g_{2}u_{2})=(u_{2},g)=1\end{subarray}}|\beta_{gu_{1}}\beta_{gg_{2}u_{2}}|\sum_{\begin{subarray}{c}\ell_{1},\ell_{2}\in\mathcal{L}_{\vartheta g}\\
+(u_{1}\ell_{1},u_{2}\ell_{2})=1\\
+a_{1},a_{2}\sim A\\
+a_{1}\ell_{1}\neq a_{2}\ell_{2}\end{subarray}}|\nu_{a_{1}}\nu_{a_{2}}|\sum_{\begin{subarray}{c}m\in\mathbb{Z},\,(m,g)=1\\
+em\mid g(u_{1}\ell_{1}-g_{2}u_{2}\ell_{2})\end{subarray}}\Phi\left(\frac{m}{M}\right)\frac{|\vartheta|A}{MN}$
+$\displaystyle\ll(MN)^{o(1)}\sum_{n_{1},n_{2}\sim N}|\beta_{n_{1}}\beta_{n_{2}}|L^{2}\sum_{a_{1},a_{2}\sim A}|\nu_{a_{1}}\nu_{a_{2}}|\frac{|\vartheta|A}{MN}$
+$\displaystyle\ll(MN)^{o(1)}\frac{|\vartheta|L^{2}A^{2}}{M}\|\beta\|^{2}\|\nu\|^{2}.$
+We may now transition from the conditions on $m$ to conditions on $d$ as follows:
+$\begin{cases}m\in\mathbb{Z},\ (m,g)=1\\
+em\mid g(u_{1}\ell_{1}-g_{2}u_{2}\ell_{2}).\end{cases}\qquad\iff\qquad\begin{cases}(u_{1}\ell_{1}-g_{2}u_{2}\ell_{2},gd)=|d|\\
+e\mid dg.\end{cases}$
+giving
+$\displaystyle\mathscr{S}_{2}^{\prime}=\sum_{\begin{subarray}{c}g\sim G\\
+g_{2}\sim G_{2}\\
+g_{2}\mid g^{\infty}\end{subarray}}\sum_{\begin{subarray}{c}u_{1}\sim N/g\\
+u_{2}\sim N/(gg_{2})\\
+(u_{1},g_{2}u_{2})=(u_{2},g)=1\end{subarray}}\beta_{gu_{1}}\overline{\beta}_{gg_{2}u_{2}}\sum_{\begin{subarray}{c}\ell_{1},\ell_{2}\in\mathcal{L}_{\vartheta g}\\
+(u_{1}\ell_{1},u_{2}\ell_{2})=1\\
+a_{1},a_{2}\sim A\\
+a_{1}\ell_{1}\neq a_{2}\ell_{2}\end{subarray}}\nu_{a_{1}}\overline{\nu}_{a_{2}}\sum_{\begin{subarray}{c}d\in\mathbb{Z}\setminus\{0\}\\
+(u_{1}\ell_{1}-g_{2}u_{2}\ell_{2},gd)=|d|\\
+m:=(u_{1}\ell_{1}-g_{2}u_{2}\ell_{2})/d\end{subarray}}\ \sum_{\begin{subarray}{c}e\in\mathcal{E}\\
+e\mid dg\end{subarray}}$
+$\displaystyle\times\ \Phi\left(\frac{u_{1}\ell_{1}-g_{2}u_{2}\ell_{2}}{dM}\right)e\left(\vartheta d(a_{1}\ell_{1}-a_{2}\ell_{2})\frac{\overline{u_{1}\ell_{1}gg_{2}}}{u_{2}\ell_{2}}+\vartheta(a_{1}\ell_{1}-a_{2}\ell_{2})\frac{\overline{mu_{2}\ell_{2}}}{gg_{2}}\right).$
+Finally, we put $|d|$ in dyadic ranges to obtain
+(3.17)  $\mathscr{S}_{2}^{\prime}\ll(MN)^{o(1)}\sup_{D\leq 30\frac{NL}{GM}}|\mathscr{S}_{3}|,$
+where $\mathscr{S}_{3}$ is as in 3.12. Putting 3.15, 3.16 and 3.17 together completes our proof. ∎
+3.4. Separation of variables
+To aid our later computations, we take a moment to simplify our sums by separating variables in the smooth weight depending on $u_{1}\ell_{1}-g_{2}u_{2}\ell_{2}$, and by removing the exponential phase modulo $gg_{2}$.   Proposition 3.4.
+Let $\mathscr{S}_{3}$ be as in 3.12. Then one has
+$\mathscr{S}_{3}\ll(MN)^{o(1)}\left(\sup_{t,\xi\in\mathbb{R}}\mathscr{S}_{4}+(MN)^{-50}\|\beta\|^{2}\|\nu\|^{2}\right),$
+with
+(3.18)  $\displaystyle\mathscr{S}_{4}:=\sum_{\begin{subarray}{c}g\sim G\\
+g_{2}\sim G_{2}\\
+g_{2}\mid g^{\infty}\\
+r\ (\textnormal{mod }gg_{2})\end{subarray}}\sum_{\begin{subarray}{c}u_{1}\sim N/g\\
+u_{2}\sim N/(gg_{2})\\
+(u_{1},g_{2}u_{2})=(u_{2},g)=1\end{subarray}}|\beta_{gu_{1}}\beta_{gg_{2}u_{2}}|\Bigg|\sum_{\begin{subarray}{c}\ell_{1},\ell_{2}\in\mathcal{L}_{\vartheta g}\\
+(u_{1}\ell_{1},u_{2}\ell_{2})=1\\
+a_{1},a_{2}\sim A\\
+a_{1}\ell_{1}\neq a_{2}\ell_{2}\end{subarray}}\nu_{a_{1}}\overline{\nu}_{a_{2}}\sum_{\begin{subarray}{c}|d|\sim D\\
+(u_{1}\ell_{1}-g_{2}u_{2}\ell_{2},gd)=|d|\\
+m:=(u_{1}\ell_{1}-g_{2}u_{2}\ell_{2})/d\\
+(a_{1}\ell_{1}-a_{2}\ell_{2})\overline{m\ell_{2}}\equiv r\ (\textnormal{mod }gg_{2})\end{subarray}}$
+$\displaystyle\times\ \gamma_{\ell_{1},\ell_{2},d,g}\ e\left(\vartheta d(a_{1}\ell_{1}-a_{2}\ell_{2})\frac{\overline{u_{1}\ell_{1}gg_{2}}}{u_{2}\ell_{2}}\right)\Bigg|,$
+where
+(3.19)  $\gamma_{\ell_{1},\ell_{2},d,g}:=\frac{L|d|}{\ell_{1}D}e\left(-\xi\frac{\ell_{2}}{\ell_{1}}\cdot\frac{NL}{gDM}-t\xi\frac{Ld}{\ell_{1}D}\right)\sum_{\begin{subarray}{c}e\in\mathcal{E}\\
+e\mid dg\end{subarray}}1\ll(MN)^{o(1)}.$      Proof.
+Let $\eta>0$. We first separate variables in the smooth weight from 3.12 by a double Fourier integral. We use linear changes of variables to write
+(3.20)  $\displaystyle\Phi\left(\frac{u_{1}\ell_{1}-g_{2}u_{2}\ell_{2}}{dM}\right)$ $\displaystyle=\int\widehat{\Phi}(\xi)\,e\left(\xi\frac{u_{1}\ell_{1}-g_{2}u_{2}\ell_{2}}{dM}\right)d\xi$
+$\displaystyle=\frac{NL|d|}{gg_{2}u_{2}\ell_{1}D}\int\widehat{\Phi}\left(\xi\frac{NLd}{gg_{2}u_{2}\ell_{1}D}\right)e\left(\xi\left(\frac{u_{1}}{g_{2}u_{2}}-\frac{\ell_{2}}{\ell_{1}}\right)\frac{NL}{gDM}\right)d\xi,$
+where $NL|d|\asymp gg_{2}u_{2}\ell_{1}D$ on the support of 3.12. By the Schwartz decay of $\widehat{\Phi}$, we may restrict the last integral to $|\xi|\leq(MN)^{\eta}$ with an error of $O_{\eta,B}((MN)^{-B})$ for any fixed $B>0$. For these $\xi$, we write
+(3.21)  $\displaystyle\widehat{\Phi}\left(\xi\frac{NLd}{gg_{2}u_{2}\ell_{1}D}\right)$ $\displaystyle=\int\Phi(t)\,e\left(-t\xi\frac{NLd}{gg_{2}u_{2}\ell_{1}D}\right)dt$
+$\displaystyle=\frac{gg_{2}u_{2}}{N}\int\Phi\left(t\frac{gg_{2}u_{2}}{N}\right)e\left(-t\xi\frac{Ld}{\ell_{1}D}\right)dt.$
+Since $\Phi$ is supported in $[0.1,10]$ and $gg_{2}u_{2}\sim N$ in 3.12, the integral on the second line in 3.21 is supported on $t\in[0.01,100]$ for any $\xi$. We plug this into 3.12 and apply the triangle inequality in $g,g_{2},u_{1},u_{2},\xi,t$, which allows us to eliminate the factor
+$\Phi\left(t\frac{gg_{2}u_{2}}{N}\right)e\left(\xi\frac{u_{1}}{g_{2}u_{2}}\cdot\frac{NL}{gDM}\right)\ll 1.$
+This leads to the bound
+(3.22)  $|\mathscr{S}_{3}|\ll\mathscr{S}_{3}^{\prime}+O_{\eta}\left((MN)^{-50}\|\beta\|^{2}\|\nu\|^{2}\right),$
+where, recalling 3.19,
+$\displaystyle\mathscr{S}_{3}^{\prime}:=\sum_{\begin{subarray}{c}g\sim G\\
+g_{2}\sim G_{2}\\
+g_{2}\mid g^{\infty}\end{subarray}}\sum_{\begin{subarray}{c}u_{1}\sim N/g\\
+u_{2}\sim N/(gg_{2})\\
+(u_{1},g_{2}u_{2})=(u_{2},g)=1\end{subarray}}|\beta_{gu_{1}}\beta_{gg_{2}u_{2}}|\int_{0.01}^{100}\int_{-(MN)^{\eta}}^{(MN)^{\eta}}\Bigg|\sum_{\begin{subarray}{c}\ell_{1},\ell_{2}\in\mathcal{L}_{\vartheta g}\\
+(u_{1}\ell_{1},u_{2}\ell_{2})=1\\
+a_{1},a_{2}\sim A\\
+a_{1}\ell_{1}\neq a_{2}\ell_{2}\end{subarray}}\nu_{a_{1}}\overline{\nu}_{a_{2}}\sum_{\begin{subarray}{c}|d|\sim D\\
+(u_{1}\ell_{1}-g_{2}u_{2}\ell_{2},gd)=|d|\\
+m:=(u_{1}\ell_{1}-g_{2}u_{2}\ell_{2})/d\end{subarray}}$
+$\displaystyle\times\ \gamma_{\ell_{1},\ell_{2},d,g}\ e\left(\vartheta d(a_{1}\ell_{1}-a_{2}\ell_{2})\frac{\overline{u_{1}\ell_{1}gg_{2}}}{u_{2}\ell_{2}}+\vartheta(a_{1}\ell_{1}-a_{2}\ell_{2})\frac{\overline{mu_{2}\ell_{2}}}{gg_{2}}\right)\Bigg|d\xi dt.$
+We use an $L^{\infty}$-bound in $t,\xi$ to get
+(3.23)  $\mathscr{S}_{3}^{\prime}\ll(MN)^{\eta}\sup_{t,\xi\in\mathbb{R}}\mathscr{S}_{3}^{\prime\prime},$
+where
+$\displaystyle\mathscr{S}_{3}^{\prime\prime}:=\sum_{\begin{subarray}{c}g\sim G\\
+g_{2}\sim G_{2}\\
+g_{2}\mid g^{\infty}\end{subarray}}\sum_{\begin{subarray}{c}u_{1}\sim N/g\\
+u_{2}\sim N/(gg_{2})\\
+(u_{1},g_{2}u_{2})=(u_{2},g)=1\end{subarray}}|\beta_{gu_{1}}\beta_{gg_{2}u_{2}}|\Bigg|\sum_{\begin{subarray}{c}\ell_{1},\ell_{2}\in\mathcal{L}_{\vartheta g}\\
+(u_{1}\ell_{1},u_{2}\ell_{2})=1\\
+a_{1},a_{2}\sim A\\
+a_{1}\ell_{1}\neq a_{2}\ell_{2}\end{subarray}}\nu_{a_{1}}\overline{\nu}_{a_{2}}\sum_{\begin{subarray}{c}|d|\sim D\\
+(u_{1}\ell_{1}-g_{2}u_{2}\ell_{2},gd)=|d|\\
+m:=(u_{1}\ell_{1}-g_{2}u_{2}\ell_{2})/d\end{subarray}}$
+$\displaystyle\times\ \gamma_{\ell_{1},\ell_{2},d,g}\ e\left(\vartheta d(a_{1}\ell_{1}-a_{2}\ell_{2})\frac{\overline{u_{1}\ell_{1}gg_{2}}}{u_{2}\ell_{2}}+\vartheta(a_{1}\ell_{1}-a_{2}\ell_{2})\frac{\overline{mu_{2}\ell_{2}}}{gg_{2}}\right)\Bigg|.$
+We also aim to eliminate the second term in the exponential phase, which has a small denominator $gg_{2}$. To this end, we apply the triangle inequality in the residue
+$r\equiv(a_{1}\ell_{1}-a_{2}\ell_{2})\overline{m\ell_{2}}\ (\textnormal{mod }gg_{2}),$
+keeping out $e(\tfrac{\vartheta r\overline{u_{2}}}{gg_{2}})$, to reach
+(3.24)  $\mathscr{S}_{3}^{\prime\prime}\leq\mathscr{S}_{4},$
+where $\mathscr{S}_{4}$ is as in 3.18. Putting 3.22, 3.23 and 3.24 together and recalling that $\eta>0$ was arbitrary completes our proof. ∎
+3.5. The second Cauchy–Schwarz
+We now apply Cauchy–Schwarz again, using Lemma 2.8 to eliminate certain ‘cross-diagonal terms’ (with $\ell_{1}^{\prime}=\ell_{2}$ or $\ell_{1}=\ell_{2}^{\prime}$).   Proposition 3.5.
+Let $\mathscr{S}_{4}$ be as in 3.18. Then one has
+$\mathscr{S}_{4}^{2}\ll(MN)^{o(1)}\left(N^{2}(L+A)L\|\beta\|^{4}\|\nu\|^{4}+\sup_{D_{0}\leq D}GG_{2}\|\beta\|^{4}\mathscr{S}_{5}\right),$
+where
+(3.25)  $\displaystyle\mathscr{S}_{5}:=\sum_{\begin{subarray}{c}g\sim G\\
+(g,\vartheta)=1\\
+g_{0}g_{1}=g\\
+g_{2}\sim G_{2}\\
+g_{2}\mid g^{\infty}\end{subarray}}\sum_{\begin{subarray}{c}\ell_{1},\ell_{1}^{\prime},\ell_{2},\ell_{2}^{\prime}\in\mathcal{L}_{\vartheta g}\\
+d_{0}\sim D_{0}\\
+|\delta|,|\delta^{\prime}|\sim D/d_{0}\\
+(\delta,\delta^{\prime})=1\\
+(\ell_{1}\ell_{1}^{\prime},\ell_{2}\ell_{2}^{\prime})=1\\
+(d_{0}\delta\delta^{\prime},g_{2}\ell_{1}\ell_{1}^{\prime}\ell_{2}\ell_{2}^{\prime})=1\end{subarray}}\Bigg|\sum_{\begin{subarray}{c}a_{1},a_{1}^{\prime},a_{2},a_{2}^{\prime}\sim A\\
+a_{1}\ell_{1}\neq a_{2}\ell_{2},\ a_{1}^{\prime}\ell_{1}^{\prime}\neq a_{2}^{\prime}\ell_{2}^{\prime}\\
+\Delta_{1}:=\frac{1}{g_{1}g_{2}}(\delta\ell_{1}^{\prime}\ell_{2}^{\prime}(a_{1}\ell_{1}-a_{2}\ell_{2})-\delta^{\prime}\ell_{1}\ell_{2}(a_{1}^{\prime}\ell_{1}^{\prime}-a_{2}^{\prime}\ell_{2}^{\prime}))\in\mathbb{Z}\setminus\{0\}\\
+\Delta_{2}:=\frac{1}{g_{1}}(\delta{\ell_{2}^{\prime}}^{2}(a_{1}\ell_{1}-a_{2}\ell_{2})-\delta^{\prime}\ell_{2}^{2}(a_{1}^{\prime}\ell_{1}^{\prime}-a_{2}^{\prime}\ell_{2}^{\prime}))\in\mathbb{Z}\\
+(\Delta_{1},g_{0})=1\end{subarray}}\nu_{a_{1}}\overline{\nu}_{a_{1}^{\prime}}\overline{\nu}_{a_{2}}\nu_{a_{2}^{\prime}}$
+$\displaystyle\times\sum_{\begin{subarray}{c}u_{1},u_{2}\in\mathbb{Z}\\
+(u_{1},g_{2})=(u_{2},g)=1\\
+(u_{1}u_{2},d_{0}\delta\delta^{\prime})=(u_{1}\ell_{1}\ell_{1}^{\prime},u_{2}\ell_{2}\ell_{2}^{\prime})=1\\
+(u_{1}\ell_{1}-g_{2}u_{2}\ell_{2},gd_{0}\delta)=|d_{0}\delta|\\
+(u_{1}\ell_{1}^{\prime}-g_{2}u_{2}\ell_{2}^{\prime},gd_{0}\delta^{\prime})=|d_{0}\delta^{\prime}|\\
+u_{1}\Delta_{1}\equiv u_{2}\Delta_{2}\ (\textnormal{mod }d_{0}\delta\delta^{\prime}g_{0})\end{subarray}}\Phi\left(\frac{u_{1}G}{N}\right)\Phi\left(\frac{u_{2}GG_{2}}{N}\right)e\left(\vartheta d_{0}\Delta_{1}\frac{\overline{u_{1}\ell_{1}\ell_{1}^{\prime}g_{0}}}{u_{2}\ell_{2}\ell_{2}^{\prime}}\right)\Bigg|.$      Proof.
+We apply Lemma 2.8 with $X=L$ to partition the pairs $(\ell_{1};\ell_{2})$ from the sum in 3.18. Since there are no terms with $\ell_{1}=\ell_{2}$ in 3.18, the diagonal term in 2.4 can be ignored, and we obtain
+(3.26)  $\mathscr{S}_{4}\ll L^{o(1)}\max_{1\leq j\leq J_{L}}\mathscr{S}_{4}^{\prime},$
+where (recalling that $(\beta_{n})$ is supported on integers $n$ with $(n,\vartheta)=1$)
+$\displaystyle\mathscr{S}_{4}^{\prime}:=\sum_{\begin{subarray}{c}g\sim G\\
+(g,\vartheta)=1\\
+g_{2}\sim G_{2}\\
+g_{2}\mid g^{\infty}\\
+r\ (\textnormal{mod }gg_{2})\end{subarray}}\sum_{\begin{subarray}{c}u_{1}\sim N/g\\
+u_{2}\sim N/(gg_{2})\\
+(u_{1},g_{2}u_{2})=(u_{2},g)=1\end{subarray}}|\beta_{gu_{1}}\beta_{gg_{2}u_{2}}|\Bigg|\sum_{\begin{subarray}{c}\ell_{1},\ell_{2}\in\mathcal{L}_{\vartheta g}\\
+(\ell_{1};\ell_{2})\in B_{L,j}\\
+(u_{1}\ell_{1},u_{2}\ell_{2})=1\\
+a_{1},a_{2}\sim A\\
+a_{1}\ell_{1}\neq a_{2}\ell_{2}\end{subarray}}\nu_{a_{1}}\overline{\nu}_{a_{2}}\sum_{\begin{subarray}{c}|d|\sim D\\
+(u_{1}\ell_{1}-g_{2}u_{2}\ell_{2},gd)=|d|\\
+m:=(u_{1}\ell_{1}-g_{2}u_{2}\ell_{2})/d\\
+(a_{1}\ell_{1}-a_{2}\ell_{2})\overline{m\ell_{2}}\equiv r\ (\textnormal{mod }gg_{2})\end{subarray}}$
+$\displaystyle\times\ \gamma_{\ell_{1},\ell_{2},d,g}\ e\left(\vartheta d(a_{1}\ell_{1}-a_{2}\ell_{2})\frac{\overline{u_{1}\ell_{1}gg_{2}}}{u_{2}\ell_{2}}\right)\Bigg|.$
+We now apply Cauchy–Schwarz in the variables $g,g_{2},r,u_{1},u_{2}$ and insert smooth majorants for the supports of $u_{1},u_{2}$ to obtain
+(3.27)  ${\mathscr{S}_{4}^{\prime}}^{2}\ll\left(\sum_{n_{1},n_{2}\sim N}|\beta_{n_{1}}\beta_{n_{2}}|^{2}GG_{2}\right)\mathscr{S}_{4}^{\prime\prime}=GG_{2}\|\beta\|^{4}\mathscr{S}_{4}^{\prime\prime},$
+where
+$\displaystyle\mathscr{S}_{4}^{\prime\prime}:=\sum_{\begin{subarray}{c}g\sim G\\
+(g,\vartheta)=1\\
+g_{2}\sim G_{2}\\
+g_{2}\mid g^{\infty}\\
+r\ (\textnormal{mod }gg_{2})\end{subarray}}\sum_{\begin{subarray}{c}u_{1},u_{2}\in\mathbb{Z}\\
+(u_{1},g_{2}u_{2})=(u_{2},g)=1\end{subarray}}\Phi\left(\frac{u_{1}G}{N}\right)\Phi\left(\frac{u_{2}GG_{2}}{N}\right)\Bigg|\sum_{\begin{subarray}{c}\ell_{1},\ell_{2}\in\mathcal{L}_{\vartheta g}\\
+(\ell_{1};\ell_{2})\in B_{L,j}\\
+(u_{1}\ell_{1},u_{2}\ell_{2})=1\\
+a_{1},a_{2}\sim A\\
+a_{1}\ell_{1}\neq a_{2}\ell_{2}\end{subarray}}\nu_{a_{1}}\overline{\nu}_{a_{2}}$
+$\displaystyle\times\sum_{\begin{subarray}{c}|d|\sim D\\
+(u_{1}\ell_{1}-g_{2}u_{2}\ell_{2},gd)=|d|\\
+m:=(u_{1}\ell_{1}-g_{2}u_{2}\ell_{2})/d\\
+(a_{1}\ell_{1}-a_{2}\ell_{2})\overline{m\ell_{2}}\equiv r\ (\textnormal{mod }gg_{2})\end{subarray}}\gamma_{\ell_{1},\ell_{2},d,g}\ e\left(\vartheta d(a_{1}\ell_{1}-a_{2}\ell_{2})\frac{\overline{u_{1}\ell_{1}gg_{2}}}{u_{2}\ell_{2}}\right)\Bigg|^{2}.$
+We expand the square, using $v^{\prime}$ to denote a copy of each inner variable $v\in\{\ell_{1},\ell_{2},a_{1},a_{2},d,m\}$. Note that since $(\ell_{1};\ell_{2}),(\ell_{1}^{\prime},\ell_{2}^{\prime})\in B_{L,j}$ simultaneously, we must have $\ell_{1}^{\prime}\neq\ell_{2}$ and $\ell_{1}\neq\ell_{2}^{\prime}$ (due to the disjoint-coordinate-projections property of $B_{L,j}$ from 2.3). We also denote $d_{0}:=(d,d^{\prime})$, $\delta:=d/d_{0}$, $\delta^{\prime}:=d^{\prime}/d_{0}$, and
+$\begin{cases}\widetilde{\Delta}_{1}:=\delta\ell_{1}^{\prime}\ell_{2}^{\prime}(a_{1}\ell_{1}-a_{2}\ell_{2})-\delta^{\prime}\ell_{1}\ell_{2}(a_{1}^{\prime}\ell_{1}^{\prime}-a_{2}^{\prime}\ell_{2}^{\prime})\\
+\widetilde{\Delta}_{2}:=\delta{\ell_{2}^{\prime}}^{2}(a_{1}\ell_{1}-a_{2}\ell_{2})-\delta^{\prime}\ell_{2}^{2}(a_{1}^{\prime}\ell_{1}^{\prime}-a_{2}^{\prime}\ell_{2}^{\prime})\end{cases}\ll\frac{DAL^{3}}{d_{0}}.$
+We obtain
+$\displaystyle\mathscr{S}_{4}^{\prime\prime}=\sum_{\begin{subarray}{c}g\sim G\\
+(g,\vartheta)=1\\
+g_{2}\sim G_{2}\\
+g_{2}\mid g^{\infty}\\
+r\ (\textnormal{mod }gg_{2})\end{subarray}}\sum_{\begin{subarray}{c}u_{1},u_{2}\in\mathbb{Z}\\
+(u_{1},g_{2}u_{2})=(u_{2},g)=1\end{subarray}}\Phi\left(\frac{u_{1}G}{N}\right)\Phi\left(\frac{u_{2}GG_{2}}{N}\right)\sum_{\begin{subarray}{c}\ell_{1},\ell_{2},\ell_{1}^{\prime},\ell_{2}^{\prime}\in\mathcal{L}_{\vartheta g}\\
+(\ell_{1};\ell_{2}),(\ell_{1}^{\prime};\ell_{2}^{\prime})\in B_{L,j}\\
+(u_{1}\ell_{1},u_{2}\ell_{2})=(u_{1}\ell_{1}^{\prime},u_{2}\ell_{2}^{\prime})=1\\
+a_{1},a_{2},a_{1}^{\prime},a_{2}^{\prime}\sim A\\
+a_{1}\ell_{1}\neq a_{2}\ell_{2},\ a_{1}^{\prime}\ell_{1}^{\prime}\neq a_{2}^{\prime}\ell_{2}^{\prime}\end{subarray}}\nu_{a_{1}}\overline{\nu}_{a_{2}}\overline{\nu}_{a_{1}^{\prime}}\nu_{a_{2}^{\prime}}$
+$\displaystyle\times\sum_{\begin{subarray}{c}d_{0}\leq 2D\\
+|\delta|,|\delta^{\prime}|\sim D/d_{0},\ (\delta,\delta^{\prime})=1\\
+(u_{1}\ell_{1}-g_{2}u_{2}\ell_{2},gd_{0}\delta)=|d_{0}\delta|\\
+(u_{1}\ell_{1}^{\prime}-g_{2}u_{2}\ell_{2}^{\prime},gd_{0}\delta^{\prime})=|d_{0}\delta^{\prime}|\\
+m:=(u_{1}\ell_{1}-g_{2}u_{2}\ell_{2})/(d_{0}\delta)\\
+m^{\prime}:=(u_{1}\ell_{1}^{\prime}-g_{2}u_{2}\ell_{2}^{\prime})/(d_{0}\delta^{\prime})\\
+(a_{1}\ell_{1}-a_{2}\ell_{2})\overline{m\ell_{2}}\equiv r\ (\textnormal{mod }gg_{2})\\
+(a_{1}^{\prime}\ell_{1}^{\prime}-a_{2}^{\prime}\ell_{2}^{\prime})\overline{m^{\prime}\ell_{2}^{\prime}}\equiv r\ (\textnormal{mod }gg_{2})\end{subarray}}\gamma_{\ell_{1},\ell_{2},d_{0}\delta,g}\overline{\gamma}_{\ell_{1}^{\prime},\ell_{2}^{\prime},d_{0}\delta^{\prime},g}\ e\left(\vartheta d_{0}\widetilde{\Delta}_{1}\frac{\overline{u_{1}\ell_{1}\ell_{1}^{\prime}gg_{2}}}{u_{2}\ell_{2}\ell_{2}^{\prime}}\right).$
+We then evaluate the sum over $r\ (\textnormal{mod }gg_{2})$, which leaves the congruence
+$(a_{1}\ell_{1}-a_{2}\ell_{2})m^{\prime}\ell_{2}^{\prime}\equiv(a_{1}^{\prime}\ell_{1}^{\prime}-a_{2}^{\prime}\ell_{2}^{\prime})m\ell_{2}\ (\textnormal{mod }gg_{2}),$
+i.e., after multiplying everything by $d_{0}\delta\delta^{\prime}$,
+$\delta(a_{1}\ell_{1}-a_{2}\ell_{2})(u_{1}\ell_{1}^{\prime}-g_{2}u_{2}\ell_{2}^{\prime})\ell_{2}^{\prime}\equiv\delta^{\prime}(a_{1}^{\prime}\ell_{1}^{\prime}-a_{2}^{\prime}\ell_{2}^{\prime})(u_{1}\ell_{1}-g_{2}u_{2}\ell_{2})\ell_{2}\ (\textnormal{mod }d_{0}\delta\delta^{\prime}gg_{2}),$
+which can be rephrased as
+$u_{1}\widetilde{\Delta}_{1}\equiv g_{2}u_{2}\widetilde{\Delta}_{2}\ (\textnormal{mod }d_{0}\delta\delta^{\prime}gg_{2}).$
+This implies that $g_{2}\mid\widetilde{\Delta}_{1}$. Furthermore, letting $g_{1}:=(\tfrac{\widetilde{\Delta}_{1}}{g_{2}},g)$, we have $g_{1}\mid\widetilde{\Delta}_{2}$ since $(u_{2},g)=1$. We thus denote
+$\widetilde{\Delta}_{1}=:g_{1}g_{2}\Delta_{1},\qquad\qquad\widetilde{\Delta}_{2}=:g_{1}\Delta_{2},\qquad\qquad g=:g_{0}g_{1}.$
+Overall, we obtain
+$\displaystyle\mathscr{S}_{4}^{\prime\prime}$ $\displaystyle=\sum_{\begin{subarray}{c}g\sim G\\
+(g,\vartheta)=1\\
+g_{0}g_{1}=g\\
+g_{2}\sim G_{2}\\
+g_{2}\mid g^{\infty}\end{subarray}}\sum_{\begin{subarray}{c}\ell_{1},\ell_{1}^{\prime},\ell_{2},\ell_{2}^{\prime}\in\mathcal{L}_{\vartheta g}\\
+(\ell_{1};\ell_{2}),(\ell_{1}^{\prime};\ell_{2}^{\prime})\in B_{L,j}\\
+d_{0}\leq 2D\\
+|\delta|,|\delta^{\prime}|\sim D/d_{0}\\
+(\delta,\delta^{\prime})=1\end{subarray}}\gamma_{\ell_{1},\ell_{2},d_{0}\delta,g}\overline{\gamma}_{\ell_{1}^{\prime},\ell_{2}^{\prime},d_{0}\delta^{\prime},g}\sum_{\begin{subarray}{c}a_{1},a_{1}^{\prime},a_{2},a_{2}^{\prime}\sim A\\
+a_{1}\ell_{1}\neq a_{2}\ell_{2},\ a_{1}^{\prime}\ell_{1}^{\prime}\neq a_{2}^{\prime}\ell_{2}^{\prime}\\
+\Delta_{1}:=\frac{1}{g_{1}g_{2}}(\delta\ell_{1}^{\prime}\ell_{2}^{\prime}(a_{1}\ell_{1}-a_{2}\ell_{2})-\delta^{\prime}\ell_{1}\ell_{2}(a_{1}^{\prime}\ell_{1}^{\prime}-a_{2}^{\prime}\ell_{2}^{\prime}))\in\mathbb{Z}\\
+\Delta_{2}:=\frac{1}{g_{1}}(\delta{\ell_{2}^{\prime}}^{2}(a_{1}\ell_{1}-a_{2}\ell_{2})-\delta^{\prime}\ell_{2}^{2}(a_{1}^{\prime}\ell_{1}^{\prime}-a_{2}^{\prime}\ell_{2}^{\prime}))\in\mathbb{Z}\\
+(\Delta_{1},g_{0})=1\end{subarray}}$
+$\displaystyle\times\nu_{a_{1}}\overline{\nu}_{a_{1}^{\prime}}\overline{\nu}_{a_{2}}\nu_{a_{2}^{\prime}}\sum_{\begin{subarray}{c}u_{1},u_{2}\in\mathbb{Z}\\
+(u_{1},g_{2}u_{2})=(u_{2},g)=1\\
+(u_{1}\ell_{1},u_{2}\ell_{2})=(u_{1}\ell_{1}^{\prime},u_{2}\ell_{2}^{\prime})=1\\
+(u_{1}\ell_{1}-g_{2}u_{2}\ell_{2},gd_{0}\delta)=|d_{0}\delta|\\
+(u_{1}\ell_{1}^{\prime}-g_{2}u_{2}\ell_{2}^{\prime},gd_{0}\delta^{\prime})=|d_{0}\delta^{\prime}|\\
+u_{1}\Delta_{1}\equiv u_{2}\Delta_{2}\ (\textnormal{mod }d_{0}\delta\delta^{\prime}g_{0})\end{subarray}}\Phi\left(\frac{u_{1}G}{N}\right)\Phi\left(\frac{u_{2}GG_{2}}{N}\right)e\left(\vartheta d_{0}\Delta_{1}\frac{\overline{u_{1}\ell_{1}\ell_{1}^{\prime}g_{0}}}{u_{2}\ell_{2}\ell_{2}^{\prime}}\right).$
+We can now insert some coprimality constraints at no cost in this sum:
+$(i).$
+The constraints $(u_{1}\ell_{1},u_{2}\ell_{2})=(u_{1}\ell_{1}^{\prime},u_{2}\ell_{2}^{\prime})=1$ can be replaced with $(u_{1}\ell_{1}\ell_{1}^{\prime},u_{2}\ell_{2}\ell_{2}^{\prime})=1$. This is possible due to the previous observation that $\ell_{1}^{\prime}\neq\ell_{2}$ and $\ell_{1}\neq\ell_{2}^{\prime}$ when $(\ell_{1};\ell_{2}),(\ell_{1}^{\prime},\ell_{2}^{\prime})\in B_{L,j}$ (and to the fact that $\ell_{1},\ell_{1}^{\prime},\ell_{2},\ell_{2}^{\prime}$ are primes).
+$(ii).$
+We can add the constraints $(g_{2},d_{0}\delta\delta^{\prime})=(u_{1}u_{2},d_{0}\delta\delta^{\prime})=1$. Indeed, if a prime $p\mid(u_{1},d_{0}\delta)$, then $p\mid u_{1}\ell_{1}$ and $p\mid d\mid u_{1}\ell_{1}-g_{2}u_{2}\ell_{2}$, so $p\mid(u_{1}\ell_{1},g_{2}u_{2}\ell_{2})$. But this GCD equals $1$ since $(u_{1}\ell_{1},g_{2})=(u_{1}\ell_{1},u_{2}\ell_{2})=1$. The constraints $(u_{1},\delta^{\prime})=1$ and then $(g_{2}u_{2},d_{0}\delta\delta^{\prime})=1$ follow similarly.
+$(iii).$
+We can add the constraint $(d_{0}\delta\delta^{\prime},\ell_{1}\ell_{1}^{\prime}\ell_{2}\ell_{2}^{\prime})=1$. Indeed, recalling from Proposition 3.3 that $D\leq 30\tfrac{NL}{GM}$, we have $|d_{0}\delta|\leq 60\tfrac{NL}{GM}$. At the same time, the shape of $\gamma_{\ell_{1},\ell_{2},d_{0}\delta,g}$ from 3.19 forces $d_{0}\delta g$ to have a divisor $e\in\mathcal{E}$. So any prime factor of $d_{0}\delta$ must divide $e$ or $\tfrac{d_{0}\delta g}{e}$ for some $e\in\mathcal{E}$. But by 3.4, $\ell_{1},\ell_{1}^{\prime},\ell_{2},\ell_{2}^{\prime}$ cannot divide $e$, and they cannot divide $\tfrac{d_{0}\delta g}{e}$ since $|\tfrac{d_{0}\delta g}{e}|\leq 120\tfrac{NL}{ME}\leq\frac{120}{1000}L$. This forces $(d_{0}\delta,\ell_{1}\ell_{1}^{\prime}\ell_{2}\ell_{2}^{\prime})=1$, and $(\delta^{\prime},\ell_{1}\ell_{1}^{\prime}\ell_{2}\ell_{2}^{\prime})=1$ follows symmetrically.
+We then apply the triangle inequality in $g,g_{2},\ell_{1},\ell_{1}^{\prime},\ell_{2},\ell_{2}^{\prime},d_{0},\delta,\delta^{\prime}$ (recalling the bound $\gamma_{\ell_{1},\ell_{2},d_{0}\delta,g}\ll(MN)^{o(1)}$ from 3.19) to obtain
+$\displaystyle\mathscr{S}_{4}^{\prime\prime}\ll(MN)^{o(1)}\sum_{\begin{subarray}{c}g\sim G\\
+(g,\vartheta)=1\\
+g_{0}g_{1}=g\\
+g_{2}\sim G_{2}\\
+g_{2}\mid g^{\infty}\end{subarray}}\sum_{\begin{subarray}{c}\ell_{1},\ell_{1}^{\prime},\ell_{2},\ell_{2}^{\prime}\in\mathcal{L}_{\vartheta g}\\
+(\ell_{1};\ell_{2}),(\ell_{1}^{\prime};\ell_{2}^{\prime})\in B_{L,j}\\
+d_{0}\leq 2D\\
+|\delta|,|\delta^{\prime}|\sim D/d_{0}\\
+(\delta,\delta^{\prime})=1\\
+(d_{0}\delta\delta^{\prime},g_{2}\ell_{1}\ell_{1}^{\prime}\ell_{2}\ell_{2}^{\prime})=1\end{subarray}}\Bigg|\sum_{\begin{subarray}{c}a_{1},a_{1}^{\prime},a_{2},a_{2}^{\prime}\sim A\\
+a_{1}\ell_{1}\neq a_{2}\ell_{2},\ a_{1}^{\prime}\ell_{1}^{\prime}\neq a_{2}^{\prime}\ell_{2}^{\prime}\\
+\Delta_{1}:=\frac{1}{g_{1}g_{2}}(\delta\ell_{1}^{\prime}\ell_{2}^{\prime}(a_{1}\ell_{1}-a_{2}\ell_{2})-\delta^{\prime}\ell_{1}\ell_{2}(a_{1}^{\prime}\ell_{1}^{\prime}-a_{2}^{\prime}\ell_{2}^{\prime}))\in\mathbb{Z}\\
+\Delta_{2}:=\frac{1}{g_{1}}(\delta{\ell_{2}^{\prime}}^{2}(a_{1}\ell_{1}-a_{2}\ell_{2})-\delta^{\prime}\ell_{2}^{2}(a_{1}^{\prime}\ell_{1}^{\prime}-a_{2}^{\prime}\ell_{2}^{\prime}))\in\mathbb{Z}\\
+(\Delta_{1},g_{0})=1\end{subarray}}\nu_{a_{1}}\overline{\nu}_{a_{2}}\overline{\nu}_{a_{1}^{\prime}}\nu_{a_{2}^{\prime}}$
+$\displaystyle\times\sum_{\begin{subarray}{c}u_{1},u_{2}\in\mathbb{Z}\\
+(u_{1},g_{2})=(u_{2},g)=1\\
+(u_{1}u_{2},d_{0}\delta\delta^{\prime})=(u_{1}\ell_{1}\ell_{1}^{\prime},u_{2}\ell_{2}\ell_{2}^{\prime})=1\\
+(u_{1}\ell_{1}-g_{2}u_{2}\ell_{2},gd_{0}\delta)=|d_{0}\delta|\\
+(u_{1}\ell_{1}^{\prime}-g_{2}u_{2}\ell_{2}^{\prime},gd_{0}\delta^{\prime})=|d_{0}\delta^{\prime}|\\
+u_{1}\Delta_{1}\equiv u_{2}\Delta_{2}\ (\textnormal{mod }d_{0}\delta\delta^{\prime}g_{0})\end{subarray}}\Phi\left(\frac{u_{1}G}{N}\right)\Phi\left(\frac{u_{2}GG_{2}}{N}\right)e\left(\vartheta d_{0}\Delta_{1}\frac{\overline{u_{1}\ell_{1}\ell_{1}^{\prime}g_{0}}}{u_{2}\ell_{2}\ell_{2}^{\prime}}\right)\Bigg|.$
+The contribution of the terms with $\Delta_{1}\neq 0$ to the sum on the right-hand side is bounded by $\sup_{D_{0}\leq D}\mathscr{S}_{5}$ as in 3.25, after dropping the constraint that $(\ell_{1};\ell_{2}),(\ell_{1}^{\prime};\ell_{2}^{\prime})\in B_{L,j}$ by positivity and putting $d_{0}$ in dyadic ranges. In the contribution of the terms with $\Delta_{1}=0$, we use the triangle inequality and drop the congruence modulo $d_{0}\delta\delta^{\prime}g_{0}$. This gives
+(3.28)  $\mathscr{S}_{4}^{\prime\prime}\ll(MN)^{o(1)}(\mathscr{D}_{4}+\sup_{D_{0}\leq D}\mathscr{S}_{5}),$
+where, grouping back $d=d_{0}\delta$ and $d^{\prime}=d_{0}\delta^{\prime}$,
+$\displaystyle\mathscr{D}_{4}:=\sum_{\begin{subarray}{c}g\sim G\\
+(g,\vartheta)=1\\
+g_{2}\sim G_{2}\\
+g_{2}\mid g^{\infty}\end{subarray}}\sum_{\begin{subarray}{c}\ell_{1},\ell_{1}^{\prime},\ell_{2},\ell_{2}^{\prime}\in\mathcal{L}_{\vartheta g}\\
+(\ell_{1};\ell_{2}),(\ell_{1}^{\prime};\ell_{2}^{\prime})\in B_{L,j}\\
+|d|,|d^{\prime}|\sim D\\
+(dd^{\prime},g_{2}\ell_{1}\ell_{1}^{\prime}\ell_{2}\ell_{2}^{\prime})=1\end{subarray}}\sum_{\begin{subarray}{c}a_{1},a_{1}^{\prime},a_{2},a_{2}^{\prime}\sim A\\
+a_{1}\ell_{1}\neq a_{2}\ell_{2},\ a_{1}^{\prime}\ell_{1}^{\prime}\neq a_{2}^{\prime}\ell_{2}^{\prime}\\
+d\ell_{1}^{\prime}\ell_{2}^{\prime}(a_{1}\ell_{1}-a_{2}\ell_{2})=d^{\prime}\ell_{1}\ell_{2}(a_{1}^{\prime}\ell_{1}^{\prime}-a_{2}^{\prime}\ell_{2}^{\prime})\end{subarray}}|\nu_{a_{1}}\nu_{a_{1}^{\prime}}\nu_{a_{2}}\nu_{a_{2}^{\prime}}|\sum_{\begin{subarray}{c}0.1\frac{N}{G}\leq u_{1}\leq 10\frac{N}{G}\\
+0.1\frac{N}{GG_{2}}\leq u_{2}\leq 10\frac{N}{GG_{2}}\\
+(u_{1},g_{2})=(u_{2},g)=1\\
+(u_{1}u_{2},dd^{\prime})=1\\
+(u_{1}\ell_{1}\ell_{1}^{\prime},u_{2}\ell_{2}\ell_{2}^{\prime})=1\\
+(u_{1}\ell_{1}-g_{2}u_{2}\ell_{2},gd)=|d|\\
+(u_{1}\ell_{1}^{\prime}-g_{2}u_{2}\ell_{2}^{\prime},gd^{\prime})=|d^{\prime}|\end{subarray}}1.$
+Note that the diagonal condition $d\ell_{1}^{\prime}\ell_{2}^{\prime}(a_{1}\ell_{1}-a_{2}\ell_{2})=d^{\prime}\ell_{1}\ell_{2}(a_{1}^{\prime}\ell_{1}^{\prime}-a_{2}^{\prime}\ell_{2}^{\prime})$ can be rewritten as $\tfrac{d(a_{1}\ell_{1}-a_{2}\ell_{2})}{\ell_{1}\ell_{2}}=\tfrac{d^{\prime}(a_{1}^{\prime}\ell_{1}^{\prime}-a_{2}^{\prime}\ell_{2}^{\prime})}{\ell_{1}^{\prime}\ell_{2}^{\prime}}$. Writing this nonzero fraction as $\tfrac{v}{w}$ for some $v\in\mathbb{Z}\setminus\{0\}$ and $w\in\mathbb{Z}_{+}$ with $(v,w)=1$ (which forces $v\ll DAL$ and $w\ll L^{2}$), we see that $d\mid v\ell_{1}\ell_{2}$, so $d\mid v$. We can therefore bound
+$\displaystyle\mathscr{D}_{4}$ $\displaystyle\leq\sum_{\begin{subarray}{c}v\in\mathbb{Z}\setminus\{0\}\\
+w\in\mathbb{Z}_{+}\\
+(v,w)=1\end{subarray}}\sum_{\begin{subarray}{c}g\sim G\\
+(g,\vartheta)=1\\
+g_{2}\sim G_{2}\\
+g_{2}\mid g^{\infty}\end{subarray}}\sum_{\begin{subarray}{c}0.1\frac{N}{G}\leq u_{1}\leq 10\frac{N}{G}\\
+0.1\frac{N}{GG_{2}}\leq u_{2}\leq 10\frac{N}{GG_{2}}\\
+(u_{1},g_{2}u_{2})=(u_{2},g)=1\end{subarray}}\Bigg|\sum_{\begin{subarray}{c}|d|\sim D\\
+d\mid v\end{subarray}}\sum_{\begin{subarray}{c}\ell_{1},\ell_{2}\in\mathcal{L}_{\vartheta g}\\
+(\ell_{1};\ell_{2})\in B_{L,j}\\
+(u_{1}\ell_{1},u_{2}\ell_{2})=1\\
+u_{1}\ell_{1}\equiv g_{2}u_{2}\ell_{2}\ (\textnormal{mod }d)\\
+a_{1},a_{2}\sim A\\
+d(a_{1}\ell_{1}-a_{2}\ell_{2})w=v\ell_{1}\ell_{2}\end{subarray}}|\nu_{a_{1}}\nu_{a_{2}}|\Bigg|^{2}$
+$\displaystyle\ll\sum_{\begin{subarray}{c}v\in\mathbb{Z}\setminus\{0\}\\
+w\in\mathbb{Z}_{+}\\
+(v,w)=1\end{subarray}}\sum_{\begin{subarray}{c}g\sim G\\
+(g,\vartheta)=1\\
+g_{2}\sim G_{2}\\
+g_{2}\mid g^{\infty}\end{subarray}}\sum_{\begin{subarray}{c}0.1\frac{N}{G}\leq u_{1}\leq 10\frac{N}{G}\\
+0.1\frac{N}{GG_{2}}\leq u_{2}\leq 10\frac{N}{GG_{2}}\\
+(u_{1},g_{2}u_{2})=(u_{2},g)=1\end{subarray}}(MN)^{o(1)}\sum_{\begin{subarray}{c}|d|\sim D\\
+d\mid v\end{subarray}}\Bigg|\sum_{\begin{subarray}{c}\ell_{1},\ell_{2}\in\mathcal{L}_{\vartheta g}\\
+(\ell_{1};\ell_{2})\in B_{L,j}\\
+(u_{1}\ell_{1},u_{2}\ell_{2})=1\\
+u_{1}\ell_{1}\equiv g_{2}u_{2}\ell_{2}\ (\textnormal{mod }d)\\
+a_{1},a_{2}\sim A\\
+d(a_{1}\ell_{1}-a_{2}\ell_{2})w=v\ell_{1}\ell_{2}\end{subarray}}|\nu_{a_{1}}\nu_{a_{2}}|\Bigg|^{2}.$
+Expanding the square and evaluating the sum over $v,w$ now yields a simpler diagonal condition $\ell_{1}^{\prime}\ell_{2}^{\prime}(a_{1}\ell_{1}-a_{2}\ell_{2})=\ell_{1}\ell_{2}(a_{1}^{\prime}\ell_{1}^{\prime}-a_{2}^{\prime}\ell_{2}^{\prime})$, which can be rewritten as $\ell_{1}\ell_{1}^{\prime}(a_{1}\ell_{2}^{\prime}-a_{1}^{\prime}\ell_{2})=\ell_{2}\ell_{2}^{\prime}(a_{2}\ell_{1}^{\prime}-a_{2}^{\prime}\ell_{1})$. The constraint $(\ell_{1}\ell_{1}^{\prime},\ell_{2}\ell_{2}^{\prime})=1$ (which follows using $(\ell_{1};\ell_{2}),(\ell_{1}^{\prime},\ell_{2}^{\prime})\in B_{L,j}$ as before) now forces
+$\frac{a_{1}\ell_{2}^{\prime}-a_{1}^{\prime}\ell_{2}}{\ell_{2}\ell_{2}^{\prime}}=\frac{a_{2}\ell_{1}^{\prime}-a_{2}^{\prime}\ell_{1}}{\ell_{1}\ell_{1}^{\prime}}=:h\in\mathbb{Z},$
+so we obtain
+$\mathscr{D}_{4}\ll(MN)^{o(1)}\sum_{\begin{subarray}{c}g\sim G\\
+(g,\vartheta)=1\\
+g_{2}\sim G_{2}\\
+g_{2}\mid g^{\infty}\end{subarray}}\sum_{\begin{subarray}{c}0.1\frac{N}{G}\leq u_{1}\leq 10\frac{N}{G}\\
+0.1\frac{N}{GG_{2}}\leq u_{2}\leq 10\frac{N}{GG_{2}}\\
+(u_{1},g_{2}u_{2})=(u_{2},g)=1\end{subarray}}\sum_{|h|\leq\frac{2A}{L}}\sum_{\begin{subarray}{c}\ell_{1},\ell_{1}^{\prime},\ell_{2},\ell_{2}^{\prime}\in\mathcal{L}_{\vartheta g}\\
+(u_{1}\ell_{1}\ell_{1}^{\prime},u_{2}\ell_{2}\ell_{2}^{\prime})=1\\
+a_{1},a_{1}^{\prime},a_{2},a_{2}^{\prime}\sim A\\
+\frac{a_{1}\ell_{2}^{\prime}-a_{1}^{\prime}\ell_{2}}{\ell_{2}\ell_{2}^{\prime}}=\frac{a_{2}\ell_{1}^{\prime}-a_{2}^{\prime}\ell_{1}}{\ell_{1}\ell_{1}^{\prime}}=h\end{subarray}}|\nu_{a_{1}}\nu_{a_{1}^{\prime}}\nu_{a_{2}}\nu_{a_{2}^{\prime}}|\sum_{\begin{subarray}{c}|d|\sim D\\
+d\mid u_{1}\ell_{1}-g_{2}u_{2}\ell_{2}\end{subarray}}1.$
+Since $(u_{1}\ell_{1},g_{2}u_{2}\ell_{2})=1$, the sum over $d$ is $(MN)^{o(1)}$ by the divisor bound. We then drop the coprimality constraint $(u_{1}\ell_{1}\ell_{1}^{\prime},u_{2}\ell_{2}\ell_{2}^{\prime})=1$ and sum trivially over $g,g_{2},u_{1},u_{2}$ (using Lemma 2.2 for $g_{2}$) to reach
+(3.29)  $\mathscr{D}_{4}\ll(MN)^{o(1)}G\frac{N}{G}\frac{N}{GG_{2}}\sum_{|h|\leq\frac{2A}{L}}\Bigg|\sum_{\begin{subarray}{c}\ell,\ell^{\prime}\in\mathcal{L}_{\vartheta}\\
+a,a^{\prime}\sim A\\
+a\ell^{\prime}-a^{\prime}\ell=\ell\ell^{\prime}h\end{subarray}}|\nu_{a}\nu_{a^{\prime}}|\Bigg|^{2}.$
+We split the inner sum into two parts, depending on whether the primes $\ell,\ell^{\prime}$ are equal or not. If $\ell=\ell^{\prime}$, we may write $a^{\prime}=a-\ell h$. If $\ell\neq\ell^{\prime}$, the equality $a\ell^{\prime}-a^{\prime}\ell=\ell\ell^{\prime}h$ forces $\ell\mid a$ and $\ell^{\prime}\mid a^{\prime}$, and we may write $a=b\ell$, $a^{\prime}=(b-h)\ell^{\prime}$. Recalling that the sequence $(\nu_{a})$ is extended with zeros outside of the range $a\sim A$, we obtain
+(3.30)  $\displaystyle\sum_{\begin{subarray}{c}\ell,\ell^{\prime}\in\mathcal{L}_{\vartheta}\\
+a,a^{\prime}\sim A\\
+a\ell^{\prime}-a^{\prime}\ell=\ell\ell^{\prime}h\end{subarray}}|\nu_{a}\nu_{a^{\prime}}|$ $\displaystyle\leq\sum_{\begin{subarray}{c}\ell\in\mathcal{L}_{\vartheta}\\
+a\sim A\end{subarray}}|\nu_{a}\nu_{a-\ell h}|+\sum_{\begin{subarray}{c}\ell,\ell^{\prime}\in\mathcal{L}_{\vartheta}\\
+\ell\neq\ell^{\prime}\\
+b\leq\frac{2A}{L}\end{subarray}}|\nu_{b\ell}\nu_{(b-h)\ell^{\prime}}|$
+$\displaystyle\leq\Bigg(\sum_{\begin{subarray}{c}\ell\in\mathcal{L}_{\vartheta}\\
+a\sim A\end{subarray}}|\nu_{a}|^{2}\Bigg)^{1/2}\Bigg(\sum_{\begin{subarray}{c}\ell\in\mathcal{L}_{\vartheta}\\
+a\sim A\end{subarray}}|\nu_{a-\ell h}|^{2}\Bigg)^{1/2}+\Bigg(\sum_{\begin{subarray}{c}\ell,\ell^{\prime}\in\mathcal{L}_{\vartheta}\\
+b\leq\frac{2A}{L}\end{subarray}}|\nu_{b\ell}|^{2}\Bigg)^{1/2}\Bigg(\sum_{\begin{subarray}{c}\ell,\ell^{\prime}\in\mathcal{L}_{\vartheta}\\
+b\leq\frac{2A}{L}\end{subarray}}|\nu_{(b-h)\ell^{\prime}}|^{2}\Bigg)^{1/2}$
+$\displaystyle\ll L\|\nu\|^{2}+A^{o(1)}L\|\nu\|^{2},$
+by Cauchy–Schwarz. It follows that
+$\sum_{|h|\leq\frac{2A}{L}}\Bigg|\sum_{\begin{subarray}{c}\ell,\ell^{\prime}\in\mathcal{L}_{\vartheta}\\
+a,a^{\prime}\sim A\\
+a\ell^{\prime}-a^{\prime}\ell=\ell\ell^{\prime}h\end{subarray}}|\nu_{a}\nu_{a^{\prime}}|\Bigg|^{2}\ll A^{o(1)}\left(1+\frac{A}{L}\right)L^{2}\|\nu\|^{4}$
+and combining this with 3.29 gives
+$\mathscr{D}_{4}\ll(MN)^{o(1)}\frac{N^{2}}{GG_{2}}(L+A)L\|\nu\|^{4}.$
+Together with 3.26, 3.27 and 3.28, this completes our proof. ∎
+3.6. Completion of Kloosterman sums
+Here we finally reach sums of Kloosterman sums; the following counting lemma will be helpful.   Lemma 3.6.
+Let $d_{0},\delta,\delta^{\prime},g_{0},g_{1}\in\mathbb{Z}\setminus\{0\}$, $g=g_{0}g_{1}$, $x\in\mathbb{Z}/d_{0}\delta\mathbb{Z}$, $x^{\prime}\in\mathbb{Z}/d_{0}\delta^{\prime}\mathbb{Z}$, and $\Delta_{1},\Delta_{2}\in\mathbb{Z}$ such that $(\delta,\delta^{\prime})=(\Delta_{1},g_{0})=1$. Then one has
+$\sum_{\begin{subarray}{c}z\ (\textnormal{mod }d_{0}\delta\delta^{\prime}g)\\
+z\equiv x\ (\textnormal{mod }d_{0}\delta)\\
+z\equiv x^{\prime}\ (\textnormal{mod }d_{0}\delta^{\prime})\\
+z\Delta_{1}\equiv\Delta_{2}\ (\textnormal{mod }d_{0}\delta\delta^{\prime}g_{0})\end{subarray}}1\ll|g_{1}|.$      Proof.
+If the first two congruences are incompatible, the sum is empty. Otherwise, the congruences $z\equiv x\ (\textnormal{mod }d_{0}\delta)$ and $z\equiv x^{\prime}\ (\textnormal{mod }d_{0}\delta^{\prime})$ fix the value of $z$ modulo $[d_{0}\delta,d_{0}\delta^{\prime}]=|d_{0}\delta\delta^{\prime}|$. Calling this residue $r\in\{0,1,\ldots,|d_{0}\delta\delta^{\prime}|-1\}$, we can write $z=d_{0}\delta\delta^{\prime}k+r$ for some $k\in\mathbb{Z}/g\mathbb{Z}$. We are then left to bound the number of $k$’s such that
+$(d_{0}\delta\delta^{\prime}k+r)\Delta_{1}\equiv\Delta_{2}\ (\textnormal{mod }d_{0}\delta\delta^{\prime}g_{0})\qquad\iff\qquad d_{0}\delta\delta^{\prime}\Delta_{1}k\equiv\Delta_{2}-r\Delta_{1}\ (\textnormal{mod }d_{0}\delta\delta^{\prime}g_{0}).$
+This forces $d_{0}\delta\delta^{\prime}\mid\Delta_{2}-r\Delta_{1}$, say $\Delta_{2}-r\Delta_{1}=:d_{0}\delta\delta^{\prime}\Delta_{3}$. Then we obtain $\Delta_{1}k\equiv\Delta_{3}\ (\textnormal{mod }g_{0})$, which fixes $k$ modulo $g_{0}$, leaving $|g_{1}|$ possibilities for $k$ modulo $g$. ∎    Proposition 3.7.
+Let $\mathscr{S}_{5}$ be as in 3.25. Then for any $\varepsilon>0$, one has
+$\mathscr{S}_{5}\ll_{\varepsilon}(MN)^{o(1)}\left(\frac{NL^{2}(L+A)A}{G}\|\nu\|^{4}+\frac{ND_{0}}{G^{2}D^{2}L^{2}}\mathscr{S}_{6}\right),$
+where
+(3.31)  $\displaystyle\mathscr{S}_{6}:=\sum_{\begin{subarray}{c}g\sim G\\
+(g,\vartheta)=1\\
+g_{0}g_{1}=g\\
+g_{2}\sim G_{2}\\
+g_{2}\mid g^{\infty}\end{subarray}}\sum_{\begin{subarray}{c}\ell_{1},\ell_{1}^{\prime},\ell_{2},\ell_{2}^{\prime}\in\mathcal{L}_{\vartheta g}\\
+d_{0}\sim D_{0}\\
+|\delta|,|\delta^{\prime}|\sim D/d_{0}\\
+(\delta,\delta^{\prime})=1\\
+(\ell_{1}\ell_{1}^{\prime},\ell_{2}\ell_{2}^{\prime})=1\\
+(d_{0}\delta\delta^{\prime},g_{2}\ell_{1}\ell_{1}^{\prime}\ell_{2}\ell_{2}^{\prime})=1\end{subarray}}\sum_{\begin{subarray}{c}a_{1},a_{1}^{\prime},a_{2},a_{2}^{\prime}\sim A\\
+a_{1}\ell_{1}\neq a_{2}\ell_{2},\ a_{1}^{\prime}\ell_{1}^{\prime}\neq a_{2}^{\prime}\ell_{2}^{\prime}\\
+\Delta_{1}:=\frac{1}{g_{1}g_{2}}(\delta\ell_{1}^{\prime}\ell_{2}^{\prime}(a_{1}\ell_{1}-a_{2}\ell_{2})-\delta^{\prime}\ell_{1}\ell_{2}(a_{1}^{\prime}\ell_{1}^{\prime}-a_{2}^{\prime}\ell_{2}^{\prime}))\in\mathbb{Z}\setminus\{0\}\\
+\Delta_{2}:=\frac{1}{g_{1}}(\delta{\ell_{2}^{\prime}}^{2}(a_{1}\ell_{1}-a_{2}\ell_{2})-\delta^{\prime}\ell_{2}^{2}(a_{1}^{\prime}\ell_{1}^{\prime}-a_{2}^{\prime}\ell_{2}^{\prime}))\in\mathbb{Z}\\
+(\Delta_{1},g_{0})=1\end{subarray}}|\nu_{a_{1}}\nu_{a_{1}^{\prime}}\nu_{a_{2}}\nu_{a_{2}^{\prime}}|$
+$\displaystyle\times\sum_{\begin{subarray}{c}z\ (\textnormal{mod }d_{0}\delta\delta^{\prime}g)\\
+z\equiv g_{2}\ell_{2}\overline{\ell_{1}}\ (\textnormal{mod }d_{0}\delta)\\
+z\equiv g_{2}\ell_{2}^{\prime}\overline{\ell_{1}^{\prime}}\ (\textnormal{mod }d_{0}\delta^{\prime})\\
+z\Delta_{1}\equiv\Delta_{2}\ (\textnormal{mod }d_{0}\delta\delta^{\prime}g_{0})\end{subarray}}\Bigg|\sum_{1\leq|h|\leq(MN)^{\varepsilon}\frac{G}{G_{2}D_{0}}D^{2}L^{2}}e\left(h\frac{z\overline{\ell_{2}\ell_{2}^{\prime}}}{d_{0}|\delta\delta^{\prime}|g}\right)\sum_{\begin{subarray}{c}u_{2}\in\mathbb{Z}\\
+(u_{2},d_{0}\delta\delta^{\prime}g\ell_{1}\ell_{1}^{\prime})=1\end{subarray}}\frac{1}{u_{2}}$
+$\displaystyle\times\ \Phi\left(\frac{u_{2}GG_{2}}{N}\right)\widehat{\Phi}\left(\frac{hN}{Gd_{0}|\delta\delta^{\prime}|gu_{2}\ell_{2}\ell_{2}^{\prime}}\right)S\left(\vartheta\Delta_{1}\overline{\ell_{1}\ell_{1}^{\prime}|\delta\delta^{\prime}|gg_{0}},h;u_{2}\ell_{2}\ell_{2}^{\prime}\right)\Bigg|.$      Proof.
+We rewrite the sum from 3.25 as
+(3.32)  $\displaystyle\mathscr{S}_{5}=\sum_{\begin{subarray}{c}g\sim G\\
+(g,\vartheta)=1\\
+g_{0}g_{1}=g\\
+g_{2}\sim G_{2}\\
+g_{2}\mid g^{\infty}\end{subarray}}\sum_{\begin{subarray}{c}\ell_{1},\ell_{1}^{\prime},\ell_{2},\ell_{2}^{\prime}\in\mathcal{L}_{\vartheta g}\\
+d_{0}\sim D_{0}\\
+|\delta|,|\delta^{\prime}|\sim D/d_{0}\\
+(\delta,\delta^{\prime})=1\\
+(\ell_{1}\ell_{1}^{\prime},\ell_{2}\ell_{2}^{\prime})=1\\
+(d_{0}\delta\delta^{\prime},g_{2}\ell_{1}\ell_{1}^{\prime}\ell_{2}\ell_{2}^{\prime})=1\end{subarray}}\Bigg|\sum_{\begin{subarray}{c}a_{1},a_{1}^{\prime},a_{2},a_{2}^{\prime}\sim A\\
+a_{1}\ell_{1}\neq a_{2}\ell_{2},\ a_{1}^{\prime}\ell_{1}^{\prime}\neq a_{2}^{\prime}\ell_{2}^{\prime}\\
+\Delta_{1}:=\frac{1}{g_{1}g_{2}}(\delta\ell_{1}^{\prime}\ell_{2}^{\prime}(a_{1}\ell_{1}-a_{2}\ell_{2})-\delta^{\prime}\ell_{1}\ell_{2}(a_{1}^{\prime}\ell_{1}^{\prime}-a_{2}^{\prime}\ell_{2}^{\prime}))\in\mathbb{Z}\setminus\{0\}\\
+\Delta_{2}:=\frac{1}{g_{1}}(\delta{\ell_{2}^{\prime}}^{2}(a_{1}\ell_{1}-a_{2}\ell_{2})-\delta^{\prime}\ell_{2}^{2}(a_{1}^{\prime}\ell_{1}^{\prime}-a_{2}^{\prime}\ell_{2}^{\prime}))\in\mathbb{Z}\\
+(\Delta_{1},g_{0})=1\end{subarray}}\nu_{a_{1}}\overline{\nu}_{a_{1}^{\prime}}\overline{\nu}_{a_{2}}\nu_{a_{2}^{\prime}}$
+$\displaystyle\times\sum_{\begin{subarray}{c}u_{2}\in\mathbb{Z}\\
+(u_{2},d_{0}\delta\delta^{\prime}g\ell_{1}\ell_{1}^{\prime})=1\end{subarray}}\Phi\left(\frac{u_{2}GG_{2}}{N}\right)\mathscr{S}_{5}^{\prime}\Bigg|,$
+where
+$\mathscr{S}_{5}^{\prime}:=\sum_{\begin{subarray}{c}u_{1}\in\mathbb{Z}\\
+(u_{1},d_{0}\delta\delta^{\prime}g_{2}u_{2}\ell_{2}\ell_{2}^{\prime})=1\\
+(u_{1}\ell_{1}-g_{2}u_{2}\ell_{2},gd_{0}\delta)=|d_{0}\delta|\\
+(u_{1}\ell_{1}^{\prime}-g_{2}u_{2}\ell_{2}^{\prime},gd_{0}\delta^{\prime})=|d_{0}\delta^{\prime}|\\
+u_{1}\Delta_{1}\equiv u_{2}\Delta_{2}\ (\textnormal{mod }d_{0}\delta\delta^{\prime}g_{0})\end{subarray}}\Phi\left(\frac{u_{1}G}{N}\right)e\left(\vartheta d_{0}\Delta_{1}\frac{\overline{u_{1}\ell_{1}\ell_{1}^{\prime}g_{0}}}{u_{2}\ell_{2}\ell_{2}^{\prime}}\right).$
+We then put $u_{1}$ into residue classes modulo $d_{0}\delta\delta^{\prime}g$ (i.e., modulo $d_{0}|\delta\delta^{\prime}|g$); since $(u_{2},d_{0}\delta\delta^{\prime}g)=1$, we may write this residue class as $zu_{2}$. Since $g_{2}\mid g^{\infty}$, the fact that $(u_{1},g_{2})=1$ is really a condition on $z$. In fact, under $u_{1}\equiv zu_{2}\ (\textnormal{mod }d_{0}\delta\delta^{\prime}g)$, we have
+$\begin{cases}(u_{1},d_{0}\delta\delta^{\prime}g_{2})=1\\
+(u_{1}\ell_{1}-g_{2}u_{2}\ell_{2},gd_{0}\delta)=|d_{0}\delta|\\
+(u_{1}\ell_{1}^{\prime}-g_{2}u_{2}\ell_{2}^{\prime},gd_{0}\delta^{\prime})=|d_{0}\delta^{\prime}|\\
+u_{1}\Delta_{1}\equiv u_{2}\Delta_{2}\ (\textnormal{mod }d_{0}\delta\delta^{\prime}g_{0})\end{cases}\quad\iff\quad\begin{cases}(z,d_{0}\delta\delta^{\prime}g_{2})=1\\
+(z\ell_{1}-g_{2}\ell_{2},gd_{0}\delta)=|d_{0}\delta|\\
+(z\ell_{1}^{\prime}-g_{2}\ell_{2}^{\prime},gd_{0}\delta^{\prime})=|d_{0}\delta^{\prime}|\\
+z\Delta_{1}\equiv\Delta_{2}\ (\textnormal{mod }d_{0}\delta\delta^{\prime}g_{0}),\end{cases}$
+so we obtain
+(3.33)  $\mathscr{S}_{5}^{\prime}=\sum_{\begin{subarray}{c}z\ (\textnormal{mod }d_{0}\delta\delta^{\prime}g)\\
+(z,d_{0}\delta\delta^{\prime}g_{2})=1\\
+(z\ell_{1}-g_{2}\ell_{2},gd_{0}\delta)=|d_{0}\delta|\\
+(z\ell_{1}^{\prime}-g_{2}\ell_{2}^{\prime},gd_{0}\delta^{\prime})=|d_{0}\delta^{\prime}|\\
+z\Delta_{1}\equiv\Delta_{2}\ (\textnormal{mod }d_{0}\delta\delta^{\prime}g_{0})\end{subarray}}\sum_{\begin{subarray}{c}u_{1}\in\mathbb{Z}\\
+(u_{1},u_{2}\ell_{2}\ell_{2}^{\prime})=1\\
+u_{1}\equiv zu_{2}\ (\textnormal{mod }d_{0}\delta\delta^{\prime}g)\end{subarray}}\Phi\left(\frac{u_{1}G}{N}\right)e\left(\vartheta d_{0}\Delta_{1}\frac{\overline{u_{1}\ell_{1}\ell_{1}^{\prime}g_{0}}}{u_{2}\ell_{2}\ell_{2}^{\prime}}\right).$
+The coprimality $(d_{0}\delta\delta^{\prime}g,u_{2}\ell_{2}\ell_{2}^{\prime})=1$ can be deduced from the constraints in 3.32, so we can apply Lemma 2.5 with $q=d_{0}|\delta\delta^{\prime}|g$, $c=u_{2}\ell_{2}\ell_{2}^{\prime}$, and $H=(MN)^{\varepsilon}\frac{G}{G_{2}D_{0}}D^{2}L^{2}$ to get, for any fixed $B>0$,
+(3.34)  $\mathscr{S}_{5}^{\prime}=\frac{N}{Gd_{0}|\delta\delta^{\prime}|gu_{2}\ell_{2}\ell_{2}^{\prime}}\left(\mathscr{E}_{5}+\mathscr{S}_{5}^{\prime\prime}\right)+O_{\varepsilon,B}\left((MN)^{-B}\right),$
+where
+(3.35)  $\displaystyle\mathscr{S}_{5}^{\prime\prime}=\sum_{\begin{subarray}{c}z\ (\textnormal{mod }d_{0}\delta\delta^{\prime}g)\\
+(z,d_{0}\delta\delta^{\prime}g_{2})=1\\
+(z\ell_{1}-g_{2}\ell_{2},gd_{0}\delta)=|d_{0}\delta|\\
+(z\ell_{1}^{\prime}-g_{2}\ell_{2}^{\prime},gd_{0}\delta^{\prime})=|d_{0}\delta^{\prime}|\\
+z\Delta_{1}\equiv\Delta_{2}\ (\textnormal{mod }d_{0}\delta\delta^{\prime}g_{0})\end{subarray}}\sum_{1\leq|h|\leq(MN)^{\varepsilon}\frac{G}{G_{2}D_{0}}D^{2}L^{2}}\widehat{\Phi}\left(\frac{hN}{Gd_{0}|\delta\delta^{\prime}|gu_{2}\ell_{2}\ell_{2}^{\prime}}\right)e\left(h\frac{zu_{2}\overline{u_{2}\ell_{2}\ell_{2}^{\prime}}}{d_{0}|\delta\delta^{\prime}|g}\right)$
+$\displaystyle\times S\left(\vartheta\Delta_{1}\overline{\ell_{1}\ell_{1}^{\prime}|\delta\delta^{\prime}|gg_{0}},h;u_{2}\ell_{2}\ell_{2}^{\prime}\right),$
+and
+$\mathscr{E}_{5}:=\sum_{\begin{subarray}{c}z\ (\textnormal{mod }d_{0}\delta\delta^{\prime}g)\\
+(z,d_{0}\delta\delta^{\prime}g_{2})=1\\
+(z\ell_{1}-g_{2}\ell_{2},gd_{0}\delta)=|d_{0}\delta|\\
+(z\ell_{1}^{\prime}-g_{2}\ell_{2}^{\prime},gd_{0}\delta^{\prime})=|d_{0}\delta^{\prime}|\\
+z\Delta_{1}\equiv\Delta_{2}\ (\textnormal{mod }d_{0}\delta\delta^{\prime}g_{0})\end{subarray}}\widehat{\Phi}(0)\,S\left(\vartheta\Delta_{1}\overline{\ell_{1}\ell_{1}^{\prime}|\delta\delta^{\prime}|gg_{0}},0;u_{2}\ell_{2}\ell_{2}^{\prime}\right)$
+is the contribution of $h=0$. Note that $u_{2}\overline{u_{2}}$ simplifies in the exponential phase modulo $d_{0}|\delta\delta^{\prime}|g$ from 3.35, which will be crucial for our use of spectral methods in the next section.
+By the Ramanujan bound from 2.2, Lemma 3.6, and the fact that $(\ell_{1}\ell_{1}^{\prime},d_{0}\delta\delta^{\prime})=(\ell_{2}\ell_{2}^{\prime},\vartheta)=1$, we have
+(3.36)  $\displaystyle\mathscr{E}_{5}\ll\sum_{\begin{subarray}{c}z\ (\textnormal{mod }d_{0}\delta\delta^{\prime}g)\\
+z\equiv g_{2}\ell_{2}\overline{\ell_{1}}\ (\textnormal{mod }d_{0}\delta)\\
+z\equiv g_{2}\ell_{2}^{\prime}\overline{\ell_{1}^{\prime}}\ (\textnormal{mod }d_{0}\delta^{\prime})\\
+z\Delta_{1}\equiv\Delta_{2}\ (\textnormal{mod }d_{0}\delta\delta^{\prime}g_{0})\end{subarray}}(\vartheta\Delta_{1},u_{2}\ell_{2}\ell_{2}^{\prime})\leq g_{1}(\vartheta\Delta_{1},u_{2}\ell_{2}\ell_{2}^{\prime})\leq g_{1}(\vartheta\Delta_{1},u_{2})(\Delta_{1},\ell_{2}\ell_{2}^{\prime}).$
+We now plug 3.35 and 3.36 into 3.34 and 3.32; the contribution of $\mathscr{S}_{5}^{\prime\prime}$ leads to the sum $\mathscr{S}_{6}$ from 3.31 after using the triangle inequality in $a_{1},a_{1}^{\prime},a_{2},a_{2}^{\prime},z$. We obtain
+(3.37)  $\displaystyle\mathscr{S}_{5}\ll\frac{ND_{0}}{G^{2}D^{2}L^{2}}(\mathscr{F}_{5}+\mathscr{S}_{6})+O_{\varepsilon}\left((MN)^{-50}\|\nu\|^{4}\right),$
+where, after dropping some summation constraints and writing $\widetilde{\Delta}_{1}:=g_{1}g_{2}\Delta_{1}$, $g_{1}=g_{1}(\Delta_{1},g_{0})=(g_{1}\Delta_{1},g)\leq(\widetilde{\Delta}_{1},g)$, the contribution of $\mathscr{E}_{5}$ leads to
+$\displaystyle\mathscr{F}_{5}:=\sum_{\begin{subarray}{c}\ell_{1},\ell_{1}^{\prime},\ell_{2},\ell_{2}^{\prime}\in\mathcal{L}_{\vartheta}\\
+d_{0}\sim D_{0}\\
+|\delta|,|\delta^{\prime}|\sim D/d_{0}\\
+(\ell_{1}\ell_{1}^{\prime},\ell_{2}\ell_{2}^{\prime})=1\\
+(d_{0}\delta\delta^{\prime},\ell_{1}\ell_{1}^{\prime}\ell_{2}\ell_{2}^{\prime})=1\end{subarray}}\sum_{\begin{subarray}{c}a_{1},a_{1}^{\prime},a_{2},a_{2}^{\prime}\sim A\\
+a_{1}\ell_{1}\neq a_{2}\ell_{2},\ a_{1}^{\prime}\ell_{1}^{\prime}\neq a_{2}^{\prime}\ell_{2}^{\prime}\\
+\widetilde{\Delta}_{1}:=\delta\ell_{1}^{\prime}\ell_{2}^{\prime}(a_{1}\ell_{1}-a_{2}\ell_{2})-\delta^{\prime}\ell_{1}\ell_{2}(a_{1}^{\prime}\ell_{1}^{\prime}-a_{2}^{\prime}\ell_{2}^{\prime})\neq 0\end{subarray}}|\nu_{a_{1}}\nu_{a_{1}^{\prime}}\nu_{a_{2}}\nu_{a_{2}^{\prime}}|$
+$\displaystyle\times\sum_{u_{2}\in\mathbb{Z}}\frac{1}{u_{2}}\Phi\left(\frac{u_{2}GG_{2}}{N}\right)\sum_{\begin{subarray}{c}g\sim G\\
+g_{2}\sim G_{2}\\
+g_{2}\mid g^{\infty}\end{subarray}}(\widetilde{\Delta}_{1},g)(\vartheta\widetilde{\Delta}_{1},u_{2})(\widetilde{\Delta}_{1},\ell_{2}\ell_{2}^{\prime}).$
+It remains to bound $\mathscr{F}_{5}$, and the only nontrivial task is to absorb the GCD factors, by evaluating the sums in a careful order. Using Lemma 2.2 and then Lemma 2.3, we obtain
+$\sum_{\begin{subarray}{c}g\sim G\\
+g_{2}\sim G_{2}\\
+g_{2}\mid g^{\infty}\end{subarray}}(\widetilde{\Delta}_{1},g)\ll(MN)^{o(1)}G,\qquad\quad\sum_{u_{2}\in\mathbb{Z}}\frac{1}{u_{2}}\Phi\left(\frac{u_{2}GG_{2}}{N}\right)(\vartheta\widetilde{\Delta}_{1},u_{2})\ll(MN)^{o(1)}.$
+Using that $(\ell_{1}\ell_{1}^{\prime},\ell_{2}\ell_{2}^{\prime})=(\delta\delta^{\prime},\ell_{2}\ell_{2}^{\prime})=1$, we also have
+$\displaystyle(\widetilde{\Delta}_{1},\ell_{2}\ell_{2}^{\prime})=(\delta a_{1}\ell_{1}\ell_{1}^{\prime}\ell_{2}^{\prime}-\delta^{\prime}a_{1}^{\prime}\ell_{1}\ell_{1}^{\prime}\ell_{2},\ell_{2}\ell_{2}^{\prime})$
+$\displaystyle=(\delta a_{1}\ell_{2}^{\prime}-\delta^{\prime}a_{1}^{\prime}\ell_{2},\ell_{2}\ell_{2}^{\prime})$ $\displaystyle\leq\left(\mathbbm{1}_{\ell_{2}=\ell_{2}^{\prime}}\ell_{2}(1+\mathbbm{1}_{\ell_{2}\mid\delta a_{1}-\delta^{\prime}a_{1}^{\prime}}\ell_{2})+\mathbbm{1}_{\ell_{2}\neq\ell_{2}^{\prime}}(a_{1},\ell_{2})(a_{1}^{\prime},\ell_{2}^{\prime})\right).$
+This leaves us with
+$\displaystyle\mathscr{F}_{5}\ll(MN)^{o(1)}G$ $\displaystyle\sum_{\begin{subarray}{c}a_{1},a_{1}^{\prime},a_{2},a_{2}^{\prime}\sim A\end{subarray}}|\nu_{a_{1}}\nu_{a_{1}^{\prime}}\nu_{a_{2}}\nu_{a_{2}^{\prime}}|$
+$\displaystyle\times\sum_{\begin{subarray}{c}\ell_{1},\ell_{1}^{\prime},\ell_{2},\ell_{2}^{\prime}\in\mathcal{L}_{\vartheta}\\
+d_{0}\sim D_{0}\\
+|\delta|,|\delta^{\prime}|\sim D/d_{0}\end{subarray}}\left(\mathbbm{1}_{\ell_{2}=\ell_{2}^{\prime}}L(1+\mathbbm{1}_{\delta a_{1}=\delta^{\prime}a_{1}^{\prime}}L+\mathbbm{1}_{\begin{subarray}{c}\ell_{2}\mid\delta a_{1}-\delta^{\prime}a_{1}^{\prime}\neq 0\end{subarray}}L)+(a_{1},\ell_{2})(a_{1}^{\prime},\ell_{2}^{\prime})\right).$
+We treat the contributions to $\mathscr{F}_{5}$ of the four terms in the last parenthesis separately:
+$(i).$
+For the contribution of $\mathbbm{1}_{\ell_{2}=\ell_{2}^{\prime}}L$, we sum trivially over $\ell_{1},\ell_{1}^{\prime},\ell_{2},d_{0},\delta,\delta^{\prime}$ and use Cauchy–Schwarz in $a_{1},a_{1}^{\prime},a_{2},a_{2}^{\prime}\sim A$ to get a bound of $\ll(MN)^{o(1)}GA^{2}\|\nu\|^{4}L^{4}D^{2}D_{0}^{-1}$.
+$(ii).$
+For the contribution of $\mathbbm{1}_{\ell_{2}=\ell_{2}^{\prime}}\mathbbm{1}_{\delta a_{1}=\delta^{\prime}a_{1}^{\prime}}L^{2}$, we write $d^{*}=|\delta a_{1}|=|\delta^{\prime}a_{1}^{\prime}|$, then use Cauchy–Schwarz and the divisor bound to obtain
+$\displaystyle G\sum_{\begin{subarray}{c}a_{1},a_{1}^{\prime},a_{2},a_{2}^{\prime}\sim A\end{subarray}}|\nu_{a_{1}}\nu_{a_{1}^{\prime}}\nu_{a_{2}}\nu_{a_{2}^{\prime}}|\sum_{\begin{subarray}{c}\ell_{1},\ell_{1}^{\prime},\ell_{2}\in\mathcal{L}_{\vartheta}\\
+d_{0}\sim D_{0}\\
+|\delta|,|\delta^{\prime}|\sim D/d_{0}\\
+\delta a_{1}=\delta^{\prime}a_{1}^{\prime}\end{subarray}}L^{2}$ $\displaystyle\ll GL^{5}A\|\nu\|^{2}\sum_{\begin{subarray}{c}d_{0}\sim D_{0}\\
+d^{*}\leq 4DA\end{subarray}}\Bigg(\sum_{\begin{subarray}{c}|\delta|\sim D/d_{0}\\
+a_{1}\sim A\\
+|\delta a_{1}|=d^{*}\end{subarray}}|\nu_{a_{1}}|\Bigg)^{2}$
+$\displaystyle\ll(MN)^{o(1)}GL^{5}A\|\nu\|^{2}\sum_{\begin{subarray}{c}d_{0}\sim D_{0}\\
+|\delta|\sim D/d_{0}\\
+a_{1}\sim A\end{subarray}}|\nu_{a_{1}}|^{2}$
+$\displaystyle\ll(MN)^{o(1)}GL^{5}A\|\nu\|^{4}D.$
+$(iii).$
+For the contribution of $\mathbbm{1}_{\ell_{2}=\ell_{2}^{\prime}}\mathbbm{1}_{\ell_{2}\mid\delta a_{1}-\delta^{\prime}a_{1}^{\prime}\neq 0}L^{2}$, we sum over $\ell_{2}$ using the divisor bound, sum trivially over $\ell_{1},\ell_{1}^{\prime},d_{0},\delta,\delta^{\prime}$, and use Cauchy–Schwarz in $a_{1},a_{1}^{\prime},a_{2},a_{2}^{\prime}\sim A$ to get a bound of $\ll(MN)^{o(1)}GA^{2}\|\nu\|^{4}L^{4}D^{2}D_{0}^{-1}$.
+$(iv).$
+For the contribution of $(a_{1},\ell_{2})(a_{1}^{\prime},\ell_{2}^{\prime})$, we sum over $\ell_{2},\ell_{2}^{\prime}$ using Lemma 2.3, sum trivially over $\ell_{1},\ell_{1}^{\prime},d_{0},\delta,\delta^{\prime}$, and use Cauchy–Schwarz in $a_{1},a_{1}^{\prime},a_{2},a_{2}^{\prime}\sim A$ to reach a total bound of $\ll(MN)^{o(1)}GA^{2}\|\nu\|^{4}L^{4}D^{2}D_{0}^{-1}$.
+Overall, since $D_{0}\leq D$, we conclude that
+$\mathscr{F}_{5}\ll(MN)^{o(1)}GD^{2}D_{0}^{-1}L^{4}(L+A)A\|\nu\|^{4}.$
+Combining this with 3.37 completes our proof. ∎
+It will be useful to state the combined result of our work in this section so far.   Proposition 3.8.
+Let $\mathscr{S}_{1}$ be as in 3.1 with $\|\nu\|\neq 0$, and let $\varepsilon>0$. Recalling the notation in 1.6 and 3.2, let $\mathscr{S}_{6}$ be as in 3.31 (which depends on $\varepsilon$). Then one has
+$\displaystyle\mathscr{S}_{1}^{2}$ $\displaystyle\ll_{\varepsilon}(MN)^{o(1)}\|\alpha\|^{2}\|\beta\|^{2}\|\nu\|^{2}MNA\Bigg(\frac{(M+N)(N+A^{2})}{N^{2}AL}+\frac{(M+N)}{M\sqrt{NL}}$
+$\displaystyle+\frac{|\vartheta|A}{MN}+\frac{1}{L^{3/2}\sqrt{A}}+\frac{1}{\sqrt{MA}}+\frac{1}{\sqrt{N}AL^{3}\|\nu\|^{2}}\sup_{\begin{subarray}{c}G,G_{2}\leq 30NL/M\\
+D_{0}\leq D\leq 30\frac{NL}{GM}\end{subarray}}\sqrt{\frac{G_{2}D_{0}\mathscr{S}_{6}}{GD^{2}}}\Bigg).$      Proof.
+Let $C>0$ be a parameter to be chosen shortly. First, we split
+$\mathscr{S}_{1}:=\mathop{\sum\sum}_{\begin{subarray}{c}m\sim M,n\sim N\\
+(m,n)=1\end{subarray}}\alpha_{m}(\beta_{n}\mathbbm{1}_{\frac{n}{\mathrm{rad}(n)}\geq C})\sum_{a\sim A}\nu_{a}\,e\left(\vartheta a\frac{\overline{m}}{n}\right)+\widetilde{\mathscr{S}}_{1},$
+where
+$\widetilde{\mathscr{S}}_{1}:=\mathop{\sum\sum}_{\begin{subarray}{c}m\sim M,n\sim N\\
+(m,n)=1\end{subarray}}\alpha_{m}(\beta_{n}\mathbbm{1}_{\frac{n}{\mathrm{rad}(n)}<C})\sum_{a\sim A}\nu_{a}\,e\left(\vartheta a\frac{\overline{m}}{n}\right).$
+By combining Lemma 3.1 with Propositions 3.2, 3.3, 3.4, 3.5 and 3.7, we obtain
+$\displaystyle\mathscr{S}_{1}^{2}\ll_{\varepsilon}(MN)^{o(1)}\|\alpha\|^{2}\|\beta\|^{2}\|\nu\|^{2}$ $\displaystyle\Bigg(\frac{(M+N)(N+A)}{C}+\frac{M(M+N)}{L}\Big(1+\frac{A^{2}}{N}+\frac{\sqrt{NL}A}{M}\Big)$
+$\displaystyle+\frac{M}{L^{2}}\Big(\frac{|\vartheta|L^{2}A^{2}}{M}+\sqrt{N^{2}(L+A)L}\Big)$
+$\displaystyle+\frac{M}{L^{2}}$ $\displaystyle\sup_{\begin{subarray}{c}G\leq 30NL/M\\
+G_{2}\leq C\\
+D_{0}\leq D\leq 30\frac{NL}{GM}\end{subarray}}\sqrt{GG_{2}\Big(\frac{NL^{2}(L+A)A}{G}+\frac{ND_{0}\mathscr{S}_{6}}{G^{2}D^{2}L^{2}\|\nu\|^{4}}\Big)}\Bigg).$
+The first term inside the square-root does not depend on $D$ or $G$, and it attains its maximum when $G_{2}=C$; this gives
+(3.38)  $\displaystyle\mathscr{S}_{1}^{2}$ $\displaystyle\ll_{\varepsilon}(MN)^{o(1)}\|\alpha\|^{2}\|\beta\|^{2}\|\nu\|^{2}\Bigg(\frac{(M+N)(N+A)}{C}+\frac{M(M+N)}{L}\Big(1+\frac{A^{2}}{N}+\frac{\sqrt{NL}A}{M}\Big)$
+$\displaystyle+\frac{M}{L^{2}}\Big(\frac{|\vartheta|L^{2}A^{2}}{M}+\sqrt{N^{2}(L+A)L}+\sqrt{CNL^{2}(L+A)A}\Big)+\frac{M\sqrt{N}}{L^{3}\|\nu\|^{2}}\sup_{\begin{subarray}{c}G\leq 30NL/M\\
+G_{2}\leq C\\
+D_{0}\leq D\leq 30\frac{NL}{GM}\end{subarray}}\sqrt{\frac{G_{2}D_{0}\mathscr{S}_{6}}{GD^{2}}}\Bigg).$
+We now pick $C:=30NL/M$, so that
+$\frac{(M+N)(N+A)}{C}\ll\frac{M(M+N)}{L}\left(1+\frac{A}{N}\right),$
+which gets absorbed by the second term in 3.38. Our bound therefore simplifies to
+$\displaystyle\mathscr{S}_{1}^{2}$ $\displaystyle\ll_{\varepsilon}(MN)^{o(1)}\|\alpha\|^{2}\|\beta\|^{2}\|\nu\|^{2}\Bigg(\frac{M(M+N)(N+A^{2})}{NL}+\frac{(M+N)A\sqrt{N}}{\sqrt{L}}$
+$\displaystyle+|\vartheta|A^{2}+\frac{MN}{L}+\frac{MN\sqrt{A}}{L^{3/2}}+N\sqrt{MA}+\frac{N\sqrt{M}A}{\sqrt{L}}+\frac{M\sqrt{N}}{L^{3}\|\nu\|^{2}}\sup_{\begin{subarray}{c}G,G_{2}\leq 30NL/M\\
+D_{0}\leq D\leq 30\frac{NL}{GM}\end{subarray}}\sqrt{\frac{G_{2}D_{0}\mathscr{S}_{6}}{GD^{2}}}\Bigg).$
+The term $MN/L$ on the second line is absorbed by the term $M(M+N)(N+A^{2})/(NL)$ on the first line. Moreover, the term $N\sqrt{M}A/\sqrt{L}$ on the second line is absorbed by the term $(M+N)A\sqrt{N/L}$ on the first line, since $\sqrt{MN}\ll M+N$. The remaining terms give the desired bound. ∎
+3.7. Using the Weil bound
+We take a moment to note the more direct consequence of the Weil bound for Kloosterman sums. This improves on the work of Bettin–Chandee [BC18] in the $A$-aspect, and is preferable to using spectral methods if $\vartheta$ is large.   Proposition 3.9.
+Let $\varepsilon>0$ and $\mathscr{S}_{6}$ be as in 3.31. Then one has
+$\mathscr{S}_{6}\ll_{\varepsilon}(MN)^{3\varepsilon}\frac{G^{3/2}}{G_{2}^{3/2}D_{0}^{2}}N^{1/2}L^{7}D^{4}A^{2}\|\nu\|^{4}.$      Proof.
+Plugging the Weil bound from 2.1 into 3.31, we obtain
+$\displaystyle\mathscr{S}_{6}\ll(MN)^{o(1)}\sum_{\begin{subarray}{c}g\sim G\\
+g_{0}g_{1}=g\\
+g_{2}\sim G_{2}\\
+g_{2}\mid g^{\infty}\end{subarray}}\sum_{\begin{subarray}{c}\ell_{1},\ell_{1}^{\prime},\ell_{2},\ell_{2}^{\prime}\in\mathcal{L}_{\vartheta g}\\
+d_{0}\sim D_{0}\\
+|\delta|,|\delta^{\prime}|\sim D/d_{0}\\
+(\ell_{1}\ell_{1}^{\prime},\ell_{2}\ell_{2}^{\prime})=1\\
+(\delta,\delta^{\prime})=1\\
+(d_{0}\delta\delta^{\prime},g_{2}\ell_{1}\ell_{1}^{\prime}\ell_{2}\ell_{2}^{\prime})=1\end{subarray}}\sum_{\begin{subarray}{c}a_{1},a_{1}^{\prime},a_{2},a_{2}^{\prime}\sim A\\
+a_{1}\ell_{1}\neq a_{2}\ell_{2},\ a_{1}^{\prime}\ell_{1}^{\prime}\neq a_{2}^{\prime}\ell_{2}^{\prime}\\
+\Delta_{1}:=\frac{1}{g_{1}g_{2}}(\delta\ell_{1}^{\prime}\ell_{2}^{\prime}(a_{1}\ell_{1}-a_{2}\ell_{2})-\delta^{\prime}\ell_{1}\ell_{2}(a_{1}^{\prime}\ell_{1}^{\prime}-a_{2}^{\prime}\ell_{2}^{\prime}))\in\mathbb{Z}\setminus\{0\}\\
+\Delta_{2}:=\frac{1}{g_{1}}(\delta{\ell_{2}^{\prime}}^{2}(a_{1}\ell_{1}-a_{2}\ell_{2})-\delta^{\prime}\ell_{2}^{2}(a_{1}^{\prime}\ell_{1}^{\prime}-a_{2}^{\prime}\ell_{2}^{\prime}))\in\mathbb{Z}\\
+(\Delta_{1},g_{0})=1\end{subarray}}|\nu_{a_{1}}\nu_{a_{1}^{\prime}}\nu_{a_{2}}\nu_{a_{2}^{\prime}}|$
+$\displaystyle\times\sum_{\begin{subarray}{c}z\ (\textnormal{mod }d_{0}\delta\delta^{\prime}g)\\
+z\equiv g_{2}\ell_{2}\overline{\ell_{1}}\ (\textnormal{mod }d_{0}\delta)\\
+z\equiv g_{2}\ell_{2}^{\prime}\overline{\ell_{1}^{\prime}}\ (\textnormal{mod }d_{0}\delta^{\prime})\\
+z\Delta_{1}\equiv\Delta_{2}\ (\textnormal{mod }d_{0}\delta\delta^{\prime}g_{0})\end{subarray}}\sum_{\begin{subarray}{c}1\leq|h|\leq(MN)^{\varepsilon}\frac{G}{G_{2}D_{0}}D^{2}L^{2}\\
+0.1\frac{N}{GG_{2}}\leq u_{2}\leq 10\frac{N}{GG_{2}}\end{subarray}}\frac{1}{u_{2}}(h,u_{2}\ell_{2}\ell_{2}^{\prime})^{1/2}\sqrt{u_{2}\ell_{2}\ell_{2}^{\prime}}.$
+We first sum over $h$, using Lemma 2.3 to absorb $(h,u_{2}\ell_{2}\ell_{2}^{\prime})$. We then sum trivially over $u_{2}$ and use Lemma 3.6 to obtain
+$\displaystyle\mathscr{S}_{6}\ll_{\varepsilon}(MN)^{2\varepsilon}\sum_{\begin{subarray}{c}g\sim G\\
+g_{0}g_{1}=g\\
+g_{2}\sim G_{2}\\
+g_{2}\mid g^{\infty}\end{subarray}}\sum_{\begin{subarray}{c}\ell_{1},\ell_{1}^{\prime},\ell_{2},\ell_{2}^{\prime}\in\mathcal{L}_{\vartheta g}\\
+d_{0}\sim D_{0}\\
+|\delta|,|\delta^{\prime}|\sim D/d_{0}\\
+(\ell_{1}\ell_{1}^{\prime},\ell_{2}\ell_{2}^{\prime})=1\\
+(d_{0}\delta\delta^{\prime},g_{2}\ell_{1}\ell_{1}^{\prime}\ell_{2}\ell_{2}^{\prime})=1\end{subarray}}\sum_{\begin{subarray}{c}a_{1},a_{1}^{\prime},a_{2},a_{2}^{\prime}\sim A\\
+a_{1}\ell_{1}\neq a_{2}\ell_{2},\ a_{1}^{\prime}\ell_{1}^{\prime}\neq a_{2}^{\prime}\ell_{2}^{\prime}\\
+\Delta_{1}:=\frac{1}{g_{1}g_{2}}(\delta\ell_{1}^{\prime}\ell_{2}^{\prime}(a_{1}\ell_{1}-a_{2}\ell_{2})-\delta^{\prime}\ell_{1}\ell_{2}(a_{1}^{\prime}\ell_{1}^{\prime}-a_{2}^{\prime}\ell_{2}^{\prime}))\in\mathbb{Z}\setminus\{0\}\\
+(\Delta_{1},g_{0})=1\end{subarray}}|\nu_{a_{1}}\nu_{a_{1}^{\prime}}\nu_{a_{2}}\nu_{a_{2}^{\prime}}|$
+$\displaystyle\times g_{1}\frac{G}{G_{2}D_{0}}D^{2}L^{2}\sqrt{\frac{NL^{2}}{GG_{2}}}.$
+Once again we write $\widetilde{\Delta}_{1}:=g_{1}g_{2}\Delta_{1}$, $g_{1}=(g_{1}\Delta_{1},g)\leq(\widetilde{\Delta}_{1},g)$, to bound
+$\displaystyle\mathscr{S}_{6}\ll_{\varepsilon}(MN)^{2\varepsilon}\sum_{\begin{subarray}{c}\ell_{1},\ell_{1}^{\prime},\ell_{2},\ell_{2}^{\prime}\in\mathcal{L}_{\vartheta}\\
+d_{0}\sim D_{0}\\
+|\delta|,|\delta^{\prime}|\sim D/d_{0}\end{subarray}}\sum_{\begin{subarray}{c}a_{1},a_{1}^{\prime},a_{2},a_{2}^{\prime}\sim A\\
+\widetilde{\Delta}_{1}:=\delta\ell_{1}^{\prime}\ell_{2}^{\prime}(a_{1}\ell_{1}-a_{2}\ell_{2})-\delta^{\prime}\ell_{1}\ell_{2}(a_{1}^{\prime}\ell_{1}^{\prime}-a_{2}^{\prime}\ell_{2}^{\prime})\neq 0\end{subarray}}|\nu_{a_{1}}\nu_{a_{1}^{\prime}}\nu_{a_{2}}\nu_{a_{2}^{\prime}}|$
+$\displaystyle\times\sum_{\begin{subarray}{c}g\sim G\\
+g_{2}\sim G_{2}\\
+g_{2}\mid g^{\infty}\end{subarray}}(\widetilde{\Delta}_{1},g)\frac{G}{G_{2}D_{0}}D^{2}L^{2}\sqrt{\frac{NL^{2}}{GG_{2}}}.$
+We bound the sum over $g,g_{2}$ using Lemma 2.2 and then Lemma 2.3. We then apply Cauchy–Schwarz in $a_{1},a_{1}^{\prime},a_{2},a_{2}^{\prime}\sim A$, and sum trivially over $\ell_{1},\ell_{1}^{\prime},\ell_{2},\ell_{2}^{\prime},d_{0},\delta,\delta^{\prime}$ to reach
+$\mathscr{S}_{6}\ll_{\varepsilon}(MN)^{3\varepsilon}L^{4}\frac{D^{2}}{D_{0}}A^{2}\|\nu\|^{4}G\frac{G}{G_{2}D_{0}}D^{2}L^{2}\sqrt{\frac{NL^{2}}{GG_{2}}},$
+which rearranges to the desired bound. ∎    Theorem 3.10.
+Let $M,N,A\geq\tfrac{1}{2}$ and $(\alpha_{m})_{m\sim M},(\beta_{n})_{n\sim N},(\nu_{a})_{a\sim A}$ be complex sequences. For any $\vartheta\in\mathbb{Z}\setminus\{0\}$, one has
+$\displaystyle\mathop{\sum\sum}_{\begin{subarray}{c}m\sim M,n\sim N\\
+(m,n)=1\end{subarray}}\sum_{a\sim A}\alpha_{m}\beta_{n}\nu_{a}\,e\left(\vartheta a\frac{\overline{m}}{n}\right)$ $\displaystyle\ll(MN)^{o(1)}\|\alpha\|\|\beta\|\|\nu\|\sqrt{MNA}$
+$\displaystyle\times\Bigg(\frac{|\vartheta|A}{MN}+\frac{(M+N)^{3/5}(N+A^{2})^{3/5}}{M^{2/5}N^{9/10}A^{3/5}}+\frac{N^{3/8}}{M^{1/2}A^{1/4}}+\frac{N^{3/4}}{M}\Bigg)^{1/2}.$      Proof.
+If $\|\nu\|=0$, the claim is trivial, so let us assume that $\|\nu\|\neq 0$. In light of the trivial bound $\|\alpha\|\|\beta\|\|\nu\|\sqrt{MNA}$, the claim is trivial unless $A,\vartheta\ll(MN)^{O(1)}$, so let us assume this.
+Moreover, by writing $d=(n,\vartheta)$ and $n=dn^{\prime}$, we obtain
+$\mathscr{S}_{1}=\sum_{d\mid|\vartheta|}\mathop{\sum\sum}_{\begin{subarray}{c}m\sim M,\ n^{\prime}\sim N/d\\
+(m,n^{\prime})=1\end{subarray}}(\alpha_{m}\mathbbm{1}_{(m,d)=1})(\beta_{dn^{\prime}}\mathbbm{1}_{(n^{\prime},\vartheta/d)=1})\sum_{a\sim A}\nu_{a}\,e\left(\frac{\vartheta}{d}a\frac{\overline{m}}{n^{\prime}}\right).$
+The right-hand side of the claimed bound, including the factor $\sqrt{MNA}$ and apart from the norms, is non-decreasing in $N$ and $|\vartheta|$. Thus it suffices to prove the claim when $(\beta_{n})$ is supported on integers with $(n,\vartheta)=1$, at a cost of $(MN)^{o(1)}$ by the divisor bound. This brings us to the setting considered in Section 3.1. We adopt the notation for $\mathscr{S}_{1},\mathcal{L},\mathcal{E}$ introduced in 3.1, 3.2 and 3.4, where the parameter $L$ is available for optimization.
+By combining Propositions 3.8 and 3.9, we obtain
+$\displaystyle\mathscr{S}_{1}^{2}$ $\displaystyle\ll(MN)^{o(1)}\|\alpha\|^{2}\|\beta\|^{2}\|\nu\|^{2}MNA\Bigg(\frac{(M+N)(N+A^{2})}{N^{2}AL}+\frac{(M+N)}{M\sqrt{NL}}$
+$\displaystyle+\frac{|\vartheta|A}{MN}+\frac{1}{L^{3/2}\sqrt{A}}+\frac{1}{\sqrt{MA}}+\frac{1}{\sqrt{N}AL^{3}}\sup_{\begin{subarray}{c}G,G_{2}\leq 30NL/M\\
+D_{0}\leq D\leq 30\frac{NL}{GM}\end{subarray}}\sqrt{\frac{G_{2}D_{0}}{GD^{2}}\frac{G^{3/2}}{G_{2}^{3/2}D_{0}^{2}}N^{1/2}L^{7}D^{4}A^{2}}\Bigg).$
+The expression inside the supremum is non-increasing in $D_{0}$ and non-decreasing in $D$, so we may substitute $D_{0}\asymp 1$ and $D\asymp\frac{NL}{GM}$. The supremum is therefore
+$\ll\sup_{G,G_{2}\leq 30NL/M}\sqrt{\frac{G_{2}}{G}\frac{G^{3/2}}{G_{2}^{3/2}}N^{1/2}L^{7}\frac{N^{2}L^{2}}{G^{2}M^{2}}A^{2}}\ll\sqrt{N^{1/2}L^{7}\frac{N^{2}L^{2}}{M^{2}}A^{2}}.$
+Plugging this into the previous bound gives
+$\displaystyle\mathscr{S}_{1}^{2}\ll(MN)^{o(1)}\|\alpha\|^{2}\|\beta\|^{2}\|\nu\|^{2}MNA\Bigg(\frac{(M+N)(N+A^{2})}{N^{2}AL}+\frac{(M+N)}{M\sqrt{NL}}$
+$\displaystyle+\frac{|\vartheta|A}{MN}+\frac{1}{L^{3/2}\sqrt{A}}+\frac{1}{\sqrt{MA}}+\frac{N^{3/4}L^{3/2}}{M}\Bigg).$
+We may now pick the parameter $L$. Note that we have
+$\frac{(M+N)(N+A^{2})}{N^{2}AL}+\frac{(M+N)}{M\sqrt{NL}}+\frac{1}{L^{3/2}\sqrt{A}}\ll\frac{N^{3/4}L^{3/2}}{M}$
+provided that
+$L\gg L_{0}:=\left(\frac{M(M+N)(N+A^{2})}{N^{11/4}A}\right)^{2/5}+\frac{\sqrt{M+N}}{N^{5/8}}+\frac{M^{1/3}}{N^{1/4}A^{1/6}}.$
+We pick $L:=L_{0}+C_{0}+2\log(2|\vartheta|M)$, which satisfies 3.2. This gives
+$\displaystyle\mathscr{S}_{1}^{2}$ $\displaystyle\ll(MN)^{o(1)}\|\alpha\|^{2}\|\beta\|^{2}\|\nu\|^{2}MNA\Bigg(\frac{|\vartheta|A}{MN}+\frac{1}{\sqrt{MA}}$
+$\displaystyle+\frac{N^{3/4}}{M}\Bigg(\Big(\frac{M(M+N)(N+A^{2})}{N^{11/4}A}\Big)^{3/5}+\Big(\frac{\sqrt{M+N}}{N^{5/8}}\Big)^{3/2}+\Big(\frac{M^{1/3}}{N^{1/4}A^{1/6}}\Big)^{3/2}+1\Bigg)\Bigg).$
+We can absorb the term $1/\sqrt{MA}$ since
+$\frac{1}{\sqrt{MA}}\ll\frac{N^{3/4}}{M}\left(\frac{M^{1/3}}{N^{1/4}A^{1/6}}\right)^{3/2}.$
+If $M\leq N$, then $\sqrt{M+N}/N^{5/8}\ll 1$. If $M\geq N$, then $(N+A^{2})/A\geq 2\sqrt{N}$ and $M\gg N^{11/12}$, so
+$\frac{\sqrt{M+N}}{N^{5/8}}\ll\frac{M^{4/5}}{N^{9/10}}\ll\left(\frac{M(M+N)(N+A^{2})}{N^{11/4}A}\right)^{2/5}.$
+Expanding the remaining terms gives the desired bound. ∎    Corollary 3.11.
+Let $N,A\in\mathbb{Z}_{+}$ and $(\alpha_{m})_{m=1}^{N},(\beta_{n})_{n=1}^{N},(\nu_{a})_{a=1}^{A}$ be complex sequences. Then for any $\vartheta\in\mathbb{Z}\setminus\{0\}$, one has
+$\displaystyle\mathop{\sum_{m=1}^{N}\sum_{n=1}^{N}}_{(m,n)=1}\sum_{a=1}^{A}\alpha_{m}\beta_{n}\nu_{a}\,e\left(\vartheta a\frac{\overline{m}}{n}\right)$ $\displaystyle\ll\|\alpha\|\|\beta\|\|\nu\|N^{1+o(1)}\sqrt{A}$
+$\displaystyle\times\left(\frac{\sqrt{|\vartheta|A}}{N}+\frac{1}{N^{1/20}A^{3/10}}+\frac{1}{N^{1/16}A^{1/8}}\right).$      Proof of Corollary 3.11.
+As before, we may assume that $|\vartheta|A\leq N^{2}$ in light of the trivial bound $\|\alpha\|\|\beta\|\|\nu\|N\sqrt{A}$. We put $m,n,a$ into dyadic ranges up to $N$ and $A$. To apply Lemma 3.1 with $C=1$, we first split according to $(n,\vartheta)$ as in the proof of Theorem 3.10. Combining the two estimates, and using that their right-hand sides including the normalizing factors are non-decreasing in the two lengths, we obtain
+$\displaystyle\sum_{\begin{subarray}{c}m,n\leq N\\
+(m,n)=1\end{subarray}}\sum_{a=1}^{A}\alpha_{m}\beta_{n}\nu_{a}\,e\left(\vartheta a\frac{\overline{m}}{n}\right)$ $\displaystyle\ll\|\alpha\|\|\beta\|\|\nu\|N^{1+o(1)}\sqrt{A}$
+$\displaystyle\times\min\Bigg(\frac{1}{A}+\frac{1}{N},\frac{|\vartheta|A}{N^{2}}+\frac{(N+A^{2})^{3/5}}{N^{7/10}A^{3/5}}+\frac{1}{N^{1/8}A^{1/4}}+\frac{1}{N^{1/4}}\Bigg)^{1/2}.$
+The term $N^{-1/4}$ can be dropped: if $A\ll\sqrt{N}$ then $N^{-1/4}\ll N^{-1/8}A^{-1/4}$, and if $A\gg\sqrt{N}$ then $(N+A^{2})^{3/5}N^{-7/10}A^{-3/5}\gg A^{-1}+N^{-1}$ (so the first entry in the minimum dominates with or without the $N^{-1/4}$ term). Expanding $(N+A^{2})^{3/5}$, the minimum then becomes
+$\asymp\min\Bigg(\frac{1}{A}+\frac{1}{N},\frac{|\vartheta|A}{N^{2}}+\frac{1}{N^{1/10}A^{3/5}}+\frac{A^{3/5}}{N^{7/10}}+\frac{1}{N^{1/8}A^{1/4}}\Bigg).$
+We claim that the term $A^{3/5}N^{-7/10}$ can also be dropped. Firstly, if $A\ll N^{1/6}$ then $A^{3/5}N^{-7/10}\leq N^{-1/8}A^{-1/4}$. Secondly, if $N^{1/6}\ll A\ll N$, then $N^{-1/8}A^{-1/4}\gg A^{-1}+N^{-1}$ (so the first entry in the minimum dominates with or without the $A^{3/5}N^{-7/10}$ term). Thirdly, if $A\gg N$, then we similarly have $N^{-1/8}A^{-1/4}\gg A^{-1}$ and $|\vartheta|AN^{-2}\gg N^{-1}$.
+After ignoring the term $A^{3/5}N^{-7/10}$ and then the first entry in the minimum for an upper bound, we reach the desired bound by expanding the square-root. ∎
+4. Using the spectral theory of automorphic forms
+Here we assume all of the notation from Section 2.2.
+4.1. A large sieve with level averaging
+As was briefly mentioned in Section 2.2, Deshouillers–Iwaniec [DI82] proved several on-average bounds for the spectral parameters and Fourier coefficients of automorphic forms of level $q$, known as spectral large sieve inequalities. The author’s previous work in [Pas26] built on the framework of Deshouillers–Iwaniec in the exceptional spectrum, by exploiting the special additive structure of the sequences $(\alpha_{n})$ that appear inside the spectral large sieve in some applications of Linnik’s dispersion method [Lin63]. Here, we take this a step further by allowing averaging over the levels $q$, where the sequence $(\alpha_{n})$ may depend on $q$ in a very specific way – more precisely, we have $\alpha_{n}\approx e(\tfrac{tn}{q})$ for some $t\in\mathbb{Z}/q\mathbb{Z}$. The resulting large sieve inequality for exceptional Maass forms, given below, will serve as a key technical ingredient to our main results.   Theorem 4.1 (Exceptional-spectrum large sieve with level-dependent phases).
+Let $X,Q,N,Z\gg 1$ and $\varepsilon\in(0,1)$. Let $(w_{q,t})$ be complex weights supported on $q\asymp Q$ and $t\in\mathbb{Z}/q\mathbb{Z}$, and let $\|w\|_{1}:=\sum_{q,t}|w_{q,t}|$. Let $\Psi:\mathbb{R}\to\mathbb{C}$ be a smooth function with $\Psi(x)$ supported in $x\asymp 1$ and $\Psi^{(j)}\ll_{j}Z^{j}$ for all $j\geq 0$. Let
+(4.1)  $W:=\max_{\begin{subarray}{c}|x|,|y|\leq ZX^{1+\varepsilon}\\
+C_{1}\frac{NX}{Q}\leq c\leq C_{2}\frac{NX}{Q}\\
+c\nmid x-1,\ c\nmid x+1\end{subarray}}\sum_{\begin{subarray}{c}q\in\mathbb{Z}_{+}\\
+t\ (\textnormal{mod }q)\\
+(x-ct)(y+ct)\equiv 1\ (\textnormal{mod }cq)\end{subarray}}|w_{q,t}|,$
+where $C_{1},C_{2}$ are sufficiently small, respectively large, constants. Then with the notation from 2.9, one has
+(4.2)  $\sum_{\begin{subarray}{c}q\in\mathbb{Z}_{+}\\
+t\ (\textnormal{mod }q)\end{subarray}}w_{q,t}\sum_{\begin{subarray}{c}f\\
+\lambda_{f}<\frac{1}{4}\end{subarray}}^{\Gamma_{0}(q)}X^{2\theta_{f}}\left|\sum_{n}\Psi\left(\frac{n}{N}\right)e\left(\frac{tn}{q}\right)\rho_{f\infty}(n)\right|^{2}\ll_{\varepsilon}Z^{O(1)}(QNX)^{3\varepsilon}\|w\|_{1}\left(1+\frac{N}{Q}\right)N$
+in the range
+(4.3)  $XW\ll(QNX)^{o(1)}\|w\|_{1}\left(1+\frac{N}{Q}\right).$      Remark.
+Except for the $X^{3\varepsilon}$ factor, the right-hand side of 4.2 does not depend on $X$, and matches the contribution of large sieve inequalities for the regular spectrum [DI82, Theorem 2]. The goal of exceptional-spectrum results is to keep the regular spectrum dominant for $X$ as large as possible, so that the factor $X^{2\theta_{f}}$ gets absorbed on average; this was illustrated in a simpler case by Lemma 2.9.
+To the author’s knowledge, Theorem 4.1 is the first exceptional-spectrum large sieve inequality in which averaging over $q$ improves the admissible range of $X$ for level-dependent sequences. Although we stated this result for general weights $w_{q,t}$, a motivating case of interest is when $w_{q,t}=\mathbbm{1}_{q\sim Q}\mathbbm{1}_{t\equiv t_{q}\ (\textnormal{mod }q)}$, where $t_{q}\in\mathbb{Z}/q\mathbb{Z}$ is such that the congruence $(x-ct_{q})(y+ct_{q})\equiv 1\ (\textnormal{mod }cq)$ allows us to absorb the sum over $q$ from 4.1 by the divisor bound. In this model case we have $W\ll(QNX)^{o(1)}$ and $\|w\|_{1}\asymp Q$, so 4.3 holds provided that
+(4.4)  $X\ll\max(N,Q).$
+Let us compare this with two relevant previous results.
+$(i)$.
+Applying [Pas26, Theorem 1.5] at each level and summing trivially over $q$ gives the uniform range $X\ll\max(\sqrt{N},Q/\sqrt{N},N/Q)$; so 4.4 allows $X$ larger by a factor of $\sqrt{N}$ or $Q$.
+$(ii)$.
+For $w_{q,t}=\mathbbm{1}_{q\sim Q}\mathbbm{1}_{t=0}$, Deshouillers–Iwaniec [DI82, Theorem 7] obtained the range $X\ll\max(N,Q^{2}/N)$ by averaging over $q$. Their proof applies more generally to a common phase $e(n\omega)$ with $\omega\in\mathbb{R}/\mathbb{Z}$ independent of $q$ (see, e.g., [Pas26, Theorem 3.11]).      Example 4.2.
+Let $t_{0}$ be an integer independent of $q$ with $|t_{0}|\ll(QNX)^{O(1)}$, and suppose that $w_{q,t}$ is supported on $t\equiv t_{0}\ (\textnormal{mod }q)$. Then every admissible $q$ divides $(x-ct_{0})(y+ct_{0})-1$, which is nonzero since $c\nmid x-1$ and $c\nmid x+1$. So $W\ll(QNX)^{o(1)}$, and we attain the range in 4.4.    Example 4.3.
+Take $w_{q,t}$ to be supported (and of size $1$) on $t^{2}+1\equiv 0\ (\textnormal{mod }q)$. Consider $x,y,c$ occurring in 4.1 (for which the inner sum is nonempty). Then $c\mid xy-1$, and on expanding the congruence modulo $cq$, dividing by $c$, and using $t^{2}\equiv-1\ (\textnormal{mod }q)$, we obtain
+$\frac{xy-1}{c}+c\equiv-(x-y)t\ (\textnormal{mod }q).$
+Squaring then gives
+$q\mid\left(\frac{xy-1}{c}+c\right)^{2}+(x-y)^{2}.$
+The integer on the right is positive, since otherwise $x=y$ and $x^{2}+c^{2}=1$, which is impossible for $c\geq 2$ (and $c=1$ is excluded by $c\nmid x-1$). Thus the divisor bound controls the number of choices for $q$ in 4.1, and for each $q$ there are at most $2^{\omega(q)}$ roots of $t^{2}+1\equiv 0\ (\textnormal{mod }q)$ by the Chinese remainder theorem. So $W$ is once again divisor-bounded, giving the range in 4.4.
+Such weights $w_{q,t}$ occur in the study of the greatest prime factor of $n^{2}+1$. In [Pas26, §6], the exponential sums arising in this problem were bounded using a large sieve for exponential phases without level averaging. Grimmelt–Merikoski’s improvement [GM25, §1.2] exploited this average on the geometric side of an automorphic kernel, also absorbing the sum over $q$ by the divisor bound. One can view this case of Theorem 4.1 as a spectral-side counterpart to Grimmelt–Merikoski’s argument.    Example 4.4.
+In our current application, we will need large sieve inequalities roughly of the shape in 1.5, with $q=\ell_{1}\ell_{1}^{\prime}\ell_{2}\ell_{2}^{\prime}dd^{\prime}$ and residues $t_{q}$ as in 1.4. If all $6$ factors of $q$ are pairwise coprime, these residues satisfy $t_{q}\equiv 0\ (\textnormal{mod }\ell_{1}\ell_{1}^{\prime}\ell_{2}\ell_{2}^{\prime})$, $t_{q}\equiv\ell_{1}^{\prime}\ell_{2}\ (\textnormal{mod }d)$, and $t_{q}\equiv\ell_{1}\ell_{2}^{\prime}\ (\textnormal{mod }d^{\prime})$. So the congruence $(x-ct_{q})(y+ct_{q})\equiv 1\ (\textnormal{mod }cq)$ from 4.1 implies that
+$\ell_{1}\ell_{1}^{\prime}\ell_{2}\ell_{2}^{\prime}\mid xy-1,\quad d\mid(x-c\ell_{1}^{\prime}\ell_{2})(y+c\ell_{1}^{\prime}\ell_{2})-1\quad d^{\prime}\mid(x-c\ell_{1}\ell_{2}^{\prime})(y+c\ell_{1}\ell_{2}^{\prime})-1.$
+This allows us to absorb the sums over $d,d^{\prime},\ell_{1},\ell_{1}^{\prime},\ell_{2},\ell_{2}^{\prime}$ by the divisor bound in generic cases, reaching once again the range $X\ll\max(N,Q)$ from 4.4; in 1.5, this means $X_{2}\ll L^{6}$, as we claimed. We give the details in the proof of Proposition 4.6.    Proof of Theorem 4.1.
+By Lemma 2.10, it suffices to show that
+$\mathcal{L}:=\sum_{\begin{subarray}{c}q\in\mathbb{Z}_{+}\\
+t\ (\textnormal{mod }q)\end{subarray}}|w_{q,t}|\left|\sum_{c\in\mathbb{Z}_{+}}\frac{1}{cq}\sum_{m,n}\Psi\left(\frac{m}{N}\right)\overline{\Psi}\left(\frac{n}{N}\right)e\left(\frac{tm-tn}{q}\right)S(m,n;cq)\,\Phi\left(\frac{\sqrt{mn}}{cq}X\right)\right|$
+is bounded by the right-hand side of 4.2, where $\Phi$ is a smooth function as in Lemma 2.10. We may eliminate the absolute values around the sum over $c$ by incorporating unit factors into the weights, which we again denote by $w_{q,t}$. We then expand the Kloosterman sum and write
+$F_{z}(u,v):=\Psi(u)\overline{\Psi}(v)\Phi\left(z\sqrt{uv}\right)$
+to reach
+$\mathcal{L}=\sum_{\begin{subarray}{c}q\in\mathbb{Z}_{+}\\
+t\ (\textnormal{mod }q)\end{subarray}}w_{q,t}\sum_{c\in\mathbb{Z}_{+}}\frac{1}{cq}\sum_{\begin{subarray}{c}r,s\ (\textnormal{mod }cq)\\
+rs\equiv 1\ (\textnormal{mod }cq)\end{subarray}}\sum_{m,n}e\left(\frac{m(r+ct)+n(s-ct)}{cq}\right)F_{\frac{NX}{cq}}\left(\frac{m}{N},\frac{n}{N}\right),$
+where the supports of $w_{q,t}$, $\Psi$ and $\Phi$ force $q\asymp Q$ and $cq\asymp NX$, so that $c\asymp NX/Q$.
+Applying Poisson summation in $m,n$ and collecting the frequencies $x\equiv r+ct\ (\textnormal{mod }cq)$ and $y\equiv s-ct\ (\textnormal{mod }cq)$, we obtain
+$\mathcal{L}=\sum_{\begin{subarray}{c}q\in\mathbb{Z}_{+}\\
+t\ (\textnormal{mod }q)\end{subarray}}w_{q,t}\sum_{c\asymp NX/Q}\frac{N^{2}}{cq}\sum_{\begin{subarray}{c}x,y\in\mathbb{Z}\\
+(x-ct)(y+ct)\equiv 1\ (\textnormal{mod }cq)\end{subarray}}\widehat{F}_{\frac{NX}{cq}}\left(-\frac{Nx}{cq},-\frac{Ny}{cq}\right),$
+where $\widehat{F}_{z}(\xi,\eta):=\int_{\mathbb{R}^{2}}F_{z}(u,v)e(-u\xi-v\eta)\,du\,dv$. Since $NX/(cq)\asymp 1$, repeated integration by parts gives, for any $B\geq 2$,
+$\widehat{F}_{\frac{NX}{cq}}\left(-\frac{Nx}{cq},-\frac{Ny}{cq}\right)\ll_{B}Z^{2}\left(1+\frac{|x|}{ZX}\right)^{-B}\left(1+\frac{|y|}{ZX}\right)^{-B}.$
+Dropping the congruence condition, we see that the contribution of $\max(|x|,|y|)>ZX^{1+\varepsilon}$ is
+$\ll_{B}Z^{2}\frac{N}{X}\|w\|_{1}\frac{NX}{Q}(ZX)^{2}\left(1+X^{\varepsilon}\right)^{1-B}\ll_{\varepsilon}Z^{4}\|w\|_{1}\frac{N^{2}}{Q},$
+on taking $B>1+2/\varepsilon$.
+We next consider the terms with $x\equiv\pm 1\ (\textnormal{mod }c)$. For fixed $q,t,c$ and either choice of sign, $x$ lies in one residue class modulo $c$. Once $x$ is fixed, the congruence $(x-ct)(y+ct)\equiv 1\ (\textnormal{mod }cq)$ determines at most one residue class for $y$ modulo $cq$. Since the sum of $(1+|x|/(ZX))^{-2}$ over any residue class modulo $d$ is $\ll 1+ZX/d$, the contribution of these terms is
+$\ll Z^{2}\frac{N}{X}\|w\|_{1}\frac{NX}{Q}\left(1+\frac{ZQ}{N}\right)\left(1+\frac{Z}{N}\right)\ll Z^{4}\|w\|_{1}\left(1+\frac{N}{Q}\right)N.$
+This is absorbed by the right-hand side of 4.2.
+For the remaining terms, reducing the congruence modulo $c$ gives $c\mid xy-1$. Moreover, $xy=1$ would force $x=y=\pm 1$, which we have already excluded. Thus the remaining contribution is
+$\ll Z^{2}\frac{N}{X}\sum_{\begin{subarray}{c}|x|,|y|\leq ZX^{1+\varepsilon}\\
+xy\neq 1\end{subarray}}\sum_{\begin{subarray}{c}c\asymp NX/Q\\
+c\mid xy-1\\
+c\nmid x-1,\ c\nmid x+1\end{subarray}}\sum_{\begin{subarray}{c}q\in\mathbb{Z}_{+}\\
+t\ (\textnormal{mod }q)\\
+(x-ct)(y+ct)\equiv 1\ (\textnormal{mod }cq)\end{subarray}}|w_{q,t}|.$
+For each $x,y$ in this sum, there are at most $\tau(|xy-1|)\ll(ZQNX)^{o(1)}$ choices of $c$, by the divisor bound. With $W$ as in 4.1, we can therefore bound the remaining contribution by
+$\ll(QNX)^{o(1)}Z^{O(1)}\frac{N}{X}X^{2+2\varepsilon}W,$
+which is dominated by the right-hand side of 4.2 in the range 4.3. ∎
+4.2. Spectral bounds for sums of Kloosterman sums
+We now combine Theorem 4.1 with the Kuznetsov formula, following [Pas26, Section 5].   Corollary 4.5 (Kloosterman sums averaged over levels).
+Let $R,S,M\geq\tfrac{1}{2}$, $N,C\gg 1$, $X\geq 1$, and $0<\varepsilon<1$. Let $(w_{r,s,t})$ be nonnegative weights supported on $r\sim R$, $s\sim S$, $(r,s)=1$, and $t\in\mathbb{Z}/rs\mathbb{Z}$. For each triple in the support let $m=m_{r,s,t}\sim M$ be a positive integer, and let
+$\|w\|_{1}:=\sum_{r,s,t}w_{r,s,t}>0,\qquad\kappa:=\max_{w_{r,s,t}>0}(m_{r,s,t},rs),$
+Let $F_{r,s,t}(x,y)$ be smooth functions supported in a fixed box $x,y\asymp 1$ in $(0,\infty)^{2}$, with $\partial_{x}^{i}\partial_{y}^{j}F_{r,s,t}\ll_{i,j}1$ uniformly in $r,s,t$. With the constants $C_{1},C_{2}$ from 4.1, put
+(4.5)  $W=W(X):=\max_{\begin{subarray}{c}|x|,|y|\leq 2X^{1+\varepsilon}\\
+C_{1}NX/(RS)\leq j\leq C_{2}NX/(RS)\\
+j\nmid x-1,\ j\nmid x+1\end{subarray}}\sum_{\begin{subarray}{c}r\sim R,\,s\sim S\\
+t\ (\textnormal{mod }rs)\\
+(x-jt)(y+jt)\equiv 1\ (\textnormal{mod }jrs)\end{subarray}}w_{r,s,t},$
+where $x,y\in\mathbb{Z}$, $j\in\mathbb{Z}_{+}$, and an empty maximum is taken to be zero. Then for either choice of sign one has
+(4.6)  $\displaystyle\sum_{\begin{subarray}{c}r\sim R,\,s\sim S\\
+t\ (\textnormal{mod }rs)\end{subarray}}w_{r,s,t}\bigg|\sum_{n\in\mathbb{Z}_{+}}e\left(\frac{tn}{rs}\right)\sum_{\begin{subarray}{c}c\in\mathbb{Z}_{+}\\
+(c,r)=1\end{subarray}}\frac{1}{c}F_{r,s,t}\left(\frac{n}{N},\frac{c}{C}\right)S(m_{r,s,t}\overline{r},\pm n;sc)\bigg|$
+$\displaystyle\ll_{\varepsilon}(2+RSMNCX)^{\varepsilon}\|w\|_{1}S\sqrt{RN}\left(1+\frac{MN}{RS^{2}C^{2}}+\frac{\sqrt{\kappa M}}{RS}\right)^{1/2}$
+$\displaystyle\times\left(1+\min\left(\frac{N}{RS},\frac{SC^{2}}{M}\right)\right)^{1/2}\left(1+\frac{C^{2}}{RNX}\min\left(\kappa,\frac{R^{2}S^{2}}{M}\right)\right)^{\theta_{\max}}$
+in the range
+$XW\ll(2+RSNX)^{o(1)}\|w\|_{1}\left(1+\frac{N}{RS}\right).$
+Here $\overline{r}$ denotes the inverse of $r$ modulo $sc$.    Proof.
+We follow the proof of [Pas26, Corollary 5.5], keeping the average over levels when applying the large sieve to the sum over $n$. For fixed $r,s,t$ write $q=rs$ and $m=m_{r,s,t}$. With the scaling matrices from [Pas26, (3.9)], the Kloosterman sum in 4.6 is the one between the cusps $\infty$ and $1/s$ of $\Gamma_{0}(q)$, of generalized modulus $\gamma=s\sqrt{r}\,c$. As $c$ runs over the positive integers coprime to $r$, $\gamma$ runs over all admissible moduli, by [Pas26, (3.12)]. We have $1/c=s\sqrt{r}/\gamma$, which gives a factor $O(S\sqrt{R})$ when passing to the Kuznetsov formula.
+Let $G_{r,s,t}(\xi,y)$ be the Fourier transform in $x$ of $F_{r,s,t}(x,\sqrt{x}/y)$, extended by zero outside $x,y>0$. It is supported in $y\asymp 1$, and for all $i,B\geq 0$ we have
+$\partial_{y}^{i}G_{r,s,t}(\xi,y)\ll_{i,B}(1+|\xi|)^{-B}.$
+Take a fixed smooth function $\Psi$ supported in $x\asymp 1$ and equal to $1$ on the common $x$-support of the $F_{r,s,t}$. By Fourier inversion,
+$F_{r,s,t}\left(\frac{n}{N},\frac{c}{C}\right)=\Psi\left(\frac{n}{N}\right)\int_{\mathbb{R}}e\left(\frac{\xi n}{N}\right)G_{r,s,t}\left(\xi,\frac{C}{c}\sqrt{\frac{n}{N}}\right)\,d\xi.$
+Thus the sequence in $n$ and the test function of $u=4\pi\sqrt{mn}/\gamma$ in the Kuznetsov formula are respectively
+$n\mapsto\Psi(n/N)e\left(\frac{\xi n}{N}+\frac{tn}{q}\right),\qquad u\mapsto G_{r,s,t}\left(\xi,\frac{s\sqrt{r}\,C}{4\pi\sqrt{mN}}u\right).$
+The test function is supported in $u\asymp\sqrt{MN}/(S\sqrt{R}\,C)$, with the same decay in $\xi$ after any fixed number of applications of $u\partial_{u}$.
+Let $0<\eta<\varepsilon/2$ be sufficiently small in terms of $\varepsilon$. Both cusps have $\mu=q^{-1}$, and the squared norm of the sequence in $n$ is $O(N)$. For the regular Maass spectrum, the Eisenstein series and the holomorphic spectrum, apply the Bessel bounds and the large sieve estimates as in [Pas26, Lemmas 3.8–3.9 and (5.23)]. Summing with the weights $w_{r,s,t}$ and using $q\asymp RS$, $m\asymp M$ and $(q,m)\leq\kappa$, the regular contribution to the integrand is
+$\displaystyle\ll_{\eta,B}(2+RSMNC)^{\eta}(1+|\xi|)^{-B}\frac{\|w\|_{1}S\sqrt{RN}}{1+\sqrt{MN}/(S\sqrt{R}\,C)}$
+$\displaystyle\times\left(1+\frac{MN}{RS^{2}C^{2}}+\frac{\sqrt{\kappa M}}{RS}\right)^{1/2}\left(1+\frac{MN}{RS^{2}C^{2}}+\frac{N}{RS}\right)^{1/2}.$
+This gives the first two factors in parentheses in 4.6, since
+$\frac{1+MN/(RS^{2}C^{2})+N/(RS)}{(1+\sqrt{MN}/(S\sqrt{R}\,C))^{2}}\asymp 1+\min\left(\frac{N}{RS},\frac{SC^{2}}{M}\right).$
+For the exceptional spectrum, put
+$X_{1}=\max\left(1,\frac{R^{2}S^{2}}{\kappa M}\right).$
+By [Pas26, (3.19) and (5.24)], the Bessel transform is bounded, up to a factor of $O_{\eta,B}((2+RSMNC)^{\eta}(1+|\xi|)^{-B})$, by
+$\frac{1+(RS^{2}C^{2}/(MN))^{\theta_{f}}}{1+\sqrt{MN}/(S\sqrt{R}\,C)}.$
+In the numerator we use
+$1+\left(\frac{RS^{2}C^{2}}{MN}\right)^{\theta_{f}}\ll X_{1}^{\theta_{f}}X^{\theta_{f}}\left(1+\frac{C^{2}}{RNX}\min\left(\kappa,\frac{R^{2}S^{2}}{M}\right)\right)^{\theta_{\max}}.$
+We keep the last factor outside Cauchy–Schwarz and apply the latter over $r,s,t$ and $f$. For the sum of squares at $m$, we have $X_{1}\ll\max(1,q^{2}/((q,m)m))$ on the whole support of $w$, so Lemma 2.9 gives
+$\sum_{r,s,t}w_{r,s,t}\sum_{\begin{subarray}{c}f\\
+\lambda_{f}<1/4\end{subarray}}^{\Gamma_{0}(q)}X_{1}^{2\theta_{f}}|\rho_{f\infty}(m)|^{2}\ll_{\eta}(2+RSM)^{\eta}\|w\|_{1}\left(1+\frac{\sqrt{\kappa M}}{RS}\right).$
+For the sum of squares in $n$, the scaling matrix at $1/s$ in [Pas26, (3.9)] is
+$\frac{1}{\sqrt{r}}\begin{pmatrix}r&-b\\
+q&ra\end{pmatrix},\qquad a,b\in\mathbb{Z},\quad ra+sb=1.$
+This is an Atkin–Lehner matrix for the exact divisor $r$ of $q$. Composition with it changes the orthonormal basis unitarily on each Laplace eigenspace, giving at $\infty$ the Fourier coefficients of the original basis at $1/s$. For the negative sign we also compose with the reflection $z\mapsto-\overline{z}$. Thus we may replace $\rho_{f,1/s}(\pm n)$ by $\rho_{f\infty}(n)$ in the sum of squares and collect the weights as
+$w_{q,t}=\sum_{rs=q}w_{r,s,t},\qquad\sum_{q,t}w_{q,t}=\|w\|_{1}.$
+We apply Theorem 4.1 with $Q=RS$, test function $\Psi(x)e(\xi x)$, $Z=1+|\xi|$, and $\varepsilon$ there equal to $\eta$. If $|\xi|\leq X^{\varepsilon/2}$, then $ZX^{1+\eta}\leq 2X^{1+\varepsilon}$, and the maximum in 4.1 for $w_{q,t}$ is at most $W$. Hence the range condition in the corollary gives 4.3. If $|\xi|>X^{\varepsilon/2}$, we apply the theorem with $X$ replaced by $1$, when its range condition holds since the maximum is at most $\|w\|_{1}$. In this case $X^{2\theta_{f}}\leq(1+|\xi|)^{4\theta_{\max}/\varepsilon}$. In either case we obtain
+$\displaystyle\sum_{q,t}w_{q,t}\sum_{\begin{subarray}{c}f\\
+\lambda_{f}<1/4\end{subarray}}^{\Gamma_{0}(q)}X^{2\theta_{f}}\bigg|\sum_{n}\Psi\left(\frac{n}{N}\right)e\left(\frac{\xi n}{N}+\frac{tn}{q}\right)\rho_{f\infty}(n)\bigg|^{2}$
+$\displaystyle\ll_{\varepsilon,\eta}(2+RSNX)^{3\eta}(1+|\xi|)^{O_{\varepsilon}(1)}\|w\|_{1}\left(1+\frac{N}{RS}\right)N.$
+Taking the square roots of the two bounds, the factors $1+\sqrt{\kappa M}/(RS)$ and $1+N/(RS)$ are bounded by the corresponding factors in the regular contribution before simplification. We recover the same bound with the additional $\theta_{\max}$-factor in 4.6. Integrating in $\xi$ with $B$ sufficiently large in terms of $\varepsilon$, and recalling the choice of $\eta$, proves the result. ∎
+4.3. Completing the proof
+We now resume the notation from Section 3.1. Throughout this subsection, let $\theta\in[\theta_{\max},7/64]$ for $\theta_{\max}$ as in 2.10; in particular, the choice $\theta=7/64$ is admissible due to Kim–Sarnak [Kim03], and $\theta=0$ would be admissible under Selberg’s eigenvalue conjecture.   Proposition 4.6.
+Let $\varepsilon>0$ and let $\mathscr{S}_{6}$ be as in 3.31, in the ranges of Proposition 3.8. Suppose that $M\geq N$ and $|\vartheta|A\leq MN$. Then one has
+$\mathscr{S}_{6}\ll_{\varepsilon}(MN)^{O(\varepsilon)}\frac{G^{3}D^{4}L^{8}}{G_{2}D_{0}}A^{2}\|\nu\|^{4}\left(1+\frac{|\vartheta|A}{(GD)^{3}L^{5}}\right)^{1/4-\theta}\left(1+\frac{|\vartheta|A}{(GD)^{3}L^{5}}+\frac{N^{2}}{(GD)^{6}L^{8}}\right)^{\theta}.$      Proof.
+For each tuple up to and including $z$ in 3.31, write
+$b=d_{0}|\delta\delta^{\prime}|g,\qquad P=\ell_{1}\ell_{1}^{\prime}\ell_{2}\ell_{2}^{\prime},\qquad s=\ell_{2}\ell_{2}^{\prime},\qquad r=\ell_{1}\ell_{1}^{\prime}bg_{0}.$
+The level, the fixed argument of the Kloosterman sum, and the numerator of the additive phase are respectively
+$q=rs=Pbg_{0},\qquad k=d_{0}|\vartheta\Delta_{1}|,\qquad t=Pg_{0}z\overline{s}\ (\textnormal{mod }q),$
+where $\overline{s}$ is taken modulo $b$. Indeed, $(r,s)=1$, the condition on $u_{2}$ is $(u_{2},r)=1$, and since $(d_{0},su_{2})=1$ we have
+$d_{0}\vartheta\Delta_{1}\overline{r}\equiv\vartheta\Delta_{1}\overline{\ell_{1}\ell_{1}^{\prime}|\delta\delta^{\prime}|gg_{0}}\ (\textnormal{mod }su_{2}).$
+We can change the signs of both arguments of a Kloosterman sum simultaneously, so we may take the first argument to be $k\overline{r}$.
+Split according to the sign of $\vartheta\Delta_{1}$ and put $g_{0},g_{1},k,(q,k)/d_{0}$ into dyadic ranges of sizes $G_{0},G_{1},M_{1},K$, respectively. Here $G_{0}G_{1}\asymp G$ and $d_{0}\mid(q,k)$. We also split $r,s$ into dyadic ranges $r\sim R$, $s\sim S$. There are $O(1)$ such pairs of ranges on each of the preceding blocks, since
+$R\asymp L^{2}\frac{GD^{2}G_{0}}{D_{0}},\qquad S\asymp L^{2}.$
+We take $C=N/(GG_{2})$, so that the cutoff $\Phi(u_{2}/C)$ restricts $u_{2}\asymp C$. Split $h$ according to its sign and use a smooth partition of unity in $|h|\asymp H$. To do this at the upper endpoint of 3.31, we may replace the sharp cutoff by a smooth one equal to $1$ below that endpoint and vanishing above twice the endpoint. Indeed, where these cutoffs differ the argument of $\widehat{\Phi}$ has absolute value $\gg(MN)^{\varepsilon}$, since $u_{2}\asymp N/(GG_{2})$ and $b\asymp GD^{2}/D_{0}$. By the rapid decay of $\widehat{\Phi}$ and the trivial bound for the Kloosterman sums, this changes $\mathscr{S}_{6}$ by $O_{\varepsilon,B}((MN)^{-B}\|\nu\|^{4})$ for any fixed $B$. The same decay allows us to use $1/2$ in the cutoff for $h$ if $\varepsilon\geq 1$, so we may assume $0<\varepsilon<1$. The derivatives of the resulting weights in $|h|/H$ and $u_{2}/C$ are uniformly bounded, using $y^{j}\widehat{\Phi}^{(j)}(y)\ll_{j}1$. Finally,
+$H\ll(MN)^{\varepsilon}\frac{GD^{2}L^{2}}{D_{0}G_{2}},\qquad k\ll\frac{|\vartheta|ADL^{3}}{G_{1}G_{2}}.$
+In particular $H/(RS)\ll(MN)^{\varepsilon}$ and
+$\frac{M_{1}H}{RS^{2}C^{2}}\ll(MN)^{\varepsilon}\frac{|\vartheta|AGD}{N^{2}L}\ll(MN)^{\varepsilon},$
+since $GD\ll NL/M$.
+For each $r,s,t$ in the block, let $w_{r,s,t}$ be the sum of $|\nu_{a_{1}}\nu_{a_{1}^{\prime}}\nu_{a_{2}}\nu_{a_{2}^{\prime}}|$ over the tuples giving rise to $r,s,t$. The integer $k$ and the smooth weight may still depend on the tuple. For each $r,s,t$ we take them from a tuple maximizing the absolute value of the inner sum on this block. Multiplying this maximum by $w_{r,s,t}$ bounds the contribution of all tuples giving rise to $r,s,t$. We apply Corollary 4.5 with $m=k$, $M,N$ there equal to $M_{1},H$ here, and $c=u_{2}$. The smooth weights are functions of $|h|/H$ and $u_{2}/C$, and the factor $1/u_{2}$ is the factor $1/c$ in the corollary.
+Put
+$X_{0}=\max\left(1,\frac{L^{4}D^{2}}{D_{0}G_{2}}\right)\asymp\frac{L^{4}D^{2}}{D_{0}G_{2}},$
+where we used $G_{2}\ll NL/M\ll L$ and $D\geq D_{0}\gg 1$. In order to choose $X\leq X_{0}$ separately on each block, put $W_{0}=\max_{1\leq X\leq X_{0}}W(X)$, with $W(X)$ as in 4.5 for this block. The integers in these congruences are bounded by a fixed power of $2+MN$, uniformly in $X$. Either sign of the phase is allowed, since negating $t$ is equivalent to negating both $x$ and $y$. We claim that
+(4.7)  $W_{0}\ll(MN)^{o(1)}GG_{1}A^{2}\|\nu\|^{4}.$
+To see this, fix a triple $x,y,j$ occurring in this maximum, with $j$ the auxiliary modulus in the congruence modulo $jq$. Fix also $g,g_{0},g_{1},g_{2}$. Since $P$ divides both $q$ and $t$, we have $P\mid xy-1$. Also $xy\neq 1$, since $j\nmid x-1$ and $j\nmid x+1$. Thus the four primes have $(MN)^{o(1)}$ possibilities by the divisor bound. Next, the congruences on $z$ in 3.31 give
+$t\equiv g_{0}g_{2}\ell_{1}^{\prime}\ell_{2}\ (\textnormal{mod }d_{0}|\delta|),\qquad t\equiv g_{0}g_{2}\ell_{1}\ell_{2}^{\prime}\ (\textnormal{mod }d_{0}|\delta^{\prime}|).$
+Consequently $d_{0}|\delta|$ divides
+$(x-jg_{0}g_{2}\ell_{1}^{\prime}\ell_{2})(y+jg_{0}g_{2}\ell_{1}^{\prime}\ell_{2})-1,$
+and $d_{0}|\delta^{\prime}|$ divides the same expression with $\ell_{1}^{\prime}\ell_{2}$ replaced by $\ell_{1}\ell_{2}^{\prime}$. Both integers are nonzero, since $(x-jv)(y+jv)=1$ would imply $x\equiv\pm 1\ (\textnormal{mod }j)$. The divisor bound therefore gives $(MN)^{o(1)}$ choices for the two divisors. Their GCD is $d_{0}$, so this also bounds the number of choices for $d_{0},\delta,\delta^{\prime}$. All integers in these divisor bounds have polynomial size in $MN$. We sum over the four $a$’s by Cauchy–Schwarz at a cost of $O(A^{2}\|\nu\|^{4})$, and over $z$ at a cost of $O(G_{1})$ by Lemma 3.6. Since each $g$ admits $(MN)^{o(1)}$ values of $g_{0},g_{1},g_{2}$ by the divisor bound and Lemma 2.2, this proves 4.7.
+We will use the following two bounds for the mass of the block.
+(4.8)  $\displaystyle\|w\|_{1}+X_{0}W_{0}$ $\displaystyle\ll(MN)^{o(1)}GG_{1}A^{2}\|\nu\|^{4}\frac{D^{2}L^{4}}{D_{0}G_{2}},$
+(4.9)  $\displaystyle K^{1/2}\|w\|_{1}$ $\displaystyle\ll(MN)^{o(1)}GG_{1}^{1/2}A^{2}\|\nu\|^{4}\frac{D^{2}L^{4}}{D_{0}}.$
+In view of 4.7, the first inequality leaves us to count the tuples in $\|w\|_{1}$, saving a factor of $G_{2}$. As in the proof of Proposition 3.9, let
+$\widetilde{\Delta}_{1}=g_{1}g_{2}\Delta_{1}=\delta\ell_{1}^{\prime}\ell_{2}^{\prime}(a_{1}\ell_{1}-a_{2}\ell_{2})-\delta^{\prime}\ell_{1}\ell_{2}(a_{1}^{\prime}\ell_{1}^{\prime}-a_{2}^{\prime}\ell_{2}^{\prime})\neq 0.$
+The congruence $\widetilde{\Delta}_{1}\equiv 0\ (\textnormal{mod }g_{2})$ is linear in each of $\ell_{1},\ell_{2},\ell_{1}^{\prime},\ell_{2}^{\prime}$ when the other three primes are fixed. Its constant term is respectively $a_{2},a_{1},a_{2}^{\prime},a_{1}^{\prime}$ times a unit modulo $g_{2}$, since $(\delta\delta^{\prime}P,g_{2})=1$. For example, as a congruence in $\ell_{1}^{\prime}$ its constant term is $\delta^{\prime}\ell_{1}\ell_{2}a_{2}^{\prime}\ell_{2}^{\prime}$. If the congruence is soluble, the GCD of its linear coefficient with $g_{2}$ divides its constant term. Hence, writing $a_{j}$ for the corresponding one of the four $a$’s, the number of choices for this prime is
+$\ll 1+\frac{L(a_{j},g_{2})}{g_{2}}\ll\frac{L(a_{j},g_{2})}{G_{2}},$
+where we used $G_{2}\ll NL/M\ll L$. We sum trivially over the other three primes and take the least of these four bounds, which is at most their geometric mean. The four GCD factors thus occur to the power $1/4$, and for each one we have
+$\sum_{a\sim A}|\nu_{a}|(a,g_{2})^{1/4}\leq\|\nu\|\left(\sum_{a\sim A}(a,g_{2})^{1/2}\right)^{1/2}\ll(MN)^{o(1)}\sqrt{A}\,\|\nu\|$
+by Lemma 2.3. Summing over $d_{0}$ and the two switched divisors costs $O(D^{2}/D_{0})$. We sum over the remaining variables as in 4.7, proving 4.8.
+For 4.9, we use $(g,\vartheta)=(g_{0},\Delta_{1})=1$ to write
+$\displaystyle\frac{(q,k)}{d_{0}}$ $\displaystyle=\big(P|\delta\delta^{\prime}|gg_{0},\vartheta\Delta_{1}\big)$
+$\displaystyle\leq g_{1}\,\big(\delta,\vartheta(a_{1}^{\prime}\ell_{1}^{\prime}-a_{2}^{\prime}\ell_{2}^{\prime})\big)\big(\delta^{\prime},\vartheta(a_{1}\ell_{1}-a_{2}\ell_{2})\big)(P,\widetilde{\Delta}_{1}).$
+Indeed the part from $gg_{0}=g_{0}^{2}g_{1}$ is at most $g_{1}$, while the other factors follow by reducing $\widetilde{\Delta}_{1}$ modulo $\delta,\delta^{\prime}$ and using $(\delta,\delta^{\prime})=(\delta\delta^{\prime},P)=(\vartheta,P)=1$. A prime occurring just once in $P$ contributes $(\ell_{1},a_{2})$, $(\ell_{2},a_{1})$, $(\ell_{1}^{\prime},a_{2}^{\prime})$ or $(\ell_{2}^{\prime},a_{1}^{\prime})$ to $(P,\widetilde{\Delta}_{1})$, respectively. A repeated prime contributes at most its square, and occurs at most twice since $(\ell_{1}\ell_{1}^{\prime},\ell_{2}\ell_{2}^{\prime})=1$.
+Fix first the four $a$’s, the primes and $d_{0},\delta,\delta^{\prime}$. The displayed expression for $\widetilde{\Delta}_{1}$ is independent of $g_{0},g_{1},g_{2}$, so $g_{1}\mid\widetilde{\Delta}_{1}$ leaves $(MN)^{o(1)}$ choices for $g_{1}$. We sum trivially over $g_{0}\asymp G_{0}$, use Lemma 2.2 for $g_{2}$, and use Lemma 3.6 for $z$. Including the square root of the factor $g_{1}$ in the GCD bound, these sums cost $(MN)^{o(1)}G_{0}G_{1}^{3/2}\asymp(MN)^{o(1)}GG_{1}^{1/2}$. Next, for each $d_{0}$ we sum over $\delta,\delta^{\prime}$ using Lemma 2.3, since $a_{1}\ell_{1}-a_{2}\ell_{2}$ and $a_{1}^{\prime}\ell_{1}^{\prime}-a_{2}^{\prime}\ell_{2}^{\prime}$ are both nonzero. Together with $d_{0}$, these variables cost $(MN)^{o(1)}D^{2}/D_{0}$. For the square root of $(P,\widetilde{\Delta}_{1})$, each prime occurring once costs $(MN)^{o(1)}L$ by Lemma 2.3, and a repeated pair costs at most $\sum_{\ell\sim L}\ell\ll L^{2}$. Thus all four primes cost $(MN)^{o(1)}L^{4}$, and summing the weights over the four $a$’s finishes the proof of 4.9.
+We may assume $\|w\|_{1}>0$. In Corollary 4.5 take
+$X=\min\left(X_{0},\frac{\|w\|_{1}}{W_{0}}\right),$
+with $X=X_{0}$ if $W_{0}=0$. Since $W_{0}\leq\|w\|_{1}$, we have $1\leq X\leq X_{0}$ and $XW(X)\leq XW_{0}\leq\|w\|_{1}$, as required. Recalling that $q\asymp RS$, $k\sim M_{1}$ and $(q,k)\asymp D_{0}K$ on the block, we have $\kappa\ll D_{0}K$ in 4.6. Using the bounds above for $H/(RS)$ and $M_{1}H/(RS^{2}C^{2})$, and writing $\min(a,b)=a/\max(1,a/b)$ for $a,b>0$, we obtain the bound
+$\displaystyle\ll_{\varepsilon}(MN)^{O(\varepsilon)}S\sqrt{RH}\|w\|_{1}\left(1+\frac{D_{0}KM_{1}}{R^{2}S^{2}}\right)^{1/4}$
+$\displaystyle\times\left(1+\frac{C^{2}D_{0}K}{RHX\max(1,\frac{D_{0}KM_{1}}{R^{2}S^{2}})}\right)^{\theta}.$
+We may replace $X$ by $X_{0}$ in the last factor at the cost of $(X_{0}/X)^{\theta}$. By the choice of $X$ and the fact that $\theta\leq 1/2$, we have
+$\|w\|_{1}\left(\frac{X_{0}}{X}\right)^{\theta}\leq\sqrt{\|w\|_{1}\big(\|w\|_{1}+X_{0}W_{0}\big)}.$
+For $y\geq 0$, the function $\sqrt{H}(1+y/H)^{\theta}$ is increasing in $H$. Thus we may use $H=GD^{2}L^{2}/(D_{0}G_{2})$ in this expression, at a cost of $(MN)^{O(\varepsilon)}$ by the upper bound for $H$ above. The number of dyadic intervals contributes a further logarithm. At this value we have
+$\displaystyle S\sqrt{RH}$ $\displaystyle\asymp\frac{L^{4}GD^{2}}{D_{0}}\sqrt{\frac{G_{0}}{G_{2}}},\qquad\frac{D_{0}KM_{1}}{R^{2}S^{2}}\ll KD_{0}^{3}\frac{|\vartheta|A}{(GD)^{3}L^{5}},$
+$\displaystyle\frac{C^{2}D_{0}K}{RHX_{0}}$ $\displaystyle\ll KD_{0}^{4}\frac{G^{2}}{G_{0}}\frac{N^{2}}{(GD)^{6}L^{8}}.$
+We use $(1+p)^{1/4}(1+y/\max(1,p))^{\theta}\ll(1+p)^{1/4-\theta}(1+p+y)^{\theta}$ for $p,y\geq 0$. Taking $p=D_{0}KM_{1}/(R^{2}S^{2})$ and $y=C^{2}D_{0}K/(RHX_{0})$, we may extract $KD_{0}^{3}$ from $1+p$ and $KD_{0}^{4}G^{2}/G_{0}$ from $1+p+y$, up to absolute factors. Thus the last two factors in the corollary cost at most
+$\ll K^{1/4}D_{0}^{3/4+\theta}\left(\frac{G^{2}}{G_{0}}\right)^{\theta}\left(1+\frac{|\vartheta|A}{(GD)^{3}L^{5}}\right)^{1/4-\theta}\left(1+\frac{|\vartheta|A}{(GD)^{3}L^{5}}+\frac{N^{2}}{(GD)^{6}L^{8}}\right)^{\theta}.$
+By 4.8 and 4.9,
+$K^{1/4}\sqrt{\|w\|_{1}\big(\|w\|_{1}+X_{0}W_{0}\big)}\ll(MN)^{o(1)}\frac{GG_{1}^{3/4}D^{2}L^{4}}{D_{0}\sqrt{G_{2}}}A^{2}\|\nu\|^{4}.$
+Multiplying these estimates and summing the remaining dyadic blocks gives the claimed bound with an extra factor of
+$D_{0}^{\theta-1/4}G_{0}^{\theta-1/2}G_{1}^{2\theta-1/4}\ll 1,$
+since $D_{0},G_{0},G_{1}\gg 1$ on every nonempty block and $\theta\leq 7/64<1/8$. ∎    Remark.
+In the proof of Proposition 4.6, we have kept $\vartheta$ inside the Fourier coefficient when applying the density theorem. For large $|\vartheta|$, one could also use Hecke relations at primes away from the level and bounds towards the Ramanujan conjecture to treat factors of $\vartheta$ separately, as in [ABL21].    Theorem 4.7.
+Let $M,N,A\geq\tfrac{1}{2}$ with $M\geq N$, and let $(\alpha_{m})_{m\sim M}$, $(\beta_{n})_{n\sim N}$, $(\nu_{a})_{a\sim A}$ be complex sequences. For any $\vartheta\in\mathbb{Z}\setminus\{0\}$, one has
+(4.10)   $\displaystyle\bigg|\mathop{\sum\sum}_{\begin{subarray}{c}m\sim M,n\sim N\\
+(m,n)=1\end{subarray}}\sum_{a\sim A}\alpha_{m}\beta_{n}\nu_{a}\,e\left(\vartheta a\frac{\overline{m}}{n}\right)\bigg|^{2}\ll(MN)^{o(1)}\|\alpha\|^{2}\|\beta\|^{2}\|\nu\|^{2}$
+$\displaystyle\times\Bigg(|\vartheta|A^{2}+\sum_{(K,b)}\Big(K+\big(KM^{2b}\big)^{\frac{1}{b+1}}+\big(K(M^{3}A^{2})^{b}\big)^{\frac{1}{2b+1}}+\big(K^{3}(M^{2}N^{2}A)^{b}\big)^{\frac{1}{2b+3}}\Big)\Bigg),$
+where $(K,b)$ runs through the four pairs
+$\begin{gathered}\big(AN^{3/2},2\big),\qquad\big(|\vartheta|^{1/8}A^{9/8}M^{3/8}N^{9/8},1\big),\\
+\big(AM^{3\theta}N^{3/2-2\theta},2-7\theta\big),\qquad\big(|\vartheta|^{1/8}A^{9/8}M^{3/8+3\theta}N^{9/8-2\theta},1-7\theta\big).\end{gathered}$
+For $M<N$, the same bound holds with $M,N$ interchanged on the right-hand side.    Proof.
+Recalling $\mathscr{S}_{1}$ from 3.1, we first show that for any $L\geq 1$ and $M\geq N$,
+(4.11)  $\displaystyle|\mathscr{S}_{1}|^{2}$ $\displaystyle\ll(MN)^{o(1)}\|\alpha\|^{2}\|\beta\|^{2}\|\nu\|^{2}\Bigg(|\vartheta|A^{2}+\frac{M^{2}}{L}+\frac{M^{3/2}A}{\sqrt{L}}+\frac{MN\sqrt{A}}{L^{3/2}}$
+$\displaystyle+AN^{3/2}L^{2}\left(1+\frac{|\vartheta|AM^{3}}{N^{3}L^{8}}\right)^{1/8}\left(1+\frac{M^{3}}{N^{2}L^{7}}\right)^{\theta}\Bigg).$
+We will also use the estimate obtained by replacing the last term in parentheses by
+(4.12)  $AN^{3/2}L^{2}\left(1+\frac{|\vartheta|AM^{3}}{N^{3}L^{8}}+\frac{M^{6}}{N^{4}L^{14}}\right)^{1/8}.$
+The claim is immediate if any of the three norms vanishes. We may assume $|\vartheta|A\leq MN$, since otherwise the term $|\vartheta|A^{2}$ suffices by the trivial bound. We first treat $M\geq N$ and sequences $(\beta_{n})$ supported on integers coprime to $\vartheta$. Take $L$ in the range 3.2. Using $1+p+y\leq(1+p)(1+y)$ for $p,y\geq 0$ in Proposition 4.6, the last term in parentheses in Proposition 3.8 is
+$\ll_{\varepsilon}(MN)^{O(\varepsilon)}\sup_{GD\ll NL/M}\frac{GDL}{\sqrt{N}}\left(1+\frac{|\vartheta|A}{(GD)^{3}L^{5}}\right)^{1/8}\left(1+\frac{N^{2}}{(GD)^{6}L^{8}}\right)^{\theta/2}.$
+The expression is non-decreasing in $GD$, since $1-3/8-3\theta>0$. Substituting $GD\asymp NL/M$ gives an upper bound of
+$\ll_{\varepsilon}(MN)^{O(\varepsilon)}\frac{\sqrt{N}L^{2}}{M}\left(1+\frac{|\vartheta|AM^{3}}{N^{3}L^{8}}\right)^{1/8}\left(1+\frac{M^{3}}{N^{2}L^{7}}\right)^{\theta}.$
+After multiplication by $MNA$, this is the last term of 4.11. To obtain 4.12, we instead bound the two factors in Proposition 4.6 by
+$\left(1+\frac{|\vartheta|A}{(GD)^{3}L^{5}}+\frac{N^{2}}{(GD)^{6}L^{8}}\right)^{1/4},$
+since $0\leq\theta\leq 1/4$. In the supremum we now have $GD$ times the eighth root of the expression in parentheses, which is again non-decreasing in $GD$, since $1-6/8>0$. Substituting $GD\asymp NL/M$ and multiplying by $MNA$ gives 4.12. Here and below we may absorb $(MN)^{O(\varepsilon)}$ into $(MN)^{o(1)}$ in the final bound, since $\varepsilon>0$ in Proposition 3.8 was arbitrary.
+After the same multiplication, the other terms of Proposition 3.8 become
+$(M+N)\left(\frac{M}{L}+\frac{MA^{2}}{NL}+A\sqrt{\frac{N}{L}}\right)+|\vartheta|A^{2}+\frac{MN\sqrt{A}}{L^{3/2}}+N\sqrt{MA}.$
+To simplify the term involving $A^{2}/L$, we also have Lemma 3.1 with $C=1$, which gives $(M+N)(N+A)$ with the same factors of $(MN)^{o(1)}$ and the norms squared. Thus we may replace $MA^{2}/(NL)$ in the last display by
+$\min\left(\frac{MA^{2}}{NL},N+A\right)\leq A+\min\left(\frac{MA^{2}}{NL},N\right)\leq A+A\sqrt{\frac{M}{L}}.$
+Since $M\geq N$, this gives the first four terms of 4.11, together with $O(MA+N\sqrt{MA})$. If $L\leq M$, then $MA\leq M^{3/2}A/\sqrt{L}$, and otherwise $MA\ll AN^{3/2}L^{2}$. Similarly, if $L^{3}\leq M$, then $N\sqrt{MA}\leq MN\sqrt{A}/L^{3/2}$, and otherwise $N\sqrt{MA}\ll AN^{3/2}L^{2}$.
+For a general $L\geq 1$, we may assume $L\leq(2+MN)^{2}$, since otherwise the term $AN^{3/2}L^{2}$ already exceeds the trivial bound squared, apart from the norms. Replacing $L$ in the argument by $L+C_{0}+2\log(2+2|\vartheta|M)$ enforces 3.2 and changes the resulting bound by at most a power of $\log(2+MN)$. To remove the condition $(n,\vartheta)=1$, we split according to $d=(n,\vartheta)$ as in the proof of Theorem 3.10. This replaces $N$ by $N/d$ and $\vartheta$ by $\vartheta/d$ and restricts the two sequences. For fixed $L$, the right-hand side of 4.11, apart from the norms, is non-decreasing in $M,N,A,|\vartheta|$. For the last term, monotonicity in $N$ follows from $3/2-3/8-2\theta>0$. The same holds for 4.12, since $3/2-4/8>0$. We may therefore sum over $d\mid|\vartheta|$ at a cost of $(MN)^{o(1)}$.
+Finally suppose $M<N$. By additive reciprocity,
+$e\left(\vartheta a\frac{\overline{m}}{n}\right)=e\left(-\vartheta a\frac{\overline{n}}{m}\right)e\left(\frac{\vartheta a}{mn}\right).$
+Expanding the last exponential in a Taylor series separates $m,n,a$. For the term of degree $j$ we apply the case already proved with $M,N$ interchanged, absorbing $(M/m)^{j},(N/n)^{j},(a/(2A))^{j}$ into the respective sequences. These factors are all $1$-bounded, and the sum of the absolute values of the scalar coefficients is $\exp(4\pi|\vartheta|A/(MN))\ll 1$. This gives the same estimate with $M,N$ interchanged on the right-hand side.
+It remains to choose $L$ in 4.11. Up to an absolute factor, its last term is the maximum of $KL^{b}$ over the four pairs in the statement. All four terms are increasing in $L$, since $b\geq 1-7\theta>0$. For each of the three decreasing terms $DL^{-p}$, with
+$(D,p)=(M^{2},1),\quad(M^{3/2}A,\tfrac{1}{2}),\quad(MN\sqrt{A},\tfrac{3}{2}),$
+the first value of $L>0$ at which some $KL^{b}$ equals $DL^{-p}$ is $\min_{(K,b)}(D/K)^{1/(b+p)}$. We therefore take
+$L=\max\left(1,\ \max_{(D,p)}\min_{(K,b)}(D/K)^{1/(b+p)}\right).$
+If $L>1$, the largest decreasing term and the largest increasing term are equal at this choice. If $L=1$, every decreasing term is bounded by $\max_{(K,b)}K$. In the former case the common value for the two terms attaining the maxima is $(K^{p}D^{b})^{1/(p+b)}$. For the three choices of $(D,p)$ these are precisely the last three expressions in the summand in 4.10. This proves the bound.
+Conversely, for any $L\geq 1$ we have $K\leq KL^{b}$ and
+$(K^{p}D^{b})^{1/(p+b)}=(KL^{b})^{p/(p+b)}(DL^{-p})^{b/(p+b)}\leq\max(KL^{b},DL^{-p}).$
+Thus taking the infimum over $L\geq 1$ in 4.11 gives 4.10 up to an absolute factor. ∎
+Specializing Theorem 4.7 to dyadic ranges up to $N$, we deduce the following result.   Corollary 4.8.
+Let $N,A\in\mathbb{Z}_{+}$ and let $(\alpha_{m})_{m=1}^{N}$, $(\beta_{n})_{n=1}^{N}$, and $(\nu_{a})_{a=1}^{A}$ be complex sequences. For any $\vartheta\in\mathbb{Z}\setminus\{0\}$, one has
+$\displaystyle\mathop{\sum_{m=1}^{N}\sum_{n=1}^{N}}_{(m,n)=1}\sum_{a=1}^{A}\alpha_{m}\beta_{n}\nu_{a}\,e\left(\vartheta a\frac{\overline{m}}{n}\right)$ $\displaystyle\ll\|\alpha\|\|\beta\|\|\nu\|N^{1+o(1)}\sqrt{A}$
+$\displaystyle\times\Bigg(\frac{\sqrt{|\vartheta|A}}{N}+\frac{(|\vartheta|A)^{1/16}}{N^{(1-2\theta)/4}}+\frac{1}{N^{1/12}A^{1/3}}+\left(\frac{|\vartheta|}{N^{4}A^{7}}\right)^{1/32}$
+$\displaystyle+\frac{1}{N^{\frac{1-2\theta}{12-28\theta}}A^{\frac{2-7\theta}{6-14\theta}}}+\left(\frac{|\vartheta|}{N^{4(1-2\theta)}A^{7-56\theta}}\right)^{\frac{1}{16(2-7\theta)}}$
+$\displaystyle+\frac{1}{N^{3/28}A^{\frac{2-7\theta}{14-28\theta}}}+\left(\frac{|\vartheta|^{3}A^{56\theta-5}}{N^{12(1-2\theta)}}\right)^{\frac{1}{16(5-14\theta)}}\Bigg).$
+In particular, if $A\ll N^{1/14}$ and $|\vartheta|A^{11/3}\ll N^{4/3}$, the factor in parentheses is $\ll N^{-1/12}A^{-1/3}$.    Proof.
+By Cauchy–Schwarz, the sum is bounded by $\|\alpha\|\|\beta\|\|\nu\|N\sqrt{A}$, so the first term suffices if $|\vartheta|A>N^{2}$. We may therefore assume $A\leq N^{2}$. Extending the three sequences by zero beyond their upper endpoints, we split the sum into dyadic ranges $m\sim M_{1}$, $n\sim M_{2}$, $a\sim B$, with $M_{1},M_{2}\leq N$ and $B\leq A$. We start each decomposition with $(\tfrac{1}{2},1]$, so that it includes the index $1$.
+Fix $L\geq 1$. On each block we apply 4.11, interchanging $M_{1},M_{2}$ on the right-hand side if necessary. As observed in the proof of Theorem 4.7, the expression in parentheses there is non-decreasing in each of the three lengths. We may thus replace $M_{1},M_{2},B$ by $N,N,A$, respectively, before taking square roots. The norms on each block are at most the norms of the full sequences, and there are $O(\log^{2}(2N)\log(2A))=N^{o(1)}$ blocks. After summing and extracting the factor $\|\alpha\|\|\beta\|\|\nu\|N^{1+o(1)}\sqrt{A}$, the term $N^{3/2}A/\sqrt{L}$ contributes $(NL)^{-1/4}\leq L/N^{1/4}$. It therefore suffices to bound
+(4.13)  $\frac{\sqrt{|\vartheta|A}}{N}+\frac{1}{\sqrt{AL}}+\frac{1}{A^{1/4}L^{3/4}}+\frac{L}{N^{1/4}}\left(1+\frac{|\vartheta|A}{L^{8}}\right)^{1/16}\left(1+\frac{N}{L^{7}}\right)^{\theta/2}.$
+Up to absolute factors, the last term is the maximum over $i,j\in\{0,1\}$ of
+$N^{-1/4+j\theta/2}(|\vartheta|A)^{i/16}L^{1-i/2-7j\theta/2}.$
+These four terms are increasing, since $1/2-7\theta/2>0$. At $L=1$ their maximum is $\asymp(|\vartheta|A)^{1/16}N^{-(1-2\theta)/4}$, giving the second term in the statement.
+For the contributions from balancing these terms with the two decreasing terms, we use the calculation in the proof of Theorem 4.7. Balancing $(AL)^{-1/2}$ with the terms indexed by $(i,j)=(0,0),(1,0),(0,1),(1,1)$ gives, respectively,
+$\begin{gathered}\frac{1}{N^{1/12}A^{1/3}},\qquad\left(\frac{|\vartheta|}{N^{4}A^{7}}\right)^{1/32},\\
+\frac{1}{N^{\frac{1-2\theta}{12-28\theta}}A^{\frac{2-7\theta}{6-14\theta}}},\qquad\left(\frac{|\vartheta|}{N^{4(1-2\theta)}A^{7-56\theta}}\right)^{\frac{1}{16(2-7\theta)}}.\end{gathered}$
+For $A^{-1/4}L^{-3/4}$ it suffices to use the terms with $j=1$. Indeed, at $L=N^{1/7}$ we have
+$A^{-1/4}L^{-3/4}=A^{-1/4}N^{-3/28}\ll N^{-3/28}=N^{-1/4+\theta/2}L^{1-7\theta/2}.$
+Hence the crossing of $A^{-1/4}L^{-3/4}$ with the maximum of the two terms with $j=1$ occurs at $L\ll N^{1/7}$. There the terms with $j=0$ are bounded by constant multiples of the corresponding terms with $j=1$. The two balances with $j=1$ give
+$\frac{1}{N^{3/28}A^{\frac{2-7\theta}{14-28\theta}}},\qquad\left(\frac{|\vartheta|^{3}A^{56\theta-5}}{N^{12(1-2\theta)}}\right)^{\frac{1}{16(5-14\theta)}}.$
+For each of the two decreasing terms, consider the value of $L>0$ at which it equals the maximum of the four increasing terms. As in the unbalanced case, we take the larger of these two values, increasing it to $1$ if necessary. If $L>1$, the maximum at this choice is bounded up to an absolute factor by the largest of the six quantities just displayed. If $L=1$, it is bounded by the contribution at $L=1$ computed above. Conversely, each of the six quantities and the contribution from the increasing terms at $L=1$ are bounded up to an absolute factor by the sum of the $L$-dependent terms in 4.13 for every $L\geq 1$. This proves the stated bound.
+For the last assertion take $L=N^{1/6}A^{-1/3}$ in 4.13, increasing it to $1$ if necessary. In the stated range we have $L\gg A$, $N/L^{7}\ll 1$ and $|\vartheta|A/L^{8}\ll 1$. Thus the $L$-dependent terms are $\ll(AL)^{-1/2}+LN^{-1/4}\ll N^{-1/12}A^{-1/3}$. Also $\sqrt{|\vartheta|A}/N\ll N^{-1/3}A^{-4/3}\ll N^{-1/12}A^{-1/3}$. ∎    Corollary 4.9.
+Let $N\in\mathbb{Z}_{+}$ and let $(\alpha_{m})_{m=1}^{N}$ and $(\beta_{n})_{n=1}^{N}$ be complex sequences. For any $\vartheta\in\mathbb{Z}\setminus\{0\}$, one has
+$\displaystyle\mathop{\sum_{m=1}^{N}\sum_{n=1}^{N}}_{(m,n)=1}\alpha_{m}\beta_{n}\,e\left(\vartheta\frac{\overline{m}}{n}\right)\ll\|\alpha\|\|\beta\|N^{1+o(1)}\left(\frac{1}{N^{1/12}}+\frac{|\vartheta|^{1/32}}{N^{1/8}}+\frac{\sqrt{|\vartheta|}}{N}\right).$      Proof.
+By the trivial bound we may assume $|\vartheta|\leq N^{2}$. We split $m,n$ into dyadic ranges as in the proof of Corollary 4.8. On each block we take the singleton $a=1$ (of dyadic length $\tfrac{1}{2}$), with $\nu_{1}=1$, in 4.11, using 4.12 for the last term. This expression is again non-decreasing in both dyadic lengths. Bounding them by $N$, taking square roots and summing over the $O(\log^{2}(2N))$ blocks, we find that after extracting $\|\alpha\|\|\beta\|N^{1+o(1)}$ it suffices to bound
+$\frac{\sqrt{|\vartheta|}}{N}+\frac{1}{\sqrt{L}}+\frac{L}{N^{1/4}}\left(1+\frac{|\vartheta|}{L^{8}}+\frac{N^{2}}{L^{14}}\right)^{1/16}.$
+We take
+$L=\min\left(N^{1/6},\frac{N^{1/4}}{|\vartheta|^{1/16}}\right).$
+Since $|\vartheta|\leq N^{2}$, we have $L\geq 1$. The last term is
+$\ll\frac{L}{N^{1/4}}+\frac{|\vartheta|^{1/16}L^{1/2}}{N^{1/4}}+\frac{L^{1/8}}{N^{1/8}}.$
+The two upper bounds on $L$ give $\ll L^{-1/2}$ for the first and second terms, respectively. For the third, $L^{5}\leq N$ since $L\leq N^{1/6}$. Thus all three terms are $\ll L^{-1/2}$, and
+$L^{-1/2}=\max\left(N^{-1/12},\frac{|\vartheta|^{1/32}}{N^{1/8}}\right),$
+as claimed. ∎    Proof of Theorem 1.1.
+Apply Corollary 4.9 with $\vartheta=a$. For $|a|\ll N^{4/3}$ we have
+$\frac{|a|^{1/32}}{N^{1/8}}\ll N^{-1/12},\qquad\frac{\sqrt{|a|}}{N}\ll N^{-1/3},$
+which gives the claimed bound. ∎    Corollary 4.10.
+Let $N,A\in\mathbb{Z}_{+}$ and let $(\alpha_{m})_{m=1}^{N}$, $(\beta_{n})_{n=1}^{N}$, and $(\nu_{a})_{a=1}^{A}$ be complex sequences. Then one has
+$\displaystyle\mathop{\sum_{m=1}^{N}\sum_{n=1}^{N}}_{(m,n)=1}\sum_{a=1}^{A}\alpha_{m}\beta_{n}\nu_{a}\,e\left(a\frac{\overline{m}}{n}\right)$ $\displaystyle\ll\|\alpha\|\|\beta\|\|\nu\|N^{1+o(1)}\sqrt{A}$
+$\displaystyle\times\Bigg(\frac{1}{N^{1/12}A^{1/3}}+\frac{1}{N^{\frac{1-2\theta}{12-28\theta}}A^{\frac{2-7\theta}{6-14\theta}}}+\frac{1}{N^{3/28}A^{\frac{2-7\theta}{14-28\theta}}}+\frac{\sqrt{A}}{N}\Bigg).$      Proof.
+For $A>N^{2}$ the last term suffices by the trivial bound, so we may assume $A\leq N^{2}$. Take $\vartheta=1$ in 4.13, and choose $L>0$ so that
+$\max\left(\frac{1}{\sqrt{AL}},\frac{1}{A^{1/4}L^{3/4}}\right)=\max\left(\frac{L}{N^{1/4}},\frac{L^{1-7\theta/2}}{N^{1/4-\theta/2}}\right).$
+As in the proof of Theorem 4.7, the common value is the largest of the four quantities obtained by equating a term on the left with a term on the right. These are the first three terms in parentheses in the statement and
+$\frac{1}{N^{3/28}A^{1/7}}\ll\frac{1}{N^{3/28}A^{\frac{2-7\theta}{14-28\theta}}},$
+where we used $\theta\geq 0$ and $A\geq 1$.
+If $L\geq A^{1/3}$, then $L\geq 1$ and $A/L^{8}\leq 1$, so the sum of the $L$-dependent terms in 4.13 is bounded by a constant times this common value. This gives the desired bound. Otherwise the common value is at least $A^{-1/4}L^{-3/4}\geq A^{-1/2}$. We split into dyadic ranges $m\sim M_{1}$, $n\sim M_{2}$, $a\sim B$ as in the proof of Corollary 4.8. On each block we use the second bound in Lemma 3.1 with $C=1$. Since $\vartheta=1$, the coprimality condition with $\vartheta$ is automatic, and the proof of the lemma applies to every $B$. Apart from the squared norms and a factor of $N^{o(1)}$, its bound for the square of the sum is
+$(M_{1}+M_{2})(M_{2}+B)\ll N(N+A).$
+Taking square roots and summing over the $O(\log^{2}(2N)\log(2A))$ blocks gives
+$\ll\|\alpha\|\|\beta\|\|\nu\|N^{1+o(1)}\sqrt{A}\left(A^{-1/2}+N^{-1/2}\right).$
+Since $N^{-1/2}\leq A^{-1/2}$ for $A\leq N$ and $N^{-1/2}\leq\sqrt{A}/N$ for $A\geq N$, this also gives the stated bound. ∎    Proof of Theorem 1.2.
+Take $\vartheta=1$ in the last assertion of Corollary 4.8. The hypothesis $A\ll N^{1/14}$ gives $A^{11/3}\ll N^{11/42}\ll N^{4/3}$, so the asserted bound is
+$\ll\|\alpha\|\|\beta\|\|\nu\|N^{1+o(1)}\sqrt{A}\,N^{-1/12}A^{-1/3}=\|\alpha\|\|\beta\|\|\nu\|N^{11/12+o(1)}A^{1/6},$
+which completes our proof. ∎
+5. Applications
+5.1. Twisted moments of zeta
+With $P_{Y}$ and $w$ as in Section 1.2, we allow complex shifts $\alpha,\beta\ll 1/\log T$ in the two zeta factors and write
+$I(\alpha,\beta):=\int_{\mathbb{R}}\zeta(\tfrac{1}{2}+\alpha+it)\zeta(\tfrac{1}{2}+\beta-it)|P_{Y}(\tfrac{1}{2}+it)|^{2}\,w(t/T)\,dt.$
+The implied constants may also depend on the constant in the bounds for the shifts.   Theorem 5.1.
+Uniformly for $1\leq Y\leq T^{207/389}$ and $\alpha,\beta\ll 1/\log T$, one has
+$\displaystyle I(\alpha,\beta)$ $\displaystyle=\sum_{m,n\leq Y}\frac{c_{m}\overline{c_{n}}}{[m,n]}\frac{(m,n)^{\alpha+\beta}}{m^{\beta}n^{\alpha}}$
+$\displaystyle\times\int_{\mathbb{R}}\left(\zeta(1+\alpha+\beta)+\zeta(1-\alpha-\beta)\left(\frac{2\pi mn}{t(m,n)^{2}}\right)^{\alpha+\beta}\right)w(t/T)\,dt$
+$\displaystyle+O\left(T^{o(1)}\left(T^{1/2}Y^{1/2}+T^{1/3}Y^{5/4}+T^{79/286}Y^{389/286}\right)\right).$
+At $\alpha+\beta=0$ the expression in parentheses in the integral is interpreted by continuity.    Proof of Theorem 5.1.
+We use the reduction of Bettin–Chandee–Radziwiłł [BCR17, §3] in the shifted form of Pratt–Robles [PR18, §3], referring to their proofs for most of the details.
+We first suppose that $|\alpha+\beta|\asymp 1/\log T$. The diagonal and the zero frequency of the off-diagonal together give the stated main term. To see the placement of the shifts, the diagonal for the coefficient $c_{m}\overline{c_{n}}$ requires the two zeta indices to be $\ell n/(m,n)$ and $\ell m/(m,n)$, respectively. The other terms, apart from the nonzero frequencies in [PR18, §3.2.3] and the corresponding terms from the dual sum, contribute $O(T^{1/2+o(1)}Y^{1/2})$.
+We recall the ranges in the remaining sum, see also [DRZ26, (5.1)]. After extracting a common divisor $d$, the two indices $n_{1},n_{2}$ are coprime and have respective sizes $N_{1}/d,N_{2}/d$, where $N_{1},N_{2}\ll Y$. If $M$ denotes the dyadic length of the zeta variable in the Poisson summation, the numerator of the Kloosterman fraction is $h\Delta$. For any fixed $\varepsilon>0$, the frequency sums may be truncated to
+$0<|h|\ll\frac{N_{2}T^{\varepsilon}}{dM},\qquad 0<|\Delta|\ll\frac{MN_{1}}{dT^{1-\varepsilon}},$
+with negligible error. We group the pairs with the same product and split it according to its sign and its dyadic size $A$. Thus $A\ll T^{-1+2\varepsilon}N_{1}N_{2}/d^{2}$, and the coefficient of each product is bounded by $O(\tau(|h\Delta|))$. For each choice of the continuous variables, we have a sum of the form
+$\sum_{a\sim A}\nu_{a}\sum_{\begin{subarray}{c}n_{1}\asymp N_{1}/d,\ n_{2}\asymp N_{2}/d\\
+(n_{1},n_{2})=1\end{subarray}}b_{n_{1}}b^{\prime}_{n_{2}}\,e\left(\pm a\frac{\overline{n}_{1}}{n_{2}}\right).$
+We take the Mellin inversion of $w$ on $\textnormal{Re}s=0$, which is permissible since $w$ is smooth and supported in $[1,2]$. The resulting imaginary powers of $n_{1},n_{2}$ have absolute value $1$, so the individual $b_{n_{1}},b^{\prime}_{n_{2}}$ are $\ll T^{o(1)}$ by the coefficient hypothesis and the bounds on the shifts. Hence
+$\|\nu\|\|b\|\|b^{\prime}\|\ll T^{o(1)}\sqrt{A}\,\frac{\sqrt{N_{1}N_{2}}}{d}.$
+The factor outside the integral is $1/d$. Before Mellin inversion of $w$, the two real integration variables are restricted to intervals of lengths $O(dM/N_{2})$ and $O(Td/(MN_{1}))$, respectively. We retain this rectangle when taking absolute values. The integral of the absolute value of the Mellin transform of $w$ on $\textnormal{Re}s=0$ is $\ll(\log T)^{2}$ by two integrations by parts. Thus the cost of the integrations, including the outside factor, is $\ll T^{1+o(1)}d/(N_{1}N_{2})$. These bounds hold for both sums in the approximate functional equation.
+Put $X=\max(N_{1},N_{2})/d$. Extending the three sequences by zero, we apply Corollary 4.10 with upper bounds $\asymp X$ for the two indices and $\asymp A$ for the numerator. Apart from a factor of $T^{o(1)}$, a term $X^{-s}A^{-t}$ in the parentheses of that corollary bounds the contribution for fixed $d,N_{1},N_{2},M,A$ by
+$\displaystyle\frac{Td}{N_{1}N_{2}}\,\sqrt{A}\,\frac{\sqrt{N_{1}N_{2}}}{d}\,X^{1-s}A^{1/2-t}$ $\displaystyle\ll T^{t+2\varepsilon(1-t)}\frac{(N_{1}N_{2})^{1/2-t}\max(N_{1},N_{2})^{1-s}}{d^{3-s-2t}}$
+$\displaystyle\ll T^{t+2\varepsilon(1-t)}Y^{2-s-2t}d^{-3+s+2t}.$
+Here the four pairs $(s,t)$ are
+$(\tfrac{1}{12},\tfrac{1}{3}),\qquad(\tfrac{25}{286},\tfrac{79}{286}),\qquad(\tfrac{3}{28},\tfrac{79}{700}),\qquad(1,-\tfrac{1}{2}).$
+In particular $1/2-t\geq 0$, $1-s\geq 0$, and the sum over $d$ converges in all four cases. Summing also over the logarithmically many dyadic choices and using the fact that the truncations hold for every fixed $\varepsilon>0$, we obtain the error
+$\ll T^{o(1)}\left(T^{1/3}Y^{5/4}+T^{79/286}Y^{389/286}+T^{79/700}Y^{1167/700}+T^{-1/2}Y^{2}\right)$
+from the nonzero frequencies under consideration. Since $Y^{389}\leq T^{207}$, we have
+$\frac{T^{79/700}Y^{1167/700}}{T}=\left(\frac{Y^{389}}{T^{207}}\right)^{3/700}\leq\left(\frac{Y^{389}}{T^{207}}\right)^{1/286}=\frac{T^{79/286}Y^{389/286}}{T}.$
+Also $T^{-1/2}Y^{2}\leq T^{1/2}Y^{1/2}$, proving the required error estimate. More generally, before substituting $\theta=7/64$, the first three terms of Corollary 4.10 require, for $Y=T^{\sigma}$, that $\sigma<8/15$ and $\sigma<(8-14\theta)/(15-26\theta)$, the latter restriction occurring twice. Thus Selberg’s eigenvalue conjecture would give every $\sigma<8/15$. At the limiting unconditional length $Y=T^{207/389}$, the natural length of the sum over $h\Delta$ is $Y^{2}/T=Y^{25/207}$. This is where we use the range of Corollary 4.10 beyond Theorem 1.2.
+Finally fix $|\beta|\leq C/\log T$. The difference between the moment and its main term is holomorphic in $\alpha$ on the disc $|\alpha+\beta|\leq(2C+1)/\log T$, since the two zeta poles in the integrand of the main term cancel. On the boundary the proof above applies uniformly, with $|\alpha|\leq(3C+1)/\log T$. The maximum modulus principle gives the same estimate for every $|\alpha|\leq C/\log T$. ∎    Proof of Corollary 1.3.
+Take $\alpha=\beta=0$ and $Y=T^{\sigma}$ in Theorem 5.1. Since $\zeta(1+z)=z^{-1}+\gamma+O(z)$ as $z\to 0$, for $t$ in the support of $w(t/T)$ we have
+$\lim_{z\to 0}\left(\zeta(1+z)+\zeta(1-z)\left(\frac{2\pi mn}{t(m,n)^{2}}\right)^{z}\right)=\log\frac{t(m,n)^{2}}{2\pi mn}+2\gamma.$
+The factor $(m,n)^{\alpha+\beta}/(m^{\beta}n^{\alpha})$ is $1$ at these shifts, giving the main term in Corollary 1.3. The three exponents of $T$ in the error term are, up to $o(1)$,
+$\frac{1+\sigma}{2},\qquad\frac{1}{3}+\frac{5\sigma}{4},\qquad\frac{79+389\sigma}{286}.$
+Since $\sigma<207/389<8/15<1$, all three displayed exponents are less than $1$. Taking $\delta$ to be half the smallest of their distances from $1$ gives the corollary. ∎
+5.2. Convolutions in APs
+Following Fouvry–Radziwiłł [FR22], we say that $(\beta_{n})$ satisfies the Siegel–Walfisz condition if there is an integer $k_{0}\geq 1$ such that, for every $B>0$,
+$\sum_{\begin{subarray}{c}n\sim y\\
+n\equiv b\ (\textnormal{mod }r)\\
+(n,s)=1\end{subarray}}\beta_{n}-\frac{1}{\varphi(r)}\sum_{\begin{subarray}{c}n\sim y\\
+(n,rs)=1\end{subarray}}\beta_{n}\ll_{B}\tau_{k_{0}}(s)y(\log y)^{-B}$
+uniformly for $y\geq 2$, $s\geq 1$ and $1\leq|b|<r$ with $(b,r)=1$.   Theorem 5.2.
+Let $k\geq 1$ be an integer, $\varepsilon>0$, $M,N\geq 2$, $Q\geq 1$ and $MN/2\leq x\leq 4MN$. Let $(\alpha_{m})_{m\sim M}$ and $(\beta_{n})_{n\sim N}$ be complex sequences with $|\alpha_{m}|\leq\tau_{k}(m)$ and $|\beta_{n}|\leq\tau_{k}(n)$, and suppose that $(\beta_{n})$ satisfies the Siegel–Walfisz condition. Let $a$ be a nonzero integer with $|a|\leq x/12$. Then, for every $B>0$, the bound 1.2 holds provided that $\exp((\log x)^{\varepsilon})\leq N$ and
+(5.1)  $Q\leq x^{-\varepsilon}\min\left\{\left(\frac{x^{207}}{N^{468}}\right)^{1/389},\left(\frac{x^{151}}{|a|^{8}N^{292}}\right)^{1/277},\frac{x^{3/4}}{|a|^{1/4}N}\right\}.$      Proof of Theorem 5.2.
+Write $X=MN\asymp x$. We may use $X$ in place of $x$ in the power bounds of 5.1, decreasing the margin $\varepsilon$ to $\varepsilon/2$ if necessary. First suppose that $N\geq X^{1/53}$. Then
+$X^{207/389}N^{-468/389}\leq\min\left(\sqrt{XN},X^{4/7}N^{-6/7}\right).$
+Indeed the first inequality is equivalent to $X\leq N^{53}$, and the second follows from $207/389<4/7$ and $468/389>6/7$. In this range the result follows from Fouvry [Fou87, Corollaire 1], in the form used in the proof of [FR22, Proposition 8.1(ii)], with the restriction $x<mn\leq 2x$ inserted as in [FR22, §8].
+We may now suppose that $N\leq X^{1/53}$. We follow the proof of [FR22, Theorem 1.1 and Corollary 1.1(i)], using the numbering of the arXiv version. We take $\eta>0$ sufficiently small in terms of $\varepsilon$ and set
+$D=\exp\big((\log X)^{\min(\varepsilon,1)/2}/20\big).$
+We have $M>N>D^{10}$ and $Q\leq MX^{-\eta}$ by the first bound in 5.1. In the dispersion estimate it suffices to prove $W^{\mathrm{Err1}}\ll MN^{2}X^{-c}$ for some $c>0$. Indeed, the other terms under the square root in [FR22, Theorem 1.1] are
+$\ll\frac{M}{Q}\mathcal{E}^{\star}(\beta,N,Q)+(\log X)^{O_{k}(1)}\left(N^{2}Q+D^{-1/2}MN^{2}\right).$
+By the Siegel–Walfisz condition and [FR22, Lemma 8.1], $\mathcal{E}^{\star}(\beta,N,Q)\ll_{B}N^{2}Q(\log X)^{-B}$ for every $B$, since $\log N\gg(\log X)^{\varepsilon}$. Thus these terms are $\ll_{B}MN^{2}(\log X)^{-B}$. Taking square roots and multiplying by $\|\alpha\|\ll\sqrt{M}(\log X)^{O_{k}(1)}$ gives the desired logarithmic saving.
+We use the trilinear sum for $W^{\mathrm{Err1}}$ in [FR22, (48)–(49)], also recorded in [DRZ26, (5.10)]. After fixing $d,d_{1}\leq D$, $\gamma\leq D^{3}$ and summing over $\nu_{1}^{\prime},\nu_{2}\leq 2N$, the phase is
+$e\left(\vartheta h\frac{\overline{m}}{n}\right),\qquad\vartheta=a(d_{1}\nu_{1}^{\prime}-\nu_{2})\neq 0,\quad m=\gamma dd_{1}\nu_{2}k_{1}^{\prime},\quad n=\nu_{1}^{\prime}k_{2}^{\prime}.$
+Here $|\vartheta|\ll D|a|N$, $k_{1}^{\prime},k_{2}^{\prime}\ll Q$, $(m,n)=1$, and $1\leq h\ll(\log X)^{4}Q^{2}/M$ after splitting according to sign. The remaining restrictions are incorporated in the three coefficient sequences as in [FR22, (48)]. For $h\sim A$ their norms are $\ll\sqrt{A},\sqrt{Q},\sqrt{Q}$, respectively. In particular, the multiples of $\gamma dd_{1}\nu_{2}$ and $\nu_{1}^{\prime}$ supporting the last two sequences cost nothing in their norms. The two lengths are $\ll D^{5}NQ$. There are $O(N^{2})$ choices for $\nu_{1}^{\prime},\nu_{2}$, and the factor in front of these sums is $\ll D^{O(1)}X^{o(1)}M/Q^{2}$, including the remaining choices and dyadic subdivisions.
+Put $H=Q^{2}/M$. If there are nonzero frequencies then $H\gg(\log X)^{-4}$. We split $m,n$ into dyadic ranges and apply 4.13 on each pair, keeping $\vartheta$ as the multiplier. By the monotonicity in the two lengths observed in the proof of Theorem 4.7, we may use $D^{5}NQ$ as their common upper bound up to an absolute factor. After including the norms and the preceding factors and dividing by $MN^{2}$, we obtain, for any $L\geq 1$,
+(5.2)  $\displaystyle\frac{|W^{\mathrm{Err1}}|}{MN^{2}}\ll X^{o(1)}NH\Bigg($ $\displaystyle\frac{\sqrt{|a|NH}}{NQ}+\frac{1}{\sqrt{HL}}+\frac{1}{H^{1/4}L^{3/4}}$
+$\displaystyle+\frac{L}{(NQ)^{1/4}}\left(1+\frac{|a|NH}{L^{8}}\right)^{1/16}\left(1+\frac{NQ}{L^{7}}\right)^{7/128}\Bigg).$
+Indeed, for each block the two factors of $\sqrt{A}$ combine to give $A$, and $MQ^{-2}\cdot N^{2}\cdot Q\cdot NQ\cdot A=MN^{2}\cdot NA$. After multiplication by $A$ all terms are increasing in $A$, so we can use $A\ll H(\log X)^{4}$ throughout. All powers of $D$ and $\log X$ are absorbed by $X^{o(1)}$.
+Take $L=X^{\eta}N^{2}H$ in 5.2. The two decreasing terms, including the factor $NH$, give $X^{-\eta/2}$ and $N^{-1/2}X^{-3\eta/4}$. The first term gives
+$\frac{\sqrt{|a|}(NQ)^{2}}{X^{3/2}},$
+which has a power saving by the last bound in 5.1. The remaining term, again including $NH$, is at most
+$X^{\eta}\frac{N^{19/4}Q^{15/4}}{X^{2}}\left(1+\frac{|a|X^{7}}{N^{22}Q^{14}}\right)^{1/16}\left(1+\frac{X^{7}}{N^{20}Q^{13}}\right)^{7/128}.$
+By $Q\ll X^{207/389}N^{-468/389}$ and $N\leq X^{1/53}$, we have
+$\frac{X^{7}}{N^{20}Q^{13}}\gg\left(\frac{X}{N^{53}}\right)^{32/389}\geq 1.$
+Expanding the factor involving $|a|$, we can therefore bound the remaining term by
+$\ll X^{\eta}\left\{\left(\frac{Q^{389}N^{468}}{X^{207}}\right)^{1/128}+\left(\frac{|a|^{8}Q^{277}N^{292}}{X^{151}}\right)^{1/128}\right\}.$
+Both terms have a power saving by the first two bounds in 5.1, on choosing $\eta$ small enough. This proves the required estimate for $W^{\mathrm{Err1}}$. Finally, the passage from the dyadic rectangle to $x<mn\leq 2x$ in [FR22, §8] only involves smoothing the endpoints and twisting $\alpha_{m},\beta_{n}$ by $m^{it},n^{it}$ with $|t|\leq(\log X)^{O_{B}(1)}$. The norms are preserved, and partial summation preserves the Siegel–Walfisz bounds with an arbitrarily large logarithmic saving. This proves 1.2. ∎    Proof of Corollary 1.4.
+For $x$ sufficiently large we have $x^{175/389}\leq x/12$. To apply Theorem 5.2, evaluate the second and third restrictions of 5.1 at $Q=x^{207/389}N^{-468/389}$ before inserting the factor $x^{-\varepsilon}$. They become $|a|\leq x^{175/389}N^{2006/389}$ and $|a|\leq x^{339/389}N^{316/389}$, respectively, both of which hold if $|a|\leq x^{175/389}$. ∎
+5.3. A determinant equation
+Here we prove the following generalization of Corollary 1.5.   Theorem 5.3.
+Let $N\geq 2$ and $\Delta\in\mathbb{Z}\setminus\{0\}$. With $S_{\Delta}(N)$, $f,g$, and the two sequences as in Section 1.2, one has
+$\displaystyle\Bigg|S_{\Delta}(N)-\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N\\
+(n_{1},n_{2})\mid\Delta\end{subarray}}\frac{(n_{1},n_{2})}{n_{1}n_{2}}\alpha_{n_{1}}\beta_{n_{2}}\int_{\mathbb{R}}f\left(\frac{x+\Delta}{Nn_{2}}\right)g\left(\frac{x}{Nn_{1}}\right)\,dx\Bigg|\ll_{f,g}\|\alpha\|\|\beta\|N^{o(1)}$
+$\displaystyle\times\min\left\{N^{19/20},\ N^{11/12}+N^{7/8}|\Delta|^{1/32}+|\Delta|^{1/2}\right\}.$      Proof of Theorem 5.3.
+We may assume $|\Delta|\leq 3N^{2}$, since otherwise the supports of $f,g$ make both the sum and the main term vanish. For fixed $n_{1},n_{2}$, write $d=(n_{1},n_{2})$, $n_{1}=du$ and $n_{2}=dv$. The determinant equation requires $d\mid\Delta$, and then it determines $m_{1}=(um_{2}+\Delta/d)/v$ with $m_{2}\equiv-(\Delta/d)\overline{u}\ (\textnormal{mod }v)$. Poisson summation in $m_{2}$ writes $S_{\Delta}(N)$ as
+$\sum_{\begin{subarray}{c}d\mid\Delta\\
+d>0\end{subarray}}\sum_{h\in\mathbb{Z}}\sum_{\begin{subarray}{c}u,v\sim N/d\\
+(u,v)=1\end{subarray}}\alpha_{du}\beta_{dv}\,e\left(-\frac{h\Delta}{d}\frac{\overline{u}}{v}\right)\frac{1}{v}\int_{\mathbb{R}}f\left(\frac{uy+\Delta/d}{vN}\right)g(y/N)e(-hy/v)\,dy.$
+For $h=0$ the change of variables $x=n_{1}y$ gives exactly the main term, since $1/(vn_{1})=d/(n_{1}n_{2})$.
+For $h\neq 0$, the change of variables $y=Nz$ writes the smooth weight as $K_{d,h}(du/N,dv/N)$, where
+$K_{d,h}(s,t)=\frac{d}{t}\int_{\mathbb{R}}f\left(\frac{sz+\Delta/N^{2}}{t}\right)g(z)e\left(-\frac{hdz}{t}\right)\,dz.$
+Uniformly for $1\leq s,t\leq 2$, $0\leq i,j\leq 1$ and any $B\geq 0$, we have
+$\partial_{s}^{i}\partial_{t}^{j}K_{d,h}(s,t)\ll_{f,g,B}d(1+|h|d)^{-B}.$
+Indeed $|\Delta|/N^{2}\leq 3$, differentiation costs at most one power of $|h|d$ here, and we may integrate by parts arbitrarily often in $z$. By partial summation in $u,v$, it therefore suffices to bound the bilinear form with $u,v$ restricted to arbitrary subintervals of $(N/d,2N/d]$, at a cost of $O_{f,g,B}(d(1+|h|d)^{-B})$.
+We apply Corollary 4.9 with upper endpoint $\lfloor 2N/d\rfloor$ and $\vartheta=-h\Delta/d$. We extend the two sequences by zero outside their subintervals, so their norms are at most $\|\alpha\|,\|\beta\|$. Since $2N/d\leq 2N$ and $|\vartheta|\leq|h\Delta|$, the bilinear form is $\ll\|\alpha\|\|\beta\|N^{o(1)}$ times
+$(1+|h|)^{1/2}\left(N^{11/12}+N^{7/8}|\Delta|^{1/32}+|\Delta|^{1/2}\right).$
+Taking $B=4$, the sum of $d(1+|h|d)^{-4}(1+|h|)^{1/2}$ over all $d\geq 1$ and $h\neq 0$ converges. This gives the second entry in the minimum. The first follows from [BC18, Corollary 1] with all four lengths equal to $2N$ in its convention and with smooth weights $f(\cdot/N),g(\cdot/N)$. ∎    Proof of Corollary 1.5.
+If $|\Delta|\ll N^{4/3}$, then $N^{7/8}|\Delta|^{1/32}\ll N^{7/8+1/24}=N^{11/12}$ and $|\Delta|^{1/2}\ll N^{2/3}$. The result then follows from Theorem 5.3. ∎
+References
+[ABL21]  Edgar Assing, Valentin Blomer, and Junxian Li.  Uniform Titchmarsh divisor problems.  Adv. Math., 393:Paper No. 108076, 51, 2021.
+[AKK+26]  Keshav Aggarwal, Sumit Kumar, Chung-Hang Kwan, Wing Hong Leung, Junxian Li, and Matthew P. Young.  Level aspect subconvexity for GL(2) $\times$ GL(2) $L$-functions.  J. Reine Angew. Math., 2026.
+[BC18]  Sandro Bettin and Vorrapan Chandee.  Trilinear forms with Kloosterman fractions.  Adv. Math., 328:1234–1262, 2018.
+[BCHB85]  R. Balasubramanian, J. B. Conrey, and D. R. Heath-Brown.  Asymptotic mean square of the product of the Riemann zeta-function and a Dirichlet polynomial.  J. Reine Angew. Math., 357:161–181, 1985.
+[BCR17]  Sandro Bettin, Vorrapan Chandee, and Maksym Radziwiłł.  The mean square of the product of the Riemann zeta-function with Dirichlet polynomials.  J. Reine Angew. Math., 729:51–79, 2017.
+[DFI97a]  W. Duke, J. Friedlander, and H. Iwaniec.  Representations by the determinant and mean values of $L$-functions.  In Sieve methods, exponential sums, and their applications in number theory (Cardiff, 1995), volume 237 of London Math. Soc. Lecture Note Ser., pages 109–115. Cambridge Univ. Press, Cambridge, 1997.
+[DFI97b]  William Duke, John Friedlander, and Henryk Iwaniec.  Bilinear forms with Kloosterman fractions.  Invent. Math., 128(1):23–43, 1997.
+[DI82]  Jean-Marc Deshouillers and Henryk Iwaniec.  Kloosterman sums and Fourier coefficients of cusp forms.  Invent. Math., 70(2):219–288, 1982.
+[DK00]  W. Duke and E. Kowalski.  A problem of Linnik for elliptic curves and mean-value estimates for automorphic representations.  Invent. Math., 139(1):1–39, 2000.  With an appendix by Dinakar Ramakrishnan.
+[DRZ26]  Anji Dong, Nicolas Robles, and Dirk Zeindler.  Bilinear forms with Kloosterman fractions and applications.  Preprint, arXiv:2601.00292v3, 2026.
+[Fou84]  Étienne Fouvry.  Autour du théorème de Bombieri-Vinogradov.  Acta Math., 152(3-4):219–244, 1984.
+[Fou87]  Étienne Fouvry.  Autour du théorème de Bombieri-Vinogradov. II.  Ann. Sci. École Norm. Sup. (4), 20(4):617–640, 1987.
+[FR22]  Étienne Fouvry and Maksym Radziwiłł.  Level of distribution of unbalanced convolutions.  Ann. Sci. Éc. Norm. Supér. (4), 55(2):537–568, 2022.
+[GM25]  Lasse Grimmelt and Jori Merikoski.  On the greatest prime factor and uniform equidistribution of quadratic polynomials.  Preprint, arXiv:2505.00493, 2025.
+[HY26]  Peter Humphries and Liyang Yang.  Rankin–Selberg subconvexity via spectral reciprocity.  Preprint, arXiv:2606.11451, 2026.
+[IK04]  Henryk Iwaniec and Emmanuel Kowalski.  Analytic number theory, volume 53 of American Mathematical Society Colloquium Publications.  Amer. Math. Soc., Providence, RI, 2004.
+[Iwa02]  Henryk Iwaniec.  Spectral methods of automorphic forms, volume 53 of Graduate Studies in Mathematics.  Amer. Math. Soc., Providence, RI; Revista Matemática Iberoamericana, Madrid, second edition, 2002.
+[Kim03]  Henry H. Kim.  Functoriality for the exterior square of ${\rm GL}_{4}$ and the symmetric fourth of ${\rm GL}_{2}$.  J. Amer. Math. Soc., 16(1):139–183, 2003.  Appendix 2 by Henry H. Kim and Peter Sarnak.
+[Kuz80]  Nikolai V. Kuznetsov.  The Petersson conjecture for cusp forms of weight zero and the Linnik conjecture. Sums of Kloosterman sums.  Mat. Sb. (N.S.), 111(153)(3):334–383, 1980.
+[Lin63]  Ju. V. Linnik.  The dispersion method in binary additive problems.  Amer. Math. Soc., Providence, RI, 1963.  Translated by S. Schuur.
+[LP26]  Jared Duker Lichtman and Alexandru Pascadi.  Density theorems for ${\rm GL}_{n}$ via Rankin–Selberg $L$-functions.  J. Eur. Math. Soc. (JEMS), published online first, 2026.
+[May25]  James Maynard.  Primes in arithmetic progressions to large moduli I: fixed residue classes.  Mem. Amer. Math. Soc., 306(1542):v+132, 2025.
+[Pas26]  Alexandru Pascadi.  Large sieve inequalities for exceptional Maass forms and the greatest prime factor of $n^{2}+1$.  Forum Math. Pi, 14:e8, 2026.
+[PR18]  Kyle Pratt and Nicolas Robles.  Perturbed moments and a longer mollifier for critical zeros of $\zeta$.  Res. Number Theory, 4(1):Paper No. 9, 2018.
+[PT25]  Alexandru Pascadi and Jesse Thorner.  Large sieves for ${\rm GL}_{n}$ and applications.  Proc. London Math. Soc., accepted. Preprint, arXiv:2508.14888, 2025.
+[Sar95]  Peter Sarnak.  Selberg’s eigenvalue conjecture.  Notices Amer. Math. Soc., 42(11):1272–1277, 1995.
+[Sel65]  Atle Selberg.  On the estimation of Fourier coefficients of modular forms.  In Proc. Sympos. Pure Math., volume 8, pages 1–15. Amer. Math. Soc., Providence, RI, 1965.
+[Shp21]  Igor E. Shparlinski.  Bounds of trilinear sums with Kloosterman fractions.  Arch. Math. (Basel), 117:261–266, 2021.
+[Top17]  Berke Topacogullari.  On a certain additive divisor problem.  Acta Arith., 181(2):143–172, 2017.
+[TZ21]  Jesse Thorner and Asif Zaman.  An unconditional ${\rm GL}_{n}$ large sieve.  Adv. Math., 378:Paper No. 107529, 24, 2021.
+[Wri26]  Thomas Wright.  Trilinear Kloosterman fractions I: partially fixed moduli and unbalanced convolutions.  Preprint, arXiv:2604.25177v2, 2026.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

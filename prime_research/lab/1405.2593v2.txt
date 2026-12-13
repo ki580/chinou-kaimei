@@ -1,0 +1,765 @@
+Dense clusters of primes in subsets              Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+2 Well-distributed sets
+3 Main Results
+4 Notation
+5 Outline
+6 Proof of theorems , , ,  and
+7 Initial Considerations
+8 Preparatory Lemmas
+9 Proof of Propositions
+10 Acknowledgements
+References      License: arXiv.org perpetual non-exclusive license   arXiv:1405.2593v2 [math.NT] 16 Dec 2014
+Dense clusters of primes in subsets   James Maynard  Address: Centre de recherches mathématiques, Université de Montréal, Pavillon André-Aisenstadt, 2920 Chemin de la tour, Room 5357, Montréal (Québec) H3T 1J4  Email address: maynardj@dms.umontreal.ca  Abstract.
+We prove a generalization of the author’s work to show that any subset of the primes which is ‘well-distributed’ in arithmetic progressions contains many primes which are close together. Moreover, our bounds hold with some uniformity in the parameters. As applications, we show there are infinitely many intervals of length $(\log{x})^{\epsilon}$ containing $\gg_{\epsilon}\log\log{x}$ primes, and show lower bounds of the correct order of magnitude for the number of strings of $m$ congruent primes with $p_{n+m}-p_{n}\leq\epsilon\log{x}$.
+1. Introduction
+Let $\mathcal{L}=\{L_{1},\dots,L_{k}\}$ be a set of distinct linear functions $L_{i}(n)=a_{i}n+b_{i}$ ($1\leq i\leq k$) with coefficients in the positive integers. We say such a set is admissible if $\prod_{i=1}^{k}L_{i}(n)$ has no fixed prime divisor (that is, for every prime $p$ there is an integer $n_{p}$ such that $\prod_{i=1}^{k}L_{i}(n_{p})$ is coprime to $p$). Dickson made the following conjecture.   Conjecture (Prime $k$-tuples conjecture).
+Let $\mathcal{L}=\{L_{1},\dots,L_{k}\}$ be admissible. Then there are infinitely many integers $n$ such that all $L_{i}(n)$ ($1\leq i\leq k$) are prime.
+Although such a conjecture appears well beyond the current techniques, recent progress ( [20], [13], and unpublished work of Tao) has enabled us to prove weak forms of this conjecture, where instead we show that there are infinitely many integers $n$ such that several (rather than all) of the $L_{i}(n)$ are primes.
+As noted in [13], the method of Maynard and Tao can also prove such weak versions of Dickson’s conjecture in various more general settings. This has been demonstrated in the recent work [18], [3], [1], [16], [12]. In this paper we consider generalized versions of Dickson’s conjecture, and prove corresponding weak versions of them.
+Based on heuristics from the Hardy-Littlewood circle method, it has been conjectured that the number of $n\leq x$ such that all the $L_{i}(n)$ are prime should have an asymptotic formula $(\mathfrak{S}(\mathcal{L})+o(1))x/(\log{x})^{k}$, where $\mathfrak{S}(\mathcal{L})$ is a constant depending only on $\mathcal{L}$ (with $\mathfrak{S}(\mathcal{L})>0$ iff $\mathcal{L}$ is admissible). Moreover, these heuristics would suggest that the formulae should hold even if we allow the coefficients $a_{i},b_{i}$ and the number $k$ of functions in $\mathcal{L}$ to vary slightly with $x$.
+One can also speculate that Dickson’s conjecture might hold for more general sets, where we ask for infinitely many integers $n\in\mathcal{A}$ such that all of $L_{i}(n)$ are primes in $\mathcal{P}$, for some ‘nice’ sets of integers $\mathcal{A}$ and of primes $\mathcal{P}$, and provided $\mathcal{L}$ satisfies some simple properties in terms of $\mathcal{A}$ and $\mathcal{P}$. For example, Schinzel’s Hypothesis H would imply this if either $\mathcal{A}$ or $\mathcal{P}$ are restricted to the values given by an irreducible polynomial, and a uniform version of Dickson’s conjecture would give this if $\mathcal{A}$ or $\mathcal{P}$ were restricted to the union of short intervals.
+The aim of this paper is to show that the flexibility of the method introduced in [13] allows us to prove weak analogues of these generalizations of Dickson’s conjecture. In particular, if $\mathcal{A}$ and $\mathcal{P}\cap L(\mathcal{A})$ are well-distributed in arithmetic progressions, then we can obtain a lower bound close to the expected truth for the number of $n\in\mathcal{A},n\leq x$ such that several of the $L_{i}(n)$ are primes in $\mathcal{P}$, and we can show this estimate holds with some uniformity in the size of $a_{i},b_{i}$ and $k$.
+2. Well-distributed sets
+Given a set of integers $\mathcal{A}$, a set of primes $\mathcal{P}$, and a linear function $L(n)=l_{1}n+l_{2}$, we define
+$\displaystyle\mathcal{A}(x)$ $\displaystyle=\{n\in\mathcal{A}:x\leq n<2x\},$ $\displaystyle\quad\mathcal{A}(x;q,a)$ $\displaystyle=\{n\in\mathcal{A}(x),n\equiv a\pmod{q}\},$
+(2.1)  $\displaystyle L(\mathcal{A})$ $\displaystyle=\{L(n):n\in\mathcal{A}\},\quad$ $\displaystyle\varphi_{L}(q)$ $\displaystyle=\varphi(|l_{1}|q)/\varphi(|l_{1}|),$
+$\displaystyle\mathcal{P}_{L,\mathcal{A}}(x)$ $\displaystyle=L(\mathcal{A}(x))\cap\mathcal{P},\quad$ $\displaystyle\mathcal{P}_{L,\mathcal{A}}(x;q,a)$ $\displaystyle=L(\mathcal{A}(x;q,a))\cap\mathcal{P}.$
+This paper will focus on sets which satisfy the following hypothesis, which is given in terms of $(\mathcal{A},\mathcal{L},\mathcal{P},B,x,\theta)$ for $\mathcal{L}$ an admissible set of linear functions, $B\in\mathbb{N}$, $x$ a large real number, and $0<\theta<1$.   Hypothesis 1.
+$(\mathcal{A},\mathcal{L},\mathcal{P},B,x,\theta)$. Let $k=\#\mathcal{L}$.
+(1)
+$\mathcal{A}$ is well-distributed in arithmetic progressions: We have
+$\sum_{q\leq x^{\theta}}\max_{a}\Bigl|\#\mathcal{A}(x;q,a)-\frac{\#\mathcal{A}(x)}{q}\Bigr|\ll\frac{\#\mathcal{A}(x)}{(\log{x})^{100k^{2}}}.$
+(2)
+Primes in $L(\mathcal{A})\cap\mathcal{P}$ are well-distributed in most arithmetic progressions: For any $L\in\mathcal{L}$ we have
+$\sum_{\begin{subarray}{c}q\leq x^{\theta}\\
+(q,B)=1\end{subarray}}\max_{(L(a),q)=1}\Bigl|\#\mathcal{P}_{L,\mathcal{A}}(x;q,a)-\frac{\#\mathcal{P}_{L,\mathcal{A}}(x)}{\varphi_{L}(q)}\Bigr|\ll\frac{\#\mathcal{P}_{L,\mathcal{A}}(x)}{(\log{x})^{100k^{2}}}.$
+(3)
+$\mathcal{A}$ is not too concentrated in any arithmetic progression: For any $q<x^{\theta}$ we have
+$\#\mathcal{A}(x;q,a)\ll\frac{\#\mathcal{A}(x)}{q}.$
+We expect to be able to show this Hypothesis holds (for all large $x$, some fixed $\theta>0$ and some $B<x^{O(1)}$ with few prime factors) for sets $\mathcal{A},\mathcal{P}$ where we can establish ‘Siegel-Walfisz’ type asymptotics for arithmetic progressions to small moduli, and a large sieve estimate to handle larger moduli.
+We note that the recent work of Benatar [2] showed the existence of small gaps between primes for sets which satisfy similar properties to those considered here.
+3. Main Results  Theorem 3.1.
+Let $\alpha>0$ and $0<\theta<1$. Let $\mathcal{A}$ be a set of integers, $\mathcal{P}$ a set of primes, $\mathcal{L}=\{L_{1},\dots,L_{k}\}$ an admissible set of $k$ linear functions, and $B,x$ integers. Let the coefficients $L_{i}(n)=a_{i}n+b_{i}\in\mathcal{L}$ satisfy $1\leq a_{i},b_{i}\leq x^{\alpha}$ for all $1\leq i\leq k$, and let $k\leq(\log{x})^{\alpha}$ and $1\leq B\leq x^{\alpha}$.
+There is a constant $C$ depending only on $\alpha$ and $\theta$ such that the following holds. If $k\geq C$ and $(\mathcal{A},\mathcal{L},\mathcal{P},B,x,\theta)$ satisfy Hypothesis 1, and if $\delta>(\log{k})^{-1}$ is such that
+$\frac{1}{k}\frac{\varphi(B)}{B}\sum_{L\in\mathcal{L}}\frac{\varphi(a_{i})}{a_{i}}\#\mathcal{P}_{L,\mathcal{A}}(x)\geq\delta\frac{\#\mathcal{A}(x)}{\log{x}},$
+then
+$\#\{n\in\mathcal{A}(x):\#(\{L_{1}(n),\dots,L_{k}(n)\}\cap\mathcal{P})\geq C^{-1}\delta\log{k}\}\gg\frac{\#\mathcal{A}(x)}{(\log{x})^{k}\exp(Ck)}.$
+Moreover, if $\mathcal{P}=\mathbb{P}$, $k\leq(\log{x})^{1/5}$ and all $L\in\mathcal{L}$ have the form $an+b_{i}$ with $|b_{i}|\leq(\log{x})k^{-2}$ and $a\ll 1$, then the primes counted above can be restricted to be consecutive, at the cost of replacing $\exp(Ck)$ with $\exp(Ck^{5})$ in the bound.
+All implied constants in Theorem 3.1 are effectively computable if the implied constants in Hypothesis 1 for $(\mathcal{A},\mathcal{L},\mathcal{P},B,x,\theta)$ are.
+We note that Theorem 3.1 can show that several of the $L_{i}(n)$ are primes for sets $\mathcal{A},\mathcal{P}$ where it is not the case that there are infinitely many $n\in\mathcal{A}$ such that all of the $L_{i}(n)$ are primes in $\mathcal{P}$. For example, if $\mathcal{P}=\{p_{2n}:n\in\mathbb{N}\}$ is the set of primes of even index and $\mathcal{A}=\mathbb{N}$, then we would expect $\mathcal{P}$ to be equidistributed in the sense of Hypothesis 1. However, there are clearly no integers $n$ such that $n,n+2\in\mathcal{P}$, and so the analogue of the twin prime conjecture does not hold in this case. Similarly if $\mathcal{P}$ is restricted to the union of arithmetic progressions in short intervals11 1 For example, one could take $\mathcal{P}=\cup_{x=2^{j}}\cup_{i\leq x^{1/4}/2}\{x+(2i-1)x^{3/4}<p\leq x+2ix^{3/4}]:n\equiv i\pmod{5}\}$. This set is equidistributed in the sense of Hypothesis 1, but also has no gaps of size 2.. Therefore without extra assumptions on our sets $\mathcal{A},\mathcal{P}$ we cannot hope for a much stronger statement than several of the $L_{i}(n)$ are primes in $\mathcal{P}$.
+We also note that Theorem 3.1 can apply to very sparse sets $\mathcal{A}$, and no density assumptions are required beyond the estimates of Hypothesis 1. Of course, for such sets the major obstacle is in establishing Hypothesis 1.
+We give some applications of this result.   Theorem 3.2.
+For any $x,y\geq 1$ there are $\gg x\exp(-\sqrt{\log{x}})$ integers $x_{0}\in[x,2x]$ such that
+$\pi(x_{0}+y)-\pi(x_{0})\gg\log{y}.$
+Theorem 3.2 is non-trivial in the region $y=o(\log{x})$ (and $y$ sufficiently large), when typically there are no primes in the interval $[x,x+y]$. For such values of $y$, it shows that there are many intervals of length $y$ containing considerably more than the typical number of primes. By comparison, a uniform version of the prime $k$-tuples conjecture would suggest that for small $y$ there are intervals $[x,x+y]$ containing $\gg y/\log{y}$ primes. For large fixed $y$, we recover the main result of [13], that $\liminf_{n}(p_{n+m}-p_{n})\ll_{m}1$ for all $m$.   Theorem 3.3.
+Fix $\epsilon>0$ and let $x>x_{0}(\epsilon,q)$. There is a constant $c_{\epsilon}>0$ (depending only on $\epsilon$) such that uniformly for $m\leq c_{\epsilon}\log\log{x}$, $q\leq(\log{x})^{1-\epsilon}$ and $(a,q)=1$ we have
+$\#\{p_{n}\leq x:p_{n}\equiv\dots\equiv p_{n+m}\equiv a\pmod{q},p_{n+m}-p_{n}\leq\epsilon\log{x}\}\gg_{\epsilon}\frac{\pi(x)}{(2q)^{\exp(Cm)}}.$
+Here $C>0$ is a fixed constant.
+Theorem 3.3 extends a result of Shiu [17] which showed the same result but with a lower bound $\gg x^{1-\varepsilon(x)}$ for $\varepsilon(x)\approx C_{q}m(\log\log{x})^{-1/\varphi(q)}$ in the shorter range $m\ll(\log\log{x})^{1/\varphi(q)-\epsilon}$ and without the constraint $p_{n+m}-p_{n}\leq\epsilon\log{x}$, and a result of Freiberg [5] which showed for fixed $a,q,\epsilon$ infinitely many $n$ such that $p_{n+1}\equiv p_{n}\equiv a\pmod{q}$ and $p_{n+1}-p_{n}\leq\epsilon\log{p_{n}}$.
+We see that for fixed $m,q$, Theorem 3.3 shows a positive proportion of primes $p_{n}$ are counted (and so our lower bound is of the correct order of magnitude). In particular, for a positive proportion of primes $p_{n}$ we have22 2 This disproves the conjecture $\#\{p_{n}\leq x:p_{n}\equiv p_{n+1}\equiv 1\pmod{4}\}=o(\pi(x))$ of Knapowski and Turán [10]. $p_{n}\equiv p_{n+1}\equiv\dots\equiv p_{n+m}\equiv a\pmod{q}$ and $p_{n+m}-p_{n}\leq\epsilon\log{p_{n}}$. This extends a result of Goldston, Pintz and Yıldırım [7] which showed a positive proportion of $p_{n}$ have $p_{n+1}-p_{n}\leq\epsilon\log{p_{n}}$.   Theorem 3.4.
+Fix $m\in\mathbb{N}$ and $\epsilon>0$. There exists a $k=\exp(O(m))$, such that for $x>x_{0}(\epsilon,m)$ and $x^{7/12+\epsilon}\leq y\leq x$ and for any admissible set $\mathcal{L}=\{L_{1},\dots,L_{k}\}$ where $L_{i}(n)=a_{i}n+b_{i}$ with $1\leq a_{i}\ll(\log{x})^{1/\epsilon}$ and $0\leq b_{i}\ll x$ we have
+$\#\{n\in[x,x+y]:\text{at least $m$ of $L_{i}(n)$ are prime}\}\gg\frac{y}{(\log{x})^{k}}.$
+Theorem 3.4 relies on a Bombieri-Vinogradov type theorem for primes in intervals of length $x^{7/12+\epsilon}$, the best such result being due to Timofeev [19]. By adapting Hypothesis 1 to allow for weighted sums instead of $\#\mathcal{P}_{L,\mathcal{A}}(x)$, we could use presumably the results of [8] and [11] to extend this to the wider range $x^{0.525}\leq y\leq x$.
+Theorem 3.4 explicitly demonstrates the claim from [13] that the method also shows the existence of bounded gaps between primes in short intervals, and for linear functions. We note that we would expect the lower bound to be of size $y/(\log{x})^{m}$, and so our bound is smaller that the expected truth by a factor of a fixed power of $\log{x}$. It appears such a loss is an unavoidable feature of the method when looking at bounded length intervals.
+Our final application uses Theorem 3.1 to apply to a subset $\mathcal{P}$ of the primes. This extends the result of Thorner [18] to sets of linear functions, and with an explicit lower bound.   Theorem 3.5.
+Let $K/\mathbb{Q}$ be a Galois extension of $\mathbb{Q}$ with discriminant $\Delta_{K}$. There exists a constant $C_{K}$ depending only on $K$ such that the following holds. Let $\mathcal{C}\subseteq Gal(K/\mathbb{Q})$ be a conjugacy class in the Galois group of $K/\mathbb{Q}$, and let
+$\mathcal{P}=\Bigl\{p\text{ prime}:p\nmid\Delta_{K},\,\Bigl[\frac{K/\mathbb{Q}}{p}\Bigr]=\mathcal{C}\Bigr\},$
+where $[\frac{K/\mathbb{Q}}{\cdot}]$ denotes the Artin symbol. Let $m\in\mathbb{N}$ and $k=\exp{(C_{K}m)}$. For any fixed admissible set $\mathcal{L}=\{L_{1},\dots,L_{k}\}$ of $k$ linear functions $L_{i}(n)=a_{i}n+b_{i}$ with $(a_{i},\Delta_{K})=1$ for each $1\leq i\leq k$, we have
+$\#\{x\leq n\leq 2x:\text{at least $m$ of $L_{1}(n),\dots,L_{k}(n)$ are in $\mathcal{P}$}\}\gg\frac{x}{(\log{x})^{\exp(C_{K}m)}},$
+provided $x\geq x_{0}(K,\mathcal{L})$.
+Thorner gives several arithmetic consequences of finding such primes of a given splitting type; we refer the reader to the paper [18] for such applications.
+As with Theorem 3.4, we only state the result for fixed $m$, because it relies on other work which establishes the Bombieri-Vinogradov type estimates of Hypothesis 1, and these results only save an arbitrary power of $\log{x}$. One would presume these results can be extended to save $\exp(-c\sqrt{\log{x}})$ or similar (having excluded some possible bad moduli), which would allow uniformity for $m\leq\epsilon\log\log{x}$, but we do not pursue this here. Similarly, the implied constant in the lower bounds of Theorem 3.4 and Theorem 3.5 is not effective as stated, but presumably a small modification to the underlying results would allow us to obtain an effective bound.
+4. Notation
+We shall view $0<\theta<1$ and $\alpha>0$ as fixed real constants. All asymptotic notation such as $O(\cdot),o(\cdot),\ll,\gg$ should be interpreted as referring to the limit $x\rightarrow\infty$, and any constants (implied by $O(\cdot)$ or denoted by $c,C$ with subscripts) may depend on $\theta,\alpha$ but no other variable, unless otherwise noted. We will adopt the main assumptions of Theorem 3.1 throughout. In particular we will view $\mathcal{A}$, $\mathcal{P}$ as given sets of integers and primes respectively and $k=\#\mathcal{L}$ will be the size of $\mathcal{L}=\{L_{1},\dots,L_{k}\}$ an admissible set of integer linear functions, and the coefficients $a_{i},b_{i}\in\mathbb{Z}$ of $L_{i}(n)=a_{i}n+b_{i}$, satisfy $|a_{i}|,|b_{i}|\leq x^{\alpha}$ and $a_{i}\neq 0$. $B\leq x^{\alpha}$ will be an integer, and $x,k$ will always to be assumed sufficiently large (in terms of $\theta,\alpha$).
+All sums, products and suprema will be assumed to be taken over variables lying in the natural numbers $\mathbb{N}=\{1,2,\dots\}$ unless specified otherwise. The exception to this is when sums or products are over a variable $p$ (or $p^{\prime}$), which instead will be assumed to lie in the prime numbers $\mathbb{P}=\{2,3,\dots,\}$.
+Throughout the paper, $\varphi$ will denote the Euler totient function, $\tau_{r}(n)$ the number of ways of writing $n$ as a product of $r$ natural numbers and $\mu$ the Moebius function. We let $\#\mathcal{A}$ denote the number of elements of a finite set $\mathcal{A}$, and $\mathbf{1}_{\mathcal{A}}(x)$ the indicator function of $\mathcal{A}$ (so $\mathbf{1}_{\mathcal{A}}(x)=1$ if $x\in\mathcal{A}$, and 0 otherwise). We let $(a,b)$ be the greatest common divisor of integers $a$ and $b$, and $[a,b]$ the least common multiple of integers $a$ and $b$. (For real numbers $x,y$ we also use $[x,y]$ to denote the closed interval. The usage of $[\cdot,\cdot]$ should be clear from the context.)
+To simplify notation we will use vectors in a way which is somewhat non-standard. $\mathbf{d}$ will denote a vector $(d_{1},\dots,d_{k})\in\mathbb{N}^{k}$. Given a vector $\mathbf{d}$, when it does not cause confusion, we write $d=\prod_{i=1}^{k}d_{i}$. Given $\mathbf{d},\mathbf{e}$, we will let $[\mathbf{d},\mathbf{e}]=\prod_{i=1}^{k}[d_{i},e_{i}]$ be the product of least common multiples of the components of $\mathbf{d},\mathbf{e}$, and similarly let $(\mathbf{d},\mathbf{e})=\prod_{i=1}^{k}(d_{i},e_{i})$ be the product of greatest common divisors of the components, and $\mathbf{d}|\mathbf{e}$ denote the $k$ conditions $d_{i}|e_{i}$ for each $1\leq i\leq k$. An unlabeled sum $\sum_{\mathbf{d}}$ should be interpreted as being over all $\mathbf{d}\in\mathbb{N}^{k}$.
+5. Outline
+The methods of this paper are based on the ‘GPY method’ for detecting primes. The GPY method works by considering a weighted sum associated to an admissible set $\mathcal{L}=\{L_{1},\dots,L_{k}\}$
+(5.1)  $S=\sum_{x\leq n\leq 2x}\Bigl(\sum_{i=1}^{k}\mathbf{1}_{\mathbb{P}}(L_{i}(n))-m\Bigr)w_{n},$
+where $m$ and $k$ are fixed integers, $x$ is a large positive number and $w_{n}$ are some non-negative weights (typically chosen to be of the form of the weights in Selberg’s $\Lambda^{2}$ sieve).
+If $S>0$, then at least one integer $n$ must make a positive contribution to $S$. Since the weights $w_{n}$ are non-negative, if $n$ makes a positive contribution then the term in parentheses in (5.1) must be positive at $n$, and so at least $m+1$ of the $L_{i}(n)$ must be prime. Thus to show at least $m+1$ of the $L_{i}(n)$ are simultaneously prime infinitely often, it suffices to show that $S>0$ for all large $x$.
+The shape of $S$ means that one can consider the terms weighted by $\mathbf{1}_{\mathbb{P}}(L_{i}(n))$ separately for each $L_{i}\in\mathcal{L}$, which makes these terms feasible to estimate accurately using current techniques. In particular, the only knowledge about the joint behaviour of the prime values of the $L_{i}$ is derived from the pigeonhole principle described above.
+The method only succeeds if the weights $w_{n}$ are suitably concentrated on integers $n$ when many of the $L_{i}(n)$ are prime. To enable an unconditional asymptotic estimate for $S$, the $w_{n}$ are typically chosen to mimic sieve weights, and in particular Selberg sieve weights (which tend to be the best performing weights when the ‘dimension’ $k$ of the sieve is large). One can then hope to estimate a quantity involving such sieve weights provided one can prove suitable equidistribution results in arithmetic progressions. The strength of concentration of the weights $w_{n}$ on primes depends directly on the strength of equidistribution results available.
+The original work of Goldston Pintz and Yıldırım showed that one could construct weights $w_{n}$ which would show that $S>0$ for $m=1$ (and for $k$ sufficiently large) if one could prove a suitable extension of the Bombieri-Vinogradov theorem. Zhang [20] succeeded in proving such an extension33 3 The actual form of Zhang’s extension is slightly weaker than that considered in original conditional result of Goldston, Pintz and Yıldırım, although it is sufficient for the argument., and as a consequence showed the existence of bounded gaps between primes.
+The author’s work [13] introduced a modification to the choices of the sieve weights $w_{n}$ (this modification was also independently discovered by Terence Tao at the same time). This modification enables $w_{n}$ to be rather more concentrated on $n$ for which many of the $L_{i}(n)$ are prime. This allows one to show $S>0$ for any $m\in\mathbb{N}$, and moreover the method works even if one has much more limited knowledge about primes in arithmetic progressions.
+As remarked in [13], the fact that the method now works even with only a limited amount of knowledge about primes in arithmetic progressions makes it rather flexible, and in particular applicable to counting primes in subsets, where we have more limited equidistribution results. Moreover, it is possible to exploit the flexibility of the the pigeonhole principle setup in (5.1) to consider slightly more exotic combinations, which can ensure that the $n$ making a positive contribution to $S$ also satisfy ‘typical’ properties.
+Therefore we can consider modified sums of the form
+$S=\sum_{n\in\mathcal{A}(x)}\Bigl(\sum_{i=1}^{k}\mathbf{1}_{\mathcal{P}}(L_{i}(n))-m-k\mathbf{1}_{\mathcal{B}}(n)\Bigr)w_{n}$
+for some set of integers $\mathcal{A}$, set of primes $\mathcal{P}$ and set of ‘atypical’ integers $\mathcal{B}$. Provided we have some weak distribution results available (such as those asserted by Hypothesis 1) then we can estimate all the terms involved in this sum. Again, by the pigeonhole principle, we see that if $n\in\mathcal{A}(x)$ makes a positive contribution to $S$, then at least $m+1$ of the $L_{i}(n)$ are primes in $\mathcal{P}$, and that $n\notin\mathcal{B}$. We expect that if $\mathcal{B}$ represents an ‘atypical’ set, and $\mathcal{P}$ is not too sparse (relative to $\mathcal{A}$) then we can choose $w_{n}$ similarly to before and show that $S>0$ for $k$ sufficiently large. Moreover, by modifying some of the technical aspects of the method in [13], we can obtain suitable uniform estimates for such sums $S$ even when we allow the coefficients $a_{i},b_{i}$ of $L_{i}(n)=a_{i}n+b_{i}$, the number $k$ of functions and the number $m$ of primes we find to vary with $x$ in certain ranges.
+Our work necessarily builds on previous work in [13], and a certain degree of familiarity with [13] is assumed.
+6. Proof of theorems 3.1, 3.2, 3.3, 3.4 and 3.5
+The proof of theorems 3.1-3.5 relies on the following key proposition.   Proposition 6.1.
+Let $\alpha>0$ and $0<\theta<1$. Let $\mathcal{A}$ be a set of integers, $\mathcal{P}$ a set of primes, $\mathcal{L}=\{L_{1},\dots,L_{k}\}$ an admissible set of $k$ linear functions, and $B,x$ integers. Assume that the coefficients $L_{i}(n)=a_{i}n+b_{i}\in\mathcal{L}$ satisfy $|a_{i}|,|b_{i}|\leq x^{\alpha}$ and $a_{i}\neq 0$ for all $1\leq i\leq k$, and that $k\leq(\log{x})^{\alpha}$ and $1\leq B\leq x^{\alpha}$. Let $x^{\theta/10}\leq R\leq x^{\theta/3}$. Let $\rho,\xi$ satisfy $k(\log\log{x})^{2}/(\log{x})\leq\rho,\xi\leq\theta/10$, and define
+$\mathcal{S}(\xi;D)=\{n\in\mathbb{N}:p|n\implies(p>x^{\xi}\text{ or }p|D)\}.$
+There is a constant $C$ depending only on $\alpha$ and $\theta$ such that the following holds. If $k\geq C$ and $(\mathcal{A},\mathcal{L},\mathcal{P},B,x,\theta)$ satisfy Hypothesis 1, then there is a choice of nonnegative weights $w_{n}=w_{n}(\mathcal{L})$ satisfying
+$w_{n}\ll(\log{R})^{2k}\prod_{i=1}^{k}\prod_{p|L_{i}(n),p\nmid B}4$
+such that
+(1)
+We have
+$\sum_{n\in\mathcal{A}(x)}w_{n}=\Bigl(1+O\Bigl(\frac{1}{(\log{x})^{1/10}}\Bigr)\Bigr)\frac{B^{k}}{\varphi(B)^{k}}\mathfrak{S}_{B}(\mathcal{L})\#\mathcal{A}(x)(\log{R})^{k}I_{k}.$
+(2)
+For any $L(n)=a_{L}n+b_{L}\in\mathcal{L}$ with $L(n)>R$ on $[x,2x]$, we have
+$\displaystyle\sum_{n\in\mathcal{A}(x)}\mathbf{1}_{\mathcal{P}}(L(n))w_{n}\geq\Bigl(1+O\Bigl(\frac{1}{(\log{x})^{1/10}}\Bigr)\Bigr)\frac{B^{k-1}}{\varphi(B)^{k-1}}\mathfrak{S}_{B}(\mathcal{L})\frac{\varphi(|a_{L}|)}{|a_{L}|}\#\mathcal{P}_{L,\mathcal{A}}(x)(\log{R})^{k+1}J_{k}$
+$\displaystyle+O\Bigl(\frac{B^{k}}{\varphi(B)^{k}}\mathfrak{S}_{B}(\mathcal{L})\#\mathcal{A}(x)(\log{R})^{k-1}I_{k}\Bigr).$
+(3)
+For $L=a_{0}n+b_{0}\notin\mathcal{L}$ and $D\leq x^{\alpha}$, if $\Delta_{L}\neq 0$ we have
+$\sum_{n\in\mathcal{A}(x)}\mathbf{1}_{\mathcal{S}(\xi;D)}(L(n))w_{n}\ll\xi^{-1}\frac{\Delta_{L}}{\varphi(\Delta_{L})}\frac{D}{\varphi(D)}\frac{B^{k}}{\varphi(B)^{k}}\mathfrak{S}_{B}(\mathcal{L})\#\mathcal{A}(x)(\log{R})^{k-1}I_{k},$
+where
+$\Delta_{L}=|a_{0}|\prod_{j=1}^{k}|a_{0}b_{j}-b_{0}a_{j}|.$
+(4)
+For $L\in\mathcal{L}$ we have
+$\sum_{n\in\mathcal{A}(x)}\Bigl(\sum_{\begin{subarray}{c}p|L(n)\\
+p<x^{\rho}\\
+p\nmid B\end{subarray}}1\Bigr)w_{n}\ll\rho^{2}k^{4}(\log{k})^{2}\frac{B^{k}}{\varphi(B)^{k}}\mathfrak{S}_{B}(\mathcal{L})\#\mathcal{A}(x)(\log{R})^{k}I_{k}.$
+Here $I_{k}$, $J_{k}$ are quantities depending only on $k$, and $\mathfrak{S}_{B}(\mathcal{L})$ is a quantity depending only on $\mathcal{L}$, and these satisfy
+$\displaystyle\mathfrak{S}_{B}(\mathcal{L})$ $\displaystyle=\prod_{p\nmid B}\Bigl(1-\frac{\#\{1\leq n\leq p:p|\prod_{i=1}^{k}L_{i}(n)\}}{p}\Bigr)\Bigl(1-\frac{1}{p}\Bigr)^{-k}\gg\frac{1}{\exp(O(k))},$
+$\displaystyle I_{k}$ $\displaystyle=\int_{0}^{\infty}\dotsi\int_{0}^{\infty}F^{2}(t_{1},\dots,t_{k})dt_{1}\dots dt_{k}\gg(2k\log{k})^{-k},$
+$\displaystyle J_{k}$ $\displaystyle=\int_{0}^{\infty}\dots\int_{0}^{\infty}\Bigl(\int_{0}^{\infty}F(t_{1},\dots,t_{k})dt_{k}\Bigr)^{2}dt_{1}\dots dt_{k-1}\gg\frac{\log{k}}{k}I_{k},$
+for a smooth function $F=F_{k}:\mathbb{R}^{k}\rightarrow\mathbb{R}$ depending only on $k$. Moreover, if all functions $L\in\mathcal{L}$ are of the form $L=an+b_{L}$, for some fixed $a$ and $b_{L}\ll\log{x}/(k\log{k})$, then for $\eta\geq(\log{x})^{-9/10}$, we have
+$\sum_{\begin{subarray}{c}b\ll\eta\log{x}\\
+L(n)=an+b\end{subarray}}\frac{\Delta_{L}}{\varphi(\Delta_{L})}\ll\eta(\log{x})(\log{k}).$
+Here the implied constants depend only on $\theta,\alpha,$ and the implied constants from Hypothesis 1.
+Assuming Proposition 6.1, we now establish theorems 3.1-3.5 in turn.   Proof of Theorem 3.1.
+We first note that by passing to a subset of $\mathcal{L}$, it is sufficient to show that in the restricted range $C\leq k\leq(\log{x})^{1/5}$ we have the weaker bound
+(6.1)  $\#\{n\in\mathcal{A}(x):\#(\{L_{1}(n),\dots,L_{k}(n)\}\cap\mathcal{P})\geq C^{-1}\delta\log{k}\}\gg\frac{\#\mathcal{A}(x)}{(\log{x})^{k}\exp(Ck^{5})}.$
+The main result then follows with a suitably adjusted value of $C$.
+For $m\in\mathbb{N}$, we consider the sum
+(6.2)  $S=\sum_{n\in\mathcal{A}(x)}\Bigl(\sum_{i=1}^{k}\mathbf{1}_{\mathcal{P}}(L_{i}(n))-m-k\sum_{i=1}^{k}\sum_{\begin{subarray}{c}p|L_{i}(n)\\
+p<x^{\rho}\\
+p\nmid B\end{subarray}}1\Bigr)w_{n}=S_{1}-S_{2}-S_{3},$
+where $w_{n}$ are the weights whose existence is guaranteed by Proposition 6.1. We note that for any $n\in\mathcal{A}(x)$, the term in parentheses in (6.2) is positive only if at least $m+1$ of the $L_{i}(n)$ are primes in $\mathcal{P}$, and none of the $L_{i}(n)$ have any prime factors $p\nmid B$ less than $x^{\rho}$. Moreover, we see that if this is the case then since $a_{i},b_{i}<x^{\alpha}$, each $L_{i}(n)$ can have at most $O(1/\rho)$ prime factors $p\nmid B$, and so
+(6.3)  $w_{n}\ll(\log{x})^{2k}\prod_{i=1}^{k}\prod_{\begin{subarray}{c}p|L_{i}(n)\\
+p\nmid B\end{subarray}}4\ll(\log{x})^{2k}\exp(O(k/\rho)).$
+Since the term in parentheses in (6.2) can be at most $k$, we have that
+(6.4)  $\#\{n\in\mathcal{A}(x):\#(\{L_{1}(n),\dots,L_{k}(n)\}\cap\mathcal{P})\geq m\}\gg\frac{S}{k(\log{x})^{2k}\exp(O(k/\rho))}.$
+Thus it is sufficient to obtain a suitable lower bound for $S$. (Essentially the same idea has been used by Goldston, Pintz and Yıldırım in [7].) Using Proposition 6.1, we have
+(6.5)  $\displaystyle S_{1}$ $\displaystyle=\sum_{n\in\mathcal{A}(x)}\sum_{i=1}^{k}\mathbf{1}_{\mathcal{P}}(L_{i}(n))w_{n}\geq(1+o(1))\frac{B^{k-1}}{\varphi(B)^{k-1}}\mathfrak{S}_{B}(\mathcal{L})(\log{R})^{k+1}J_{k}\sum_{i=1}^{k}\frac{\varphi(a_{i})}{a_{i}}\#\mathcal{P}_{L_{i},\mathcal{A}}$
+$\displaystyle\qquad\qquad\qquad\qquad\qquad+o\Bigl(\frac{B^{k}}{\varphi(B)^{k}}\mathfrak{S}_{B}(\mathcal{L})\#\mathcal{A}(x)(\log{R})^{k}I_{k}\Bigr),$
+(6.6)  $\displaystyle S_{2}$ $\displaystyle=m\sum_{n\in\mathcal{A}(x)}w_{n}=m(1+o(1))\frac{B^{k}}{\varphi(B)^{k}}\mathfrak{S}_{B}(\mathcal{L})\#\mathcal{A}(x)(\log{R})^{k}I_{k},$
+(6.7)  $\displaystyle S_{3}$ $\displaystyle=k\sum_{n\in\mathcal{A}(x)}\sum_{i=1}^{k}\sum_{\begin{subarray}{c}p|L_{i}(n)\\
+p<x^{\rho}\\
+p\nmid B\end{subarray}}w_{n}\ll\rho^{2}k^{6}(\log{k})^{2}\frac{B^{k}}{\varphi(B)^{k}}\mathfrak{S}_{B}(\mathcal{L})\#\mathcal{A}(x)(\log{R})^{k}I_{k}.$
+We choose $\rho=c_{0}k^{-3}(\log{k})^{-1}$ with $c_{0}$ a small absolute constant such that $S_{3}\leq(1/3+o(1))S_{2}$. (This choice satisfies the bounds of Proposition 6.1 since $k\leq(\log{x})^{1/5}$ and $k$ is taken to be sufficiently large in terms of $\theta$.) Thus, for $x$ sufficiently large, we have
+(6.8)  $\displaystyle S\geq\frac{B^{k}}{\varphi(B)^{k}}\mathfrak{S}_{B}(\mathcal{L})(\log{R})^{k}\Bigl(\frac{J_{k}}{2}\log{R}\sum_{i=1}^{k}\frac{\varphi(a_{i})\varphi(B)}{a_{i}B}\#\mathcal{P}_{L_{i},\mathcal{A}}(x)-2mI_{k}\#\mathcal{A}(x)\Bigr).$
+By the assumption of Theorem 3.1, we have
+(6.9)  $\frac{1}{k}\sum_{i=1}^{k}\frac{\varphi(a_{i})\varphi(B)}{a_{i}B}\#\mathcal{P}_{L_{i},\mathcal{A}}(x)\geq\delta\frac{\#\mathcal{A}(x)}{\log{x}}.$
+From Proposition 6.1, we have $J_{k}/I_{k}\gg(\log{k})/k$. Combining this with (6.8) and (6.9), we have (for $x$ sufficiently large)
+(6.10)  $S\geq(\theta/3)^{k}\frac{B^{k}}{\varphi(B)^{k}}\mathfrak{S}_{B}(\mathcal{L})\#\mathcal{A}(x)(\log{x})^{k}I_{k}\Bigl(3c_{1}\delta\log{k}-2m\Bigr),$
+for some constant $c_{1}$ depending only on $\theta$. In particular, if $m=c_{1}\delta\log{k}$, then $m\gg 1$ (since $\delta\geq(\log{k})^{-1}$ by assumption), and $S>0$. Using the bounds $I_{k}\gg(2k\log{k})^{-k}$ and $\mathfrak{S}_{B}(\mathcal{L})\geq\exp(-Ck)$ from Proposition 6.1, along with the trivial bound $B/\varphi(B)\geq 1$, we obtain
+(6.11)  $S\gg(\theta/3)^{k}\frac{B^{k}}{\varphi(B)^{k}}\mathfrak{S}_{B}(\mathcal{L})\#\mathcal{A}(x)(\log{x})^{k}I_{k}\gg\#\mathcal{A}(x)(\log{x})^{k}\exp(-C_{2}k^{2}),$
+for a suitable constant $C_{2}$ depending only on $\theta$. Combining this with (6.4), and recalling our choices of $m,\rho$ gives for $x\geq C_{3}$
+(6.12)  $\#\{n\in\mathcal{A}(x):\#(\{L_{1}(n),\dots,L_{k}(n)\}\cap\mathcal{P})\geq c_{1}\delta\log{k}\}\geq\frac{\#\mathcal{A}(x)\exp(-C_{3}k^{5})}{(\log{x})^{k}},$
+provided $C_{3}$ is chosen sufficiently large in terms of $\theta$ and $\alpha$. This gives (6.1), and so the first claim of the theorem.
+For the second claim, we have $L_{i}=an+b_{i}$ for all $1\leq i\leq k$, with $a\ll 1$ and $b_{i}\leq\eta(\log{x})$. (We will eventually take $\eta=c_{4}(k\log{k})^{-1}$, for some fixed $c_{4}$ which implies the bound in the statement of Theorem 3.1.) In place of $S$ we consider
+(6.13)  $\displaystyle S^{\prime}$ $\displaystyle=\sum_{n\in\mathcal{A}(x)}\Bigl(\sum_{i=1}^{k}\mathbf{1}_{\mathcal{P}}(L_{i}(n))-m-k\sum_{i=1}^{k}\sum_{\begin{subarray}{c}p|L_{i}(n)\\
+p<x^{\rho},p\nmid B\end{subarray}}1-k\sum_{\begin{subarray}{c}b\leq\eta\log{x}\\
+L=an+b\notin\mathcal{L}\end{subarray}}\mathbf{1}_{\mathcal{S}(\theta/10;1)}(L(n))\Bigr)w_{n}$
+$\displaystyle=S_{1}-S_{2}-S_{3}-S_{4}.$
+The term in parentheses in (6.13) is positive only if at least $m$ of the $L_{i}(n)$ are primes, none of the $L_{i}(n)$ have a prime factor $p\nmid B$ smaller than $x^{\rho}$, and all integers not in $\{L_{1}(n),\dots,L_{k}(n)\}$ of the form $an+b$ with $b\leq\eta\log{x}$ have a prime factor less than $x^{\theta/10}$. In particular, there can be no primes in the interval $[an,an+\eta(\log{x})]$ apart from possibly $\{L_{1}(n),\dots,L_{k}(n)\}$, and so the primes counted in this way must be consecutive.
+For $S_{4}$, we notice that $\Delta_{L}\neq 0$ for all $L$ we consider since any $L$ has the same lead coefficient as the $L_{i}$ (and so can’t be a multiple of one of them). By Proposition 6.1, we have
+(6.14)  $S_{4}\ll k\frac{B^{k}}{\varphi(B)^{k}}\#\mathcal{A}(x)(\log{R})^{k-1}\mathfrak{S}_{B}(\mathcal{L})I_{k}\sum_{\begin{subarray}{c}b\leq\eta\log{x}\\
+L=an+b\notin\mathcal{L}\end{subarray}}\frac{\Delta_{L}}{\varphi(\Delta_{L})}\ll\eta k(\log{k})S_{2}.$
+We choose $\eta=c_{4}/(k\log{k})$ for some sufficiently small constant $c_{4}$ (this satisfies the requirements of Proposition 6.1). We then see that the bound (6.8) holds for $S^{\prime}$ in place of $S$ provided $x,k$ are sufficiently large. The whole argument then goes through as before. ∎    Proof of Theorem 3.2.
+We note that the result is trivial if $y\gg(\log{x})^{2}$, $y=O(1)$ or $x=O(1)$ by the pigeonhole principle, Bertrand’s postulate and the prime number theorem. Therefore, by changing the implied constant if necessary, it is sufficient to establish the result for $y\leq(\log{x})^{1/5}$ with $y$ sufficiently large.
+We take $\theta=1/3$, $\mathcal{P}=\mathbb{P}$, $\mathcal{A}=\mathbb{N}$, $\mathcal{L}=\{L_{1},\dots,L_{k}\}$, with $L_{i}(n)=n+h_{i}$, where $h_{i}$ is the $i^{th}$ prime larger than $k$. By the prime number theorem, $h_{i}\leq 2k\log{k}$ for all $i$ (provided $k$ is sufficiently large). This is an admissible set.
+By the Landau-Page theorem (see, for example, [4, Chapter 14]) there is at most one modulus $q_{0}\leq\exp(2c_{1}\sqrt{\log{x}})$ such that there exists a primitive character $\chi$ modulo $q_{0}$ for which $L(s,\chi)$ has a real zero larger than $1-c_{2}(\log{x})^{-1/2}$ (for suitable fixed constants $c_{1},c_{2}$). If this exceptional modulus $q_{0}$ exists, we take $B$ to be the largest prime factor of $q_{0}$, and otherwise we take $B=1$. For all $q\leq\exp(c_{1}\sqrt{\log{x}})$ with $q\neq q_{0}$ we then have the effective bound (see, for example, [4, Chapter 20])
+(6.15)  $\varphi(q)^{-1}\sideset{}{{}^{*}}{\sum}_{\chi}|\psi(x,\chi)|\ll x\exp(-3c_{1}\sqrt{\log{x}}),$
+where the summation is over all primitive $\chi\mod{q}$ and $\psi(x,\chi)=\sum_{n\leq x}\chi(n)\Lambda(n)$. Following a standard proof of the Bombieri-Vinogradov Theorem (see [4, Chapter 28], for example), we have
+(6.16)  $\sum_{\begin{subarray}{c}q<x^{1/2-\epsilon}\\
+(q,B)=1\end{subarray}}\sup_{(a,q)=1}\Bigl|\pi(x;q,a)-\frac{\pi(x)}{\varphi(q)}\Bigr|\ll x\exp(-c_{1}\sqrt{\log{x}})+\log{x}\sum_{\begin{subarray}{c}q<\exp(2c_{1}\sqrt{\log{x}})\\
+(q,B)=1\end{subarray}}\sideset{}{{}^{*}}{\sum}_{\chi}\frac{|\psi^{\prime}(x,\chi)|}{\varphi(q)}.$
+With this choice of parameters, we therefore have error terms for part $(ii)$ of Hypothesis 1 of size $\#\mathcal{A}(x)\exp(-c_{3}\sqrt{\log{x}})$, and so Hypothesis 1 holds for $(\mathcal{A},\mathcal{L},\mathcal{P},B,x,1/3)$ for any $k\leq(\log{x})^{1/5}$ provided $k$ is sufficiently large, since parts $(i)$ and $(iii)$ are trivial. Moreover, if $q_{0}$ exists it must be square-free apart from a possible factor of at most 4, and must satisfy $q_{0}\gg(\log{x})/(\log\log{x})^{2}$ (from the class number formula). Therefore if $q_{0}$ exists, $\log\log{x}\ll B\ll\exp(c_{1}\sqrt{\log{x}})$. Thus, whether or not $q_{0}$ exists, we have
+(6.17)  $\frac{B}{\varphi(B)}=1+O\Bigl(\frac{1}{\log\log{x}}\Bigr).$
+We have
+(6.18)  $\#\mathcal{P}_{L,\mathcal{A}}(x)=\frac{(1+o(1))x}{\log{x}}=\frac{(1+o(1))\#\mathcal{A}(x)}{\log{x}},$
+and so we may take $\delta=(1+o(1))$ in Theorem 3.1. Theorem 3.1 then gives
+(6.19)  $\#\{x\leq n\leq 2x:\pi(n+2k\log{k})-\pi(n)\gg\log{k}\}\gg\frac{x}{(\log{x})^{k}\exp(Ck)}.$
+Thus, given any $x,y$ suitably large with $y\leq(\log{x})^{1/5}$ we can take $k=\lfloor y/(2\log{y})\rfloor$, and see that the above gives the result. All constants we have used are effectively computable. ∎    Proof of Theorem 3.3.
+To get lower bounds of the correct order of magnitude, we average over admissible sets. We assume without loss of generality that $a$ is reduced modulo $q$, so $1\leq a<q$. We then adopt the same set-up as in the proof of Theorem 3.2 for our choice of $\mathcal{A},\mathcal{P},\theta,R$. If an exceptional modulus $q_{0}$ exists (as defined in the proof of Theorem 3.2), then we take $B$ to be the largest prime factor of $q_{0}$ coprime to $q$. Since $q\leq(\log{x})^{1-\epsilon}$ and $q_{0}\gg\log{x}$ (with $q_{0}$ essentially square-free) we have $\log\log{x}\ll_{\epsilon}B\ll x$ if $q_{0}$ exists. Thus $B/\varphi(B)=1+o(1)$ regardless of whether $q_{0}$ exists.
+Instead of our individual choice of $\mathcal{L}$, we will average over all admissible choices of $\mathcal{L}$ with $\#\mathcal{L}=k$ and where $\mathcal{L}=\{L_{1},\dots,L_{k}\}$ contains functions of the form $L_{i}(n)=qn+a+qb_{i}$ with $qb_{i}\leq\eta\log{x}$. We write $\mathcal{L}(\mathbf{b})$ for such a set given by $b_{1},\dots,b_{k}$. We consider
+(6.20)  $\displaystyle S^{\prime\prime}$ $\displaystyle=\sum_{\begin{subarray}{c}b_{1}<\dots<b_{k}\\
+qb_{k}\leq\eta\log{x}\\
+\mathcal{L}=\mathcal{L}(\mathbf{b})\text{ admissible}\end{subarray}}\sum_{n\in\mathcal{A}(x)}\Bigl(\sum_{i=1}^{k}\mathbf{1}_{\mathcal{P}}(L_{i}(n))-m-k\sum_{i=1}^{k}\sum_{\begin{subarray}{c}p|L_{i}(n)\\
+p<x^{\rho},p\nmid B\end{subarray}}1-k\sum_{\begin{subarray}{c}b\leq 2\eta\log{x}\\
+L=qn+b\notin\mathcal{L}\end{subarray}}\mathbf{1}_{\mathcal{S}(\rho;B)}(L(n))\Bigr)w_{n}(\mathcal{L}).$
+Here $w_{n}(\mathcal{L})$ are the weights given by Proposition 6.1 for the admissible set $\mathcal{L}=\mathcal{L}(\mathbf{b})$. For a given admissible set $\mathcal{L}$, the sum over $n$ is then essentially the same quantity as $S^{\prime}$ from (6.13), except in the final term in parentheses we are considering elements with no prime factor less than $x^{\rho}$ instead of $x^{\theta/10}$.
+We see the term in parentheses in (6.20) is positive only if at least $m$ of the $L_{i}(n)$ are primes, all the remaining $L_{i}(n)$ have no prime factors $p\nmid B$ less than $x^{\rho}$, and all other $qn+b$ with $b\leq 2\eta\log{n}$ have a prime factor $p\nmid B$ less than $x^{\rho}$. We see from this than no $n$ can make a positive contribution from two different admissible sets (since if $n$ makes a positive contribution for some admissible set, the $L_{i}(n)$ are uniquely determined as the integers in $[qn,qn+\eta\log{x}]$ with no prime factors $p\nmid B$ less than $x^{\rho}$). By (6.3), we see that if $n$ makes a positive contribution then $w_{n}\ll(\log{x})^{2k}\exp(O(k/\rho))$, with the implied bound uniform in $\mathcal{L}(\mathbf{b})$.
+As before, we choose $\rho=c_{0}k^{-3}(\log{k})^{-1}$, which makes the contribution of the third of the terms in parentheses small compared to the second one. Following the argument of the proof of Theorem 3.1, using $\mathcal{S}(\rho;B)$ in place of $\mathcal{S}(\theta/10;1)$ increases the size of the contribution of the final term by a factor $O(\rho^{-1})=O(k^{3}\log{k})$. Thus to show the final term is suitably small, we take $\eta\leq\epsilon$ to be a small multiple of $k^{-4}(\log{k})^{-2}$ instead of $1/(k\log{k})$ (which is acceptable for Proposition 6.1). With these choices, we find that for a suitable constant $c_{1}$ we have
+(6.21)  $S^{\prime\prime}\geq(\theta/3)^{k}\frac{B^{k}}{\varphi(B)^{k}}\mathfrak{S}_{B}(\mathcal{L})\#\mathcal{A}(x)(\log{x})^{k}I_{k}\sum_{\begin{subarray}{c}b_{1}<\dots<b_{k}\\
+qb_{k}\leq\eta\log{x}\\
+\mathcal{L}(\mathbf{b})\text{ admissible}\end{subarray}}\Bigl(3c_{1}\log{k}-2m\Bigr).$
+Therefore, given $m\in\mathbb{N}$ we choose $k=\lceil\exp(m/c_{1})\rceil$. With this choice we see that $S^{\prime\prime}>0$. Using the bounds $I_{k}\gg(k\log{k})^{-k}$ and $\mathfrak{S}_{B}(\mathcal{L})\gg\exp(-Ck)$ from Proposition 6.1 and $B^{k}/\varphi(B)^{k}\geq 1$ we see that for a suitable constant $C_{2}$ we have
+(6.22)  $S^{\prime\prime}\gg x(\log{x})^{k}\exp(-C_{2}k^{2})\sum_{\begin{subarray}{c}b_{1}<\dots<b_{k}\\
+qb_{k}\leq\eta\log{x}\\
+\mathcal{L}\text{ admissible}\end{subarray}}1.$
+Thus we are left to obtain a lower bound for the inner sum of (6.22). We see all the $b_{i}$ lie between 0 and $\eta(\log{x})/q$. We greedily sieve this interval by removing for each prime $p\leq k$ in turn any elements from the residue class modulo $p$ which contains the fewest elements. The resulting set has size at least
+(6.23)  $\frac{\eta\log{x}}{q}\prod_{p\leq k}\Bigl(1-\frac{1}{p}\Bigr)\gg\frac{\log{x}}{qk^{4}(\log{k})^{3}}.$
+Any choice of $k$ distinct $b_{i}$ from this set will the cause the resulting $\mathcal{L}(\mathbf{b})$ to be admissible. We now recall from the theorem that we are only considering $q\leq(\log{x})^{1-\epsilon}$ and $m\leq c_{\epsilon}\log\log{x}$. For a suitably small choice of $c_{\epsilon}$, we see that $k=\lceil\exp(m/c_{1})\rceil\leq(\log{x})^{\epsilon/10}$. Therefore from (6.23) we see the length of the interval is at least $k^{2}$ if $x$ is sufficiently large in terms of $\epsilon$. In this case, we obtain the bound
+(6.24)  $\sum_{\begin{subarray}{c}b_{1}<\dots<b_{k}\\
+qb_{k}\leq\eta\log{x}\\
+\mathcal{L}\text{ admissible}\end{subarray}}1\geq k^{-k}\Bigl(\frac{c_{3}\log{x}}{qk^{4}\log^{3}{k}}-k\Bigr)^{k}\gg\Bigl(\frac{\log{x}}{q}\Bigr)^{k}\exp(-C_{4}k^{2}),$
+for some constants $c_{3},C_{4}>0$. Thus, substituting (6.24) into (6.22) we obtain
+(6.25)  $S^{\prime\prime}\gg x(\log{x})^{2k}\exp(-C_{5}k^{2})q^{-k}.$
+We recall that every pair $(n,\mathcal{L})$ for which $n$ makes a positive contribution to $S^{\prime\prime}$ when considering $\mathcal{L}$ is counted with weight at most $kw_{n}(\mathcal{L})\ll k(\log{x})^{2k}\exp(O(k/\rho))$ (uniformly over all choices of $\mathcal{L}$). Putting this all together, we obtain the number $N$ of integers $n$ with $x\leq n\leq 2x$ such that there are $\gg\log{k}$ consecutive primes all congruent to $a\pmod{q}$ in the interval $[qn,qn+\eta\log{x}]$ satisfies
+(6.26)  $N\gg\frac{x}{q^{k}\exp(C_{6}k^{5})}.$
+We see that the initial prime in each such interval is counted by at most $\log{x}$ values of $n$. Therefore, changing the count to be over the initial prime, recalling $k=\lceil\exp(m/c_{1})\rceil$, recalling that $\eta\leq\epsilon$, and replacing $x$ with $x/3q$ gives
+(6.27)  $\#\{p_{n}\leq x:p_{n}\equiv\dots\equiv p_{n+m}\equiv a\pmod{q},p_{n+m}-p_{n}\leq\epsilon\log{x}\}\gg_{\epsilon}\frac{\pi(x)}{(2q)^{\exp(Cm)}},$
+for a suitable constant $C>0$, as required. ∎    Proof of Theorem 3.4.
+We take $\mathcal{P}=\mathbb{P}$, $\mathcal{A}=[x,x+y]$, $B=1$, $\theta=1/30-\epsilon$. Given $m$, we choose $k=\exp(Cm)$ for some suitable constant $C>0$.
+Timofeev [19] (improving earlier work of Huxley and Iwaniec [9] and Perelli, Pintz and Salerno [15]) has shown that, for $\theta=1/30-\epsilon/2$, for any $x^{7/12+\epsilon/2}\leq y\leq x$ and any fixed $C^{\prime}>0$ we have
+(6.28)  $\sum_{q<x^{\theta}}\sup_{(a,q)=1}\Bigl|\pi(x+y;q,a)-\pi(x;q,a)-\frac{\pi(x+y)-\pi(x)}{\varphi(q)}\Bigr|\ll_{C^{\prime},\epsilon}\frac{y}{(\log{x})^{C^{\prime}}}.$
+By taking $C^{\prime}$ sufficiently large in terms of $k$, we see that (6.28) implies Hypothesis 1 holds for our choice of $\theta=1/30-\epsilon$ provided $x$ is sufficiently large in terms of $m$ and $\epsilon$. Theorem 3.1 then automatically gives Theorem 3.4. ∎    Proof of Theorem 3.5.
+We take $\mathcal{A}=\mathbb{N}$, $B=\Delta_{K}$ and $\mathcal{P},\mathcal{L}$ the sets given by the statement of the theorem. To avoid confusion, we note that $\Delta_{K}$ here is the discriminant of $K/\mathbb{Q}$, and unrelated to $\Delta_{L}$ from Proposition 6.1. Murty and Murty [14] have then established the key estimate $(2)$ of Hypothesis 1 with any $\theta<\min(1/2,2/\#G)$, where $G=Gal(K/\mathbb{Q})$ (the other estimates being trivial). Finally, we have
+(6.29)  $\frac{1}{k}\frac{B}{\varphi(B)}\sum_{i=1}^{k}\frac{\varphi(a_{i})}{a_{i}}\#\mathcal{P}_{L_{i},\mathcal{A}}(x)\geq(1+o(1))\frac{\Delta_{K}\#\mathcal{C}}{\varphi(\Delta_{K})\#G}\frac{x}{\log{x}},$
+and so for $x$ sufficiently large, we may take $\delta$ to be a constant depending only on $K$. The result now follows directly from Theorem 3.1. ∎
+7. Initial Considerations
+We recall that we are given a set $\mathcal{A}$ of integers, a set $\mathcal{P}$ of primes, an admissible set $\mathcal{L}=\{L_{1},\dots,L_{k}\}$ of integer linear functions, an integer $B$ and quantities $R,\,x$. We assume that the coefficients of $L_{i}(n)=a_{i}n+b_{i}\in\mathcal{L}$ satisfy $|a_{i}|,|b_{i}|\leq x^{\alpha}$, $a_{i}\neq 0$, and $k=\#\mathcal{L}$ is sufficiently large in terms of the fixed quantites $\theta,\alpha$ and satisfies $k\leq(\log{x})^{1/5}$. $B,R$ satisfy $1\leq B\leq x^{\alpha}$, and $x^{\theta/10}\leq R\leq x^{\theta/3}$. Finally, we assume from now on that the set $\mathcal{A}$ satisfies
+(7.1)  $\sum_{q\leq x^{\theta}}\max_{a}\Bigl|\#\mathcal{A}(x;q,a)-\frac{\#\mathcal{A}(x)}{q}\Bigr|\ll\frac{\#\mathcal{A}(x)}{(\log{x})^{100k^{2}}},$
+and
+(7.2)  $\#\mathcal{A}(x;q,a)\ll\frac{\#\mathcal{A}(x)}{q}$
+for any $q<x^{\theta}$. Together these assumptions are a slight generalization of the assumptions of Proposition 6.1.
+We define the multiplicative functions $\omega=\omega_{\mathcal{L}}$ and $\varphi_{\omega}=\varphi_{\omega,\mathcal{L}}$ and the singular series $\mathfrak{S}_{D}(\mathcal{L})$ for an integer $D$ by
+(7.3)  $\displaystyle\omega(p)$ $\displaystyle=\begin{cases}\#\{1\leq n\leq p:\prod_{i=1}^{k}L_{i}(n)\equiv 0\pmod{p}\},\qquad&p\nmid B,\\
+0,&p|B,\end{cases}$
+(7.4)  $\displaystyle\varphi_{\omega}(d)$ $\displaystyle=\prod_{p|d}(p-\omega(p)),$
+(7.5)  $\displaystyle\mathfrak{S}_{D}(\mathcal{L})$ $\displaystyle=\prod_{p\nmid D}\Bigl(1-\frac{\omega(p)}{p}\Bigr)\Bigl(1-\frac{1}{p}\Bigr)^{-k}.$
+Since $\mathcal{L}$ is admissible, we have $\omega(p)<p$ for all $p$ and so $\varphi_{\omega}(n)>0$ and $\mathfrak{S}_{D}(\mathcal{L})>0$ for any integer $D$. Since $\omega(p)=k$ for all $p\nmid\prod_{i=1}^{k}a_{i}\prod_{i\neq j}(a_{i}b_{j}-b_{i}a_{j})$ we see the product $\mathfrak{S}_{D}(\mathcal{L})$ converges.
+The main innovation in [13] was a different choice of the sieve weights used in the GPY method to detect small gaps between primes. In order to adapt the argument of [13] to the more general situation considered here, we need to modify the choice of these weights further to produce a choice more amenable to obtaining uniform estimates. In particular, in [13] the ‘W-trick’ was used to eliminate the need for consideration of the singular series which would naturally arise. In our situation, however, in order to obtain suitable uniform estimates without stronger assumptions on the error terms in Hypothesis 1, we need to take these singular series into account.
+We will consider sieve weights $w_{n}=w_{n}(\mathcal{L})$, which are defined to be 0 if $\prod_{i=1}^{k}L_{i}(n)$ is a multiple of any prime $p\leq 2k^{2}$ with $p\nmid B$. We let $W=\prod_{p\leq 2k^{2},p\nmid B}p$. If $(L_{i}(n),W)=1$ for all $1\leq i\leq k$ we have
+(7.6)  $w_{n}=\Bigl(\sum_{d_{i}|L_{i}(n)\forall i}\lambda_{\mathbf{d}}\Bigr)^{2},$
+for some real variables $\lambda_{\mathbf{d}}$ depending on $\mathbf{d}=(d_{1},\dots,d_{k})$. We first restrict our $\lambda_{\mathbf{d}}$ to be supported on $\mathbf{d}$ with $d=\prod_{i=1}^{k}d_{i}$ square-free and coprime to $WB$.
+Given a prime $p\nmid WB$, let $1\leq r_{p,1}<\dots<r_{p,\omega(p)}\leq p$ be the $\omega(p)$ residue classes for which $\prod_{i=1}^{k}L_{i}(n)$ vanishes modulo $p$. For each such prime $p$, we fix a choice of indices $j_{p,1},\dots,j_{p,\omega(p)}\in\{1,\dots,k\}$ such that $j_{p,i}$ is the smallest index such that
+(7.7)  $L_{j_{p,i}}(r_{p,i})\equiv 0\pmod{p}$
+for each $i\in\{1,\dots,\omega(p)\}$. (We could choose any index satisfying the above condition; we choose the smallest index purely for concreteness.) All the functions $L_{i}$ are linear and, since $\mathcal{L}$ is admissible, none of the $L_{i}$ are a multiple of $p$. This means that for any $L\in\mathcal{L}$ there is at most one residue class for which $L$ vanishes modulo $p$. Thus the indices $j_{p,1},\dots,j_{p,\omega(p)}$ we have chosen must be distinct. We now restrict the support of $\lambda_{\mathbf{d}}$ to $(d_{j},p)=1$ for all $j\notin\{j_{p,1},\dots,j_{p,\omega(p)}\}$.
+We see these restrictions are equivalent to the restriction that the support of $\lambda_{\mathbf{d}}$ must lie the set
+(7.8)  $\mathcal{D}_{k}=\mathcal{D}_{k}(\mathcal{L})=\{\mathbf{d}\in\mathbb{N}^{k}:\mu^{2}(d)=1,(d_{j},W_{j})=1\forall j\},$
+where $W_{j}$ are square-free integers each a multiple of $WB$, and any prime $p\nmid WB$ divides exactly $k-\omega(p)$ of the $W_{j}$ (such $p|W_{j}$ if $j\notin\{j_{p,1},\dots,j_{p,\omega(p)}\}$). We recall that in our notation $\mu^{2}(d)=\mu^{2}(\prod_{i=1}^{k}d_{i})$.
+The key point of these restrictions is so that different components of different $\mathbf{d}$ occurring in our sieve weights will be relatively prime. Indeed, let $\mathbf{d}$ and $\mathbf{e}$ both occur in the sum (7.6). If $p|d_{i}$ then $p|L_{i}(n)$, and so $i$ must be the chosen index for the residue class $n$ $\pmod{p}$. But if we also have $p|e_{j}$ then similarly $j$ must be the chosen index for this residue class, and so we must have $i=j$. Hence $(d_{i},e_{j})=1$ for all $i\neq j$.
+Similar to [13], we define $\lambda_{\mathbf{d}}$ in terms of variables $y_{\mathbf{r}}$ supported on $\mathbf{r}\in\mathcal{D}_{k}$ by
+(7.9)  $\lambda_{\mathbf{d}}=\mu(d)d\sum_{\mathbf{d}|\mathbf{r}}\frac{y_{\mathbf{r}}}{\varphi_{\omega}(r)},\qquad y_{\mathbf{r}}=\frac{\mathbf{1}_{\mathcal{D}_{k}}(\mathbf{r})W^{k}B^{k}}{\varphi(WB)^{k}}\mathfrak{S}_{WB}(\mathcal{L})F\Bigl(\frac{\log{r_{1}}}{\log{R}},\dots,\frac{\log{r_{k}}}{\log{R}}\Bigr),$
+(again, we recall $d=\prod_{i=1}^{k}d_{i}$) where $x^{\theta/10}\leq R\leq x^{\theta/3}$ and $F:\mathbb{R}^{k}\rightarrow\mathbb{R}$ is a smooth function given by
+(7.10)  $F(t_{1},\dots,t_{k})=\psi\Bigl(\sum_{i=1}^{k}t_{i}\Bigr)\prod_{i=1}^{k}\frac{\psi(t_{i}/U_{k})}{1+T_{k}t_{i}},\qquad T_{k}=k\log{k},\qquad U_{k}=k^{-1/2}.$
+Here $\psi:[0,\infty)\rightarrow[0,1]$ is a fixed smooth non-increasing function supported on $[0,1]$ which is $1$ on $[0,9/10]$. In particular, we note that this choice of $F$ is non-negative, and that the support of $\psi$ implies that
+(7.11)  $\lambda_{\mathbf{d}}=0\quad\text{if $\textstyle d=\prod_{i=1}^{k}d_{i}>R$.}$
+We will find it useful to also consider the closely related functions $F_{1}$ and $F_{2}$ which will appear in our error estimates, defined by
+(7.12)  $F_{1}(t_{1},\dots,t_{k})=\prod_{i=1}^{k}\frac{\psi(t_{i}/U_{k})}{1+T_{k}t_{i}},\qquad F_{2}(t_{1},\dots,t_{k})=\sum_{1\leq j\leq k}\Bigl(\frac{\psi(t_{j}/2)}{1+T_{k}t_{j}}\prod_{\begin{subarray}{c}1\leq i\leq k\\
+i\neq j\end{subarray}}\frac{\psi(t_{i}/U_{k})}{1+T_{k}t_{i}}\Bigr).$
+Finally, by Moebius inversion, we see that (7.9) implies that for $\mathbf{r}\in\mathcal{D}_{k}$
+(7.13)  $y_{\mathbf{r}}=\mu(r)\varphi_{\omega}(r)\sum_{\mathbf{r}|\mathbf{f}}\frac{y_{\mathbf{f}}}{\varphi_{\omega}(f)}\sum_{\begin{subarray}{c}\mathbf{d}\\
+\mathbf{r}|\mathbf{d},\mathbf{d}|\mathbf{f}\end{subarray}}\mu(d)=\mu(r)\varphi_{\omega}(r)\sum_{\mathbf{r}|\mathbf{d}}\frac{\lambda_{\mathbf{d}}}{d}.$
+8. Preparatory Lemmas  Lemma 8.1.
+(i) There is a constant $C$, such that for any admissible set $\mathcal{L}$ of size $k$ we have
+$\mathfrak{S}_{B}(\mathcal{L})\geq\exp(-Ck).$
+(ii) Let all functions $L_{i}\in\mathcal{L}$ be of the form $L_{i}=an+b_{i}$, for some integers $|a|\ll 1$ and $|b_{i}|\ll\log{x}$. Let $\Delta_{L}=|a|^{k+1}\prod_{i=1}^{k}|b_{i}-b|$ and $\eta\geq(\log{x})^{-9/10}$. Then we have
+$\sum_{\begin{subarray}{c}|b|\leq\eta\log{x}\\
+L(n)=an+b\notin\mathcal{L}\end{subarray}}\frac{\Delta_{L}}{\varphi(\Delta_{L})}\ll\eta(\log{x})(\log{k}).$      Proof.
+Since $\omega(p)\leq\min(k,p-1)$ for any admissible $\mathcal{L}$ of size $k$, we have
+(8.1)  $\displaystyle\mathfrak{S}_{B}(\mathcal{L})=\prod_{p\nmid B}\Bigl(1-\frac{\omega(p)}{p}\Bigr)\Bigl(1-\frac{1}{p}\Bigr)^{-k}\geq\prod_{p\leq k,p\nmid B}\frac{1}{p}\prod_{p>k,p\nmid B}\Bigl(1-\frac{k}{p}\Bigr)\Bigl(1-\frac{1}{p}\Bigr)^{-k}.$
+Since all terms in the products on the right hand side are less than 1, we can drop the restriction $p\nmid B$ for a lower bound. This gives
+(8.2)  $\mathfrak{S}_{B}(\mathcal{L})\geq\prod_{p\leq k}\frac{1}{p}\prod_{p>k}\Bigl(1+O(k^{2}/p^{2})\Bigr)\geq\exp(-Ck).$
+We now consider the second statement. We have $L_{i}(n)=an+b_{i}$ with $|b_{i}|\ll\log{x}$, and consider $L=an+b\notin\mathcal{L}$ with $|b|\leq\eta\log{x}$. If $k\gg\log\log{x}$ then we use the bound $\Delta_{L}/\varphi(\Delta_{L})\ll\log\log{\Delta_{L}}\ll\log{k}$ to give
+(8.3)  $\sum_{\begin{subarray}{c}|b|\leq\eta\log{x}\\
+L=an+b\notin\mathcal{L}\end{subarray}}\frac{\Delta_{L}}{\varphi(\Delta_{L})}\ll\eta(\log{k})(\log{x}).$
+We now establish (8.3) in the case $k\ll\log\log{x}$. Using the identity $e/\varphi(e)=\sum_{d|e}\mu^{2}(d)/\varphi(d)$, and splitting the terms depending on the size of divisors, we have
+$\displaystyle\sum_{\begin{subarray}{c}|b|\leq\eta\log{x}\\
+L=an+b\notin\mathcal{L}\end{subarray}}\frac{\Delta_{L}}{\varphi(\Delta_{L})}$ $\displaystyle=\frac{a}{\varphi(a)}\sum_{\begin{subarray}{c}|b|\leq\eta\log{x}\\
+L=an+b\notin\mathcal{L}\end{subarray}}\sum_{\begin{subarray}{c}d|\Delta_{L}\\
+(d,a)=1\end{subarray}}\frac{\mu^{2}(d)}{\varphi(d)}$
+$\displaystyle\ll\sum_{\begin{subarray}{c}|b|\leq\eta\log{x}\\
+L=an+b\notin\mathcal{L}\end{subarray}}\Bigl(\sum_{\begin{subarray}{c}1\leq d\leq\eta\log{x}\\
+d|\Delta_{L},(d,a)=1\end{subarray}}\frac{\mu^{2}(d)}{\varphi(d)}+\sum_{\begin{subarray}{c}d>\eta\log{x}\\
+d|\Delta_{L}\end{subarray}}\frac{\mu^{2}(d)\sum_{p|d}\log{p}}{\varphi(d)\log(\eta\log{x})}\Bigr)$
+(8.4)   $\displaystyle\ll\sum_{\begin{subarray}{c}1\leq d\leq\eta\log{x}\\
+(d,a)=1\end{subarray}}\frac{\mu^{2}(d)}{\varphi(d)}\sum_{\begin{subarray}{c}|b|\leq\eta\log{x}\\
+L=an+b\notin\mathcal{L}\\
+d|\Delta_{L}\end{subarray}}1+\sum_{\begin{subarray}{c}|b|\leq\eta\log{x}\\
+L=an+b\notin\mathcal{L}\end{subarray}}\sum_{p|\Delta_{L}}\frac{\log{p}}{p\log(\eta\log{x})}\frac{\Delta_{L}}{\varphi(\Delta_{L})}.$
+We first consider the second term on the right hand side of (8.4). We have $\sum_{p|\Delta_{L}}p^{-1}\log{p}\ll\log\log{\Delta_{L}}$ and $\Delta_{L}/\varphi(\Delta_{L})\ll\log\log{\Delta_{L}}$. But we are only we only considering $k\ll\log\log{x}$ and $\eta\geq(\log{x})^{-9/10}$, and so $(\log\log{\Delta_{L}})^{2}\ll(\log\log\log{x)^{2}}=o(\log(\eta\log{x}))$. Therefore we see that the total contribution from the second term in (8.4) is $o(\eta\log{x})$.
+We now consider the first sum in (8.4). For every prime $p|d$, there are at most $k$ choices for the residue class $b\pmod{p}$ such that $p|\Delta_{L}$, and trivially there are also at most $p$ choices. Thus the inner sum can be written as $\prod_{p|d}\min(p,k)$ sums over $b$ in a fixed arithmetic progression modulo $d$. For each such sum there are $\ll\eta(\log{x})/d$ possible values of $b$. Thus we have
+$\displaystyle\sum_{\begin{subarray}{c}1\leq d\leq\eta\log{x}\\
+(d,a)=1\end{subarray}}\frac{\mu^{2}(d)}{\varphi(d)}\sum_{\begin{subarray}{c}|b|\leq\eta\log{x}\\
+L=an+b\notin\mathcal{L}\\
+d|\Delta_{L}\end{subarray}}1$ $\displaystyle\ll\sum_{d\leq\eta\log{x}}\frac{\mu^{2}(d)\prod_{p|d}\min(p,k)}{\varphi(d)}\Bigl(\frac{\eta\log{x}}{d}\Bigr)$
+$\displaystyle\ll\eta\log{x}\prod_{p\leq k}\Bigl(1+\frac{1}{p-1}\Bigr)\prod_{p>k}\Bigl(1+\frac{k}{p(p-1)}\Bigr)$
+(8.5)   $\displaystyle\ll\eta(\log{x})(\log{k}).$
+This gives the result. ∎    Lemma 8.2.
+Let
+$Y_{\mathbf{r}}=\frac{W^{k}B^{k}\mathfrak{S}_{WB}(\mathcal{L})}{\varphi(WB)^{k}}F_{2}\Bigl(\frac{\log{r_{1}}}{\log{R}},\dots,\frac{\log{r_{k}}}{\log{R}}\Bigr),$
+where $F_{2}$ is given by (7.12). Then
+(i) Let $\mathbf{r},\mathbf{s}\in\mathcal{D}_{k}$ with $s_{i}=r_{i}$ for all $i\neq j$, and $s_{j}=Ar_{j}$ for some $A\in\mathbb{N}$. Then
+$y_{\mathbf{s}}=y_{\mathbf{r}}+O\Bigl(T_{k}Y_{\mathbf{r}}\frac{\log{A}}{\log{R}}\Bigr).$
+(ii) Let $\mathbf{r},\mathbf{s}\in\mathcal{D}_{k}$ with $r=s$ and let $A$ be the product of primes dividing $r$ but not $(\mathbf{r},\mathbf{s})$. Then
+$y_{\mathbf{s}}=y_{\mathbf{r}}+O\Bigl(T_{k}(Y_{\mathbf{r}}+Y_{\mathbf{s}})\frac{\log{A}}{\log{R}}\Bigr).$      Proof.
+We recall the definitions of $\psi$, $F_{2}$, $U_{k}=k^{-1/2}$ and $T_{k}=k\log{k}$ from Section 7. Given $u,v\geq 0$ with $|u-v|\leq\epsilon$, we have
+(8.6)  $\frac{1}{1+T_{k}u}=\frac{1+O(T_{k}\epsilon)}{1+T_{k}v},\qquad\psi(u)=\psi(v)+O(\epsilon).$
+We let $u_{i}=\log{r_{i}}/\log{R}$, $v_{i}=\log{s_{i}}/\log{R}$ and $\epsilon_{i}=v_{i}-u_{i}$. For part $(i)$ we have $\epsilon_{i}=0$ for $i\neq j$ and $\epsilon_{j}=\log{A}/\log{R}$. We may assume $\epsilon_{j}\leq 1,u_{j}\leq U_{k}$ since otherwise the result is trivial. By (8.6) we have
+(8.7)  $\displaystyle\psi\Bigl(\sum_{i=1}^{k}v_{i}\Bigr)\frac{\psi(v_{j}/U_{k})}{1+T_{k}v_{j}}$ $\displaystyle=\Bigl(\psi\Bigr(\sum_{i=1}^{k}u_{i}\Bigr)+O\Bigl(\frac{\log{A}}{\log{R}}\Bigr)\Bigr)\Bigl(\psi\Bigl(\frac{u_{j}}{U_{k}}\Bigr)+O\Bigl(\frac{\log{A}}{U_{k}\log{R}}\Bigr)\Bigr)\frac{1+O\Bigl(T_{k}\frac{\log{A}}{\log{R}}\Bigr)}{1+T_{k}u_{j}}.$
+Since $1+U_{k}^{-1}\ll T_{k}$, $0\leq\psi\leq 1$ and $\psi(v_{j}/2)=1$ (since $v_{j}=u_{j}+\epsilon_{j}\leq 1+U_{k}<9/5$), expanding the terms and multiplying by $\prod_{i\neq j}\psi(u_{i}/U_{k})/(1+T_{k}u_{i})$ gives the result for $(i)$.
+We now consider part $(ii)$. We let $\mathbf{t}$ be the vector with $t_{i}=[r_{i},s_{i}]$. By applying part $(i)$ to each component in turn, and using the fact that $Y_{\mathbf{r}}$ is decreasing, we find that
+(8.8)  $y_{\mathbf{s}}=y_{\mathbf{t}}+O\Bigl(T_{k}Y_{\mathbf{s}}\sum_{i=1}^{k}\frac{\log{[r_{i},s_{i}]/s_{i}}}{\log{R}}\Bigr)=y_{\mathbf{t}}+O\Bigl(T_{k}Y_{\mathbf{s}}\frac{\log{A}}{\log{R}}\Bigr).$
+We obtain the same expression for $\mathbf{r}$ in place of $\mathbf{s}$, and hence the result follows. ∎
+We use the following lemma to estimate the various smoothed sums of multiplicative functions which we will encounter.   Lemma 8.3.
+Let $A_{1},A_{2},L>0$. Let $\gamma$ be a multiplicative function satisfying
+$0\leq\frac{\gamma(p)}{p}\leq 1-A_{1},\quad\text{and}\quad-L\leq\sum_{w\leq p\leq z}\frac{\gamma(p)\log{p}}{p}-\log{z/w}\leq A_{2}$
+for any $2\leq w\leq z$. Let $g$ be the totally multiplicative function defined on primes by $g(p)=\gamma(p)/(p-\gamma(p))$. Finally, let $G:[0,1]\rightarrow\mathbb{R}$ be smooth, and let $G_{max}=\sup_{t\in[0,1]}(|G(t)|+|G^{\prime}(t)|)$. Then
+$\sum_{d<z}\mu(d)^{2}g(d)G\Bigl(\frac{\log{d}}{\log{z}}\Bigr)=c_{\gamma}\log{z}\int_{0}^{1}G(x)dx+O_{A_{1},A_{2}}(c_{\gamma}LG_{max}),$
+where
+$c_{\gamma}=\prod_{p}\Bigl(1-\frac{\gamma(p)}{p}\Bigr)^{-1}\Bigl(1-\frac{1}{p}\Bigr).$      Proof.
+This is [6, Lemma 4], with $\kappa=1$ and slight changes to the notation. ∎    Lemma 8.4.
+Let $r\leq k\ll(\log{R})^{1/5}$. Let $W_{1},\dots,W_{r}\leq R^{O(k)}$ all be a multiple of $\prod_{p\leq 2k^{2}}p$. Let $g$ be a multiplicative function with $g(p)=p+O(k)$. Let $G:\mathbb{R}\rightarrow\mathbb{R}$ be a smooth function supported on the interval $[0,1]$ such that
+$\sup_{t\in[0,1]}(|G(t)|+|G^{\prime}(t)|)\leq\Omega_{G}\int_{0}^{\infty}G(t)dt,$
+for some quantity $\Omega_{G}$ which satisfies $r\Omega_{G}=o((\log{R})/(\log\log{R}))$. Let $\Phi:\mathbb{R}\rightarrow\mathbb{R}$ be smooth with $\Phi(t),\Phi^{\prime}(t)\ll 1$ for all $t$.
+Then for $k$ sufficiently large we have
+$\displaystyle\sum_{\begin{subarray}{c}\mathbf{e}\in\mathbb{N}^{r}\\
+(e_{i},W_{i})=1\forall i\end{subarray}}\frac{\mu^{2}(e)}{g(e)}$ $\displaystyle\Phi\Bigl(\sum_{i=1}^{k}\frac{\log{e_{i}}}{\log{R}}\Bigr)\prod_{i=1}^{k}G\Bigl(\frac{\log{e_{i}}}{\log{R}}\Bigr)=\Pi_{g}(\log{R})^{r}\idotsint\limits_{t_{1},\dots,t_{r}\geq 0}\Phi(\sum_{i=1}^{r}t_{i})\prod_{i=1}^{r}G(t_{i})dt_{i}$
+$\displaystyle+O\Bigl(r\Omega_{G}\Pi_{g}(\log{R})^{r-1}\log\log{R}\idotsint\limits_{t_{1},\dots,t_{r}\geq 0}\prod_{i=1}^{r}G(t_{i})dt_{i}\Bigr),$
+where
+$\Pi_{g}=\prod_{p}\Bigl(1+\frac{n(p)}{g(p)}\Bigr)\Bigl(1-\frac{1}{p}\Bigr)^{r},\qquad n(p)=\#\{i\in\{1,\dots,r\}:p\nmid W_{i}\}.$      Proof.
+We let $\Sigma$ denote the sum in the statement of the lemma. We estimate the $\Sigma$ by applying Lemma 8.3 $r$ times to each variable $e_{1},\dots,e_{r}$ in turn. We use induction to establish that, having applied the lemma $j$ times, we obtain the estimate
+$\displaystyle\Sigma=c_{j}(\log{R})^{j}\sum_{\begin{subarray}{c}e_{j+1},\dots,e_{r}\\
+(e_{i},W_{i})=1\forall i\end{subarray}}\frac{\mu(e_{j+1}\dots e_{r})^{2}}{g_{j}(e_{j+1}\dots e_{k})}\prod_{i=j+1}^{r}G(u_{i})\idotsint\limits_{t_{1},\dots,t_{j}\geq 0}\Phi\Bigl(\sum_{i=1}^{j}t_{i}+\sum_{i=j+1}^{r}u_{i}\Bigr)\prod_{i=1}^{j}G(t_{i})dt_{i}$
+(8.9)  $\displaystyle+c_{j}(\log{R})^{j}\Bigl(\int_{0}^{\infty}G(t)dt\Bigr)^{j}\Biggl(\sum_{\ell=1}^{j}\binom{j}{\ell}O\Bigl(\frac{\Omega_{G}\log\log{R}}{\log{R}}\Bigr)^{\ell}\Biggr)\sum_{\begin{subarray}{c}e_{j+1},\dots,e_{r}\\
+(e_{i},W_{i})=1\forall i\end{subarray}}\frac{\mu(e_{j+1}\dots e_{r})^{2}}{g_{j}(e_{j+1}\dots e_{k})}\prod_{i=j+1}^{r}G(u_{i}),$
+where
+(8.10)  $\displaystyle u_{i}$ $\displaystyle=\frac{\log{e_{i}}}{\log{R}},\qquad$ $\displaystyle n_{j}(p)$ $\displaystyle=\#\{i\in\{1,\dots,j\}:p\nmid W_{i}\},$
+$\displaystyle g_{j}(d)$ $\displaystyle=\prod_{p|d}(g(p)+n_{j}(p)),$ $\displaystyle c_{j}$ $\displaystyle=\prod_{p}\Bigl(1+\frac{n_{j}(p)}{g(p)}\Bigr)\Bigl(1-\frac{1}{p}\Bigr)^{j}.$
+We see that (8.9) clearly holds when $j=0$. We now assume that (8.9) holds for some $j<r$, and apply Lemma 8.3 to the sum over $e_{j+1}$. In the notation of Lemma 8.3, we have
+(8.11)  $\displaystyle\gamma(p)$ $\displaystyle=\begin{cases}0,\qquad&p|W_{j+1}\prod_{i=j+2}^{r}e_{i},\\
+p(1+n_{j}(p)+g(p))^{-1}=1+O(k/p),&p\nmid W_{j+1}\prod_{i=j+2}^{r}e_{i}.\end{cases}$
+Since $W_{j+1}$ is a multiple of all primes $p\leq 2k^{2}$ (by assumption of the lemma), we see that we can take $A_{1}$ and $A_{2}$ to be fixed constants (independent of $j,k,r,x$) provided $k$ is sufficiently large. With this choice of $\gamma(p)$, we see that
+(8.12)  $\displaystyle L$ $\displaystyle\ll 1+\sum_{p|W_{j+1}\prod_{i=j+2}^{r}e_{i}}\frac{\log{p}}{p}+\sum_{p>2k^{2}}\frac{k\log{p}}{p^{2}}\ll\log\log{R}.$
+Here we used the fact the first sum is over prime divisors of an integer which is $\ll R^{O(k^{2})}$, and this sum is largest when all the prime divisors are smallest, and that $k\ll(\log{R})^{1/5}\ll\log{R}$.
+We apply Lemma 8.3 to the main term with the smooth function $G_{1}$, and to the error term with the smooth function $G_{2}$ defined by
+(8.13)  $\displaystyle G_{1}(t)$ $\displaystyle=\idotsint\limits_{t_{1},\dots,t_{j}\geq 0}G(t)\Phi\Bigl(\sum_{i=1}^{j}t_{i}+t+\sum_{i=j+2}^{r}u_{i}\Bigr)\Bigl(\prod_{i=1}^{j}G(t_{i})dt_{i}\Bigr)\Bigl(\prod_{i=j+2}^{r}G(u_{i})\Bigr),$
+(8.14)  $\displaystyle G_{2}(t)$ $\displaystyle=G(t)\Bigl(\int_{t\geq 0}G(t^{\prime})dt^{\prime}\Bigr)^{j}\Bigl(\prod_{i=j+2}^{r}G(u_{i})\Bigr),$
+where we recall $u_{i}=(\log{e_{i}})/\log{R}$ for $i>j+1$. With this choice, we see that from the bounds on $\Phi,G$ given in the lemma, we have
+$\displaystyle\sup_{t\in[0,1]}(|G_{1}(t)|+|G_{1}^{\prime}(t)|+|G_{2}(t)|+|G_{2}^{\prime}(t)|)$ $\displaystyle\ll\Omega_{G}\Bigl(\int_{t\geq 0}G(t)dt\Bigr)^{j+1}\Bigl(\prod_{i=j+2}^{r}G(u_{i})\Bigr)$
+(8.15)   $\displaystyle=\Omega_{G}\int_{t\geq 0}G_{2}(t)dt.$
+Thus Lemma 8.3 gives
+$\displaystyle\sum_{\begin{subarray}{c}e_{j+1}\\
+(e_{j+1},W_{j+1}\prod_{i=j+2}^{r}e_{i})=1\end{subarray}}\frac{\mu^{2}(e_{j+1})}{g_{j}(e_{j+1})}G_{1}\Bigl(\frac{\log{e_{j+1}}}{\log{R}}\Bigr)=\log{R}\prod_{p}\Bigl(1-\frac{\gamma(p)}{p}\Bigr)^{-1}\Bigl(1-\frac{1}{p}\Bigr)\int_{0}^{\infty}G_{1}(t)dt$
+(8.16)  $\displaystyle+O\Bigl(\Omega_{G}\log\log{R}\prod_{p}\Bigl(1-\frac{\gamma(p)}{p}\Bigr)^{-1}\Bigl(1-\frac{1}{p}\Bigr)\int_{0}^{\infty}G_{2}(t)dt\Bigr),$
+and we obtain the same expression when summing with $G_{2}$ instead of $G_{1}$, except $\int_{0}^{\infty}G_{1}(t)dt$ is replaced by $\int_{0}^{\infty}G_{2}(t)dt$ in the main term. The implied constant in the error term is independent of $j$. We note that
+$\displaystyle c_{j}\prod_{p}\Bigl(1-\frac{\gamma(p)}{p}\Bigr)^{-1}\Bigl(1-\frac{1}{p}\Bigr)$ $\displaystyle=\prod_{p|W_{j+1}}\Bigl(1+\frac{n_{j}(p)}{g(p)}\Bigr)\Bigl(1-\frac{1}{p}\Bigr)^{j+1}\prod_{p\nmid W_{j+1}}\Bigl(1+\frac{n_{j}(p)+1}{g(p)}\Bigr)\Bigl(1-\frac{1}{p}\Bigr)^{j+1}$
+$\displaystyle\times\prod_{\begin{subarray}{c}p|e_{j+2}\dots e_{r}\\
+p\nmid W_{j+1}\end{subarray}}\Bigl(\frac{n_{j}(p)+g(p)}{n_{j}(p)+g(p)+1}\Bigr)$
+(8.17)   $\displaystyle=\frac{c_{j+1}g_{j}(e_{j+2}\dots e_{r})}{g_{j+1}(e_{j+2}\dots e_{r})}.$
+Therefore substituting (8.16) and (8.17) into (8.9) gives the result for $j+1$. We conclude that (8.9) holds for all $j\leq r$.
+Finally, let $\varepsilon=(\Omega_{G}\log\log{R})/\log{R}$. By assumption of the lemma, we have $\varepsilon=o(1/r)$. We see the sum over $\ell$ in (8.9) is $(1+O(\varepsilon))^{j}-1=O(j\varepsilon)$ where, by our bound on $\varepsilon$, the implied constant is independent of $j\leq r$. Substituting this into (8.9) with $j=r$ gives the result. ∎    Lemma 8.5.
+Let $k\leq(\log{x})^{1/5}$ be sufficiently large in terms of $\theta$. Then we have
+$\displaystyle(i)\qquad|\lambda_{\mathbf{d}}|\ll k^{-k}(\log{R})^{k},$
+$\displaystyle(ii)\qquad w_{n}\ll k^{-2k}(\log{x})^{2k}\prod_{i=1}^{k}\prod_{p|L_{i}(n),p\nmid B}4,$
+$\displaystyle(iii)\qquad w_{n}\ll R^{2+o(1)}.$      Proof.
+Substituting in our choice of $y_{\mathbf{r}}$, we have for $\mathbf{d}\in\mathcal{D}_{k}$
+(8.18)  $|\lambda_{\mathbf{d}}|=d\sum_{\mathbf{d}|\mathbf{r}}\frac{y_{\mathbf{r}}}{\varphi_{\omega}(r)}=\frac{dW^{k}B^{k}\mathfrak{S}_{WB}(\mathcal{L})}{\varphi_{\omega}(d)\varphi(WB)^{k}}\sum_{\mathbf{d}|\mathbf{r}\in\mathcal{D}_{k}}\frac{1}{\varphi_{\omega}(r/d)}F\Bigl(\frac{\log{r_{1}}}{\log{R}},\dots,\frac{\log{r_{k}}}{\log{R}}\Bigr).$
+We obtain an upper bound for (8.18) by replacing the $\log{r_{i}}/\log{R}$ in the argument of $F$ with $\sigma_{i}=(\log{r_{i}/d_{i}})/\log{R}$, since $F$ is decreasing in each argument.
+We now estimate the sum using Lemma 8.4. We see from (7.10) that $F$ is of the form $\Phi(\sum_{i=1}^{k}t_{i})\prod_{i=1}^{k}G(t_{i})$, and we have a bound on $G,\Phi$ which corresponds to $\Omega_{G}=O(kT_{k})$ (where $T_{k}=k\log{k}$ is the constant given by (7.10)). Since $k\leq(\log{x})^{1/5}$, we see that $k^{2}T_{k}=o(\log\log{R}/\log{R})$. Finally, we note that the condition $\mathbf{r}\in\mathcal{D}_{k}$ forces $(r_{j},dW_{j})=1$ for integers $W_{1},\dots,W_{j}\leq x^{O(k)}$ which are all a multiple of $WB$. Thus we can apply Lemma 8.4, which gives
+(8.19)  $\displaystyle\sum_{\mathbf{d}|\mathbf{r}\in\mathcal{D}_{k}}\frac{F(\sigma_{1},\dots,\sigma_{k})}{\varphi_{\omega}(r/d)}\leq\frac{\varphi(WB)^{k}}{W^{k}B^{k}}\prod_{p\nmid WB}\Bigl(1+\frac{\omega(p)}{p-\omega(p)}\Bigr)\Bigl(1-\frac{1}{p}\Bigr)^{k}\idotsint\limits_{t_{1},\dots,t_{k}\geq 0}H(t_{1},\dots,t_{k})dt_{1}\dots dt_{k},$
+where
+(8.20)  $\displaystyle H(t_{1},\dots,t_{k})$ $\displaystyle=F(t_{1},\dots,t_{k})+O\Bigl(\frac{k^{2}T_{k}\log\log{R}}{\log{R}}F_{1}(t_{1},\dots,t_{k})\Bigr).$
+Substituting (8.19) into (8.18), noting that the singular series cancel and that $H\leq(1+o(1))F_{1}$, we have
+$\displaystyle|\lambda_{\mathbf{d}}|$ $\displaystyle\leq(1+o(1))(\log{R})^{k}\idotsint\limits_{t_{1},\dots,t_{k}\geq 0}F_{1}(t_{1},\dots,t_{k})dt_{1}\dots dt_{k}$
+(8.21)   $\displaystyle\ll(\log{R})^{k}\Bigl(\int_{0}^{U_{k}}\frac{dt}{1+T_{k}t}\Bigr)^{k}\ll\Bigl(\frac{\log{R}}{k}\Bigr)^{k}.$
+This gives the first claim. The second claim now follows from this bound and the definition (7.6) of $w_{n}$, recalling that $\lambda_{\mathbf{d}}=0$ unless $d_{1},\dots,d_{k}$ are all squarefree and coprime to $B$. Finally, for the third claim, the fact that $\lambda_{\mathbf{d}}$ is supported on $d=d_{1}\cdots d_{k}<R$ gives
+(8.22)  $\displaystyle w_{n}$ $\displaystyle\ll\frac{(\log{R})^{2k}}{k^{2k}}\Bigl(\sum_{d_{1}\cdots d_{k}<R}1\Bigr)^{2}\ll R^{2+o(1)}\Bigl(\sum_{d_{1}\cdots d_{k}<R}\frac{1}{d_{1}\dots d_{k}}\Bigr)^{2}\ll R^{2+o(1)}.\qed$
+We will eventually be interested in the quantities $I_{k}$, $J_{k}$ considered in the following lemma.   Lemma 8.6.
+Given a square-integrable function $G:\mathbb{R}^{k}\rightarrow\mathbb{R}$, let
+$I_{k}(G)=\int_{0}^{\infty}\dotsi\int_{0}^{\infty}G^{2}dt_{1}\dots dt_{k},\qquad J_{k}(G)=\int_{0}^{\infty}\dots\int_{0}^{\infty}\Bigl(\int_{0}^{\infty}G\,dt_{k}\Bigr)^{2}dt_{1}\dots dt_{k-1}.$
+Let $F$, $F_{1}$, $F_{2}$ be as given by (7.10) and (7.12). Then
+$\displaystyle\frac{1}{(2k\log{k})^{k}}\ll I_{k}(F)\leq\frac{1}{(k\log{k})^{k}},\qquad$ $\displaystyle\frac{\log{k}}{k}\ll\frac{J_{k}(F)}{I_{k}(F)}\ll\frac{\log{k}}{k},$
+$\displaystyle I_{k}(F)\leq I_{k}(F_{1})\leq I_{k}(F_{2})/k^{2}\ll I_{k}(F),\qquad$ $\displaystyle J_{k}(F)\leq J_{k}(F_{1})\leq J_{k}(F_{2})/k^{2}\ll J_{k}(F).$      Proof.
+A minor adaption of the argument of [13, Section 7] to account for the slightly different definition of $F$ shows
+$\displaystyle J_{k}(F)$ $\displaystyle\geq\idotsint\limits_{\sum_{i=1}^{k-1}t_{i}<9/10-U_{k}}\Bigl(\int_{0}^{\infty}F_{1}dt_{k}\Bigr)^{2}dt_{1}\dots dt_{k-1}$
+(8.23)   $\displaystyle\gg\idotsint\limits_{t_{1},\dots,t_{k-1}\geq 0}\Bigl(\int_{0}^{\infty}F_{1}dt_{k}\Bigr)^{2}dt_{1}\dots dt_{k-1}=J_{k}(F_{1}).$
+Applying the same concentration of measure argument to $I_{k}(F)$ yields
+(8.24)  $\displaystyle I_{k}(F)$ $\displaystyle\geq\idotsint\limits_{\sum_{i=1}^{k}t_{i}<9/10}F_{1}^{2}dt_{1}\dots dt_{k}\gg\idotsint\limits_{t_{1},\dots,t_{k}\geq 0}F_{1}^{2}dt_{1}\dots dt_{k}=I_{k}(F_{1}).$
+We also have the trivial bounds $I_{k}(F)\leq I_{k}(F_{1})\leq k^{-2}I_{k}(F_{2})$ and $J_{k}(F)\leq J_{k}(F_{1})\leq k^{-2}J_{k}(F_{2})$. For our choice of $\psi$, $T_{k}$, $U_{k}$ from (7.10), we see that
+(8.25)  $\displaystyle\int_{0}^{\infty}\frac{\psi(t/U_{k})dt}{1+T_{k}t}$ $\displaystyle=\int_{0}^{9U_{k}/10}\frac{dt}{1+T_{k}t}+O\Bigl(\int_{9U_{k}/10}^{U_{k}}\frac{dt}{1+T_{k}t}\Bigr)=\frac{1}{2k}+O\Bigl(\frac{1}{k\log{k}}\Bigr),$
+(8.26)  $\displaystyle\int_{0}^{\infty}\frac{\psi(t/U_{k})^{2}dt}{(1+T_{k}t)^{2}}$ $\displaystyle=\int_{0}^{9U_{k}/10}\frac{dt}{(1+T_{k}t)^{2}}+O\Bigl(\int_{9U_{k}/10}^{U_{k}}\frac{dt}{(1+T_{k}t)^{2}}\Bigr)=\frac{1+O(k^{-1/2})}{k\log{k}},$
+(8.27)  $\displaystyle\int_{0}^{\infty}\frac{\psi(t/2)^{2}dt}{(1+T_{k}t)^{2}}$ $\displaystyle=\int_{0}^{9/5}\frac{dt}{(1+T_{k}t)^{2}}+O\Bigl(\int_{9/5}^{2}\frac{dt}{(1+T_{k}t)^{2}}\Bigr)=\frac{1+O(k^{-1})}{k\log{k}}.$
+From these bounds it follows immediately that $k^{-2}J_{k}(F_{2})\ll J_{k}(F_{1})$ and $k^{-2}I_{k}(F_{2})\ll I_{k}(F_{1})$ and
+(8.28)  $\frac{J_{k}(F_{1})}{I_{k}(F_{1})}=\frac{\log{k}}{4k}\Bigl(1+O\Bigl(\frac{1}{\log{k}}\Bigr)\Bigr).$
+Combining these statements gives the bounds of the Lemma. ∎
+9. Proof of Propositions
+We see that Lemmas 8.1, 8.5 and 8.6 verify the claims at the end of Proposition 6.1 for $w_{n}$ given by (7.6). We are therefore left to establish the four main claims of Proposition 6.1, which we now do in turn. To obtain results with the desired uniformity in $k$, we need to perform calculations in a slightly different manner to the corresponding ones in [13].   Proposition 9.1.
+Let $w_{n}$ be as described in Section 7. Then we have
+$\sum_{n\in\mathcal{A}(x)}w_{n}=\Bigl(1+O\Bigl(\frac{1}{(\log{x})^{1/10}}\Bigr)\Bigr)\frac{B^{k}}{\varphi(B)^{k}}\mathfrak{S}_{B}(\mathcal{L})\#\mathcal{A}(x)(\log{R})^{k}I_{k}(F).$
+The implied constant depends only on $\theta,\alpha$ and the implied constants from (7.1) and (7.2).    Proof.
+We recall $W=\prod_{p\leq 2k^{2},p\nmid B}p<\exp((\log{x})^{2/5})$, and consider the summation over $n$ in the residue class $v_{0}\pmod{W}$. If $(\prod_{i=1}^{k}L_{i}(v_{0}),W)\neq 1$ then we have $w_{n}=0$, and so we restrict our attention to $v_{0}$ with $(\prod_{i=1}^{k}L_{i}(v_{0}),W)=1$. We substitute the definition (7.6) of $w_{n}$, expand the square and swap order of summation. This gives
+(9.1)  $\displaystyle\sum_{\begin{subarray}{c}n\in\mathcal{A}(x)\\
+n\equiv v_{0}\pmod{W}\end{subarray}}w_{n}=\sum_{\mathbf{d},\mathbf{e}\in\mathcal{D}_{k}}\lambda_{\mathbf{d}}\lambda_{\mathbf{e}}\sum_{\begin{subarray}{c}n\in\mathcal{A}(x)\\
+n\equiv v_{0}\pmod{W}\\
+[d_{i},e_{i}]|L_{i}(n)\forall i\end{subarray}}1.$
+By our choice of support of the $\lambda_{\mathbf{d}}$, there is no contribution unless $(d_{i}e_{i},d_{j}e_{j})=1$ for all $i\neq j$. In this case, given $\mathbf{d},\mathbf{e}\in\mathcal{D}_{k}$ (so in particular $(d_{j}e_{j},a_{j}W)=1$ for $1\leq j\leq k$), we can combine the congruence conditions by the Chinese remainder theorem, and see that the inner sum is $\mathcal{A}(x;q,a)$ for some $a$ and for $q=W[\mathbf{d},\mathbf{e}]$. We let $E_{q}^{(1)}=\max_{a}|\#\mathcal{A}(x;q,a)-\#\mathcal{A}(x)/q|$, and substitute $\#\mathcal{A}(x;q,a)=\#\mathcal{A}(x)/q+O(E^{(1)}_{q})$ into (9.1).
+We first show the contribution from the errors $E_{q}^{(1)}$ are small. There are $O(\tau_{3k}(q))$ ways of writing $q=W[\mathbf{d},\mathbf{e}]$ and all such $q$ are square-free, coprime to $B$ and less than $R^{2}W<x^{\theta}$ (since $\lambda_{\mathbf{d}}$ is supported on $d<R\leq x^{\theta/3}$). Since $|\lambda_{\mathbf{d}}|\ll(\log{x})^{k}$ by Lemma 8.5, these contribute
+$\displaystyle\sum_{\mathbf{d},\mathbf{e}\in\mathcal{D}_{k}}|\lambda_{\mathbf{d}}\lambda_{\mathbf{e}}|E^{(1)}_{q}$ $\displaystyle\ll(\log{x})^{2k}\sum_{q<R^{2}W,(q,B)=1}\mu^{2}(q)\tau_{3k}(q)E^{(1)}_{q}$
+(9.2)   $\displaystyle\ll(\log{x})^{2k}\Bigl(\sum_{q<R^{2}W,(q,B)=1}\mu^{2}(q)\tau_{3k}(q)^{2}E_{q}^{(1)}\Bigr)^{1/2}\Bigl(\sum_{q<R^{2}W,(q,B)=1}\mu^{2}(q)E_{q}^{(1)}\Bigr)^{1/2}.$
+We apply Hypothesis 1 to estimate these terms. Using $E_{q}^{(1)}\ll\#\mathcal{A}(x)/q$ for the first sum, and the average of $E_{q}^{(1)}$ for the second sum, we see the contribution is
+(9.3)  $\displaystyle\ll(\log{x})^{2k}\Bigl(\#\mathcal{A}(x)\sum_{q<R}\frac{\tau_{9k^{2}}(q)}{q}\Bigr)^{1/2}\Bigl(\frac{\#\mathcal{A}(x)}{(\log{x})^{100k^{2}}}\Bigr)^{1/2}$ $\displaystyle\ll\frac{\#\mathcal{A}(x)}{W(\log{x})^{2k^{2}}}.$
+By Lemma 8.1 and Lemma 8.6, we see that this is $o(\#\mathcal{A}(x)\mathfrak{S}_{B}(\mathcal{L})I_{k}(F)/W)$, and so will be negligible compared with our main term.
+We now consider the main term. We substitute our expression (7.9) for $\lambda_{\mathbf{d}}$ in terms of $y_{\mathbf{r}}$ to give
+(9.4)  $\frac{\#\mathcal{A}(x)}{W}\sideset{}{{}^{\prime}}{\sum}_{\mathbf{d},\mathbf{e}\in\mathcal{D}_{k}}\frac{\lambda_{\mathbf{d}}\lambda_{\mathbf{e}}}{[\mathbf{d},\mathbf{e}]}=\frac{\#\mathcal{A}(x)}{W}\sum_{\mathbf{r},\mathbf{s}\in\mathcal{D}_{k}}\frac{y_{\mathbf{r}}y_{\mathbf{s}}}{\varphi_{\omega}(r)\varphi_{\omega}(s)}\sideset{}{{}^{\prime}}{\sum}_{\mathbf{d}|\mathbf{r},\mathbf{e}|\mathbf{s}}\frac{\mu(d)\mu(e)de}{[\mathbf{d},\mathbf{e}]},$
+where $\sum^{\prime}$ indicates the restriction that $(d_{i}e_{i},d_{j}e_{j})=1$ for all $i\neq j$. By multiplicativity, we can write the inner sum as $\prod_{p|rs}S_{p}(\mathbf{r},\mathbf{s})$, where, for $\mathbf{r},\mathbf{s}$ such that $p|rs$ and $y_{\mathbf{r}}y_{\mathbf{s}}\neq 0$, we have
+(9.5)  $S_{p}(\mathbf{r},\mathbf{s})=\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\mathbf{d}|\mathbf{r},\mathbf{e}|\mathbf{s}\\
+d_{i},e_{i}|p\forall i\end{subarray}}\frac{\mu(d)\mu(e)de}{[\mathbf{d},\mathbf{e}]}=\begin{cases}p-1,\qquad&p|(\mathbf{r},\mathbf{s}),\\
+-1,&p|r,p|s,p\nmid(\mathbf{r},\mathbf{s}),\\
+0,&(p|r\text{ and }p\nmid s)\text{ or }(p|s\text{ and }p\nmid r).\end{cases}$
+(We remind the reader that in our notation, $r=\prod_{i=1}^{k}r_{i}$ and that $(\mathbf{r},\mathbf{s})=\prod_{i=1}^{k}(r_{i},s_{i})$, and similarly for $e,d,s$.)
+Since $\prod_{p|rs}S_{p}(\mathbf{r},\mathbf{s})=0$ if there is a prime $p$ which divides one of $r,s$ but not the other, we can restrict to $r=s$. We let $A=A(\mathbf{r},\mathbf{s})=r/(\mathbf{r},\mathbf{s})$ be the product of primes dividing $r$ but not $(\mathbf{r},\mathbf{s})$, so that $\prod_{p|rs}S_{p}(\mathbf{r},\mathbf{s})=\mu(A)\varphi(r)/\varphi(A)$. Given a choice of $\mathbf{r}\in\mathcal{D}_{k}$ and $A|r$, for each prime $p|A$ there are $\omega(p)-1$ possible choices of which components of $\mathbf{s}$ can be a multiple of $p$ (since there are $\omega(p)$ indices $j$ for which $p\nmid W_{j}$, but for one of these we have $p|r_{j}$), and so $\prod_{p|A}(\omega(p)-1)$ choices of $\mathbf{s}$. By Lemma 8.2, for each such choice we have
+(9.6)  $y_{\mathbf{s}}=y_{\mathbf{r}}+O\Bigl(T_{k}(Y_{\mathbf{r}}+Y_{\mathbf{s}})\frac{\log{A}}{\log{R}}\Bigr).$
+Thus our main term becomes
+(9.7)  $\frac{\#\mathcal{A}(x)}{W}\sum_{\mathbf{r}\in\mathcal{D}_{k}}\frac{y_{\mathbf{r}}\varphi(r)}{\varphi_{\omega}(r)^{2}}\sum_{A|r}\Bigl(\prod_{p|A}\frac{-(\omega(p)-1)}{p-1}\Bigr)\Bigl(y_{\mathbf{r}}+O\Bigl(T_{k}(Y_{\mathbf{r}}+Y_{\mathbf{s}})\frac{\log{A}}{\log{R}}\Bigr)\Bigr).$
+Since $y_{\mathbf{r}}\leq Y_{\mathbf{r}}/k$ and $Y_{\mathbf{r}}Y_{\mathbf{s}}\ll Y_{\mathbf{r}}^{2}+Y_{\mathbf{s}}^{2}$, the contribution of the error here is
+$\displaystyle\ll\frac{T_{k}}{k}\frac{\#\mathcal{A}(x)}{W}\sum_{\begin{subarray}{c}\mathbf{r}\in\mathcal{D}_{k}\end{subarray}}\frac{\varphi(r)Y_{\mathbf{r}}^{2}}{\varphi_{\omega}(r)^{2}}\sum_{A|r}\frac{\omega(A)}{\varphi(A)}\sum_{p|A}\frac{\log{p}}{\log{R}}$
+(9.8)   $\displaystyle\ll\frac{T_{k}}{k}\frac{\#\mathcal{A}(x)}{W\log{R}}\sum_{p>2k^{2}}\log{p}\sum_{\begin{subarray}{c}(A,WB)=1\\
+p|A\end{subarray}}\frac{\omega(A)}{\varphi(A)}\sum_{\begin{subarray}{c}\mathbf{r}\in\mathcal{D}_{k}\\
+A|r\end{subarray}}\frac{\varphi(r)Y_{\mathbf{r}}^{2}}{\varphi_{\omega}(r)^{2}}.$
+We let $\mathbf{r}^{\prime}$ be the vector formed by removing from $\mathbf{r}$ any factors of $A$, so $r_{i}^{\prime}=r_{i}/(r_{i},A)$. Since $Y_{\mathbf{r}}$ is decreasing, we have $Y_{\mathbf{r}^{\prime}}\geq Y_{\mathbf{r}}$. Given $\mathbf{r}^{\prime}$, there are $O(\omega(A))$ possible choices of $\mathbf{r}$. Thus, swapping the summation to $\mathbf{r}^{\prime}$, and letting $A=pA^{\prime}$, we obtain the bound
+(9.9)   $\displaystyle\ll\frac{T_{k}}{k}\frac{\#\mathcal{A}(x)}{W\log{R}}\Bigl(\sum_{p>2k^{2}}\frac{\omega(p)^{2}\log{p}}{\varphi_{\omega}(p)^{2}}\Bigr)\Bigl(\sum_{(A^{\prime},WB)=1}\frac{\omega(A^{\prime})^{2}}{\varphi_{\omega}(A^{\prime})^{2}}\Bigr)\Bigl(\sum_{\begin{subarray}{c}\mathbf{r}^{\prime}\in\mathcal{D}_{k}\end{subarray}}\frac{\varphi(r^{\prime})Y_{\mathbf{r}^{\prime}}^{2}}{\varphi_{\omega}(r^{\prime})^{2}}\Bigr).$
+The first two terms in parentheses can both be seen to be $O(1)$, since all prime factors are greater than $2k^{2}$. We estimate the final term by Lemma 8.4 (taking $\Omega_{G}=O(T_{k}^{2})$). This gives a bound for (9.9) of size
+(9.10)   $\displaystyle\ll\frac{T_{k}W^{k-1}B^{k}(\log{R})^{k-1}\mathfrak{S}_{WB}(\mathcal{L})^{2}\#\mathcal{A}(x)}{k\varphi(WB)^{k}}\prod_{p\nmid WB}\Bigl(1+\frac{\omega(p)(p-1)}{(p-\omega(p))^{2}}\Bigr)\Bigl(1-\frac{1}{p}\Bigr)^{k}I_{k}(F_{2}).$
+We note that
+(9.11)  $\prod_{p\nmid WB}\Bigl(1+\frac{\omega(p)(p-1)}{(p-\omega(p))^{2}}\Bigr)\Bigl(1-\frac{1}{p}\Bigr)^{k}=\prod_{p\nmid WB}\Bigl(1+\frac{\omega(p)}{p-\omega(p)}\Bigr)\Bigl(1+O\Bigl(\frac{k^{2}}{p^{2}}\Bigr)\Bigr)\Bigl(1-\frac{1}{p}\Bigr)^{k}\ll\mathfrak{S}_{WB}(\mathcal{L})^{-1},$
+since the product is only over primes $p>2k^{2}$. Using $I_{k}(F_{2})\ll k^{2}I_{k}(F)$ from Lemma 8.6, we see that (9.10) is
+(9.12)  $\ll\frac{kT_{k}W^{k-1}B^{k}\mathfrak{S}_{WB}(\mathcal{L})\#\mathcal{A}(x)(\log{R})^{k-1}}{\varphi(WB)^{k}}I_{k}(F).$
+This is negligible, and can be absorbed into the error term in the statement of the Lemma. We now consider the main term. We have
+(9.13)  $\frac{\#\mathcal{A}(x)}{W}\sum_{\mathbf{r}\in\mathcal{D}_{k}}\frac{y_{\mathbf{r}}^{2}\varphi(r)}{\varphi_{\omega}(r)^{2}}\sum_{A|r}\prod_{p|A}\frac{-(\omega(p)-1)}{p-1}=\frac{\#\mathcal{A}(x)}{W}\sum_{\mathbf{r}\in\mathcal{D}_{k}}\frac{y_{\mathbf{r}}^{2}}{\varphi_{\omega}(r)}.$
+We estimate the inner sum here by applying Lemma 8.4 (again with $\Omega_{G}=T_{k}^{2}$). This gives
+$\displaystyle\sum_{\mathbf{r}\in\mathcal{D}_{k}}\frac{y_{\mathbf{r}}^{2}}{\varphi_{\omega}(r)}$ $\displaystyle=\frac{W^{k}B^{k}\mathfrak{S}_{WB}(\mathcal{L})^{2}}{\varphi(WB)^{k}}(\log{R})^{k}\prod_{p\nmid WB}\Bigl(1+\frac{\omega(p)}{p-\omega(p)}\Bigr)\Bigl(1-\frac{1}{p}\Bigr)^{k}I_{k}(F)$
+$\displaystyle+O\Biggl(\frac{W^{k}B^{k}\mathfrak{S}_{WB}(\mathcal{L})^{2}}{\varphi(WB)^{k}}(\log{R})^{k}\prod_{p\nmid WB}\Bigl(1+\frac{\omega(p)}{p-\omega(p)}\Bigr)\Bigl(1-\frac{1}{p}\Bigr)^{k}\frac{kT_{k}^{2}\log\log{R}}{\log{R}}I_{k}(F_{1})\Biggr)$
+(9.14)   $\displaystyle=\frac{W^{k}B^{k}\mathfrak{S}_{WB}(\mathcal{L})}{\varphi(WB)^{k}}(\log{R})^{k}\Bigl(1+O\Bigl(\frac{kT_{k}^{2}\log\log{R}}{\log{R}}\Bigr)\Bigr)I_{k}(F).$
+In the last line we have used the fact $I_{k}(F_{1})\ll I_{k}(F)$ given by Lemma 8.6. Putting this all together (and recalling $k\leq(\log{x})^{1/5}$ and $T_{k}=k\log{k}$), we have shown that
+(9.15)  $\sum_{\begin{subarray}{c}n\in\mathcal{A}(x)\\
+n\equiv v_{0}\pmod{W}\end{subarray}}w_{n}=\Bigl(1+O\Bigl(\frac{1}{(\log{x})^{1/10}}\Bigr)\Bigr)\frac{W^{k-1}B^{k}\mathfrak{S}_{WB}(\mathcal{L})\#\mathcal{A}(x)}{\varphi(WB)^{k}}(\log{R})^{k}I_{k}(F).$
+Summing this over the $\varphi_{\omega}(W)$ residue classes $v_{0}\pmod{W}$ such that $(\prod_{i=1}^{k}L(v_{0}),W)=1$ then gives the result. ∎    Proposition 9.2.
+Let $w_{n}$ be as described in Section 7. Let $L(n)=a_{m}n+b_{m}\in\mathcal{L}$ satisfy $L(n)>R$ for $n\in[x,2x]$ and
+(9.16)  $\sum_{\begin{subarray}{c}q\leq x^{\theta}\\
+(q,B)=1\end{subarray}}\max_{(L(a),q)=1}\Bigl|\#\mathcal{P}_{L,\mathcal{A}}(x;q,a)-\frac{\#\mathcal{P}_{L,\mathcal{A}}(x)}{\varphi_{L}(q)}\Bigr|\ll\frac{\#\mathcal{P}_{L,\mathcal{A}}(x)}{(\log{x})^{100k^{2}}}.$
+Then we have
+$\displaystyle\sum_{n\in\mathcal{A}(x)}\mathbf{1}_{\mathcal{P}}(L(n))w_{n}=\Bigl(1+O\Bigl(\frac{1}{(\log{x})^{1/10}}\Bigr)\Bigr)\frac{B^{k-1}}{\varphi(B)^{k-1}}\mathfrak{S}_{B}(\mathcal{L})\#\mathcal{P}_{L,\mathcal{A}}(x)(\log{R})^{k+1}J_{k}(F)\prod_{\begin{subarray}{c}p|a_{m}\\
+p\nmid B\end{subarray}}\frac{p-1}{p}$
+$\displaystyle+O\Bigl(\frac{B^{k}}{\varphi(B)^{k}}\mathfrak{S}_{B}(\mathcal{L})\#\mathcal{A}(x)(\log{R})^{k-1}I_{k}(F)\Bigr).$
+The implied constants depend only on $\theta,\alpha$ and the implied constants from (7.1), (7.2) and (9.16).    Proof.
+Again we split the sum into residue classes $n\equiv v_{0}\pmod{W}$. If $(\prod_{i=1}^{k}L_{i}(v_{0}),W)\neq 1$ then we have $w_{n}=0$, and so we restrict our attention to $v_{0}$ with $(\prod_{i=1}^{k}L_{i}(v_{0}),W)=1$. We substitute the definition (7.6) of $w_{n}$, expand the square and swap order of summation. This gives
+(9.17)  $\sum_{\begin{subarray}{c}n\in\mathcal{A}(x)\\
+n\equiv v_{0}\pmod{W}\end{subarray}}\mathbf{1}_{\mathcal{P}}(L(n))w_{n}=\sum_{\mathbf{d},\mathbf{e}\in\mathcal{D}_{k}}\lambda_{\mathbf{d}}\lambda_{\mathbf{e}}\sum_{\begin{subarray}{c}n\in\mathcal{A}(x)\\
+n\equiv v_{0}\pmod{W}\\
+[d_{i},e_{i}]|L_{i}(n)\forall i\end{subarray}}\mathbf{1}_{\mathcal{P}}(L(n)).$
+We first show that there is no contribution to our sum from $\lambda_{\mathbf{d}}$ for which $(d_{j},a_{j}b_{m}-a_{m}b_{j})\neq 1$ for some $j\neq m$. If $p|d_{j}$ then the inner sum requires that $p|a_{j}n+b_{j}$. However, if we also have $p|a_{j}b_{m}-b_{j}a_{m}$ then this means $p|a_{m}n+b_{m}$ (since $(a_{j},b_{j})=1$ by admissibility of $\mathcal{L}$). Since there is no contribution to our sum unless $L(n)=L_{m}(n)=a_{m}n+b_{m}$ is a prime and since $d_{j}<R<L(n)$ by the support of $\lambda_{\mathbf{d}}$ and assumption of the Lemma, we see that there is no contribution from $\lambda_{\mathbf{d}}$ with $(d_{j},a_{j}b_{m}-a_{m}b_{j})\neq 1$.
+Thus we may restrict the support of $\lambda_{\mathbf{d}}$ to $\mathcal{D}_{k}^{\prime}$, defined by
+(9.18)  $\displaystyle\mathcal{D}_{k}^{\prime}$ $\displaystyle=\{\mathbf{d}\in\mathbb{R}^{k}:\mu^{2}(d)=1,(d_{j},W_{j}^{\prime})=1\forall j\},\qquad W_{j}^{\prime}=\prod_{p|W_{j}(a_{j}b_{m}-a_{m}b_{j})}p.$
+We write $\lambda_{\mathbf{d}}^{\prime}$ for $\lambda_{\mathbf{d}}$ with this restricted support. We see from this that $p|W_{j}^{\prime}/W_{j}$ iff $p\nmid a_{m}$ and $j$ was the chosen index for the residue class $-b_{m}\overline{a_{m}}\pmod{p}$. (For our fixed set of choices of residue classes given in Section 7.)
+We now observe that given $\mathbf{d},\mathbf{e}\in\mathcal{D}_{k}^{\prime}$, the inner sum of (9.17) is empty unless $(d_{i}e_{i},d_{j}e_{j})=1$ for all $i\neq j$ (since otherwise the divisibility conditions are incompatible). If $(d_{i}e_{i},d_{j}e_{j})=1\forall i\neq j$, then we can combine the conditions by the Chinese remainder theorem. This shows the sum is $\#\mathcal{P}_{L,\mathcal{A}}(x;q,a)$ for $q=W[\mathbf{d},\mathbf{e}]$ and some $a$. We note $\#\mathcal{P}_{L,\mathcal{A}}(x;q,a)\neq 0$ iff $(L(a),q)=1$, which occurs iff $d_{m}=e_{m}=1$. For such a choice of $\mathbf{d},\mathbf{e}$, we write $\#\mathcal{P}_{L,\mathcal{A}}(x;q,a)=\#\mathcal{P}_{L,\mathcal{A}}(x)/\varphi_{L}(q)+O(E_{q}^{(2)})$, where $E_{q}^{(2)}=\max_{(a,q)=1}|\#\mathcal{P}_{L,\mathcal{A}}(x;q,a)-\#\mathcal{P}_{L,\mathcal{A}}(x)/\varphi_{L}(q)|$.
+We treat the error term $E_{q}^{(2)}$ in the same manner as we treated $E_{q}^{(1)}$ in the proof of Proposition 9.1. We note that for all $\mathbf{d},\mathbf{e}\in\mathcal{D}_{k}^{\prime}$ we have $(q,B)=1$, allowing us to use Proposition 6.1 for the average of $E_{q}^{(2)}$. We also note that trivially $\#\mathcal{P}_{L,\mathcal{A}}(x;q,a)\ll\#\mathcal{A}(x;q,a)$, which gives us the bound $E_{q}^{(2)}\ll\#\mathcal{A}(x)/\varphi_{L}(q)$. Thus the same argument shows that these error terms contribute $O(\#\mathcal{A}(x)W^{-1}(\log{x})^{-2k^{2}})$.
+We now consider the main term, given by
+(9.19)  $\frac{\#\mathcal{P}_{L,\mathcal{A}}(x)}{\varphi_{L}(W)}\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\mathbf{d},\mathbf{e}\in\mathcal{D}_{k}^{\prime}\\
+d_{m}=e_{m}=1\end{subarray}}\frac{\lambda^{\prime}_{\mathbf{d}}\lambda^{\prime}_{\mathbf{e}}}{\varphi_{L}([\mathbf{d},\mathbf{e}])},$
+where we recall $\sum^{\prime}$ indicates the sum is restricted to $(d_{i}e_{i},d_{j}e_{j})=1$ for all $i\neq j$. We change variables to $y_{\mathbf{r}}^{(m)}$, satisfying
+(9.20)  $y_{\mathbf{r}}^{(m)}=\mu(r)\varphi_{\omega}(r)\sum_{\mathbf{r}|\mathbf{d},d_{m}=1}\frac{\lambda^{\prime}_{\mathbf{d}}}{\varphi_{L}(d)},\qquad\lambda_{\mathbf{d}}^{\prime}=\mu(d)\varphi_{L}(d)\sum_{\mathbf{d}|\mathbf{r}}\frac{y^{(m)}_{\mathbf{r}}}{\varphi_{\omega}(r)}.$
+We see from (9.20) that $y_{\mathbf{r}}$ are supported on $\mathbf{r}\in\mathcal{D}_{k}^{\prime}$ with $r_{m}=1$. Substituting our expression (9.20) for $\lambda^{\prime}_{\mathbf{d}}$ into our main term (9.19) gives
+(9.21)  $\frac{\#\mathcal{P}_{L,\mathcal{A}}(x)}{\varphi_{L}(W)}\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\mathbf{d},\mathbf{e}\\
+d_{m}=e_{m}=1\end{subarray}}\frac{\lambda^{\prime}_{\mathbf{d}}\lambda^{\prime}_{\mathbf{e}}}{\varphi_{L}([\mathbf{d},\mathbf{e}])}=\frac{\#\mathcal{P}_{L,\mathcal{A}}(x)}{\varphi_{L}(W)}\sum_{\mathbf{r},\mathbf{s}}\frac{y_{\mathbf{r}}^{(m)}y_{\mathbf{s}}^{(m)}}{\varphi_{\omega}(r)\varphi_{\omega}(s)}\prod_{p|rs}S_{p}^{(m)}(\mathbf{r},\mathbf{s}),$
+where now, if $\mathbf{r}$ and $\mathbf{s}$ are such that $y^{(m)}_{\mathbf{r}}y^{(m)}_{\mathbf{s}}\neq 0$ (so $r_{m}=s_{m}=1$) and $p|rs$, we have
+(9.22)  $S_{p}^{(m)}(\mathbf{r},\mathbf{s})=\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\mathbf{d}|\mathbf{r},\mathbf{e}|\mathbf{s}\\
+d_{i},e_{i}|p\forall i\\
+d_{m}=e_{m}=1\end{subarray}}\frac{\mu(d)\mu(e)\varphi_{L}(d)\varphi_{L}(e)}{\varphi_{L}([\mathbf{d},\mathbf{e}])}=\begin{cases}p-2,\qquad&p|(\mathbf{r},\mathbf{s}),p\nmid a_{m}\\
+p-1,&p|(\mathbf{r},\mathbf{s}),p|a_{m}\\
+-1,&p|r,p|s,p\nmid(\mathbf{r},\mathbf{s}),\\
+0,&(p|r\text{ and }p\nmid s)\text{ or }(p|s\text{ and }p\nmid r),\end{cases}$
+so again we may restrict to $r=s$. We use the following lemma to relate $y^{(m)}_{\mathbf{r}}$ to $y_{\mathbf{r}}$.   Lemma 9.3.
+Let $\mathbf{r}\in\mathcal{D}_{k}^{\prime}$ with $r_{m}=1$, and let $t_{i}=\log{r_{i}}/\log{R}$ for $i\neq m$. Then we have
+$\displaystyle y_{\mathbf{r}}^{(m)}$ $\displaystyle=\log{R}\frac{\varphi(a_{m}WB)W^{k-1}B^{k-1}\mathfrak{S}_{WB}(\mathcal{L})}{a_{m}\varphi(WB)^{k}}\int_{0}^{\infty}H(t_{1},\dots,t_{k})dt_{m}$
+where
+$\displaystyle H(t_{1},\dots,t_{k})=F(t_{1},\dots,t_{k})+O\Bigl(\frac{T_{k}(\log\log{R})^{2}}{\log{R}}F_{2}(t_{1},\dots,t_{k})\Bigr).$
+We first complete the proof of Proposition 9.2, and then establish the lemma. Given $\mathbf{r},\mathbf{s}\in\mathcal{D}_{k}^{\prime}$ with $r_{m}=s_{m}=1$ and $r=s$, let $A=A(\mathbf{r},\mathbf{s})$ be the product of primes dividing $r$ but not $(\mathbf{r},\mathbf{s})$. Analogously to Lemma 8.2, we have (for $A>1$)
+$\displaystyle y_{\mathbf{r}}^{(m)}$ $\displaystyle=y_{\mathbf{s}}^{(m)}+O\Bigl(\frac{T_{k}}{k}(Y_{\mathbf{r}}+Y_{\mathbf{s}})\frac{\varphi(a_{m}WB)}{a_{m}WB}(\log{A}+(\log\log{R})^{2})\Bigr)$
+(9.23)   $\displaystyle=y_{\mathbf{s}}^{(m)}+O\Bigl(\frac{T_{k}}{k}(Y_{\mathbf{r}}+Y_{\mathbf{s}})\frac{\varphi(a_{m}WB)}{a_{m}WB}(\log{A})(\log\log{R})^{2}\Bigr).$
+Substituting this into our main term (9.21), we are left to estimate
+(9.24)  $\displaystyle\sum_{\begin{subarray}{c}\mathbf{r},\mathbf{s}\in\mathcal{D}^{\prime}_{k}\\
+r_{m}=s_{m}=1\\
+r=s\end{subarray}}\frac{y^{(m)}_{\mathbf{r}}}{\varphi_{\omega}(r)^{2}}\prod_{p|rs}S_{p}^{(m)}(\mathbf{r},\mathbf{s})\Bigl(y^{(m)}_{\mathbf{r}}+O\Bigl(\frac{T_{k}}{k}(Y_{\mathbf{r}}+Y_{\mathbf{s}})\frac{\varphi(a_{m}WB)}{a_{m}WB}(\log{A})(\log\log{R})\Bigr)\Bigr).$
+We note that for $r=s$ the value of $\prod_{p|rs}S_{p}^{(m)}(\mathbf{r},\mathbf{s})$ depends only on $r$ and $A$. Substituting this value for $S_{p}^{(m)}(\mathbf{r},\mathbf{s})$ gives a main term
+(9.25)  $\sum_{\begin{subarray}{c}\mathbf{r}\in\mathcal{D}^{\prime}_{k}\\
+r_{m}=1\end{subarray}}\frac{(y_{\mathbf{r}}^{(m)})^{2}}{\varphi_{\omega}(r)^{2}}\Bigl(\prod_{p|r}(\varphi_{L}(p)-1)\Bigr)\sum_{A|r}\Bigl(\prod_{p|A}\frac{-1}{\varphi_{L}(p)-1}\Bigr)\sum_{\begin{subarray}{c}\mathbf{s}\in\mathcal{D}^{\prime}_{k}\\
+A(\mathbf{r},\mathbf{s})=A\end{subarray}}1,$
+and (using $y^{(m)}_{\mathbf{r}}\leq Y_{\mathbf{r}}(\log{R})/k$ and $Y_{\mathbf{r}}Y_{\mathbf{s}}\leq Y_{\mathbf{r}}^{2}+Y_{\mathbf{s}}^{2}$) an error term of size
+(9.26)  $\displaystyle\ll\frac{T_{k}\varphi(a_{m}WB)^{2}\log{R}}{k^{2}a_{m}^{2}B^{2}W^{2}}\sum_{\begin{subarray}{c}\mathbf{r}\in\mathcal{D}^{\prime}_{k}\\
+r_{m}=1\end{subarray}}\frac{Y_{\mathbf{r}}^{2}\prod_{p|r}(\varphi_{L}(p)-1)}{\varphi_{\omega}(r)^{2}}\sum_{A|r}\frac{\log{A}}{\prod_{p|A}(\varphi_{L}(p)-1)}\sum_{\begin{subarray}{c}\mathbf{s}\in\mathcal{D}^{\prime}_{k}\\
+A(\mathbf{r},\mathbf{s})=A\end{subarray}}(\log\log{R})^{2}.$
+We first estimate the inner sum over $\mathbf{s}$ which occurs in both terms. We fix a choice of $\mathbf{r}\in\mathcal{D}^{\prime}_{k}$ and $A=A(\mathbf{r},\mathbf{s})$ with $A|r$. For each prime $p|A$, we count how many components of $\mathbf{s}$ can be a multiple of $p$, subject to the constraints that $p\nmid(s_{i},r_{i})$ and $p\nmid(s_{i},W_{i}^{\prime})$ for all $i$. If $p|A,p\nmid a_{m}$ then there are $\omega(p)-2$ possible choices of which component of $\mathbf{s}$ can be a multiple of $p$ (there are $\omega(p)-1$ indices $j\neq m$ for which $p\nmid W_{j}^{\prime}$, but for one of these indices $p|r_{j}$). If $p|A$ and $p|a_{m}$, then instead there are $\omega(p)-1$ choices (since there are $\omega(p)$ indices $j\neq m$ for which $p\nmid W_{j}^{\prime}$, but for one of these indices $p|r_{j}$). Thus we have
+(9.27)  $\displaystyle\sum_{\begin{subarray}{c}\mathbf{s}\in\mathcal{D}^{\prime}_{k}\\
+A(\mathbf{r},\mathbf{s})=A\end{subarray}}1=\prod_{p|A,p\nmid a_{m}}(\omega(p)-2)\prod_{p|A,p|a_{m}}(\omega(p)-1).$
+We now consider the error term (9.26). We follow an analogous argument to that in the proof of Proposition 9.1. Substituting our expression (9.27) for the inner sum, and crudely bounding the multiplicative functions gives a bound
+(9.28)   $\displaystyle\ll\frac{T_{k}\varphi(a_{m}WB)^{2}(\log{R})(\log\log{R})^{2}}{k^{2}a_{m}^{2}B^{2}W^{2}}\sum_{(A,WB)=1}\log{A}\frac{\omega(A)}{\varphi_{\omega}(A)^{2}}\sum_{\begin{subarray}{c}\mathbf{r}\in\mathcal{D}^{\prime}_{k}\\
+r_{m}=1\\
+A|r\end{subarray}}\frac{Y_{\mathbf{r}}^{2}\varphi(r/A)}{\varphi_{\omega}(r/A)^{2}}.$
+We let $\mathbf{r}^{\prime}$ be given by $r^{\prime}_{i}=r_{i}/(r_{i},A)$ and see $Y_{\mathbf{r}^{\prime}}\geq Y_{\mathbf{r}}$. Moreover, we see that there are $O(\omega(A))$ choices of $\mathbf{r}$ given $\mathbf{r}^{\prime}$. Therefore we obtain the bound
+(9.29)  $\displaystyle\sum_{(A,WB)=1}\log{A}\frac{\omega(A)}{\varphi_{\omega}(A)^{2}}\sum_{\begin{subarray}{c}\mathbf{r}\in\mathcal{D}^{\prime}_{k}\\
+r_{m}=1\\
+A|r\end{subarray}}\frac{Y_{\mathbf{r}}^{2}\varphi(r/A)}{\varphi_{\omega}(r/A)^{2}}$ $\displaystyle\ll\Bigl(\sum_{(A,WB)=1}\log{A}\frac{\omega(A)^{2}}{\varphi_{\omega}(A)^{2}}\Bigr)\sum_{\begin{subarray}{c}\mathbf{r}^{\prime}\in\mathcal{D}_{k}\\
+r^{\prime}_{m}=1\end{subarray}}\frac{Y_{\mathbf{r}^{\prime}}^{2}\varphi(r^{\prime})}{\varphi_{\omega}(r^{\prime})^{2}}.$
+Here dropped the requirement that $(r^{\prime},A)=1$ for an upper bound. We substitute $\log{A}=\sum_{p|A}\log{p}$, $A=pA^{\prime}$, and swap the order of summation. This shows the right hand side of (9.29) is
+(9.30)   $\displaystyle\ll\Bigl(\sum_{p>2k^{2}}\frac{\omega(p)^{2}\log{p}}{\varphi_{\omega}(p)^{2}}\Bigr)\Bigl(\sum_{(A^{\prime},WB)=1}\frac{\omega(A^{\prime})^{2}}{\varphi_{\omega}(A^{\prime})^{2}}\Bigr)\Bigl(\sum_{\begin{subarray}{c}\mathbf{r}^{\prime}\in\mathcal{D}^{\prime}_{k}\\
+r_{m}=1\end{subarray}}\frac{\varphi(r^{\prime})Y_{\mathbf{r}^{\prime}}^{2}}{\varphi_{\omega}(r^{\prime})^{2}}\Bigr).$
+The first two sums are seen to be $O(1)$ since they only involve primes $p>2k^{2}$. The final sum we estimate using Lemma 8.4. This gives a bound for (9.30) of
+$\displaystyle\ll$ $\displaystyle\frac{W^{k+1}B^{k+1}\mathfrak{S}_{WB}(\mathcal{L})^{2}(\log{R})^{k-1}}{\varphi(WB)^{k+1}}\prod_{p\nmid WB}\Bigl(1+\frac{\omega(p)-1}{p+O(k)}\Bigr)\Bigl(1-\frac{1}{p}\Bigr)^{k-1}$
+(9.31)   $\displaystyle\qquad\times\idotsint\limits_{t_{1},\dots,t_{k}\geq 0,t_{m}=0}F_{2}(t_{1},\dots,t_{k})^{2}\prod_{i\neq m}dt_{i}.$
+We see that the product is $O(\mathfrak{S}_{WB}(\mathcal{L})^{-1})$ analogously to (9.11). We also have, from the definition (7.12) of $F_{2}$
+(9.32)  $\idotsint\limits_{t_{1},\dots,t_{k}\geq 0,t_{m}=0}F_{2}(t_{1},\dots,t_{k})^{2}\prod_{i\neq m}dt_{i}\leq k^{2}\Bigl(\int_{0}^{\infty}\frac{\psi(t/U_{k})^{2}dt}{(1+T_{k}t)^{2}}\Bigr)^{k-2}\Bigl(\int_{0}^{\infty}\frac{\psi(t/2)^{2}dt}{(1+T_{k}t)^{2}}\Bigr)\ll k^{2}T_{k}^{2}J_{k}(F).$
+Putting this together, the contribution of the error term to (9.24) is
+(9.33)   $\displaystyle\ll\frac{T_{k}^{3}\varphi(a_{m}WB)^{2}W^{k-1}B^{k-1}\mathfrak{S}_{WB}(\mathcal{L})(\log{R})^{k}(\log\log{R})^{2}}{a_{m}^{2}\varphi(WB)^{k+1}}J_{k}(F),$
+which contributes only to the error term in the statement of the Lemma.
+We now consider the main term in (9.24), given by (9.25). Substituting our expression (9.27) for the inner sum, and evaluating the sum over $A$ gives
+(9.34)  $\displaystyle\sum_{\begin{subarray}{c}\mathbf{r}\in\mathcal{D}_{k}\\
+r_{m}=1\end{subarray}}\frac{(y_{\mathbf{r}}^{(m)})^{2}}{\varphi_{\omega}(r)^{2}}\Bigl(\prod_{p|r}(\varphi_{L}(p)-1)\Bigr)\sum_{A|r}\Bigl(\prod_{p|A}\frac{-1}{\varphi_{L}(p)-1}\Bigr)\sum_{\begin{subarray}{c}\mathbf{s}\in\mathcal{D}^{\prime}_{k}\\
+A(\mathbf{r},\mathbf{s})=A\end{subarray}}1=\sum_{\begin{subarray}{c}\mathbf{r}\in\mathcal{D}_{k}^{\prime}\\
+r_{m}=1\end{subarray}}\frac{(y_{\mathbf{r}}^{(m)})^{2}}{\varphi_{\omega}(r)}.$
+We evaluate this sum using Lemma 8.4. This gives
+$\displaystyle\sum_{\begin{subarray}{c}\mathbf{r}\in\mathcal{D}_{k}^{\prime}\\
+r_{m}=1\end{subarray}}\frac{(y_{\mathbf{r}}^{(m)})^{2}}{\varphi_{\omega}(r)}$ $\displaystyle=\prod_{p\nmid a_{m}BW}\Bigl(1+\frac{\omega(p)-1}{\varphi_{\omega}(p)}\Bigr)\Bigl(1-\frac{1}{p}\Bigr)^{k-1}\hskip-5.0pt\prod_{p|a_{m},p\nmid WB}\hskip 0.0pt\Bigl(1+\frac{\omega(p)}{\varphi_{\omega}(p)}\Bigr)\Bigl(1-\frac{1}{p}\Bigr)^{k-1}$
+(9.35)   $\displaystyle\times(\log{R})^{k+1}\frac{\varphi(a_{m}WB)^{2}W^{k-1}B^{k-1}\mathfrak{S}_{WB}(\mathcal{L})^{2}}{a_{m}^{2}\varphi(WB)^{k+1}}\Bigl(J_{k}(H)+O\Bigl(\frac{kT_{k}^{2}(\log\log{R})^{2}}{\log{R}}J_{k}(F_{1})\Bigr)\Bigr).$
+By Lemma 8.6, we have $J_{k}(F_{1})\gg J_{k}(F)$. From the definition of $H$, we have
+$\displaystyle J_{k}(H)=J_{k}\Bigl(F+O\Bigl(\frac{T_{k}\log\log{R}}{\log{R}}F_{2}\Bigr)\Bigr)$ $\displaystyle=J_{k}(F)+O\Bigl(\frac{T_{k}\log\log{R}}{\log{R}}J_{k}(F_{2})\Bigr)$
+(9.36)   $\displaystyle=J_{k}(F)\Bigl(1+O\Bigl(\frac{k^{2}T_{k}\log\log{R}}{\log{R}}\Bigr)\Bigr).$
+We recall $k\leq(\log{x})^{1/5}$ and $T_{k}=k\log{k}$, so the errors appearing are $o((\log{x})^{-1/10})$. Therefore, simplifying the products in (9.35) gives
+(9.37)  $\sum_{\begin{subarray}{c}\mathbf{r}\in\mathcal{D}_{k}^{\prime}\\
+r_{m}=1\end{subarray}}\frac{(y_{\mathbf{r}}^{(m)})^{2}}{\varphi_{\omega}(r)}=\Bigl(1+\Bigl(\frac{1}{(\log{x})^{1/10}}\Bigr)\Bigr)(\log{R})^{k+1}\frac{W^{k-1}B^{k-1}\mathfrak{S}_{WB}(\mathcal{L})}{\varphi(WB)^{k-1}}J_{k}(F)\prod_{p|a_{m},p\nmid WB}\frac{p-1}{p}.$
+Thus, putting everything together, we have
+$\displaystyle\sum_{\begin{subarray}{c}n\in\mathcal{A}(x)\\
+n\equiv v_{0}\pmod{W}\end{subarray}}$ $\displaystyle\mathbf{1}_{\mathcal{P}}(L(n))w_{n}=\frac{\#\mathcal{P}_{L,\mathcal{A}}(x)}{\varphi_{L}(W)}\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\mathbf{d},\mathbf{e}\\
+d_{m}=e_{m}=1\end{subarray}}\frac{\lambda^{\prime}_{\mathbf{d}}\lambda^{\prime}_{\mathbf{e}}}{\varphi_{L}([\mathbf{d},\mathbf{e}])}+O\Bigl(\frac{\#\mathcal{A}(x)}{W(\log{x})^{2k^{2}}}\Bigr)$
+$\displaystyle=\Bigl(1+O\Bigl(\frac{1}{(\log{x})^{1/10}}\Bigr)\Bigr)(\log{R})^{k+1}\frac{W^{k-1}B^{k-1}\mathfrak{S}_{WB}(\mathcal{L})\#\mathcal{P}_{L,\mathcal{A}}(x)}{\varphi(WB)^{k-1}\varphi_{L}(W)}J_{k}(F)\prod_{p|a_{m},p\nmid WB}\frac{p-1}{p}$
+(9.38)   $\displaystyle\qquad+O\Bigl(\frac{\#\mathcal{A}(x)}{W(\log{x})^{2k^{2}}}\Bigr).$
+Summing over the $\varphi_{\omega}(W)$ residue classes $v_{0}\pmod{W}$ then gives the result (recalling $(W,B)=1$). ∎
+We now return to prove Lemma 9.3.   Proof of Lemma 9.3.
+We substitute our expression (7.9) for $\lambda_{\mathbf{d}}$ into the definition (9.20) of $y^{(m)}_{\mathbf{r}}$. For $r_{m}=1$ and $\mathbf{r}\in\mathcal{D}^{\prime}_{k}$, we obtain
+$\displaystyle y_{\mathbf{r}}^{(m)}$ $\displaystyle=\mu(r)\varphi_{\omega}(r)\sum_{\begin{subarray}{c}\mathbf{d}\in\mathcal{D}^{\prime}_{k}\\
+\mathbf{r}|\mathbf{d},d_{m}=1\end{subarray}}\frac{\lambda_{\mathbf{d}}}{\varphi_{L}(d)}=\mu(r)\varphi_{\omega}(r)\sum_{\mathbf{r}|\mathbf{e}}\frac{y_{\mathbf{e}}}{\varphi_{\omega}(e)}\sum_{\begin{subarray}{c}\mathbf{d}\in\mathcal{D}_{k}^{\prime}\\
+\mathbf{r}|\mathbf{d},\mathbf{d}|\mathbf{e},d_{m}=1\end{subarray}}\frac{\mu(d)d}{\varphi_{L}(d)}$
+(9.39)   $\displaystyle=\frac{r\varphi_{\omega}(r)}{\varphi_{L}(r)}\sum_{\mathbf{r}|\mathbf{e}}\frac{y_{\mathbf{e}}}{\varphi_{\omega}(e)}\prod_{p|e/r}S_{p}^{{}^{\prime}(m)}(\mathbf{e},\mathbf{r}),$
+where if $p|e_{m}$ then $S_{p}^{{}^{\prime}(m)}(\mathbf{e},\mathbf{r})=1$ and if $p|e_{j}/r_{j}$ with $j\neq m$, we have
+(9.40)  $S_{p}^{{}^{\prime}(m)}(\mathbf{e},\mathbf{r})=\sum_{\begin{subarray}{c}\mathbf{d}\in\mathcal{D}_{k}^{\prime}\\
+d_{j}|(e_{j}/r_{j},p),d_{m}=1\end{subarray}}\frac{\mu(d)d}{\varphi_{L}(d)}=\begin{cases}-1/(p-1),\quad&p\nmid a_{m}W^{\prime}_{j},\\
+0,&p|a_{m},p\nmid W_{j}^{\prime},\\
+1,&p|W^{\prime}_{j}/W_{j}.\end{cases}$
+(Since $\mathbf{e}\in\mathcal{D}_{k}$, we have $(e_{j},W_{j})=1$ and so if $p|e_{j}/r_{j}$ we only need consider $p\nmid W_{j}$.)
+We let $e_{j}=r_{j}s_{j}t_{j}$ for each $j\neq m$, where $s_{j}$ is the product of primes dividing $e_{j}/r_{j}$ but not $W_{j}^{\prime}$, and $t_{j}$ is the product of primes dividing both $e_{j}/r_{j}$ and $W_{j}^{\prime}/W_{j}$. We put $s_{m}=t_{m}=1$, and consider $e_{m}$ separately.
+We can restrict to the case when $(s_{j},a_{m})=1$ for all $j$, since otherwise the product of $S_{p}^{{}^{\prime}(m)}(\mathbf{e},\mathbf{r})$ vanishes. For $\mathbf{e}\in\mathcal{D}_{k}$, the product in (9.39) is then $\mu(s)/\varphi(s)$ by (9.40). Since $(a_{m},W_{j}^{\prime}/W_{j})=1$ for all $j$, we can also restrict to $(t_{j},a_{m})=1$ for all $j$. (If $p|W_{j}^{\prime}/W_{j}$ then $p|a_{m}b_{j}-a_{j}b_{m}$, so if $p|a_{m}$ and $p|W_{j}^{\prime}/W_{j}$, then $p|a_{j}$ and hence $p|W_{j}$, meaning $p\nmid W_{j}^{\prime}/W_{j}$).
+We let $\mathbf{r}^{\prime}=(r_{1},\dots,r_{m-1},e_{m},r_{m+1},\dots,r_{k})$. By Lemma 8.2, we have
+(9.41)  $y_{\mathbf{e}}=y_{\mathbf{r}^{\prime}}+O\Bigl(T_{k}Y_{\mathbf{r}^{\prime}}\frac{\log{st}}{\log{R}}\Bigr).$
+Substituting this into (9.39) gives
+(9.42)  $y_{\mathbf{r}}^{(m)}=\frac{r}{\varphi_{L}(r)}\sum_{e_{m}}\frac{y_{\mathbf{r}^{\prime}}}{\varphi_{\omega}(e_{m})}\sum_{\begin{subarray}{c}\mathbf{s},\mathbf{t}\end{subarray}}\frac{\mu(s)}{\varphi(s)\varphi_{\omega}(st)}+O\Bigl(\frac{T_{k}r}{\varphi_{L}(r)\log{R}}\sum_{\begin{subarray}{c}e_{m}\\
+\mathbf{r}^{\prime}\in\mathcal{D}_{k}\end{subarray}}\frac{Y_{\mathbf{r}^{\prime}}}{\varphi_{\omega}(e_{m})}\sum_{\begin{subarray}{c}\mathbf{s},\mathbf{t}\end{subarray}}\frac{\log{st}}{\varphi(s)\varphi_{\omega}(st)}\Bigr),$
+where the sum is over $\mathbf{s}\in\mathcal{D}_{k}^{\prime},\mathbf{t}\in\mathcal{D}_{k}$ subject to $s_{m}=t_{m}=1$, $(s,t)=(st,re_{m}a_{m})=1$, and $t_{j}|W_{j}^{\prime}/W_{j}$.
+We first estimate the error term from (9.42). We have $\log{st}\ll s^{1/2}(1+\log{t})$, and we drop the requirement that $(s,t)=1$. The sum over $s$ then factorizes as an Euler product, which can be seen to be $O(1)$ since there are $O(\omega(u))$ choices of $\mathbf{s}$ with $s=u$, and we only consider primes $p>2k^{2}$. We are summing over square-free $t|\Delta=\prod_{i=1}^{k}(a_{m}b_{i}-a_{i}b_{m})$ with $(t,WBre_{m}a_{m})=1$, and for every such $t$ there is at most one possible $\mathbf{t}$ (since for every prime $p|t$ with $p|W_{m}$ there is a unique index $j$ such that $p|W_{j}^{\prime}/W_{j}$, and if $p\nmid W_{m}$ there is no such index). Thus the sum over $\mathbf{t}$ contributes at most
+$\displaystyle\sum_{t\in\mathcal{D}_{k}:t|\Delta}\frac{1+\sum_{p|t}\log{p}}{\varphi_{\omega}(t)}$ $\displaystyle\ll\Bigl(1+\sum_{p>2k^{2}:p|\Delta}\frac{\log{p}}{p}\Bigr)\prod_{p>2k^{2}:p|\Delta}\Bigl(1+\frac{1}{\varphi_{\omega}(p)}\Bigr)$
+(9.43)   $\displaystyle\ll(\log\log{\Delta})^{2}\ll(\log\log{R})^{2},$
+since both sum and product are largest if $\Delta$ is composed of primes $\ll\log{\Delta}$, and $\Delta\ll x^{O(k)}$.
+Thus, relaxing the constraint $(e_{m},rW_{m})=1$ to $(e_{m},a_{m}WBr)=1$, and using Lemma 8.4 to estimate the sum over $e_{m}$, we see the error contributes a total
+$\displaystyle\ll\frac{T_{k}(\log\log{R})^{2}}{\log{R}}\frac{r}{\varphi_{L}(r)}\sum_{(e_{m},a_{m}WBr)=1}\frac{Y_{\mathbf{r}^{\prime}}}{\varphi_{\omega}(e_{m})}$
+(9.44)   $\displaystyle\ll\frac{T_{k}(\log\log{R})^{2}\varphi(a_{m}WB)W^{k-1}B^{k-1}\mathfrak{S}_{WB}(\mathcal{L})}{a_{m}\varphi(WB)^{k}}\int_{0}^{\infty}F_{2}(t_{1},\dots,t_{k})dt_{m}.$
+We now return to the main term from (9.42). We first consider the inner sum, which by multiplicativity we can rewrite as a product
+(9.45)  $\sideset{}{{}^{*}}{\sum}_{\mathbf{s},\mathbf{t}}\frac{\mu(s)}{\varphi(s)\varphi_{\omega}(st)}=\prod_{p}\sideset{}{{}^{*}}{\sum}_{\begin{subarray}{c}\mathbf{s},\mathbf{t}\\
+s_{i}|p,t_{i}|p\forall i\end{subarray}}\frac{\mu(s)}{\varphi(s)\varphi_{\omega}(st)},$
+where the asterisk indicates that sums are subject to the additional constraints that $s_{m}=t_{m}=1$, $(s,t)=1$ and that $(s_{i},W_{i}^{\prime}re_{m}a_{m})=1$, $(t_{i},W_{i}re_{m}a_{m})=1$, and $t_{i}|W_{i}^{\prime}/W_{i}$ for all $1\leq i\leq k$. Since the summand only depends on $s$ and $t$ we can evaluate it by counting how many pairs $\mathbf{s},\mathbf{t}$ correspond to a given choice of $s,t$.
+If $p|WBre_{m}a_{m}$ then no component of $\mathbf{s}$ or $\mathbf{t}$ can be a multiple of $p$. If $p\nmid WBre_{m}a_{m}$ then there are $\omega(p)-1$ components of $\mathbf{s}$ which can be a multiple of $p$ (corresponding to the indices for all residue classes chosen mod $p$ except for the index corresponding to $-b_{m}\overline{a_{m}}$). If $p\nmid W_{m}re_{m}$ then no components of $\mathbf{t}$ can be a multiple of $p$ ($p\nmid W_{m}$ means $m$ was the chosen index for the residue class $-b_{m}\overline{a}_{m}\pmod{p}$, so $p\nmid W_{j}^{\prime}/W_{j}$ for any $j$). If $p|W_{m},p\nmid WBra_{m}$ then exactly one component of $\mathbf{t}$ can be a multiple of $p$ ($t_{j}$ can be a multiple of $p$ if $j$ was the chosen index for the residue class $-b_{m}\overline{a}_{m}\pmod{p}$, and this occurs for the unique $j$ such that $p|W_{j}^{\prime}/W_{j}$). Finally, since $(s,t)=1$, no component of $\mathbf{s}$ can be a multiple of $p$ if $t$ is a multiple of $p$. Putting this together, we obtain (since $(e_{m},rW_{m})=1$)
+$\displaystyle\sideset{}{{}^{*}}{\sum}_{\mathbf{s},\mathbf{t}}\frac{\mu(s)}{\varphi(s)\varphi_{\omega}(st)}$ $\displaystyle=\prod_{p|W_{m},p\nmid WBra_{m}}\Bigl(1-\frac{\omega(p)-1}{\varphi(p)\varphi_{\omega}(p)}+\frac{1}{\varphi_{\omega}(p)}\Bigr)\prod_{p\nmid W_{m}re_{m}}\Bigl(1-\frac{\omega(p)-1}{\varphi(p)\varphi_{\omega}(p)}\Bigr)$
+(9.46)   $\displaystyle=\prod_{p|W_{m},p\nmid WBra_{m}}\frac{p}{p-1}\prod_{p\nmid W_{m}r}\Bigl(\frac{p}{p-1}-\frac{1}{\varphi_{\omega}(p)}\Bigr)\prod_{p|e_{m}}\Bigl(\frac{p}{p-1}-\frac{1}{\varphi_{\omega}(p)}\Bigr)^{-1}.$
+Now, using Lemma 8.3, we estimate the summation over $e_{m}$. This gives
+$\displaystyle\sum_{(e_{m},rW_{m})=1}\frac{y_{\mathbf{r}^{\prime}}}{\varphi_{\omega}(e_{m})}\prod_{p|e_{m}}\Bigl(\frac{p}{p-1}-\frac{1}{\varphi_{\omega}(p)}\Bigr)^{-1}$
+(9.47)   $\displaystyle=\log{R}\frac{\mathfrak{S}_{WB}(\mathcal{L})W^{k}B^{k}}{\varphi(WB)^{k}}\prod_{p|rW_{m}}\Bigl(1-\frac{1}{p}\Bigr)\prod_{p\nmid rW_{m}}\Bigl(\frac{p}{p-1}-\frac{1}{\varphi_{\omega}(p)}\Bigr)^{-1}\int_{0}^{\infty}H(t_{1},\dots,t_{k})dt_{m},$
+where we have written $r_{i}=R^{t_{i}}$ for $i\neq m$ to simplify notation, and where
+$\displaystyle H(u_{1},\dots,u_{k})=F(u_{1},\dots,u_{k})+O\Bigl(\frac{T_{k}(\log\log{R})^{2}}{\log{R}}F_{2}(u_{1},\dots,u_{k})\Bigr).$
+We have added an additional factor of $\log\log{R}$ into the error term for $H$ so we can absorb (9.44) into the error term.
+Thus, combining (9.46) and (9.47) gives
+$\displaystyle\frac{r}{\varphi_{L}(r)}\sum_{e_{m}}\frac{y_{\mathbf{r}^{\prime}}}{\varphi_{\omega}(e_{m})}\sum_{\mathbf{s},\mathbf{t}}\frac{\mu(s)}{\varphi(s)\varphi_{\omega}(st)}$
+$\displaystyle=\log{R}\frac{W^{k}B^{k}\mathfrak{S}_{WB}(\mathcal{L})}{\varphi(WB)^{k}}\frac{r}{\varphi_{L}(r)}\prod_{p|r}\Bigl(1-\frac{1}{p}\Bigr)\prod_{\begin{subarray}{c}p|WBa_{m}\\
+p\nmid r\end{subarray}}\Bigl(1-\frac{1}{p}\Bigr)\int_{0}^{\infty}H(t_{1},\dots,t_{k})dt_{m}$
+(9.48)   $\displaystyle=\log{R}\frac{\varphi(a_{m}WB)W^{k-1}B^{k-1}\mathfrak{S}_{WB}(\mathcal{L})}{a_{m}\varphi(WB)^{k}}\int_{0}^{\infty}H(t_{1},\dots,t_{k})dt_{m}.$
+Here we have used the fact $\mathbf{r}\in\mathcal{D}_{k}^{\prime}$, and so $(r,WB)=1$. Combining (9.44) and (9.48) gives the result. ∎    Proposition 9.4.
+Let $w_{n}$ be as described in Section 7. Given $D,\xi$ satisfying $D\leq x^{\alpha}$, and $k(\log\log{x})^{2}/(\log{x})\leq\xi\leq\theta/10$ let
+$\mathcal{S}(\xi;D)=\{n\in\mathbb{N}:p|n\implies(p>x^{\xi}\text{ or }p|D)\}.$
+For $L=a_{0}n+b_{0}\notin\mathcal{L}$, with $|a_{0}|,\,|b_{0}|\leq x^{\alpha}$ and $\Delta_{L}\neq 0$, we have
+$\sum_{\begin{subarray}{c}n\in\mathcal{A}(x)\end{subarray}}\mathbf{1}_{\mathcal{S}(\xi;D)}(L(n))w_{n}\ll\xi^{-1}\frac{\Delta_{L}}{\varphi(\Delta_{L})}\frac{D}{\varphi(D)}\frac{B^{k}}{\varphi(B)^{k}}\mathfrak{S}_{B}(\mathcal{L})\#\mathcal{A}(x)(\log{R})^{k-1}I_{k}(F),$
+where
+$\Delta_{L}=|a_{0}|\prod_{i=1}^{k}|a_{j}b_{0}-a_{0}b_{j}|.$
+The implied constant depends only on $\theta,\alpha$ and the implied constants from (7.1) and (7.2).    Proof.
+We first split the sum into residue classes $v_{0}$ modulo $V=\prod_{p\leq 2k^{2}}p$ for which $L(v_{0})$ is coprime to $\prod_{p\leq 2k^{2},p\nmid D}p$ and each of the $L_{i}(v_{0})$ are coprime to $W$ (the other residue classes make no contribution because of the support of $w_{n}$ and $\mathbf{1}_{\mathcal{S}(\xi;D)}$). We use the Selberg sieve upper bound
+(9.49)  $\mathbf{1}_{\mathcal{S}(\xi;D)}(L(n))\leq\tilde{\lambda}_{1}^{-2}\Bigl(\sum_{\begin{subarray}{c}d_{0}|L(n)\\
+d_{0}<x^{\xi}\\
+(d_{0},D)=1\end{subarray}}\tilde{\lambda}_{d_{0}}\Bigr)^{2}.$
+(This holds for any choice of the values of $\tilde{\lambda}_{d}\in\mathbb{R}$ with $\tilde{\lambda}_{1}\neq 0$). For the residue class $v_{0}\pmod{V}$, this gives
+(9.50)  $\sum_{\begin{subarray}{c}n\in\mathcal{A}(x)\\
+n\equiv v_{0}\pmod{V}\end{subarray}}\mathbf{1}_{\mathcal{S}(\xi;D)}(L(n))w_{n}\leq\frac{1}{\tilde{\lambda}_{1}^{2}}\sum_{\begin{subarray}{c}n\in\mathcal{A}(x)\\
+n\equiv v_{0}\pmod{V}\end{subarray}}\Bigl(\sum_{\begin{subarray}{c}d_{0}|L(n)\\
+(d_{0},D)=1,d_{0}<x^{\xi}\end{subarray}}\tilde{\lambda}_{d_{0}}\Bigr)^{2}\Bigl(\sum_{d_{i}|L_{i}(n)}\lambda_{\mathbf{d}}\Bigr)^{2}.$
+We restrict the support of $\tilde{\lambda}_{d_{0}}$ in a similar way to that of $\lambda_{\mathbf{d}}$. We force $\tilde{\lambda}_{d_{0}}=0$ if $p|d_{0}$ for any prime with $p|W_{0}$ where
+(9.51)  $W_{0}=DV\Delta_{L}.$
+Similarly, we force $\tilde{\lambda}_{d_{0}}=0$ if $d_{0}>x^{\xi}$. Note that we allow $\tilde{\lambda}_{d_{0}}\neq 0$ if $(d_{0},B)\neq 1$.
+We return to (9.50). Expanding the squares and swapping the order of summation gives
+(9.52)  $\frac{1}{\tilde{\lambda}_{1}^{2}}\sum_{\begin{subarray}{c}n\in\mathcal{A}(x)\\
+n\equiv v_{0}\pmod{V}\end{subarray}}\Bigl(\sum_{d_{0}|L(n)}\tilde{\lambda}_{d_{0}}\Bigr)^{2}\Bigl(\sum_{d_{i}|L_{i}(n)}\lambda_{\mathbf{d}}\Bigr)^{2}=\tilde{\lambda}_{1}^{-2}\sum_{\begin{subarray}{c}d_{0},e_{0}\\
+(d_{0}e_{0},W_{0})=1\end{subarray}}\tilde{\lambda}_{d_{0}}\tilde{\lambda}_{e_{0}}\sum_{\mathbf{d},\mathbf{e}\in\mathcal{D}_{k}}\lambda_{\mathbf{d}}\lambda_{\mathbf{e}}\sum_{\begin{subarray}{c}n\in\mathcal{A}(x)\\
+n\equiv v_{0}\pmod{V}\\
+[d_{i},e_{i}]|L_{i}(n)\forall 0\leq i\leq k\end{subarray}}1.$
+We see that by our restrictions on the support of $\lambda_{\mathbf{d}},\tilde{\lambda}_{d_{0}}$, there is no contribution to (9.52) unless $d_{0},e_{0},\mathbf{d},\mathbf{e}$ are such that $(d_{i}e_{i},d_{j}e_{j})=1$ for all $0\leq i\neq j\leq k$, and $d,e<R$ and $d_{0},e_{0}<x^{\xi}$. (To avoid confusion, we recall that $d=\prod_{i=1}^{k}d_{i}$ and $e=\prod_{i=1}^{k}e_{i}$). For such values, we can combine the congruence conditions using the Chinese remainder theorem, which shows the inner sum is $\#\mathcal{A}(x;q,a)$ for some $a$ and $q=V\prod_{i=0}^{k}[d_{i},e_{i}]$. We see that $q<VR^{2}x^{2\xi}<x^{\theta}$ since $\xi\leq\theta/10$. We substitute $\#\mathcal{A}(x;q,a)=\#\mathcal{A}(x)/q+O(E_{q}^{(1)})$, and the contribution from $E_{q}^{(1)}$ can be seen to be negligible by an identical argument to that in the proof of Proposition (9.1). We are therefore left to evaluate
+(9.53)  $\frac{\#\mathcal{A}(x)}{V\tilde{\lambda}_{1}^{2}}\sum_{\begin{subarray}{c}d_{0},e_{0}\\
+(d_{0},e_{0},W_{0})=1\end{subarray}}\frac{\tilde{\lambda}_{d_{0}}\tilde{\lambda}_{e_{0}}}{[d_{0},e_{0}]}\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\mathbf{d},\mathbf{e}\in\mathcal{D}_{k}\\
+(de,d_{0}e_{0})=1\end{subarray}}\frac{\lambda_{\mathbf{d}}\lambda_{\mathbf{e}}}{[\mathbf{d},\mathbf{e}]}.$
+We let $\omega^{*}$ be the totally multiplicative function defined by
+(9.54)  $\omega^{*}(p)=\begin{cases}\#\{1\leq n\leq p:L(n)\prod_{i=1}^{k}L_{i}(n)\equiv 0\pmod{p}\},\qquad&p\nmid B,\\
+1,&p|B.\end{cases}$
+We note that with this choice, $\omega^{*}(p)=\omega(p)$ if $p|\Delta_{L}$ and $p\nmid B$, and $\omega^{*}(p)=\omega(p)+1$ otherwise. We also define
+(9.55)  $y_{\mathbf{r},r_{0}}=\mu(r_{0}r)\varphi_{w*}(r_{0}r)\sum_{\begin{subarray}{c}\mathbf{r}|\mathbf{d}\\
+r_{0}|d_{0}\\
+(d_{0},d)=1\end{subarray}}\frac{\lambda_{\mathbf{d}}\tilde{\lambda}_{d_{0}}}{dd_{0}},\qquad\tilde{y}_{r_{0}}=\mu(r_{0})\varphi(r_{0})\sum_{r_{0}|d_{0}}\frac{\tilde{\lambda}_{d_{0}}}{d_{0}}.$
+By Moebius inversion, we see that this definition of $\tilde{y}_{r_{0}}$ implies that
+(9.56)  $\tilde{\lambda}_{d_{0}}=\mu(d_{0})d_{0}\sum_{r_{0}|d_{0}}\frac{\tilde{y}_{r_{0}}}{\varphi(r_{0})},$
+For $(r_{0},W_{0})=1$ and $r_{0}<x^{\xi}$ we choose
+(9.57)  $\tilde{y}_{r_{0}}=\frac{W_{0}}{\varphi(W_{0})},$
+and $\tilde{y}_{r_{0}}=0$ otherwise. This gives rise to a suitable choice of $\tilde{\lambda}_{d_{0}}$ supported on $d_{0}<x^{\xi}$ with $(d_{0},W_{0})=1$. Since $\xi\gg k(\log\log{x})^{2}/(\log{x})$, Lemma 8.3 shows that
+(9.58)  $\displaystyle\tilde{\lambda}_{1}$ $\displaystyle=\sum_{\begin{subarray}{c}r_{0}<x^{\xi}\\
+(r_{0},W_{0})=1\end{subarray}}\frac{\tilde{y}_{r_{0}}\mu^{2}(r_{0})}{\varphi(r_{0})}=\xi\log{x}+O(\log\log{x})\gg\xi\log{x}.$
+As in the proof of Proposition 9.1 (this is exactly the same argument but for $(k+1)$-dimensional vectors instead of $k$-dimensional ones) changing variables using (9.55) shows that
+(9.59)  $\displaystyle\sum_{d_{0},e_{0}}\frac{\tilde{\lambda}_{d_{0}}\tilde{\lambda}_{e_{0}}}{[d_{0},e_{0}]}\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\mathbf{d},\mathbf{e}\in\mathcal{D}_{k}\\
+(de,d_{0}e_{0})=1\end{subarray}}\frac{\lambda_{\mathbf{d}}\lambda_{\mathbf{e}}}{[\mathbf{d},\mathbf{e}]}$ $\displaystyle=\sum_{\mathbf{r},\mathbf{s}\in\mathcal{D}_{k},r_{0},s_{0}}\frac{y_{\mathbf{r},r_{0}}y_{\mathbf{s},s_{0}}}{\varphi_{\omega*}(rr_{0})\varphi_{\omega*}(ss_{0})}\prod_{p|rr_{0}ss_{0}}S_{p}(\mathbf{r},\mathbf{s},r_{0},s_{0}),$
+where
+(9.60)  $\displaystyle S_{p}(\mathbf{r},\mathbf{s},r_{0},s_{0})$ $\displaystyle=\begin{cases}p-1,\qquad&p|(\mathbf{r},\mathbf{s})(r_{0},s_{0}),\\
+-1,&p|rr_{0}\text{ and }p|ss_{0}\text{ but }p\nmid(\mathbf{r},\mathbf{s})(r_{0},s_{0}),\\
+0,&(p|rr_{0}\text{ and }p\nmid ss_{0})\text{ or }(p|ss_{0}\text{ and }p\nmid rr_{0}).\end{cases}$
+Thus we may restrict to $rr_{0}=ss_{0}$. Using the bound $y_{\mathbf{r},r_{0}}y_{\mathbf{s},s_{0}}\ll y_{\mathbf{r},r_{0}}^{2}+y_{\mathbf{s},s_{0}}^{2}$, we see that (by symmetry) the right hand side of (9.59) may be bounded by
+(9.61)  $\displaystyle\sum_{\mathbf{r},r_{0}}\frac{y_{\mathbf{r},r_{0}}^{2}}{\varphi_{\omega*}(rr_{0})^{2}}\sum_{\begin{subarray}{c}\mathbf{s},s_{0}\\
+ss_{0}=rr_{0}\end{subarray}}\prod_{p|rr_{0}}|S_{p}(\mathbf{r},\mathbf{s},r_{0},s_{0})|\leq\sum_{\mathbf{r},r_{0}}y_{\mathbf{r},r_{0}}^{2}\prod_{p|rr_{0}}\frac{p+\omega^{*}(p)-2}{(p-\omega^{*}(p))^{2}}=\sum_{\mathbf{r},r_{0}}\frac{y_{\mathbf{r},r_{0}}^{2}}{\prod_{p|rr_{0}}(p+O(k))}.$
+To evaluate this, we express $y_{\mathbf{r},r_{0}}$ in terms of $y_{\mathbf{r}}$ and $\tilde{y}_{r_{0}}$. Substituting (7.9) into (9.55), we find that for $(r_{0},rW_{0})=1$ and $\mathbf{r}\in\mathcal{D}_{k}$
+$\displaystyle y_{\mathbf{r},r_{0}}$ $\displaystyle=\mu(r_{0}r)\varphi_{\omega*}(r_{0}r)\sum_{r_{0}|d_{0}}\mu(d_{0})\sum_{d_{0}|f_{0}}\frac{\tilde{y}_{f_{0}}}{\varphi(f_{0})}\sum_{\begin{subarray}{c}\mathbf{r}|\mathbf{d}\\
+(d,d_{0})=1\end{subarray}}\mu(d)\sum_{\mathbf{d}|\mathbf{f}}\frac{y_{\mathbf{f}}}{\varphi_{\omega}(f)}$
+(9.62)   $\displaystyle=\mu(r_{0}r)\varphi_{\omega*}(r_{0}r)\sum_{\mathbf{r}|\mathbf{f},r_{0}|f_{0}}\frac{y_{\mathbf{f}}\tilde{y}_{f_{0}}}{\varphi_{\omega}(f)\varphi(f_{0})}\sum_{\begin{subarray}{c}r_{0}|d_{0},d_{0}|f_{0}\\
+\mathbf{r}|\mathbf{d},\mathbf{d}|\mathbf{f}\\
+(d,d_{0})=1\end{subarray}}\mu(d)\mu(d_{0}).$
+The inner sum is 0 unless every prime dividing one of $f,f_{0}$ but not the other is a divisor of $rr_{0}$. In this case the sum is $\pm 1$. Thus, using the fact that $y_{\mathbf{r}}\geq y_{\mathbf{f}}$ and $\tilde{y}_{r_{0}}\geq\tilde{y}_{f_{0}}$ (since $F$ is decreasing), we have the crude bound
+(9.63)  $y_{\mathbf{r},r_{0}}\leq\varphi_{\omega*}(r_{0}r)y_{\mathbf{r}}\tilde{y}_{r_{0}}\sum_{\begin{subarray}{c}r_{0}|f_{0}\\
+(f_{0},W_{0})=1\end{subarray}}\sum_{\begin{subarray}{c}\mathbf{r}|\mathbf{f}\in\mathcal{D}_{k}\\
+p\nmid(f,f_{0})\Rightarrow p|rr_{0}\end{subarray}}\frac{\mu^{2}(f_{0})}{\varphi(f_{0})\varphi_{\omega}(f)}.$
+We let $f_{0}=r_{0}f_{0}^{\prime}g_{0}$ and $f_{i}=r_{i}f_{i}^{\prime}g_{i}$ for $1\leq i\leq k$, where $f^{\prime}_{i}=f_{i}/(f_{i},rr_{0})$ is $f_{i}$ with any factors of $rr_{0}$ removed, $g_{0}|r$ and $g_{i}|r_{0}$ for $1\leq i\leq k$. We see the constraint $p\nmid(f,f_{0})\Rightarrow p|rr_{0}$ means that $f_{0}^{\prime}=\prod_{i=1}^{k}f_{i}^{\prime}$. Therefore we can bound the double sum above by
+$\displaystyle\frac{1}{\varphi(r_{0})\varphi_{\omega}(r)}\sum_{\mathbf{f}^{\prime}\in\mathcal{D}_{k}}\frac{1}{\varphi(f^{\prime})\varphi_{\omega}(f^{\prime})}\sum_{\begin{subarray}{c}\mathbf{g}\in\mathcal{D}_{k}\\
+g_{i}|r_{0}\forall 1\leq i\leq k\end{subarray}}\frac{1}{\varphi_{\omega}(g)}\sum_{\begin{subarray}{c}g_{0}|r\\
+(g_{0},W_{0})=1\end{subarray}}\frac{1}{\varphi(g_{0})}$
+(9.64)   $\displaystyle=\frac{1}{\varphi(r_{0})\varphi_{\omega}(r)}\prod_{p\nmid WB}\Bigl(1+\frac{\omega(p)}{(p-1)(p-\omega(p))}\Bigr)\prod_{p|r_{0}}\Bigl(1+\frac{\omega(p)}{p-\omega(p)}\Bigr)\prod_{p|r,p\nmid W_{0}}\Bigl(1+\frac{1}{p-1}\Bigr).$
+The first product is $O(1)$ since it is over primes $p>2k^{2}$. Thus, simplifying the remaining products, we obtain
+(9.65)  $y_{\mathbf{r},r_{0}}\ll y_{\mathbf{r}}\tilde{y}_{r_{0}}\Bigl(\prod_{p|(r,W_{0})}\frac{p-\omega^{*}(p)}{p-\omega(p)}\Bigr)\Bigl(\prod_{p|rr_{0},p\nmid W_{0}}\frac{p(p-\omega^{*}(p))}{(p-1)(p-\omega(p))}\Bigr)\leq y_{\mathbf{r}}\tilde{y}_{r_{0}}.$
+Here we have used the fact that $\omega^{*}(p)=\omega(p)+1$ if $p\nmid W_{0}$.
+Recalling the definitions (9.57) and (7.9) of $\tilde{y}_{r_{0}}$ and $y_{\mathbf{r}}$, and applying Lemma 8.4, we find that (since $\xi\gg k(\log\log{x})^{2}/(\log{x})$)
+$\displaystyle\sum_{\mathbf{r},r_{0}}$ $\displaystyle\frac{(y_{\mathbf{r},r_{0}})^{2}}{\prod_{p|r_{0}r}(p+O(k))}\ll\Bigl(\sum_{\begin{subarray}{c}r_{0}<x^{\xi}\\
+(r_{0},W_{0})=1\end{subarray}}\frac{\tilde{y}_{r_{0}}^{2}}{\prod_{p|r_{0}}(p+O(k))}\Bigr)\Bigl(\sum_{\mathbf{r}\in\mathcal{D}_{k}}\frac{y_{\mathbf{r}}^{2}}{\prod_{p|r}(p+O(k))}\Bigr)$
+(9.66)   $\displaystyle\ll\xi(\log{R})^{k+1}\frac{W^{k}B^{k}W_{0}\mathfrak{S}_{WB}(\mathcal{L})^{2}}{\varphi(WB)^{k}\varphi(W_{0})}\prod_{p\nmid W_{0}}\Bigl(1+\frac{O(k)}{p^{2}}\Bigr)\prod_{p\nmid WB}\Bigl(1+\frac{\omega(p)}{p+O(k)}\Bigr)\Bigl(1-\frac{1}{p}\Bigr)^{k}I_{k}(F).$
+We note that the first product is $O(1)$ and the second product is $O(\mathfrak{S}_{WB}(\mathcal{L})^{-1})$, since all primes in the products are greater than $2k^{2}$ and $\omega(p)\leq k$. Thus, we obtain (recalling $\tilde{\lambda}_{1}\gg\xi\log{x}$)
+(9.67)  $\frac{\#\mathcal{A}(x)}{V\tilde{\lambda}_{1}^{2}}\sum_{\mathbf{r},r_{0}}\frac{(y_{\mathbf{r},r_{0}})^{2}}{\prod_{p|rr_{0}}(p+O(k))}\ll\xi^{-1}(\log{R})^{k-1}\#\mathcal{A}(x)\frac{W_{0}W^{k}B^{k}\mathfrak{S}_{WB}(\mathcal{L})}{V\varphi(W_{0})\varphi(WB)^{k}}I_{k}(F).$
+We now sum over residue classes $v_{0}$ mod $V$, for which $L(v_{0})$ is coprime to $\prod_{p\leq 2k^{2},p\nmid D}p$ and each of the $L_{i}(v_{0})$ are coprime to $W$. The number $N$ of such residue classes is given by
+(9.68)  $N=\prod_{\begin{subarray}{c}p|W\\
+p\nmid D\Delta_{L}\end{subarray}}(p-\omega(p)-1)\prod_{\begin{subarray}{c}p|W\\
+p|D\Delta_{L}\end{subarray}}(p-\omega(p))\prod_{\begin{subarray}{c}p|V/W\\
+p\nmid Da_{0}\end{subarray}}(p-1)\prod_{\begin{subarray}{c}p|V/W\\
+p|Da_{0}\end{subarray}}p.$
+This then gives,
+(9.69)  $\displaystyle\sum_{n\in\mathcal{A}(x)}\mathbf{1}_{\mathcal{S}(\xi;D)}(L(n))w_{n}\ll\xi^{-1}\frac{B^{k}}{\varphi(B)^{k}}(\log{R})^{k-1}\#\mathcal{A}(x)\mathfrak{S}_{WB}(\mathcal{L})I_{k}(F)\frac{NW_{0}W^{k}}{V\varphi(W_{0})\varphi(W)^{k}}.$
+Finally, by calculation we find that
+$\displaystyle\frac{NW_{0}W^{k}}{V\varphi(W_{0})\varphi(W)^{k}}$ $\displaystyle=\frac{\mathfrak{S}_{B}(\mathcal{L})\Delta_{L}D}{\mathfrak{S}_{WB}(\mathcal{L})\varphi(\Delta_{L}D)}\prod_{\begin{subarray}{c}p|(\Delta_{L},V)\\
+p\nmid a_{0}WD\end{subarray}}\frac{p-1}{p}\prod_{\begin{subarray}{c}p|W\\
+p\nmid\Delta_{L}D\end{subarray}}\frac{(p-\omega(p)-1)p}{(p-\omega(p))(p-1)}$
+(9.70)   $\displaystyle\leq\frac{\mathfrak{S}_{B}(\mathcal{L})\Delta_{L}D}{\mathfrak{S}_{WB}(\mathcal{L})\varphi(\Delta_{L})\varphi(D)}.$
+This gives the result. ∎    Proposition 9.5.
+Let $w_{n}$ be as described in Section 7. For $L\in\mathcal{L}$ and $\rho\leq\theta/10$, we have
+$\sum_{n\in\mathcal{A}(x)}\Bigl(\sum_{\begin{subarray}{c}p|L(n)\\
+p<x^{\rho}\\
+p\nmid B\end{subarray}}1\Bigr)w_{n}\ll\rho^{2}k^{4}(\log{k})^{2}\mathfrak{S}_{B}(\mathcal{L})\#\mathcal{A}(x)(\log{R})^{k}I_{k}(F).$
+The implied constant depends only on $\theta,\alpha$ and the implied constants from (7.1) and (7.2).    Proof.
+We let $L(n)=L_{m}(n)=a_{m}n+b_{m}$ be the $m^{th}$ function in $\mathcal{L}$. As with Propositions 9.1 and 9.2, we consider the sum restricted to $n\equiv v_{0}\pmod{W}$ for some $v_{0}$ with $(\prod_{i=1}^{k}L_{i}(v_{0}),W)=1$, since the other choices of $v_{0}$ make no contribution. This means we can also restrict the sum to $p\nmid W$.
+Expanding the square and swapping the order of summation gives
+(9.71)  $\sum_{\begin{subarray}{c}n\in\mathcal{A}(x)\\
+n\equiv v_{0}\pmod{W}\end{subarray}}\Bigl(\sum_{\begin{subarray}{c}p|L(n)\\
+p<x^{\rho}\\
+p\nmid WB\end{subarray}}1\Bigr)w_{n}=\sum_{\begin{subarray}{c}p<x^{\rho}\\
+p\nmid WB\end{subarray}}\sum_{\mathbf{d},\mathbf{e}\in\mathcal{D}_{k}}\lambda_{\mathbf{d}}\lambda_{\mathbf{e}}\sum_{\begin{subarray}{c}n\in\mathcal{A}(x)\\
+[d_{i},e_{i}]|L_{i}(n)\\
+n\equiv v_{0}\pmod{W}\\
+p|L_{m}(n)\end{subarray}}1.$
+The inner sum is empty unless $(d_{i}e_{i},d_{j}e_{j})=1$ for all $i\neq j$ and $(d_{i}e_{i},p)=1$ for all $i\neq m$. In this case, by the Chinese remainder theorem, we can combine the congruence conditions and see that the inner sum is $\#\mathcal{A}(x;q,a)$ for $q=[d_{m},e_{m},p]\prod_{i\neq m}[d_{i},e_{i}]$ and some $a$. We write $\#\mathcal{A}(x;q,a)=\#\mathcal{A}(x)/q+O(E_{q}^{(1)})$ as in the proof of Propostion 9.1. We treat the error $E_{q}^{(1)}$ from making this change in the same manner as in Proposition 9.1, noting that all moduli $q$ we need to consider are square-free and satisfy $q<WR^{2}x^{\rho}<x^{\theta}$, and for any $q$ there are $O(\tau_{3k+4}(q))$ choices of $\mathbf{d},\mathbf{e},p$ which give rise to the modulus $q$. Thus these error terms make a negligible contribution.
+We use (7.9) to change to our $y_{\mathbf{r}}$ variables, which gives us a main term of
+(9.72)  $\frac{\#\mathcal{A}(x)}{W}\sum_{\begin{subarray}{c}p\leq x^{\rho}\\
+p\nmid WB\end{subarray}}\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\mathbf{d},\mathbf{e}\in\mathcal{D}_{k}\\
+(d_{i}e_{i},p)=1\end{subarray}}\frac{\lambda_{\mathbf{d}}\lambda_{\mathbf{e}}}{[d_{m},e_{m},p]\prod\limits_{i\neq m}[d_{i},e_{i}]}=\frac{\#\mathcal{A}(x)}{W}\sum_{\begin{subarray}{c}p<x^{\rho}\\
+p\nmid WB\end{subarray}}\frac{1}{p}\sum_{\mathbf{r},\mathbf{s}\in\mathcal{D}_{k}}\frac{y_{\mathbf{r}}y_{\mathbf{s}}}{\varphi_{\omega}(r)\varphi_{\omega}(s)}\prod_{p^{\prime}|rs}S_{p^{\prime}}(\mathbf{r},\mathbf{s},p).$
+Here if $p^{\prime}\neq p$ then $S_{p^{\prime}}(\mathbf{r},\mathbf{s},p)=S_{p^{\prime}}(\mathbf{r},\mathbf{s})$, given by (9.5), whereas if $p^{\prime}=p$ we have
+(9.73)  $S_{p}(\mathbf{r},\mathbf{s},p)=\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\mathbf{d}|\mathbf{r},\mathbf{e}|\mathbf{s}\\
+d_{i},e_{i}|p\forall i\\
+(d_{i}e_{i},p)=1\forall i\neq m\end{subarray}}\frac{p\mu(d)\mu(e)de}{[d_{m},e_{m},p]\prod_{i\neq m}[d_{i},e_{i}]}=\begin{cases}(p-1)^{2},\qquad&p|(r_{m},s_{m}),\\
+-(p-1),&p|r_{m}s_{m},p\nmid(r_{m},s_{m}),\\
+1,&p\nmid r_{m}s_{m}.\end{cases}$
+We let $\mathbf{u}=(r_{1}/(r_{1},p),\dots,r_{k}/(r_{k},p))$ be the vector formed by removing a possible factor of $p$ from the components of $\mathbf{r}$. We note that for a fixed choice $\mathbf{u},\mathbf{s}\in\mathcal{D}_{k}$ and $p\nmid W$ we have
+(9.74)  $\sum_{\begin{subarray}{c}\mathbf{r}\in\mathcal{D}_{k}\\
+r_{i}/(r_{i},p)=u_{i}\forall i\\
+(r_{i},W_{i})=1\end{subarray}}\frac{S_{p}(\mathbf{r},\mathbf{s},p)}{\varphi_{\omega}(r)}=\frac{\mu((s_{m},p))\varphi((s_{m},p))}{\varphi_{\omega}(u)}\Bigl(1+\frac{\omega(p)-1}{p-\omega(p)}-\frac{p-1}{p-\omega(p)}\Bigr)=0.$
+Here the first term in parentheses represents the contribution when $(r,p)=1$, the second term represents the contribution when $p|r$ but $p\nmid r_{m}$ (and so there are $\omega(p)-1$ choices of which index can be a multiple of $p$) and the final term represents the contribution when $p|r_{m}$.
+We substitute $y_{\mathbf{r}}=y_{\mathbf{u}}+(y_{\mathbf{r}}-y_{\mathbf{u}})$ into our main term. By (9.74) we find the $y_{\mathbf{u}}$ term makes a total contribution of 0, leaving only the contribution from $(y_{\mathbf{r}}-y_{\mathbf{u}})$. Similarly we let $\mathbf{v}$ be the vector obtained by removing a possible factor of $p$ from $\mathbf{s}$. We make the equivalent substitution $y_{\mathbf{s}}=y_{\mathbf{v}}+(y_{\mathbf{s}}-y_{\mathbf{v}})$, with the $y_{\mathbf{v}}$ term making no contribution. By Lemma 8.2 we have
+(9.75)  $(y_{\mathbf{r}}-y_{\mathbf{u}})(y_{\mathbf{s}}-y_{\mathbf{v}})\ll Y_{\mathbf{u}}Y_{\mathbf{v}}T_{k}^{2}(\log{p})^{2}/(\log{R})^{2}.$
+Substituting this bound into our main term (9.72), we obtain the bound
+(9.76)  $\ll\frac{T_{k}^{2}\#\mathcal{A}(x)}{W}\sum_{\begin{subarray}{c}p<x^{\rho}\\
+p\nmid WB\end{subarray}}\frac{1}{p}\Bigl(\frac{\log{p}}{\log{R}}\Bigr)^{2}\sum_{\begin{subarray}{c}\mathbf{u},\mathbf{v}\\
+(u,p)=(v,p)=1\end{subarray}}Y_{\mathbf{u}}Y_{\mathbf{v}}\prod_{p^{\prime}|uv}|S_{p^{\prime}}(\mathbf{u},\mathbf{v})|\sum_{\begin{subarray}{c}\mathbf{r},\mathbf{s}\in\mathcal{D}_{k}\\
+r_{i}/(r_{i},p)=u_{i}\forall i\\
+s_{i}/(s_{i},p)=v_{i}\forall i\end{subarray}}\frac{|S_{p}(\mathbf{r},\mathbf{s},p)|}{\varphi_{\omega}(r)\varphi_{\omega}(s)}$
+A calculation reveals that the inner sum is $O(\varphi_{\omega}(u)^{-1}\varphi_{\omega}(v)^{-1})$ for all $p\nmid WB$. This gives the bound
+$\displaystyle\ll\frac{T_{k}^{2}\#\mathcal{A}(x)}{W}\sum_{\begin{subarray}{c}p<x^{\rho}\\
+p\nmid WB\end{subarray}}\frac{1}{p}\Bigl(\frac{\log{p}}{\log{R}}\Bigr)^{2}\sum_{\begin{subarray}{c}\mathbf{u},\mathbf{v}\in\mathcal{D}_{k}\\
+(u,p)=(v,p)=1\end{subarray}}\frac{Y_{\mathbf{u}}Y_{\mathbf{v}}}{\varphi_{\omega}(u)\varphi_{\omega}(v)}\prod_{p^{\prime}|uv}|S_{p^{\prime}}(\mathbf{u},\mathbf{v})|$
+(9.77)   $\displaystyle\ll\frac{T_{k}^{2}\rho^{2}\#\mathcal{A}(x)}{W}\sum_{\mathbf{u},\mathbf{v}\in\mathcal{D}_{k}}\frac{Y_{\mathbf{u}}^{2}+Y_{\mathbf{v}}^{2}}{\varphi_{\omega}(u)\varphi_{\omega}(v)}\prod_{p^{\prime}|uv}|S_{p^{\prime}}(\mathbf{u},\mathbf{v})|.$
+Here we have dropped the requirement that $(u,p)=(v,p)=1$ and used $Y_{\mathbf{u}}Y_{\mathbf{v}}\leq Y_{\mathbf{u}}^{2}+Y_{\mathbf{v}}^{2}$ for an upper bound.
+We recall from (9.5) that $S_{p^{\prime}}(\mathbf{u},\mathbf{v})=0$ unless $u=v$. By multiplicativity and from the definition (9.5) of $S_{p^{\prime}}(\mathbf{u},\mathbf{v})$, we find that given $\mathbf{u}\in\mathcal{D}_{k}$, we have
+(9.78)  $\sum_{\mathbf{v}\in\mathcal{D}_{k}}\frac{\prod_{p^{\prime}|uv}|S_{p^{\prime}}(\mathbf{u},\mathbf{v})|}{\varphi_{\omega}(v)}=\prod_{p^{\prime}|u}\Bigl(\sum_{\begin{subarray}{c}\mathbf{w}\in\mathcal{D}_{k}\\
+w_{i}|p^{\prime}\,\forall i\end{subarray}}\frac{|S_{p^{\prime}}(\mathbf{u},\mathbf{w})|}{\varphi_{\omega}(w)}\Bigr)=\prod_{p^{\prime}|u}\Bigl(\frac{p-1}{p-\omega(p)}+\frac{\omega(p)-1}{p-\omega(p)}\Bigr).$
+(Here the first term in parentheses in the final product corresponds to the $\mathbf{w}$ such that $p|(\mathbf{u},\mathbf{w})$ and the second term to the $\omega(p)-1$ choices of $\mathbf{w}$ such that $p\nmid(\mathbf{u},\mathbf{w})$.) Thus, we find
+(9.79)  $\displaystyle\sum_{\mathbf{u},\mathbf{v}\in\mathcal{D}_{k}}\frac{Y_{\mathbf{u}}^{2}+Y_{\mathbf{v}}^{2}}{\varphi_{\omega}(u)\varphi_{\omega}(v)}\prod_{p^{\prime}|uv}|S_{p^{\prime}}(\mathbf{u},\mathbf{v})|\ll\sum_{\mathbf{r}\in\mathcal{D}_{k}}\frac{Y_{\mathbf{r}}^{2}}{g(r)},$
+where $g$ is the multiplicative function defined by $g(p)=(p-\omega(p))^{2}/(p+\omega(p)-2)$. Applying Lemma 8.4, we see that this is
+(9.80)   $\displaystyle\ll\frac{B^{k}W^{k}\mathfrak{S}_{WB}(\mathcal{L})^{2}}{\varphi(WB)^{k}}(\log{R})^{k}\prod_{p\nmid WB}\Bigl(1+\frac{\omega(p)}{g(p)}\Bigr)\Bigl(1-\frac{1}{p}\Bigr)^{k}I_{k}(F_{2}),$
+By Lemma 8.6 we have $I_{k}(F_{2})\ll k^{2}I_{k}(F)$. Since any prime $p\nmid WB$ has $p>2k^{2}$ and $g(p)=p+O(k)$, we see the product is $\ll\mathfrak{S}_{WB}(\mathcal{L})^{-1}$. Thus (9.80) is
+(9.81)   $\displaystyle\ll k^{2}\frac{B^{k}W^{k}\mathfrak{S}_{WB}(\mathcal{L})}{\varphi(WB)^{k}}(\log{R})^{k}I_{k}(F).$
+Putting this all together gives
+(9.82)  $\sum_{\begin{subarray}{c}n\in\mathcal{A}(x)\\
+n\equiv v_{0}\pmod{W}\end{subarray}}\Bigl(\sum_{\begin{subarray}{c}p|L(n)\\
+p<x^{\rho}\\
+p\nmid B\end{subarray}}1\Bigr)w_{n}\ll k^{2}T_{k}^{2}\rho^{2}\#\mathcal{A}(x)\frac{B^{k}W^{k-1}\mathfrak{S}_{WB}(\mathcal{L})}{\varphi(WB)^{k}}(\log{R})^{k}I_{k}(F).$
+Summing over the $\varphi_{\omega}(W)$ residue classes mod $W$ then gives the result. ∎
+10. Acknowledgements
+I would like to thank Sary Drappeau, Andrew Granville, Dimitris Koukoulopoulos and Jesse Thorner for many useful comments and suggestions. The author is funded by a CRM-ISM postdoctoral fellowship at the Université de Montréal.
+References
+[1]  W. D. Banks, T. Freiberg, and C. L. Turnage-Butterbaugh.  Consecutive primes in tuples.  preprint, http://arxiv.org/abs/1311.7003.
+[2]  J. Benatar.  The existence of small prime gaps in subsets of the integers.  preprint, http://arxiv.org/abs/1305.0348.
+[3]  A. Castillo, C. Hall, R. J. Lemke Oliver, P. Pollack, and L. Thompson.  Bounded gaps between primes in number fields and function fields.  preprint, http://arxiv.org/abs/1403.5808.
+[4]  H. Davenport.  Multiplicative number theory, volume 74 of Graduate Texts in Mathematics.  Springer-Verlag, New York, third edition, 2000.  Revised and with a preface by Hugh L. Montgomery.
+[5]  Tristan Freiberg.  Strings of congruent primes in short intervals.  J. Lond. Math. Soc. (2), 84(2):344–364, 2011.
+[6]  D. A. Goldston, S. W. Graham, J. Pintz, and C. Y. Yıldırım.  Small gaps between products of two primes.  Proc. Lond. Math. Soc. (3), 98(3):741–774, 2009.
+[7]  D. A. Goldston, J. Pintz, and C. Y. Yıldırım.  Positive proportion of small gaps between consecutive primes.  Publ. Math. Debrecen, 79(3-4):433–444, 2011.
+[8]  G. Harman, N. Watt, and K. Wong.  A new mean-value result for Dirichlet $L$-functions and polynomials.  Q. J. Math., 55(3):307–324, 2004.
+[9]  M. N. Huxley and H. Iwaniec.  Bombieri’s theorem in short intervals.  Mathematika, 22(2):188–194, 1975.
+[10]  S. Knapowski and P. Turán.  On prime numbers $\equiv 1$ resp. $3{\rm mod}\ 4$.  In Number theory and algebra, pages 157–165. Academic Press, New York, 1977.
+[11]  A. Kumchev.  The difference between consecutive primes in an arithmetic progression.  Q. J. Math., 53(4):479–501, 2002.
+[12]  H. Li and H. Pan.  Bounded gaps between primes of the special form.  preprint, http://arxiv.org/abs/1403.4527.
+[13]  J. Maynard.  Small gaps between primes.  Ann. of Math. (2), to appear.
+[14]  M. R. Murty and V. K. Murty.  A variant of the Bombieri-Vinogradov theorem.  In Number theory (Montreal, Que., 1985), volume 7 of CMS Conf. Proc., pages 243–272. Amer. Math. Soc., Providence, RI, 1987.
+[15]  A. Perelli, J. Pintz, and S. Salerno.  Bombieri’s theorem in short intervals. II.  Invent. Math., 79(1):1–9, 1985.
+[16]  P. Pollack.  Bounded gaps between primes with a given primitive root.  preprint, http://arxiv.org/abs/1404.4007.
+[17]  D. K. L. Shiu.  Strings of congruent primes.  J. London Math. Soc. (2), 61(2):359–373, 2000.
+[18]  J. Thorner.  Bounded gaps between primes in Chebotarev sets.
+[19]  N. M. Timofeev.  Distribution of arithmetic functions in short intervals in the mean with respect to progressions.  Izv. Akad. Nauk SSSR Ser. Mat., 51(2):341–362, 447, 1987.
+[20]  Y. Zhang.  Bounded gaps between primes.  Ann. of Math. (2), 179(3):1121–1174, 2014.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

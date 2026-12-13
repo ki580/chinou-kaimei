@@ -1,0 +1,1075 @@
+The Thue-Morse and Rudin-Shapiro sequences at primes in principal number fields               Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+1.1 Digits and multiplicative structure
+1.2 Digits of integers in number fields
+1.3 Overview
+2 Setting
+2.1 Number field
+2.2 Hypotheses on $f$ and $(q,{\mathcal{D}})$
+2.3 Main result
+2.4 Plan of the paper
+2.5 Notations
+3 Lemmas
+3.1 Additive characters and van der Corput’s inequality
+3.1.1 Orthogonality
+3.1.2 Counting additive characters
+3.1.3 Van der Corput’s inequality
+3.1.4 Majorants of the fundamental tile and Poisson summation
+3.1.5 The large sieve inequality
+3.2 Numeration
+3.2.1 Carry propagation
+3.2.2 Harmonic analysis of the fundamental tile
+3.3 Fourier estimates
+3.3.1 Fourier property over the middle digits
+3.4 Sums over lattices
+3.4.1 Incomplete $L^{2}$ bound on the Fourier transform
+4 Type I sums
+5 Type II sums
+5.1 Preparatory lemma
+5.2 Van der Corput step
+5.3 Bound on $E_{4}(r,r^{\prime})$
+5.4 Bound on $E_{4}^{\prime}(r)$
+5.5 Bound on $S_{4}$
+5.5.1 Off-diagonal terms
+5.5.2 Diagonal terms
+5.5.3 Large $h$
+5.5.4 Middle-sized $h$
+5.5.5 Small $h$
+5.6 Optimization
+6 Sums over prime elements: proof of Theorem
+6.1 Combinatorial identity
+6.2 Quotient by units
+6.3 Proof of Theorem
+6.3.1 Preparations
+6.3.2 Type I sums
+6.3.3 Type II sums
+6.3.4 Conclusion
+7 Two arithmetic applications : sums of digits and Rudin-Shapiro sequences
+7.1 Sums of digits in ${\mathcal{O}}$
+7.2 Rudin-Shapiro sequences
+A Asymptotic behaviour of the addition constant
+References      License: arXiv.org perpetual non-exclusive license   arXiv:2001.07017v1 [math.NT] 20 Jan 2020
+The Thue-Morse and Rudin-Shapiro sequences at primes in principal number fields   S. Drappeau  Address: Aix Marseille Université, CNRS, Centrale Marseille, I2M UMR 7373, 13453, Marseille, France  Email address: sary-aurelien.drappeau@univ-amu.fr   and  G. Hanna  Address: Institut Élie Cartan de Lorraine, Université de Lorraine, Site de Nancy, B.P. 70239, F-54506 Vandoeuvre-lès-Nancy Cedex  Email address: gautier.hanna@univ-lorraine.fr  Date: August 24, 2026 Abstract.
+We consider a numeration system in the ring of integers ${\mathcal{O}}_{K}$ of a number field, which we assume to be principal. We prove that the property of being a prime in ${\mathcal{O}}_{K}$ is decorrelated from two fundamental examples of automatic sequences relative to the chosen numeration system: the Thue-Morse and the Rudin-Shapiro sequences. This is an analogue, in ${\mathcal{O}}_{K}$, of results of Mauduit-Rivat which were concerned with the case $K={\mathbb{Q}}$.  2010 Mathematics Subject Classification11R44 (Primary); 11A63, 11B85 (Secondary)
+1. Introduction
+1.1. Digits and multiplicative structure
+The present work is concerned with the interaction between the additive, multiplicative, and numeration properties of numbers, which is a reccurrent motivating theme in analytic number theory. The recent years, a lot of progress has been made on our understanding of digits of multiplicatively constrained integers (e.g. primes): see [20, 19, 11, 44, 45, 28, 14] for sum of digits of primes in residue classes, [29, 7, 65] for primes with restricted digits, or [43, 15, 17, 46, 16] for digits of polynomials. Here we are interested in two particular digital functions (defined in terms of digit expansion), the sum-of-digits function
+$s_{q}(n):=\sum_{0\leq j<J}b_{j}\qquad\text{if }n=\sum_{0\leq j<J}b_{j}q^{j},\ b_{j}\in\{0,\dotsc,q-1\}.$
+and the Rudin-Shapiro sequence
+$r(n):=\sum_{0\leq j<J-1}b_{j}b_{j+1}\qquad\text{if }n=\sum_{0\leq j<J}b_{j}2^{j},\ b_{j}\in\{0,1\}.$
+Given a fixed integer $m$, the functions $n\mapsto s_{q}(n)\ ({\rm mod\ }m)$ and $n\mapsto r(n)\ ({\rm mod\ }m)$ are two particular instances of automatic sequences, and it is predicted by Sarnak’s Möbius randomness conjecture [60] (in one of its lowest complexity case) that they should not be correlated with integer factorization, in the precise sense that the Möbius function should have average zero along automatic sequences. For the sum-of-digit function, this expectation goes back to conjectures of Gel’fond [21]. This question was solved, in a strong quantitative form, by Mauduit and Rivat [44] for the sum-of-digit case, then by the same authors [45] for the Rudin-Shapiro case; and finally the full Sarnak conjecture for automatic sequences was proved by Müllner [51]. The arguments in [45] are one of the crucial inputs in [51].
+1.2. Digits of integers in number fields
+Our aim is to take up the study [45] and explore the corresponding questions in number fields. Let $K/{\mathbb{Q}}$ be an algebraic extension, and ${\mathcal{O}}_{K}$ be its ring of integers. We endow ${\mathcal{O}}_{K}$ with a numeration structure, in the following way.   Definition 1.
+Let $q\in{\mathcal{O}}_{K}\smallsetminus\{0\}$ and ${\mathcal{D}}\subset{\mathcal{O}}_{K}$ be a set of representatives of ${\mathcal{O}}_{K}/(q)$. We call the pair $(q,{\mathcal{D}})$ a number system with the finiteness property (FNS) if:
+—
+$0\in{\mathcal{D}}$,
+—
+the Galois conjugates of $q$ have moduli larger than $1$,
+—
+every $n\in{\mathcal{O}}_{K}$ has an expansion of the form $n=\sum_{0\leq j<J}b_{j}q^{j}$, where $b_{j}\in{\mathcal{D}}$.
+We make a small account of works on these systems in Section 2.1 below; see also Section 3.1 of the survey [4] for a discussion in the broad context of numeration systems.
+The smallest $J\in{\mathbb{N}}_{\geq 0}$ such that $b_{j}=0$ for $j\geq J$ will be called the length of $n$. The simplest non-rational example is the case $K={\mathbb{Q}}(i)$, $q=-1+i$, and ${\mathcal{D}}=\{0,1\}$; see [37, p. 206]. We make an account of existing works on number systems relevant to our case in Section 2.1 below, and refer to [4] for more references on this topic.
+Our aim is to show that this numeration structure does not correlate with the multiplicative structure of ${\mathcal{O}}_{K}$. We will assume, throughout, that ${\mathcal{O}}_{K}$ is principal, so that it is a unique factorization domain. We present our results in the representative cases of the generalized sum-of-digit and Rudin-Shapiro functions.
+Define, for all $n\in{\mathcal{O}}_{K}$, the sum-of-digits function $s(n)=s_{q,{\mathcal{D}}}(n)$ as
+(1.1)  $s_{q,{\mathcal{D}}}(n):=\sum_{0\leq j<J}b_{j}\qquad\text{if }n=\sum_{0\leq j<J}b_{j}q^{j},\ b_{j}\in{\mathcal{D}}.$
+Several aspects of this function have been studied in the past: asymptotic formula for the mean-value and fluctuations in its the constant term [26, 68], equidistribution modulo $1$ [25], central limit theorems [24, 41], and equidistribution along squares [48]. In the case $q=-1+i$, ${\mathcal{D}}=\{0,1\}$, we have $s_{q,{\mathcal{D}}}(n)\in{\mathbb{N}}$, and as a special case of [25, Theorem 11] we have that for any $\alpha\in{\mathbb{R}}\smallsetminus{\mathbb{Q}}$, the multi-sets
+$\{\alpha s_{q}(n),\ n\in{\mathcal{O}}_{K}\text{ of length }\leq J\}$
+become equidistributed modulo $1$ as $J\to\infty$.
+We are interested in this question when $n$ is restricted to be prime in ${\mathcal{O}}_{K}$. In [18, 49], this problem was addressed in the Gaussian integer setting $K={\mathbb{Q}}(i)$, using the approach of [44]. The question of whether the same method holds for other number systems was left open; the case when $K$ is imaginary quadratic has specific aspects, notably the fact that multiplication by a complex number is a similarity, which are implicitely at play in [49]. We show that the expected statement in fact holds in full generality.   Theorem 1.
+Suppose that ${\mathcal{O}}_{K}$ is a unique factorization domain, let $(q,{\mathcal{D}})$ be a number system with the finiteness property, and $\phi:K\to{\mathbb{R}}$ be a linear form. Then, as $J\to\infty$, the multi-sets
+(1.2)  $\{\phi(s_{q}(p)),\ p\in{\mathcal{O}}_{K}\text{ prime of length }\leq J\}$
+becomes equidistributed modulo $1$ if and only if $\phi(b)\in{\mathbb{R}}\smallsetminus{\mathbb{Q}}$ for some $b\in{\mathcal{D}}$.
+Under the appropriate conditions, which are more involved, a similar equidistribution statement holds for linear maps $\phi:K\to{\mathbb{R}}^{d}$ where $d=[K:{\mathbb{Q}}]$. Note also that we have chosen, for simplicity only, to control the size of $p$ by its digital length.
+We next turn to the Rudin-Shapiro sequence, which was introduced due to the extremal properties of its associated trigonometric polynomials [59, 62]. We consider the multidimensional variants constructed in [5]: we call $(q,{\mathcal{D}})$ a binary FNS if $\card({\mathcal{D}})=2$. Binary NFS were characterized in [6]. We define a function $r_{q,{\mathcal{D}}}:{\mathcal{O}}_{K}\to{\mathbb{N}}$ by
+(1.3)  $r_{q,{\mathcal{D}}}(n):=\sum_{0\leq j<J-1}{\mathbf{1}}(b_{j}b_{j+1}\neq 0)\qquad\text{if }n=\sum_{0\leq j<J}b_{j}q^{j},\ b_{j}\in{\mathcal{D}},$
+where ${\mathbf{1}}(n\neq 0)$ is $0$ or $1$ according to whether $n=0$ or not.
+This sequence is a non-trivial and natural instance of a digital function which has much less useful analytic properties than $s_{q,{\mathcal{D}}}$: it is not $q$-additive, and by analogy with the rational case, we do not expect its discrete Fourier transforms to have better than square-root cancellation in $L^{1}$ norm (as opposed to $s_{q,{\mathcal{D}}}$). The arguments in [45] were partly designed to work without these useful analytic properties.
+In [13], this function was considered in the general setting of “block-additive functions”. There it was shown, using ergodic methods, that for any $\alpha\in{\mathbb{R}}\smallsetminus{\mathbb{Q}}$, the multi-sets
+$\{\alpha r_{q,{\mathcal{D}}}(n),\ n\in{\mathcal{O}}_{K}\text{ of length }\leq J\}$
+become equidistributed modulo $1$ as $J\to\infty$11 1 The authors of [13] work exclusively in the Knuth setting $(q,{\mathcal{D}})=(-1+i,\{0,1\})$, but the statement above can be easily deduced from our arguments..
+We show that the corresponding statement holds for primes in full generality.   Theorem 2.
+Suppose that $K$ is a unique factorization domain, let $(q,{\mathcal{D}})$ be a binary FNS, and $\alpha\in{\mathbb{R}}\smallsetminus{\mathbb{Q}}$. Then, as $J\to\infty$, the multi-sets
+(1.4)  $\{\alpha r_{q,{\mathcal{D}}}(p),\ p\in{\mathcal{O}}_{K}\text{ prime of length}\leq J\}$
+becomes equidistributed modulo $1$.
+As we mentioned in the introduction, in the recent work [51] pertaining to the case $K={\mathbb{Q}}$, the Sarnak conjecture was fully solved for automatic sequences detecting integers given by their usual digital expansion. By combining the arguments of Sections 4.1–4.2 of [51] with the work presented here, we expect that the Möbius function
+$\mu_{K}(n)=\begin{cases}(-1)^{k}&\text{ if }n\text{ is, up to units, a product of }k\text{ distinct primes},\\
+0&\text{ otherwise},\end{cases}$
+is asymptotically orthogonal to the output of an automaton reading the digits of $f$ in any FNS. Here, however, we choose to remain in the formalism of [45], having in mind only the sum-of-digits and the Rudin-Shapiro sequence. The input required to handle arbitrary automatic sequences does not substantially differ from [51] and we believe it would obfuscate the “number field” aspects of our arguments. We also believe that by mixing the arguments of [46] with the ones presented here, one should be able to show that the multi-sets $\{\alpha r_{q,{\mathcal{D}}}(n^{2}),n\in{\mathcal{O}}_{K}\text{ of length}\leq J\}$ become equidistributed as $J\to\infty$ if $\alpha\not\in{\mathbb{Q}}$.
+Another interesting direction would be to restrict the sets (1.2), (1.4) to rationals that are prime in ${\mathcal{O}}_{K}$, which form a very sparse subset of all primes. The arguments presented here are, in their present form, not effective enough to address this question. Note however that partial results have been proved in [26] for the average of the sum-of-digit function, without the primality condition.
+1.3. Overview
+The difficulties we encounter in Theorems 1 and 2 are of two kinds.
+The first is related to point-counting on lattices, and the “skewing phenomenon”. The multiplication by $q$, viewed as a map on the lattice ${\mathcal{O}}_{K}$, can be quite far from a similarity in general, depending on the relative moduli of Galois conjugates of $q$. This can induce an inefficiency in lattice-point counting estimates in large dilates $q^{\nu}{\mathcal{O}}_{K}$. The effect of this skewing will be counteracted by systematically using Dirichlet’s theorem on the structure of the group of units.
+The second, more substantial difficulty is the harmonic analysis of the fundamental tile
+${\mathcal{F}}=\{\sum_{j\geq 1}b_{j}q^{-j},b_{j}\in{\mathcal{D}}\}.$
+By contrast with earlier works, the method of [45], which we take up here, makes a particularly extensive use of information on the Fourier transform ${\widehat{\chi}_{\mathcal{F}}}$ of the indicator function $\chi_{\mathcal{F}}$ of ${\mathcal{F}}$ (viewed as a subset of ${\mathbb{R}}^{d}$ through a choice of basis of ${\mathcal{O}}_{K}$). In the classical case $K={\mathbb{Q}}$, the fundamental tile is an interval (see [45, Lemma 1]), so that we have explicit expressions and bounds for its Fourier transform. In the general case, and in fact already for the Knuth setting $K={\mathbb{Q}}(i)$, $(q,{\mathcal{D}})=(-1+i,\{0,1\})$, the fundamental tile has a non-trivial fractal boundary, known as the “twin-dragon” in the Knuth case ([42, p. 66], [37, p. 206]). The Fourier transform ${\widehat{\chi}_{{\mathcal{F}}}}$ does not decay uniformly enough for the method to naively go through22 2 The analysis of the rates of decay of functions such as ${\widehat{\chi}}_{{\mathcal{F}}}$ is in fact an important object of study in wavelet theory; see the references in Section 3.2.2.. To handle this, we rework the arguments of [45] so as to require as few information of the Fourier transform as possible: as we will show, the arguments of [45] can be recast so that the only essential input is an $L^{2}$ bound on ${\widehat{\chi}}_{{\mathcal{F}}}$, which we will obtain easily from Parseval’s identity.
+2. Setting
+2.1. Number field
+Let $K$ be a number field, with its trace map denoted ${\left\langle{x}\right\rangle}=\Tr(x)=\Tr_{K/{\mathbb{Q}}}(x)$. We abbreviate throughout
+${\mathcal{O}}:={\mathcal{O}}_{K}.$
+We denote ${\mathcal{O}}^{\vee}$ the dual of ${\mathcal{O}}$ for the scalar product $(x,y)\mapsto\Tr(xy)$. It is a fractional ideal, and the different ideal ${\mathfrak{D}}_{K}:=({\mathcal{O}}^{\vee})^{-1}\subset{\mathcal{O}}$ is of norm equal to the discrimant of $K$ [54, Chapter 4.1].
+Given a base $q\in{\mathcal{O}}$, all of whose conjugates have moduli greater than $1$, and a set of digits ${\mathcal{D}}$, assume that any element of $n\in{\mathcal{O}}$ has a unique base $q$ expansion
+$n=\sum_{j=0}^{r}b_{j}q^{j},\qquad r\in{\mathbb{N}},b_{j}\in{\mathcal{D}}.$
+On the other hand, when the ring ${\mathcal{O}}$ is principal, $n$ also possesses a factorisation $n=p_{1}\dotsb p_{\ell}$ as a product of prime elements, which is also unique up to order and multiplication by units.
+Let $(\omega_{1},\dotsc,\omega_{d})$ be a ${\mathbb{Z}}$-basis of ${\mathcal{O}}$, and $(\omega^{\vee}_{1},\dotsc,\omega^{\vee}_{d})$ its dual basis ${\mathcal{O}}^{\vee}$. For any $(x_{j})_{1\leq j\leq d}$, $(y_{j})_{1\leq j\leq d}\in{\mathbb{R}}^{d}$, denote
+$\iota(x_{1},\dotsc,x_{d})=\sum_{j=1}^{d}x_{j}\omega_{j},\qquad\iota^{\vee}(y_{1},\dotsc,y_{d})=\sum_{j=1}^{d}y_{j}\omega^{\vee}_{j}.$
+Note that $K=\iota({\mathbb{Q}}^{d})=\iota^{\vee}({\mathbb{Q}}^{d})$, and
+(2.1)  ${\mathcal{O}}=\iota({\mathbb{Z}}^{d}),\qquad{\mathcal{O}}^{\vee}=\iota^{\vee}({\mathbb{Z}}^{d}).$
+We fix a norm $\|\cdot\|$ on ${\mathbb{R}}^{n}$, and when $x\in K$, we use the notation $\|x\|$ to mean $\|\iota^{-1}(x)\|$.
+We denote $G_{K}:={\rm Gal}(K/{\mathbb{Q}})$, and given $\pi\in G_{K}$ and $x\in K$, we denote $x^{\pi}:=\pi(x)$.
+We pick a base $q\in{\mathcal{O}}$ and assume that all conjugates of $q$ have modulus $>1$. Let ${\mathcal{D}}$ be a set of representatives of ${\mathcal{O}}/(q)$ containing $0$. Borrowing the terminology of [56], we call such a pair $(q,{\mathcal{D}})$ a number system. If every $n\in{\mathcal{O}}$ has a finite expression
+$n=\sum_{j=0}^{r}b_{j}q^{j}$
+with $b_{j}\in{\mathcal{D}}$ and $r\geq 0$, then we say that $(q,{\mathcal{D}})$ has the finiteness property. Note that such an expansion, if it exists, is unique. We use the abbreviation FNS to designate a number system with the finiteness property.
+Given a pair $(q,{\mathcal{D}})$, Kovács and Pethő [39] have shown that the question of whether $(q,{\mathcal{D}})$ is a FNS can be decided algorithmically in finite time (they also characterize completely such number systems in positive characteristics). Gröchenig and Haas [27, Theorem 2.2] have shown that it corresponds exactly to a certain explicit matrix having spectral radius $<1$ (which is equivalent to the existence of cycles in a certain directed graph, which we will mention below in Section 3.2.1). The FNS are characterized for $d=1$ in Theorem 2.3 of [27]; in the same paper, the authors characterize the numbers $q$ which can arise as the bases of FNS for the field $K={\mathbb{Q}}(i)$.
+If $(q,{\mathcal{D}})$ is a number system with ${\mathcal{D}}=\{0,\dotsc,N(q)-1\}$, the pair $(q,{\mathcal{D}})$ is called a canonical number system (CNS). The fields $K$ which admit a CNS with the finiteness property have been characterized in [38]: they are exactly those fields for which ${\mathcal{O}}$ has a primitive element. Many works have been devoted to deciding whether a given pair $(q,{\mathcal{D}})$ is a CNS with the finiteness property. The problem was completely solved in the quadratic case $d=2$ by Kátai and Szabó [35] and Kátai and Kovács [33, 34]. For $d\geq 3$, only partial results are known; Akiyama and Pethő [2] construct an algorithm which determines whether $(q,{\mathcal{D}})$ is a CNS with the finiteness property using only the coefficients of the minimal polynomial of $q$. Other partial results have been proved for $d=3$ [1] and $d=4$ [8].
+Returning to general number systems, Germán and Kovács [22] proved that any $q$ having all its conjugates of moduli $<1/2$ admits a set of digits ${\mathcal{D}}$ for which $(q,{\mathcal{D}})$ is a FNS.
+From now on, we assume that $(q,{\mathcal{D}})$ has the finiteness property.
+Let ${\mathcal{F}}$ be the fundamental tile
+(2.2)  ${\mathcal{F}}=\Big\{\sum_{j=1}^{r}b_{j}q^{-j},r\geq 1,b_{j}\in{\mathcal{D}}\Big\}.$
+We will state in Section 3.2.2 below the basic properties of ${\mathcal{F}}$; for now, let us simply mention that there exist $R_{\mathcal{F}}^{-},R_{\mathcal{F}}^{+}>0$ (depending on $(q,{\mathcal{D}})$ and $\|\cdot\|$) such that
+(2.3)  $\{x\in K,\|x\|\leq R_{{\mathcal{F}}}^{-}\}\subset{\mathcal{F}}\subset\{x\in K,\|x\|\leq R_{{\mathcal{F}}}^{+}\}.$
+In particular, since all the conjugates of $q$ have moduli $>1$, for some $\Lambda\in{\mathbb{N}}$ there holds
+(2.4)  $({\mathcal{F}}+{\mathcal{F}})\cup(-{\mathcal{F}})\cup({\mathcal{F}}\cdot{\mathcal{F}})\subset q^{\Lambda}{\mathcal{F}}.$
+For any integer $\kappa\geq 0$, we define
+${\mathcal{N}}_{\kappa}:=\Big\{\sum_{j=0}^{\kappa-1}b_{j}q^{j},b_{j}\in{\mathcal{D}}\Big\}.$
+2.2. Hypotheses on $f$ and $(q,{\mathcal{D}})$
+We work with the formalism introduced in [45], which assumes two hypotheses of different nature on $f$.   Definition 2.
+We say that $f$ satisfies the Carry property if there exists a number $\eta_{1}>0$ such that for any $\kappa,\lambda,\rho\in{\mathbb{N}}$ with $\rho\leq\lambda$, the number of $v\in{\mathcal{N}}_{\lambda}$ such that
+(2.5)  $f(u_{1}+u_{2}+vq^{\kappa})\overline{f(u_{1}+vq^{\kappa})}\neq f_{\kappa+\rho}(u_{1}+u_{2}+vq^{\kappa})\overline{f_{\kappa+\rho}(u_{1}+vq^{\kappa})}$
+for some $(u_{1},u_{2})\in{\mathcal{N}}_{\kappa}^{2}$, is bounded by $O(N(q)^{\lambda-\eta_{1}\rho})$.    Definition 3.
+We say that $f$ satisfies the Fourier property if there exist a non-decreasing function $\gamma:{\mathbb{N}}\to{\mathbb{R}}_{+}$, and $c>0$, such that uniformly for $\lambda\in{\mathbb{N}}$, $\kappa\leq c\lambda$ and $t\in K$,
+(2.6)  $\sum_{v\in{\mathcal{N}}_{\lambda}}f(vq^{\kappa}){\rm e}^{2\pi i{\left\langle{tv}\right\rangle}}\ll N(q)^{\lambda-\gamma(\lambda)}.$
+As is noted in [45, eq. (26)], if (2.6) holds then we always have
+(2.7)  $\gamma(\lambda)\leq\lambda/2.$
+We define the following two “distortion” parameters on the number system:
+(2.8)  $\Theta:=\max_{\pi\in G_{K}}\frac{d\log|q^{\pi}|}{\log N(q)}\geq 1,$
+(2.9)  $\theta:=\min_{\pi\in G_{K}}\frac{d\log|q^{\pi}|}{\log N(q)}>0.$
+Note that the inequality in (2.8) is obvious, and that the inequality in (2.9) follows from the assumption, made in Section 2.1, that the Galois conjugates of $q$ have moduli $>1$, in other words $\left|x^{\pi}\right|>1$ for all $\pi\in G_{K}$.
+As a consequence of (2.9), the multiplication matrix associated to $q^{-1}$ has spectral radius at most $N(q)^{-\theta}<1$ (it is asymptotically contractant). We will use repeatedly the Gelfand inequality in the form
+(2.10)  $\|q^{\lambda}\|\ll_{q}\lambda^{d-1}N(q)^{\Theta\lambda},\qquad\|q^{-\lambda}\|\ll_{q}\lambda^{d-1}N(q)^{-\theta\lambda},$
+for $\lambda\in{\mathbb{N}}_{>0}$, see [75, Lemma 2.3].
+2.3. Main result
+Our main result is the proof of the following statement, which shows that the analogue of [45] holds in number fields in the most general formulation.   Theorem 3.
+Assume that ${\mathcal{O}}$ is principal, $(q,{\mathcal{D}})$ is a FNS, and $f:{\mathcal{O}}\to{\mathbb{C}}$ has the Carry and Fourier properties with the above notations, and $c\geq 20\Theta\theta^{-1}$. There exist $C,\delta,\eta_{2}>0$, with $\delta\asymp\eta_{1}\eta_{2}d^{-1}\min\{\eta_{1}\eta_{2},\theta\}$, such that for all $\lambda\in{\mathbb{N}}_{>0}$, we have
+(2.11)  $\sum_{\begin{subarray}{c}p\in{\mathcal{N}}_{\lambda}\\
+p\text{ prime}\end{subarray}}f(p)\ll_{K,q,{\mathcal{D}}}\lambda^{C}N(q)^{\lambda-\delta\gamma(\frac{\lambda}{100\Theta\theta^{-1}})}.$
+The constant $\eta_{2}$ is a natural parameter associated the addition automaton of the NFS $(q,{\mathcal{D}})$; in particular it depends only on $(q,{\mathcal{D}})$. It is formally introduced below in Lemma 8. In Appendix A below, we study the asymptotic behaviour of this constant in infinite families of canonical number systems $q=-m+x$, $m\in{\mathbb{N}}$, $m\to\infty$.
+2.4. Plan of the paper
+After compiling technical lemmas in Section 3, we state and prove our type I and II estimates in Sections 4 and 5. We then prove Theorem 3 in Section 6, and deduce Theorems 1 and 2 in Section 7. Appendix A is concerned with a subsidiary result on asymptotic behaviour of carry constants.
+2.5. Notations
+In the sequel, we abbreviate
+$Q:=N(q),$
+${\rm e}(z):={\rm e}^{2\pi iz}.$
+It will also be useful to denote, for $\lambda\in{\mathbb{N}}$ and $t\in K$,
+(2.12)  ${\rm e}_{\lambda}(t)={\rm e}\Big({\left\langle{\frac{t}{q^{\lambda}}}\right\rangle}\Big).$
+We recall the definitions (2.3), and we let further
+(2.13)  $R_{\mathcal{F}}^{*}=\sup_{x\in{\mathcal{F}}}\prod_{\pi\in G_{K}}(1+\left|x^{\pi}\right|).$
+All implied constants will be allowed to depend on $K$, $q$ and ${\mathcal{N}}$, unless otherwise stated.
+3. Lemmas
+On many occasions, we will use the following simple bounds on norms of products.   Lemma 1.
+(1)
+For all $x,y\in K$, $\|xy\|\ll\|x\|\|y\|$,
+(2)
+For all $x\in K\smallsetminus\{0\}$, $\|x^{-1}\|\ll N(x)^{-1}\|x\|^{d-1}$.      Proof.
+The first part is obvious. The second part follows from $N(x)=\prod_{\pi\in G_{K}}x^{\pi}$. Indeed, writing $x=\sum_{i=1}^{d}x_{i}\omega_{i}$ with $x_{i}\in{\mathbb{Q}}$, then for any $k\in\{1,\dotsc,d\}$, we have
+$\displaystyle{\left\langle{\omega^{\vee}_{k}x^{-1}}\right\rangle}={}$ $\displaystyle N(x)^{-1}{\left\langle{\omega^{\vee}_{k}\sum_{(i_{\pi})_{\pi\neq\id}}\prod_{\pi\neq\id}x_{i_{\pi}}\omega_{i_{\pi}}}\right\rangle}$
+$\displaystyle={}$ $\displaystyle N(x)^{-1}\sum_{(i_{\pi})_{\pi\neq\id}}\Big(\prod_{\pi\neq\id}x_{i_{\pi}}\Big){\left\langle{\omega^{\vee}_{k}\prod_{\pi\neq\id}\omega_{i_{\pi}}}\right\rangle}$
+$\displaystyle\ll{}$ $\displaystyle N(x)^{-1}\|x\|^{d-1}.$
+∎
+We also state now an upper-bound for the number of units in a certain angle.   Lemma 2.
+For all $x\in K^{\ast}$, we have
+$\card\big\{{\varepsilon}\in{\mathcal{O}}^{\ast},\|{\varepsilon}/x\|\leq 1\big\}\ll(\log(2+N(x)))^{d-1},$
+where the implicit constant may depend on $K$ and $\|\cdot\|$.    Proof.
+Shifting by a suitable unit (as in [53, p.55, eq. (1.4)]), we may assume that $\left|x^{\pi}\right|\asymp N(x)^{1/d}$ for all $\pi\in G_{K}$. The condition $\|{\varepsilon}/x\|\leq 1$ then implies $\left|{\varepsilon}^{\pi}\right|\ll N(x)^{1/d}$. Since ${\varepsilon}\in{\mathcal{O}}^{\ast}$, we also deduce $\left|{\varepsilon}^{\pi}\right|=\prod_{\pi^{\prime}\neq\pi}\left|{\varepsilon}^{\pi^{\prime}}\right|^{-1}\gg N(x)^{1/d-1}$. Let $({\varepsilon}_{1},\dotsc,{\varepsilon}_{r})$ be a ${\mathbb{Z}}$-basis of the free part of ${\mathcal{O}}^{\ast}$ [55, Theorem I.7.3] (where $r\leq d-1$). We are then reduced to counting the number of tuples $(n_{1},\dotsc,n_{r})\in{\mathbb{Z}}^{r}$ such that
+$\sum_{j=1}^{r}n_{j}\log|{\varepsilon}_{j}^{\pi}|=O(\log(2+N(x)))$
+for all $\pi\in G_{K}$. Inverting this condition by using a subset of embeddings of size $r$ as in [53, p.55], we find that there are at most $O(\log(2+N(x))^{r})$ solutions, whence the claimed bound. ∎
+3.1. Additive characters and van der Corput’s inequality
+3.1.1. Orthogonality
+We recall the following orthogonality relations.   Lemma 3.
+For all $q\in{\mathcal{O}}\smallsetminus\{0\}$ and $\xi\in{\mathcal{O}}^{\vee}$, we have
+$\frac{1}{Q}\sum_{n\in{\mathcal{O}}/q}{\rm e}({\left\langle{q^{-1}n\xi}\right\rangle})=\begin{cases}1&\text{if }\xi\in q{\mathcal{O}}^{\vee},\\
+0&\text{otherwise,}\end{cases}$
+and similarly, for all $n\in{\mathcal{O}}$,
+$\frac{1}{Q}\sum_{\xi\in{\mathcal{O}}^{\vee}/q}{\rm e}({\left\langle{q^{-1}\xi n}\right\rangle})=\begin{cases}1&\text{if }n\in q{\mathcal{O}},\\
+0&\text{otherwise.}\end{cases}$
+3.1.2. Counting additive characters
+In Section 4 below, we will require properties of additive characters in ${\mathcal{O}}$, which we quote from [31, p. 179]. We recall that given an integral ideal ${\mathfrak{m}}$ and an additive character $\sigma\pmod{{\mathfrak{m}}}$, we say that $\sigma$ is a proper additive character modulo ${\mathfrak{m}}$ if $\sigma$ is not periodic ${\mathfrak{n}}$ for any integral ideal ${\mathfrak{n}}\supsetneq{\mathfrak{m}}$.
+We will mainly work with additive characters of the form $n\mapsto{\rm e}({\left\langle{nk/m}\right\rangle})$, for $m\in{\mathcal{O}}$, $k\in{\mathcal{O}}^{\vee}/m$ and $m\neq 0$. In this context, given an additive character $\sigma$, let us denote
+$(k,m)\sim\sigma\quad\iff\quad\forall n\in{\mathcal{O}},\sigma(n)={\rm e}({\left\langle{nk/m}\right\rangle}).$
+Note that for any such $k$ and $m$, there is a unique pair $({\mathfrak{m}},\sigma)$, where ${\mathfrak{m}}$ containing $m$, and a unique proper additive character $\sigma\ ({\rm mod\ }{\mathfrak{m}})$, such that $(k,m)\sim\sigma$.   Lemma 4.
+Let $\mu\in{\mathbb{N}}_{>0}$, and $\sigma\ ({\rm mod\ }{\mathfrak{m}})$ be a proper additive character. Then
+$\sum_{\begin{subarray}{c}m\in{\mathcal{N}}_{\mu}\\
+k\in{\mathcal{O}}^{\vee}/m\\
+(k,m)\sim\sigma\end{subarray}}\frac{1}{N(m)}\ll\frac{\mu^{d}}{N({\mathfrak{m}})}.$      Proof.
+For any $m$ on the left-hand side, there can be at most one $k\in{\mathcal{O}}^{\vee}/m$ for which $(k,m)\sim\sigma$. Moreover, since $\sigma$ is proper, this can only happen if ${\mathfrak{m}}\mid m$. Therefore, the quantity on the left-hand side is at most $\sum_{m\in{\mathcal{N}}_{\mu}\cap{\mathfrak{m}}}\frac{1}{N(m)}$. We sort this sum according the principal ideal ${\mathfrak{a}}=(m)$. First note that $N(m)\leq R_{\mathcal{F}}^{\ast}Q^{\mu}$ (we recall the definition (2.13)). Then
+$\sum_{m\in{\mathcal{N}}_{\mu}\cap{\mathfrak{m}}}\frac{1}{N(m)}\leq\sum_{\begin{subarray}{c}{\mathfrak{a}}\text{ principal}\\
+{\mathfrak{m}}\mid{\mathfrak{a}}\\
+N({\mathfrak{a}})\leq R_{\mathcal{F}}^{\ast}Q^{\mu}\end{subarray}}\frac{1}{N({\mathfrak{a}})}\sum_{\begin{subarray}{c}m\in{\mathcal{N}}_{\mu}\\
+(m)={\mathfrak{a}}\end{subarray}}1.$
+For all ${\mathfrak{a}}$ in the first sum, we pick a generator $u\in{\mathcal{O}}$ such that $|u^{\pi}|\asymp N({\mathfrak{a}})^{1/d}$ for all field imbedding $\pi\in G_{K}$. Then the second sum is
+$\sum_{\begin{subarray}{c}m\in{\mathcal{N}}_{\mu}\\
+(m)={\mathfrak{a}}\end{subarray}}1=\sum_{\begin{subarray}{c}{\varepsilon}\in{\mathcal{O}}^{\ast}\\
+{\varepsilon}u\in{\mathcal{N}}_{\mu}\end{subarray}}1\leq\sum_{\begin{subarray}{c}{\varepsilon}\in{\mathcal{O}}^{\ast}\\
+\|{\varepsilon}u/q^{\mu+C}\|\leq 1\end{subarray}}\ll\mu^{d-1}$
+for a constant $C>0$ (depending on ${\mathcal{F}}$) and by Lemma 2. We deduce
+$\sum_{\begin{subarray}{c}{\mathfrak{a}}\text{ principal}\\
+{\mathfrak{m}}\mid{\mathfrak{a}}\\
+N({\mathfrak{a}})\leq R_{\mathcal{F}}^{*}Q^{\mu}\end{subarray}}\frac{1}{N({\mathfrak{a}})}\sum_{\begin{subarray}{c}m\in{\mathcal{N}}_{\mu}\\
+(m)={\mathfrak{a}}\end{subarray}}1\ll\mu^{d-1}\sum_{\begin{subarray}{c}{\mathfrak{a}}\text{ ideal}\\
+{\mathfrak{m}}\mid{\mathfrak{a}}\\
+N({\mathfrak{a}})\leq R_{\mathcal{F}}^{*}Q^{\mu}\end{subarray}}\frac{1}{N({\mathfrak{a}})}\ll\frac{\mu^{d}}{N({\mathfrak{m}})}$
+as claimed. ∎
+3.1.3. Van der Corput’s inequality
+For all $\rho\in{\mathbb{N}}$, we define the set
+(3.1)  $\Delta_{\rho}={\mathcal{N}}_{\rho}-{\mathcal{N}}_{\rho}=\{m-n,(m,n)\in{\mathcal{N}}_{\rho}^{2}\}.$     Lemma 5.
+Let $\rho,\kappa,\nu\in{\mathbb{N}}$ with $\rho+\kappa\leq\nu$, and $(z_{n})_{n\in{\mathcal{O}}}$ be complex numbers satisfying $z_{n}=0$ when $n\not\in{\mathcal{N}}_{\nu}$. There exists an even function $w_{\rho}:{\mathcal{O}}\to{\mathbb{N}}$, such that $|w_{\rho}(r)|\ll Q^{\rho}$ uniformly in $r\in{\mathcal{O}}$, and
+$\Big|\sum_{n}z_{n}\Big|^{2}\ll Q^{\nu-2\rho}\sum_{r\in\Delta_{\rho}}w_{\rho}(r)\sum_{n}z_{n+q^{\kappa}r}\overline{z_{n}}.$      Proof.
+By following the proof of [43, Lemma 17], we find
+$\Big|\sum_{n}z_{n}\Big|^{2}\leq\card\Big(\bigcup_{r\in{\mathcal{N}}_{\rho}}({\mathcal{N}}_{\nu}-q^{\kappa}r)\Big)Q^{-2\rho}\sum_{r\in\Delta_{\rho}}w_{\rho}(r)\sum_{n}z_{n+q^{\kappa}r}\overline{z_{n}},$
+where $w_{\rho}(r)=\card\{(r_{1},r_{2})\in{\mathcal{N}}_{\rho}^{2},r=r_{1}-r_{2}\}$. The claimed bound follows by our hypothesis $\nu\geq\kappa+\rho$, which implies that the sets $q^{-\nu}({\mathcal{N}}_{\nu}-q^{\kappa}r)$ are uniformly bounded for $r\in{\mathcal{N}}_{\rho}$. ∎
+3.1.4. Majorants of the fundamental tile and Poisson summation
+We will rely on the Poisson summation formula: for any continuous function $V_{0}:{\mathbb{R}}^{d}\to{\mathbb{C}}$ satisfying $V_{0}(x)\ll(1+\|x\|)^{-d-1}$, with Fourier transform ${\widehat{V}_{0}}(\xi)=\int_{{\mathbb{R}}_{d}}V_{0}(x){\rm e}({\left\langle{\xi,x}\right\rangle}){\rm d}x$, any invertible linear map $B$, and any $t\in{\mathbb{R}}^{d}$ we have
+$\sum_{n\in{\mathbb{Z}}^{d}}V_{0}(B^{-1}n){\rm e}({\left\langle{n,t}\right\rangle})={\det}(B)\sum_{\xi\in{\mathbb{Z}}^{d}}{\widehat{V}_{0}}(B(\xi+t)).$
+We deduce, in particular, that for $V_{0}$ as above and $V:=V\circ\iota$, any $\eta\in K\smallsetminus\{0\}$ and $t\in K$, we have
+(3.2)  $\sum_{n\in{\mathcal{O}}}V\Big(\frac{n}{\eta}\Big){\rm e}({\left\langle{nt}\right\rangle})=N(\eta)\sum_{\xi\in{\mathcal{O}}^{\vee}}{\widehat{V}}(\eta(\xi+t)).$
+It will be convenient to work with smooth majorant functions having a compactly supported Fourier transform.   Lemma 6.
+For any bounded set $B\subset{\mathbb{R}}^{d}$, there exists a function $V_{0}:{\mathbb{R}}^{d}\to{\mathbb{R}}_{+}$ in the Schwartz class, depending on $B$, satisfying the following:
+(1)
+for all $x\in{\mathbb{R}}^{d}$, if $x\in B$, then $V_{0}(x)\geq 1$,
+(2)
+the Fourier transform ${\widehat{V}_{0}}(\xi)=\int_{{\mathbb{R}}_{d}}V_{0}(x){\rm e}({\left\langle{\xi,x}\right\rangle}){\rm d}x$ vanishes unless $\|\xi\|_{\infty}\leq 1$.      Proof.
+We take $V_{0}(x)=\alpha\prod_{j=1}^{d}{\widehat{f}}(\beta x_{j})$, where $f$ is given as in Theorem A.3 of [65] for some small enough $\beta>0$ and large enough $\alpha$ depending on $B$. ∎
+3.1.5. The large sieve inequality
+The following is a multidimensional version of the large sieve inequality, and corresponds to Theorem 2 of [31]. The main difference lies in the scaling of the set of points: when dealing with ideals (rather than arbitrary lattices), we can avoid the “skewing” phenomenon refered to above. We refer to [47] for history and additional references on the large sieve.   Lemma 7.
+Let $\alpha\in K^{\ast}$, $X\in[1,\infty)$ and $(c(n))_{n\in{\mathcal{O}}}$ be complex numbers. Then
+$\sum_{\begin{subarray}{c}{\mathfrak{m}}\text{ ideal}\\
+0<N({\mathfrak{m}})\leq X\end{subarray}}\sum_{\begin{subarray}{c}\sigma\ ({\rm mod\ }{\mathfrak{m}})\\
+\text{proper}\end{subarray}}\Bigg|\sum_{\begin{subarray}{c}n\in{\mathcal{O}}\\
+\|n/\alpha\|\leq 1\end{subarray}}c(n)\sigma(n)\Bigg|^{2}\ll(N(\alpha)+X^{2})\sum_{\begin{subarray}{c}n\in{\mathcal{O}}\\
+\|n/\alpha\|\leq 1\end{subarray}}\left|c(n)\right|^{2},$
+where in the sum on the left-hand side, $\sigma$ runs over proper additive characters $\ ({\rm mod\ }{\mathfrak{m}})$.    Proof.
+Let ${\varepsilon}\in{\mathcal{O}}^{\ast}$ be such that $|({\varepsilon}\alpha)^{\pi}|\asymp N(\alpha)^{1/d}$, and denote $\alpha^{\prime}={\varepsilon}\alpha$. For any ${\mathfrak{m}}$, the map $\sigma\mapsto(a\mapsto\sigma({\varepsilon}^{-1}a))$ is a permutation of the proper additive characters $\ ({\rm mod\ }{\mathfrak{m}})$. Therefore, we have
+$\sum_{\begin{subarray}{c}{\mathfrak{m}}\text{ ideal}\\
+0<N({\mathfrak{m}})\leq X\end{subarray}}\sum_{\begin{subarray}{c}\sigma\ ({\rm mod\ }{\mathfrak{m}})\\
+\text{proper}\end{subarray}}\Bigg|\sum_{\begin{subarray}{c}n\in{\mathcal{O}}\\
+\|n/\alpha\|\leq 1\end{subarray}}c(n)\sigma(n)\Bigg|^{2}=\sum_{\begin{subarray}{c}{\mathfrak{m}}\text{ ideal}\\
+0<N({\mathfrak{m}})\leq X\end{subarray}}\sum_{\begin{subarray}{c}\sigma\ ({\rm mod\ }{\mathfrak{m}})\\
+\text{proper}\end{subarray}}\Bigg|\sum_{\begin{subarray}{c}n\in{\mathcal{O}}\\
+\|n/\alpha^{\prime}\|\leq 1\end{subarray}}c^{\prime}(n)\sigma(n)\Bigg|^{2}$
+with $c^{\prime}(n)=c({\varepsilon}^{-1}n)$. The condition $\|n/\alpha^{\prime}\|\leq 1$ implies $\|n\|\ll\|\alpha^{\prime}\|\ll N(\alpha)^{1/d}$, and so Theorem 2 of [31] can be applied with $N_{j}\ll N(\alpha)^{1/d}$, which yields the claimed result. ∎
+3.2. Numeration
+3.2.1. Carry propagation
+Let $r_{\nu,\mu}(n)$ be the integer formed with the digits of $n$ of indices $\{\nu,\dotsc,\mu-1\}$, so that if $n=\sum_{j\geq 0}n_{j}q^{j}$, then $r_{\nu,\mu}(n)=\sum_{0\leq j<\mu-\nu}n_{\nu+j}q^{j}$. We write $r_{\nu,\infty}(n)=\lim_{\mu\to\infty}r_{\nu,\mu}(n)$. We wish to quantify the fact that propagation of a carry is an exponentially rare event. This has been studied in particular in [25, 50]. In fact the following lemma can be seen as an arithmetic restatement of a weaker version of [50, Proposition 4.1].   Lemma 8.
+There exists $\eta_{2}=\eta_{2}(q,{\mathcal{D}})\in(0,1]$, such that for all integers $0\leq\rho\leq\nu\leq\mu$, we have
+(3.3)  $\card\{m\in{\mathcal{N}}_{\mu},\exists n\in{\mathcal{N}}_{\nu-\rho},r_{\nu,\infty}(m+n)\neq r_{\nu,\infty}(m)\}\ll Q^{\mu-\eta_{2}\rho}.$
+However, in [50] and with their notations, the authors work under the assumption that a certain graph ${\widetilde{G}}(S)$ is primitive. Since we are only interested in the upper-bound (3.3), we do not need this assumption here. What is required is that, from any vertex, there is a path leading to an absorbing state; the possibility of the matrix of the graph ${\widetilde{G}}(S)$ having multiple dominant eigenvalues does not affect us. In [61], the primitivity of ${\widetilde{G}}(S)$ is proved, however in the more specific case of canonical number systems. For these reasons we include a self-contained proof of Lemma 8.   Proof.
+We have assumed that $0\in{\mathcal{D}}$, and that every element in ${\mathcal{O}}$ has a base $q$ expansion. Let ${\mathcal{B}}={\mathcal{D}}-{\mathcal{D}}$, and define a sequence of sets by
+${\mathcal{B}}_{0}=\{0\},\qquad{\mathcal{B}}_{j+1}={\mathcal{B}}+q{\mathcal{B}}_{j}$
+for all $j\geq 0$. Note that ${\mathcal{B}}_{j}={\mathcal{B}}+q{\mathcal{B}}+\dotsb q^{j-1}{\mathcal{B}}$ for $j\geq 1$, so that this sequence is increasing. Since ${\mathcal{D}}\subset{\mathcal{B}}$, we have ${\mathcal{N}}_{j}\subset{\mathcal{B}}_{j}$. Moreover, for all $j>0$ and all $n\in{\mathcal{B}}_{j}$, there exist $a\in{\mathcal{D}}$ and $m\in{\mathcal{B}}_{j-1}$ such that $n+a\in qm+{\mathcal{D}}$.
+Next we let $\{0\}\subset{\mathcal{B}}_{st}\subset{\mathcal{O}}$ be the smallest set such that ${\mathcal{B}}_{st}+{\mathcal{D}}+{\mathcal{D}}\subset{\mathcal{D}}+q{\mathcal{B}}_{st}$; the existence of ${\mathcal{B}}_{st}$ is ensured by boundedness of $\{\sum_{j=1}^{r}(n_{j,1}+n_{j,2}-n_{j,3})q^{-j},r\geq 1,n_{j,k}\in{\mathcal{D}}\}$. The set ${\mathcal{B}}_{st}$ is our initial set of carries. We define a Markov chain on the set of states ${\mathcal{B}}_{st}$ by setting, for every $n\in{\mathcal{B}}_{st}$ and digit $a\in{\mathcal{D}}$, an edge
+$n\overset{a}{\longrightarrow}m\qquad\iff\qquad n+a\in qm+{\mathcal{D}},$
+each digit $a\in{\mathcal{D}}$ being chosen with equal probability. Note that by construction, we do have $m\in{\mathcal{B}}_{st}$. The main point is that $0$ is an absorbing state for this chain. Therefore, a random walk on ${\mathcal{B}}_{st}$ of length $\rho\in{\mathbb{N}}$, starting at any given vertex, has probability $O(c^{\rho})$ of not ending at $0$, for some $c\in(0,1)$.
+Let $m=\sum_{j=0}^{\mu-1}m_{j}q^{j}$, with $m_{j}\in{\mathcal{D}}$. Suppose that there is an $n\in{\mathcal{N}}_{\nu-\rho}$ such that $(m+n)_{[\nu,\infty]}\neq(m)_{[\nu,\infty]}$. Consider the sequences of carries $(b_{j})_{j\geq-1}$ in the addition $m+n$. More precisely, if we let $n=\sum_{j\geq 0}n_{j}q^{j}$ with $n_{j}=0$ if $j\geq\nu-\rho$, then $b_{-1}=0$ and for all $j\geq 0$, $b_{j}$ is the unique element of ${\mathcal{O}}$ such that $b_{j-1}+m_{j}+n_{j}\in{\mathcal{D}}+qb_{j}$. By construction, we have $b_{j}\in{\mathcal{B}}_{st}$ for all $j\geq-1$. For all $j\geq\nu$, the recurrence relation reads, with our above notations,
+$b_{j-1}\overset{m_{j}}{\longrightarrow}b_{j}.$
+Our hypothesis on $m$ and $n$ implies that $b_{\nu}\neq 0$. Therefore, the tuple $(m_{j})_{\nu-\rho<j\leq\nu}$ describes a walk on ${\mathcal{B}}_{st}$ of length at least $\rho$, not ending at $0$. The number of such tuples is at most $O(c^{\rho})$, and so the number of possibilities for $m$ is at most $O(Q^{\mu-\eta_{2}\rho})$ with $\eta_{2}=-(\log c)/\log Q>0$ ∎    Remark.
+We will call any admissible constant $\eta_{2}$ in Lemma 8 a carry constant. When $K={\mathbb{Q}}(i)$, we may choose
+$\eta_{2}=\begin{cases}0.238186\dots,&(q,{\mathcal{D}})=(-1+i,\{0,1\}),\\
+0.195636\dots,&(q,{\mathcal{D}})=(-2+i,\{0,1,2,3,4\}),\\
+0.053205\dots,&(q,{\mathcal{D}})=(-2+i,\{0,-2i,2,3,4\}).\end{cases}$
+These values were obtained by approximating the spectral radius of the adjacency matrix associated with the graph on ${\mathcal{B}}_{st}$ considered above (with the absorbing state removed).
+3.2.2. Harmonic analysis of the fundamental tile
+In this section we study some harmonic analytic properties of the indicator function of the fundamental tile defined in (2.2). For this purpose we will study the closure of this tile in ${\mathbb{R}}^{d}$,
+${\mathscr{F}}=\overline{\iota^{-1}({\mathcal{F}})}\subset{\mathbb{R}}^{d}$
+In our context the set ${\mathscr{F}}$ plays the rôle of the unit interval $[0,1]$ in [45]. For example, when $d=1$, $q<-1$ and ${\mathcal{D}}=\{0,\dotsc,\left|q\right|-1\}$, we have explicitly
+${\mathscr{F}}=\Big[\frac{q}{1-q},\frac{1}{1-q}\Big].$
+In general however, the set ${\mathscr{F}}$ is of a more complicated nature, and is a main object of study in the theory of self-similar tilings of ${\mathbb{R}}^{n}$ (see [40]).
+Here, we have assumed that $(q,{\mathcal{D}})$ is a FNS; we refer to Proposition 2.1 of [50] for general properties of ${\mathscr{F}}$. In particular, ${\mathscr{F}}$ is compact, measurable with Lebesgue measure $\meas({\mathscr{F}})=1$; by Theorem 1 of [73], ${\mathscr{F}}$ contains an open neighborhood of the origin; and finally
+$\meas({\mathscr{F}}\cap({\mathscr{F}}+a))=0\qquad(a\in{\mathbb{Z}}^{d}\smallsetminus\{0\}).$
+The set ${\mathscr{F}}$ has been studied in a variety of cases:
+(1)
+For CNS and $d=2$, in [23] for $K={\mathbb{Q}}(i)$, and in [67, 69] for all quadratic fields.
+(2)
+For CNS and arbitrary $d$, under a generic condition on the minimal polynomial of $q$, the upper-box dimension of $\partial{\mathscr{F}}$ is obtained in [61].
+(3)
+For general FNS, Keesling [36] has shown that the Hausdorff dimension $\dim_{H}(\partial{\mathscr{F}})$ is always strictly less than $d$, and that it can be arbitrarily close to $d$. Note that $\dim_{H}(\partial{\mathscr{F}})\geq d-1$, and that equality is achieved in the case $q=-2$, ${\mathcal{D}}=\{\sum_{i\in I}\omega_{i},I\subset\{1,\dotsc,d\}\}$, for which ${\mathscr{F}}=[-\tfrac{2}{3},\tfrac{1}{3}]^{d}$. Upper and lower bounds on $\dim_{H}(\partial{\mathscr{F}})$ in terms of the carry constant $\eta_{2}$ are obtained in [50]; the bounds coincide when $\Theta=\theta=1$.
+(4)
+The topological properties of ${\mathscr{F}}$ can sometimes be counter-intuitive, in particular, it can be disconnected, see [40, Figure 2.1] and [27, Th. 2.3].
+In the present work, we will require some information of the decay of the Fourier transform of the characteristic function of ${\mathscr{F}}$. This is ultimately due to the fact that the information we will use of the function $f$ concerns its correlation with additive characters (2.6) and its behaviour with respect to the digital expansion (2.5).
+For $x,\xi\in{\mathbb{R}}^{d}$, let
+$\chi(x)={\mathbf{1}}_{x\in{\mathscr{F}}},\qquad{\widehat{\chi}}(\xi)=\int_{{\mathscr{F}}}{\rm e}(-\langle x,\xi\rangle){\rm d}x.$
+For $\lambda\in{\mathbb{N}}_{>0}$, define
+$\psi_{\lambda}(x):=\sum_{k\in{\mathbb{Z}}^{d}}\chi(q^{\lambda}(x+k)),$
+where $q$ is viewed as a linear map of ${\mathbb{R}}^{d}$ by $qx=\iota^{-1}(q\iota(x))$ for all $x\in{\mathbb{R}}^{d}$. The function $\psi_{\lambda}$ is ${\mathbb{Z}}^{d}$-periodic, and its Fourier coefficients are
+${\widehat{\psi}}_{\lambda}(\xi)=Q^{-\lambda}{\widehat{\chi}}({\widetilde{q}}^{-\lambda}\xi)\qquad(\xi\in{\mathbb{Z}}^{d}),$
+where ${\widetilde{q}}$ is the adjoint of $q$.
+The less regular $\partial{\mathscr{F}}$ is, the more slowly the function ${\widehat{\chi}}$ decays: for instance, in the case $K={\mathbb{Q}}(i)$, $q=-1+i$, ${\mathcal{D}}=\{0,1\}$, it is shown by Cohen and Daubechies [9, eq. (5.3)] that ${\widehat{\chi}}(\xi)\ll\|\xi\|^{-1/2}$ for all $\xi\in{\mathbb{R}}^{d}$, the exponent $1/2$ being in fact optimal. This and related questions are known in wavelet theory as the regularity problem of self-refinable functions; see in particular [10, 57]. Here we are largely able to avoid this question altogether. We essentially require two informations: a truncated Fourier expansion of $\psi_{\lambda}$, and an estimate for $L^{2}$ norms.
+In the context of distribution of $q$-additive functions, this difficulty has been encountered in [24] in the case $K={\mathbb{Q}}(i)$, and [41] for general $K$ (see [64] for related earlier computations in the context of Parry expansions). To truncate the Fourier series of $\psi_{\lambda}$, one wishes to smooth out the function ${\widehat{\chi}}$. In the above-mentioned works, this is done by convolving with the characteristic function of a hypercube (Urysohn approximation), however, it is technically convenient to use smooth, compactly supported majorants, so that sums over lattices can be estimated more easily by Poisson summation.   Lemma 9.
+Let $\lambda,\tau\in{\mathbb{N}}_{>0}$. There exist complex numbers $(a_{\lambda,\tau}(\xi))_{\xi\in{\mathbb{Z}}^{d}}$ and $(b_{\lambda,\tau}(\xi))_{\xi\in{\mathbb{Z}}^{d}}$ satisfying the following.
+(i)
+For all fixed $A\geq 0$, we have
+(3.4)  $\left|a_{\lambda,\tau}(\xi)\right|\ll_{A}Q^{-\lambda}(1+\|{\widetilde{q}}^{-\lambda-\tau}\xi\|)^{-A},\qquad\left|b_{\lambda,\tau}(\xi)\right|\ll_{A}Q^{-\lambda-\eta_{2}\tau}(1+\|{\widetilde{q}}^{-\lambda-\tau}\xi\|)^{-A}.$
+(ii)
+The functions $A_{\lambda,\tau}(x)$ and $B_{\lambda,\tau}(x)$ defined by
+$A_{\lambda,\tau}(x)=\sum_{\xi\in{\mathbb{Z}}^{d}}a_{\lambda,\tau}(\xi){\rm e}(\langle\xi,x\rangle),\qquad B_{\lambda,\tau}(x)=\sum_{\xi\in{\mathbb{Z}}^{d}}b_{\lambda,\tau}(\xi){\rm e}(\langle\xi,x\rangle)$
+satisfy
+$\left|\psi_{\lambda}(x)-A_{\lambda,\tau}(x)\right|\leq B_{\lambda,\tau}(x).$
+(iii)
+For all $\kappa\in\{0,\dotsc,\lambda\}$ and $\xi_{0}\in{\mathbb{Z}}^{d}$, we have
+(3.5)  $\sum_{\xi\in{\mathbb{Z}}^{d}}\left|a_{\lambda,\tau}(\xi_{0}+{\widetilde{q}}^{\kappa}\xi)\right|^{2}\ll Q^{-\lambda-\kappa},$
+(3.6)  $\sum_{\xi\in{\mathbb{Z}}^{d}}\left|b_{\lambda,\tau}(\xi_{0}+{\widetilde{q}}^{\kappa}\xi)\right|^{2}\ll Q^{-\lambda-\kappa-\eta_{2}\tau}.$        Proof.
+Let $\phi:{\mathbb{R}}^{d}\to[0,1]$ be a smooth function satisfying
+${\mathbf{1}}_{\|x\|\leq 1/2}\leq\phi(x)\leq{\mathbf{1}}_{\|x\|\leq 2},\qquad\int_{{\mathbb{R}}^{d}}\phi(x){\rm d}x=1,$
+where $\|x\|$ is the euclidean norm. Define $\phi_{\tau}:=Q^{\tau}\phi(q^{\tau}x)$. Define
+(3.7)  $\chi_{\tau}:=\chi\ast\phi_{\tau},$
+and let $V_{1}=\partial{\mathscr{F}}+q^{-\tau}B(0,2)$ and $V_{2}=\partial{\mathscr{F}}+q^{-\tau}B(0,2)+q^{-\tau}B(0,2)$. Note that $V_{1}\subset V_{2}$, and
+$\{x\in{\mathbb{R}}^{d}:\ \chi(x)\neq\chi_{\tau}(x)\}\subset V_{1}.$
+We focus first on $V_{2}$. Let $\rho$ be an integer such that $B(0,2)+{\mathscr{F}}+(-{\mathscr{F}})\subset q^{\rho}{\mathscr{F}}$. Each number $x\in q^{\tau}V_{2}$ can be decomposed uniquely as $x=m+y$ where $m\in{\mathbb{Z}}^{d}$ and $y\in{\mathscr{F}}$.
+By hypothesis, there exist $u_{1},u_{2}\in{\mathscr{F}}$, such that $m+y-q^{\rho}(u_{1}+u_{2})\in\partial(q^{\tau}{\mathscr{F}})$. Since $q^{\tau}{\mathscr{F}}$ is tiled by ${\mathbb{Z}}^{d}$-translates of ${\mathscr{F}}$, and $B(0,1+{\rm diam}({\mathscr{F}}))\subseteq q^{\rho}{\mathscr{F}}$, we deduce the existence of $z_{+},z_{-}\in{\mathscr{F}}$ such that $m-q^{\rho}(u_{1}+u_{2}+z_{+})\in{\mathbb{Z}}^{d}\cap q^{\tau}{\mathscr{F}}$ and $m-q^{\rho}(u_{1}+u_{2}+z_{-})\in{\mathbb{Z}}^{d}\smallsetminus q^{\tau}{\mathscr{F}}$. Therefore, by (2.4), there exist $n_{+},n_{-}\in{\mathbb{Z}}^{d}\cap q^{\rho+3\Lambda}{\mathscr{F}}$ such that $m+n_{+}\in q^{\tau}{\mathscr{F}}$ and $m+n_{-}\notin q^{\tau}{\mathscr{F}}$. By Lemma 8 the number of such $m$ is at most $\ll Q^{(1-\eta_{2})\tau}$, and therefore
+(3.8)  $\meas(V_{2})=Q^{-\tau}\sum_{m\in{\mathbb{Z}}^{d}}\int_{{\mathscr{F}}}{\mathbf{1}}(m+y\in q^{\tau}V_{2}){\rm d}y\ll Q^{-\eta_{2}\tau}.$
+We now write
+$\left|\chi(x)-\chi_{\tau}(x)\right|\leq{\mathbf{1}}_{V_{1}}(x)\leq({\mathbf{1}}_{V_{2}}\ast\phi_{\tau})(x).$
+Define now the smooth, ${\mathbb{Z}}^{d}$-periodic functions
+$A_{\lambda,\tau}(x)=\sum_{k\in{\mathbb{Z}}^{d}}\chi_{\tau}(q^{\lambda}(x+k)),\qquad B_{\lambda,\tau}(x)=\sum_{k\in{\mathbb{Z}}^{d}}({\mathbf{1}}_{V_{2}}\ast\phi_{\tau})(q^{\lambda}(x+k)).$
+We have $B_{\lambda,\tau}(x)\ll 1$. Let $a_{\lambda,\tau}(\xi)$ and $b_{\lambda,\tau}(\xi)$ be the coefficients in the Fourier expansions of $A_{\lambda,\tau}(x)$ and $B_{\lambda,\tau}(x)$, respectively. We have
+$a_{\lambda,\tau}(\xi)=Q^{-\lambda}{\widehat{\chi}}({\widetilde{q}}^{-\lambda}\xi){\widehat{\phi}}({\widetilde{q}}^{-\lambda-\tau}\xi),$
+$b_{\lambda,\tau}(\xi)=Q^{-\lambda}{\widehat{\phi}}({\widetilde{q}}^{-\lambda-\tau}\xi)\int_{V_{2}}{\rm e}({\left\langle{{\widetilde{q}}^{-\lambda}\xi,y}\right\rangle}){\rm d}y.$
+By partial summation, we have the bound
+(3.9)  $\left|{\widehat{\phi}}(\xi)\right|\ll_{A}(1+\|\xi\|)^{-A}$
+for any $A>0$. By (3.8), we deduce parts (i) and (ii) as claimed.
+For part (iii), let us consider the case of $b_{\lambda,\tau}$. By absolute convergence and orthogonality (Lemma 3), we have
+(3.10)  $\sum_{\xi\in{\mathbb{Z}}^{d}}\left|b_{\lambda,\tau}(\xi_{0}+{\widetilde{q}}^{\kappa}\xi)\right|^{2}=Q^{-\kappa}\sum_{\ell\in{\mathbb{Z}}^{d}/B^{\kappa}{\mathbb{Z}}^{d}}{\rm e}(-{\left\langle{{\widetilde{q}}^{-\kappa}\xi_{0},\ell}\right\rangle})\sum_{\xi\in{\mathbb{Z}}^{d}}\left|b_{\lambda,\tau}(\xi)\right|^{2}{\rm e}({\left\langle{{\widetilde{q}}^{-\kappa}\xi,\ell}\right\rangle}).$
+On the other hand, by Poisson summation, we have
+$\sum_{\xi\in{\mathbb{Z}}^{d}}\left|b_{\lambda,\tau}(\xi)\right|^{2}{\rm e}(\langle{\widetilde{q}}^{-\kappa}\xi,\ell\rangle)=\int_{{\mathbb{R}}^{d}/{\mathbb{Z}}^{d}}B_{\lambda,\tau}(x+q^{-\kappa}\ell)B_{\lambda,\tau}(x){\rm d}x.$
+Let $V_{3}=V_{2}+q^{-\tau}B(0,2)$; it is a bounded set, and by reasoning similarly as in (3.8), we have $\meas(V_{3})\ll Q^{-\eta_{2}\tau}$. By construction, the support of $B_{\lambda,\tau}$ is included in ${\mathbb{Z}}^{d}+q^{-\lambda}V_{3}$. Therefore, for any given $x\in{\mathbb{R}}^{d}$, the integrand above vanishes unless there exists $k\in{\mathbb{Z}}^{d}$ such that
+$q^{\kappa}k+\ell\in q^{\kappa-\lambda}(V_{3}-V_{3}),$
+and the latter is a bounded set since $\kappa\leq\lambda$, therefore, there are at most a bounded number of $\ell$ contributing to the sum on the right-hand side of (3.10). We deduce
+$\sum_{\xi\in{\mathbb{Z}}^{d}}\left|b_{\lambda,\tau}(\xi_{0}+{\widetilde{q}}^{\kappa}\xi)\right|^{2}\ll Q^{-\kappa-\lambda-\eta_{2}\tau}$
+by (3.8), and we obtain (3.6). The bound (3.5) is proved using identical argument in a simpler way; therefore we do reproduce the details. ∎    Remark.
+It is an important point in the proof that the smooth majorant $\phi$ is scaled down by powers of $q$, rather than e.g. homotheties (in which case the carry constant $\eta_{2}$ would be replaced by the upper-box dimension of $\partial{\mathscr{F}}$, which is less understood in general [50, 61]).
+There would be much technical simplification to be gained, in our later arguments, by having an analogue of Vaaler’s construction of band-limited majorants [71], as was used in [45]; our attempts were unsuccessful.
+In the sequel, for $x\in K$ and $\xi\in{\mathcal{O}}^{\vee}$, we will denote
+(3.11)  $\psi_{\lambda}(x)=\psi_{\lambda}(\iota^{\vee}(x)),\qquad a_{\lambda,\tau}(\xi)=a_{\lambda,\tau}(\iota^{\vee}(\xi))$
+and similarly for $b_{\lambda,\tau}$.
+3.3. Fourier estimates
+In this section, we prove an analogue of Lemma 10 of [45], concerning restricted $L^{2}$ estimates for the discrete Fourier transform of $f$.
+3.3.1. Fourier property over the middle digits
+The next lemma concerns a variant of the Fourier property (2.6), in which the sum is effectuated only over the middle digits. This additional flexibility comes at the price of a numerically smaller gain in the exponent.   Lemma 10.
+Let $\alpha,\beta,\delta\in{\mathbb{N}}$ satisfy $\delta\leq\alpha+\beta$, and let $\lambda:=\alpha+\beta+\delta$. For all $f$ satifying the Fourier property, we have
+$\frac{1}{Q^{\beta}}\sum_{u_{1}\in{\mathcal{N}}_{\beta}}f_{\kappa+\lambda}(q^{\kappa}(u_{0}+q^{\alpha}u_{1}+q^{\alpha+\beta}u_{2})){\rm e}({\left\langle{u_{1}t}\right\rangle})\ll Q^{-\eta^{\prime}\gamma(\lambda)+\alpha+\delta}$
+uniformly for $u_{0}\in{\mathcal{N}}_{\alpha}$, $u_{2}\in{\mathcal{N}}_{\delta}$, $t\in K$ and $\kappa\leq c\lambda$, where $\eta^{\prime}=\eta_{2}(1+\eta_{2})^{-1}$.    Proof.
+We recall the notation (2.12). By orthogonality, our sum is
+$\displaystyle\frac{1}{Q^{\beta}}\sum_{u_{\in}{\mathcal{N}}_{\lambda}}f(q^{\kappa}u){\rm e}_{\alpha}(ut){\mathbf{1}}_{u-u_{0}\in q^{\alpha}{\mathcal{O}}}{\mathbf{1}}_{\frac{u}{q^{\alpha+\beta}}\in u_{2}+{\mathcal{F}}+q^{\delta}{\mathcal{O}}}{\rm e}_{\kappa}(-u_{0}t){\rm e}_{-\beta}(-u_{2}t)$
+$\displaystyle={}$ $\displaystyle{\rm e}_{\kappa}(-u_{0}t){\rm e}_{-\beta}(-u_{2}t)\sum_{\ell\in{\mathcal{O}}/q^{\alpha}}{\rm e}_{\alpha}(-u_{0}\ell)S\Big(\ell,\frac{t+\ell}{q^{\alpha}}\Big),$
+where
+$S(\ell,t)=\frac{1}{Q^{\alpha+\beta}}\sum_{u\in{\mathcal{N}}_{\lambda}}f(q^{\kappa}u){\rm e}({\left\langle{ut}\right\rangle})\psi_{\delta}\Big(\frac{u}{q^{\lambda}}-\frac{u_{2}}{q^{\delta}}\Big).$
+Let $\tau\in{\mathbb{N}}$, $\tau\leq\alpha+\beta$, be a parameter. At this point, we wish to apply Lemma 9, to replace $\psi_{\delta}$ by its smoothed version $A_{\delta,\tau}$. The ensuing main term is
+$S_{\tau}(\ell,t)=\frac{1}{Q^{\alpha+\beta}}\sum_{u\in{\mathcal{N}}_{\lambda}}f(q^{\kappa}u){\rm e}({\left\langle{ut}\right\rangle})A_{\delta,\tau}\Big(\frac{u}{q^{\lambda}}-\frac{u_{2}}{q^{\delta}}\Big),$
+where we recall the notation (3.11). We Fourier expand, use the Fourier property and the bound (3.4) (along with Poisson summation (3.2)), getting
+$\displaystyle S_{\tau}(\ell,t)={}$ $\displaystyle\sum_{\xi\in{\mathcal{O}}^{\vee}}a_{\delta,\tau}(\xi){\rm e}_{\delta}(-\xi u_{2})\frac{1}{Q^{\alpha+\beta}}\sum_{u\in{\mathcal{N}}_{\lambda}}f(q^{\kappa}u){\rm e}_{\lambda}(u(\xi+tq^{\lambda}))$
+$\displaystyle\ll{}$ $\displaystyle Q^{\delta-\gamma(\lambda)}\sum_{\xi\in{\mathcal{O}}^{\vee}}|a_{\delta,\tau}(\xi)|$
+$\displaystyle\ll{}$ $\displaystyle Q^{\delta-\gamma(\lambda)+\tau}.$
+We justify the Fourier truncation (replacement of $\psi_{\sigma}$ by $A_{\sigma,\tau}$) in a similar way to the proof of Lemma 9 (see (3.8)). Assuming $\delta$ is large enough in terms of $q$, by Lemma 9, we know that
+(3.12)  $\psi_{\delta}\Big(\frac{u}{q^{\lambda}}-\frac{u_{2}}{q^{\delta}}\Big)-A_{\delta,\tau}\Big(\frac{u}{q^{\lambda}}-\frac{u_{2}}{q^{\delta}}\Big)\ll{\mathbf{1}}\Big(\frac{u}{q^{\lambda-\delta}}-u_{2}\in\partial{\mathcal{F}}+B(0,2/H)+q^{\delta}{\mathcal{O}}\Big).$
+Let $\tau\in{\mathbb{N}}$ be the largest integer such that $B(0,2/H)\subset q^{-\tau}{\mathcal{F}}$; note that $\tau\geq O(1)+\frac{\log H}{2\Theta\log Q}$. By a reasoning similar to (3.8), we may find an element $n^{\prime}\in{\mathcal{N}}_{\alpha+\beta-\tau+4\Lambda}$ such that $r_{\alpha+\beta,\infty}(u-q^{\alpha+\beta}u_{2}-q^{\lambda}k+n^{\prime})\neq r_{\alpha+\beta,\infty}(u-q^{\alpha+\beta}u_{2}-q^{\lambda}k)$. Denoting $u^{\prime}=u-q^{\alpha+\beta}u_{2}-q^{\lambda}k$, we deduce
+$\displaystyle|S(\ell,t)-S_{\tau}(\ell,t)|\ll{}$ $\displaystyle\frac{1}{Q^{\alpha+\beta}}\sum_{u\in{\mathcal{N}}_{\lambda}}{\mathbf{1}}\Big(\frac{u}{q^{\lambda-\delta}}-u_{2}\in\partial{\mathcal{F}}+B(0,2/H)+q^{\delta}{\mathcal{O}}\Big)$
+$\displaystyle\ll{}$ $\displaystyle\frac{1}{Q^{\alpha+\beta}}\sum_{k\in{\mathcal{N}}_{6\Lambda}}\card\{u^{\prime}\in{\mathcal{N}}_{\lambda+3\Lambda},\exists n\in{\mathcal{N}}_{\alpha+\beta-\tau+4\Lambda},$
+$\displaystyle\hskip 100.00015ptr_{\alpha+\beta,\infty}(u^{\prime})\neq r_{\alpha+\beta,\infty}(u^{\prime}+n)\}$
+$\displaystyle\ll{}$ $\displaystyle Q^{\delta-\eta_{2}\tau}$
+by Lemma 8. Using (2.7), we may optimize $\tau$ under the condition $\tau\leq\alpha+\beta$ and find
+$S(\ell,t)\ll Q^{-\eta^{\prime}\gamma(\lambda)+\delta}$
+with $\eta^{\prime}=\eta_{2}(1+\eta_{2})^{-1}$, as claimed. ∎
+3.4. Sums over lattices
+In this section, we estimate sums over lattices that will appear repeatedly later in our arguments. As we already mentioned an additional difficulty when $d>1$ is the possibility of the multiplication by $q$ skewing the lattice ${\mathcal{O}}$ (see [41, pp. 203–204]). This issue does not occur in ${\mathcal{O}}$ thanks to the additional structure of the unit group ${\mathcal{O}}^{\ast}$.   Lemma 11.
+Let ${\mathfrak{a}}$ be a fractional ideal, and $R\geq 0$. Then
+$\card\{h\in{\mathfrak{a}}\smallsetminus\{0\},\|h\|\leq R\}\ll N({\mathfrak{a}})^{-1}R^{d}.$      Proof.
+As in the proof of Lemma 7, let ${\mathfrak{c}}\subset{\mathcal{O}}$ be an ideal in the same class as ${\mathfrak{a}}$, with $1\leq N({\mathfrak{c}})\ll 1$. Then ${\mathfrak{a}}\subset{\mathfrak{c}}^{-1}{\mathfrak{a}}=(u)$ for some $u\in K$ with $N(u)\asymp N({\mathfrak{a}})$, and by multiplying by units we may impose $\left|u^{\pi}\right|\asymp N(u)^{1/d}$. Then
+$\displaystyle\card\{h\in{\mathfrak{a}},h\neq 0,\|h\|\leq R\}\leq{}$ $\displaystyle\card\{h\in{\mathcal{O}},h\neq 0,\|uh\|\leq R\}$
+$\displaystyle\leq{}$ $\displaystyle\card\{h\in{\mathcal{O}},h\neq 0,\|h\|\leq CRN(u)^{-1/d}\}$
+for $C\ll 1$, since $\|uh\|\leq R$ implies $\|h\|\ll\|u^{-1}\|\ll N(u)^{-1/d}$. The last cardinality is simple to evaluate, since the basis $(\omega_{j})$ of ${\mathcal{O}}$ satisfies $\|\omega_{j}\|\ll 1$. ∎    Lemma 12.
+Let ${\mathfrak{t}}$ be an integral ideal, $\alpha,\beta\in{\mathfrak{t}}^{-1}$ and $q\in{\mathcal{O}}$. Then
+$\card\{n\in{\mathcal{O}}/q,\alpha n+\beta\in q{\mathfrak{t}}^{-1}\}\leq N(\alpha{\mathfrak{t}}+(q)).$      Proof.
+By homogeinizing, we have
+$\card\{n\in{\mathcal{O}}/q,\alpha n+\beta\in q{\mathfrak{t}}^{-1}\}\leq\card\{n\in{\mathcal{O}}/q,n\alpha\in q{\mathfrak{t}}^{-1}\}.$
+Let $\alpha_{0}=\alpha{\mathfrak{t}}$ and ${\mathfrak{d}}=\alpha_{0}+(q)$. The condition $n\alpha\in q{\mathfrak{t}}^{-1}$ becomes $(q)\mid n\alpha_{0}$ and so $n\in I$, where $I=(q){\mathfrak{d}}^{-1}$ is an integral ideal. But $|I/(q)|=|{\mathcal{O}}/{\mathfrak{d}}|=N({\mathfrak{d}})$ as claimed. ∎    Lemma 13.
+Let $s_{1},s_{2},q\in{\mathcal{O}}$ with $q\mid s_{j}$. Let ${\mathfrak{t}}$ be an integral ideal, and $\alpha,\beta\in{\mathfrak{t}}^{-1}$. Let $V_{0}:{\mathbb{R}}^{d}\to{\mathbb{C}}$ be in the Schwartz class, and define two functions on $K$ by $V=V_{0}\circ\iota^{-1}$ and ${\widehat{V}}={\widehat{V}_{0}}\circ(\iota^{\vee})^{-1}$. Then
+$\sum_{m\in{\mathcal{O}}}V\Big(\frac{m}{s_{1}}\Big)\Big|\sum_{n\in{\mathcal{O}}}V\Big(\frac{n}{s_{2}}\Big){\rm e}\Big({\left\langle{\frac{n(\alpha m+\beta)}{q}}\right\rangle}\Big)\Big|\ll_{V}\frac{N(s_{1})N(s_{2})}{N(q)}N(\alpha{\mathfrak{t}}+(q))N({\mathfrak{t}}),$
+where the implied constant depends at most on $K$, $q$, ${\mathcal{N}}$ and $V$.    Proof.
+By Poisson summation (3.2), we have
+$\displaystyle\sum_{m\in{\mathcal{O}}}V\Big(\frac{m}{s_{1}}\Big)\Big|\sum_{n\in{\mathcal{O}}}V\Big(\frac{n}{s_{2}}\Big){\rm e}\Big({\left\langle{\frac{n(\alpha m+\beta)}{q}}\right\rangle}\Big)\Big|$
+$\displaystyle\leq{}$ $\displaystyle N(s_{2})\sum_{m\in{\mathcal{O}}}V\Big(\frac{m}{s_{1}}\Big)\sum_{\xi\in{\mathcal{O}}^{\vee}}\Big|{\widehat{V}}\Big(s_{2}\Big(\frac{\alpha m+\beta}{q}+\xi\Big)\Big)\Big|$
+$\displaystyle\leq{}$ $\displaystyle N(s_{2})\sum_{m\in{\mathcal{O}}}V\Big(\frac{m}{s_{1}}\Big)\sum_{\xi\in{\mathfrak{t}}^{-1}{\mathcal{O}}^{\vee}}\Big|{\widehat{V}}\Big(s_{2}\Big(\frac{\alpha m+\beta}{q}+\xi\Big)\Big)\Big|$
+$\displaystyle\leq{}$ $\displaystyle N(s_{2})\sum_{m_{0}\in{\mathcal{O}}/q}\sum_{\xi\in{\mathfrak{t}}^{-1}{\mathcal{O}}^{\vee}}\Big|{\widehat{V}}\Big(s_{2}\Big(\frac{\alpha m_{0}+\beta}{q}+\xi\Big)\Big)\Big|\sum_{\begin{subarray}{c}m\in{\mathcal{O}}\\
+m\equiv m_{0}\ ({\rm mod\ }q)\end{subarray}}V\Big(\frac{m}{s_{1}}\Big).$
+Again by Poisson summation,
+$\displaystyle\Bigg|\sum_{\begin{subarray}{c}m\in{\mathcal{O}}\\
+m\equiv m_{0}\ ({\rm mod\ }q)\end{subarray}}V\Big(\frac{m}{s_{1}}\Big)\Bigg|={}$ $\displaystyle\frac{N(s_{1})}{N(q)}\Bigg|\sum_{\omega\in{\mathcal{O}}^{\vee}}{\widehat{V}}\Big(\frac{s_{1}\omega}{q}\Big){\rm e}\Big({\left\langle{\frac{-m_{0}\omega}{q}}\right\rangle}\Big)\Bigg|$
+$\displaystyle\leq{}$ $\displaystyle\frac{N(s_{1})}{N(q)}\sum_{\omega\in{\mathcal{O}}^{\vee}}\Big|{\widehat{V}}\Big(\frac{s_{1}\omega}{q}\Big)\Big|$
+$\displaystyle\ll_{V}{}$ $\displaystyle\frac{N(s_{1})}{N(q)}.$
+Next, by Lemma 12 with ${\mathfrak{t}}\leftarrow{\mathfrak{t}}{\mathfrak{D}}_{K}$ (where we recall that ${\mathfrak{D}}_{K}=({\mathcal{O}}^{\vee})^{-1}$ is the different ideal), for each $\gamma\in{\mathfrak{t}}^{-1}{\mathcal{O}}^{\vee}/q$, the number of $m_{0}\in{\mathcal{O}}/q$ such that $\alpha m_{0}+\beta\equiv\gamma\ ({\rm mod\ }q{\mathfrak{t}}^{-1}{\mathcal{O}}^{\vee})$ is at most $N(\alpha{\mathfrak{t}}{\mathfrak{D}}_{k}+(q))\ll N(\alpha{\mathfrak{t}}+(q))$. Therefore,
+$\displaystyle\sum_{m_{0}\in{\mathcal{O}}/q}\sum_{\xi\in{\mathfrak{t}}^{-1}{\mathcal{O}}^{\vee}}\Big|{\widehat{V}}\Big(s_{2}\Big(\frac{\alpha m_{0}+\beta}{q}+\xi\Big)\Big)\Big|\ll{}$ $\displaystyle N(\alpha{\mathfrak{t}}+(q))\sum_{\xi\in{\mathfrak{t}}^{-1}{\mathcal{O}}^{\vee}}\sum_{\gamma\in{\mathfrak{t}}^{-1}{\mathcal{O}}^{\vee}/q}\Big|{\widehat{V}}\Big(s_{2}\Big(\frac{\gamma}{q}+\xi\Big)\Big)\Big|$
+$\displaystyle={}$ $\displaystyle N(\alpha{\mathfrak{t}}+(q))\sum_{\xi\in{\mathfrak{t}}^{-1}{\mathcal{O}}^{\vee}}\Big|{\widehat{V}}\Big(\frac{s_{2}\xi}{q}\Big)\Big|$
+$\displaystyle\ll_{V}{}$ $\displaystyle N(\alpha{\mathfrak{t}}+(q))\sum_{\xi\in{\mathfrak{t}}^{-1}{\mathcal{O}}^{\vee}}\frac{1}{(1+\|\xi\|)^{d+1}}.$
+By Lemma 11 and partial summation, we obtain $\sum_{\xi\in{\mathfrak{t}}^{-1}{\mathcal{O}}^{\vee}}(1+\|\xi\|)^{-d-1}\ll_{V}N({\mathfrak{t}})$, which concludes our proof. ∎    Lemma 14.
+Let $R\geq 0$, ${\mathfrak{t}}$ be an integral ideal, and $q\in{\mathcal{O}}$. Then
+$\sum_{\begin{subarray}{c}h\in{\mathfrak{t}}^{-1}{\mathcal{O}}\\
+0<\|h\|\leq R\end{subarray}}N(h{\mathfrak{t}}+(q))\ll\tau(q)R^{d}N({\mathfrak{t}}),$
+where $\tau(q)$ is the number of integral ideal divisors of $(q)$, and the implicit constant depends on $K$ only.    Proof.
+In our sum, we sort according to the ideal ${\mathfrak{d}}=h{\mathfrak{t}}+(q)$ and use Lemma 11, getting
+$\displaystyle\sum_{\begin{subarray}{c}h\in{\mathfrak{t}}^{-1}{\mathcal{O}}\\
+0<\|h\|\leq R\end{subarray}}N(h{\mathfrak{t}}+(q))\leq{}$ $\displaystyle\sum_{{\mathfrak{d}}\mid q}N({\mathfrak{d}})\sum_{\begin{subarray}{c}h\in{\mathfrak{d}}{\mathfrak{t}}^{-1}{\mathcal{O}}\\
+0<\|h\|\leq R\end{subarray}}1$
+$\displaystyle\ll\sum_{{\mathfrak{d}}\mid q}R^{d}N({\mathfrak{t}})$
+$\displaystyle\ll\tau(q)R^{d}N({\mathfrak{t}}).$
+∎    Lemma 15.
+Let ${\mathfrak{t}}$ be an integral ideal, $q\in{\mathcal{O}}$ and $R_{0},R_{1}\in{\mathbb{R}}_{+}$. Then
+$\sum_{\begin{subarray}{c}h_{0},h_{1}\in{\mathfrak{t}}^{-1}\\
+h_{0}+h_{1}\neq 0\\
+\|h_{j}\|\leq R_{j}\end{subarray}}N((h_{0}+h_{1}){\mathfrak{t}}+(q))\ll\tau(q)N({\mathfrak{t}}^{2})(R_{0}+1)^{d}(R_{0}+R_{1})^{d}.$      Proof.
+Given a non-zero fractional ideal ${\mathfrak{a}}\subset{\mathfrak{t}}^{-1}$, we have
+$\displaystyle\sum_{\begin{subarray}{c}h_{0},h_{1}\in{\mathfrak{t}}^{-1}\\
+\|h_{j}\|\leq R_{j}\\
+0\neq h_{0}+h_{1}\in{\mathfrak{a}}\end{subarray}}1\leq{}$ $\displaystyle\sum_{\begin{subarray}{c}h_{0}\in{\mathfrak{t}}^{-1}\\
+\|h_{0}\|\leq R_{0}\end{subarray}}\sum_{\begin{subarray}{c}h^{\prime}\in{\mathfrak{a}}\smallsetminus\{0\}\\
+\|h^{\prime}\|\leq R_{0}+R_{1}\end{subarray}}1\ll N({\mathfrak{t}}{\mathfrak{a}}^{-1})(1+R_{0})^{d}(R_{0}+R_{1})^{d}$
+By Lemma 11. The conclusion follows by setting ${\mathfrak{a}}={\mathfrak{d}}{\mathfrak{t}}^{-1}$ and summing over ${\mathfrak{d}}\mid q$, against $N({\mathfrak{d}})=\det({\mathfrak{a}})N({\mathfrak{t}})$, similarly as in Lemma 14. ∎
+3.4.1. Incomplete $L^{2}$ bound on the Fourier transform
+The statements of this section depend of certain parameters which will be introduced later in Section 5. For now, we let $\mu,\mu_{0},\mu_{1}$ and $\mu_{2}$ be natural numbers subject to
+$\mu_{0}<\mu_{1}<\mu<\mu_{2}.$
+We let $\sigma=\mu_{2}-\mu_{0}$, and define, for all $n\in{\mathcal{O}}$,
+(3.13)  $g(n)=f_{\mu_{2}}(q^{\mu_{0}}n)\overline{f_{\mu_{1}}}(q^{\mu_{0}}n).$
+We recall the definition of the discrete Fourier transform of $g$,
+(3.14)  ${\widehat{g}}(h):=\frac{1}{Q^{\sigma}}\sum_{u\in{\mathcal{O}}/q^{\sigma}}g(u){\rm e}_{\sigma}(-uh).$     Proposition 1.
+With the above notation and hypotheses, for all $t\in K$ and $\lambda\in{\mathbb{N}}$, if $c^{-1}\mu_{0}\leq\lambda\leq\sigma$, then we have
+$\sum_{\begin{subarray}{c}h\in{\mathcal{O}}^{\vee}\\
+\|h/q^{\sigma-\lambda}\|\leq 1\end{subarray}}|{\widehat{g}}(h+t)|^{2}\ll Q^{2(\mu_{1}-\mu_{0})}(Q^{-\eta^{\prime\prime}\gamma(\lambda)}+Q^{-\eta_{1}(\sigma-\lambda)})$
+where $\eta^{\prime\prime}=2\eta_{1}\eta_{2}(2+\eta_{1})^{-1}(1+\eta_{2})^{-1}$.    Proof.
+The proof mirrors that of [45]: the point is that we may use the carry property to essentially factor ${\widehat{g}}(h+t)$ as a sum over ${\mathcal{N}}_{\lambda}$ times a sum over ${\mathcal{N}}_{\sigma-\lambda}$. Parseval’s identity will be applied to the second factor, to recover the full $h$-sum, while the Fourier property on the first factor will allow for an extra saving. For each $h\in{\mathcal{N}}_{\sigma-\lambda}$, we write
+$\displaystyle{\widehat{g}}(t)={}$ $\displaystyle\frac{1}{Q^{\sigma}}\sum_{u\in{\mathcal{N}}_{\lambda}}\sum_{v\in{\mathcal{N}}_{\sigma-\lambda}}g(u+q^{\lambda}v){\rm e}_{\sigma}(-ut){\rm e}_{\sigma-\lambda}(-vt).$
+Here, we have by periodicity
+$g(u+q^{\lambda}v)=f(q^{\mu_{0}}(u+q^{\lambda}v))\overline{f_{\mu_{1}}(q^{\mu_{0}}u)}.$
+Let $\rho_{3}\leq\sigma-\lambda$. By the carry property (2.5), we have
+$f(q^{\mu_{0}}(u+q^{\lambda}v))=f_{\mu_{0}+\lambda+\rho_{3}}(q^{\mu_{0}}(u+q^{\lambda}v))f(q^{\mu_{0}+\lambda}v)\overline{f_{\mu_{0}+\lambda+\rho_{3}}(q^{\mu_{0}+\lambda}v)}$
+except when $u+q^{\lambda}v\in{\mathcal{W}}_{\rho_{3}}$, for some set ${\mathcal{W}}_{\rho_{3}}$ of cardinality at most $Q^{\sigma-\eta_{1}\rho_{3}}$. Therefore,
+${\widehat{g}}(t)=G_{1}(t)+G_{2}(t),$
+$\displaystyle G_{1}(t)={}$ $\displaystyle\frac{1}{Q^{\sigma}}\sum_{u\in{\mathcal{N}}_{\lambda}}\sum_{v\in{\mathcal{N}}_{\sigma-\lambda}}f_{\mu_{0}+\lambda+\rho_{3}}(q^{\mu_{0}}(u+q^{\lambda}v))f(q^{\mu_{0}+\lambda}v)\times$
+$\displaystyle\hskip 60.00009pt\times\overline{f_{\mu_{0}+\lambda+\rho_{3}}(q^{\mu_{0}+\lambda}v)}\overline{f_{\mu_{1}}(q^{\mu_{0}}u)}{\rm e}_{\sigma}(-ut){\rm e}_{\sigma-\lambda}(-vt),$
+$\displaystyle G_{2}(t)={}$ $\displaystyle\frac{1}{Q^{\sigma}}\sum_{w\in{\mathcal{N}}_{\sigma}}b(w){\rm e}_{\sigma}(-wt),$
+with $|b(w)|\leq 2$, supported on ${\mathcal{W}}_{\rho_{3}}$.
+In the sum $G_{1}(t)$, we detect the congruence class $w=v\ ({\rm mod\ }q^{\rho_{3}})$ by orthogonality, and write
+$f_{\mu_{0}+\lambda+\rho_{3}}(q^{\mu_{0}+\lambda}v)=f_{\mu_{0}+\lambda+\rho_{3}}(q^{\mu_{0}+\lambda}w),$
+$f_{\mu_{0}+\lambda+\rho_{3}}(q^{\mu_{0}}(u+q^{\lambda}v))=f_{\mu_{0}+\lambda+\rho_{3}}(q^{\mu_{0}}(u+q^{\lambda}w)).$
+We obtain
+$G_{1}(t)=\sum_{\ell\in{\mathcal{O}}^{\vee}/q^{\rho_{3}}}d_{h}(\ell)\frac{1}{Q^{\rho_{3}}}\sum_{w\in{\mathcal{O}}/q^{\rho_{3}}}{\rm e}_{\rho_{3}}(-\ell w)c_{h}(w),$
+where
+$d_{t}(\ell)=\frac{1}{Q^{\sigma-\lambda}}\sum_{v\in{\mathcal{N}}_{\sigma-\lambda}}f(q^{\mu_{0}+\lambda}v){\rm e}_{\sigma-\lambda}(-vt){\rm e}_{\rho_{3}}(v\ell),$
+$c_{h}(w)=\frac{\overline{f_{\mu_{0}+\lambda+\rho_{3}}(q^{\mu_{0}+\lambda}w)}}{Q^{\lambda}}\sum_{u\in{\mathcal{N}}_{\lambda}}f_{\mu_{0}+\lambda+\rho_{3}}(q^{\mu_{0}}(u+q^{\lambda}w))\overline{f_{\mu_{1}}(q^{\mu_{0}}u)}{\rm e}_{\sigma}(-ut).$
+By splitting again $u=u_{0}+q^{\mu_{1}-\mu_{0}}u_{1}$ with $u_{0}\in{\mathcal{N}}_{\mu_{1}-\mu_{0}}$ and $u_{1}\in{\mathcal{N}}_{\lambda-\mu_{1}+\mu_{0}}$, we get that under the additional assumption $\rho_{3}\leq\lambda$,
+$\displaystyle|c_{h}(w)|\leq{}$ $\displaystyle\frac{1}{Q^{\mu_{1}-\mu_{0}}}\sum_{u_{0}\in{\mathcal{N}}_{\mu_{1}-\mu_{0}}}\Big|\sum_{u_{1}\in{\mathcal{N}}_{\lambda-\mu_{1}+\mu_{0}}}f(q^{\mu_{0}}(u_{0}+q^{\mu_{1}-\mu_{0}}u_{1}+q^{\lambda}w)){\rm e}_{\sigma-\mu_{1}+\mu_{0}}(-u_{1}t)\Big|$
+$\displaystyle\ll{}$ $\displaystyle Q^{-\eta^{\prime}\gamma(\lambda+\rho_{3})+\mu_{1}-\mu_{0}+\rho_{3}}$
+by Lemma 10. We can now sum over $h$. Using the Cauchy–Schwarz inequality and Parseval’s equality as in [45], we get
+$\sum_{\begin{subarray}{c}h\in{\mathcal{O}}^{\vee}\\
+\|h/q^{\sigma-\rho}\|\leq 1\end{subarray}}|G_{1}(h+t)|^{2}\leq\sup_{\begin{subarray}{c}t^{\prime}\in K\\
+w\in{\mathcal{O}}/q^{\rho_{3}}\end{subarray}}\left|c_{t^{\prime}}(w)\right|^{2}\sup_{\ell\in{\mathcal{O}}^{\vee}/q^{\rho_{3}}}\sum_{\begin{subarray}{c}h\in{\mathcal{O}}^{\vee}\\
+\|h/q^{\sigma-\lambda}\|\leq 1\end{subarray}}\left|d_{h}(\ell)\right|^{2}.$
+We write
+$\sum_{\begin{subarray}{c}h\in{\mathcal{O}}^{\vee}\\
+\|h/q^{\sigma-\lambda}\|\leq 1\end{subarray}}\left|d_{h+t}(\ell)\right|^{2}=\sum_{\alpha\in{\mathcal{O}}^{\vee}/q^{\sigma-\lambda}}\left|d_{\alpha+t}(\ell)\right|^{2}\sum_{\begin{subarray}{c}h\in{\mathcal{O}}^{\vee}\\
+h-\alpha\in q^{\sigma-\lambda}{\mathcal{O}}^{\vee}\\
+\|h/q^{\sigma-\lambda}\|\leq 1\end{subarray}}1.$
+Note that the last sum is $O(1)$, and the remaining sum over $\alpha$ is again $O(1)$ by Parseval’s identity. We deduce
+$\sum_{\begin{subarray}{c}h\in{\mathcal{O}}^{\vee}\\
+\|h/q^{\sigma-\rho}\|\leq 1\end{subarray}}|G_{1}(h+t)|^{2}\ll Q^{-2\eta^{\prime}\gamma(\lambda)+2(\mu_{1}-\mu_{0}+\rho_{3})}.$
+On the other hand, by Parseval’s equality and reasoning as above,
+$\sum_{\begin{subarray}{c}h\in{\mathcal{O}}^{\vee}\\
+\|h/q^{\sigma-\lambda}\|\leq 1\end{subarray}}|G_{2}(h+t)|^{2}\leq\sum_{\begin{subarray}{c}h\in{\mathcal{O}}^{\vee}\\
+\|h/q^{\sigma}\|\ll 1\end{subarray}}|G_{2}(h+t)|^{2}\ll\frac{1}{Q^{\sigma}}\sum_{w\in{\mathcal{N}}_{\sigma}}|b(w)|^{2}\ll Q^{-\eta_{1}\rho_{3}},$
+and by optimising $\rho_{3}$ (note that we always have $\eta^{\prime}\gamma(\lambda)\leq\lambda$ by (2.7)), the result follows. ∎
+4. Type I sums
+The following estimate is a generalization of Proposition 1 of [45].   Proposition 2.
+Let $f:{\mathcal{O}}\to{\mathbb{C}}$ satisfy the Carry and Fourier properties (2.5)–(2.6). Let $V_{0}:{\mathbb{R}}^{d}\to{\mathbb{C}}$ be a smooth map, compactly supported inside ${\mathbb{R}}^{d}\smallsetminus\{0\}$. Let $V=V_{0}\circ\iota^{-1}:K\to{\mathbb{C}}$, define ${\widehat{V}}={\widehat{V}_{0}}\circ(\iota^{\vee})^{-1}$ and
+$\Sigma_{V}:=\sum_{\xi\in{\mathcal{O}}^{\vee}}|{\widehat{V}}(\xi)|.$
+Then for $\mu\leq\frac{c}{c+2}\nu$, we have
+(4.1)  $S_{I}=\sum_{m\in{\mathcal{N}}_{\mu}}\Big|\sum_{n\in{\mathcal{O}}}V\Big(\frac{mn}{q^{\mu+\nu}}\Big)f(mn)\Big|\ll\Sigma_{V}\mu^{d+1}Q^{\mu+\nu-\frac{\eta_{1}}{1+\eta_{1}}\gamma(\nu-\mu)}.$
+The implied constant depends on $(q,{\mathcal{D}})$, and on the diameter of the support of $V$.    Remark.
+—
+The same bound holds, with the same proof, for the more general quantity
+(4.2)  $\sum_{m\in{\mathcal{N}}_{\mu}}\max_{a\in{\mathcal{O}}/m}\Big|\sum_{n\in{\mathcal{O}}}V\Big(\frac{mn+a}{q^{\mu+\nu}}\Big)f(mn+a)\Big|.$
+—
+The bounds (4.1) and (4.2) can be viewed as a statement on cancellations of $f(n)$ on average over arithmetic progressions $n\equiv 0\ ({\rm mod\ }m)$; this is an analogue of the Bombieri-Vinogradov theorem in the context of multiplicative number theory. Bounds of the type (4.1) go back to work of Fouvry and Mauduit [20]. The quality of the bound (4.1) can be measured by the exponent of distribution, which is the maximum asymptotically allowable value for the ratio $\frac{\mu}{\mu+\nu}$. As in [45], we have $\vartheta=\frac{c}{2(c+1)}$, independently of $\gamma$, and this value on the exponent is precisely the analogue of the Bombieri-Vinogradov theorem if $c$ can be picked arbitrarily large; in both cases, the limitation arises from the large sieve inequality.
+—
+Obtaining an exponent of distribution greater than $1/2$ is a challenging question in general. In the sum-of-digits case $f(n)=(-1)^{s_{q}(n)}$, such a result was obtained in [20] with a value $\vartheta\geq 0.55711$ (and a slightly larger exponent for $q=2$). This has been improved to $\vartheta\geq 2/3$ in [52]; a proof of the value $\vartheta=1$ has recently been announced by Spiegelhofer [63].      Proof.
+First note that replacing $\nu$ by $\nu+C$, for some $C$ depending on $(q,{\mathcal{D}})$ and the diameter of $\supp V$, and rescaling $V$ accordingly, we may assume that $V(x)\neq 0\implies x\in{\mathcal{F}}$. For any $\ell\in{\mathcal{N}}_{\mu+\nu}$, we have
+$V\Big(\frac{\ell}{q^{\mu+\nu}}\Big)=\sum_{\begin{subarray}{c}u\in{\mathcal{O}}\\
+q^{\mu+\nu}\mid u-\ell\end{subarray}}V\Big(\frac{u}{q^{\mu+\nu}}\Big)$
+by our hypothesis on the support of $V$. Then
+$\displaystyle S_{I}{}$ $\displaystyle=\sum_{m\in{\mathcal{N}}_{\mu}}\Big|\sum_{n\in{\mathcal{O}}}V\Big(\frac{mn}{q^{\mu+\nu}}\Big)f(mn)\Big|$
+$\displaystyle=\sum_{m\in{\mathcal{N}}_{\mu}}\frac{1}{N(m)}\Big|\sum_{k\in{\mathcal{O}}^{\vee}/m}\sum_{\ell\in{\mathcal{N}}_{\mu+\nu}}{\rm e}\Big({\left\langle{\frac{k\ell}{m}}\right\rangle}\Big)V\Big(\frac{\ell}{q^{\mu+\nu}}\Big)f(\ell)\Big|$
+$\displaystyle=\sum_{m\in{\mathcal{N}}_{\mu}}\frac{1}{N(m)Q^{\mu+\nu}}\Big|\sum_{k\in{\mathcal{O}}^{\vee}/m}\sum_{h\in{\mathcal{O}}^{\vee}/q^{\mu+\nu}}\sum_{\ell\in{\mathcal{N}}_{\mu+\nu}}{\rm e}\Big({\left\langle{\frac{k\ell}{m}}\right\rangle}\Big){\rm e}_{\mu+\nu}(-h\ell)f(\ell)\times$
+$\displaystyle\hskip 120.00018pt\times\sum_{u\in{\mathcal{O}}}V\Big(\frac{u}{q^{\mu+\nu}}\Big){\rm e}_{\mu+\nu}(hu)\Big|.$
+The Poisson formula yields
+$\sum_{u\in{\mathcal{O}}}V\Big(\frac{u}{q^{\mu+\nu}}\Big){\rm e}_{\mu+\nu}(hu)=Q^{\mu+\nu}\sum_{v\in{\mathcal{O}}^{\vee}}{\widehat{V}}(h-q^{\mu+\nu}v),$
+and so
+$\sum_{h\in{\mathcal{O}}^{\vee}/q^{\mu+\nu}}\Big|\sum_{u\in{\mathcal{O}}}V\Big(\frac{u}{q^{\mu+\nu}}\Big){\rm e}_{\mu+\nu}(hu)\Big|\leq Q^{\mu+\nu}\sum_{v\in{\mathcal{O}}^{\vee}}|{\widehat{V}}(v)|\ll\Sigma_{V}Q^{\mu+\nu}.$
+Therefore,
+$S_{I}\ll\Sigma_{V}Q^{\mu+\nu}\sup_{t\in K}\sum_{m\in{\mathcal{N}}_{\mu}}\frac{1}{N(m)}\sum_{k\in{\mathcal{O}}^{\vee}/m}\Big|{\widehat{f}}_{\mu+\nu}\Big(t-\frac{k}{m}q^{\mu+\nu}\Big)\Big|,$
+where
+${\widehat{f}}_{\lambda}(t)=\frac{1}{Q^{\lambda}}\sum_{\ell\in{\mathcal{N}}_{\ell}}f(\ell){\rm e}_{\lambda}(-t\ell).$
+Now, by computations identical to [45, pp. 2606-2607], we write
+(4.3)  ${\widehat{f}}_{\mu+\nu}(t)=G_{\kappa,1}(t)+G_{\kappa,2}(t),$
+where
+$\displaystyle G_{\kappa,1}(t)=\sum_{h\in{\mathcal{O}}^{\vee}/q^{\rho_{1}}}\Big(\frac{1}{Q^{\kappa}}{}$ $\displaystyle\sum_{u\in{\mathcal{N}}_{\kappa}}c_{\kappa,\rho_{1}}(u,h){\rm e}_{\mu+\nu}(-ut)\Big)$
+$\displaystyle\times\Big(\frac{1}{Q^{\mu+\nu-\kappa}}\sum_{v\in{\mathcal{N}}_{\mu+\nu-\kappa}}f(vq^{\kappa}){\rm e}_{\mu+\nu-\kappa}(-tv){\rm e}_{\rho_{1}}(hv)\Big),$
+$c_{\kappa,\rho_{1}}(u,h)=\frac{1}{Q^{\rho_{1}}}\sum_{w\in{\mathcal{N}}_{\rho_{1}}}f_{\kappa+\rho_{1}}(u+wq^{\kappa})\overline{f_{\kappa+\rho_{1}}(wq^{\kappa})}{\rm e}_{\rho_{1}}(-hw),$
+and
+$\displaystyle G_{\kappa,2}(t)=\frac{1}{Q^{\mu+\nu}}\sum_{(u,v)\in{\mathcal{N}}_{\kappa}\times{\mathcal{N}}_{\mu+\nu-\kappa}}{}$ $\displaystyle f(vq^{\kappa}){\rm e}_{\mu+\nu}(-(u+vq^{k})t)$
+$\displaystyle\times\big(f(u+vq^{\kappa})\overline{f(vq^{\kappa})}-f_{\kappa+\rho_{1}}(u+vq^{\kappa})\overline{f_{\kappa+\rho_{1}}(vq^{\kappa})}\big).$
+By the carry property (2.5), we have $f(u+vq^{\kappa})\overline{f(vq^{\kappa})}=f_{\kappa+\rho_{1}}(u+vq^{\kappa})\overline{f_{\kappa+\rho_{1}}(vq^{\kappa})}$ unless $(u,v)$ belongs to a subset ${\mathcal{W}}_{\kappa,\rho_{1}}$ of ${\mathcal{N}}_{\kappa}\times{\mathcal{N}}_{\mu+\nu-\kappa}$ of size at most
+$|{\mathcal{W}}_{\kappa,\rho_{1}}|\ll Q^{\mu+\nu-\eta_{1}\rho_{1}}.$
+If $\kappa$ satisfies $(c+1)\kappa\leq c(\mu+\nu)$, then we have
+(4.4)  $G_{\kappa,1}(t)\ll Q^{-\gamma(\mu+\nu-\kappa)}\sum_{h\in{\mathcal{O}}^{\vee}/q^{\rho_{1}}}\frac{1}{Q^{\kappa}}\Big|\sum_{u\in{\mathcal{N}}_{\kappa}}c_{\kappa,\rho_{1}}(u,h){\rm e}_{\mu+\nu}(-ut)\Big|$
+uniformly.
+For all $m\in{\mathcal{N}}_{\mu}$ and $k\in{\mathcal{O}}^{\vee}/m$, there is a unique ideal ${\mathfrak{m}}$ dividing $m$, and proper additive character $\sigma\ ({\rm mod\ }{\mathfrak{m}})$ such that $\sigma(\xi)={\rm e}({\left\langle{\xi k/m}\right\rangle})$ for all $\xi\in{\mathcal{O}}$; we write $(k,m)\sim\sigma$. Note that we have $N({\mathfrak{m}})\ll Q^{\mu}$. We rearrange our sum as
+$\displaystyle\sum_{m\in{\mathcal{N}}_{\mu}}\frac{1}{N(m)}\sum_{k\in{\mathcal{O}}^{\vee}/m}\Big|{\widehat{f}}_{\mu+\nu}\Big(t-\frac{k}{m}q^{\mu+\nu}\Big)\Big|$
+$\displaystyle={}$ $\displaystyle\sum_{\begin{subarray}{c}{\mathfrak{m}}\text{ ideal}\\
+N({\mathfrak{m}})\ll Q^{\mu}\end{subarray}}\sum_{\sigma\ ({\rm mod\ }{\mathfrak{m}})^{\ast}}\sum_{m\in{\mathcal{N}}_{\mu}}\frac{1}{N(m)}\sum_{\begin{subarray}{c}k\in{\mathcal{O}}^{\vee}/m\\
+(m,k)\sim\sigma\end{subarray}}\Big|{\widehat{f}}_{\mu+\nu}\Big(t-\frac{k}{m}q^{\mu+\nu}\Big)\Big|.$
+For each ${\mathfrak{m}}$ in this sum, we apply the decomposition (4.3) with the unique integer $\kappa_{\mathfrak{m}}$ for which $Q^{\kappa_{\mathfrak{m}}-1}<N({\mathfrak{m}})^{2}\leq Q^{\kappa_{\mathfrak{m}}}$. Hence $0\leq\kappa_{\mathfrak{m}}\leq 2\mu+C$ where $C=1+{\left\lfloor{\frac{2\log R_{\mathcal{F}}^{*}}{\log 2}}\right\rfloor}$. Call $S_{I,1}$, resp. $S_{I,2}$ the contribution of $G_{\kappa,1}$, resp. $G_{\kappa,2}$. The inequality (4.4) holds if we assume $\mu\leq\frac{c}{c+2}\nu-C\frac{c+1}{c+2}$. We obtain, using Cauchy–Schwarz,
+$S_{I,1}\ll\Sigma_{V}Q^{\mu+\nu+\rho_{1}/2}\sup_{t\in K}\sum_{\kappa=0}^{2\mu+C}\frac{(T_{1}(\kappa)T_{2}(\kappa))^{1/2}}{Q^{\kappa+\gamma(\mu+\nu-\kappa)}},$
+where
+$T_{1}(\kappa):=\sum_{h\in{\mathcal{O}}^{\vee}/q^{\rho_{1}}}\sum_{Q^{(\kappa-1)/2}<N({\mathfrak{m}})\leq Q^{\kappa/2}}\sum_{\sigma\ ({\rm mod\ }{\mathfrak{m}})^{\ast}}\Big|\sum_{u\in{\mathcal{N}}_{\kappa}}c_{\kappa,\rho_{1}}(u,h){\rm e}_{\mu+\nu}(-ut)\sigma(u)\Big|^{2}.$
+$T_{2}(\kappa):=\sum_{Q^{(\kappa-1)/2}<N({\mathfrak{m}})\leq Q^{\kappa/2}}\sum_{\sigma\ ({\rm mod\ }{\mathfrak{m}})^{\ast}}\Big(\sum_{m\in{\mathcal{N}}_{\mu}}\sum_{\begin{subarray}{c}k\in{\mathcal{O}}^{\vee}/m\\
+(m,k)\sim\sigma\end{subarray}}\frac{1}{N(m)}\Big)^{2}.$
+Using Lemma 4, we get $T_{2}(\kappa)\ll\mu^{2d}$. On the other hand, by Lemma 7, we have
+$T_{1}(\kappa)\ll\kappa^{d(d-1)}\sum_{h\in{\mathcal{O}}^{\vee}/q^{\rho_{1}}}Q^{\kappa}\sum_{u\in{\mathcal{N}}_{\kappa}}|c_{\kappa,\rho_{1}}(u,h)|^{2}=\kappa^{d(d-1)}Q^{2\kappa},$
+and we conclude
+$S_{I,1}\ll\mu^{d^{2}}\Sigma_{V}Q^{\mu+\nu+\rho_{1}/2-\gamma(\nu-\mu)}$
+whenever $\mu\leq\frac{c}{c+2}\nu-C\frac{c+1}{c+2}$ and $\rho_{1}\leq\nu-\mu$.
+Let $d_{\kappa}(u,v):=f(u+vq^{\kappa})\overline{f(vq^{\kappa})}-f_{\kappa+\rho_{1}}(u+vq^{\kappa})\overline{f_{\kappa+\rho_{1}}(vq^{\kappa})}$, which is of modulus at most $2$ and vanishes unless $(u,v)\in{\mathcal{W}}_{\kappa,\rho_{1}}$. We have
+$|G_{\kappa,2}(t)|\leq Q^{-\mu-\nu}\sum_{v\in{\mathcal{N}}_{\mu+\nu-\kappa}}\Big|\sum_{u\in{\mathcal{N}}_{\kappa}}d_{\kappa}(u,v){\rm e}_{\mu+\nu}(-ut)\Big|,$
+from which we deduce, similarly as above,
+$\displaystyle S_{I,2}\ll{}$ $\displaystyle\Sigma_{V}Q^{\mu+\nu}\sup_{t}\sum_{m\in{\mathcal{N}}_{\mu}}\frac{1}{N(m)}\sum_{k\in{\mathcal{O}}^{\vee}/m}\Big|G_{\kappa,2}\Big(t-\frac{k}{m}q^{\mu+\nu}\Big)\Big|$
+$\displaystyle\ll{}$ $\displaystyle\mu^{d}\Sigma_{V}\sup_{t}\sum_{\kappa=0}^{2\mu+C}Q^{-\kappa/2}\sum_{\begin{subarray}{c}{\mathfrak{m}}\text{ ideal}\\
+N({\mathfrak{m}})^{2}\leq Q^{\kappa}\end{subarray}}\sum_{\sigma\ ({\rm mod\ }{\mathfrak{m}})^{\ast}}\sum_{v\in{\mathcal{N}}_{\mu+\nu-\kappa}}\Big|\sum_{u\in{\mathcal{N}}_{\kappa}}d_{\kappa}(u,v){\rm e}_{\mu+\nu}(-ut)\sigma(u)\Big|$
+$\displaystyle\ll{}$ $\displaystyle\mu\Sigma_{V}Q^{\frac{\mu+\nu}{2}}\sup_{t}\sum_{\kappa=0}^{2\mu+C}Q^{-\kappa/2}\times$
+$\displaystyle\qquad\qquad\times\Big(\sum_{v\in{\mathcal{N}}_{\mu+\nu-\kappa}}\sum_{\begin{subarray}{c}{\mathfrak{m}}\text{ ideal}\\
+N({\mathfrak{m}})\leq Q^{\kappa}\end{subarray}}\sum_{\sigma\ ({\rm mod\ }{\mathfrak{m}})^{\ast}}\Big|\sum_{u\in{\mathcal{N}}_{\kappa}}d_{\kappa}(u,v){\rm e}_{\mu+\nu}(-ut)\sigma(u)\Big|^{2}\Big)^{1/2}$
+$\displaystyle\ll{}$ $\displaystyle\mu^{d+1}\Sigma_{V}Q^{\mu+\nu-\eta_{1}\rho_{1}/2}.$
+We choose $\rho_{1}=\frac{2}{1+\eta_{1}}\gamma(\nu-\mu)$. This gives the bound (4.1) if $\mu\leq\frac{c}{c+2}\nu-C\frac{c+1}{c+2}$. If $C>0$, then replacing $\nu$ by $\nu+{\left\lfloor{C(c+1)/c}\right\rfloor}+1$ and rescaling $V$ accordingly yields our result as stated. ∎
+5. Type II sums
+The following estimate is an analogue of Proposition 2 of [45], and is the core of the argument. Given a sequence $(\alpha_{m})_{m\in{\mathcal{O}}}$ and $p\geq 1$, we denote by $\|\alpha\|_{p}$ the usual $\ell^{p}$ norm of $(\alpha_{m})$.   Proposition 3.
+Let $f:{\mathcal{O}}\to{\mathbb{C}}$ satisfy the Carry and Fourier properties (2.5)–(2.6), for some $c\geq 20\Theta\theta^{-1}$. Let $2\leq\mu\leq\nu$, $(\alpha_{m})_{m\in{\mathcal{N}}_{\mu}}$ and $(\beta_{n})_{n\in{\mathcal{N}}_{\nu}}$ be two sequences of complex numbers, and $\psi:K\to{\mathbb{R}}$ be a linear map. Then we have
+(5.1)  $S_{II}=\sum_{m\in{\mathcal{N}}_{\mu}}\sum_{n\in{\mathcal{N}}_{\nu}}\alpha_{m}\beta_{n}f(mn){\rm e}(\psi(mn))\ll\mu^{O(1)}\|\alpha\|_{2}\|\beta\|_{4}Q^{\mu/2+3\nu/4-\delta\gamma({\left\lfloor{\frac{\mu}{20\Theta\theta^{-1}}}\right\rfloor})},$
+where
+$\delta=c\min\{\eta_{1}^{2}\eta_{2},\eta_{1}\theta\}$
+for some absolute constant $c>0$. The implied constant depends at most on $(q,{\mathcal{D}})$ and $\|\cdot\|$.
+We let $V_{1}$ be given as in Lemma 6, and as before define $V,{\widehat{V}}:K\to{\mathbb{C}}$ by $V=V_{1}\circ\iota^{-1}$ and ${\widehat{V}}={\widehat{V}}_{1}\circ(\iota^{\vee})^{-1}$, so that for any $\lambda\in{\mathbb{N}}$, we have ${\mathbf{1}}_{n\in{\mathcal{N}}_{\lambda}}\leq V(n/q^{\lambda})$, and ${\widehat{V}}(\xi)=0$ for $\|\xi\|>1$.
+5.1. Preparatory lemma
+As in [45], we will now use the carry property (2.5) in the context of a multiplicative convolution $mn=u_{1}+q^{\kappa}v$, and so we wish to count the pairs $(m,n)$ yielding exceptional values of $v$. The following lemma is the analogue of Lemmas 7 to 9 of [45].   Lemma 16.
+(1)
+For any finite set ${\mathcal{B}}\subset{\mathcal{O}}$ and $\mu,\mu^{\prime},\nu\in{\mathbb{N}}$ with $\mu^{\prime}\geq\mu$, we have
+$\card\Big\{(m,n)\in{\mathcal{N}}_{\mu}\times{\mathcal{N}}_{\nu},\exists u\in{\mathcal{N}}_{\mu^{\prime}},v\in{\mathcal{B}},mn=u+q^{\mu^{\prime}}v\Big\}\ll\mu^{d}Q^{\mu^{\prime}}\card{\mathcal{B}}.$
+(2)
+For $\mu,\nu,\rho\in{\mathbb{N}}$ with $\rho\leq 2\nu$, we have
+$\displaystyle\card\Big\{(m,n)\in{\mathcal{N}}_{\mu}\times{\mathcal{N}}_{\nu},\exists k\in{\mathcal{N}}_{\mu+\rho},f(mn+k)\overline{f(mn)}\neq f_{\mu+2\rho}(mn+k)\overline{f_{\mu+2\rho}(mn)}\Big\}$
+$\displaystyle\hskip 250.00038pt\ll\mu^{d}Q^{\mu+\nu-\eta_{1}\rho}.$
+(3)
+Let $\mu,\nu,\mu_{0},\mu_{1},\mu_{2}\in{\mathbb{N}}$, and assume that $\mu_{0}\leq\mu_{1}\leq\mu\leq\mu_{2}$. For all $a,b,c\in{\mathcal{O}}$, the number ${\mathcal{E}}(a,b,c)$ of pairs $(m,n)\in{\mathcal{N}}_{\mu}\times{\mathcal{N}}_{\nu}$ such that
+$\displaystyle f_{\mu_{2}}(mn+am+bn+c)\overline{f_{\mu_{2}}(q^{\mu_{0}}r_{\mu_{0},\mu_{2}}(mn+am+bn+c))}$
+$\displaystyle\qquad\neq f_{\mu_{1}}(mn+am+bn+c)\overline{f_{\mu_{1}}(q^{\mu_{0}}r_{\mu_{0},\mu_{2}}(mn+am+bn+c))}$
+satisfies
+${\mathcal{E}}(a,b,c)\ll\mu_{2}^{O_{q}(1)}Q^{\mu+\nu-\eta_{1}(\mu_{1}-\mu_{0})}.$        Proof.
+(1)
+Following [45, p.2603], the quantity we wish to bound is at most
+$\displaystyle\sum_{m\in{\mathcal{N}}_{\mu}}\sum_{v\in{\mathcal{B}}}\sum_{\begin{subarray}{c}u\in{\mathcal{O}}\\
+u\equiv-q^{\mu^{\prime}}v\ ({\rm mod\ }m)\end{subarray}}V\Big(\frac{u}{q^{\mu^{\prime}}}\Big)$
+$\displaystyle={}$ $\displaystyle Q^{\mu^{\prime}}\sum_{m\in{\mathcal{N}}_{\mu}}\frac{1}{N(m)}\sum_{v\in{\mathcal{B}}}\sum_{k\in{\mathcal{O}}^{\vee}/m}{\rm e}\Big({\left\langle{\frac{q^{\mu^{\prime}}kv}{m}}\right\rangle}\Big)\sum_{u\in{\mathcal{O}}}{\widehat{V}}\Big(q^{\mu^{\prime}}\Big(\xi+\frac{k}{m}\Big)\Big)$
+$\displaystyle\ll{}$ $\displaystyle(\card{\mathcal{B}})Q^{\mu^{\prime}}\sum_{m\in{\mathcal{N}}_{\mu}}\frac{1}{N(m)}\card\Big\{\xi\in{\mathcal{O}}^{\vee},\|q^{\mu^{\prime}}\xi/m\|\leq 1\Big\}.$
+The claimed bound then follows from the fact that the condition $\|q^{\mu^{\prime}}\xi/m\|\leq 1$ implies $\|\xi\|\ll\|m/q^{\mu^{\prime}}\|\ll 1$ (since $\mu^{\prime}\geq\mu$), and by Lemma 4 with ${\mathfrak{m}}=(1)$ (so that the condition $(k,m)\sim\sigma$ is equivalent to $k=0$).
+(2)
+Using point (1) and the carry property (2.5), the argument given in [45] can be applied with no modifications.
+(3)
+We use the carry property (2.5) with $\kappa\leftarrow\mu_{0}$, $\lambda\leftarrow\mu_{2}-\mu_{0}$, $\rho\leftarrow\mu_{1}-\mu_{0}$. We deduce that for some set ${\mathcal{B}}\subset{\mathcal{N}}_{\mu_{2}-\mu_{0}}$, with $\card{\mathcal{B}}\ll Q^{\mu_{2}-\mu_{0}-\eta_{1}(\mu_{1}-\mu_{0})}$, we have
+$\displaystyle\;{\mathcal{E}}(a,b,c)\leq{}$ $\displaystyle\sum_{\ell\in{\mathcal{B}}}\card\{(m,n)\in{\mathcal{N}}_{\mu}\times{\mathcal{N}}_{\nu},r_{\mu_{0},\mu_{2}}(mn+am+bn+c)=\ell\}$
+$\displaystyle\leq{}$ $\displaystyle\sum_{\ell\in{\mathcal{B}}}\sum_{m\in{\mathcal{O}}}V\Big(\frac{m}{q^{\mu}}\Big)\sum_{n\in{\mathcal{O}}}V\Big(\frac{n}{q^{\nu}}\Big)\psi_{\mu_{2}-\mu_{0}}\Big(\frac{mn+am+bn+c}{q^{\mu_{2}}}-\frac{\ell}{q^{\mu_{2}-\mu_{0}}}\Big).$
+We apply Lemma 9 with $\tau=0$ and $\lambda=\mu_{2}-\mu_{0}$, and use the triangle inequality along with the bound (3.4) with $A=d+1$, obtaining
+$\displaystyle\qquad\;{\mathcal{E}}(a,b,c)\ll\frac{\card{\mathcal{B}}}{Q^{\mu_{2}-\mu_{0}}}\sum_{\xi\in{\mathcal{O}}^{\vee}}\frac{1}{(1+\|q^{-\mu_{2}+\mu_{0}}\xi\|)^{d+1}}\sum_{n\in{\mathcal{O}}}V\Big(\frac{n}{q^{\nu}}\Big)\Big|\sum_{m\in{\mathcal{O}}}V\Big(\frac{m}{q^{\mu}}\Big){\rm e}_{\mu_{2}}(\xi m(n+a))\Big|.$
+The contribution of $\xi=0$ is $\ll(\card{\mathcal{B}})Q^{\mu+\nu-\mu_{2}+\mu_{0}}\ll Q^{\mu+\nu-\eta_{1}(\mu_{1}-\mu_{0})}$. To bound the remainder, we apply Lemma 13 with ${\mathfrak{t}}=q^{\mu_{2}-\mu}{\mathfrak{D}}_{K}$ (this gives a slight loss, which is why we isolated $\xi=0$), getting
+$\sum_{n\in{\mathcal{O}}}V\Big(\frac{n}{q^{\nu}}\Big)\Big|\sum_{m\in{\mathcal{O}}}V\Big(\frac{m}{q^{\mu}}\Big){\rm e}_{\mu_{2}}(\xi m(n+a))\Big|\ll Q^{\nu+\mu_{2}-\mu}N(\xi{\mathfrak{D}}_{k}+(q^{\mu})),$
+and so, by Lemma 14 with ${\mathfrak{t}}=q^{\mu_{2}-\mu_{0}}{\mathfrak{D}}_{K}$,
+$\displaystyle{\mathcal{E}}(a,b,c)\ll{}$ $\displaystyle Q^{\mu+\nu-\eta_{1}(\mu_{1}-\mu_{0})}+Q^{\nu+\mu_{2}-\mu-\eta_{1}(\mu_{1}-\mu_{0})}\sum_{\begin{subarray}{c}\xi\in q^{\mu_{0}-\mu_{2}}{\mathcal{O}}^{\vee}\\
+\xi\neq 0\end{subarray}}\frac{N(\xi q^{\mu_{2}-\mu_{0}}{\mathfrak{D}}_{K}+(q^{\mu}))}{(1+\|\xi\|)^{d+1}}$
+$\displaystyle\ll{}$ $\displaystyle Q^{\mu+\nu-\eta_{1}(\mu_{1}-\mu_{0})}+\tau(q^{\mu_{2}-\mu_{0}}Q^{\mu+\nu-\mu_{0}-\eta_{1}(\mu_{1}-\mu_{0})},$
+whence the claimed bound.
+∎
+5.2. Van der Corput step
+The rest of this section is devoted to the proof of Proposition 3. Let $\rho_{1},\rho_{2},\rho\in{\mathbb{N}}$, assume that
+(5.2)  $\rho_{2}\leq\rho_{1},\quad\rho_{1}+\rho\leq\frac{\mu}{2},$
+and define
+$\mu_{0}=\mu-2(\rho_{1}+\rho),\quad\mu_{1}=\mu-2\rho_{1},\quad\mu_{2}=\mu+2\rho_{2}.$
+We recall the definition (3.1), and we define further, for all $\lambda\in{\mathbb{N}}$,
+(5.3)  $\Delta_{\lambda}^{\ast}=\Delta_{\lambda}\smallsetminus\{0\}.$
+The beginning of the argument mirrors closely pp. 2610-2613 of [45], using the van der Corput inequality in the form of Lemma (3.1), twice. The computations being the same, we restrict to mentionning the main steps: we obtain, using Lemma 5, Cauchy–Schwarz’s inequality, and 16.(2),
+$\displaystyle|S_{II}|\leq{}$ $\displaystyle\sum_{m\in{\mathcal{O}}}V\Big(\frac{m}{q^{\mu}}\Big)\Big|\sum_{n\in{\mathcal{N}}_{\nu}}\beta_{n}f(mn){\rm e}(\psi(mn))\Big|$
+$\displaystyle\ll{}$ $\displaystyle\|\alpha\|_{2}\|\beta\|_{2}Q^{\mu/2+\nu/2-\rho_{2}/2}$
+$\displaystyle+\|\alpha\|_{2}Q^{\nu/2}\Big(Q^{-\rho_{2}}\sum_{\begin{subarray}{c}r\in\Delta_{\rho_{2}}^{\ast}\end{subarray}}\sum_{n\in{\mathcal{N}}_{\nu}}\left|\beta_{n+r}\beta_{n}\right|\Big|\sum_{m\in{\mathcal{O}}}V\Big(\frac{m}{q^{\mu}}\Big)f(mn+mr)\overline{f(mn)}{\rm e}(\psi(mr))\Big|\Big)^{1/2}$
+$\displaystyle\ll{}$ $\displaystyle\mu^{d/4}\|\alpha\|_{2}\|\beta\|_{4}Q^{\mu/2+3\nu/4-\eta_{1}\rho_{2}/4}$
+$\displaystyle+\|\alpha\|_{2}Q^{\nu/2}\Big(Q^{-\rho_{2}}\sum_{\begin{subarray}{c}r\in\Delta_{\rho_{2}}^{\ast}\end{subarray}}\sum_{n\in{\mathcal{N}}_{\nu}}\left|\beta_{n+r}\beta_{n}\right|\Big|\sum_{m\in{\mathcal{O}}}V\Big(\frac{m}{q^{\mu}}\Big)f_{\mu_{2}}(mn+mr)\overline{f_{\mu_{2}}(mn)}{\rm e}(\psi(mr))\Big|\Big)^{1/2}$
+(5.4)  $\displaystyle\ll{}$ $\displaystyle\mu^{d/4}\|\alpha\|_{2}\|\beta\|_{4}Q^{\mu/2+3\nu/4-\eta_{1}\rho_{2}/4}+\|\alpha\|_{2}\|\beta\|_{4}Q^{\mu/4+\nu/2}\Big(Q^{-\rho_{2}-2\rho_{1}}\sum_{\begin{subarray}{c}r\in\Delta_{\rho_{2}}^{\ast}\\
+s\in\Delta_{2\rho_{1}}^{\ast}\end{subarray}}\left|S_{II,1}(r,s)\right|\Big)^{1/4},$
+where
+$\displaystyle S_{II,1}(r,s)={}$ $\displaystyle\sum_{n,m\in{\mathcal{O}}}V\Big(\frac{n}{q^{\nu}}\Big)V\Big(\frac{m+q^{\mu_{1}}s}{q^{\mu}}\Big)V\Big(\frac{m}{q^{\mu}}\Big)f_{\mu_{2}}((m+q^{\mu_{1}}s)(n+r))f_{\mu_{2}}(mn)\times$
+$\displaystyle\hskip 160.00024pt\times\overline{f_{\mu_{2}}((m+q^{\mu_{1}}s)n)f_{\mu_{2}}(m(n+r))}$
+$\displaystyle={}$ $\displaystyle\sum_{n,m\in{\mathcal{O}}}V\Big(\frac{n}{q^{\nu}}\Big)V_{s}\Big(\frac{m}{q^{\mu}}\Big)f_{\mu_{1},\mu_{2}}((m+q^{\mu_{1}}s)(n+r))f_{\mu_{1},\mu_{2}}(mn)\times$
+$\displaystyle\hskip 150.00023pt\times\overline{f_{\mu_{1},\mu_{2}}((m+q^{\mu_{1}}s)n)f_{\mu_{1},\mu_{2}}(m(n+r))}.$
+Here we let $V_{s}(x)=V(x+sq^{\mu_{1}})V(x)$, and $f_{\mu_{1},\mu_{2}}=f_{\mu_{2}}\overline{f_{\mu_{1}}}$. The part (3) of Lemma 16 allows to replace, in $S_{II,1}(r,s)$, each term $f_{\mu_{1},\mu_{2}}(u)$ by $g(u)=f(q^{\mu_{0}}r_{\mu_{0},\mu_{2}}(u))$. We deduce
+(5.5)  $S_{II,1}(r,s)=S_{II,2}(r,s)+O(\mu_{2}^{O(1)}Q^{\mu+\nu-2\eta_{1}\rho}),$
+where, abbreviating $u_{0}=r_{\mu_{0},\mu_{2}}(mn)$, $u_{1}=r_{\mu_{0},\mu_{2}}(mn+mr)$,
+$S_{II,2}(r,s)=\sum_{m\in{\mathcal{O}}}V_{s}\Big(\frac{m}{q^{\mu}}\Big)\sum_{n\in{\mathcal{O}}}V\Big(\frac{n}{q^{\nu}}\Big)g(u_{1}+q^{\mu_{1}-\mu_{0}}sn+q^{\mu_{1}-\mu_{0}}sr)\overline{g}(u_{1})\overline{g}(u_{0}+q^{\mu_{1}-\mu_{0}}sn)g(u_{0})$
+Let $\sigma=\mu_{2}-\mu_{0}$. The definition of $u_{0}$ and $u_{1}$ is inserted as
+$\displaystyle S_{II,2}(r,s)=\sum_{m\in{\mathcal{O}}}\sum_{n\in{\mathcal{O}}}{}$ $\displaystyle\sum_{u_{0},u_{1}\in{\mathcal{O}}/q^{\sigma}}V_{s}\Big(\frac{m}{q^{\mu}}\Big)V\Big(\frac{n}{q^{\nu}}\Big)\psi_{\sigma}\Big(\frac{mn}{q^{\mu_{2}}}-\frac{u_{0}}{q^{\sigma}}\Big)\psi_{\sigma}\Big(\frac{mn+mr}{q^{\mu_{2}}}-\frac{u_{1}}{q^{\sigma}}\Big)\times$
+$\displaystyle\times g(u_{1}+q^{\mu_{1}-\mu_{0}}sn+q^{\mu_{1}-\mu_{0}}sr)\overline{g}(u_{1})\overline{g}(u_{0}+q^{\mu_{1}-\mu_{0}}sn)g(u_{0}).$
+Let $\tau\in{\mathbb{N}}$ be a parameter. We may proceed as in Lemma 2 of [45] to deduce
+(5.6)  $|S_{II,2}(r,s)|\leq|S_{4}(r,s)|+E_{4}(r,0)+E_{4}(0,r)+E_{4}^{\prime}(r),$
+where
+$\displaystyle S_{4}(r,s)=\sum_{m\in{\mathcal{O}}}\sum_{n\in{\mathcal{O}}}{}$ $\displaystyle\sum_{u_{0},u_{1}\in{\mathcal{O}}/q^{\sigma}}V_{s}\Big(\frac{m}{q^{\mu}}\Big)V\Big(\frac{n}{q^{\nu}}\Big)A_{\sigma,\tau}\Big(\frac{mn}{q^{\mu_{2}}}-\frac{u_{0}}{q^{\sigma}}\Big)A_{\sigma,\tau}\Big(\frac{mn+mr}{q^{\mu_{2}}}-\frac{u_{1}}{q^{\sigma}}\Big)\times$
+$\displaystyle\times g(u_{1}+q^{\mu_{1}-\mu_{0}}sn+q^{\mu_{1}-\mu_{0}}sr)\overline{g}(u_{1})\overline{g}(u_{0}+q^{\mu_{1}-\mu_{0}}sn)g(u_{0}),$
+$E_{4}(r,r^{\prime})=\sum_{m\in{\mathcal{O}}}\sum_{n\in{\mathcal{O}}}\sum_{u_{0}\in{\mathcal{O}}/q^{\sigma}}V_{s}\Big(\frac{m}{q^{\mu}}\Big)V\Big(\frac{n}{q^{\nu}}\Big)B_{\sigma,\tau}\Big(\frac{mn+mr}{q^{\mu_{2}}}-\frac{u_{0}}{q^{\sigma}}\Big)\sum_{u_{1}\in{\mathcal{O}}/q^{\sigma}}\psi_{\sigma}\Big(\frac{mn+mr^{\prime}}{q^{\mu_{2}}}-\frac{u_{1}}{q^{\sigma}}\Big),$
+$E_{4}^{\prime}(r)=\sum_{m\in{\mathcal{O}}}\sum_{n\in{\mathcal{O}}}\sum_{u_{0}\in{\mathcal{O}}/q^{\sigma}}V_{s}\Big(\frac{m}{q^{\mu}}\Big)V\Big(\frac{n}{q^{\nu}}\Big)B_{\sigma,\tau}\Big(\frac{mn}{q^{\mu_{2}}}-\frac{u_{0}}{q^{\sigma}}\Big)\sum_{u_{1}\in{\mathcal{O}}/q^{\sigma}}B_{\sigma,\tau}\Big(\frac{mn+mr}{q^{\mu_{2}}}-\frac{u_{1}}{q^{\sigma}}\Big).$
+At this point, we are in a situation analogous to eq. (64) of [45].
+5.3. Bound on $E_{4}(r,r^{\prime})$
+In $E_{4}(r,r^{\prime})$, the $u_{1}$-sum evaluates to $1$. Therefore,
+$E_{4}(r,r^{\prime})=\sum_{m\in{\mathcal{O}}}\sum_{n\in{\mathcal{O}}}V_{s}\Big(\frac{m}{q^{\mu}}\Big)V\Big(\frac{n}{q^{\nu}}\Big)\sum_{u_{0}\in{\mathcal{O}}/q^{\sigma}}B_{\sigma,\tau}\Big(\frac{mn+mr}{q^{\mu_{2}}}-\frac{u}{q^{\sigma}}\Big).$
+By Lemme 9,
+$\displaystyle E_{4}(r,r^{\prime})={}$ $\displaystyle\sum_{h\in{\mathcal{O}}^{\vee}}b_{\sigma,\tau}(h)\sum_{m\in{\mathcal{O}}}\sum_{n\in{\mathcal{O}}}V_{s}\Big(\frac{m}{q^{\mu}}\Big)V\Big(\frac{n}{q^{\nu}}\Big)\sum_{u_{0}\in{\mathcal{O}}/q^{\sigma}}{\rm e}_{\mu_{2}}(h(mn+mr)){\rm e}_{\sigma}(-hu_{0})$
+$\displaystyle={}$ $\displaystyle Q^{\sigma}\sum_{h\in{\mathcal{O}}^{\vee}}b_{\sigma,\tau}(hq^{\sigma})\sum_{m\in{\mathcal{O}}}\sum_{n\in{\mathcal{O}}}V_{s}\Big(\frac{m}{q^{\mu}}\Big)V\Big(\frac{n}{q^{\nu}}\Big){\rm e}_{\mu_{0}}(h(mn+mr))$
+by orthogonality. We apply Lemma 13 with ${\mathfrak{t}}={\mathfrak{D}}_{K}$, using the fact that $V_{s}\ll V$, getting
+$\displaystyle E_{4}(r,r^{\prime})\ll{}$ $\displaystyle Q^{\mu+\nu+\sigma-\mu_{0}}\sum_{h\in{\mathcal{O}}^{\vee}}|b_{\sigma,\tau}(hq^{\sigma})|N(h{\mathfrak{D}}_{K}+(q^{\mu_{0}}))$
+$\displaystyle\ll{}$ $\displaystyle Q^{\mu+\nu-\mu_{0}-\eta_{2}\tau}\sum_{h\in{\mathcal{O}}^{\vee}}\frac{N(h{\mathfrak{D}}_{K}+(q^{\mu_{0}}))}{(1+\|h/q^{\tau}\|)^{d+1}}.$
+Here we may apply Lemma 14 after changing $h$ to $q^{\tau}h$, with ${\mathfrak{t}}=q^{\tau}{\mathfrak{D}}_{K}$. Along with partial summation, we obtain
+(5.7)  $E_{4}(r,r^{\prime})\ll\mu^{O(1)}Q^{\mu+\nu}\big\{Q^{-\eta_{2}\tau}+Q^{(1-\eta_{2})\tau+2(\rho+\rho_{1})-\mu}\big\}.$
+5.4. Bound on $E_{4}^{\prime}(r)$
+Similarly as before, we use Lemma 9 to expand $B_{\sigma,\tau}$, and we execute the $u_{j}$-sums, which selects frequencies which are multiples of $q^{\sigma}$. We get
+$E^{\prime}_{4}(r)=Q^{2\sigma}\sum_{h_{0},h_{1}\in{\mathcal{O}}^{\vee}}b_{\sigma,\tau}(h_{0}q^{\sigma})b_{\sigma,\tau}(h_{1}q^{\sigma})\sum_{m\in{\mathcal{O}}}\sum_{n\in{\mathcal{O}}}V_{s}\Big(\frac{m}{q^{\mu}}\Big)V\Big(\frac{n}{q^{\nu}}\Big){\rm e}_{\mu_{0}}(mn(h_{0}+h_{1})+mrh_{1}).$
+The contribution of the diagonal contribution $h_{0}+h_{1}=0$ is bounded by
+$\ll Q^{2\sigma+\mu+\nu}\sum_{h\in{\mathcal{O}}^{\vee}}|b_{\sigma,\tau}(hq^{\sigma})|^{2}\ll Q^{\mu+\nu-\eta_{2}\tau}.$
+Therefore, using again $V_{s}\ll V$, it suffices to obtain a non-trivial bound for
+$T_{4}:=Q^{2\sigma}\sum_{\begin{subarray}{c}h_{0},h_{1}\in{\mathcal{O}}^{\vee}\\
+h_{0}+h_{1}\neq 0\end{subarray}}|b_{\sigma,\tau}(h_{0}q^{\sigma})b_{\sigma,\tau}(h_{1}q^{\sigma})|\sum_{m\in{\mathcal{O}}}V\Big(\frac{m}{q^{\mu}}\Big)\Big|\sum_{n\in{\mathcal{O}}}V\Big(\frac{n}{q^{\nu}}\Big){\rm e}_{\mu_{0}}(mn(h_{0}+h_{1}))\Big|.$
+The $(m,n)$-sums are bounded using Lemma 13 with ${\mathfrak{t}}={\mathfrak{D}}_{K}$, which yields
+$\displaystyle T_{4}\ll{}$ $\displaystyle Q^{\mu+\nu+2\sigma-\mu_{0}}\sum_{\begin{subarray}{c}h_{0},h_{1}\in{\mathcal{O}}^{\vee}\\
+h_{0}+h_{1}\neq 0\end{subarray}}|b_{\sigma,\tau}(h_{0}q^{\sigma})b_{\sigma,\tau}(h_{1}q^{\sigma})|N((h_{0}+h_{1}){\mathfrak{D}}_{K}+(q^{\mu_{0}}))$
+$\displaystyle\ll{}$ $\displaystyle Q^{\mu+\nu-\mu_{0}}\sum_{\begin{subarray}{c}h_{0},h_{1}\in{\mathcal{O}}^{\vee}\\
+h_{0}+h_{1}\neq 0\end{subarray}}\frac{N((h_{0}+h_{1}){\mathfrak{D}}_{K}+(q^{\mu_{0}}))}{(1+\|h_{0}/q^{\tau}\|)^{2d+1}(1+\|h_{1}/q^{\tau}\|)^{d+1}}$
+$\displaystyle\ll{}$ $\displaystyle\mu^{O(1)}Q^{\mu+\nu+2\tau-\mu_{0}}$
+by Lemma 15 and partial summation. We conclude that
+(5.8)  $E^{\prime}_{4}(r)\ll Q^{\mu+\nu}\big\{Q^{-\eta_{2}\tau}+\mu^{O(1)}Q^{2\tau-\mu_{0}}\big\}.$
+5.5. Bound on $S_{4}$
+In $S_{4}(r,s)$, we expand $A_{\sigma,\tau}$ in Fourier series, and we sort according to the values of $u_{3}=u_{1}+q^{\mu_{1}-\mu_{0}}s(n+r)\ ({\rm mod\ }q^{\sigma})$ and $u_{2}=u_{0}+q^{\mu_{1}-\mu_{0}}sn\ ({\rm mod\ }q^{\sigma})$. We get
+(5.9)  $S_{4}(r,s)=Q^{-2\sigma}\sum_{\begin{subarray}{c}{\bm{h}}=(h_{0},h_{1},h_{2},h_{3})\\
+h_{0},h_{1}\in{\mathcal{O}}^{\vee}\\
+h_{2},h_{3}\in{\mathcal{O}}^{\vee}/q^{\sigma}\end{subarray}}a_{\sigma,\tau}(h_{0})a_{\sigma,\tau}(h_{1}){\rm e}_{\mu_{2}-\mu_{1}}(h_{3}sr)U({\bm{h}})W({\bm{h}}),$
+where
+$\displaystyle U({\bm{h}}):=\sum_{m,n\in{\mathcal{O}}}V_{s}\Big(\frac{m}{q^{\mu}}\Big)V\Big(\frac{n}{q^{\nu}}\Big){\rm e}_{\mu_{2}}(mn(h_{0}+h_{1})+mrh_{1}+q^{\mu_{1}}ns(h_{2}+h_{3})),$
+$\displaystyle W({\bm{h}}):=\sum_{\begin{subarray}{c}u_{0},u_{1},u_{2},u_{3}\\
+u_{j}\in{\mathcal{O}}/q^{\sigma}\end{subarray}}g(u_{0}){\overline{g}}(u_{1}){\overline{g}}(u_{2})g(u_{3}){\rm e}_{\sigma}(u_{0}(h_{2}-h_{0})+u_{1}(h_{3}-h_{1})-u_{2}h_{2}-u_{3}h_{3}).$
+With the notation
+(5.10)  ${\widehat{g}}(h):=Q^{-\sigma}\sum_{u\in{\mathcal{O}}/q^{\sigma}}g(u){\rm e}_{\sigma}(-uh),$
+we have $W({\bm{h}})=Q^{4\sigma}{\widehat{g}}(h_{0}-h_{2}){\overline{{\widehat{g}}}}(h_{3}-h_{1}){\overline{{\widehat{g}}}}(-h_{2}){\widehat{g}}(h_{3})$.
+5.5.1. Off-diagonal terms
+First we consider the contribution $S_{4}^{\prime\prime}(r,s)$ to the sum (5.9) of those indices which satisfy $h_{0}+h_{1}\neq 0$. By Lemma 13 with $q\leftarrow q^{\mu}$, $\alpha\leftarrow q^{-2\rho}(h_{0}+h_{1})$ and ${\mathfrak{t}}\leftarrow(q^{2\rho_{2}})$, we obtain
+$U({\bm{h}})\ll Q^{\nu+2\rho_{2}}N((h_{0}+h_{1}){\mathfrak{D}}_{K}+(q^{\mu})).$
+On the other hand, arguing as in p. 2621 of [45] by Cauchy-Schwarz and Parseval’s identity, for all $h_{0},h_{1}\in{\mathcal{O}}^{\vee}$ we have
+$\sum_{h_{2},h_{3}\in{\mathcal{O}}^{\vee}/q^{\sigma}}|W({\bm{h}})|\leq Q^{4\sigma}.$
+Therefore, we obtain
+$\displaystyle S_{4}^{\prime\prime}(r,s)\ll{}$ $\displaystyle Q^{\nu+2\sigma+2\rho_{2}}\sum_{\begin{subarray}{c}h_{0},h_{1}\in{\mathcal{O}}^{\vee}\\
+h_{0}+h_{1}\neq 0\end{subarray}}|a_{\sigma,\tau}(h_{0})a_{\sigma,\tau}(h_{1})|N((h_{0}+h_{1}){\mathfrak{D}}_{K}+(q^{\mu}))$
+$\displaystyle\ll{}$ $\displaystyle Q^{\nu+2\rho_{2}}\sum_{\begin{subarray}{c}h_{0},h_{1}\in{\mathcal{O}}^{\vee}\\
+h_{0}+h_{1}\neq 0\end{subarray}}\frac{N((h_{0}+h_{1}){\mathfrak{D}}_{K}+(q^{\mu}))}{((1+\|\frac{h_{0}}{q^{\sigma+\tau}}\|)(1+\|\frac{h_{1}}{q^{\sigma+\tau}}\|))^{2d+1}}$
+$\displaystyle={}$ $\displaystyle Q^{\nu+2\rho_{2}}\sum_{\begin{subarray}{c}h_{0},h_{1}\in(q^{\sigma+\tau}{\mathfrak{D}}_{K})^{-1}\\
+h_{0}+h_{1}\neq 0\end{subarray}}\frac{N((h_{0}+h_{1})q^{\sigma+\tau}{\mathfrak{D}}_{K}+(q^{\mu}))}{((1+\|h_{0}\|)(1+\|h_{1}\|))^{2d+1}}$
+(5.11)  $\displaystyle\ll{}$ $\displaystyle\mu^{O(1)}Q^{\nu+2\rho_{2}+2(\sigma+\tau)-\mu}$
+by Lemma 13 with ${\mathfrak{t}}=q^{\sigma+\tau}{\mathfrak{D}}_{K}$ and partial summation.
+5.5.2. Diagonal terms
+Note that $A_{\sigma,\tau}(\xi)\in{\mathbb{R}}$, so that $a_{\sigma,\tau}(-\xi)=\overline{a_{\sigma,\tau}(\xi)}$. Let $S_{4}^{\prime}(r,s)$ denote the contribution to $S_{4}(r,s)$ coming from indices $h_{0}+h_{1}=0$, so that
+(5.12)  $S_{4}(r,s)=S_{4}^{\prime}(r,s)+S_{4}^{\prime\prime}(r,s).$
+We define
+$U_{1}(h;r,s):=\sum_{m\in{\mathcal{O}}}V_{s}\Big(\frac{m}{q^{\mu}}\Big){\rm e}_{\mu_{2}}(-mrh),\quad U_{2}(h^{\prime}):=\sum_{n\in{\mathcal{O}}}V\Big(\frac{n}{q^{\nu}}\Big){\rm e}_{\mu_{2}-\mu_{1}}(nsh^{\prime}),$
+so that
+$\displaystyle S_{4}^{\prime}(r,s)=Q^{2\sigma}\sum_{\begin{subarray}{c}h\in{\mathcal{O}}^{\vee}\\
+h_{2},h_{3}\in{\mathcal{O}}^{\vee}/q^{\sigma}\end{subarray}}|a_{\sigma,\tau}(h)|^{2}{\rm e}_{\mu_{2}-\mu_{1}}(h_{3}sr){}$ $\displaystyle U_{1}(h;r,s)U_{2}(h_{2}+h_{3})\times$
+$\displaystyle\times{\widehat{g}}(h-h_{2}){\overline{{\widehat{g}}}}(h_{3}+h){\overline{{\widehat{g}}}}(-h_{2}){\widehat{g}}(h_{3})$
+and consequently
+$\displaystyle|S_{4}^{\prime}(r,s)|\leq Q^{2\sigma}\sum_{\begin{subarray}{c}h\in{\mathcal{O}}^{\vee}\\
+h^{\prime}\in{\mathcal{O}}^{\vee}/q^{\sigma}\end{subarray}}|a_{\sigma,\tau}(h)|^{2}{}$ $\displaystyle|U_{1}(h;r,s)||U_{2}(h^{\prime})|\times$
+$\displaystyle\times\sum_{h_{3}\in{\mathcal{O}}^{\vee}/q^{\sigma}}|{\widehat{g}}(h-h^{\prime}+h_{3}){\widehat{g}}(h_{3}+h){\widehat{g}}(-h^{\prime}+h_{3}){\widehat{g}}(h_{3})|.$
+Note that by Cauchy–Schwarz,
+$\sum_{h_{3}\in{\mathcal{O}}^{\vee}/q^{\sigma}}|{\widehat{g}}(h-h^{\prime}+h_{3}){\widehat{g}}(h_{3}+h){\widehat{g}}(-h^{\prime}+h_{3}){\widehat{g}}(h_{3})|\leq W(h),$
+where
+$W(h)=\sum_{h_{3}\in{\mathcal{O}}^{\vee}/q^{\sigma}}|{\widehat{g}}(h_{3}+h){\widehat{g}}(h_{3})|^{2}.$
+We note for further reference that, using $\left|{\widehat{g}}\right|\leq 1$ and Parseval’s identity,
+(5.13)  $\left|W(h)\right|\leq 1.$
+Assume
+(5.14)  $\nu\geq\mu_{2}-\mu_{1}=2(\rho_{1}+\rho_{2}).$
+We have
+$\displaystyle\sum_{h^{\prime}\in{\mathcal{O}}^{\vee}/q^{\sigma}}|U_{2}(h^{\prime})|{}$ $\displaystyle\leq Q^{\nu}\sum_{h^{\prime}\in{\mathcal{O}}^{\vee}/q^{\sigma}}\sum_{\xi\in{\mathcal{O}}^{\vee}}|{\widehat{V}}(q^{\nu-2(\rho_{1}+\rho_{2})}(sh^{\prime}+q^{2(\rho_{1}+\rho_{2})}\xi))|$
+$\displaystyle=Q^{\nu+2\rho^{\prime}}\sum_{\xi\in{\mathcal{O}}^{\vee}}|{\widehat{V}}(q^{\nu-2(\rho_{1}+\rho_{2})}\xi)|\sum_{h^{\prime}\in{\mathcal{O}}^{\vee}/q^{2(\rho_{1}+\rho_{2})}}{\mathbf{1}}(sh^{\prime}-\xi\in q^{2(\rho_{1}+\rho_{2})}{\mathcal{O}}^{\vee}).$
+By Lemma 6, the only $\xi$ contributing to the sum is $\xi=0$. We bound the $h^{\prime}$-sum as in Lemma 12: the condition $sh^{\prime}\in q^{2(\rho_{1}+\rho_{2})}{\mathcal{O}}^{\vee}$ means $h^{\prime}\in q^{2(\rho_{1}+\rho_{2})}{\mathfrak{d}}^{-1}{\mathcal{O}}^{\vee}$, where ${\mathfrak{d}}=(s)+(q^{2(\rho_{1}+\rho_{2})})$. Since $|q^{2(\rho_{1}+\rho_{2})}{\mathfrak{d}}^{-1}{\mathcal{O}}^{\vee}/(q^{2(\rho_{1}+\rho_{2})})|=|{\mathcal{O}}/{\mathfrak{d}}{\mathfrak{D}}_{K}|=N({\mathfrak{d}}{\mathfrak{D}}_{K})\ll N({\mathfrak{d}})$, we find
+$\sum_{h^{\prime}\in{\mathcal{O}}^{\vee}/q^{\sigma}}|U_{2}(h^{\prime})|\leq Q^{\nu+2\rho^{\prime}}N((s)+(q^{2(\rho_{1}+\rho_{2})})),$
+and so
+$S_{4}^{\prime}(r,s)\ll Q^{\nu+2\sigma+2\rho^{\prime}}N((s)+(q^{2(\rho_{1}+\rho_{2})}))\sum_{h\in{\mathcal{O}}^{\vee}}|a_{\sigma,\tau}(h)|^{2}|U_{1}(h;r,s)|W(h),$
+where
+We now execute the sum over $s\in\Delta_{2\rho_{1}}^{\ast}$. Define
+$U_{1}(h;r)=\sup_{s\in\Delta_{2\rho_{1}}^{\ast}}\left|U_{1}(h;r,s)\right|.$
+Then, with $C=2R_{\mathcal{F}}^{+}$ (where we recall the definition (2.3)), we have
+$\displaystyle\frac{1}{Q^{2\rho_{1}}}\sum_{\begin{subarray}{c}s\in\Delta_{2\rho_{1}}^{\ast}\end{subarray}}N((s)+(q^{2(\rho_{1}+\rho_{2})}))\leq{}$ $\displaystyle\frac{1}{Q^{2\rho_{1}}}\sum_{\begin{subarray}{c}{\mathfrak{d}}\mid(q^{2(\rho_{1}+\rho_{2})})\end{subarray}}N({\mathfrak{d}})\card\Big\{s\in q^{-2\rho_{1}}{\mathfrak{d}},0<\|s\|\leq C\Big\}$
+$\displaystyle\ll{}$ $\displaystyle\tau(q^{2(\rho_{1}+\rho_{2})})$
+by Lemma 11, and the last quantity is $O(\rho_{1}^{O(1)})$. We deduce
+$\frac{1}{Q^{2\rho_{1}}}\sum_{s\in\Delta_{2\rho_{1}}^{\ast}}|S_{4}^{\prime}(r,s)|\ll\mu^{O(1)}Q^{\nu+2\sigma+2\rho^{\prime}}\sum_{h\in{\mathcal{O}}^{\vee}}|a_{\sigma,\tau}(h)|^{2}U_{1}(h;r)W(h).$
+Define $\tau=\rho_{2}(2+\theta^{-1})$, $\tau^{\prime}:=\tau+\sigma+{\left\lfloor{\mu{\varepsilon}}\right\rfloor}$ for some parameter ${\varepsilon}\in(0,1]$ to be chosen later, and impose the condition
+$\Theta\tau^{\prime}\leq\tfrac{1}{2}\theta\mu.$
+We will prove the three bounds
+(5.15)   $\displaystyle\sum_{\begin{subarray}{c}h\in{\mathcal{O}}^{\vee}\\
+\|h/q^{\tau^{\prime}}\|>1\end{subarray}}|a_{\sigma,\tau}(h)|^{2}U_{1}(h;r)W(h)\ll_{{\varepsilon}}Q^{-10\mu},{}$
+(5.16)   $\displaystyle\frac{1}{Q^{\rho_{2}}}\sum_{r\in\Delta_{\rho_{2}}^{\ast}}U_{1}(h;r)\ll_{A}\mu^{O(1)}\big(Q^{\mu-A\theta\rho_{2}}+Q^{-10\mu}\big),{}$ $\displaystyle\text{if }\|\tfrac{h}{q^{\tau^{\prime}}}\|\leq 1,\|\tfrac{h}{q^{\tau}}\|>1,$
+(5.17)   $\displaystyle\sum_{\begin{subarray}{c}h\in{\mathcal{O}}^{\vee}\\
+\|h/q^{\tau}\|\leq 1\end{subarray}}W(h)\ll Q^{2\rho^{\prime}-\eta^{\prime\prime}\gamma(\sigma-\tau)}+Q^{2\rho^{\prime}-\eta_{1}\tau}.{}$
+Along with the bounds (5.13) and $\left|a_{\sigma,\tau}(h)\right|\ll Q^{-\sigma}$, this will yield
+(5.18)   $\displaystyle\frac{1}{Q^{\rho_{1}+2\rho_{2}}}\sum_{\begin{subarray}{c}r\in\Delta_{\rho_{2}}^{\ast}\\
+s\in\Delta_{2\rho_{1}}^{\ast}\end{subarray}}|S_{4}^{\prime}(r,s)|$
+$\displaystyle\ll_{A}\mu^{O(A)}Q^{\mu+\nu+2\rho^{\prime}}\big\{Q^{-10\mu}+Q^{\tau^{\prime}-A\theta\rho_{2}}+Q^{2\rho^{\prime}-\eta^{\prime\prime}\gamma(\sigma-\tau)}+Q^{2\rho^{\prime}-\eta_{1}\tau}\big\}.$
+5.5.3. Large $h$
+First, for $\|h/q^{\tau^{\prime}}\|>1$, we have
+$\|q^{-\sigma-\tau}h\|\gg\|h/q^{\tau^{\prime}}\|Q^{\theta\mu{\varepsilon}}\mu^{1-d}$
+by Lemma 1 and our definition (2.8). By using Lemma 9, we have for any $A\geq 1$,
+$|a_{\sigma,\tau}(h)|^{2}\ll_{A}\frac{1}{Q^{2\sigma+A\theta\mu{\varepsilon}}\|h/q^{\tau^{\prime}}\|^{A}}.$
+We deduce, by (5.13),
+$\displaystyle\sum_{\begin{subarray}{c}h\in{\mathcal{O}}^{\vee}\\
+\|h/q^{\tau^{\prime}}\|>1\end{subarray}}|a_{\sigma,\tau}(h)|^{2}U_{1}(h;r)W(h)\ll_{A}{}$ $\displaystyle Q^{-2\sigma-A\theta\mu{\varepsilon}}\sum_{h\in q^{-\tau^{\prime}}{\mathcal{O}}^{\vee}}(1+\|h\|)^{-d-1}$
+$\displaystyle\ll_{\varepsilon}{}$ $\displaystyle Q^{-10\mu}$
+by assuming $\rho\leq\mu$ and by picking $A$ large enough in terms of ${\varepsilon}$. This proves (5.15).
+5.5.4. Middle-sized $h$
+Assume that $\|h/q^{\tau^{\prime}}\|\leq 1$ and $\|h/q^{\tau}\|>1$. For all $r\in\Delta_{\rho_{2}}^{\ast}$, we have
+$\Big\|\frac{rh}{q^{2\rho_{2}}}\Big\|\gg\|h/q^{\tau}\|\|q^{2\rho_{2}-\tau}r^{-1}\|^{-1}$
+by the triangle inequality, while
+$\|q^{2\rho_{2}-\tau}r^{-1}\|\ll\|q^{\rho_{2}-\tau}\|Q^{\rho_{2}}N(r)^{-1}\|r/q^{\rho_{2}}\|^{d-1}\ll\|q^{\rho_{2}-\tau}\|Q^{\rho_{2}}\ll\rho_{2}^{1-d}Q^{-\theta\rho_{2}},$
+by Lemma 1 and since $r\in\Delta_{\rho_{2}}\subset{\mathcal{O}}$. We conclude that for $h\in{\mathcal{N}}_{\tau^{\prime}}\smallsetminus{\mathcal{N}}_{\tau}$, for all $r\in\Delta_{\rho_{2}}^{\ast}$, we have
+(5.19)  $\|q^{-2\rho_{2}}rh\|\gg\rho_{2}^{O(1)}Q^{\theta\rho_{2}}.$
+On the other hand, we have
+$\displaystyle\frac{1}{Q^{\rho_{2}}}\sum_{r\in\Delta_{\rho_{2}}^{\ast}}U_{1}(h;r)={}$ $\displaystyle\frac{1}{Q^{\rho}}\sum_{r\in\Delta_{\rho_{2}}^{\ast}}\sup_{s\in\Delta_{2\rho_{1}}^{\ast}}\Big|\sum_{m\in{\mathcal{O}}}V_{s}\Big(\frac{m}{q^{\mu}}\Big){\rm e}_{\mu_{2}}(mrh)\Big|$
+$\displaystyle={}$ $\displaystyle Q^{\mu-\rho}\sum_{r\in\Delta_{\rho_{2}}^{\ast}}\sup_{s\in\Delta_{2\rho_{1}}^{\ast}}\Big|\sum_{\xi\in{\mathcal{O}}^{\vee}}{\widehat{V}_{s}}\Big(q^{\mu}\xi+\frac{rh}{q^{2\rho_{2}}}\Big)\Big|.$
+Here have $\|\frac{rh}{q^{2\rho_{2}}}\|\ll\|h\|\leq Q^{\Theta\tau^{\prime}}$, while for $\xi\neq 0$, $\|q^{\mu}\xi\|\gg\mu^{O(1)}Q^{\theta\mu}$. Moreover, since $V_{s}(x)=V(x)V(x+q^{\mu_{1}-\mu}s)$, the derivatives of $V_{s}$ are bounded uniformly in $s$, and so $\left|{\widehat{V}_{s}}(x)\right|\ll_{A}(1+\|x\|)^{-A}$ for all $x\in K$ and $A\geq 0$. Assuming
+(5.20)  $\Theta\tau^{\prime}\leq\tfrac{1}{2}\theta\mu,$
+we obtain that for $\mu$ large enough, either $\xi=0$ or
+$\Big\|q^{\mu}\xi+\frac{rh}{q^{2\rho_{2}}}\Big\|\geq\frac{\|q^{\mu}\xi\|}{2}\gg\mu^{O(1)}Q^{\theta\mu}\|\xi\|.$
+Summarizing the above, we conclude that for $\|h/q^{\tau^{\prime}}\|\leq 1$ and $\|h/q^{\tau}\|>1$,
+$\frac{1}{Q^{\rho_{2}}}\sum_{r\in\Delta_{\rho_{2}}}U_{1}(h;r)\ll_{A}Q^{\mu}\mu^{O(A)}\big(Q^{-A\theta\rho_{2}}+Q^{-A\theta\mu}\big).$
+for any fixed $A\geq 0$. This yields (5.16).
+5.5.5. Small $h$
+Finally, we focus on the case $\|h/q^{\tau}\|\leq 1$. In this range, we use the estimate $|a_{\gamma,\tau}(h)|\ll Q^{-\sigma}$ from Lemma 9, and the trivial bound $U_{1}(h;r)\ll Q^{\mu}$. We get
+$\sum_{\begin{subarray}{c}h\in{\mathcal{O}}^{\vee}\\
+h\in{\mathcal{N}}_{\tau}\end{subarray}}|a_{\sigma,\tau}(h)|^{2}U_{1}(h;r)W(h)\ll Q^{\mu-2\sigma}\sum_{\begin{subarray}{c}h\in{\mathcal{O}}^{\vee}\\
+\|h/q^{\tau}\|\leq 1\end{subarray}}W(h).$
+Assuming that
+$\mu_{0}\leq c(\sigma-\tau),$
+Lemma 1 applies, and yields
+$\sum_{\begin{subarray}{c}h\in{\mathcal{O}}^{\vee}\\
+\|h/q^{\tau}\|\leq 1\end{subarray}}W(h)\ll Q^{2\rho^{\prime}}\big(Q^{-\eta^{\prime\prime}\gamma(\sigma-\tau)}+Q^{-\eta_{1}\tau}\big)\sum_{h_{3}\in{\mathcal{O}}^{\vee}/q^{\rho_{3}}}\left|{\widehat{g}}(h_{3})\right|^{2}.$
+The sum over $h_{3}$ evaluates to $1$ by Parseval’s identity, and we obtain (5.17).
+5.6. Optimization
+Grouping successively the bounds (5.11), (5.12), (5.18), and (5.4)–(5.8) yields
+$S_{II}=\sum_{m\in{\mathcal{N}}_{\mu}}\sum_{n\in{\mathcal{N}}_{\nu}}\alpha_{m}\beta_{n}f(mn)\ll_{\varepsilon}\mu^{O(1)}\|\alpha\|_{2}\|\beta\|_{4}Q^{\mu/2+3\nu/4-\delta/4},$
+where
+$\delta=\min\Big\{\eta_{1}\rho_{2},2\eta_{1}\rho^{\prime},\eta_{2}\tau,\mu-2(\tau+\rho^{\prime}+\rho_{1}),\eta^{\prime\prime}\gamma(\sigma-\tau)-4\rho^{\prime},\eta_{1}\tau-4\rho^{\prime}\Big\},$
+with $\tau=(2+\theta^{-1})\rho_{2}$ and $\tau^{\prime}=\tau+2(\rho^{\prime}+\rho_{1}+\rho_{2})+{\left\lfloor{\mu{\varepsilon}}\right\rfloor}$, under the conditions:
+$\rho_{2}\leq\rho_{1}\leq\mu,\quad 2(\rho^{\prime}+\rho_{1}+\rho_{2})\leq\mu,\quad\mu+c\theta^{-1}\rho_{2}\leq 2(c+1)\rho^{\prime}+(2c+1)\rho_{1},\quad\Theta\tau^{\prime}\leq\tfrac{1}{2}\theta\mu.$
+Let $K=20\Theta\theta^{-1}$, so that by hypothesis $c\geq K$. Then with the choice
+$\rho_{1}=\frac{\mu}{K}+O(1),\quad\rho^{\prime}=\frac{\eta^{\prime\prime}}{8}\gamma\Big({\left\lfloor{\frac{\mu}{K}}\right\rfloor}\Big)+O(1),\quad\rho_{2}=\frac{\theta\mu}{K}+O(1),$
+the claimed result follows.
+6. Sums over prime elements: proof of Theorem 3
+In this section we assume that ${\mathcal{O}}$ is principal. Our goal is to use Propositions 2 and 3 to estimate mean values over prime elements of ${\mathcal{O}}$, and prove Theorem 3.
+6.1. Combinatorial identity
+In this section we express the characteristic function of prime elements into convolutions for which Propositions 2 and 3 apply. The methods that have been developed to perform this step has a long history, since Vinogradov’s work [74]. We refer to [58] for an account and references. In [44, 45], this rôle is played by the combinatorial identity of Vaughan [72]; see [30] for a number field analogue.
+One advantage of Vaughan’s identity as it is cast in [44] is the absence of divisor functions in the upper-bound. One inconvenient, as with all methods which pass through the von Mangoldt function, is the necessity to use partial summation to detect the size of $\log N(n)$. Here we take the opportunity to proceed along a slightly different argument (see [12, Theorem 3.3]), with the benefit that we avoid completely partial summation.
+For a non-zero ideal ${\mathfrak{n}}\subset{\mathcal{O}}$, let
+$P^{+}({\mathfrak{n}})=\max_{{\mathfrak{p}}\mid{\mathfrak{n}}}N({\mathfrak{p}}),\qquad P^{-}({\mathfrak{n}})=\min_{{\mathfrak{p}}\mid{\mathfrak{n}}}N({\mathfrak{p}}),$
+where ${\mathfrak{p}}$ denotes a prime ideal, and by convention $P^{+}({\mathcal{O}})=1$ and $P^{-}({\mathcal{O}})=+\infty$.   Lemma 17.
+Let $X\geq 2$, and $(g({\mathfrak{n}}))_{{\mathfrak{n}}\neq 0}$ be complex numbers with $g({\mathfrak{n}})=0$ if $N({\mathfrak{n}})>X$. Then
+$\Big|\sum_{{\mathfrak{p}}}g({\mathfrak{p}})\Big|\ll\|g\|_{\infty}X^{\frac{1}{2}}+\sum_{N({\mathfrak{m}})\leq X^{\frac{1}{4}}}\Big|\sum_{\mathfrak{n}}g({\mathfrak{m}}{\mathfrak{n}})\Big|+(\log X)\sup_{(\alpha,\beta)}\Big|\underset{X^{\frac{1}{4}}<N({\mathfrak{m}})\leq X^{\frac{3}{4}}}{\sum_{\mathfrak{m}}\sum_{\mathfrak{n}}}\alpha_{\mathfrak{m}}\beta_{\mathfrak{n}}g({\mathfrak{m}}{\mathfrak{n}})\Big|,$
+where the supremum is over all sequences $(\alpha_{\mathfrak{m}}),(\beta_{\mathfrak{n}})$ satisfying $\left|\alpha_{\mathfrak{m}}\right|\leq 1$ and $\left|\beta_{\mathfrak{n}}\right|\leq\tau({\mathfrak{n}})$.    Proof.
+Discarding those prime ideals of norm at most $X^{\frac{1}{2}}$, the sum we wish to evaluate is
+$O(\|g\|_{\infty}X^{\frac{1}{2}})+\sum_{\begin{subarray}{c}{\mathfrak{n}}\\
+P^{-}({\mathfrak{n}})>X^{\frac{1}{2}}\end{subarray}}g({\mathfrak{n}}).$
+The condition is detected by Möbius inversion,
+$\sum_{\begin{subarray}{c}{\mathfrak{n}}\\
+P^{-}({\mathfrak{n}})>X^{\frac{1}{2}}\end{subarray}}g({\mathfrak{n}})=\sum_{P^{+}({\mathfrak{m}})\leq X^{\frac{1}{2}}}\mu({\mathfrak{m}})\sum_{{\mathfrak{n}}}g({\mathfrak{m}}{\mathfrak{n}}).$
+The contribution of those ${\mathfrak{m}}$ with $N({\mathfrak{m}})\leq X^{\frac{1}{4}}$ yields the first term. Suppose that $N({\mathfrak{m}})>X^{\frac{1}{4}}$ and ${\mathfrak{m}}$ squarefree. Let $\prec$ be any ordering of the prime ideals which respects the norm, i.e. $N({\mathfrak{p}}_{1})<N({\mathfrak{p}}_{2})$ implies ${\mathfrak{p}}_{1}\prec{\mathfrak{p}}_{2}$. Enumerating the prime ideals with respect to this ordering induces a bijection $\phi:\{{\mathfrak{p}}\text{ prime}\}\to{\mathbb{N}}_{>0}$, satisfying $\phi({\mathfrak{p}})\ll N({\mathfrak{p}})$. Let ${\mathfrak{p}}^{+}({\mathfrak{n}})$ (resp. ${\mathfrak{p}}^{-}({\mathfrak{n}})$) denote the maximal (resp. minimal) prime divisor of ${\mathfrak{n}}\neq(1)$ with respect to $\phi$. Write
+${\mathfrak{m}}={\mathfrak{p}}_{1}\dotsb{\mathfrak{p}}_{k},$
+where $\phi({\mathfrak{p}}_{j})<\phi({\mathfrak{p}}_{j+1})$. Then there is a minimal index $j_{\mathfrak{m}}$ for which, letting ${\mathfrak{m}}_{1}={\mathfrak{p}}_{1}\dotsb{\mathfrak{p}}_{j_{\mathfrak{m}}}$, we have $N({\mathfrak{m}}_{1})>X^{\frac{1}{4}}$. The ideal ${\mathfrak{m}}_{1}$ is characterized by the conditions
+${\mathfrak{m}}_{1}\mid{\mathfrak{m}},\quad X^{\frac{1}{4}}<N({\mathfrak{m}}_{1})\leq X^{\frac{1}{4}}P^{+}({\mathfrak{m}}_{1}),\quad\phi({\mathfrak{p}}^{+}({\mathfrak{m}}_{1}))<\phi({\mathfrak{p}}^{-}({\mathfrak{m}}/{\mathfrak{m}}_{1})).$
+We deduce
+$\sum_{\begin{subarray}{c}N({\mathfrak{m}})>X^{\frac{1}{4}}\\
+P^{+}({\mathfrak{m}})\leq X^{\frac{1}{2}}\end{subarray}}\mu({\mathfrak{m}})\sum_{{\mathfrak{n}}}g({\mathfrak{m}}{\mathfrak{n}})=\underset{\begin{subarray}{c}X^{\frac{1}{4}}<N({\mathfrak{m}}_{1})\leq X^{\frac{1}{4}}P^{+}({\mathfrak{m}}_{1})\\
+P^{+}({\mathfrak{m}}_{2})\leq X^{\frac{1}{2}}\\
+\phi({\mathfrak{p}}^{+}({\mathfrak{m}}_{1}))<\phi({\mathfrak{p}}^{-}({\mathfrak{m}}_{2}))\end{subarray}}{\sum\sum}\sum_{{\mathfrak{n}}}\mu({\mathfrak{m}}_{1})\mu({\mathfrak{m}}_{2})g({\mathfrak{m}}_{1}{\mathfrak{m}}_{2}{\mathfrak{n}}).$
+The condition $\phi({\mathfrak{p}}^{+}({\mathfrak{m}}_{1}))<\phi({\mathfrak{p}}^{-}({\mathfrak{m}}_{2}))$ is detected by means of Lemma 13.11 of [32], so that setting
+$\displaystyle\alpha_{\mathfrak{m}}(t)={}$ $\displaystyle\phi({\mathfrak{p}}^{+}({\mathfrak{m}}))^{it}\mu({\mathfrak{m}}),$
+$\displaystyle\beta_{\mathfrak{n}}(t)={}$ $\displaystyle\sum_{\begin{subarray}{c}{\mathfrak{d}}\mid{\mathfrak{n}},{\mathfrak{d}}\neq(1)\\
+P^{+}({\mathfrak{d}})\leq X^{\frac{1}{2}}\end{subarray}}\phi({\mathfrak{p}}^{-}({\mathfrak{d}}))^{-it}\mu({\mathfrak{d}}),$
+we have
+$\Big|\sum_{\begin{subarray}{c}X^{\frac{1}{4}}<N({\mathfrak{m}})\\
+P^{+}({\mathfrak{m}})\leq X^{\frac{1}{2}}\end{subarray}}\mu({\mathfrak{m}})\sum_{{\mathfrak{n}}}g({\mathfrak{m}}{\mathfrak{n}})\Big|\ll(\log X)\sup_{t\in{\mathbb{R}}}\Big|\underset{\begin{subarray}{c}P^{+}({\mathfrak{m}})\leq X^{\frac{1}{2}}\\
+X^{\frac{1}{4}}<N({\mathfrak{m}})\leq X^{\frac{1}{4}}P^{+}({\mathfrak{m}})\end{subarray}}{\sum_{\mathfrak{m}}\sum_{\mathfrak{n}}}\alpha_{\mathfrak{m}}(t)\beta_{\mathfrak{n}}(t)g({\mathfrak{m}}{\mathfrak{n}})\Big|,$
+as claimed. ∎
+6.2. Quotient by units
+When translating sums over ideals (coming from the combinatorial identities) to sums over ${\mathcal{O}}$, we will use the following partition of unity, inspired from [70, Lemma 4.2], to account for the quotient by units.   Lemma 18.
+There exists a smooth, homogeneous function $\Phi_{0}:{\mathbb{R}}^{d}\smallsetminus\{0\}\to[0,1]$ such that, letting $\Phi=\Phi_{0}\circ\iota^{-1}$, we have
+(6.1)  $\sum_{{\varepsilon}\in{\mathcal{O}}^{*}}\Phi(n{\varepsilon})=1\qquad(n\in{\mathcal{O}}\smallsetminus\{0\}),$
+and for any given $n$, there are only finitely many non-zero terms in the sum. Moreover, for all $x\in K^{\ast}$ with $\Phi(x)\neq 0$, and all $\pi\in G_{K}$, we have $|x^{\pi}|\asymp N(x)^{1/d}$ with an implied constant depending only on $K$.
+In particular, if ${\mathcal{O}}$ is principal, then for any function $g:\{{\mathfrak{n}}\neq 0\}\to{\mathbb{C}}$ of finite support and any ${\varepsilon}\in{\mathcal{O}}^{\ast}$, we have
+(6.2)  $\sum_{{\mathfrak{n}}\neq 0}g({\mathfrak{n}})=\sum_{n\in{\mathcal{O}}\smallsetminus\{0\}}\Phi(n{\varepsilon})g((n)).$      Proof.
+Let $r$ be the rank of the free part of ${\mathcal{O}}^{\ast}$, and ${\varepsilon}_{1},\dotsc,{\varepsilon}_{r}$ be any fixed basis [55, Theorem I.7.3], so
+${\mathcal{O}}^{\ast}=\{\omega{\varepsilon}_{1}^{n_{1}}\dotsb{\varepsilon}_{r}^{n_{r}},\omega\in\Omega,n_{j}\in{\mathbb{Z}}\}$
+where $\Omega$ are the roots of unity in ${\mathcal{O}}$. As in [53, p.55], we let $\Psi:{\mathbb{R}}^{d}\to{\mathbb{R}}^{r}$ be the map defined by $\Psi(x)=(\psi_{1}(x),\dotsc,\psi_{r}(x))$, where
+$\log(\left|\iota(x)^{\pi}/N(\iota(x))\right|)=\sum_{j=1}^{r}\psi_{j}(x)\log\left|{\varepsilon}_{j}^{\pi}\right|$
+for all $\pi\in G_{K}$. Then for $\lambda\in{\mathbb{R}}^{\ast}$ and $1\leq j\leq r$, $\psi_{j}$ is smooth and $\psi_{j}(\lambda x)=\psi_{j}(x)$. Let a smooth function $w:{\mathbb{R}}\to[0,1]$ with $\supp w\subset[-1,1]$ be a partition of unity as
+(6.3)  $\sum_{n\in{\mathbb{Z}}}w(x+n)=1\qquad(x\in{\mathbb{R}}),$
+and define, for all $x\in K^{\ast}$, $\Phi(x):=w(\psi_{1}(x))\dotsb w(\psi_{r}(x))$. Then the function $\Phi$ is well-defined, smooth and homogeneous on ${\mathbb{R}}^{d}/{\mathbb{R}}^{*}$, and the property (6.1) follows by $r$ applications of (6.3).
+To prove (6.2), let ${\mathfrak{n}}=(n_{0})\neq 0$ be an integral ideal, with $n_{0}\in{\mathcal{O}}$. Then
+$\sum_{\begin{subarray}{c}n\in{\mathcal{O}}\\
+(n)={\mathfrak{n}}\end{subarray}}\Phi(n{\varepsilon})=\sum_{{\varepsilon}^{\prime}\in{\mathcal{O}}^{\ast}}\Phi(n_{0}{\varepsilon}{\varepsilon}^{\prime})=1$
+by (6.1). ∎
+6.3. Proof of Theorem 3
+6.3.1. Preparations
+We borrow the notation $\chi_{\tau}$ from Lemma 9 (see (3.7)). Let $W:{\mathbb{R}}_{+}\to{\mathbb{R}}_{+}$ be a smooth function defining a partition of unity along powers of $Q$ in the sense that for all $x\geq 0$,
+$W(x)\leq{\mathbf{1}}_{[1/(2Q),1]}(x),\qquad\sum_{k\in{\mathbb{Z}}}W(Q^{-k}x)=1.$
+For all $\kappa\in{\mathbb{N}}$, let
+$g_{\lambda}({\mathfrak{n}})=\sum_{\begin{subarray}{c}n\in{\mathcal{N}}_{\lambda}\\
+(n)={\mathfrak{n}}\end{subarray}}f(n),\qquad S_{\lambda}(\kappa)=\sum_{{\mathfrak{p}}}W\Big(\frac{N({\mathfrak{p}})}{Q^{\kappa}}\Big)g_{\lambda}({\mathfrak{p}}).$
+Note that by Lemma 2, we have
+(6.4)  $\left|g_{\lambda}({\mathfrak{n}})\right|\ll\lambda^{d-1}.$
+Next we smooth out the condition $n\in{\mathcal{N}}_{\lambda}$ as in Lemma 9. Let $\tau\in{\mathbb{N}}$ be a parameter, and for all $X\geq 1$,
+$g_{\lambda,\tau}({\mathfrak{n}})=\sum_{\begin{subarray}{c}n\in{\mathcal{O}}\\
+(n)={\mathfrak{n}}\end{subarray}}\chi_{\tau}\circ\iota^{-1}\Big(\frac{n}{q^{\lambda}}\Big)f(n),\qquad S_{\lambda,\tau}(\kappa)=\sum_{{\mathfrak{p}}}W\Big(\frac{N({\mathfrak{p}})}{Q^{\kappa}}\Big)g_{\lambda,\tau}({\mathfrak{p}}).$
+The function $g_{\lambda,\tau}$ also satisfies the trivial bound (6.4), so that
+$S_{\lambda,\tau}(\kappa)\ll\lambda^{d-1}Q^{\kappa}.$
+Borrowing temporarily the notations $\phi_{\tau}$ and $V_{2}$ from Lemma 9, we have
+$\displaystyle\left|S_{\lambda}(\kappa)-S_{\lambda,\tau}(\kappa)\right|\leq{}$ $\displaystyle\sum_{n\in{\mathcal{O}}}({\mathbf{1}}_{V_{2}}\ast\phi_{\tau})\Big(\iota^{-1}\Big(\frac{n}{q^{\lambda}}\Big)\Big)$
+$\displaystyle\ll{}$ $\displaystyle Q^{\lambda-\eta_{2}\tau}$
+by Poisson summation, the bound (3.8) and Lemma 11. Finally, let $\kappa_{0}\in[\lambda/2,\lambda]\cap{\mathbb{N}}$. We use the trivial bound for $\kappa\leq\kappa_{0}$. Since $g({\mathfrak{n}})\neq 0$ implies $1\leq N({\mathfrak{n}})\ll Q^{\lambda}$, we deduce
+$\sum_{\begin{subarray}{c}n\in{\mathcal{N}}_{\lambda}\\
+n\text{ prime}\end{subarray}}f(n)\ll\lambda Q^{\lambda-\eta_{2}\tau}+\lambda^{d}Q^{\kappa_{0}}+\lambda\sup_{\kappa_{0}\leq\kappa\leq\lambda+C}\left|S_{\lambda,\tau}(\kappa)\right|,$
+for some $C$ depending on $(q,{\mathcal{D}})$ at most. Using Lemma 17, we find
+(6.5)  $\sum_{\begin{subarray}{c}n\in{\mathcal{N}}_{\lambda}\\
+n\text{ prime}\end{subarray}}f(n)\ll\lambda Q^{\lambda-\eta_{2}\tau}+\lambda^{d}Q^{\kappa_{0}}+\lambda\sup_{\kappa_{0}\leq\kappa\leq\lambda+C}\big(\left|S_{\lambda,\tau}^{I}(\kappa)\right|+\sup_{\alpha,\beta}\left|S_{\lambda,\tau}^{II,\alpha,\beta}(\kappa)\right|\big),$
+where
+(6.6)  $\displaystyle S_{\lambda,\tau}^{I}(\kappa)={}$ $\displaystyle\sum_{N({\mathfrak{m}})\leq Q^{\kappa/4}}\Big|\sum_{\mathfrak{n}}W\Big(\frac{N({\mathfrak{m}}{\mathfrak{n}})}{Q^{\kappa}}\Big)g_{\lambda,\tau}({\mathfrak{m}}{\mathfrak{n}})\Big|$
+(6.7)  $\displaystyle S_{\lambda,\tau}^{II,\alpha,\beta}(\kappa)={}$ $\displaystyle\underset{Q^{\kappa/4}<N({\mathfrak{m}})\leq Q^{3\kappa/4}}{\sum_{\mathfrak{m}}\sum_{\mathfrak{n}}}\alpha_{\mathfrak{m}}\beta_{\mathfrak{n}}W\Big(\frac{N({\mathfrak{m}}{\mathfrak{n}})}{Q^{\kappa}}\Big)g_{\lambda,\tau}({\mathfrak{m}}{\mathfrak{n}})$
+Before we proceed we require the following estimate. Define functions on ${\mathbb{R}}^{d}$, resp. $K$, by
+$V_{0}(x)=W(Q^{\lambda-\kappa}N(\iota(x)))\chi_{\tau}(x),\qquad V=V_{0}\circ\iota^{-1}.$     Lemma 19.
+We have
+$\sum_{\xi\in{\mathbb{Z}}^{d}}\left|{\widehat{V}_{0}}(\xi)\right|+\int_{{\mathbb{R}}^{d}}\left|{\widehat{V}_{0}}(\xi)\right|{\rm d}\xi\ll Q^{\tau+\lambda-\kappa},$
+with an implied constant depending only on $(q,{\mathcal{D}})$.    Proof.
+We introduce a smooth, compactly supported function $W_{0}$, majorizing the indicator function of the support of $\chi_{0}$, and redundant in the sense that $\chi_{\tau}=\chi_{\tau}W_{0}$. We then have, for all $\xi\in{\mathbb{R}}^{d}$,
+${\widehat{V}}(\xi)=\int_{{\mathbb{R}}^{d}}{\widehat{\chi}}_{\tau}(\xi^{\prime}){\widehat{W}_{1}}(\xi-\xi^{\prime}){\rm d}\xi^{\prime},$
+with $W_{1}(x)=W(N\circ\iota(q^{\lambda-\kappa}x))W_{0}(x)$. By (3.7) and (3.9), we have
+(6.8)  $\left|{\widehat{\chi}}_{\tau}(\xi)\right|\ll_{A}(1+\|q^{-\tau}\xi\|)^{-A}$
+for all $A\geq 0$. On the other hand, we have
+${\widehat{W}_{1}}(\xi)=Q^{\kappa-\lambda}\int_{{\mathbb{R}}^{d}}W(N\circ\iota(x))W_{0}(q^{\kappa-\lambda}x){\rm e}({\left\langle{x,{\widetilde{q}}^{\kappa-\lambda}\xi}\right\rangle}){\rm d}x.$
+By partial differentiation, since $\|{\widetilde{q}}^{\kappa-\lambda}\|\ll 1$, we obtain for all $A\geq 0$
+(6.9)  $\left|{\widehat{W}_{1}}(\xi)\right|\ll_{A}(1+\|{\widetilde{q}}^{\kappa-\lambda}\xi\|)^{-A}.$
+The bound for $\int_{{\mathbb{R}}^{d}}\left|{\widehat{V}_{0}}(\xi)\right|{\rm d}\xi$ immediately follows by multiplying the integrals of (6.8) and (6.9) with respect to $\xi$. The bound for $\sum_{\xi\in{\mathbb{Z}}^{d}}\left|{\widehat{V}_{0}}(\xi)\right|$ follows by the upper bound
+$\sum_{\xi\in{\mathbb{Z}}^{d}}(1+\|{\widetilde{q}}^{-\tau}(\xi+\xi_{0})\|)^{-d-1}\ll Q^{\tau},$
+valid for all $\xi_{0}\in{\mathbb{R}}^{d}$: indeed, by translating we may ensure that ${\widetilde{q}}^{-\tau}\xi_{0}\in{\mathscr{F}}$, and the resulting sum is estimated by Lemma 11.
+∎
+6.3.2. Type I sums
+For each ${\mathfrak{m}}$ in the sum (6.6), we have
+$\sum_{\mathfrak{n}}W\Big(\frac{N({\mathfrak{m}}{\mathfrak{n}})}{Q^{\kappa}}\Big)g_{\lambda,\tau}({\mathfrak{m}}{\mathfrak{n}})=\sum_{\begin{subarray}{c}n\in{\mathcal{O}}\\
+{\mathfrak{m}}\mid(n)\end{subarray}}V\Big(\frac{n}{q^{\lambda}}\Big)f(n).$
+Using Lemma 18 on the ${\mathfrak{m}}$-sum, we deduce, for any ${\varepsilon}\in{\mathcal{O}}^{\ast}$,
+(6.10)  $S_{\lambda,\tau}^{I}(\kappa)=\sum_{\begin{subarray}{c}m\in{\mathcal{O}}\\
+0<N(m)\leq Q^{\kappa/4}\end{subarray}}\Phi(m{\varepsilon})\Big|\sum_{\begin{subarray}{c}n\in{\mathcal{O}}\end{subarray}}V\Big(\frac{mn}{q^{\lambda}}\Big)f(mn)\Big|.$
+Let $\mu\geq{\left\lfloor{\kappa/4}\right\rfloor}+1$. We pick ${\varepsilon}$ so that $\left|(q^{\mu}{\varepsilon})^{\pi}\right|\asymp Q^{\mu/d}$. This ensures that for any $m$ in the sum, we have $\left|m/q^{\mu}\right|\ll 1$, so that for some choice $\mu=\kappa/4+O(1)$, we have $m\in{\mathcal{N}}_{\mu}$. We deduce
+$S_{\lambda,\tau}^{I}(\kappa)\leq\sum_{\begin{subarray}{c}m\in{\mathcal{N}}_{\mu}\end{subarray}}\Big|\sum_{\begin{subarray}{c}n\in{\mathcal{O}}\end{subarray}}V\Big(\frac{mn}{q^{\lambda}}\Big)f(mn)\Big|.$
+Note that $\supp(V)\subset\supp\chi_{0}$, which depends only on $(q,{\mathcal{D}})$. Apply Proposition 2 along with Lemma 19 yields
+(6.11)  $S_{\lambda,\tau}^{I}(\kappa)\ll\lambda^{d+1}Q^{\lambda-\frac{\eta_{1}}{1+\eta_{1}}\gamma(\lambda/3)+\tau+\lambda-\kappa}.$
+6.3.3. Type II sums
+Splitting the interval $[Q^{\kappa/4},Q^{3\kappa/4}]$, we have
+$\sup_{(\alpha,\beta)}\left|S_{\lambda,\tau}^{II,\alpha,\beta}(\kappa)\right|\leq\kappa\sup_{\begin{subarray}{c}\mu\in{\mathbb{N}}\\
+\frac{\kappa}{4}\leq\mu\leq\frac{3\kappa}{4}\end{subarray}}\sup_{(\alpha,\beta)}\Big|\underset{Q^{\mu}<N({\mathfrak{m}})\leq Q^{\mu+1}}{\sum_{\mathfrak{m}}\sum_{\mathfrak{n}}}\alpha_{\mathfrak{m}}\beta_{\mathfrak{n}}W\Big(\frac{N({\mathfrak{m}}{\mathfrak{n}})}{Q^{\kappa}}\Big)g_{\lambda,\tau}({\mathfrak{m}}{\mathfrak{n}})\Big|.$
+Let $\mu,\alpha,\beta$ satisfy the conditions in the suprema. By arguing as in (6.10), we have
+$\underset{Q^{\mu}<N({\mathfrak{m}})\leq Q^{\mu+1}}{\sum_{\mathfrak{m}}\sum_{\mathfrak{n}}}\alpha_{\mathfrak{m}}\beta_{\mathfrak{n}}W\Big(\frac{N({\mathfrak{m}}{\mathfrak{n}})}{Q^{\kappa}}\Big)g_{\lambda,\tau}({\mathfrak{m}}{\mathfrak{n}})=\underset{\begin{subarray}{c}m,n\in{\mathcal{O}}\\
+Q^{\mu}<N(m)\leq Q^{\mu+1}\end{subarray}}{\sum\sum}\alpha_{m}\Phi(m{\varepsilon})\beta_{n}V\Big(\frac{mn}{q^{\lambda}}\Big)f(mn)$
+for all ${\varepsilon}\in{\mathcal{O}}^{\ast}$. Here we abbreviated $\alpha_{m}:=\alpha_{(m)}$ and $\beta_{n}:=\beta_{(n)}$. We pick ${\varepsilon}$ so that $\left|(m/q^{\mu})^{\pi}\right|\asymp 1$. Since also $\|mn/q^{\lambda}\|\ll 1$ by the support of $V$, we deduce that for some $\mu^{\prime}=\mu+O(1)$ and $\nu$ with $\mu^{\prime}+\nu=\lambda+O(1)$, we have $m\in{\mathcal{N}}_{\mu^{\prime}}$ and $n\in{\mathcal{N}}_{\nu}$. Writing, for all $x\in K$,
+$V(x)=\int_{{\mathbb{R}}^{d}}{\widehat{V}_{0}}(\xi){\rm e}\left({\left\langle{\xi,\iota^{-1}(x)}\right\rangle}\right){\rm d}\xi,$
+we apply Proposition 3, exchanging the roles of $\mu$ and $\nu$ if $\mu^{\prime}>\nu$, and setting $\psi(x)={\left\langle{\xi,\iota^{-1}(x/q^{\lambda})}\right\rangle}$. By Lemma 19, and the divisor-bound
+$\sum_{n\in{\mathcal{N}}_{\nu}}\tau((n))^{4}\ll\sum_{N({\mathfrak{n}})\ll Q^{\nu}}\tau({\mathfrak{n}})^{4}\sum_{\begin{subarray}{c}n\in{\mathfrak{n}}\\
+\|n/q^{\nu}\|\ll 1\end{subarray}}1\ll\nu^{O(1)}Q^{\nu},$
+we deduce
+$\Big|\underset{\begin{subarray}{c}m,n\in{\mathcal{O}}\\
+Q^{\mu}<N(m)\leq Q^{\mu+1}\end{subarray}}{\sum\sum}\alpha_{m}\Phi(m{\varepsilon})\beta_{n}V\Big(\frac{mn}{q^{\lambda}}\Big)f(mn)\Big|\ll\lambda^{O(1)}Q^{\lambda-\delta\gamma({\left\lfloor{\frac{\theta\lambda}{100\Theta}}\right\rfloor})+\tau+\lambda-\kappa},$
+where $\delta\gg\min\{\eta_{1}^{2}\eta_{2},\eta_{1}\theta\}$. We conclude that
+(6.12)  $\sup_{(\alpha,\beta)}\left|S_{\lambda,\tau}^{II,\alpha,\beta}(\kappa)\right|\ll\lambda^{O(1)}Q^{\lambda-\delta\gamma({\left\lfloor{\frac{\theta\lambda}{100\Theta}}\right\rfloor})+\tau+\lambda-\kappa}$
+6.3.4. Conclusion
+The claimed bound follows upon grouping the estimates (6.5), (6.11) and (6.12), and optimizing $\tau$ and $\kappa_{0}$ by
+$\lambda-\kappa_{0}=\frac{\delta}{2+\eta_{2}^{-1}}\gamma\Big({\left\lfloor{\frac{\theta\lambda}{100\Theta}}\right\rfloor}\Big)+O(1),\quad\tau=\eta_{2}^{-1}(\lambda-\kappa_{0})+O(1).$
+7. Two arithmetic applications : sums of digits and Rudin-Shapiro sequences
+In this section we prove Theorems 1 and 2. In view of Theorem 3, it will suffice to prove that the functions $s_{q,{\mathcal{D}}}(n)$ and $r_{q,{\mathcal{D}}}(n)$ defined in (1.1)–(1.3) satisfy the Carry and Fourier properties (2.5)–(2.6).
+7.1. Sums of digits in ${\mathcal{O}}$
+We let $\sum_{j=0}^{d}c_{j}X^{j}$ be the minimal polynomial of $q$ (with $c_{d}=1$), and also
+$\mu_{q}=\sum_{j=0}^{d}c_{j}\in{\mathbb{Z}},\qquad M_{q}:=\sum_{j=0}^{d}\left|c_{j}\right|^{2}.$     Lemma 20.
+Let $\alpha\in K$. The function given by $f(n)={\rm e}({\left\langle{\alpha s_{q,{\mathcal{D}}}(n)}\right\rangle})$ satisfies the Carry property (2.5) with $\eta_{1}=\eta_{2}$, and the Fourier property (2.6) with a function $\gamma$ satisfying, for some $\delta_{Q}>0$ depending on $Q$ only,
+(7.1)  $\gamma(\lambda)\geq C_{q,{\mathcal{D}},\alpha}\lambda+O(1),\qquad C_{q,{\mathcal{D}},\alpha}=\frac{\delta_{Q}}{M_{q}(d+1)}\sum_{b\in{\mathcal{D}}}\|{\left\langle{\mu_{q}\alpha b}\right\rangle}\|_{{\mathbb{R}}/{\mathbb{Z}}}^{2}.$      Proof.
+We consider first the Carry property. If (2.5) holds, then there is a carry propagation in the sum $m+n$, where $m=u_{1}+vq^{\kappa}$ and $n=u_{2}$. Then, in the notations of Lemma 8, the exists some $b\in{\mathcal{B}}_{st}$ such that in the addition $v+b$, the carry propagates beyond the $\rho$-th digit. By Lemma 8 and finiteness of ${\mathcal{B}}_{st}$, there are at most $O(2^{\lambda-\eta_{2}\rho})$ possibilities for $v$.
+To establish the Fourier property, we argue as in Lemme 20 of [44], and Lemma 6.3 of [18]. We let
+$\phi(t):=\left|\sum_{b\in{\mathcal{D}}}{\rm e}({\left\langle{(\alpha+t)b}\right\rangle})\right|.$
+Using that $0\in{\mathcal{D}}$ and Taylor expansion near the origin, we obtain the existence of $\varpi_{Q}>0$, depending only on $Q$, such that
+$\left|\sum_{b\in{\mathcal{D}}}{\rm e}(\theta_{b})\right|\leq Q^{1-\varpi_{Q}\sum_{b\in{\mathcal{D}}}\|\theta_{b}\|^{2}}$
+for all tuples of real numbers $(\theta_{b})_{b\in{\mathcal{D}}}$ with $\theta_{0}=0$. We deduce, for any fixed $t\in K$,
+(7.2)  $\left|\phi(t)\phi(tq)\dotsb\phi(tq^{d})\right|\leq Q^{d+1-\varpi_{Q}\sum_{b\in{\mathcal{D}}}\sum_{j=0}^{d}\|{\left\langle{(\alpha+tq^{d})b}\right\rangle}\|^{2}}$
+On the other hand, by the triangle and the Cauchy–Schwarz inequalities,
+$\displaystyle\|{\left\langle{\mu_{q}\alpha b}\right\rangle}\|_{{\mathbb{R}}/{\mathbb{Z}}}^{2}\leq{}$ $\displaystyle\Big(\sum_{j=0}^{d}\left|c_{j}\right|\|{\left\langle{(\alpha+tq^{j})b}\right\rangle}\|_{{\mathbb{R}}/{\mathbb{Z}}}\Big)^{2}$
+$\displaystyle\leq{}$ $\displaystyle M_{q}\sum_{j=0}^{d}\|{\left\langle{(\alpha+tq^{j})b}\right\rangle}\|_{{\mathbb{R}}/{\mathbb{Z}}}^{2}.$
+Summing this inequality over $b$ and inserting in (7.2) yields
+$\sup_{t\in K}\left|\phi(t)\phi(tq)\dotsb\phi(tq^{n})\right|\leq Q^{(n+1)(1-C_{q,{\mathcal{D}},\alpha})},$
+where $C_{q,{\mathcal{D}},\alpha}$ is given in (7.1) with $\delta_{Q}=Q\varpi_{Q}$. From here, reasonning as in Lemme 20 of [44] concludes the proof. ∎    Proof of Theorem 1.
+Let $h\in{\mathbb{Z}}_{\neq 0}$. For some $\alpha\in K$ and all $x\in K$, we have $\phi(x)={\left\langle{\alpha x}\right\rangle}$. If $\phi(b)\not\in{\mathbb{Q}}$ for some $b\in{\mathcal{D}}$, then $\|h{\left\langle{\mu_{q}\alpha b}\right\rangle}\|_{{\mathbb{R}}/{\mathbb{Z}}}>0$. We apply Theorem 3 with $f(n)={\rm e}(h\phi(s_{q}(n)))$. Using Lemma 20, we deduce the existence of $\delta>0$ such that for all $\lambda\in{\mathbb{N}}$,
+$\sum_{n\in{\mathcal{N}}_{\lambda}}{\rm e}(h\phi(s_{q}(n)))\ll Q^{(1-\delta)\lambda}.$
+The Weil criterion [66, Theorem I.6.13] concludes the proof. ∎
+7.2. Rudin-Shapiro sequences  Lemma 21.
+Let $\alpha\in{\mathbb{R}}$, and $(q,{\mathcal{D}})$ be a binary FNS. The function given by $f(n)={\rm e}(\alpha r_{q,{\mathcal{D}}}(n))$ satisfies the Carry property (2.5) with $\eta_{1}=\eta_{2}$, and the Fourier property (2.6) with a function $\gamma$ satisfying
+$\gamma(\lambda)\geq\frac{\lambda}{2}\log\Big(\frac{2}{1+\left|\cos(\pi\alpha)\right|}\Big)+O(1),$
+and any $\kappa\in{\mathbb{N}}$.    Proof.
+The Carry property follows by an argument identical to the one used in Lemma 20. For the Fourier property, we use Theorem 3.1 in [3]. Note that the sum is restricted to integers there, but what is actually considered is a sum over all words of fixed length. The corresponding reduction in pages 12-13 is not needed in our case, since we are summing over the full set ${\mathcal{N}}_{\lambda}$. ∎    Proof of Theorem 2.
+The deduction of Theorem 2 is identical to the argument used in the case $s_{q,{\mathcal{D}}}(n)$. ∎
+Acknowledgements
+This work was partly supported by the ANR (France) and FWF (Austria) through the project ANR-14-CE34-0009 MUDERA. As the present paper draws from the influential works of Mauduit and Rivat on this topic, we wish to dedicate this paper to the memory of C. Mauduit. We are grateful to J. Rivat, J. Thuswaldner, C. Müllner and the anonymous referee for helpful discussions and remarks on the topics of this work.
+Appendix A Asymptotic behaviour of the addition constant
+The constant $\eta_{2}$ from Lemma 8 does not seem to admit an explicit expression in terms e.g. of the minimal polynomial of $q$. In this section we consider the special case of canonical number systems (CNS), meaning those number systems $(q,{\mathcal{D}})$ satisfying ${\mathcal{D}}=\{0,1,\dotsc,Q-1\}$. By [38], if $q_{0}$ is the basis of a CNS, then for all large enough $m\in{\mathbb{N}}$, $-m+q$ is also the basis of a CNS. The goal of this appendix is to show that as $m\to+\infty$, there are admissible carry constants (from Lemma 8) which are very close to the best possible value.   Proposition 4.
+Suppose that $q_{0}$ is the basis of a CNS, and let $m\in{\mathbb{N}}$ be large enough that $q_{m}:=-m+q_{0}$ also is. Then, for the CNS associated with $q_{m}$, Lemma 8 holds for a value of $\eta_{2,m}$ satisfying
+$\eta_{2,m}\geq\frac{1}{d}-O\Big(\frac{1}{\log m}\Big),$
+where the implied constant depends at most on $K$ and $q_{0}$. Consequently, the border $\partial{\mathcal{F}}_{m}$ of the fundamental tile associated to $q_{m}$ has upper-box dimension
+$\overline{\dim_{B}}(\partial{\mathcal{F}}_{m})\leq d-1+O\Big(\frac{1}{\log m}\Big).$
+Note that we always have $\overline{\dim_{B}}(\partial{\mathcal{F}}_{m})\geq d-1$.   Proof.
+The value $\eta_{2,m}$, as was apparent from the proof of Lemma 8, is related to the largest eigenvalue of the adjacency matrix of the tranducer describing carry propagation in base $q_{m}$ (which was used in the above proof of Lemma 8). We will work with the formalism described in [61], where this transducer was described explicitely for CNS. For all $m\in{\mathbb{N}}_{\geq 0}$ we let $\sum_{j=0}^{d}c_{j,m}X^{j}$ be the minimal polynomial of $q_{m}=-m+q_{0}$, with $c_{d,m}=1$. Note that as $m\to\infty$, we have $c_{j,m}\sim m^{d-j}\binom{d}{j}$, so that for $m$ large enough in terms of $q_{0}$ the condition $c_{j,m}<c_{j-1,m}$ is satisfied for $1\leq j\leq d$. We define a transducer ${\mathcal{T}}$ in the following way :
+—
+The set of states is indexed by subsets $I\subset\{0,\dotsc,d\}$,
+—
+The set of labels is ${\mathcal{D}}=\{0,\dotsc,b_{0}-1\}$,
+—
+Given a state $I=\{i_{0},\dotsc,i_{r}\}$ (with $i_{0}\leq\dotsb\leq i_{r}$), we define
+$\eta(I)=\sum_{j\geq 0}(-1)^{j}c_{i_{j},m},$
+with the convention $\eta(\varnothing)=0$.
+—
+From a labeled state $(I_{1},d_{1})$, there is a transition to another labeled state $(I_{2},d_{2})$ determined as follows :
+–
+If $d_{1}+\eta(I_{1})<c_{0,m}$, then $d_{2}=d_{1}+\eta(I_{1})$ and $I_{2}=I+1:=\{i+1,i\in I\}$.
+–
+Otherwise, $d_{2}=d_{1}+\eta(I_{1})-c_{0,m}$ and $I_{2}=((I+1)\smallsetminus\{0,1\})\cup(\{0,1\}\smallsetminus(I+1))$.
+The states $I=\{0\}$ and $I=\varnothing$ are absorbing. Let $N_{m}(\ell)$ be the number of possible length $\ell$ paths in $\mathcal{T}$ not leading to an absorbing state. Then any value $\eta_{2,m}>0$ such that $N_{m}(\ell)=O(Q^{(1-\eta_{2})\ell})$ is admissible as a carry constant.
+We wish to upper-bound the number $N_{m}(\ell)$. To this end, we partition the subsets of $\{0,\dotsc,d\}$ into $d+1$ classes, according to their smallest or second smallest element :
+$V_{\varnothing},V_{1},V_{2}\dotsc,V_{d},$
+where $V_{\varnothing}=\{\{0\},\varnothing\}$, and for $j\geq 1$, $V_{j}$ consists of the sets whose minimal nonzero element is $j$. We consider the directed graph $G$ whose vertices are $V_{\varnothing},V_{1},\dotsc,V_{d}$, and for each pair $(V,V^{\prime})$ of vertices, we have an edge $V\to V^{\prime}$ with (possibly nil) multiplicity given by the number of transitions $(I_{1},d_{1})\to(I_{2},d_{2})$ in $\mathcal{T}$ where $I_{1}\in V$ and $I_{2}\in V^{\prime}$. Let $N^{\prime}_{m}(\ell)$ be the total number of paths in $G$ avoiding $V_{\varnothing}$ with multiplicity. Then, by construction, we have $N_{m}(\ell)\leq N^{\prime}_{m}(\ell)$
+For $j\geq 1$, the number of edges in $G$ from $V_{j}$ to $V_{j+1}$ (with the convention $V_{d+1}=V_{\varnothing}$) is given by
+$\displaystyle\alpha_{j,m}={}$ $\displaystyle\sum_{\begin{subarray}{c}I\\
+\min(I)=j\end{subarray}}(c_{0,m}-\eta(I))+\sum_{\begin{subarray}{c}I:\ 0\in I\\
+\min(I\smallsetminus\{0\})=j\end{subarray}}\eta(I)$
+$\displaystyle={}$ $\displaystyle 2^{d-j+1}(c_{0,m}-c_{j,m})+2^{d-j}c_{j+1,m},$
+while the rest of the edges going from $V_{j}$ lead to $V_{1}$, and the number of them is given by
+$\beta_{j,m}=2^{d-j+1}c_{j,m}-2^{d-j}c_{j+1,m}.$
+By Perron-Frobenius’ theorem, the number of such path is controlled by the leading eigenvalue $\lambda_{m}>0$ of the adjacency matrix (where the absorbing state $V_{\varnothing}$ is taken away)
+$M_{m}=\begin{pmatrix}\beta_{1,m}&\beta_{2,m}&\beta_{3,m}&\cdots&\beta_{d-1,m}&\beta_{d,m}\\
+\alpha_{1,m}&0&0&\cdots&0&0\\
+0&\alpha_{2,m}&0&\cdots&0&0\\
+\vdots&\vdots&\ddots&\ddots&\vdots&\vdots\\
+0&0&0&\ddots&0&0\\
+0&0&0&\cdots&\alpha_{d-1,m}&0\end{pmatrix},$
+in the sense that $N^{\prime}_{m}(\ell)=O((2\lambda_{m})^{\ell})$, say; we will not require anything more precise. The characteristic polynomial of $M_{m}$ is
+$P_{m}(x)=x^{d}-\sum_{k=1}^{d}\alpha_{1,m}\dotsb\alpha_{k-1,m}\beta_{k,m}x^{d-k}.$
+Uniformly for $x\geq 0$, as $m\to\infty$, we have
+$\displaystyle\sum_{k=1}^{d}\alpha_{1,m}\dotsb\alpha_{k-1,m}\beta_{k,m}x^{d-k}={}$ $\displaystyle(1+o(1))m^{-d}\sum_{k=1}^{d}2^{\frac{k(2d+1-k)}{2}}(m^{d})^{k}(mx)^{d-k}\binom{d}{k}$
+$\displaystyle\leq{}$ $\displaystyle(1+o(1))2^{\frac{d(d+1)}{2}}((x+m^{d-1})^{d}-x^{d}).$
+Therefore $P_{m}(x)>0$ if $x\geq Cm^{d-1}$ for a suitable number $C$ (depending on $K$ and $x$), and so $\lambda_{m}=O(m^{d-1})$, so that $N_{m}(\ell)^{1/\ell}\ll m^{d-1}$. We deduce that there is an admissible constant $\eta_{2,m}$ satisfying $Q^{1-\eta_{2,m}}\ll m^{d-1}$. Since $Q\sim m^{d}$, we conclude $\eta_{2,m}\geq\frac{1}{d}-O(\frac{1}{\log m})$ as claimed. The bound on the upper-box dimension follows by [61, Theorem 4.7] (with $\mu=Q^{1-\eta_{2}}$, $Q\sim m^{d}$, and $\beta_{max}\sim m$). ∎
+References
+[1]  S. Akiyama, H. Brunotte, and A. Pethő, Cubic CNS polynomials, notes on a conjecture of W. J. Gilbert, J. Math. Anal. Appl. 281 (2003), no. 1, 402–415.
+[2]  S. Akiyama and A. Pethő, On canonical number systems, Theoret. Comput. Sci. 270 (2002), no. 1-2, 921–933.
+[3]  J.-P. Allouche and P. Liardet, Generalized Rudin-Shapiro sequences, Acta Arith. 60 (1991), no. 1, 1–27. MR 1129977
+[4]  G. Barat, V. Berthé, P. Liardet, and J. M. Thuswaldner, Dynamical directions in numeration, Ann. Inst. Fourier (Grenoble) 56 (2006), no. 7, 1987–2092.
+[5]  A. Barbé and F. von Haeseler, Correlation and spectral properties of higher-dimensional paperfolding and Rudin-Shapiro sequences, J. Phys. A 38 (2005), no. 12, 2599–2622. MR 2132076
+[6]  by same author, Binary number systems for ${\mathbb{Z}}^{k}$, J. Number Theory 117 (2006), no. 1, 14–30. MR 2204733
+[7]  J. Bourgain, Prescribing the binary digits of primes, II, Israel J. Math. 206 (2015), no. 1, 165–182. MR 3319636
+[8]  H. Brunotte, A. Huszti, and A. Pethő, Bases of canonical number systems in quartic algebraic number fields, J. Théor. Nombres Bordeaux 18 (2006), no. 3, 537–557.
+[9]  A. Cohen and I. Daubechies, Nonseparable bidimensional wavelet bases, Rev. Mat. Iberoamericana 9 (1993), no. 1, 51–137.
+[10]  by same author, A new technique to estimate the regularity of refinable functions, Rev. Mat. Iberoamericana 12 (1996), no. 2, 527–591.
+[11]  C. Dartyge and G. Tenenbaum, Sommes des chiffres de multiples d’entiers, Ann. Inst. Fourier (Grenoble) 55 (2005), no. 7, 2423–2474. MR 2207389
+[12]  S. Drappeau and B. Topacogullari, Combinatorial identities and Titchmarsh’s problem for multiplicative functions, Preprint, 2018.
+[13]  M. Drmota, P. J. Grabner, and P. Liardet, Block additive functions on the Gaussian integers, Acta Arith. 135 (2008), no. 4, 299–332. MR 2465714
+[14]  M. Drmota, C. Mauduit, and J. Rivat, Primes with an average sum of digits, Compositio Math. 145 (2009), no. 2, 271–292. MR 2501419
+[15]  by same author, The sum-of-digits function of polynomial sequences, J. London Math. Soc. 84 (2011), no. 1, 81–102. MR 2819691
+[16]  by same author, Normality along squares, J. Eur. Math. Soc. (JEMS) 21 (2019), no. 2, 507–548. MR 3896209
+[17]  M. Drmota and J. F. Morgenbesser, Generalized Thue-Morse sequences of squares, Israel J. Math. 190 (2012), 157–193. MR 2956237
+[18]  M. Drmota, J. Rivat, and T. Stoll, The sum of digits of primes in ${\mathbb{Z}}[i]$, Monatsh. Math. 155 (2008), no. 3-4, 317–347.
+[19]  É. Fouvry and C. Mauduit, Méthodes de crible et fonctions sommes des chiffres, Acta Arith. 77 (1996), no. 4, 339–351. MR 1414514
+[20]  É. Fouvry and C. Mauduit, Sommes des chiffres et nombres presque premiers, Math. Ann. 305 (1996), no. 3, 571–599.
+[21]  A. O. Gel’fond, Sur les nombres qui ont des propriétés additives et multiplicatives données, Acta Arith. 13 (1967/1968), 259–265. MR 0220693
+[22]  L. Germán and A. Kovács, On number system constructions, Acta Math. Hungar. 115 (2007), no. 1-2, 155–167.
+[23]  W. J. Gilbert, The fractal dimension of sets derived from complex bases, Canad. Math. Bull. 29 (1986), no. 4, 495–500.
+[24]  B. Gittenberger and J. M. Thuswaldner, Asymptotic normality of $b$-additive functions on polynomial sequences in the Gaussian number field, J. Number Theory 84 (2000), no. 2, 317–341.
+[25]  P. Grabner and P. Liardet, Harmonic properties of the sum-of-digits function for complex bases, Acta Arith. 91 (1999), no. 4, 329–349.
+[26]  P. J. Grabner, P. Kirschenhofer, and H. Prodinger, The sum-of-digits function for complex bases, J. Lond. Math. Soc. (2) 57 (1998), no. 1, 20–40. MR 1624777
+[27]  K. Gröchenig and A. Haas, Self-similar lattice tilings, J. Fourier Anal. Appl. 1 (1994), no. 2, 131–170.
+[28]  G. Hanna, Sur les occurrences des mots dans les nombres premiers, Acta Arith. 178 (2017), no. 1, 15–42. MR 3626236
+[29]  G. Harman and I. Kátai, Primes with preassigned digits. II, Acta Arith. 133 (2008), no. 2, 171–184. MR 2417463
+[30]  J. G. Hinz, A generalization of Bombieri’s prime number theorem to algebraic number fields, Acta Arith. 51 (1988), no. 2, 173–193.
+[31]  M. N. Huxley, The large sieve inequality for algebraic number fields, Mathematika 15 (1968), 178–187.
+[32]  H. Iwaniec and E. Kowalski, Analytic number theory, vol. 53, Cambridge Univ Press, 2004.
+[33]  I. Kátai and B. Kovács, Kanonische Zahlensysteme in der Theorie der quadratischen algebraischen Zahlen, Acta Sci. Math. (Szeged) 42 (1980), no. 1-2, 99–107.
+[34]  by same author, Canonical number systems in imaginary quadratic fields, Acta Math. Acad. Sci. Hungar. 37 (1981), no. 1-3, 159–164.
+[35]  I. Kátai and J. Szabó, Canonical number systems for complex integers, Acta Sci. Math. (Szeged) 37 (1975), no. 3-4, 255–260.
+[36]  J. Keesling, The boundaries of self-similar tiles in ${\bf R}^{n}$, Topology Appl. 94 (1999), no. 1-3, 195–205.
+[37]  D. E. Knuth, The art of computer programming. Vol. 2, second ed., Addison-Wesley Publishing Co., Reading, Mass., 1981, Seminumerical algorithms, Addison-Wesley Series in Computer Science and Information Processing. MR 633878
+[38]  B. Kovács, Canonical number systems in algebraic number fields, Acta Math. Acad. Sci. Hungar. 37 (1981), no. 4, 405–407.
+[39]  B. Kovács and A. Pethő, Number systems in interal domains, especially in orders of algebraic number fields, Acta Sci. Math. (Szeged) 55 (1991), no. 3-4, 287–299.
+[40]  J. C. Lagarias and Y. Wang, Self-affine tiles in $R^{n}$, Adv. Math. 121 (1996), no. 1, 21–49.
+[41]  M. G. Madritsch, Asymptotic normality of $b$-additive functions on polynomial sequences in number systems, Ramanujan J. 21 (2010), no. 2, 181–210.
+[42]  B. B. Mandelbrot, The fractal geometry of nature, W. H. Freeman and Co., San Francisco, Calif., 1982, Schriftenreihe für den Referenten. [Series for the Referee]. MR 665254
+[43]  C. Mauduit and J. Rivat, La somme des chiffres des carrés, Acta Math. 203 (2009), no. 1, 107–148.
+[44]  by same author, Sur un problème de Gelfond: la somme des chiffres des nombres premiers, Ann. of Math. (2) 171 (2010), no. 3, 1591–1646.
+[45]  by same author, Prime numbers along Rudin-Shapiro sequences, J. Eur. Math. Soc. 17 (2015), no. 10, 2595–2642.
+[46]  by same author, Rudin-Shapiro sequences along squares, Trans. Amer. Math. Soc. 370 (2018), no. 11, 7899–7921. MR 3852452
+[47]  H. L. Montgomery, The analytic principle of the large sieve, Bull. Amer. Math. Soc. 84 (1978), no. 4, 547–567.
+[48]  J. F. Morgenbesser, The sum of digits of squares in $Z[i]$, J. Number Theory 130 (2010), no. 7, 1433–1469.
+[49]  by same author, The sum of digits of Gaussian primes, Ramanujan J. 27 (2012), no. 1, 43–70.
+[50]  W. Müller, J. M. Thuswaldner, and R. F. Tichy, Fractal properties of number systems, Period. Math. Hungar. 42 (2001), no. 1-2, 51–68.
+[51]  C. Müllner, Automatic sequences fulfill the Sarnak conjecture, Duke Math. J. 166 (2017), no. 17, 3219–3290. MR 3724218
+[52]  C. Müllner and L. Spiegelhofer, Normality of the Thue-Morse sequence along Piatetski-Shapiro sequences, II, Israel J. Math. 220 (2017), no. 2, 691–738.
+[53]  R. M. Murty and J. Van Order, Counting integral ideals in a number field, Exposition. Math. 25 (2007), no. 1, 53–66.
+[54]  W. Narkiewicz, Elementary and analytic theory of algebraic numbers, third ed., Springer Monographs in Mathematics, Springer-Verlag, Berlin, 2004.
+[55]  J. Neukirch, Algebraic number theory, Grundlehren der Mathematischen Wissenschaften [Fundamental Principles of Mathematical Sciences], vol. 322, Springer-Verlag, Berlin, 1999, Translated from the 1992 German original and with a note by Norbert Schappacher, With a foreword by G. Harder. MR 1697859
+[56]  A. Pethő and J. M. Thuswaldner, Number systems over orders, Monatshefte für Mathematik 187 (2018), no. 4, 681–704. MR 3861324
+[57]  M. Pollicott and H. Weiss, How smooth is your wavelet? Wavelet regularity via thermodynamic formalism, Commun. Math. Phys. 281 (2008), no. 1, 1–21.
+[58]  O. Ramaré, Prime numbers: emergence and victories of bilinear forms decomposition, Eur. Math. Soc. Newsl. (2013), no. 90, 18–27.
+[59]  W. Rudin, Some theorems on Fourier coefficients, Proc. Amer. Math. Soc. 10 (1959), 855–859. MR 0116184
+[60]  P. Sarnak, Mobius randomness and dynamics, Not. S. Afr. Math. Soc. 43 (2012), no. 2, 89–97.
+[61]  K. Scheicher and J. M. Thuswaldner, Canonical number systems, counting automata and fractals, Math. Proc. Cambridge Phil. Soc. 133 (2002), no. 1, 163–182.
+[62]  H. S. Shapiro, Extremal problems for polynomials and power series, ProQuest LLC, Ann Arbor, MI, 1953, Thesis (Ph.D.)–Massachusetts Institute of Technology. MR 2938495
+[63]  L. Spiegelhofer, The level of distribution of the Thue–Morse sequence, Preprint, 2018.
+[64]  W. Steiner, Parry expansions of polynomial sequences, Integers 2 (2002), Paper A14, 28.
+[65]  C. Swaenepoel, Prime numbers with a positive proportion of preassigned digits, Preprint, 2019.
+[66]  G. Tenenbaum, Introduction to analytic and probabilistic number theory, third ed., Graduate Studies in Mathematics, vol. 163, American Mathematical Society, Providence, RI, 2015, Translated from the 2008 French edition by Patrick D. F. Ion. MR 3363366
+[67]  J. M. Thuswaldner, Fractal dimension of sets induced by bases of imaginary quadratic fields, Math. Slovaca 48 (1998), no. 4, 365–371.
+[68]  by same author, The sum of digits function in number fields, Bull. London Math. Soc. 30 (1998), no. 1, 37–45. MR 1479034
+[69]  by same author, Fractals and number systems in real quadratic number fields, Acta Math. Hungar. 90 (2001), no. 3, 253–269.
+[70]  Á. Tóth, Roots of quadratic congruences, Int. Math. Res. Notices 2000 (2000), no. 14, 719–739.
+[71]  J. D. Vaaler, Some extremal functions in Fourier analysis, Bull. Amer. Math. Soc. (N.S.) 12 (1985), no. 2, 183–216. MR 776471
+[72]  R. C. Vaughan, An elementary method in prime number theory, Polska Akademia Nauk. Instytut Matematyczny. Acta Arith. 37 (1980), 111–115.
+[73]  A. Vince, Rep-tiling Euclidean space, Aequationes Math. 50 (1995), no. 1-2, 191–213.
+[74]  I. M. Vinogradov, Representation of an odd number as a sum of three primes, Dokl. Akad. Nauk SSSR 15 (1937), 291–294, English Translation in Selected Works, pages 129–132, Springer-Verlag, Berlin, 1985.
+[75]  F. Wirth, On the calculation of time-varying stability radii, Internat. J. Robust Nonlinear Control 8 (1998), no. 12, 1043–1058.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

@@ -1,0 +1,196 @@
+Monotone Boolean functions capture their primes              Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+2 On the Fourier-Walsh coefficients of the von Mangoldt function
+3 The function $\tilde{\Lambda}$ and proof of the theorem
+References      License: arXiv.org perpetual non-exclusive license   arXiv:1211.6760v1 [math.NT] 28 Nov 2012
+Monotone Boolean functions capture their primesThanks: The research was partially supported by NSF grants DMS-0808042 and DMS-0835373.   Jean Bourgain  Address: School of Mathematics, Institute for Advanced Study, 1 Einstein Drive, Princeton, NJ 08540.  Email address: bourgainmath.ias.edu  Abstract.
+It is shown that monotone Boolean functions on the Boolean cube capture the expected number of primes, under the usual identification by binary expansion. This answers a question posed by G. Kalai.
+1. Introduction
+Identifying the interval $\{1,2,\ldots,2^{n}-1\}$ with Boolean cube $\{0,1\}^{n}$ by binary expansion, we prove the following   Theorem 1.
+Let $f$ be a monotone Boolean function on $\{0,1\}^{n}\cap[x_{0}=1]$ and assume $\mathbb{E}[f]>c>0$, with $c$ some constant taken independent of $n$.11 1 A more precise quantitative version appears in (3.19) below. Denote $\Lambda$ the Von Mangold function. Then
+$\sum_{0<x<2^{n}}\Lambda(x)f(x)>\big(1-o(1)\big)2^{n}\mathbb{E}[f].$  (1.1)
+This answers an issue brought forward by G. Kalai as part of a collection of problems related to circuit complexity, digital aspects and the Fourier-Walsh spectrum of the Moebius and Von Mangoldt functions. See also [Gr].
+In the special case when $f$ is the majority function, we proved in [B3] de-correlation from $\Lambda$, which is a stronger statement since it gives a prime number theorem. What is lost in the present context of a monotone Boolean function is the invariance under the permutation group of $\{0,1,\ldots,n-1\}$, an essential ingredient in [B3]. In [B3], we replaced $\Lambda$ by its symmetrization $\Lambda_{s}$ under the permutation group, noting that $\langle f,\Lambda\rangle=\langle f,\Lambda_{s}\rangle$. This distribution $\Lambda_{s}$ turns out to be much better behaved than $\Lambda$, in the sense that the high order contribution of the Fourier-Walsh (F-W) spectrum may be handled by $L^{2}$-estimates. At this point, we also invoke the tail estimate
+$\sum_{|S|>k}|\hat{f}(S)|^{2}\lesssim k^{-\frac{1}{2}}$  (1.2)
+when $f$ is the majority function. For general monotone Boolean functions, (1.2) has a counterpart due to Bshouty and Tamon [B-T].   Proposition 1.
+Let $f$ be a monotone Boolean function on $\{0,1\}^{n}$. Then for $K>1$, we have a tail estimate
+$\sum_{|S|>K\sqrt{n}}|\hat{f}(S)|^{2}\lesssim K^{-1}$  (1.3)
+On the other hand, Proposition 2 in the next section establishes
+a strong bound on $\sum_{\begin{subarray}{c}|S|<n_{0}\\
+S\not=\phi,\{0\}\end{subarray}}|\hat{\Lambda}(S)|^{2}$ for $n_{0}$ as large as $n^{\frac{4}{7}-\varepsilon}$ and hence, one may hope to exploit (1.3). Again a direct $L^{2}$-approach fails and $\Lambda$ needs to be replaced by a friendlier distribution. Keeping the monotonicity of $f$ in mind, we define
+$\tilde{\Lambda}=\sum_{x\in\{0,1\}^{n}}\Lambda(x)\sum_{j|x_{j}=1}\delta_{x\backslash\{j\}}$  (1.4)
+noting that
+$\langle\tilde{\Lambda},f\rangle=\sum_{x}\Lambda(x)\sum_{j|x_{j}=1}f(x\backslash\{j\})\leq\sum_{x}\Lambda(x)\Big(\sum x_{j}\Big)f(x).$  (1.5)
+On the arithmetic side, to each prime
+$p=2^{j_{1}}+2^{j_{2}}+\cdots+2^{j_{k}}\qquad(j_{1}=0)$
+we associate the $k$ integers $x=2^{j_{2}}+\cdots+2^{j_{k}},2^{j_{1}}+2^{j_{3}}+\cdots+2^{j_{k}},\ldots,2^{j_{1}}+\cdots+2^{j_{k-1}}$, noting that $f(x)\leq f(p)$.
+It turns out that
+$\|\tilde{\Lambda}\|_{2}\sim\|\tilde{\Lambda}\|_{1}\sim n$  (1.6)
+(with (1.6) expressed with normalized measure). Further more, the F-W coefficients $\widehat{\tilde{\Lambda}}(S)$ may be retrieved from the $\hat{\Lambda}(S)$, which makes Proposition 2 also applicable to $\tilde{\Lambda}$.
+In §2, we prove Proposition 2, a result of independent interest. The argument is in fact quite similar in many aspects to the analysis in [B1] and we only indicate the main points.
+In §3, the function $\tilde{\Lambda}$ is analyzed and the scheme described above worked out; inequality (1.1) is established in a more precise form.
+As pointed out earlier, (1.1) does not provide an asymptotic formula and it may be unreasonable to expect one in this generality.
+Acknowledgement: The author is grateful for various communications with G. Kalai on the subject.
+2. On the Fourier-Walsh coefficients of the von Mangoldt function
+Let $N=2^{n}$ and identify $\{0,1,\ldots,N-1\}$ with $\{0,1\}^{n}$ by binary expansion
+$x=\sum_{0\leq j<n}x_{j}2^{j}\ \text{ with }\ x_{j}=0,1.$  (2.1)
+The Walsh system $\big\{w_{S};S\subset\{0,1,\ldots,n-1\}\big\}$ is defined by
+$w_{S}(x)=\prod_{j\in S}\varepsilon_{j}\ \text{ with }\ \varepsilon_{j}=1-2x_{j}\in\{1,-1\}.$  (2.2)
+If $f$ is a function on $\{0,1\}^{n}$, we have
+$f(x)=\sum_{S}\hat{f}(S)w_{S}(x)\ \text{ where }\ \hat{f}(S)=2^{-n}\sum_{x\in\{0,1\}^{n}}f(x)w_{S}(x).$  (2.3)
+Considering the restriction of the Von Mangoldt function $\Lambda$ to $\{1,\ldots,N-1\}$ as a function on the Boolean cube $\{0,1\}^{n}$, the following estimate holds on its Fourier-Walsh spectrum $\{\hat{\Lambda}(S)\}$.   Proposition 2.
+Let $n_{0}<n^{4/7}(\log n)^{-2}$. Then for $n$ large enough
+$\sum_{|S|\leq n_{0},S\not=\phi,\{0\}}|\hat{\Lambda}(S)|^{2}<e^{-n^{3/7}}.$  (2.4)
+The condition $S\not=\{0\}$ of course is parity related.
+Note that for application in conjunction with Proposition 1, it is essential that $n_{0}$ brakes the $n^{1/2}$-barrier (cf. the related work by B. Green [Gr] about correlation with $AC(0)$ circuits).
+A similar statement was established in [B1] for the Moebius function $\mu$ (stated with a worse estimate). Despite many similarities, there are significant differences in the analysis and we rather follow the treatment in [B2]. The problem studied in [B2] is the evaluation of
+$\sum^{N}_{1}\Lambda(x)f(x)$  (2.5)
+with $f$ of the form $f=1_{[x_{j_{1}}=\alpha_{1},\ldots,x_{j_{r}}=\alpha_{r}]}$ (i.e. primes with certain prescribed binary digits). Most of the analysis in [B2] is presented in the context of a general function $f$ however. The following technical statement summarizes §1, 2, 3 from [B2].   Lemma 1.
+Assume $f$ a function on $\{1,\ldots,N-1\}$ supported on the odd integers and of mean zero. Then
+$\Big|\sum^{N}_{1}\Lambda(x)f(x)\Big|\lesssim$
+$\frac{N}{\sqrt{B}}n^{3}\|\hat{f}\|_{1}$  (2.6)
+$+B\|\hat{f}\|_{1}\Big[\max_{\begin{subarray}{c}u<N\\
+\mathcal{X}\in\mathcal{G}\end{subarray}}|\psi(u,\mathcal{X})|\Big]$  (2.7)
+$+n^{2}\Big[\sum_{q<B,q\,sf}\ \frac{\kappa(q)}{q}\Big]\|f\|_{1}$  (2.8)
+$+B\exp\big(-cn^{3/5}(\log n)^{-\frac{1}{5}}\big)\|f\|_{1}$  (2.9)
+$+n^{5}\Big\{\sum_{\mathcal{X}_{1}\in\mathcal{B}}\nolimits^{*}\frac{q_{1}}{\phi(q_{1})}\Big[\sum_{q_{3}<B,q_{3}sf,\text{ odd}}\ \frac{\alpha(q_{1},q_{3})}{q_{3}}\Big]\Big\}\|f\|_{1}.$  (2.10)
+Here $\hat{f}$ refers to the usual Fourier transform, $\psi(u,\mathcal{X})=\sum_{x<u}\Lambda(x)\mathcal{X}(x)$ and $B$ is a parameter. The classes $\mathcal{G}$ and $\mathcal{B}$ corresponding to a subdivision of the Dirichlet characters according to the zeros of their corresponding $L$-function. More specifically, let $T>B,\log T\sim\log B$ be another parameter and denote
+$\eta(\mathcal{X})=\min\{1-\beta;\rho=\beta+i\gamma,|\gamma|<T\text{ zero of }L(s,\mathcal{X})\}.$  (2.11)
+Then
+$\mathcal{G}=\Big\{\mathcal{X}(\text{mod\,}q)\text{ non-principal};q<B\text{ and }\eta(\mathcal{X})>C\frac{\log T}{n}\Big\}$  (2.12)
+and
+$\mathcal{B}=\big\{\mathcal{X}(\text{mod\,}q)\text{ non-principal};q<B\big\}\backslash\mathcal{G}.$  (2.13)
+In (2.10), $\sum^{*}$ refers to summation over primitive characters.
+Remains to specify $\kappa(q),\alpha(q_{1},q_{3})$. They are required to satisfy the respective inequalities
+$\Big|\sum_{x<N,q|x}f(x)\Big|\leq\frac{\kappa(q)}{q}\|f\|_{1}\text{ for $q<B$ odd and square-free}$  (2.14)
+and
+$\Big|\sum_{x\in J,q_{3}|x}f(x)\mathcal{X}_{1}(x)\Big|\leq\frac{\alpha(q_{1},q_{3})}{q_{3}}\ \sum_{x\in J}|f(x)|$  (2.15)
+for $q_{1},q_{3}<B,(q_{1},q_{3})=1$, $q_{3}$ odd and square-free, $\mathcal{X}_{1}(\text{mod\,}q_{1})$ primitive and $J\subset[1,N]$ an arbitrary interval of size $\sim\frac{N}{B}$.
+The above the statement is established using the circle method. A few words of explanation about the different contributions. The term (2.6) is the minor arcs contribution, estimated using Vinogradov’s inequality. The major arcs are analyzed the usual way, using Dirichlet characters; (2.8), (2.9) account for the contribution of the principal characters.
+The contribution of the non-principal characters $\mathcal{X}\in\mathcal{G}$ is expressed by (2.7) and those in $\mathcal{B}$ by (2.10). It is important to note that the savings in (2.8), (2.10) depend on $\kappa(q)$ and $\alpha(q_{1},q_{3})$ in inequalities (2.14), (2.15).
+Following [B2], §6, take
+$\log T\sim n^{4/7}(\log n)^{-3/7}$  (2.16)
+which in (2.7) gives an estimate
+$|\psi(u,\mathcal{X})|\lesssim\frac{n^{2}N}{T}\ \text{ for }\mathcal{X}\in\mathcal{G},u<N.$  (2.17)
+In order to deduce Proposition 1 from Lemma 1, the natural choice for $f$ would be the truncation
+$f=\Big[\sum_{\begin{subarray}{c}S\subset\{1,\ldots,n-1\}\\
+0<|S|<n_{0}\end{subarray}}\hat{\Lambda}(S)w_{S}\Big](1-\varepsilon_{0})=\sum\hat{f}(S)w_{S}.$  (2.18)
+Similarly to [B2], we make the following modification of $f$.
+Let $m\in\mathbb{Z}_{+}$ be another parameter, satisfying
+$\log B<m,n\sim\log B$  (2.19)
+and partition $\{0,1,\ldots,n-1\}$ in intervals $J_{\alpha}$ of size $\frac{n}{m}$.
+Let
+$K_{0}=1+10\frac{n_{0}m}{n}$  (2.20)
+and define
+$\omega_{\alpha}(S)=\begin{cases}1\text{ if }|S\cap J_{\alpha}|\geq K_{0}\\
+0\text{ otherwise.}\end{cases}$  (2.21)
+Hence $\sum_{\alpha}\omega_{\alpha}(S)\leq\frac{|S|}{K_{0}}$ and by (2.20)
+$\sum_{\alpha}\Big[\sum_{|S|<n_{0}}|\hat{\Lambda}(S)|^{2}\big(1-\omega_{\alpha}(S)\big)\Big]\geq\frac{n}{2m}\sum_{|S|<n_{0}}|\hat{\Lambda}(S)|^{2}.$
+We may therefore redefine for some $\alpha=1,\ldots,\big[\frac{n}{m}\big]$ the function $f$ as
+$f=f_{\alpha}=\sum_{\begin{subarray}{c}|S|\leq n_{0}\\
+|S\cap J_{\alpha}|<K_{0}\end{subarray}}\hat{f}(S)w_{S}$  (2.22)
+and still satisfy
+$\sum\hat{\Lambda}(S)\hat{f}(S)\gtrsim\sum_{|S|<n_{0}}|\hat{\Lambda}(S)|^{2}.$  (2.23)
+Note that $\|f\|_{2}\leq\|\Lambda\|_{2}\leq\sqrt{Nn},\|f\|_{1}\leq\sqrt{n}N$ and, cf. [B1], [B2]
+$\|\hat{f}\|_{1}<(Cn)^{n_{0}}.$  (2.24)
+Recalling (2.16), (2.17), it follows that
+$\eqref{2.6}+\eqref{2.7}+\eqref{2.9}<(Cn)^{n_{0}}N\Big(\frac{1}{\sqrt{B}}+\frac{B}{T}\Big)<(Cn)^{n_{0}}\frac{N}{\sqrt{B}}$  (2.25)
+provided $B<\sqrt{T}$.
+Obtaining the required bounds on
+$\sum_{\begin{subarray}{c}q<B\\
+q\,sf\text{ and odd}\end{subarray}}\ \frac{\kappa(q)}{q}$  (2.26)
+and
+$\sum_{\begin{subarray}{c}q_{3}<B\\
+q_{3}\,sf\text{ and odd}\end{subarray}}\ \frac{\alpha(q_{1},q_{3})}{q_{3}}$  (2.27)
+in (2.8), (2.10) is a non-trivial and crucial input in [B1], [B2]. Essential use is made in the argument of the property $|S\cap J_{\alpha}|<K_{0}$ in (2.22). The basic idea is as follows. Assume that $|S\cap J_{\alpha}|<K_{0}$ if $\hat{f}(S)\not=0$. Then the function $f$ restricted to a translate of a progression of the form $2^{j}.I$, $I=\{1,\ldots,m\}$, has a low order Walsh expansion.
+Switching to an expansion in the trigonometric system (with suitable approximation of the Walsh functions) permits then to analyze the l.h.s. in (2.14), (2.15).
+This analysis was carried out in [B1], §4, 5 for a function $f$ of the form $1_{[x_{j_{1}}=\alpha_{1},\ldots,x_{j_{r}}=\alpha_{r}]}$. Some adjustments of this rather tedious argument (noting also that $\mathbb{E}[f]=0$ here, by assumption) permit us to obtain an estimate of the form
+$\eqref{2.26},\eqref{2.27}<e^{-c\frac{n}{n_{0}}}.$  (2.28)
+Note that in [B2], §4, this estimate on (2.27) is proven for a function $f$ of the type considered above.
+From (2.25), (2.29), it follows that
+$\Big|\sum^{N}_{1}\Lambda(x)f(x)\Big|<N\big((Cn)^{n_{0}}B^{-\frac{1}{2}}+e^{-c\frac{n}{n_{0}}}(n^{3}+|\mathcal{B}|)\big)$  (2.29)
+where the size of $\mathcal{B}$ is controlled from classical zero-density estimates
+$|\mathcal{B}|\lesssim(TB)^{8\eta_{*}},\eta_{*}=C\frac{\log T}{n}$  (2.30)
+(cf. [B1], §6). Taking, according to (2.16)
+$\log B=c\min\Big(\frac{n}{\sqrt{n_{0}}},\frac{n^{4/7}}{(\log n)^{3/7}}\Big)$  (2.31)
+and recalling the assumption on $n_{0}$ in Proposition 1, gives
+$\eqref{2.29}<\exp\Big\{-c\min\Big[\frac{n}{n_{0}},\frac{n^{4/7}}{(\log n)^{3/7}}\Big]\Big\}.$  (2.32)
+Inequality (2.4) follows.
+3. The function $\tilde{\Lambda}$ and proof of the theorem
+Recall that $\tilde{\Lambda}$ is defined as
+$\tilde{\Lambda}=\sum_{x}\Lambda(x)\sum_{j|x_{j}=1}\delta_{x\backslash\{j\}}$  (3.1)
+with $\delta_{x\backslash\{j\}}$ the Dirac at $x\backslash\{j\}$. From (1.5), implied by monotonicity,
+$\langle\tilde{\Lambda},f\rangle\leq n\langle\Lambda,f\rangle.$  (3.2)
+We start by evaluating $\|\tilde{\Lambda}\|_{2}$. Clearly, by (3.1)
+$\displaystyle\sum_{y\leq N}\tilde{\Lambda}(y)^{2}$ $\displaystyle\leq\sum_{y\leq N}\ \sum_{0\leq j,k<n}\Lambda(y+2^{j})\Lambda(y+2^{k})$  (3.3)
+$\displaystyle=\sum_{0\leq j,k<n}\ \sum_{x<2N}\Lambda(x)\Lambda(x+2^{k}-2^{j}).$
+Using a simple upper bound sieve (cf. [I-K], Th. 6.7), one has for $j\not=k$
+$\sum_{x<2N}\Lambda(x)\Lambda(x+2^{k}-2^{j})\lesssim N$  (3.4)
+implying that
+$\|\tilde{\Lambda}\|_{2}\lesssim n\sqrt{N}.$  (3.5)
+Next, we compute the F-W coefficient of $\tilde{\Lambda}$.
+Rewrite (3.1) as
+$\tilde{\Lambda}=\sum_{x}\Lambda(x)\Big[\delta_{(0,x_{1},\ldots,x_{n-1})}+\delta_{(x_{0},0,x_{2},\ldots,x_{n-1})}+\cdots+\delta_{(x_{0},\ldots,x_{n-2},0)}-\Big(n-\sum x_{j}\Big)\delta_{x}\Big].$
+For $S\subset\{0,1,\ldots,n-1\}$, we get
+$\sum_{x}\Lambda(x)w_{S}(0,x_{1},\ldots,x_{n-1})=\begin{cases}N\hat{\Lambda}(S)\ \text{ if }0\not\in S\\
+N\hat{\Lambda}(S\backslash\{0\})\ \text{ if }0\in S.\end{cases}$  (3.6)
+Also from the formulas $\varepsilon_{j}=1-2x_{j}$, $n-\sum\limits_{0}^{n-1}x_{j}=\sum\limits_{j}^{n-1}\frac{1+\varepsilon_{j}}{2}$, we obtain
+$\displaystyle\sum_{x}\Lambda(x)(n-\sum x_{j})w_{S}(x)=N\langle\Lambda,\Big(\sum_{0}^{n-1}\frac{1+\varepsilon_{j}}{2}\Big)\prod_{j\in S}\varepsilon_{j}\rangle=$  (3.7)
+$\displaystyle N\Big\{\frac{n}{2}\hat{\Lambda}(S)+\frac{1}{2}\sum_{j\in S}\hat{\Lambda}(S\backslash\{j\})+\frac{1}{2}\sum_{j\not\in S}\hat{\Lambda}(S\cup\{j\})\Big\}.$
+Hence
+$\widehat{\tilde{\Lambda}}(S)=\Big(\frac{n}{2}-|S|\Big)=\tilde{\Lambda}(S)+\frac{1}{2}\sum_{j\in S}\hat{\Lambda}(S\backslash\{j\})-\frac{1}{2}\sum_{j\not\in S}\hat{\Lambda}(S\cup\{j\}).$  (3.8)
+In particular, it follows that
+$\mathbb{E}[\tilde{\Lambda}]=\frac{n}{2}-\frac{1}{2}\sum_{j}\hat{\Lambda}(\{j\})=\frac{n-1}{2}+o(1)$  (3.9)
+$\|\tilde{\Lambda}\|_{1}\sim nN.$  (3.10)
+Combined with (3.5), it follows that the distribution $\tilde{\Lambda}$ is essentially ‘flat’.
+Write using F-W expansion and (3.9)
+$\langle f,\tilde{\Lambda}\rangle=\mathbb{E}[f]\,\mathbb{E}[\tilde{\Lambda}]+(3.12)+(3.13)>\Big(\frac{n}{2}-1\Big)\mathbb{E}[f]+(3.12)+(3.13)=\eqref{3.11}$  (3.11)
+with
+$(3.12)=\sum_{\begin{subarray}{c}S\not=\phi\\
+|S|<K\sqrt{n}\end{subarray}}\hat{f}(S)\hat{\tilde{\Lambda}}(S)$
+and
+$(3.13)=\sum_{|S|\geq K\sqrt{n}}\hat{f}(S)\hat{\tilde{\Lambda}}(S)$
+($K$ a large parameter).
+In view of (1.3), (3.5)
+$(3.13)\lesssim K^{-\frac{1}{2}}\frac{\|\tilde{\Lambda}\|_{2}}{\sqrt{N}}\lesssim K^{-\frac{1}{2}}n.$  $$
+It follows from (3.8) and Proposition 2 that certainly
+$\sum_{2<|S|\leq K\sqrt{n}}|\hat{\tilde{\Lambda}}(S)|^{2}<n^{2}e^{-n^{3/7}}$  $$
+assuming
+$K<n^{\frac{1}{14}}(\log n)^{-2}.$  $$
+For $S=\{0\}$, by (3.8), (3.15)
+$\displaystyle\hat{\tilde{\Lambda}}(\{0\})$ $\displaystyle=\Big(\frac{n}{2}-1\Big)\hat{\Lambda}(\{0\})+\frac{1}{2}\hat{\Lambda}(\phi)+O(e^{-\frac{1}{3}n^{3/7}})$
+$\displaystyle=\frac{3-n}{2}+O\big(e^{-\frac{1}{3}^{n^{3/7}}}\big)$
+since $\hat{\Lambda}(\{0\})=\mathbb{E}[\Lambda\varepsilon_{0}]=-\hat{\Lambda}(\phi)$ by parity.
+If $S=\{j\},0<j<n$,
+$\hat{\tilde{\Lambda}}(\{j\})=\frac{1}{2}\hat{\tilde{\Lambda}}(\phi)+O(e^{-\frac{1}{3}n^{3/7}})=\frac{1}{2}+O(e^{-\frac{1}{3}n^{3/7}}).$
+For $S=\{0,j\}$,
+$\hat{\tilde{\Lambda}}(S)=\frac{1}{2}\hat{\Lambda}(\{0\})+O(e^{-\frac{1}{3}n^{3/7}})=-\frac{1}{2}+O(e^{-\frac{1}{3}n^{3/7}})$
+and $|\hat{\tilde{\Lambda}}(S)|<O(e^{-\frac{1}{3}n^{3/7}})$ if $|S|=2,0\not\in S$.
+Therefore
+$\displaystyle(3.12)$ $\displaystyle=-\frac{n-3}{2}\hat{f}(\{0\})+\frac{1}{2}\sum_{0<j<n}\hat{f}(\{j\})-\frac{1}{2}\sum_{0<j<n}\hat{f}(\{0,j\})+O(e^{-\frac{1}{3}n^{3/7}})$  $$
+$\displaystyle=-\frac{n-3}{2}\mathbb{E}[f.\varepsilon_{0}]+\frac{1}{2}\sum_{0<j<n}\mathbb{E}[(1-\varepsilon_{0})\varepsilon_{j}f]+O(e^{-\frac{1}{3}n^{3/7}})$
+$\displaystyle=\frac{n-3}{2}\mathbb{E}[f]+\sum_{0<j<n}\mathbb{E}[\varepsilon_{j}f]+O(e^{-\frac{1}{3}n^{3/7}})$
+$\displaystyle=\frac{n-3}{2}\mathbb{E}[f]+O(\sqrt{n})$
+again using that $\supp f\subset[x_{0}=1]$.
+Substituting (3.14), (3.17) into (3.11),
+$\langle f,\tilde{\Lambda}\rangle>\big(n-O(1)\big)\mathbb{E}[f]+O(\sqrt{n})+O(K^{-\frac{1}{2}}n).$  $$
+From (3.16), (3.2)
+$\langle f,\Lambda\rangle\geq\mathbb{E}[f]+O(n^{-\frac{1}{28}}\log n).$  $$
+This gives (1.1), with in fact $n^{-\frac{1}{28}}\log n$ in place of $o(1)$.
+References
+[B1]  J. Bourgain, Prescribing the binary digits of the primes, to appear in Israel J. Math.
+[B2]  J. Bourgain, On the Fourier-Walsh spectrum of the Moebius function, to appear in Israel J. Math.
+[B3]  J. Bourgain, A prime number theorem for the majority function, preprint.
+[B-T]  N. Bshouty, C. Tamon, On the Fourier spectrum of monotone functions, Journal of the ACM, Vol. 43, N4 (1996), 747–770.
+[Gr]  B. Green, On (not) computing the Moebius function using bounded depth circuits, ArXiv: 1103,4991.
+[Ka]  G. Kalai, Private communications
+[I-K]  H. Iwaniec, E. Kowalski, Analytic Number theory, AMS.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

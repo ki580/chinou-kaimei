@@ -1,0 +1,370 @@
+Chains of large gaps between primes              Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+1.1 Acknowledgments
+1.2 Notational conventions
+2 Siegel zeroes
+3 Sieving an interval
+4 Sieving a set of primes
+5 Using a hypergraph covering theorem
+6 Using a sieve weight
+References      License: arXiv.org perpetual non-exclusive license   arXiv:1511.04468v1 [math.NT] 13 Nov 2015
+Chains of large gaps between primes   Kevin Ford  Address: Department of Mathematics 1409 West Green Street University of Illinois at Urbana-Champaign Urbana, IL 61801 USA  Email address: ford@math.uiuc.edu  ,  James Maynard  Address: Mathematical Institute Radcliffe Observatory Quarter Woodstock Road Oxford OX2 6GG England  Email address: james.alexander.maynard@gmail.com   and  Terence Tao  Address: Department of Mathematics, UCLA 405 Hilgard Ave Los Angeles CA 90095 USA  Email address: tao@math.ucla.edu  Abstract.
+Let $p_{n}$ denote the $n$-th prime, and for any $k\geqslant 1$ and sufficiently large $X$, define the quantity
+$G_{k}(X):=\max_{p_{n+k}\leqslant X}\min(p_{n+1}-p_{n},\dots,p_{n+k}-p_{n+k-1}),$
+which measures the occurrence of chains of $k$ consecutive large gaps of primes. Recently, with Green and Konyagin, the authors showed that
+$G_{1}(X)\gg\frac{\log X\log\log X\log\log\log\log X}{\log\log\log X}$
+for sufficiently large $X$. In this note, we combine the arguments in that paper with the Maier matrix method to show that
+$G_{k}(X)\gg\frac{1}{k^{2}}\frac{\log X\log\log X\log\log\log\log X}{\log\log\log X}$
+for any fixed $k$ and sufficiently large $X$. The implied constant is effective and independent of $k$.  Contents
+1 Introduction
+2 Siegel zeroes
+3 Sieving an interval
+4 Sieving a set of primes
+5 Using a hypergraph covering theorem
+6 Using a sieve weight
+References
+1. Introduction
+Let $p_{n}$ denote the $n^{\operatorname{th}}$ prime, and for any $k\geqslant 1$ and sufficiently large $X$, let
+$G_{k}(X):=\max_{p_{n+k}\leqslant X}\min(p_{n+1}-p_{n},\dots,p_{n+k}-p_{n+k-1}),$
+denote the maximum gap between $k$ consecutive primes less than $X$. The quantity $G_{1}(X)$ has been extensively studied. The prime number theorem implies that
+$G_{1}(X)\geqslant(1+o(1))\log X,$
+with the bound being successively improved in many papers [1], [4], [25], [9], [22], [24], [23],[15], [20], [18], [10], [11]. The best lower bound currently is11 1 As usual in the subject, $\log_{2}x:=\log\log x$, $\log_{3}x:=\log\log\log x$, and so on. The conventions for asymptotic notation such as $\ll$ and $o()$ will be defined in Section 1.2.
+$G_{1}(X)\gg\frac{\log X\log_{2}X\log_{4}X}{\log_{3}X},$
+for sufficiently large $X$ and an effective implied constant, due to [11]. This result may be compared against the conjecture $G_{1}(X)\asymp\log^{2}X$ of Cramér [7] (see also [13]), or the upper bound $G_{1}(X)\ll X^{0.525}$ of Baker-Harman-Pintz [3], which can be improved to $G_{1}(X)\ll X^{1/2}\log X$ on the Riemann hypothesis [6].
+Now we turn to $G_{k}(X)$ in the regime where $k\geqslant 1$ is fixed, and $X$ assumed sufficiently large depending on $k$. Clearly $G_{k}(X)\leqslant G_{1}(X)$, and a naive extension of the probabilistic heuristics of Cramér [7] suggest that $G_{k}(X)\asymp\frac{1}{k}\log^{2}X$ as $X\to\infty$. The first non-trivial bound on $G_{k}(X)$ for $k\geqslant 2$ was by Erdős [9], who showed that
+$G_{2}(X)/\log X\to\infty$
+as $X\to\infty$. Using what is now known as the Maier matrix method, together with the arguments of Rankin [22] on $G_{1}(X)$, Maier [14] showed that
+$G_{k}(X)\gg_{k}\frac{\log X\log_{2}X\log_{4}X}{(\log_{3}X)^{2}}$
+for any fixed $k\geqslant 1$ and a sequence of $X$ going to infinity. Recently, by modifying Maier’s arguments and using the more recent work on $G_{1}(X)$ in [10], [18], this was improved by Pintz [19] to show that
+$G_{k}(X)/\left(\frac{\log X\log_{2}X\log_{4}X}{(\log_{3}X)^{2}}\right)\to\infty$
+for a sequence of $X$ going to infinity.
+Our main result here is as follows.   Theorem 1.
+Let $k\geqslant 1$ be fixed. Then for sufficiently large $X$, we have
+$G_{k}(X)\gg\frac{1}{k^{2}}\frac{\log X\log_{2}X\log_{4}X}{\log_{3}X}.$
+The implied constant is absolute and effective.
+Maier’s original argument required one to avoid Siegel zeroes, which restricted his results to a sequence of $X$ going to infinity, rather than all sufficiently large $X$. However, it is possible to modify his argument to remove the effect of any exceptional zeroes, which allows us to extend the result to all sufficiently large $X$ and also to make the implied constant effective. The intuitive reason for the $\frac{1}{k^{2}}$ factor is that our method produces, roughly speaking, $k$ primes distributed “randomly” inside an interval of length about $\frac{\log X\log_{2}X\log_{4}X}{\log_{3}X}$, and the narrowest gap between $k$ independently chosen numbers in an interval of length $L$ is typically of length about $\frac{1}{k^{2}}L$.
+Our argument is based heavily on our previous paper [11], in particular using the hypergraph covering lemma from [11, Corollary 3] and the construction of sieve weights from [11, Theorem 5]. The main difference is in refining the probabilistic analysis in [11] to obtain good upper and lower bounds for certain sifted sets arising in the arguments in [11], whereas in the former paper only upper bounds were obtained.
+We remark that in the recent paper [2], the methods from [11] were modified to obtain some information about the limit points of tuples of $k$ consecutive prime gaps normalized by factors slightly slower than $\frac{\log X\log_{2}X\log_{4}X}{\log_{3}X}$; see Theorem 6.4 of that paper for a precise statement.
+1.1. Acknowledgments
+KF thanks the hospitality of the Institute of Mathematics and Informatics of the Bulgarian Academy of Sciences. The research of JM was conducted partly while he was a CRM-ISM postdoctoral fellow at the Université de Montréal, and partly while he was a Fellow by Examination at Magdalen College, Oxford.
+KF was supported by NSF grant DMS-1201442. TT was supported by a Simons Investigator grant, the James and Carol Collins Chair, the Mathematical Analysis & Application Research Fund Endowment, and by NSF grant DMS-1266164.
+The authors thank Tristan Freiberg for some corrections.
+1.2. Notational conventions
+In most of the paper, $x$ will denote an asymptotic parameter going to infinity, with many quantities allowed to depend on $x$. The symbol $o(1)$ will stand for a quantity bounded in magnitude by $c(x)$, where $c(x)$ is a quantity that tends to zero as $x\to\infty$. The same convention applies to the asymptotic notation $X\sim Y$, which means $X=(1+o(1))Y$, and $X\lesssim Y$, which means $X\leqslant(1+o(1))Y$. We use $X=O(Y)$, $X\ll Y$, and $Y\gg X$ to denote the claim that there is a constant $C>0$ such that $|X|\leqslant CY$ throughout the domain of the quantity $X$. We adopt the convention that $C$ is independent of any parameter unless such dependence is indicated, e.g. by subscript such as $\ll_{k}$. In all of our estimates here, the constant $C$ will be effective (we will not rely on ineffective results such as Siegel’s theorem). If we can take the implied constant $C$ to equal $1$, we write $f=O_{\leqslant}(g)$ instead. Thus for instance
+$X=(1+O_{\leqslant}(\varepsilon))Y$
+is synonymous with
+$(1-\varepsilon)Y\leqslant X\leqslant(1+\varepsilon)Y.$
+Finally, we use $X\asymp Y$ synonymously with $X\ll Y\ll X$.
+When summing or taking products over the symbol $p$, it is understood that $p$ is restricted to be prime.
+Given a modulus $q$ and an integer $n$, we use $n\bmod q$ to denote the congruence class of $n$ in $\mathbb{Z}/q\mathbb{Z}$.
+Given a set $A$, we use $1_{A}$ to denote its indicator function, thus $1_{A}(x)$ is equal to $1$ when $x\in A$ and zero otherwise. Similarly, if $E$ is an event or statement, we use $1_{E}$ to denote the indicator, equal to $1$ when $E$ is true and $0$ otherwise. Thus for instance $1_{A}(x)$ is synonymous with $1_{x\in A}$.
+We use $\#A$ to denote the cardinality of $A$, and for any positive real $z$, we let $[z]:=\{n\in\mathbf{N}:1\leqslant n\leqslant z\}$ denote the set of natural numbers up to $z$.
+Our arguments will rely heavily on the probabilistic method. Our random variables will mostly be discrete (in the sense that they take at most countably many values), although we will occasionally use some continuous random variables (e.g. independent real numbers sampled uniformly from the unit interval $[0,1]$). As such, the usual measure-theoretic caveats such as “absolutely integrable”, “measurable”, or “almost surely” can be largely ignored by the reader in the discussion below. We will use boldface symbols such as $\mathbf{X}$ or $\mathbf{a}$ to denote random variables (and non-boldface symbols such as $X$ or $a$ to denote deterministic counterparts of these variables). Vector-valued random variables will be denoted in arrowed boldface, e.g. $\vec{\mathbf{a}}=(\mathbf{a}_{p})_{p\in\mathcal{P}}$ might denote a random tuple of random variables $\mathbf{a}_{p}$ indexed by some index set $\mathcal{P}$.
+We write $\mathbb{P}$ for probability, and $\mathbb{E}$ for expectation. If $\mathbf{X}$ takes at most countably many values, we define the essential range of $\mathbf{X}$ to be the set of all $X$ such that $\mathbb{P}(\mathbf{X}=X)$ is non-zero, thus $\mathbf{X}$ almost surely takes values in its essential range. We also employ the following conditional expectation notation. If $E$ is an event of non-zero probability, we write
+$\mathbb{P}(F|E):=\frac{\mathbb{P}(F\wedge E)}{\mathbb{P}(E)}$
+for any event $F$, and
+$\mathbb{E}(\mathbf{X}|E):=\frac{\mathbb{E}({\mathbf{X}}1_{E})}{\mathbb{P}(E)}$
+for any (absolutely integrable) real-valued random variable ${\mathbf{X}}$. If $\mathbf{Y}$ is another random variable taking at most countably many values, we define the conditional probability $\mathbb{P}(F|\mathbf{Y})$ to be the random variable that equals $\mathbb{P}(F|\mathbf{Y}=Y)$ on the event $\mathbf{Y}=Y$ for each $Y$ in the essential range of $\mathbf{Y}$, and similarly define the conditional expectation $\mathbb{E}(\mathbf{X}|\mathbf{Y})$ to be the random variable that equals $\mathbb{E}(\mathbf{X}|\mathbf{Y}=Y)$ on the event $\mathbf{Y}=Y$. We observe the idempotency property
+(1.1)  $\mathbb{E}(\mathbb{E}({\mathbf{X}}|{\mathbf{Y}}))=\mathbb{E}\mathbf{X}$
+whenever ${\mathbf{X}}$ is absolutely integrable and $\mathbf{Y}$ takes at most countably many values.
+We will rely frequently on the following simple concentration of measure result.   Lemma 1.1 (Chebyshev inequality).
+Let ${\mathbf{X}},{\mathbf{Y}}$ be independent random variables taking at most countably many values. Let ${\mathbf{Y}}^{\prime}$ be a conditionally independent copy of ${\mathbf{Y}}$ over ${\mathbf{X}}$; in other words, for every $X$ in the essential range of $\mathbf{X}$, the random variables ${\mathbf{Y}},{\mathbf{Y}}^{\prime}$ are independent and identically distributed after conditioning to the event $\mathbf{X}=X$. Let $F({\mathbf{X}},{\mathbf{Y}})$ be a (absolutely integrable) random variable depending on ${\mathbf{X}}$ and ${\mathbf{Y}}$. Suppose that one has the bounds
+(1.2)  $\mathbb{E}F({\mathbf{X}},{\mathbf{Y}})=\alpha+O(\varepsilon\alpha)$
+and
+(1.3)  $\mathbb{E}F({\mathbf{X}},{\mathbf{Y}})F({\mathbf{X}},{\mathbf{Y}}^{\prime})=\alpha^{2}+O(\varepsilon\alpha^{2})$
+for some $\alpha,\varepsilon>0$ with $\varepsilon=O(1)$. Then for any $\theta>0$, one has
+(1.4)  $\mathbb{E}(F({\mathbf{X}},{\mathbf{Y}})|{\mathbf{X}})=\alpha+O_{\leqslant}(\theta)$
+with probability $1-O(\frac{\varepsilon\alpha^{2}}{\theta^{2}})$.    Proof.
+See [11, Lemma 1.2]. ∎
+2. Siegel zeroes
+As is common in analytic number theory, we will have to address the possibility of an exceptional Siegel zero. As we want to keep all our estimates effective, we will not rely on Siegel’s theorem or its consequences (such as the Bombieri-Vinogradov theorem). Instead, we will rely on the Landau-Page theorem, which we now recall. Throughout, $\chi$ denotes a Dirichlet character.   Lemma 2.1 (Landau-Page theorem).
+Let $Q\geqslant 100$. Suppose that $L(s,\chi)=0$ for some primitive character $\chi$ of modulus at most $Q$, and some $s=\sigma+it$. Then either
+$1-\sigma\gg\frac{1}{\log(Q(1+|t|))},$
+or else $t=0$ and $\chi$ is a quadratic character $\chi_{Q}$, which is unique for any given $Q$. Furthermore, if $\chi_{Q}$ exists, then its conductor $q_{Q}$ is square-free apart from a factor of at most $4$, and obeys the lower bound
+$q_{Q}\gg\frac{\log^{2}Q}{\log^{2}_{2}{Q}}.$      Proof.
+See e.g. [8, Chapter 14]. The final estimate follows from the classical bound $1-\beta\gg q^{-1/2}\log^{-2}{q}$ for a real zero $\beta$ of $L(s,\chi)$ with $\chi$ of modulus $q$. ∎
+We can then eliminate the exceptional character by deleting at most one prime factor of $Q$.   Corollary 1.
+Let $Q\geqslant 100$. Then there exists a quantity $B_{Q}$ which is either equal to $1$ or is a prime of size
+$B_{Q}\gg\log_{2}Q$
+with the property that
+$1-\sigma\gg\frac{1}{\log(Q(1+|t|))}$
+whenever $L(\sigma+it,\chi)=0$ and $\chi$ is a character of modulus at most $Q$ and coprime to $B_{Q}$.    Proof.
+If the exceptional character $\chi_{Q}$ from Lemma 2.1 does not exist, then take $B_{Q}:=1$; otherwise we take $B_{Q}$ to be the largest prime factor of $q_{Q}$. As $q_{Q}$ is square-free apart from a factor of at most $4$, we have $\log q_{Q}\ll B_{Q}$ by the prime number theorem, and the claim follows. ∎
+Next, we recall Gallagher’s prime number theorem:   Lemma 2.2 (Gallagher’s prime number theorem).
+Let $q$ be a natural number, and suppose that $L(s,\chi)\neq 0$ for all characters $\chi$ of modulus $q$ and $s$ with $1-\sigma\leqslant\frac{\delta}{\log(Q(1+it))}$, and some constant $\delta>0$. Then there is a constant $D\geqslant 1$ depending only on $\delta$ such that
+$\#\{p\hbox{ prime}:p\leqslant x;p\equiv a\allowbreak\mkern 7.0mu({\operator@font mod}\,\,q)\}\gg\frac{x}{\phi(q)\log x}$
+for all $(a,q)=1$ and $x\geqslant q^{D}$.    Proof.
+See [14, Lemma 2]. ∎
+This will combine well with Corollary 1 once we remove the moduli divisible by the (possible) exceptional prime $B_{Q}$.
+3. Sieving an interval
+We now give the key sieving result that will be used to prove Theorem 1.   Theorem 2 (Sieving an interval).
+There is an absolute constants $c>0$ such that the following holds. Fix $A\geqslant 1$ and $\varepsilon>0$, and let $x$ be sufficiently large depending on $A$ and $\varepsilon$. Suppose $y$ satisfies
+(3.1)  $y=c\frac{x\log x\log_{3}x}{\log_{2}x},$
+and suppose that $B_{0}=1$ or that $B_{0}$ is a prime satisfying
+$\log x\ll B_{0}\leqslant x.$
+Then one can find a congruence class $a_{p}\bmod p$ for each prime $p\leqslant x$, $p\neq B_{0}$ such that the sieved set
+${\mathcal{T}}:=\{n\in[y]\backslash[x]:n\not\equiv a_{p}\allowbreak\mkern 7.0mu({\operator@font mod}\,\,p)\hbox{ for all }p\leqslant x,p\neq B_{0}\}$
+obeys the following size estimates:
+•
+(Upper Bound) One has
+(3.2)  $\#{\mathcal{T}}\ll A\frac{x}{\log x}.$
+•
+(Lower Bound) One has
+(3.3)  $\#{\mathcal{T}}\gg A\frac{x}{\log x}.$
+•
+(Upper bound in short intervals) For any $0\leqslant\alpha\leqslant\beta\leqslant 1$, one has
+(3.4)  $\#({\mathcal{T}}\cap[\alpha y,\beta y])\ll A(|\beta-\alpha|+\varepsilon)\frac{x}{\log x}.$
+We remark that if one lowers $y$ to be of order $\frac{x\log x\log_{3}x}{(\log_{2}x)^{2}}$ rather than $\frac{x\log x\log_{3}x}{\log_{2}x}$, then this theorem is essentially [14, Lemma 6]. It is convenient to sieve $[y]\backslash[x]$ instead of $[y]$ for minor technical reasons (we will use the fact that the residue class $0\bmod p$ avoids all the primes in $[y]\backslash[x]$ whenever $p\leqslant x$). The arguments in [11] already can give much of this theorem, with the exception of the lower bound (3.3), which is the main additional technical result of this paper that is needed to extend the results of that paper to longer chains.
+We will prove Theorem 2 in later sections. In this section, we show how this theorem implies Theorem 1. Here we shall use the Maier matrix method, following the arguments in [14] closely (although we will use probabilistic notation rather than matrix notation). Let $k\geqslant 1$ be a fixed integer, let $c_{0}>0$ be a small constant, and let $A\geqslant 1$ and $0<\varepsilon<1/2$ be large and small quantities depending on $k$ to be chosen later.
+We now recall (a slight variant of) some lemmas from [14].   Lemma 3.1.
+There exists an absolute constant $D\geqslant 1$ such that, for all sufficiently large $x$, there exists a natural number $B_{0}$ which is either equal to $1$ or a prime, with
+(3.5)  $\log x\ll B_{0}\leqslant x,$
+and is such that the following holds. If one sets $P:=P(x)/B_{0}$ (where we recall that $P(x)$ is the product of the primes up to $x$), then one has
+(3.6)  $\#\{z\in[Z]:Pz+a\hbox{ prime}\}\gg\frac{\log x}{\log Z}Z$
+for all $Z\geqslant P^{D}$ and $a\in P$ coprime to $P$, and
+(3.7)  $\#\{z\in[Z]:Pz+a,Pz+b\hbox{ both prime}\}\ll\left(\frac{\log x}{\log Z}\right)^{2}Z$
+for all $Z\geqslant P^{D}$ and all distinct $a,b\in[P]$ coprime to $P$.    Proof.
+We first prove (3.6). We apply Corollary 1 with $Q:=P(x)$ to obtain a quantity $B_{P(x)}$ with the stated properties. We set $B_{0}=1$ if $B_{P(x)}>x$, and $B_{0}:=B_{P(x)}$ otherwise. Then from Mertens’ theorem we have (3.5) if $B_{0}\neq 1$. From Corollary 1 and Lemma 2.2, we then have
+$\#\{z\in[Z]:Pz+a\hbox{ prime}\}\gg\frac{PZ}{\phi(P)\log(PZ)}$
+for any $Z\geqslant P^{D}$ and a suitable absolute constant $D\geqslant 1$. Note that $\log(PZ)\ll\log Z$. From Mertens’ theorem (and (3.5)) we also have
+(3.8)  $\frac{P}{\phi(P)}\asymp\log x,$
+and (3.6) follows.
+Finally, the estimate (3.7) follows from standard upper bound sieves (cf. [14, Lemma 3]). ∎
+Now set $Z:=P^{D}$ with $x$ and $D$ as in Lemma 3.1, and let $\mathbf{z}$ be chosen uniformly at random from $[Z]$. Let $y$, ${\mathcal{T}}$ and $a_{p}\bmod p$ be as in Theorem 2. By the Chinese remainder theorem, we may find $m\in[P]$ such that $m\equiv-a_{p}\allowbreak\mkern 7.0mu({\operator@font mod}\,\,p)$ for all $p\leqslant x$ with $p\neq B_{0}$. Thus, $\mathbf{z}P+m+{\mathcal{T}}$ consists precisely of those elements of $\mathbf{z}P+m+[y]\backslash[x]$ that are coprime to $P$. In particular, any primes that lie in the interval $\mathbf{z}P+m+[y]\backslash[x]$ lie in $\mathbf{z}P+m+{\mathcal{T}}$.
+From (3.6) and Mertens’ theorem we have
+$\mathbb{P}(\mathbf{z}P+m+a\hbox{ prime})\gg\frac{\log x}{x}$
+for all $a\in{\mathcal{T}}$ (we allow implied constants to depend on $D$). Similarly, from (3.7) and Mertens’ theorem we have
+(3.9)  $\mathbb{P}(\mathbf{z}P+m+a,\mathbf{z}P(x)+m+b\hbox{ both
+prime})\ll\left(\frac{\log x}{x}\right)^{2}$
+for any distinct $a,b\in{\mathcal{T}}$. If we let $\mathbf{N}$ denote the number of primes in $\mathbf{z}P+m+{\mathcal{T}}$ (or equivalently, in $\mathbf{z}P+m+[y]\backslash[x]$), we thus have from (3.2) and (3.3) that
+$\mathbb{E}\mathbf{N}\gg A$
+and
+$\mathbb{E}\mathbf{N}^{2}\ll A^{2}.$
+From this we see that with probability $\gg 1$, we have
+(3.10)  $A\ll\mathbf{N}\ll A,$
+where all implied constants are independent of $\varepsilon$ and $A$. (This is because the contribution to $\mathbb{E}\mathbf{N}$ when $\mathbf{N}$ is much larger than $A$ is much smaller than $A$.)
+Next, if $0\leqslant\alpha\leqslant\beta\leqslant 1$ and $\beta-\alpha\leqslant 2\varepsilon$, then from (3.9), (3.4) and the union bound we see that the probability that there are at least two primes in $\mathbf{z}P+m+[\alpha y,\beta y]$ is at most
+$O\bigg(\left(A\varepsilon\frac{x}{\log x}\right)^{2}\left(\frac{\log x}{x}\right)^{2}\bigg)=O(A^{2}\varepsilon^{2}).$
+Note that one can cover $[0,1]$ with $O(1/\varepsilon)$ intervals of length at most $2\varepsilon$, with the property that any two elements $a,b$ of $[0,1]$ with $|a-b|\leqslant\varepsilon$ may be covered by at least one of these intervals. From this and the union bound, we see that the probability that $\mathbf{z}P+m+[y]\backslash[x]$ contains two primes separated by at most $\varepsilon y$ is bounded by $O(\frac{1}{\varepsilon}A^{2}\varepsilon^{2})=O(A^{2}\varepsilon)$. In particular, if we choose $\varepsilon$ to be a sufficiently small multiple of $\frac{1}{A^{2}}$, we may find $z\in[Z]$ such that the interval $zP+m+[y]\backslash[x]$ contains $\gg A$ primes and has no prime gap less than $\varepsilon y$. If we choose $A$ to be a sufficiently large multiple of $k$, we conclude that
+$G_{k}(ZP+m+y)\geqslant\varepsilon y\gg\frac{1}{k^{2}}y.$
+By Mertens’ theorem, we have $ZP+m+y\ll\exp(O(x))$, and Theorem 1 then follows from (3.1).
+It remains to prove Theorem 2. This is the objective of the remaining sections of the paper.
+4. Sieving a set of primes
+Theorem 2 concerns the problem of deterministically sieving an interval $[y]\backslash[x]$ of size (3.1) so that the sifted set ${\mathcal{T}}$ has certain size properties. We use a variant of the Erdős-Rankin method to reduce this problem to a problem of probabilistically sieving a set $\mathcal{Q}$ of primes in $[y]\backslash[x]$, rather than integers in $[y]\backslash[x]$.
+Given a real number $x\geqslant 1$, and a natural number $B_{0}$, define
+(4.1)  $z:=x^{\log_{3}x/(4\log_{2}x)},$
+and introduce the three disjoint sets of primes
+(4.2)  $\displaystyle\mathcal{S}$ $\displaystyle:=\{s\;\mbox{prime}:\log^{20}x<s\leqslant z;s\neq B_{0}\},$
+(4.3)  $\displaystyle\mathcal{P}$ $\displaystyle:=\{p\;\mbox{prime}:x/2<p\leqslant x;p\neq B_{0}\},$
+(4.4)  $\displaystyle\mathcal{Q}$ $\displaystyle:=\{q\;\mbox{prime}:x<q\leqslant y;q\neq B_{0}\}.$
+For residue classes $\vec{a}=(a_{s}\bmod s)_{s\in S}$ and $\vec{n}=(n_{p}\bmod p)_{p\in\mathcal{P}}$, define the sifted sets
+$S(\vec{a}):=\{n\in\mathbb{Z}:n\not\equiv a_{s}\allowbreak\mkern 7.0mu({\operator@font mod}\,\,s)\hbox{ for all }s\in\mathcal{S}\}$
+and likewise
+$S(\vec{n}):=\{n\in\mathbb{Z}:n\not\equiv n_{p}\allowbreak\mkern 7.0mu({\operator@font mod}\,\,p)\hbox{ for all }p\in\mathcal{P}\}.$
+We reduce Theorem 2 to   Theorem 3 (Sieving primes).
+Let $A\geqslant 1$ be a real number, let $x$ be sufficiently large depending on $A$, and suppose that $y$ obeys (3.1). Let $B_{0}$ be a natural number. Then there is a quantity
+(4.5)  $A^{\prime}\asymp A,$
+and some way to choose the vectors $\vec{\mathbf{a}}=(\mathbf{a}_{s}\bmod s)_{s\in\mathcal{S}}$ and $\vec{\mathbf{n}}=(\mathbf{n}_{p}\bmod p)_{p\in\mathcal{P}}$ at random (not necessarily independent of each other), such that for any fixed $0\leqslant\alpha<\beta\leqslant 1$ (independent of $x$), one has with probability $1-o(1)$ that
+(4.6)  $\#(\mathcal{Q}\cap S(\vec{\mathbf{a}})\cap S(\vec{\mathbf{n}})\cap(\alpha y,\beta y])\sim A^{\prime}|\beta-\alpha|\frac{x}{\log x}.$
+The $o(1)$ decay rates in the probability error and implied in the $\sim$ notation are allowed to depend on $A,\alpha,\beta$.
+In [11, Theorem 2], a weaker version of this theorem was established in which $B_{0}$ was not present, and only the upper bound in (4.6) was proven. Thus, the main new contribution of this paper is the lower bound in (4.6).
+We prove Theorem 3 in subsequent sections. In this section, we show how this theorem implies Theorem 2 (and hence Theorem 1). The arguments here are almost identical to those in [11, §2].
+Fix $A\geqslant 1,0<\varepsilon\leqslant 1$. We partition $(0,1]$ into $O(1/\varepsilon)$ intervals $[\alpha_{i},\beta_{i}]$ of length between $\varepsilon/2$ and $\varepsilon$. Applying Theorem 3 with the pairs $(\alpha,\beta)=(\alpha_{i},\beta_{i})$ and the pair $(\alpha,\beta)=(0,1)$, and invoking a union bound (and the fact that $\varepsilon$ is independent of $x$), we see that if $x$ is sufficiently large (depending on $A,\varepsilon$), there are $A^{\prime},y$ obeying (4.5), (3.1) and tuples of residue classes $\vec{a}=(a_{s}\bmod s)_{s\in\mathcal{S}}$ and $\vec{n}=(n_{p}\bmod p)_{p\in\mathcal{P}}$ such that
+$\#(\mathcal{Q}\cap S(\vec{a})\cap S(\vec{n}))\sim A^{\prime}\frac{x}{\log x}$
+and
+$\#(\mathcal{Q}\cap S(\vec{a})\cap S(\vec{n}))\cap(\alpha_{i}y,\beta_{i}y])\ll A\varepsilon\frac{x}{\log x}$
+for all $i$. A covering argument then gives
+$\#(\mathcal{Q}\cap S(\vec{a})\cap S(\vec{n})\cap[\alpha y,\beta y])\ll A(|\beta-\alpha|+\varepsilon)\frac{x}{\log x}$
+for any $0\leqslant\alpha<\beta\leqslant 1$. Now we extend the tuple $\vec{a}$ to a tuple $(a_{p})_{p\leqslant x}$ of congruence classes $a_{p}\bmod p$ for all primes $p\leqslant x$ by setting $a_{p}:=n_{p}$ for $p\in\mathcal{P}$ and $a_{p}:=0$ for $p\not\in\mathcal{S}\cup\mathcal{P}$, and consider the sifted set
+${\mathcal{T}}:=\{n\in[y]\backslash[x]:n\not\equiv a_{p}\allowbreak\mkern 7.0mu({\operator@font mod}\,\,p)\hbox{ for all }p\leqslant x\}.$
+The elements of ${\mathcal{T}}$, by construction, are not divisible by any prime in $(0,\log^{20}x]$ or in $(z,x/2]$, except possibly for $B_{0}$. Thus, each element must either be a $z$-smooth number (i.e. a number with all prime factors at most $z$) times a power of $B_{0}$, or must consist of a prime greater than $x/2$, possibly multiplied by some additional primes that are all either at least $\log^{20}x$ or equal to $B_{0}$. However, from (3.1) we know that $y=o(x\log x)$, and by hypothesis we know that $B_{0}\gg\log x$. Thus, we see that an element of ${\mathcal{T}}$ is either a $z$-smooth number times a power of $B_{0}$ or a prime in $\mathcal{Q}$. In the second case, the element lies in $\mathcal{Q}\cap S(\vec{a})\cap S(\vec{n})$. Conversely, every element of $\mathcal{Q}\cap S(\vec{a})\cap S(\vec{n})$ lies in ${\mathcal{T}}$. Thus, ${\mathcal{T}}$ only differs from $\mathcal{Q}\cap S(\vec{a})\cap S(\vec{n})$ by a set $\mathcal{R}$ consisting of $z$-smooth numbers in $[y]$ multiplied by powers of $B_{0}$.
+To estimate $\#\mathcal{R}$, let
+$u:=\frac{\log y}{\log z},$
+so from (3.1), (4.1) one has $u\sim 4\frac{\log_{2}x}{\log_{3}x}$. The number of powers of $B_{0}$ in $[y]$ is $O(\log x)$. By standard counts for smooth numbers (e.g. de Bruijn’s theorem [5]) and (3.1), we thus have
+$\displaystyle\#\mathcal{R}$ $\displaystyle\ll\log x\times ye^{-u\log u+O(u\log\log(u+2))}$
+$\displaystyle=\log x\times\frac{y}{\log^{4+o(1)}x}=o\left(\frac{x}{\log x}\right).$
+Thus the contribution of $\mathcal{R}$ to ${\mathcal{T}}$ is negligible for the purposes of establishing the bounds (3.2), (3.3), (3.4), and Theorem 2 follows from (4.6).
+It remains to establish Theorem 3. This is the objective of the remaining sections of the paper.
+5. Using a hypergraph covering theorem
+In the previous section we reduced matters to obtaining random residue classes $\vec{\mathbf{a}}$, $\vec{\mathbf{n}}$ such that the sifted set $\mathcal{Q}\cap S(\vec{\mathbf{a}})\cap S(\vec{\mathbf{n}})$ is small. In this section we use a hypergraph covering theorem from [11] to reduce the task to that of finding random residue classes $\vec{\mathbf{n}}$ that have large intersection with $\mathcal{Q}\cap S(\vec{\mathbf{a}})$. More precisely, we will use the following result:   Theorem 4.
+Let $x\to\infty$. Let $\mathcal{P}^{\prime}$, $\mathcal{Q}^{\prime}$ be sets of primes in $(x/2,x]$ and $(x,x\log x]$, respectively, with $\#\mathcal{Q}^{\prime}>(\log_{2}x)^{3}$. For each $p\in\mathcal{P}^{\prime}$, let $\mathbf{e}_{p}$ be a random subset of $\mathcal{Q}^{\prime}$ satisfying the size bound
+(5.1)  $\#\mathbf{e}_{p}\leqslant r=O\left(\frac{\log x\log_{3}x}{\log_{2}^{2}x}\right)\qquad(p\in\mathcal{P}^{\prime}).$
+Assume the following:
+•
+(Sparsity) For all $p\in\mathcal{P}^{\prime}$ and $q\in\mathcal{Q}^{\prime}$,
+(5.2)  $\mathbb{P}(q\in\mathbf{e}_{p})\leqslant x^{-1/2-1/10}.$
+•
+(Uniform covering) For all but at most $\frac{1}{(\log_{2}x)^{2}}\#\mathcal{Q}^{\prime}$ elements $q\in\mathcal{Q}^{\prime}$, we have
+(5.3)  $\sum_{p\in\mathcal{P}^{\prime}}\mathbb{P}(q\in\mathbf{e}_{p})=C+O_{\leqslant}\left(\frac{1}{(\log_{2}x)^{2}}\right)$
+for some quantity $C$, independent of $q$, satisfying
+(5.4)  $\frac{5}{4}\log 5\leqslant C\ll 1.$
+Then for any positive integer $m$ with
+(5.5)  $m\leqslant\frac{\log_{3}x}{\log 5},$
+we can find random sets $\mathbf{e}^{\prime}_{p}\subseteq\mathcal{Q}^{\prime}$ for each $p\in\mathcal{P}^{\prime}$ such that
+$\#\{q\in\mathcal{Q}^{\prime}:q\not\in\mathbf{e}^{\prime}_{p}\hbox{ for all }p\in\mathcal{P}^{\prime}\}\sim 5^{-m}\#\mathcal{Q}^{\prime}$
+with probability $1-o(1)$. More generally, for any $\mathcal{Q}^{\prime\prime}\subset\mathcal{Q}^{\prime}$ with cardinality at least $(\#\mathcal{Q}^{\prime})/\sqrt{\log_{2}x}$, one has
+$\#\{q\in\mathcal{Q}^{\prime\prime}:q\not\in\mathbf{e}^{\prime}_{p}\hbox{ for all }p\in\mathcal{P}^{\prime}\}\sim 5^{-m}\#\mathcal{Q}^{\prime\prime}$
+with probability $1-o(1)$. The decay rates in the $o(1)$ and $\sim$ notation are uniform in $\mathcal{P}^{\prime}$, $\mathcal{Q}^{\prime}$, $\mathcal{Q}^{\prime\prime}$.    Proof.
+See [11, Corollary 3]. ∎
+In view of the above result, we may now reduce Theorem 3 to the following claim.   Theorem 5 (Random construction).
+Let $x$ be a sufficiently real number, let $B_{0}$ be a natural number and suppose $y$ satisfies (3.1). Then there is a quantity $C$ with
+(5.6)  $C\asymp\frac{1}{c}$
+with the implied constants independent of $c$, and some way to choose random vectors $\vec{\mathbf{a}}=(\mathbf{a}_{s}\bmod s)_{s\in\mathcal{S}}$ and $\vec{\mathbf{n}}=(\mathbf{n}_{p})_{p\in\mathcal{P}}$ of congruence classes $\mathbf{a}_{s}\bmod s$ and integers $\mathbf{n}_{p}$, obeying the following axioms:
+•
+For every $\vec{a}$ in the essential range of $\vec{\mathbf{a}}$, one has
+$\mathbb{P}(q\equiv\mathbf{n}_{p}\allowbreak\mkern 7.0mu({\operator@font mod}\,\,p)|\vec{\mathbf{a}}=\vec{a})\leqslant x^{-1/2-1/10}$
+uniformly for all $p\in\mathcal{P}$.
+•
+For fixed $0\leqslant\alpha<\beta\leqslant 1$, we have with probability $1-o(1)$ that
+(5.7)  $\#(\mathcal{Q}\cap S(\vec{\mathbf{a}})\cap[\alpha y,\beta y])\sim 80c|\beta-\alpha|\frac{x}{\log x}\log_{2}x.$
+•
+Call an element $\vec{a}$ in the essential range of $\vec{\mathbf{a}}$ good if, for all but at most $\frac{x}{\log x\log_{2}x}$ elements $q\in\mathcal{Q}\cap S(\vec{\mathbf{a}})$, one has
+(5.8)  $\sum_{p\in\mathcal{P}}\mathbb{P}(q\equiv\mathbf{n}_{p}\allowbreak\mkern 7.0mu({\operator@font mod}\,\,p)|\vec{\mathbf{a}}=\vec{a})=C+O_{\leqslant}\left(\frac{1}{(\log_{2}x)^{2}}\right).$
+Then $\vec{\mathbf{a}}$ is good with probability $1-o(1)$.
+We now show why Theorem 5 implies Theorem 3. By (5.6), we may choose $0<c<1/2$ small enough so that (5.4) holds. Let $A\geqslant 1$ be a fixed quantity. Then we can find an integer $m$ obeying (5.5) such that the quantity
+$A^{\prime}:=5^{-m}\times 80c\log_{2}x$
+is such that $A^{\prime}\asymp A$ with implied constants independent of $A$.
+Suppose that we are in the probability $1-o(1)$ event that $\vec{\mathbf{a}}$ takes a value $\vec{a}$ which is good and such that (5.7) holds. On each sub-event $\vec{\mathbf{a}}=\vec{a}$ of this probability $1-o(1)$ event, we may apply Theorem 4 (for the random variables $\mathbf{n}_{p}$ conditioned to this event) define the random variables $\mathbf{n}^{\prime}_{p}$ on this event with the stated properties. For the remaining events $\vec{\mathbf{a}}=\vec{a}$, we set $\mathbf{n}^{\prime}_{p}$ arbitrarily (e.g. we could set $\mathbf{n}^{\prime}_{p}=0$). The claim (4.6) then follows from Corollary 4 and (5.7), thus establishing Theorem 3.
+It remains to establish Theorem 5. This will be achieved in the next section.
+6. Using a sieve weight
+If $r$ is a natural number, an admissible $r$-tuple is a tuple $(h_{1},\dots,h_{r})$ of distinct integers $h_{1},\dots,h_{r}$ that do not cover all residue classes modulo $p$, for any prime $p$. For instance, the tuple $(p_{\pi(r)+1},\dots,p_{\pi(r)+r})$ consisting of the first $r$ primes larger than $r$ is an admissible $r$-tuple.
+We will establish Theorem 5 by a probabilistic argument involving a certain weight function. More precisely, we will deduce this result from the following construction from [11].   Theorem 6 (Existence of good sieve weight).
+Let $x$ be a sufficiently large real number, let $B_{0}$ be an integer, and let $y$ be any quantity obeying (3.1). Let $\mathcal{P},\mathcal{Q}$ be defined by (4.3), (4.4). Let $r$ be a positive integer with
+(6.1)  $r_{0}\leqslant r\leqslant\log^{c_{0}}x$
+for some sufficiently small absolute constant $c_{0}$ and sufficiently large absolute constant $r_{0}$, and let $(h_{1},\dots,h_{r})$ be an admissible $r$-tuple contained in $[2r^{2}]$. Then one can find a positive quantity
+(6.2)  $\tau\geqslant x^{-o(1)}$
+and a positive quantity $u=u(r)$ depending only on $r$ with
+(6.3)  $u\asymp\log r$
+and a non-negative function $w:\mathcal{P}\times\mathbb{Z}\to\mathbb{R}^{+}$ supported on $\mathcal{P}\times(\mathbb{Z}\cap[-y,y])$ with the following properties:
+•
+Uniformly for every $p\in\mathcal{P}$, one has
+(6.4)  $\sum_{n\in\mathbb{Z}}w(p,n)=\left(1+O\left(\frac{1}{\log^{10}_{2}x}\right)\right)\tau\frac{y}{\log^{r}x}.$
+•
+Uniformly for every $q\in\mathcal{Q}$ and $i=1,\dots,r$, one has
+(6.5)  $\sum_{p\in\mathcal{P}}w(p,q-h_{i}p)=\left(1+O\left(\frac{1}{\log^{10}_{2}x}\right)\right)\tau\frac{u}{r}\frac{x}{2\log^{r}x}.$
+•
+Uniformly for every $h=O(y/x)$ that is not equal to any of the $h_{i}$, one has
+(6.6)  $\sum_{q\in\mathcal{Q}}\sum_{p\in\mathcal{P}}w(p,q-hp)=O\left(\frac{1}{\log^{10}_{2}x}\tau\frac{x}{\log^{r}x}\frac{y}{\log x}\right).$
+•
+Uniformly for all $p\in\mathcal{P}$ and $n\in\mathbb{Z}$,
+(6.7)  $w(p,n)=O(x^{1/3+o(1)}).$        Proof.
+See22 2 The integer $B_{0}$ was not deleted from the sets $\mathcal{P}$ or $\mathcal{Q}$ in that theorem, however it is easy to see (using (6.7)) that deleting at most one prime from either $\mathcal{P}$ or $\mathcal{Q}$ will not significantly worsen any of the estimates claimed by the theorem. [11, Theorem 5]. We remark that the construction of the weights and the verification of the required estimates relies heavily on the previous work of the second author in [17]. ∎
+It remains to show how Theorem 6 implies Theorem 5. The analysis will be based on that in [11, §5], which used a weight with slightly weaker hypotheses than in Theorem 6 to obtain somewhat weaker conclusions than Theorem 5 (in which the condition $q\equiv\mathbf{n}_{p}\allowbreak\mkern 7.0mu({\operator@font mod}\,\,p)$ was replaced by the stronger condition that $q=\mathbf{n}_{p}+h_{i}p$ for some $i=1,\dots,r$).
+Let $x,B_{0},c,y,z,\mathcal{S},\mathcal{P},\mathcal{Q}$ be as in Theorem 5. Let $c_{0}$ be a sufficiently small absolute constant. We set $r$ to be the maximum value permitted by Theorem 6, namely
+(6.8)  $r:=\lfloor\log^{c_{0}}x\rfloor$
+and let $(h_{1},\dots,h_{r})$ be the admissible $r$-tuple consisting of the first $r$ primes larger than $r$, thus $h_{i}=p_{\pi(r)+i}$ for $i=1,\dots,r$. From the prime number theorem we have $h_{i}=O(r\log r)$ for $i=1,\dots,r$, and so we have $h_{i}\in[2r^{2}]$ for $i=1,\dots,r$ if $x$ is large enough (there are many other choices possible, e.g. $(h_{1},\ldots,h_{r})=(1^{2},3^{2},\ldots,(2r-1)^{2})$). We now invoke Theorem 6 to obtain quantities $\tau,u$ and a weight $w:\mathcal{P}\times\mathbb{Z}\to\mathbb{R}^{+}$ with the stated properties.
+For each $p\in\mathcal{P}$, let $\tilde{\mathbf{n}}_{p}$ denote the random integer with probability density
+$\mathbb{P}(\tilde{\mathbf{n}}_{p}=n):=\frac{w(p,n)}{\sum_{n^{\prime}\in\mathbb{Z}}w(p,n^{\prime})}$
+for all $n\in\mathbb{Z}$ (we will not need to impose any independence conditions on the $\tilde{\mathbf{n}}_{p}$). From (6.4), (6.5) we have
+(6.9)  $\sum_{p\in\mathcal{P}}\mathbb{P}(q=\tilde{\mathbf{n}}_{p}+h_{i}p)=\left(1+O\left(\frac{1}{\log^{10}_{2}x}\right)\right)\frac{u}{r}\frac{x}{2y}$
+for every $q\in\mathcal{Q}$ and $i=1,\dots,r$, and similarly from (6.4), (6.6) we have
+(6.10)  $\sum_{q\in\mathcal{Q}}\sum_{p\in\mathcal{P}}\mathbb{P}(q=\tilde{\mathbf{n}}_{p}+hp)\ll\frac{1}{\log^{10}_{2}x}\frac{x}{\log x}$
+for every $h=O(y/x)$ not equal to any of the $h_{i}$. Finally, from (6.4), (6.7), (6.2) one has
+(6.11)  $\mathbb{P}(\tilde{\mathbf{n}}_{p}=n)\ll x^{-1/2-1/6+o(1)}$
+for all $p\in\mathcal{P}$ and $n\in\mathbb{Z}$.
+We choose the random vector $\vec{\mathbf{a}}:=(\mathbf{a}_{s}\bmod s)_{s\in\mathcal{S}}$ by selecting each $\mathbf{a}_{s}\bmod s$ uniformly at random from $\mathbb{Z}/s\mathbb{Z}$, independently in $s$ and independently of the $\tilde{\mathbf{n}}_{p}$. The resulting sifted set $S(\vec{\mathbf{a}})$ is a random periodic subset of $\mathbb{Z}$ with density
+$\sigma:=\prod_{s\in\mathcal{S}}\left(1-\frac{1}{s}\right).$
+From the prime number theorem (with sufficiently strong error term), (4.1) and (4.2),
+$\sigma=\left(1+O\left(\frac{1}{\log^{10}_{2}x}\right)\right)\frac{\log(\log^{20}x)}{\log z}\\
+=\left(1+O\left(\frac{1}{\log^{10}_{2}x}\right)\right)\frac{80\log_{2}x}{\log x\log_{3}x/\log_{2}x},$
+so in particular we see from (3.1) that
+(6.12)  $\sigma y=\left(1+O\left(\frac{1}{\log^{10}_{2}x}\right)\right)80cx\log_{2}x.$
+We also see from (6.8) that
+(6.13)  $\sigma^{r}=x^{o(1)}.$
+We have a useful correlation bound:   Lemma 6.1.
+Let $t\leqslant\log x$ be a natural number, and let $n_{1},\dots,n_{t}$ be distinct integers of magnitude $O(x^{O(1)})$. Then one has
+$\mathbb{P}(n_{1},\dots,n_{t}\in S(\vec{\mathbf{a}}))=\left(1+O\left(\frac{1}{\log^{16}x}\right)\right)\sigma^{t}.$      Proof.
+See [11, Lemma 5.1]. ∎
+Among other things, this gives the claim (5.7):   Corollary 2.
+For any fixed $0\leqslant\alpha<\beta\leqslant 1$, we have with probability $1-o(1)$ that
+(6.14)  $\#(\mathcal{Q}\cap[\alpha y,\beta y]\cap S(\vec{\mathbf{a}}))\sim\sigma|\beta-\alpha|\frac{y}{\log x}\sim 80c|\beta-\alpha|\frac{x}{\log x}\log_{2}x.$      Proof.
+See [11, Corollary 4], replacing $\mathcal{Q}$ with $\mathcal{Q}\cap[\alpha y,\beta y]$. ∎
+For each $p\in\mathcal{P}$, we consider the quantity
+(6.15)  $X_{p}(\vec{a}):=\mathbb{P}(\tilde{\mathbf{n}}_{p}+h_{i}p\in S(\vec{a})\text{ for all }i=1,\dots,r),$
+and let $\mathcal{P}(\vec{a})$ denote the set of all the primes $p\in\mathcal{P}$ such that
+(6.16)  $X_{p}(\vec{a})=\left(1+O_{\leqslant}\left(\frac{1}{\log^{3}x}\right)\right)\sigma^{r}.$
+In light of Lemma 6.1, we expect most primes in $\mathcal{P}$ to lie in $\mathcal{P}(\vec{a})$, and this will be confirmed below (Lemma 6.2). We now define the random variables $\mathbf{n}_{p}$ as follows. Suppose we are in the event $\vec{\mathbf{a}}=\vec{a}$ for some $\vec{a}$ in the range of $\vec{\mathbf{a}}$. If $p\in\mathcal{P}\backslash\mathcal{P}(\vec{a})$, we set $\mathbf{n}_{p}=0$. Otherwise, if $p\in\mathcal{P}(\vec{a})$, we define $\mathbf{n}_{p}$ to be the random integer with conditional probability distribution
+(6.17)  $\mathbb{P}(\mathbf{n}_{p}=n|\vec{\mathbf{a}}=\vec{a}):=\frac{Z_{p}(\vec{a};n)}{X_{p}(\vec{a})},\quad Z_{p}(\vec{a};n)=1_{n+h_{j}p\in S(\vec{a})\text{ for }j=1,\ldots,r}\mathbb{P}(\tilde{\mathbf{n}}_{p}=n).$
+with the $\mathbf{n}_{p}$ jointly conditionally independent on the event $\vec{\mathbf{a}}=\vec{a}$. From (6.15) we see that these random variables are well defined.
+Substituting definition (6.17) into the left hand side of (5.8), and observing that $\mathbf{n}_{p}\equiv q\allowbreak\mkern 7.0mu({\operator@font mod}\,\,p)$ is only possible if $p\in\mathcal{P}(\vec{\mathbf{a}})$, we see that to prove (5.8), it suffices to show that with probability $1-o(1)$ in $\vec{\mathbf{a}}$, for all but at most $\frac{x}{\log x\log_{2}x}$ primes in $\mathcal{Q}\cap S(\vec{\mathbf{a}})$, we have
+(6.18)  $\sigma^{-r}\sum_{p\in\mathcal{P}(\vec{\mathbf{a}})}\sum_{h}Z_{p}(\vec{\mathbf{a}};q-hp)=C+O\left(\frac{1}{\log_{2}^{3}x}\right).$
+We now confirm that $\mathcal{P}\backslash\mathcal{P}(\vec{\mathbf{a}})$ is small with high probability.   Lemma 6.2.
+With probability $1-O(1/\log^{3}x)$, $\mathcal{P}(\vec{\mathbf{a}})$ contains all but $O(\frac{1}{\log^{3}x}\frac{x}{\log x})$ of the primes $p\in\mathcal{P}$. In particular, $\mathbb{E}\#\mathcal{P}(\vec{\mathbf{a}})=\#\mathcal{P}(1+O(1/\log^{3}x))$.    Proof.
+See [11, Lemma 5.3]. ∎
+The left side of relation (6.18) breaks naturally into two pieces, a ‘main term’ consisting of summands where $h=h_{i}$ for some $i$, and an ‘error terms’ consisting of the remaining summands. We first take care of the error terms.   Lemma 6.3.
+With probability $1-o(1)$ we have
+(6.19)  $\sigma^{-r}\sum_{p\in\mathcal{P}(\vec{\mathbf{a}})}\sum_{\begin{subarray}{c}h\ll y/x\\
+h\not\in\{h_{1},\ldots,h_{r}\}\end{subarray}}Z_{p}(\vec{\mathbf{a}};q-hp)\ll\frac{1}{\log_{2}^{3}x}$
+for all but at most $\frac{x}{2\log x\log_{2}x}$ primes $q\in\mathcal{Q}\cap S(\vec{\mathbf{a}})$.    Proof.
+We first extend the sum over all $p\in\mathcal{P}$. By Markov’s inequality, it suffices to show that
+(6.20)  $\mathbb{E}\ \sum_{q\in\mathcal{Q}\cap S(\vec{\mathbf{a}})}\sigma^{-r}\sum_{p\in\mathcal{P}}\sum_{\begin{subarray}{c}h\ll y/x\\
+h\notin\{h_{1},\dots,h_{k}\}\end{subarray}}Z_{p}(\vec{\mathbf{a}};q-hp)=o\left(\frac{x}{\log x\log^{4}_{2}x}\right).$
+The left-hand side of (6.20) equals
+$\sigma^{-r}\sum_{q\in\mathcal{Q}}\sum_{\begin{subarray}{c}h\ll y/x\\
+h\notin\{h_{1},\dots,h_{k}\}\end{subarray}}\sum_{p\in\mathcal{P}}\mathbb{P}(q\in S(\vec{\mathbf{a}}),q+h_{j}p-hp\in S(\vec{\mathbf{a}})\text{ for }j=1,\ldots,r)\mathbb{P}(q=\tilde{\mathbf{n}}_{p}+hp).$
+We note that for any $h$ in the above sum, the $r+1$ integers $q,q+h_{1}p-hp,\dots,q+h_{r}p-hp$ are distinct. Applying Lemma 6.1, followed by (6.10), we may thus bound this expression by
+$\ll\sum_{\begin{subarray}{c}h\ll y/x\\
+h\notin\{h_{1},\dots,h_{k}\}\end{subarray}}\sigma\ \frac{x/\log x}{\log_{2}^{10}x}\ll\sigma\frac{1}{\log^{10}_{2}x}\frac{y}{\log x}.$
+The claim now follows from (6.12). ∎
+Next, we deal with the main term of (6.18), by showing an analogue of (6.9).   Lemma 6.4.
+With probability $1-o(1)$, we have
+(6.21)  $\sigma^{-r}\sum_{i=1}^{r}\sum_{p\in\mathcal{P}(\vec{\mathbf{a}})}Z_{p}(\vec{\mathbf{a}};q-h_{i}p)=\left(1+O\left(\frac{1}{\log^{3}_{2}x}\right)\right)\frac{u}{\sigma}\frac{x}{2y}$
+for all but at most $\frac{x}{2\log x\log_{2}x}$ of the primes $q\in\mathcal{Q}\cap S(\vec{\mathbf{a}})$.    Proof.
+We first show that replacing $\mathcal{P}(\vec{\mathbf{a}})$ with $\mathcal{P}$ has negligible effect on the sum, with probability $1-o(1)$. Fix $i$ and susbtitute $n=q-h_{i}p$. By Markov’s inequality, it suffices to show that
+(6.22)  $\mathbb{E}\sum_{n}\sigma^{-r}\sum_{p\in\mathcal{P}\backslash\mathcal{P}(\vec{\mathbf{a}})}Z_{p}(\vec{\mathbf{a}};n)=o\left(\frac{u}{\sigma}\frac{x}{2y}\ \frac{1}{r}\frac{1}{\log_{2}^{3}x}\ \frac{x}{\log x\log_{2}x}\right).$
+By Lemma 6.1, we have
+$\displaystyle\mathbb{E}\ \sum_{n}\sigma^{-r}\sum_{p\in\mathcal{P}}Z_{p}(\vec{\mathbf{a}};n)$ $\displaystyle=\sigma^{-r}\sum_{p\in\mathcal{P}}\sum_{n}\mathbb{P}(\tilde{\mathbf{n}}_{p}=n)\mathbb{P}(n+h_{j}p\in S(\vec{\mathbf{a}})\text{ for }j=1,\ldots,r)$
+$\displaystyle=\left(1+O\left(\frac{1}{\log^{16}x}\right)\right)\#\mathcal{P}.$
+Next, by (6.16) and Lemma 6.2 we have
+$\displaystyle\mathbb{E}\ \sum_{n}\sigma^{-r}$ $\displaystyle\sum_{p\in\mathcal{P}(\vec{\mathbf{a}})}Z_{p}(\vec{\mathbf{a}};n)=\sigma^{-r}\sum_{\vec{a}}\mathbb{P}(\vec{\mathbf{a}}=\vec{a})\sum_{p\in\mathcal{P}(\vec{a})}X_{p}(\vec{a})$
+$\displaystyle=\left(1+O\left(\frac{1}{\log^{3}x}\right)\right)\ \mathbb{E}\;\#\mathcal{P}(\vec{\mathbf{a}})=\left(1+O\left(\frac{1}{\log^{3}x}\right)\right)\#\mathcal{P};$
+subtracting, we conclude that the left-hand side of (6.22) is $O(\#\mathcal{P}/\log^{3}x)=O(x/\log^{4}x)$. The claim then follows from (3.1) and (6.1).
+By (6.22), it suffices to show that with probability $1-o(1)$, for all but at most $\frac{x}{2\log x\log_{2}x}$ primes $q\in\mathcal{Q}\cap S(\vec{\mathbf{a}})$, one has
+(6.23)  $\sum_{i=1}^{r}\sum_{p\in\mathcal{P}}Z_{p}(\vec{\mathbf{a}};q-h_{i}p)=\left(1+O_{\leqslant}\left(\frac{1}{\log^{3}_{2}x}\right)\right)\sigma^{r-1}u\frac{x}{2y}.$
+Call a prime $q\in\mathcal{Q}$ bad if $q\in\mathcal{Q}\cap S(\vec{\mathbf{a}})$ but (6.23) fails. Using Lemma 6.1 and (6.9), we have
+$\displaystyle\mathbb{E}\bigg[\sum_{q\in\mathcal{Q}\cap S(\vec{\mathbf{a}})}\sum_{i=1}^{r}\sum_{p\in\mathcal{P}}Z_{p}(\vec{\mathbf{a}};q-h_{i}p)\bigg]$ $\displaystyle=\sum_{q,i,p}\mathbb{P}(q+(h_{j}-h_{i})p\in S(\vec{\mathbf{a}})\text{ for all }j=1,\dots,r)\mathbb{P}(\tilde{\mathbf{n}}_{p}=q-h_{i}p)$
+$\displaystyle=\left(1+O\left(\frac{1}{\log_{2}^{10}x}\right)\right)\frac{\sigma y}{\log x}\ \sigma^{r-1}u\ \frac{x}{2y}$
+and
+$\displaystyle\mathbb{E}\bigg[\sum_{q\in\mathcal{Q}\cap S(\vec{\mathbf{a}})}\bigg(\sum_{i=1}^{r}\sum_{p\in\mathcal{P}}Z_{p}(\vec{\mathbf{a}};q-h_{i}p)\bigg)^{2}\bigg]$ $\displaystyle=\sum_{\begin{subarray}{c}p_{1},p_{2},q\\
+i_{1},i_{2}\end{subarray}}\mathbb{P}(q+(h_{j}-h_{i_{\ell}})p_{\ell}\in S(\vec{\mathbf{a}})\text{ for }j=1,\dots,r;\ell=1,2)$
+$\displaystyle\qquad\times\mathbb{P}(\tilde{\mathbf{n}}^{(1)}_{p_{1}}=q-h_{i_{1}}p_{1})\mathbb{P}(\tilde{\mathbf{n}}^{(2)}_{p_{2}}=q-h_{i_{2}}p_{2})$
+$\displaystyle=\left(1+O\left(\frac{1}{\log_{2}^{10}x}\right)\right)\frac{\sigma y}{\log x}\ \left(\sigma^{r-1}u\ \frac{x}{2y}\right)^{2},$
+where $(\tilde{\mathbf{n}}^{(1)}_{p_{1}})_{p_{1}\in\mathcal{P}}$ and $(\tilde{\mathbf{n}}^{(2)}_{p_{2}})_{p_{2}\in\mathcal{P}}$ are independent copies of $(\tilde{\mathbf{n}}_{p})_{p\in\mathcal{P}}$ over $\vec{\mathbf{a}}$. In the last step we used the fact that the terms with $p_{1}=p_{2}$ contribute negligibly.
+By Chebyshev’s inequality (Lemma 1.1) it follows that the number of bad $q$ is $\ll\frac{\sigma y}{\log x}\frac{1}{\log_{2}^{3}x}\ll\frac{x}{\log x\log_{2}^{2}x}$ with probability $1-O(1/\log_{2}x)$. This concludes the proof. ∎
+We now conclude the proof of Theorem 5. We need to prove (6.18); this follows immediately from Lemma 6.3 and Lemma 6.4 upon noting that by (6.8), (6.3) and (6.12),
+$C:=\frac{u}{\sigma}\ \frac{x}{2y}\sim\frac{1}{c}.$
+References
+[1]  R. J. Backlund, Über die Differenzen zwischen den Zahlen, die zu den ersten $n$ Primzahlen teilerfremd sind, Commentationes in honorem E. L. Lindelöf. Annales Acad. Sci. Fenn. 32 (1929), Nr. 2, 1–9.
+[2]  R. C. Baker, T. Freiberg, Limit points and long gaps between primes, preprint.
+[3]  R. C. Baker, G. Harman and J. Pintz, The difference between consecutive primes. II., Proc. London Math. Soc. (3) 83 (2001), no. 3, 532–562.
+[4]  A. Brauer, H. Zeitz, Über eine zahlentheoretische Behauptung von Legendre, Sber. Berliner Math. Ges. 29 (1930), 116–125.
+[5]  N. G. de Bruijn, On the number of positive integers $\leqslant x$ and free of prime factors $>y$. Nederl. Acad. Wetensch. Proc. Ser. A. 54 (1951) 50–60.
+[6]  H. Cramér, Some theorems concerning prime numbers, Ark. Mat. Astr. Fys. 15 (1920), 1–33.
+[7]  H. Cramér, On the order of magnitude of the difference between consecutive prime numbers, Acta Arith. 2 (1936), 396–403.
+[8]  H. Davenport, Multiplicative number theory, 3rd ed., Graduate Texts in Mathematics vol. 74, Springer-Verlag, New York, 2000.
+[9]  P. Erdős, On the difference of consecutive primes, Quart. J. Math. Oxford Ser. 6 (1935), 124–128.
+[10]  K. Ford. B. Green, S. Konyagin, T. Tao, Large gaps between consecutive prime numbers, to appear. Ann. Math..
+[11]  K. Ford. B. Green, S. Konyagin, J. Maynard, T. Tao, Long gaps between primes, preprint.
+[12]  P. X. Gallagher, A large sieve density estimate near $\sigma=1$, Invent. Math. 11 (1970), 329–339.
+[13]  A. Granville, Harald Cramér and the distribution of prime numbers, Scandanavian Actuarial J. 1 (1995), 12–28.
+[14]  H. Maier, Chains of large gaps between consecutive primes, Advances in Mathematics 39 (1981), 257–269.
+[15]  H. Maier and C. Pomerance, Unusually large gaps between consecutive primes. Trans. Amer. Math. Soc. 322 (1990), no. 1, 201–237.
+[16]  J. Maynard, Small gaps between primes, Ann. of Math. (2) 181 (2015), no. 1, 383–413.
+[17]  J. Maynard, Dense clusters of primes in subsets, preprint.
+[18]  J. Maynard, Large gaps between primes, to appear Ann. Math.
+[19]  J. Pintz, On the distribution of gaps between consecutive primes, preprint.
+[20]  J. Pintz, Very large gaps between consecutive primes. J. Number Theory 63 (1997), no. 2, 286–301.
+[21]  N. Pippenger, J. Spencer, Asymptotic behavior of the chromatic index for hypergraphs, J. Combin. Theory Ser. A 51 (1989), no. 1, 24–42.
+[22]  R. A. Rankin, The difference between consecutive prime numbers, J. London Math. Soc. 13 (1938), 242–247.
+[23]  R. A. Rankin, The difference between consecutive prime numbers. V, Proc. Edinburgh Math. Soc. (2) 13 (1962/63), 331–332.
+[24]  A. Schönhage, Eine Bemerkung zur Konstruktion grosser Primzahllücken, Arch. Math. 14 (1963), 29–30.
+[25]  E. Westzynthius, Über die Verteilung der Zahlen, die zu den $n$ ersten Primzahlen teilerfremd sind, Comm. Phys. Math., Soc. Sci. Fennica 5, no. 25, (1931) 1–37.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

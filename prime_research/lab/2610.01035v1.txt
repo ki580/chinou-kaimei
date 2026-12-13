@@ -1,0 +1,440 @@
+The sixth moment of the Riemann zeta function              Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+1.1 On the sixth and twelfth moments
+1.2 Large value bounds for special exponential sums
+1.3 Notation
+2 Sketch of the proof
+3 Preliminary lemmas
+4 Energy bounds
+5 General large value bound
+6 Proof of Theorem
+7 Atkinson’s formula
+8 Refined spacing for large values of zeta
+9 Large value estimates for $|\zeta(1/2+it)|$
+10 Improved moment bounds
+References      License: CC BY 4.0   arXiv:2610.01035v1 [math.NT] 01 Oct 2026
+The sixth moment of the Riemann zeta function   Alexandre de Faveri  Address: EPFL SB MATH, Station 10, 1015 Lausanne, Switzerland  Email address: alexandre.defaveri@epfl.ch   and  Mayank Pandey  Address: Courant Institute of Mathematical Sciences, 251 Mercer Street, New York, NY, 10012  Email address: mayankpandey9973@gmail.com  Abstract.
+We prove new large value estimates for the Riemann zeta function on the critical line. For instance, we improve the upper bound on the measure of $t\in[T,2T]$ with $|\zeta(1/2+it)|\geqslant T^{1/8}$ for the first time since Hardy–Littlewood (1923). Our results imply the first improvement since work of Heath-Brown (1978) on upper bounds for the $k$-th moment of zeta, for every $4<k\leqslant 12$. We show in particular that
+$\int_{0}^{T}|\zeta(\tfrac{1}{2}+it)|^{6}\,dt\ll_{\varepsilon}T^{\frac{5}{4}-\frac{1}{60}+\varepsilon}.$
+The main ingredient is a new large value estimate for exponential sums with square-root phases, and certain perturbations. Those arise in the expansion of the short second moment of zeta.
+1. Introduction
+The Lindelöf hypothesis predicts that $|\zeta(1/2+it)|\ll_{\varepsilon}(1+|t|)^{\varepsilon}$ for all $\varepsilon>0$. It is a consequence of the Riemann hypothesis, and can act as a substitute for it in many applications. A measure of progress towards Lindelöf is provided by upper bounds for the moments
+$M_{k}(T):=\int_{0}^{T}|\zeta(\tfrac{1}{2}+it)|^{k}\,dt.$
+For instance, the bound $M_{k}(T)\ll_{k,\varepsilon}T^{1+\varepsilon}$ for all $k\geqslant 0$ is equivalent to the Lindelöf hypothesis. Such a bound is only known for $0\leqslant k\leqslant 4$, but partial progress towards it is useful in applications.
+The classical fourth and twelfth moment bounds11 1 In both bounds, $T^{\varepsilon}$ can be replaced with a power of $\log{T}$. We are concerned only with the exponents of $T$ in this work, so we simplify the bounds for convenience.
+(1)  $M_{4}(T)\ll_{\varepsilon}T^{1+\varepsilon}\qquad\text{and}\qquad M_{12}(T)\ll_{\varepsilon}T^{2+\varepsilon},$
+due respectively to Hardy–Littlewood [9] (refined by Ingham [12]) and Heath-Brown [10], imply by interpolation that $M_{k}(T)\ll_{\varepsilon}T^{1+(k-4)/8+\varepsilon}$ for $4\leqslant k\leqslant 12$. Those have been the best known bounds since the work of Heath-Brown [10], giving in particular $M_{6}(T)\ll_{\varepsilon}T^{5/4+\varepsilon}$.
+In this paper, we show the following improved estimate for the sixth moment of zeta.   Theorem 1.1 (Sixth moment bound).
+For every $T\geqslant 1$ and $\varepsilon>0$, we have
+$\int_{0}^{T}|\zeta(\tfrac{1}{2}+it)|^{6}\,dt\ll_{\varepsilon}T^{\frac{5}{4}-\frac{1}{60}+\varepsilon}.$
+We also improve the best known upper bound for the $k$-th moment of zeta, for every $4<k\leqslant 12$.   Theorem 1.2 (General moment bound).
+For each $4<k\leqslant 12$, there exists $\delta_{k}>0$ such that if $T\geqslant 1$ and $\varepsilon>0$, then
+$M_{k}(T)\ll_{\varepsilon}T^{1+\frac{k-4}{8}-\delta_{k}+\varepsilon}.$
+In Theorem 10.1, we show that $\delta_{12}=\frac{520}{445121}$ is admissible. Improved moment bounds can also be obtained for $12\leqslant k<12+\nu$ for a small $\nu>0$. We do not optimize either the savings $\delta_{k}$ or the range $\nu$ in this paper, aiming instead to simplify the presentation.
+Our results on moments derive from distributional estimates for $|\zeta(\tfrac{1}{2}+it)|$. Let $N(T,V)$ be the size of the largest $1$-spaced subset of $\{t\in[T,2T]:|\zeta(\tfrac{1}{2}+it)|\geqslant V\}$. The classical bounds (1) imply
+(2)  $N(T,V)\ll_{\varepsilon}T^{\varepsilon}\min(TV^{-4},T^{2}V^{-12}).$
+The Hardy–Littlewood bound $N(T,V)\ll_{\varepsilon}T^{1+\varepsilon}V^{-4}$ is the best known (up to factors of $T^{\varepsilon}$) for $V\leqslant T^{1/8}$, and the bounds in (2) intersect at $V=T^{1/8}$. Better results are available for $V>T^{1/8}$ using exponent pairs [24], so $V=T^{1/8}$ is the critical range for known bounds on the moments $M_{k}(T)$ when $4<k\leqslant 12$. Our main result gives an improvement in and around this critical range.   Theorem 1.3 (Large value estimate).
+Let $T\geqslant 1$. For any $V\in[T^{7/60},T^{5/38}]$ and $\varepsilon>0$, we have
+$N(T,V)\ll_{\varepsilon}T^{\frac{24}{17}+\varepsilon}V^{-\frac{128}{17}}.$
+In §9 we record further bounds for $N(T,V)$, which are superior to Theorem 1.3 for large $V$.
+1.1. On the sixth and twelfth moments
+The estimate $M_{12}(T)\ll_{\varepsilon}T^{2+\varepsilon}$ was proved by Heath-Brown via short second moments of zeta. The desire to improve on this bound has inspired many developments in analytic number theory, and led to several different proofs of the same result. For example, Iwaniec [15] deduced it from bounds for the fourth moment of zeta in short intervals, obtained via spectral theory of automorphic forms. Jutila [17] gave a different proof of Iwaniec’s result, bypassing the appeal to spectral theory. A textbook proof is given in [14, Chapter 8].
+Both Iwaniec’s and Jutila’s methods give the same bounds for a fixed $\mathrm{GL}_{2}$ $L$-function in place of $\zeta^{2}$. It is worth mentioning that significantly less is known for $\mathrm{GL}_{3}$ $L$-functions. The best known bound for the second moment in the $t$-aspect (which should be compared to $M_{6}(T)$) is $T^{4/3+\varepsilon}$, due to Dasgupta, Leung, and Young [4]. Interestingly, the bound $T^{5/4+\varepsilon}$ was recently obtained by Aggarwal, Leung, and Munshi [1] for a short second moment of length $T^{2/3}$.
+As noted earlier, the sixth moment bound of $O_{\varepsilon}(T^{5/4+\varepsilon})$ follows by interpolating the fourth and twelfth moment bounds. Expanding out with the approximate functional equation, this bound roughly amounts to showing an asymptotic with remainder $O_{\varepsilon}(X^{7/6+\varepsilon})$ for a smoothed version of
+(3)  $\sum_{\begin{subarray}{c}h\sim X^{1/3}\end{subarray}}\sum_{\begin{subarray}{c}n\sim X\end{subarray}}d_{3}(n)d_{3}(n+h).$
+One may interpret this $7/6$ as square-root cancellation in the $h$-sum, over the $n$-sums minus their expected main terms, and Theorem 1.1 should improve the exponent $7/6$.
+Finally, let us mention that sufficiently large improvements on the sixth moment bound imply improved zero density estimates for zeta; Iwaniec [16] noted that a bound $M_{6}(T)\ll T^{6/5-\delta}$ implies better zero density estimates at $\sigma=3/4$ than Huxley’s [11] classical bound. Such an improvement was recently obtained via different methods by Guth and Maynard [6].
+1.2. Large value bounds for special exponential sums
+The key ingredient behind our bounds is a new large value estimate for exponential sums with certain special phases. We refer to the survey [7] for the importance of large value problems in a broad range of subjects and discussion of their difficulty. In this paper we show the following.   Corollary 1.4.
+Let $N,W,V\geqslant 1$, $\eta\in\mathbb{R}$, and $a_{n}\in\mathbb{C}$ with $|a_{n}|\leqslant 1$. Denote $\Upsilon=1+|\eta|W$ and
+$D_{\eta}(w):=\sum_{\begin{subarray}{c}N<n\leqslant 2N\end{subarray}}a_{n}e(w\phi_{\eta}(n/N))\qquad\text{for}\qquad\phi_{\eta}(x):=\sqrt{x}+\eta x^{3/2}.$
+Suppose that $N\leqslant W\leqslant N^{\frac{4}{3}}$ and that $|\eta|\leqslant cW/N^{2}$ for some sufficiently small $c>0$. Then for $\varepsilon>0$ and any $1$-spaced set $\mathcal{W}\subset[0,W]$ such that $|D_{\eta}(w)|\geqslant V$ for all $w\in\mathcal{W}$, we have
+(4)  $|\mathcal{W}|\ll_{\varepsilon}N^{\varepsilon}\biggl(\frac{N^{2}}{V^{2}}+\frac{N^{2}W^{\frac{3}{4}}\Upsilon^{\frac{1}{8}}}{V^{3}}+\frac{N^{\frac{5}{2}}W^{\frac{3}{2}}\Upsilon^{\frac{1}{4}}}{V^{5}}\biggr).$
+For reference, in the more general situation where $\phi_{\eta}$ is replaced with a smooth $\phi$ satisfying $|\phi^{\prime}|\asymp|\phi^{\prime\prime}|\asymp 1$ in a fixed neighborhood of $[1,2]$, one can show using the large sieve [19, Corollary 2] that (4) may be replaced with
+(5)  $|\mathcal{W}|\ll\frac{N^{2}}{V^{2}}+\frac{NW}{V^{2}}.$
+Heath-Brown’s arguments in [10] (of the type used by Halász [8] and Montgomery [21] for Dirichlet polynomials) yield that
+(6)  $|\mathcal{W}|\ll\frac{N^{2}}{V^{2}}+\frac{N^{4}W}{V^{6}}.$
+For $N\gg W$, the term $N^{2}/V^{2}$ is optimal, and for $N\ll W$, the bounds (6) and (5) meet at $V\asymp N^{3/4}$, a regime often critical for large value estimates in analytic number theory. It was so in Guth–Maynard’s [6] recent work on large values of Dirichlet polynomials, and is for us too.
+For the sake of clarifying Corollary 1.4 in the special case $V\asymp N^{\frac{3}{4}}$ and $N^{1+\delta}\ll W\ll N^{\frac{5}{4}}$, we shall isolate its conclusion when $|\eta|\ll W/N^{2+\delta}$, for a small $\delta>0$. In this case, it gives the bound
+(7)  $|\mathcal{W}|\ll_{\varepsilon}N^{\varepsilon}\frac{W}{\sqrt{N}}\biggl(\frac{W}{N}\biggr)^{-\frac{1}{4}}(1+|\eta|W)^{\frac{1}{8}}\ll\frac{W}{\sqrt{N}}N^{-\frac{\delta}{8}+\varepsilon},$
+while the mean value bound (5) yields $|\mathcal{W}|\ll W/\sqrt{N}$. Thus our result is nontrivial in this case. Since the relevant regime for the zeta function is $|\eta|\asymp 1/N$, Corollary 1.4 suffices for our purposes.
+For applications to large values of zeta, the main advantage of considering exponential sums with our special phases is that it then suffices to beat their mean value estimate. This does not seem to be the case if one directly converts the problem to large values of Dirichlet polynomials (e.g. via the approximate functional equation), so available bounds fall short of what is needed.
+That we have an $\ell^{\infty}$ bound on $(a_{n})$ rather than an $\ell^{2}$ bound is essential, otherwise the estimate $|\mathcal{W}|\ll W/\sqrt{N}$ is sharp when $\eta=0$: we may take $\mathcal{W}=\{j\sqrt{N}:1\leqslant j\leqslant W/\sqrt{N}\}$ and $a_{n}=N^{1/4}\cdot\text{1}_{\square}(n)$, for instance. This counterexample was noted by Guth [7, §5.5] and comes from a simplification by Alex Cohen of a related counterexample due to Fu–Guth–Maldague [5].
+1.3. Notation
+Let $e(x):=e^{2\pi ix}$. Our Fourier transforms are $\widehat{f}(\xi):=\int_{\mathbb{R}}f(x)e(-\xi x)\,dx$ by convention. For $y\in\mathbb{R}$, denote $\|y\|=\min\{|y-n|:n\in\mathbb{Z}\}$. We write $f\ll g$ if there is a constant $C>0$ such that $|f|\leqslant C|g|$. If $C$ depends on a parameter $p$, we write $f\ll_{p}g$. The notation $f\asymp g$ means $f\ll g\ll f$, and $a\sim A$ denotes $A<a\leqslant 2A$. Finally, for a finite set $\mathcal{W}\subset\mathbb{R}$, we let
+$\displaystyle E_{2k}(\mathcal{W};D):=\#\biggl\{(w_{1},\dots,w_{2k})\in\mathcal{W}^{2k}:\biggl|\sum_{\begin{subarray}{c}i=1\end{subarray}}^{k}w_{i}-\sum_{\begin{subarray}{c}i=k+1\end{subarray}}^{2k}w_{i}\biggr|\leqslant D\biggr\}.$
+Acknowledgments
+The authors thank Maksym Radziwiłł for many interesting discussions on the topics of this paper, and for his advice and encouragement. We are also grateful to Valentin Blomer and Larry Guth for helpful comments on a previous version of the paper.
+Use of AI tools
+The reduction of the problem to beating the mean-value bound for exponential sums with perturbed square-root phases, and the observation that the high-energy case can be controlled as in Guth–Maynard [6], are due to the authors. Using the trace method (with third powers) as in [6], and dealing with stationary points via an extra pruning step, we initially obtained a result of the same strength as Corollary 1.4 in the case $\eta=0$. This result did not rely on AI tools, using them only in a subsidiary capacity (e.g. to quickly compute stationary points and optimize exponents), but was only nontrivial for $|\eta|=o(1/N)$, just barely insufficient for our desired application to large values of $|\zeta(1/2+it)|$. We then asked ChatGPT 6 Astra to extend the range of $\eta$ in our proof, and it autonomously produced a simpler argument which is nontrivial for $|\eta|=o(W/N^{2})$. A refinement of that argument is used in this paper.
+2. Sketch of the proof
+In this section we give a sketch of the argument in the critical case $V=T^{1/8}$. For readability, we shall be somewhat imprecise, for instance ignoring factors of $T^{\varepsilon}$ and constant factors in phases.
+By work of Heath-Brown [10], it suffices to rule out the following situation: there exist $T^{1/2}$ points $t\in[T,2T]$ which are $T^{1/4}$-spaced22 2 We can even upgrade this spacing to $T^{1/2}$ via [15], but ignore this in the sketch for simplicity. and such that $|\zeta(1/2+it)|\geqslant T^{1/8}$.
+For $N\asymp T/V^{4}\asymp T^{1/2}$ and $W_{0}\asymp\sqrt{TN}\asymp T^{3/4}$, Atkinson’s formula would then roughly imply the existence of a set $\mathcal{W}_{0}\subset[W_{0},2W_{0}]$ of $1$-spaced points such that $|\mathcal{W}_{0}|\asymp W_{0}/\sqrt{N}\asymp T^{1/2}$ and
+$\biggl|\sum_{\begin{subarray}{c}n\sim N\end{subarray}}d(n)e\biggl(w\sqrt{\frac{n}{N}}+\frac{T}{w}\biggl(\frac{n}{N}\biggr)^{3/2}\biggr)\biggr|\gg N^{3/4}\qquad\text{for all }w\in\mathcal{W}_{0}.$
+Recall that $\phi_{\eta}(x)=\sqrt{x}+\eta x^{3/2}$. We subdivide $\mathcal{W}_{0}$ into intervals of length $W=N^{1+\delta}$, for some sufficiently small $\delta>0$. It then suffices33 3 The subdivision into shorter intervals is needed to make $\eta$ independent of $w$, and to remove lower order terms. to show, for any coefficients $|a_{n}|\leqslant 1$ and $\eta\in\mathbb{R}$ with $|\eta|\asymp T/W_{0}^{2}\asymp 1/N$, that there exists no $1$-spaced subset $\mathcal{W}\subset[W,2W]$ with $|\mathcal{W}|\gg W/\sqrt{N}$ and
+(8)  $\biggl|\sum_{\begin{subarray}{c}n\sim N\end{subarray}}a_{n}e(w\phi_{\eta}(n/N))\biggr|\gg N^{3/4}\qquad\text{for all }w\in\mathcal{W}.$
+Thus we are precisely in the position of having to beat the mean value bound on $R:=|\mathcal{W}|$.
+Our proof begins similarly to that of the Halász–Montgomery bound for Dirichlet polynomials (like in Heath-Brown’s work on the twelfth moment), with an application of duality. Precisely, for some phases $\gamma_{w}$ with $|\gamma_{w}|=1$, we have by (8) and Cauchy–Schwarz that
+$R^{2}N^{3/2}\ll\biggl|\sum_{\begin{subarray}{c}\begin{subarray}{c}n\sim N\\
+w\in\mathcal{W}\end{subarray}\end{subarray}}\gamma_{w}a_{n}e(w\phi_{\eta}(n/N))\biggr|^{2}\ll N\sum_{\begin{subarray}{c}n\sim N\end{subarray}}\biggl|\sum_{\begin{subarray}{c}w\in\mathcal{W}\end{subarray}}\gamma_{w}e(w\phi_{\eta}(n/N))\biggr|^{2}.$
+Expanding out the square, separating out the diagonal (assuming for simplicity that the off-diagonal consists only of the generic case $|w-w^{\prime}|\asymp W$), and applying Poisson summation in $n$ followed by stationary phase, we have that the right-hand side above is
+$\ll N^{2}R+\frac{N^{2}}{\sqrt{W}}\sum_{\begin{subarray}{c}|m|\sim W/N\end{subarray}}\sum_{\begin{subarray}{c}\begin{subarray}{c}w,w^{\prime}\in\mathcal{W}\end{subarray}\end{subarray}}\gamma_{w}\overline{\gamma_{w^{\prime}}}e\biggl(\frac{(w-w^{\prime})^{2}}{4Nm}+\eta\frac{(w-w^{\prime})^{4}}{8N^{3}m^{3}}\biggr).$
+At this point we apply Hölder’s inequality, so that the above is
+$\ll N^{2}R+\frac{N^{2}}{\sqrt{W}}\sum_{\begin{subarray}{c}|m|\sim W/N\end{subarray}}R^{3/4}\biggl(\sum_{\begin{subarray}{c}w^{\prime}\in\mathcal{W}\end{subarray}}\biggl|\sum_{\begin{subarray}{c}w\in\mathcal{W}\end{subarray}}\gamma_{w}e\biggl(\frac{(w-w^{\prime})^{2}}{4Nm}+\eta\frac{(w-w^{\prime})^{4}}{8N^{3}m^{3}}\biggr)\biggr|^{4}\biggr)^{1/4}.$
+We may bound (with a $T^{\varepsilon}$ loss) the sum over $w^{\prime}\in\mathcal{W}$ by an integral over $w^{\prime}\sim W$. Denoting $w^{\prime}=Wx$ and $\Delta_{j}:=w_{1}^{j}+w_{2}^{j}-w_{3}^{j}-w_{4}^{j}$, this gives
+$\displaystyle\sum_{\begin{subarray}{c}w^{\prime}\in\mathcal{W}\end{subarray}}\biggl|\sum_{\begin{subarray}{c}w\in\mathcal{W}\end{subarray}}\gamma_{w}e\biggl(\frac{(w-w^{\prime})^{2}}{4Nm}+\eta\frac{(w-w^{\prime})^{4}}{8N^{3}m^{3}}\biggr)\biggr|^{4}\ll\ W\int_{x\sim 1}\biggl|\sum_{\begin{subarray}{c}w\in\mathcal{W}\end{subarray}}\gamma_{w}e\biggl(\frac{(w-Wx)^{2}}{4Nm}+\eta\frac{(w-Wx)^{4}}{8N^{3}m^{3}}\biggr)\biggr|^{4}\,dx$
+(9)   $\displaystyle\ll W\sum_{\begin{subarray}{c}w_{1},w_{2},w_{3},w_{4}\in\mathcal{W}\end{subarray}}\ \biggl|\int_{x\sim 1}e\biggl(-\frac{W\Delta_{1}}{2Nm}x+\eta W\biggl[-\frac{\Delta_{1}W^{2}}{2N^{3}m^{3}}x^{3}+\frac{3\Delta_{2}W}{4N^{3}m^{3}}x^{2}-\frac{\Delta_{3}}{2N^{3}m^{3}}x\biggr]\biggr)\,dx\biggr|.$
+If $|\Delta_{1}|$ is greater than a sufficiently large multiple of $|\eta|W$, then the first term in the phase dominates, hence the contribution of such $(w_{1},\dots,w_{4})$ is negligible. This makes critical use of the shape of our initial phases $\phi_{\eta}(x)$. If $|\Delta_{1}|\ll|\eta|W$, the integral is $\ll(1+|\Delta_{1}|)^{-1/2}$ (modulo some minor singular cases) by stationary phase. Thus (9) is $\ll WE_{4}(\mathcal{W};1)(1+|\eta|W)^{1/2}$, so
+$R^{2}N^{3/2}\ll N^{2}R+\frac{N^{2}}{\sqrt{W}}\frac{W}{N}R^{3/4}W^{1/4}E_{4}(\mathcal{W};1)^{1/4}(1+|\eta|W)^{1/8}.$
+With an argument similar to that of Guth and Maynard [6, §11], we can show that $E_{4}(\mathcal{W};1)\ll NR$. This is the only place in the argument where we make (crucial) use of the $\ell^{\infty}$ bound $|a_{n}|\leqslant 1$, instead of a weaker $\ell^{2}$ bound. We conclude that
+$R\ll N^{1/2}+\frac{W}{\sqrt{N}}\biggl(\frac{W}{N}\biggr)^{-\frac{1}{8}}\ll\frac{W}{\sqrt{N}}\biggl(\frac{W}{N}\biggr)^{-\frac{1}{8}},$
+which gives the desired improvement over the mean value bound $R\ll W/\sqrt{N}$.
+3. Preliminary lemmas  Lemma 3.1 (Stationary phase).
+For any bounded interval $I\subset\mathbb{R}$ and $\psi\in C_{c}^{\infty}(\mathbb{R})$ with support contained in $I$, we have that
+$\int_{\mathbb{R}}\psi(x)e(\alpha x+\beta x^{2})\,dx\ll_{I}(\|\psi\|_{\infty}+\|\psi^{\prime}\|_{1})(1+|\alpha|+|\beta|)^{-1/2}$
+uniformly in $\alpha,\beta\in\mathbb{R}$.    Proof.
+This follows immediately from stationary phase, for example as a special case of [23, Chapter VIII, Proposition 2]. ∎    Lemma 3.2 (Gallagher’s lemma).
+For any $f\in C^{1}(\mathbb{R})$, $x\in\mathbb{R}$, and integer $k\geqslant 1$, we have
+$|f(x)|^{2k}\ll_{k}\int_{x-1/3}^{x+1/3}\big(|f(y)|^{2k}+|f(y)|^{2k-1}|f^{\prime}(y)|\big)\,dy.$
+In particular, if $\mathcal{X}$ is a $1$-spaced subset of an interval $[a,b]\subset\mathbb{R}$, then
+$\sum_{\begin{subarray}{c}x\in\mathcal{X}\end{subarray}}|f(x)|^{2k}\ll_{k}\int_{a-1/3}^{b+1/3}\big(|f(y)|^{2k}+|f^{\prime}(y)|^{2k}\big)\,dy.$      Proof.
+This follows from the Sobolev–Gallagher lemma [20, Lemmas 19.1 and 19.2]. ∎
+4. Energy bounds
+Let $N,V,W\geqslant 1$ and $\eta\in\mathbb{R}$ be bounded. Let $\mathcal{W}\subset[W,2W]$ be a $1$-spaced set such that $|D_{\eta}(w)|\geqslant V$ for every $w\in\mathcal{W}$. Denote $\xi_{n}:=\phi_{\eta}(n/N)$ and
+$F(\alpha):=\sum_{\begin{subarray}{c}w\in\mathcal{W}\end{subarray}}e(w\alpha).$
+In the next three sections, $f\prec g$ denotes that $|f|\ll_{\varepsilon}(NVW)^{\varepsilon}|g|$ for any $\varepsilon>0$. Subscripts will indicate parameters on which the implied constants may depend, as usual.
+The main result of this section is the following bound.   Proposition 4.1 (General energy bound).
+Suppose $W\leqslant N^{4/3}$ and $\eta\in\mathbb{R}$ is sufficiently small. For every integer $k\geqslant 2$ and real $1\leqslant D\leqslant W$, we have
+$E_{2k}(\mathcal{W};D)\prec_{k}\Big(\frac{N}{V}\Big)^{4k-4}E_{2}(\mathcal{W};D)+\frac{ND}{V^{2}}|\mathcal{W}|^{2k-1}.$
+We shall require a few preparatory lemmas before we are ready to prove Proposition 4.1.   Lemma 4.2 (Spacing estimate).
+For $\eta\in\mathbb{R}$ sufficiently small, $0<\delta<1$, and $\lambda\in\mathbb{R}$, we have
+$\#\big\{m,n\sim N:m\neq n,\,\big|\phi_{\eta}(m/N)-\phi_{\eta}(n/N)-\lambda\big|\leqslant\delta\big\}\ll\delta N^{2}+N^{2/3}.$      Proof.
+For $x\asymp 1$, we record that $\phi^{\prime}_{\eta}(x)\asymp\phi_{\eta}^{\prime\prime}(x)\asymp 1$ since $\eta$ is sufficiently small. A direct computation also gives $(\phi_{\eta}^{\prime\prime}/(\phi_{\eta}^{\prime})^{2})^{\prime}(x)\asymp 1$.
+Denote $\mathcal{S}=\{(m,n)\sim N:m\neq n,\,|\phi_{\eta}(n/N)-\phi_{\eta}(m/N)-\lambda|\leqslant\delta\}$ and $\mathcal{S}_{m}=\{(m,n)\in\mathcal{S}\}$. We have that $|\mathcal{S}_{m}|\ll 1+\delta N$, so $|\mathcal{S}|\ll N+\delta N^{2}$, which is sufficient for $\delta\gg 1/N$.
+Suppose that $\delta\leqslant c/N$ for the remainder of this proof, where $c>0$ is sufficiently small. By symmetry, we may assume that $\lambda\geqslant 0$. We may also suppose that $1/N\ll\lambda\ll 1$, for otherwise we are forced into the case $n=m$. It remains to bound the number of $m$ for which $\mathcal{S}_{m}$ is nonempty, since the number of $n$ corresponding to each $m$ is $\ll 1+\delta N\ll 1$.
+Let $g_{\lambda}(x)=\phi_{\eta}^{-1}(\phi_{\eta}(x)+\lambda)$. It can be checked by implicit differentiation and the mean value theorem that for $x\sim 1$ we have
+$g_{\lambda}(x)-x\asymp g_{\lambda}^{\prime}(x)-1\asymp g_{\lambda}^{\prime\prime}(x)\asymp\lambda.$
+That $|\phi_{\eta}(n/N)-\phi_{\eta}(m/N)-\lambda|\leqslant\delta$ implies $n=Ng_{\lambda}(m/N)+O(\delta N)$ by monotonicity, so
+$|\mathcal{S}|\ll\sum_{\begin{subarray}{c}m\sim N\end{subarray}}\text{1}_{\|Ng_{\lambda}(m/N)\|\ll\delta N}=\sum_{\begin{subarray}{c}m\sim N\end{subarray}}\text{1}_{\|N(g_{\lambda}(m/N)-m/N)\|\ll\delta N}.$
+Note that $N(g_{\lambda}(m/N)-m/N)\asymp N\lambda$ and the corresponding values are spaced by $\gg\lambda$ for $m\sim N$. For $\lambda\leqslant N^{-1/3}$, the desired result follows since
+$|\mathcal{S}|\ll(1+N\lambda)\biggl(1+\frac{\delta N}{\lambda}\biggr)\ll\delta N^{2}+\lambda N\ll\delta N^{2}+N^{2/3}.$
+Suppose that $\lambda>N^{-1/3}$ from now on. By [22, Proposition 3.3] (with $\delta$ in the reference taken to be $\delta_{1}=\delta N+(\lambda/N)^{1/3}$ by positivity) we get
+$\sum_{\begin{subarray}{c}m\sim N\end{subarray}}\text{1}_{\|N(g_{\lambda}(m/N)-m/N)\|\ll\delta N}\ll\delta N^{2}+(\lambda/N)^{1/3}N+\sqrt{\frac{N\lambda}{\delta_{1}}}+\sqrt{\frac{N\delta_{1}}{\lambda}}.$
+It remains to check that the bound is acceptable. Note from $\lambda\ll 1$ that
+$\sqrt{\frac{N\lambda}{\delta_{1}}}\ll\sqrt{\frac{N\lambda}{(\lambda/N)^{1/3}}}\ll N^{2/3}$
+and from $\delta\ll 1/N$ and $\lambda>N^{-1/3}$ that
+$\sqrt{\frac{N\delta_{1}}{\lambda}}\ll\sqrt{\frac{\delta N^{2}}{\lambda}}+\sqrt{\frac{N^{2/3}}{\lambda^{2/3}}}\ll\sqrt{N/\lambda}+(N/\lambda)^{1/3}\ll N^{2/3},$
+from which the desired result follows. ∎    Lemma 4.3 (Smoothing).
+Let $A\geqslant 1$ and $\mathcal{S}\subset[-A,A]$ be a finite set. For $\alpha\in\mathbb{R}$, denote
+$C(\alpha):=\sum_{\begin{subarray}{c}s\in\mathcal{S}\end{subarray}}c_{s}e(s\alpha),$
+where $c_{s}\in\mathbb{C}$. Then for any $p,\ell\geqslant 1$ we have
+$|C(\alpha)|^{p}\ll_{p,\ell}A\int_{\mathbb{R}}|C(\xi)|^{p}\cdot\big(1+A|\xi-\alpha|\big)^{-\ell}\,d\xi.$      Proof.
+Let $\psi$ be a Schwartz function with $\psi(x)=1$ for $x\in[-1,1]$. For $f(s)=\psi(s/A)e(s\alpha)$, note that $\widehat{f}(\xi)=A\widehat{\psi}(A(\xi-\alpha))$. Hence for any $\ell\geqslant 1$, the decay of $\widehat{\psi}$ gives
+(10)  $|C(\alpha)|=\Big|\sum_{\begin{subarray}{c}s\in\mathcal{S}\end{subarray}}c_{s}\psi\Big(\frac{s}{A}\Big)e(s\alpha)\Big|=\Big|\sum_{\begin{subarray}{c}s\in\mathcal{S}\end{subarray}}c_{s}\int_{-\infty}^{\infty}A\widehat{\psi}(A(\xi-\alpha))e(\xi s)\,d\xi\Big|\ll_{\ell}A\int_{-\infty}^{\infty}\frac{|C(\xi)|}{\big(1+A|\xi-\alpha|\big)^{\ell}}\,d\xi.$
+This settles the case $p=1$, and the general case follows from Hölder’s inequality. ∎    Lemma 4.4 (Fourier bound).
+For any integer $k\geqslant 1$ and real $1\leqslant d\leqslant W$, we have
+$V^{2}E_{2k}(\mathcal{W};d)\prec_{k}d\sum_{\begin{subarray}{c}m,n\sim N\\
+|\xi_{m}-\xi_{n}|\prec\frac{1}{d}\end{subarray}}|F(\xi_{m}-\xi_{n})|^{2k-1}.$      Proof.
+Note that
+(11)  $V^{2}E_{2k}(\mathcal{W};d)\leqslant\sum_{\begin{subarray}{c}w_{1},\ldots,w_{2k}\in\mathcal{W}\end{subarray}}|D_{\eta}(w_{2k})|^{2}\cdot\text{1}\Big(\Big|\sum_{\begin{subarray}{c}i=1\end{subarray}}^{k}w_{i}-\sum_{\begin{subarray}{c}i=k+1\end{subarray}}^{2k}w_{i}\Big|\leqslant d\Big).$
+By Lemma 4.3 applied to $D_{\eta}(\alpha)=\sum_{\begin{subarray}{c}n\sim N\end{subarray}}a_{n}e(\alpha\xi_{n})$,
+$\displaystyle|D_{\eta}(\alpha)|^{2}\ll_{\ell}\int_{\mathbb{R}}|D_{\eta}(\xi)|^{2}\cdot(1+|\xi-\alpha|)^{-\ell}\,d\xi\prec_{\ell}\int_{|\xi-\alpha|\prec 1}|D_{\eta}(\xi)|^{2}\,d\xi+W^{-\ell}.$
+Thus for any $\tau\in\mathbb{R}$, since $\mathcal{W}$ is $1$-spaced, we have
+(12)  $\sum_{\begin{subarray}{c}w\in\mathcal{W}\\
+|\tau-w|\leqslant d\end{subarray}}|D_{\eta}(w)|^{2}\prec_{\ell}\sum_{\begin{subarray}{c}w\in\mathcal{W}\\
+|w-\tau|\leqslant d\end{subarray}}\int_{|\xi-w|\prec 1}|D_{\eta}(\xi)|^{2}\,d\xi+W^{-\ell}\prec\int_{|\xi-\tau|\prec d}|D_{\eta}(\xi)|^{2}\,d\xi+W^{-\ell}.$
+Taking $\tau=w_{1}+\cdots+w_{k}-w_{k+1}-\cdots-w_{2k-1}$, by (11) we obtain
+$\displaystyle V^{2}E_{2k}(\mathcal{W};d)$ $\displaystyle\prec_{\ell}\sum_{\begin{subarray}{c}w_{1},\ldots,w_{2k-1}\in\mathcal{W}\end{subarray}}\int_{|s|\prec d}|D_{\eta}(\tau-s)|^{2}\,ds+W^{2k-\ell}.$
+We may ignore the error term $W^{2k-\ell}$ by taking $\ell$ sufficiently large in terms of $k$ and comparing with the diagonal in the left-hand side. The condition $|s|\prec d$ can be replaced by a non-negative bump function $g(s/d)$ by positivity, with $\widehat{g}(x)\prec_{j}(1+|x|)^{-j}$. Opening the square yields that
+$\displaystyle V^{2}E_{2k}(\mathcal{W};d)$ $\displaystyle\prec_{k}\sum_{\begin{subarray}{c}m,n\sim N\end{subarray}}a_{m}\overline{a_{n}}\int_{\mathbb{R}}F(\xi_{m}-\xi_{n})|F(\xi_{m}-\xi_{n})|^{2(k-1)}g\Big(\frac{s}{d}\Big)e(-s(\xi_{m}-\xi_{n}))\,ds$
+$\displaystyle\prec_{k}d\sum_{\begin{subarray}{c}m,n\sim N\end{subarray}}|F(\xi_{m}-\xi_{n})|^{2k-1}\big|\widehat{g}\big(d(\xi_{m}-\xi_{n})\big)\big|.$
+Here we made crucial use of the assumption $|a_{n}|\leqslant 1$. Then the decay of $\widehat{g}$ and a trivial bound for $F$ lead to
+$V^{2}E_{2k}(\mathcal{W};d)\prec_{k}d\sum_{\begin{subarray}{c}m,n\sim N\\
+|\xi_{m}-\xi_{n}|\prec\frac{1}{d}\end{subarray}}|F(\xi_{m}-\xi_{n})|^{2k-1}+dW^{-100k}.$
+The term $dW^{-100k}$ is smaller than the left-hand side, so the result follows. ∎    Proof of Proposition 4.1.
+Separating the diagonal terms $m=n$ in Lemma 4.4 gives
+(13)  $V^{2}E_{2k}(\mathcal{W};D)\prec_{k}ND|\mathcal{W}|^{2k-1}+D\sum_{\begin{subarray}{c}m,n\sim N\\
+m\neq n\\
+|\xi_{m}-\xi_{n}|\prec\frac{1}{D}\end{subarray}}|F(\xi_{m}-\xi_{n})|^{2k-1}.$
+By Lemma 4.2, since $W\leqslant N^{4/3}$ we have
+$N_{W}(\lambda):=\#\big\{m,n\sim N:m\neq n,\ |\xi_{m}-\xi_{n}-\lambda|\prec 1/W\big\}\prec\frac{N^{2}}{W}+N^{2/3}\prec\frac{N^{2}}{W}.$
+From $D\leqslant W$, the conditions $|\xi_{m}-\xi_{n}|\prec 1/D$ and $|\xi_{m}-\xi_{n}-\lambda|\prec 1/W$ imply $|\lambda|\prec 1/D$. Applying Lemma 4.3 to $|F|^{2k-1}$ and truncating the integrals using $|F|\leqslant|\mathcal{W}|\ll W$, we get
+$\displaystyle D\sum_{\begin{subarray}{c}m,n\sim N\\
+m\neq n\\
+|\xi_{m}-\xi_{n}|\prec\frac{1}{D}\end{subarray}}|F(\xi_{m}-\xi_{n})|^{2k-1}$ $\displaystyle\prec_{k}DW\int_{|\lambda|\prec\frac{1}{D}}|F(\lambda)|^{2k-1}N_{W}(\lambda)\,d\lambda+W^{-100}$
+(14)   $\displaystyle\prec_{k}DN^{2}\int_{|\lambda|\prec\frac{1}{D}}|F(\lambda)|^{2k-1}\,d\lambda+W^{-100}.$
+The error term $W^{-100}$ can be absorbed into the diagonal contribution, so we may ignore it.
+Now observe for any integer $j\geqslant 1$ that
+(15)  $D\int_{|\lambda|\prec\frac{1}{D}}|F(\lambda)|^{2j}\,d\lambda\prec E_{2j}(\mathcal{W};D).$
+Indeed, the condition $|\lambda|\prec\frac{1}{D}$ can be replaced by a non-negative bump function $g(D\lambda/L)$ by positivity, with $1\leqslant L\prec 1$ and $\widehat{g}$ bounded and supported in $[-1,1]$. Hence
+(16)  $D\int_{|\lambda|\prec\frac{1}{D}}|F(\lambda)|^{2j}\,d\lambda\leqslant D\int_{\mathbb{R}}g\Big(\frac{D\lambda}{L}\Big)|F(\lambda)|^{2j}\,d\lambda=\ L\sum_{\begin{subarray}{c}w_{1},\ldots,w_{2j}\in\mathcal{W}\end{subarray}}\widehat{g}\Big(\frac{L}{D}\Big(\sum_{\begin{subarray}{c}i=1\end{subarray}}^{j}w_{i}-\sum_{\begin{subarray}{c}i=j+1\end{subarray}}^{2j}w_{i}\Big)\Big),$
+which is $O(LE_{2j}(\mathcal{W};D/L))$. This yields (15) by positivity, as $L\geqslant 1$.
+Now observe from Hölder’s inequality followed by (15) that
+$\displaystyle D\int_{|\lambda|\prec\frac{1}{D}}|F(\lambda)|^{2k-1}\,d\lambda$ $\displaystyle\leqslant\Big(D\int_{|\lambda|\prec\frac{1}{D}}|F(\lambda)|^{2}\,d\lambda\Big)^{\frac{1}{2k-2}}\Big(D\int_{|\lambda|\prec\frac{1}{D}}|F(\lambda)|^{2k}\,d\lambda\Big)^{\frac{2k-3}{2k-2}}$
+$\displaystyle\prec E_{2}(\mathcal{W};D)^{\frac{1}{2k-2}}\cdot E_{2k}(\mathcal{W};D)^{\frac{2k-3}{2k-2}}.$
+Inserting this into (14) and (13), we obtain
+$\displaystyle V^{2}E_{2k}(\mathcal{W};D)\prec_{k}ND|\mathcal{W}|^{2k-1}+N^{2}E_{2}(\mathcal{W};D)^{\frac{1}{2k-2}}\cdot E_{2k}(\mathcal{W};D)^{\frac{2k-3}{2k-2}}.$
+If the term $ND|\mathcal{W}|^{2k-1}$ dominates, then we are done. Otherwise, we obtain
+$E_{2k}(\mathcal{W};D)\prec_{k}\Big(\frac{N^{2}}{V^{2}}\Big)^{2k-2}E_{2}(\mathcal{W};D),$
+as desired. ∎
+5. General large value bound
+Corollary 1.4 will follow from the more flexible large value bound below.   Theorem 5.1 (General large value bound).
+For every integer $k\geqslant 2$, there exists $c_{k}>0$ such that the following holds. Let $N,V,W\geqslant 1$ satisfy
+$N\leqslant W\leqslant N^{4/3}\quad\text{and}\quad|\eta|\leqslant c_{k}W/N^{2}.$
+Let $a_{n}\in\mathbb{C}$ with $|a_{n}|\leqslant 1$, and denote as before $\Upsilon=1+|\eta|W$ and
+$D_{\eta}(w):=\sum_{\begin{subarray}{c}N<n\leqslant 2N\end{subarray}}a_{n}e(w\phi_{\eta}(n/N))\qquad\text{for}\qquad\phi_{\eta}(x):=\sqrt{x}+\eta x^{3/2}.$
+Then for any $1$-spaced subset $\mathcal{W}$ of an interval of length $W$ such that $|D_{\eta}(w)|\geqslant V$ for all $w\in\mathcal{W}$, we have
+$\displaystyle|\mathcal{W}|\prec_{k}\frac{N^{2}}{V^{2}}+\frac{N^{\frac{6k-4}{2k+1}}W^{\frac{k+1}{2k+1}}}{V^{\frac{8k-4}{2k+1}}}\left(\sup_{\begin{subarray}{c}1\leqslant D\ll_{k}\Upsilon\end{subarray}}\frac{E_{2}(\mathcal{W};D)}{\sqrt{D}}\right)^{\frac{1}{2k+1}}+\frac{N^{k+\frac{1}{2}}W^{\frac{k+1}{2}}\Upsilon^{\frac{1}{4}}}{V^{2k+1}}.$      Proof of Corollary 1.4 assuming Theorem 5.1.
+Applying Theorem 5.1 with $k=2$ together with the bound $E_{2}(\mathcal{W};D)\leqslant(2D+1)|\mathcal{W}|$, which follows from the $1$-spacing of $\mathcal{W}$, we obtain
+$|\mathcal{W}|\prec\frac{N^{2}}{V^{2}}+\frac{N^{\frac{8}{5}}W^{\frac{3}{5}}}{V^{\frac{12}{5}}}|\mathcal{W}|^{\frac{1}{5}}\Upsilon^{\frac{1}{10}}+\frac{N^{\frac{5}{2}}W^{\frac{3}{2}}}{V^{5}}\Upsilon^{\frac{1}{4}}.$
+Rearranging, this gives the desired bound
+$|\mathcal{W}|\prec\frac{N^{2}}{V^{2}}+\frac{N^{2}W^{\frac{3}{4}}\Upsilon^{\frac{1}{8}}}{V^{3}}+\frac{N^{\frac{5}{2}}W^{\frac{3}{2}}\Upsilon^{\frac{1}{4}}}{V^{5}}.$
+∎
+6. Proof of Theorem 5.1
+We may, by translation, reduce to the case of $\mathcal{W}\subset[W,2W]$, which we suppose from now on.
+The proof starts with an application of duality. Let $\gamma_{w}=|D_{\eta}(w)|/D_{\eta}(w)$. Then, by Cauchy–Schwarz, we have that
+(17)  $R^{2}V^{2}\leqslant\biggl|\sum_{\begin{subarray}{c}n\sim N\\
+w\in\mathcal{W}\end{subarray}}a_{n}\gamma_{w}e(w\phi_{\eta}(n/N))\biggr|^{2}\ll N\sum_{\begin{subarray}{c}n\sim N\end{subarray}}\biggl|\sum_{\begin{subarray}{c}w\in\mathcal{W}\end{subarray}}\gamma_{w}e(w\phi_{\eta}(n/N))\biggr|^{2}.$
+Fix some smooth $\text{1}_{[1,2]}\leqslant\varphi\leqslant\text{1}_{[3/4,9/4]}$. Then, by positivity and an application of Poisson summation, the right-hand side of the above is at most
+(18)  $N\sum_{\begin{subarray}{c}n\end{subarray}}\varphi\biggl(\frac{n}{N}\biggr)\biggl|\sum_{\begin{subarray}{c}w\in\mathcal{W}\end{subarray}}\gamma_{w}e(w\phi_{\eta}(n/N))\biggr|^{2}\,\,=N^{2}\sum_{\begin{subarray}{c}w,w^{\prime}\in\mathcal{W}\end{subarray}}\gamma_{w}\overline{\gamma_{w^{\prime}}}\sum_{\begin{subarray}{c}m\end{subarray}}\int_{\mathbb{R}}e((w-w^{\prime})\phi_{\eta}(\xi)-Nm\xi)\varphi(\xi)\,d\xi.$
+By repeated integration by parts and $1$-spacing of $\mathcal{W}$, the contribution of $m=0$ is
+(19)  $\ll N^{2}\sum_{\begin{subarray}{c}w,w^{\prime}\in\mathcal{W}\end{subarray}}(1+|w-w^{\prime}|)^{-10}\ll N^{2}R.$
+We now prepare for our application of stationary phase. A stationary point $\xi_{0}$ satisfies
+$(w-w^{\prime})\Big(\frac{1}{2\sqrt{\xi_{0}}}+\frac{3\eta\sqrt{\xi_{0}}}{2}\Big)=Nm.$
+Note that $\xi_{0}$ is in the support of $\varphi$ (so that $\xi_{0}\in\big[\frac{3}{4},\frac{9}{4}\big]$) only if (say) $\frac{w-w^{\prime}}{Nm}\in\big[\frac{3}{2},\frac{7}{2}\big]$. Such a $\xi_{0}$ is unique and satisfies
+(20)  $\xi_{0}=\Big(\frac{w-w^{\prime}}{Nm}\Big)^{2}\biggl(1+\sqrt{1-3\eta\Big(\frac{w-w^{\prime}}{Nm}\Big)^{2}}\biggr)^{-2}.$
+For $\frac{w-w^{\prime}}{Nm}\in\big[\frac{3}{2},\frac{7}{2}\big]$, note that $N|m|\leqslant\frac{2W}{3}$ and Taylor expansion at $\eta=0$ yields that
+(21)  $(w-w^{\prime})\phi_{\eta}(\xi_{0})-Nm\xi_{0}=\frac{(w-w^{\prime})^{2}}{4Nm}+\eta\frac{(w-w^{\prime})^{4}}{8N^{3}m^{3}}+\eta^{2}Nm\Psi_{\eta}\biggl(\frac{w-w^{\prime}}{Nm}\biggr)$
+for some $\Psi_{\eta}\in C_{c}^{\infty}([1,4])$ with $|\Psi_{\eta}^{(j)}(x)|\ll_{j}1$. Applying stationary phase in the form of [18, §3, Main Theorem], and incorporating $e\big(\eta^{2}Nm\Psi_{\eta}(\frac{w-w^{\prime}}{Nm})\big)$ into the weight function, we have that (18) equals
+(22)  $N^{2}\sum_{\begin{subarray}{c}w,w^{\prime}\in\mathcal{W}\end{subarray}}\gamma_{w}\overline{\gamma_{w^{\prime}}}\sum_{\begin{subarray}{c}m\neq 0\end{subarray}}\frac{1}{\sqrt{N|m|}}\Phi_{\eta}\biggl(\frac{w-w^{\prime}}{Nm},Nm\biggr)e\biggl(\frac{(w-w^{\prime})^{2}}{4Nm}+\eta\frac{(w-w^{\prime})^{4}}{8N^{3}m^{3}}\biggr)+O(N^{2}R)$
+for some smooth $\Phi_{\eta}$ supported in $[1,4]\times[-W,W]$ satisfying $|y^{k}\partial_{1}^{j}\partial_{2}^{k}\Phi_{\eta}(x,y)|\ll_{j,k}1$ for $\eta^{2}|y|\ll 1$. This last bound applies in the whole support of $\Phi_{\eta}$, since $\eta^{2}W\leqslant c_{k}^{2}W^{3}/N^{4}\leqslant c_{k}^{2}$.
+We shall now bound the contribution of $|m|\sim M$ for any scale $M\ll W/N$. Note that this forces $|w-w^{\prime}|\asymp MN$. Partitioning $\mathcal{W}$ into intervals $(\mathcal{W}_{j})_{j\ll W/(MN)}$ of length $\sim CMN$ for $C>0$ sufficiently large, we get
+(23)   $\displaystyle\biggl|N^{2}\sum_{\begin{subarray}{c}w,w^{\prime}\in\mathcal{W}\end{subarray}}\gamma_{w}\overline{\gamma_{w^{\prime}}}\sum_{\begin{subarray}{c}|m|\sim M\end{subarray}}\frac{1}{\sqrt{N|m|}}\Phi_{\eta}\biggl(\frac{w-w^{\prime}}{Nm},Nm\biggr)e\biggl(\frac{(w-w^{\prime})^{2}}{4Nm}+\eta\frac{(w-w^{\prime})^{4}}{8N^{3}m^{3}}\biggr)\biggr|$
+(24)  $\displaystyle\ll\ $ $\displaystyle\frac{N^{3/2}}{M^{1/2}}\sum_{\begin{subarray}{c}|m|\sim M\end{subarray}}\sum_{\begin{subarray}{c}j\ll\frac{W}{MN}\\
+-1\leqslant h\leqslant 1\end{subarray}}\biggl|\sum_{\begin{subarray}{c}w\in\mathcal{W}_{j}\\
+w^{\prime}\in\mathcal{W}_{j+h}\end{subarray}}\gamma_{w}\overline{\gamma_{w^{\prime}}}\Phi_{\eta}\biggl(\frac{w-w^{\prime}}{Nm},Nm\biggr)e\biggl(\frac{(w-w^{\prime})^{2}}{4Nm}+\eta\frac{(w-w^{\prime})^{4}}{8N^{3}m^{3}}\biggr)\biggr|.$
+By Hölder’s inequality, this is
+(25)  $\displaystyle\ll\frac{N^{3/2}}{M^{1/2}}\sum_{\begin{subarray}{c}j\ll\frac{W}{MN}\\
+-1\leqslant h\leqslant 1\end{subarray}}$ $\displaystyle(M|\mathcal{W}_{j}|)^{1-\frac{1}{2k}}$
+(26)  $\displaystyle\times$ $\displaystyle\ \biggl(\sum_{\begin{subarray}{c}|m|\sim M\end{subarray}}\sum_{\begin{subarray}{c}w\in\mathcal{W}_{j}\end{subarray}}\biggl|\sum_{\begin{subarray}{c}w^{\prime}\in\mathcal{W}_{j+h}\end{subarray}}\overline{\gamma_{w^{\prime}}}\Phi_{\eta}\biggl(\frac{w-w^{\prime}}{Nm},Nm\biggr)e\biggl(\frac{(w-w^{\prime})^{2}}{4Nm}+\eta\frac{(w-w^{\prime})^{4}}{8N^{3}m^{3}}\biggr)\biggr|^{2k}\biggr)^{\frac{1}{2k}}.$
+Denoting $u_{j}:=\min(\mathcal{W}_{j})-1/3\asymp W$, by Lemma 3.2 we have
+(27)   $\displaystyle\sum_{\begin{subarray}{c}w\in\mathcal{W}_{j}\end{subarray}}\biggl|\sum_{\begin{subarray}{c}w^{\prime}\in\mathcal{W}_{j+h}\end{subarray}}\overline{\gamma_{w^{\prime}}}\Phi_{\eta}\biggl(\frac{w-w^{\prime}}{Nm},Nm\biggr)e\biggl(\frac{(w-w^{\prime})^{2}}{4Nm}+\eta\frac{(w-w^{\prime})^{4}}{8N^{3}m^{3}}\biggr)\biggr|^{2k}$
+(28)  $\displaystyle\ll_{k}$ $\displaystyle\ MN\int_{\mathbb{R}}\chi(x)\biggl|\sum_{\begin{subarray}{c}w^{\prime}\in\mathcal{W}_{j+h}-u_{j}\end{subarray}}\overline{\gamma_{w^{\prime}+u_{j}}}\Phi\biggl(\frac{Nmx-w^{\prime}}{Nm},Nm\biggr)e\biggl(\frac{(Nmx-w^{\prime})^{2}}{4Nm}+\eta\frac{(Nmx-w^{\prime})^{4}}{8N^{3}m^{3}}\biggr)\biggr|^{2k}\,dx$
+for some fixed non-negative $\chi\in C_{c}^{\infty}(\mathbb{R})$ and some ${\Phi\in\{\Phi_{\eta},\Phi_{\eta}^{*}\}}$, where
+$\Phi^{*}_{\eta}(x,y):=y^{-1}\partial_{1}\Phi_{\eta}(x,y)+\pi i(x+\eta x^{3})\Phi_{\eta}(x,y).$
+Either way, $|y^{k}\partial_{1}^{j}\partial_{2}^{k}\Phi(x,y)|\ll_{j,k}1$. Expanding the $2k$-th power, we get that (25) is
+(29)  $\ll_{k}N^{\frac{3}{2}+\frac{1}{2k}}M^{\frac{1}{2}}\sum_{\begin{subarray}{c}j\ll\frac{W}{MN}\\
+-1\leqslant h\leqslant 1\end{subarray}}|\mathcal{W}_{j}|^{1-\frac{1}{2k}}\biggl(\sum_{\begin{subarray}{c}|m|\sim M\end{subarray}}\sum_{\begin{subarray}{c}\mathbf{w}\in(\mathcal{W}_{j+h}-u_{j})^{2k}\end{subarray}}|I_{m}(\mathbf{w})|\biggr)^{\frac{1}{2k}},$
+where denoting $\mathbf{w}=(w_{1},\dots,w_{2k})$ and $\Delta_{\ell}:=w_{1}^{\ell}+\dots+w_{k}^{\ell}-w_{k+1}^{\ell}-\dots-w_{2k}^{\ell}$, we put44 4 Note that by putting absolute values around the integral, we forfeit cancellation over the $m$-sum. It should be possible to use the oscillation of this sum to sharpen our results, but we refrain from doing so for simplicity.
+(30)  $\displaystyle I_{m}(\mathbf{w}):=\int_{\mathbb{R}}\chi(x)$ $\displaystyle\Bigg[\prod_{\begin{subarray}{c}i=1\end{subarray}}^{k}\Phi\biggl(x-\frac{w_{i}}{Nm},Nm\biggr)\overline{\Phi\biggl(x-\frac{w_{i+k}}{Nm},Nm\biggr)}\Bigg]$
+(31)  $\displaystyle\times\ $ $\displaystyle e\biggl(-\frac{1}{2}\biggl(\Delta_{1}+\frac{\eta\Delta_{3}}{N^{2}m^{2}}\biggr)x+\frac{3\eta\Delta_{2}}{4Nm}x^{2}-\frac{\eta\Delta_{1}}{2}x^{3}\biggr)\,dx.$
+Note that $|w_{i}|\ll MN$. Using repeated integration by parts [18, Lemma 3.1] when $|\Delta_{1}|\geqslant C_{k}\Upsilon$ for $C_{k}>0$ sufficiently large, and the oscillatory integral bound of our Lemma 3.1 otherwise (absorbing the cubic term $e\big(-\frac{\eta\Delta_{1}}{2}x^{3}\big)$ into the smoothing via $|\eta\Delta_{1}|\ll W^{3}/N^{4}\ll 1$), we have
+(32)  $I_{m}(\mathbf{w})\ll_{k}\min\biggl(\max(1,|\Delta_{1}|-C_{k}\Upsilon)^{-100},\biggl(1+\biggl|\Delta_{1}+\frac{\eta\Delta_{3}}{N^{2}m^{2}}\biggr|+\biggl|\frac{\eta\Delta_{2}}{NM}\biggr|\biggr)^{-1/2}\biggr).$
+At this point, we use the average over $m$. If $1\ll|\Delta_{1}|\ll_{k}\Upsilon$, then either $\alpha_{\mathbf{w}}(m):=\Delta_{1}+\frac{\eta\Delta_{3}}{N^{2}m^{2}}$ satisfies $|\alpha_{\mathbf{w}}(m)|\geqslant\frac{|\Delta_{1}|}{2}$ for all $|m|\sim M$, or it satisfies $|\alpha_{\mathbf{w}}^{\prime}(m)|\asymp\frac{|\Delta_{1}|}{M}$ for all $|m|\sim M$. Thus
+(33)  $\sum_{\begin{subarray}{c}|m|\sim M\end{subarray}}|I_{m}(\mathbf{w})|\ll_{k}\sum_{\begin{subarray}{c}|m|\sim M\end{subarray}}(1+|\alpha_{\mathbf{w}}(m)|)^{-1/2}\ll\frac{M}{\sqrt{|\Delta_{1}|}}+1+\int_{0}^{M}\Big(1+\frac{|\Delta_{1}|}{M}u\Big)^{-1/2}\,du\ll 1+\frac{M}{\sqrt{|\Delta_{1}|}}.$
+Applying the trivial bound $O(M)$ when $|\Delta_{1}|\ll 1$ and the decay when $|\Delta_{1}|\geqslant 2C_{k}\Upsilon$, we get
+(34)  $\sum_{\begin{subarray}{c}|m|\sim M\end{subarray}}|I_{m}(\mathbf{w})|\ll_{k}1+\frac{M}{\sqrt{1+|\Delta_{1}|}}\qquad\text{for all }\mathbf{w}\in(\mathcal{W}_{j+h}-u_{j})^{2k}.$
+Splitting $\Delta_{1}$ into the ranges $|\Delta_{1}|\leqslant 1$ and $|\Delta_{1}|\sim D=2^{d}$ for $d\geqslant 0$, and observing that the shift by $u_{j}$ can be ignored in $\Delta_{1}$, we have that (29) is
+(35)  $\ll_{k}N^{\frac{3}{2}+\frac{1}{2k}}M^{\frac{1}{2}}\sum_{\begin{subarray}{c}j\ll\frac{W}{MN}\\
+-1\leqslant h\leqslant 1\end{subarray}}|\mathcal{W}_{j}|^{1-\frac{1}{2k}}\biggl(\sum_{\begin{subarray}{c}1\leqslant D\ll_{k}\Upsilon\\
+D=2^{d}\end{subarray}}\biggl(1+\frac{M}{\sqrt{D}}\biggr)E_{2k}(\mathcal{W}_{j+h};D)\biggr)^{\frac{1}{2k}}.$
+By Hölder’s inequality, using that
+(36)  $\sum_{\begin{subarray}{c}j\end{subarray}}|\mathcal{W}_{j}|=R\qquad\text{and}\qquad\sum_{\begin{subarray}{c}j\end{subarray}}E_{2k}(\mathcal{W}_{j+h};D)\leqslant E_{2k}(\mathcal{W};D),$
+we obtain that (35) is
+(37)  $\ll N^{\frac{3}{2}+\frac{1}{2k}}M^{\frac{1}{2}}R^{1-\frac{1}{2k}}\biggl(\sum_{\begin{subarray}{c}1\leqslant D\ll_{k}\Upsilon\\
+D=2^{d}\end{subarray}}\biggl(1+\frac{M}{\sqrt{D}}\biggr)E_{2k}(\mathcal{W};D)\biggr)^{\frac{1}{2k}}.$
+Summing over dyadic scales $M\ll W/N$, using $\Upsilon\ll_{k}(W/N)^{2}$, and collecting this section’s bounds, we conclude that
+(38)  $R^{2}V^{2}\ll_{k}N^{2}R+NW^{\frac{1}{2}+\frac{1}{2k}}R^{1-\frac{1}{2k}}\biggl(\sum_{\begin{subarray}{c}1\leqslant D\ll_{k}\Upsilon\\
+D=2^{d}\end{subarray}}D^{-1/2}E_{2k}(\mathcal{W};D)\biggr)^{\frac{1}{2k}}.$
+At this point, we use the energy bound in Proposition 4.1, which states that
+(39)  $E_{2k}(\mathcal{W};D)\prec_{k}\Big(\frac{N}{V}\Big)^{4k-4}E_{2}(\mathcal{W};D)+\frac{ND}{V^{2}}R^{2k-1}.$
+Inserting (39) into (38) and rearranging for a bound on $R$ yields Theorem 5.1, as desired.
+7. Atkinson’s formula
+In §9, our passage from large values of $|\zeta(1/2+it)|$ to exponential sums is via Atkinson’s formula [2] for the second moment in short intervals. We state it below in the greatly simplified upper bound version due to Heath-Brown [10, Lemma 1], whose proof was simplified by Ivić [14]   Lemma 7.1 (Atkinson’s formula [14, Theorem 7.2]).
+Let $\varepsilon>0$ and suppose that $T\geqslant 2$ and $T^{\varepsilon}\leqslant G\leqslant T^{1/2-\varepsilon}$. Denote
+(40)  $S_{T}(\Delta,N):=\sum_{\begin{subarray}{c}N\leqslant n\leqslant N+\Delta\end{subarray}}(-1)^{n}d(n)e(f(T,n))$
+for
+(41)  $f(T,n):=\frac{T}{\pi}\left(\sinh^{-1}\left(\sqrt{\frac{\pi n}{2T}}\right)+\sqrt{\frac{\pi n}{2T}\Big(1+\frac{\pi n}{2T}\Big)}\right).$
+Then
+$\displaystyle\int_{T-G}^{T+G}|\zeta(\tfrac{1}{2}+it)|^{2}\,dt$
+$\displaystyle\qquad\ll_{\varepsilon}G\log T+G\sum_{\begin{subarray}{c}\begin{subarray}{c}T^{1/3}\leqslant N\leqslant\frac{T}{G^{2}}(\log{T})^{1+\varepsilon}\\
+N=2^{m}\end{subarray}\end{subarray}}(TN)^{-1/4}\Bigg(|S_{T}(N,N)|+\int_{0}^{N}\frac{|S_{T}(\Delta,N)|}{N}\,d\Delta\Bigg).$
+Truncating the power series expansion of the phases above and splitting into small intervals, we bound the short second moment of $|\zeta(1/2+it)|$ in terms of exponential sums with the special phases that we are considering.   Corollary 7.2 (Phase truncation).
+Let $1\leqslant N\leqslant T^{3/5}$, $1\leqslant W\leqslant\sqrt{TN}$, and $N^{1/2}W^{2}\leqslant T^{3/2}$. For each $t_{0}\in[T,2T]$, there exist coefficients $a_{n}\in\mathbb{C}$ with $|a_{n}|\leqslant 1$ such that for any $t\in\big[t_{0},t_{0}+W(T/N)^{1/2}\big]$ and $\varepsilon>0$ we have
+$\max_{0\leqslant\Delta\leqslant N}|S_{t}(\Delta,N)|\ll_{\varepsilon}N^{\varepsilon}\max_{0\leqslant\Delta\leqslant N}\biggl|\sum_{\begin{subarray}{c}N\leqslant n\leqslant N+\Delta\end{subarray}}a_{n}e\Big(w\Big[\sqrt{\frac{n}{N}}-\frac{\pi N}{12t_{0}}\Big(\frac{n}{N}\Big)^{3/2}\Big]\Big)\biggr|,$
+where $S_{t}(\Delta,N)$ is given in (40) and
+$w:=\sqrt{\frac{2N}{\pi}}\bigl(\sqrt{t}-\sqrt{t_{0}}\bigr)\in[0,W].$      Proof.
+We may assume that $T$ is sufficiently large, otherwise the result is trivial. For $|z|\leqslant\frac{1}{2}$, a Taylor expansion gives
+$g(z):=\big(\sinh^{-1}(z)+z\sqrt{1+z^{2}}\big)-\Big(2z+\frac{z^{3}}{3}\Big)=O(|z|^{5})$
+and $g^{\prime}(z)=O(|z|^{4})$. Note that $t\asymp T$ since $W\leqslant\sqrt{TN}$, and let $N<n\leqslant 2N$. Taking $z=\sqrt{\frac{\pi n}{2t}}\asymp\sqrt{N/T}\ll T^{-1/5}$ in (41), we obtain
+$f(t,n)=\sqrt{\frac{2nt}{\pi}}+\frac{\sqrt{2\pi}}{12}\frac{n^{3/2}}{\sqrt{t}}+r_{t}(n)$
+with $|r_{t}(n)|+n|r_{t}^{\prime}(n)|\ll N^{5/2}T^{-3/2}\leqslant 1$. Thus partial summation yields
+(42)  $\max_{0\leqslant\Delta\leqslant N}|S_{t}(\Delta,N)|\ll\max_{0\leqslant\Delta\leqslant N}\biggl|\sum_{\begin{subarray}{c}N\leqslant n\leqslant N+\Delta\end{subarray}}(-1)^{n}d(n)e\biggl(\sqrt{\frac{2nt}{\pi}}+\frac{\sqrt{2\pi}}{12}\frac{n^{3/2}}{\sqrt{t}}\biggr)\biggr|.$
+Next we replace $t$ with $t_{0}$ in the second term. Using
+$\frac{1}{\sqrt{t}}-\frac{1}{\sqrt{t_{0}}}=-\frac{\sqrt{t}-\sqrt{t_{0}}}{t_{0}}+\frac{(\sqrt{t}-\sqrt{t_{0}})^{2}}{t_{0}\sqrt{t}},$
+the phase in (42) equals
+$\sqrt{\frac{2nt_{0}}{\pi}}+\frac{\sqrt{2\pi}}{12}\frac{n^{3/2}}{\sqrt{t_{0}}}+w\Big[\sqrt{\frac{n}{N}}-\frac{\pi N}{12t_{0}}\Big(\frac{n}{N}\Big)^{3/2}\Big]+q_{t}(n)$
+for
+$q_{t}(n)=\frac{\sqrt{2\pi}}{12}\frac{n^{3/2}(\sqrt{t}-\sqrt{t_{0}})^{2}}{t_{0}\sqrt{t}}.$
+Since $|t-t_{0}|\ll W\big(\frac{T}{N}\big)^{1/2}$ and $t\asymp T$, this gives
+$|q_{t}(n)|+n|q_{t}^{\prime}(n)|\ll\frac{N^{3/2}(\sqrt{t}-\sqrt{t_{0}})^{2}}{T^{3/2}}\ll\frac{N^{1/2}W^{2}}{T^{3/2}}\leqslant 1.$
+Thus a second partial summation removes $e(q_{t}(n))$. Taking
+$a_{n}=(-1)^{n}d(n)e\biggl(\sqrt{\frac{2nt_{0}}{\pi}}+\frac{\sqrt{2\pi}}{12}\frac{n^{3/2}}{\sqrt{t_{0}}}\biggr),$
+which does not depend on $t$, and rescaling via the divisor bound so that $|a_{n}|\leqslant 1$, we obtain the claimed result. ∎
+The maxima in the result above were a convenient device to quickly execute partial summation, but they need to be removed once we sum over distinct points. This is accomplished at little loss by the simple lemma below.   Lemma 7.3 (Removing maxima of partial sums).
+Let $N,J\geqslant 1$, $\mathcal{W}_{j}\subset\mathbb{R}$ be finite sets, $a_{j,n}\in\mathbb{C}$, and $\xi_{j,n}\in\mathbb{R}$. Then there exist $a^{\prime}_{j,n}\in\mathbb{C}$ with $|a^{\prime}_{j,n}|=|a_{j,n}|$ such that
+(43)  $\sum_{\begin{subarray}{c}1\leqslant j\leqslant J\end{subarray}}\sum_{\begin{subarray}{c}w\in\mathcal{W}_{j}\end{subarray}}\max_{0\leqslant\Delta\leqslant N}\biggl|\sum_{\begin{subarray}{c}N<n\leqslant N+\Delta\end{subarray}}a_{j,n}e(w\xi_{j,n})\biggr|\ll\ \log(2N)\sum_{\begin{subarray}{c}1\leqslant j\leqslant J\end{subarray}}\sum_{\begin{subarray}{c}w\in\mathcal{W}_{j}\end{subarray}}\biggl|\sum_{\begin{subarray}{c}n\sim N\end{subarray}}a^{\prime}_{j,n}e(w\xi_{j,n})\biggr|.$      Proof.
+We may assume that $N,\Delta\in\mathbb{Z}$. Summing the geometric series, note that the Fourier coefficients of the indicator of $\{1,\ldots,\Delta\}$ on $\mathbb{Z}/(2N)\mathbb{Z}$ are
+$\widehat{\text{1}}_{[1,\Delta]}(h):=\frac{1}{2N}\sum_{\begin{subarray}{c}a=1\end{subarray}}^{\Delta}e\Big(-\frac{ha}{2N}\Big)\ll\frac{1}{1+|h|}$
+for each $-N<h\leqslant N$. Applying the Fourier expansion at $n-N$ gives
+$\displaystyle\max_{0\leqslant\Delta\leqslant N}\biggl|\sum_{\begin{subarray}{c}N<n\leqslant N+\Delta\end{subarray}}a_{j,n}e(w\xi_{j,n})\biggr|\ll\sum_{\begin{subarray}{c}-N<h\leqslant N\end{subarray}}\frac{1}{1+|h|}\biggl|\sum_{\begin{subarray}{c}n\sim N\end{subarray}}a_{j,n}e\Big(\frac{hn}{2N}\Big)e(w\xi_{j,n})\biggr|.$
+Summing over $1\leqslant j\leqslant J$ and $w\in\mathcal{W}_{j}$, since $\sum_{\begin{subarray}{c}-N<h\leqslant N\end{subarray}}(1+|h|)^{-1}\ll\log(2N)$ we obtain the conclusion with $a^{\prime}_{j,n}=a_{j,n}e\big(\frac{hn}{2N}\big)$ for some $-N<h\leqslant N$. ∎
+Let us also record the following standard result.   Lemma 7.4 ([13, Theorem 1.2]).
+For every $t\in\mathbb{R}$ and integer $k\geqslant 1$,
+$|\zeta(\tfrac{1}{2}+it)|^{k}\ll_{k}1+\log(2+|t|)\int_{t-1/3}^{t+1/3}|\zeta(\tfrac{1}{2}+iu)|^{k}\,du.$
+8. Refined spacing for large values of zeta
+We will use the following result of Iwaniec [15] on the short fourth moment of the Riemann zeta function on average. This is unnecessary if one only wishes to obtain some power saving for the sixth moment, but improves the exponents without much extra effort.
+From now on, denote $f\prec g$ when $|f|\ll_{\varepsilon}T^{\varepsilon}|g|$ for any $\varepsilon>0$.   Proposition 8.1 ([15, Theorem 4]).
+Let $T\geqslant 1$ and $\sqrt{T}\leqslant L\leqslant T$. Suppose that $I_{1},\dots,I_{J}\subset[T,2T]$ are disjoint intervals, each of length $L$. Then
+(44)  $\sum_{\begin{subarray}{c}j\leqslant J\end{subarray}}\int_{I_{j}}|\zeta(\tfrac{1}{2}+it)|^{4}\,dt\prec JL+T\sqrt{J/L}.$
+As a corollary, we obtain the following upper bound on $E_{2}$ at any scale.   Corollary 8.2 ($E_{2}$ refinement).
+Suppose that $1\leqslant G\leqslant T/10$ and let $t_{1},\dots,t_{R}\in[T,2T]$ be $2G$-spaced points such that
+(45)  $\int_{|t-t_{j}|\leqslant G}|\zeta(\tfrac{1}{2}+it)|^{4}\,dt\geqslant V$
+for each $1\leqslant j\leqslant R$, where $V\geqslant 1$. Then for any $H\geqslant 1$ we have
+(46)  $E_{2}(\{t_{1},\dots,t_{R}\};H)\prec R+\frac{RH}{V}+\frac{T\sqrt{R}}{V^{3/2}}.$      Proof.
+Since the intervals $[t_{j}-G,t_{j}+G]$ have disjoint interiors, the hypothesis and the fourth-moment bound give
+(47)  $RV\leqslant\int_{T-G}^{2T+G}|\zeta(\tfrac{1}{2}+it)|^{4}\,dt\prec T.$
+If $H<G$, then spacing gives $E_{2}(\{t_{1},\ldots,t_{R}\};H)=R$. Furthermore, if $H\geqslant T$, then a trivial bound and (47) imply
+$E_{2}(\{t_{1},\ldots,t_{R}\};H)\leqslant R^{2}\prec\frac{RT}{V}\leqslant\frac{RH}{V}.$
+From now on, assume that $G\leqslant H<T$. Partition $\mathbb{R}$ into intervals $(I_{\ell})_{\ell\in\mathbb{Z}}$ of length $H$, and let $m_{\ell}$ denote the number of points $t_{j}$ (for $1\leqslant j\leqslant R$) which lie in $I_{\ell}$. Pairs $t_{i},t_{j}$ with $|t_{i}-t_{j}|\leqslant H$ lie in the same or adjacent intervals $I_{\ell}$, so
+$E_{2}(\{t_{1},\ldots,t_{R}\};H)\ll\sum_{\begin{subarray}{c}\ell\end{subarray}}m_{\ell}^{2}.$
+By dyadic pigeonholing, there exists a scale $1\leqslant M\leqslant R$ such that denoting $J:=|\mathcal{J}|$ for $\mathcal{J}:=\{\ell\in\mathbb{Z}:M\leqslant m_{\ell}<2M\}$, we have
+(48)  $E_{2}(\{t_{1},\ldots,t_{R}\};H)\prec JM^{2}.$
+Note that $JM\leqslant R$, and fix $\delta>0$. If $MV\leqslant T^{\delta}\max(H,\sqrt{T})$, then (47) gives
+(49)  $JM^{2}\leqslant RM\ll\frac{RT^{\delta}}{V}\big(H+\sqrt{T}\big)\prec T^{\delta}\Big(\frac{RH}{V}+\frac{T\sqrt{R}}{V^{3/2}}\Big).$
+If instead $MV>T^{\delta}\max(H,\sqrt{T})$, put
+$L=\min(MVT^{-\delta},T).$
+Then $L>\max(H,\sqrt{T})$, since $H<T$, and clearly $L\leqslant T$. We have
+$JMV\ll\sum_{\begin{subarray}{c}\ell\in\mathcal{J}\end{subarray}}\sum_{\begin{subarray}{c}t_{i}\in I_{\ell}\end{subarray}}\int_{|t-t_{i}|\leqslant G}|\zeta(1/2+it)|^{4}\,dt.$
+Since $G\leqslant H<L\leqslant T$, the intervals of integration above can be covered by $O(J)$ disjoint intervals of length $L$. Applying Proposition 8.1, we get
+$JMV\prec JL+T\sqrt{J/L}.$
+The first term on the right-hand side is absorbed into the left-hand side, as $L\leqslant MVT^{-\delta}$. Thus
+$JM^{2}V^{2}\prec\frac{T^{2}}{L}\leqslant\frac{T^{2+\delta}}{MV}+T\prec\frac{T^{2+\delta}}{MV}.$
+Above we used that $MV\prec T$, due to (47). Hence we conclude that
+$JM^{3}\prec\frac{T^{2+\delta}}{V^{3}}.$
+Since $JM\leqslant R$, this implies
+(50)  $JM^{2}=\sqrt{JM}\cdot\sqrt{JM^{3}}\prec T^{\delta/2}\frac{T\sqrt{R}}{V^{3/2}}.$
+Taking $\delta>0$ arbitrarily small and collecting (48), (49), and (50) yields the desired estimate
+$E_{2}(\{t_{1},\ldots,t_{R}\};H)\prec R+\frac{RH}{V}+\frac{T\sqrt{R}}{V^{3/2}}.$
+∎
+9. Large value estimates for $|\zeta(1/2+it)|$
+In this section, we show the following general large value estimate, whose case $k=2$ corresponds to Theorem 1.3.   Theorem 9.1.
+Let $E_{2}(\sigma):=\frac{24-128\sigma}{17}$ and $[\sigma_{-}(2),\sigma_{+}(2)]:=\big[\frac{7}{60},\frac{5}{38}\big]$. For integers $k\geqslant 3$, let
+(51)  $E_{k}(\sigma):=\frac{32k^{2}-12k-10-(192k^{2}-120k-28)\sigma}{16k^{2}+10k-17},$
+(52)  $\sigma_{-}(k):=\frac{16k^{2}-22k+7}{8(16k^{2}-20k+5)},\qquad\text{and}\qquad\sigma_{+}(k):=\frac{4k-3}{30k-22}.$
+Then for any $\sigma\in[\sigma_{-}(k),\sigma_{+}(k)]$ we have
+(53)  $N(T,T^{\sigma})\prec_{k}T^{E_{k}(\sigma)}.$
+In Figure 1, we plot the exponent $E(\sigma)$ for the best bound $N(T,T^{\sigma})\prec T^{E(\sigma)}$ obtained from Theorem 9.1 in each range, comparing it to the fourth and twelfth moment bounds.    Proof of Theorem 9.1.
+We may assume throughout the proof that $T$ is sufficiently large. Let $V=T^{\sigma}$ for $\sigma\in[\sigma_{-}(k),\sigma_{+}(k)]$, and denote
+$\tau:=\begin{cases}\frac{1}{2}+\sigma&\text{for }k=2,\\
+4\cdot\frac{(8k-7)+(16k^{2}-46k+40)\sigma}{16k^{2}+10k-17}&\text{for }k\geqslant 3.\end{cases}$
+Suppose that $\mathcal{T}\subset[T,2T]$ is a $1$-spaced set with $|\zeta(1/2+it)|\geqslant V$ for all $t\in\mathcal{T}$. Write $R:=|\mathcal{T}|$ and $G:=V^{2}(\log T)^{-100}$.
+Partition $\mathbb{R}$ into intervals $(I_{\ell})_{\ell\in\mathbb{Z}}$ of length $\frac{2G}{3}$, and let $f_{\ell}:=|\mathcal{T}\cap I_{\ell}|$. By dyadic pigeonholing, there exists a scale $1\ll F\ll R$ such that denoting $\mathcal{L}:=\{\ell\in\mathbb{Z}:f_{\ell}\sim F\}$, we have $|\mathcal{L}|F\succ R$. Let $\mathcal{S}\subset[T,2T]$ be the set of leftmost points of the intervals $\overline{I_{\ell}}\cap[T,2T]$, for $\ell\in\mathcal{L}$ whose congruence class modulo $4$ is the most abundant one among elements of $\mathcal{L}$. Thus $\mathcal{S}$ is $2G$-separated and $|\mathcal{S}|\succ R/F$. By Lemma 7.4, for every $t\in\mathcal{S}$ we have
+(54)  $\int_{|u-t|\leqslant G}|\zeta(\tfrac{1}{2}+iu)|^{2}\,du\gg\frac{FV^{2}}{\log T}\qquad\text{and}\qquad\int_{|u-t|\leqslant G}|\zeta(\tfrac{1}{2}+iu)|^{4}\,du\gg\frac{FV^{4}}{\log T}.$
+By Lemma 7.1 and further dyadic pigeonholing, there exist a scale
+$T^{1/3}\ll N\ll\frac{T}{G^{2}}(\log T)^{2}$
+and $\mathcal{S}^{\prime}\subset\mathcal{S}$ still satisfying $|\mathcal{S}^{\prime}|\succ R/F$ such that for every $t\in\mathcal{S}^{\prime}$ we have
+(55)  $\max_{0\leqslant\Delta\leqslant N}|S_{t}(\Delta,N)|\succ\frac{FV^{2}(TN)^{1/4}}{G}\succ F(TN)^{1/4}.$
+At this point, take
+$W:=N^{\frac{\tau}{1-4\sigma}}(\log T)^{-1000}+N.$
+We record that $\sigma\in[\sigma_{-}(k),\sigma_{+}(k)]$ implies that
+(56)  $N\leqslant T^{\frac{3}{5}},\qquad N\leqslant W\leqslant N^{\frac{4}{3}},\qquad N^{1/2}W^{2}\leqslant T^{3/2}.$
+In particular, also $W\leqslant\sqrt{TN}$. Further subdividing $[T,2T]$, we may partition $\mathcal{S}^{\prime}$ into sets
+$\mathcal{S}_{j}\subset\biggl[t_{0,j},t_{0,j}+W\sqrt{\frac{T}{N}}\biggr]\qquad\text{with}\qquad t_{0,j}:=T+(j-1)W\sqrt{\frac{T}{N}}\asymp T$
+for $1\leqslant j\leqslant J\asymp\frac{\sqrt{TN}}{W}$. Now, let
+$\mathcal{W}_{j}:=\bigg\{\sqrt{\frac{2N}{\pi}}(\sqrt{t}-\sqrt{t_{0,j}}):t\in\mathcal{S}_{j}\bigg\}\subset[0,W].$
+The mean value theorem shows that each $\mathcal{W}_{j}$ is $\gg G\sqrt{N/T}$-spaced.
+Using (56), we may apply Corollary 7.2 and Lemma 7.3 to (55), concluding that there exist coefficients $|a_{j,n}|\leqslant 1$ such that setting
+$\eta_{j}:=-\frac{\pi N}{12t_{0,j}}\qquad\text{and}\qquad D_{\eta}^{j}(w):=\sum_{\begin{subarray}{c}n\sim N\end{subarray}}a_{j,n}e(w\phi_{\eta}(n/N)),$
+we have that
+$\sum_{\begin{subarray}{c}1\leqslant j\leqslant J\end{subarray}}\sum_{\begin{subarray}{c}w\in\mathcal{W}_{j}\end{subarray}}\big|D_{\eta_{j}}^{j}(w)\big|\succ F(TN)^{1/4}|\mathcal{S}^{\prime}|\succ R(TN)^{1/4}.$
+Dyadic pigeonholing for the size of $|D_{\eta_{j}}^{j}(w)|$ implies that there exists a scale $Z$ and subsets $\mathcal{W}_{j}^{\prime}\subset\mathcal{W}_{j}$ such that for every $1\leqslant j\leqslant J$ and $w\in\mathcal{W}_{j}^{\prime}$ we have $|D_{\eta_{j}}^{j}(w)|\sim Z$ and the bounds
+(57)  $Z\succ F(TN)^{1/4},\quad R_{1}Z\succ R(TN)^{1/4},\qquad\text{ where }R_{1}:=\sum_{\begin{subarray}{c}j\end{subarray}}|\mathcal{W}_{j}^{\prime}|.$
+Partition each $\mathcal{W}_{j}^{\prime}\subset[0,W]$ into $\prec G^{-1}\sqrt{T/N}$ subsets $\mathcal{W}_{j,\ell}^{\prime}$ that are $1$-spaced. It can be checked that
+(58)  $\frac{|\eta_{j}|N^{2}}{W}\ll\frac{N^{3}}{TW}\prec T^{2-12\sigma-\tau}=o(1)\qquad\text{as}\qquad T\to\infty.$
+Thus we may apply Theorem 5.1, which implies that for each $1\leqslant j\leqslant J$ and $\ell$ we have
+(59)  $|\mathcal{W}_{j,\ell}^{\prime}|\prec_{k}\frac{N^{2}}{Z^{2}}+\frac{N^{\frac{6k-4}{2k+1}}W^{\frac{k+1}{2k+1}}}{Z^{\frac{8k-4}{2k+1}}}\Bigg(\sup_{\begin{subarray}{c}1\leqslant D\ll_{k}1+\frac{NW}{T}\end{subarray}}\frac{E_{2}(\mathcal{W}_{j,\ell}^{\prime};D)}{\sqrt{D}}\Bigg)^{\frac{1}{2k+1}}+\frac{N^{k+\frac{1}{2}}W^{\frac{k+1}{2}}\big(1+\frac{NW}{T}\big)^{\frac{1}{4}}}{Z^{2k+1}}.$
+Let $\mathcal{S}^{\prime\prime}\subset\mathcal{S}^{\prime}$ consist of the original ordinates corresponding to the elements of the retained sets $\mathcal{W}^{\prime}_{j}$. More precisely, $t\in\mathcal{S}^{\prime\prime}$ corresponds to $\sqrt{2N/\pi}\big(\sqrt{t}-\sqrt{t_{0,j}}\big)\in\mathcal{W}^{\prime}_{j}$. Thus $|\mathcal{S}^{\prime\prime}|=R_{1}$ and
+$\sum_{\begin{subarray}{c}j,\ell\end{subarray}}E_{2}(\mathcal{W}_{j,\ell}^{\prime};D)\ll E_{2}(\mathcal{S}^{\prime\prime};D\sqrt{T/N}).$
+By (54) and Corollary 8.2, this implies that
+(60)  $\sum_{\begin{subarray}{c}j,\ell\end{subarray}}E_{2}(\mathcal{W}_{j,\ell}^{\prime};D)\prec R_{1}+\frac{R_{1}D\sqrt{T/N}}{FV^{4}}+\frac{T\sqrt{R_{1}}}{F^{3/2}V^{6}}.$
+Separately, the $1$-spacing of each $\mathcal{W}^{\prime}_{j,\ell}$ also implies the bound $O(R_{1}D)$ for the above. We may absorb the middle term of (60) into the first one because $N\gg T^{1/3}$ and $\tau\leqslant\tfrac{1}{2}+\sigma\leqslant 6\sigma$, so
+(61)  $D\sqrt{T/N}\ll\sqrt{T/N}+W\sqrt{N/T}\prec T^{1/3}+T^{\tau-2\sigma}\prec V^{4}.$
+Therefore, we have that
+(62)  $\sum_{\begin{subarray}{c}j,\ell\end{subarray}}E_{2}(\mathcal{W}_{j,\ell}^{\prime};D)\prec R_{1}\biggl(1+\frac{T}{F^{3/2}V^{6}\sqrt{R_{1}}}\biggr).$
+The total number of subsets $\mathcal{W}_{j,\ell}^{\prime}$ is
+(63)  $\prec J\cdot\frac{\sqrt{T/N}}{G}\prec\frac{\sqrt{TN}}{W}\cdot\frac{\sqrt{T/N}}{G}\ll\frac{T}{GW},$
+so combining with (59), we obtain
+(64)  $R_{1}\prec_{k}\frac{T}{GW}\biggl[\frac{N^{2}}{Z^{2}}+\frac{N^{3-\frac{2}{k}}W^{\frac{k+1}{2k}}}{Z^{4-\frac{2}{k}}}\biggl(1+\frac{T}{F^{3/2}V^{6}\sqrt{R_{1}}}\biggr)^{\frac{1}{4k}}+\frac{N^{k+\frac{1}{2}}W^{\frac{k+1}{2}}\big(1+\frac{NW}{T}\big)^{1/4}}{Z^{2k+1}}\biggr].$
+Rearranging to clear the power of $R_{1}$, this gives
+(65)  $\displaystyle R_{1}\prec_{k}\frac{T}{GW}\biggl[\frac{N^{2}}{Z^{2}}+\frac{N^{3-\frac{2}{k}}W^{\frac{k+1}{2k}}}{Z^{4-2/k}}+\frac{N^{k+\frac{1}{2}}W^{\frac{k+1}{2}}\big(1+\frac{NW}{T}\big)^{\frac{1}{4}}}{Z^{2k+1}}\biggr]+\biggl(\frac{T^{8k+2}N^{24k-16}}{G^{8k}W^{4k-4}Z^{32k-16}F^{3}V^{12}}\biggr)^{\frac{1}{8k+1}}.$
+Multiplying by $Z/(TN)^{1/4}$ and using that $R\prec ZR_{1}/(TN)^{1/4}$ and $Z\succ F(TN)^{1/4}$, we get
+(66)  $R\prec_{k}\frac{T^{\frac{1}{2}}N^{\frac{3}{2}}}{GW}+\frac{T^{\frac{1}{2k}}N^{2-\frac{3}{2k}}}{GW^{\frac{k-1}{2k}}}+\frac{T^{\frac{3}{4}-\frac{k}{2}}N^{\frac{k}{2}+\frac{1}{4}}W^{\frac{k-1}{2}}\big(1+\frac{NW}{T}\big)^{\frac{1}{4}}}{G}+\biggl(\frac{T^{6}N^{16k-12}}{G^{8k}W^{4k-4}V^{12}}\biggr)^{\frac{1}{8k+1}}.$
+Using that $N\prec T^{1-4\sigma}$ and $N^{\frac{\tau}{1-4\sigma}}\prec W\prec N^{\frac{\tau}{1-4\sigma}}$, this leads to
+(67)  $R\prec_{k}T^{2-8\sigma-\tau}+T^{2-\frac{1}{k}-(10-\frac{6}{k})\sigma-\frac{k-1}{2k}\tau}+T^{1-(2k+4)\sigma+\frac{2k-1}{4}\tau}+T^{\frac{16k-6-(80k-36)\sigma-4(k-1)\tau}{8k+1}}.$
+Our choice of $\tau$ satisfies
+(68)  $\frac{16k-6-(80k-36)\sigma-4(k-1)\tau}{8k+1}=E_{k}(\sigma).$
+For $k\geqslant 3$, the third exponent in (67) also equals $E_{k}(\sigma)$, while the second is at most $E_{k}(\sigma)$ precisely when $\sigma\leqslant\sigma_{+}(k)$; the first is smaller throughout the stated range. For $k=2$, the second and third exponents both equal $\frac{11}{8}-\frac{29\sigma}{4}$, which is $\leqslant E_{2}(\sigma)$ for $\sigma\leqslant\frac{5}{38}$. The first exponent in (67) is also smaller than the third for $\sigma\in\big[\frac{7}{60},\frac{5}{38}\big]$. Hence we obtain the desired bound $R\prec_{k}T^{E_{k}(\sigma)}$. ∎
+10. Improved moment bounds
+An immediate consequence of our large value estimates, combined with work of Trudgian and Yang [24], is the following improvement of the twelfth moment bound of Heath-Brown [10].   Theorem 10.1 (Twelfth moment bound).
+For every $T\geqslant 1$ and $\varepsilon>0$, we have
+(69)  $\int_{0}^{T}|\zeta(\tfrac{1}{2}+it)|^{12}\,dt\ll_{\varepsilon}T^{2-\frac{520}{445121}+\varepsilon}.$
+For reference, $\frac{520}{445121}$ is slightly greater than $\frac{1}{1000}$.   Proof.
+Theorem 9.1 with $k=6$ states that
+(70)  $N(T,T^{\sigma})\prec T^{\frac{1070-6164\sigma}{619}}\qquad\text{for}\qquad\tfrac{451}{3688}\leqslant\sigma\leqslant\tfrac{21}{158}.$
+Combined with [24, Lemma 5.1], using the exponent pair $\big(\frac{64}{135},\frac{122}{243}\big)$ corresponding to $m=10$ in their given sequence, we also have
+(71)  $N(T,V)\prec TV^{-6}+T^{\frac{593}{288}}V^{-\frac{3587}{288}}.$
+Applying the subconvexity bound of Bourgain [3], it can be checked that for $\sigma_{1}=\frac{451}{3688}$ and $\sigma_{2}=\frac{58907}{445121}$ we have
+(72)  $\displaystyle\int_{T}^{2T}|\zeta(\tfrac{1}{2}+it)|^{12}\,dt$ $\displaystyle\prec\sup_{\begin{subarray}{c}\sigma\in\left[0,\frac{13}{84}\right]\end{subarray}}T^{12\sigma}N(T,T^{\sigma})$
+(73)   $\displaystyle\hskip-85.35826pt\prec\max\Big(\sup_{\begin{subarray}{c}\sigma\in[0,\sigma_{1}]\end{subarray}}T^{1+8\sigma},\sup_{\begin{subarray}{c}\sigma\in[\sigma_{1},\sigma_{2}]\end{subarray}}T^{\frac{1070+1264\sigma}{619}},\sup_{\begin{subarray}{c}\sigma\in\left[\sigma_{2},\frac{13}{84}\right]\end{subarray}}T^{\max\left(1+6\sigma,\frac{593-131\sigma}{288}\right)}\Big)\prec T^{2-\frac{520}{445121}+\varepsilon}.$
+Splitting into dyadic intervals yields Theorem 10.1. ∎
+The claimed improvements for all intermediate moments is now simple to deduce.   Proof of Theorem 1.2.
+The existence of some $\delta_{k}>0$ for each $4<k\leqslant 12$ follows from interpolation between the fourth moment and the new twelfth moment bound in Theorem 10.1. ∎    Proof of Theorem 1.1.
+Let $V_{0}=T^{7/60}$ and $V_{1}=T^{5/38}$. Dyadically decomposing the level sets $|\zeta(1/2+it)|\geqslant V$, using Theorem 1.3 for $V\in[V_{0},V_{1}]$, and (2) for $V$ outside of this range, we get
+$\int_{T}^{2T}|\zeta(\tfrac{1}{2}+it)|^{6}\,dt\ll_{\varepsilon}T^{\varepsilon}\bigl(TV_{0}^{2}+T^{\frac{24}{17}}V_{0}^{-\frac{26}{17}}+T^{2}V_{1}^{-6}\bigr)\ll_{\varepsilon}T^{\frac{37}{30}+\varepsilon}.$
+Summing over dyadic intervals gives the desired bound, since $\frac{37}{30}=\frac{5}{4}-\frac{1}{60}$. ∎
+References
+[ALM26] K. Aggarwal, W. H. Leung, and R. Munshi (2026)  Short second moment bound and subconvexity for $\mathrm{GL}(3)$ $L$-functions.  J. Eur. Math. Soc. (JEMS) 28 (11), pp. 4797–4871.  External Links: ISSN 1435-9855,1435-9863, Document, Link, MathReview Entry  Cited by: §1.1.
+[ATK49] F. V. Atkinson (1949)  The mean-value of the Riemann zeta function.  Acta Math. 81, pp. 353–376.  External Links: ISSN 0001-5962,1871-2509, Document, Link, MathReview (R. Bellman)  Cited by: §7.
+[BOU17] J. Bourgain (2017)  Decoupling, exponential sums and the Riemann zeta function.  J. Amer. Math. Soc. 30 (1), pp. 205–224.  External Links: Document, ISSN 0894-0347,1088-6834, Link, MathReview (Kostadinka Lapkova)  Cited by: §10.
+[DLY24] A. Dasgupta, W. H. Leung, and M. P. Young (2024)  The second moment of the $GL_{3}$ standard $L$-function on the critical line.  Preprint.  Note: arXiv:2407.06962. To appear in Compositio Mathematica  Cited by: §1.1.
+[FGM23] Y. Fu, L. Guth, and D. Maldague (2023)  Decoupling inequalities for short generalized Dirichlet sequences.  Anal. PDE 16 (10), pp. 2401–2464.  External Links: Document, Link, 2104.00856  Cited by: §1.2.
+[GM26] L. Guth and J. Maynard (2026)  New large value estimates for Dirichlet polynomials.  Ann. of Math. (2) 203 (2), pp. 623–675.  External Links: ISSN 0003-486X,1939-8980, Document, Link, MathReview (Timothy S. Trudgian)  Cited by: §1.1, §1.2, §1, §2.
+[GUT25] L. Guth (2025)  Large value estimates in number theory, harmonic analysis, and computer science.  Preprint.  Note: arXiv:2503.07410  Cited by: §1.2, §1.2.
+[HAL68] G. Halász (1968)  Über die Mittelwerte multiplikativer zahlentheoretischer Funktionen.  Acta Math. Acad. Sci. Hungar. 19, pp. 365–403.  External Links: ISSN 0001-5954,1588-2632, Document, Link, MathReview (H.-J. Kanold)  Cited by: §1.2.
+[HL23] G. H. Hardy and J. E. Littlewood (1923)  The Approximate Functional Equation in the Theory of the Zeta-Function, with Applications to the Divisor-Problems of Dirichlet and Piltz.  Proc. London Math. Soc. (2) 21, pp. 39–74.  External Links: ISSN 0024-6115, Document, Link, MathReview Entry  Cited by: §1.
+[HEA78] D. R. Heath-Brown (1978)  The twelfth power moment of the Riemann-function.  Quart. J. Math. Oxford Ser. (2) 29 (116), pp. 443–462.  External Links: ISSN 0033-5606,1464-3847, Document, Link, MathReview (M. I. Israilov)  Cited by: §1.2, §1, §10, §2, §7.
+[HUX72] M. N. Huxley (1972)  On the difference between consecutive primes.  Invent. Math. 15, pp. 164–170.  External Links: ISSN 0020-9910,1432-1297, Document, Link, MathReview (H. L. Montgomery)  Cited by: §1.1.
+[ING27] A. E. Ingham (1927)  Mean-Value Theorems in the Theory of the Riemann Zeta-Function.  Proc. London Math. Soc. (2) 27 (4), pp. 273–300.  External Links: ISSN 0024-6115, Document, Link, MathReview Entry  Cited by: §1.
+[IVI91] A. Ivić (1991)  Lectures on mean values of the Riemann zeta function.  Tata Institute of Fundamental Research Lectures on Mathematics and Physics, Vol. 82, Tata Institute of Fundamental Research, Bombay; by Springer-Verlag, Berlin.  External Links: ISBN 3-540-54748-7, MathReview (D. R. Heath-Brown)  Cited by: Lemma 7.4.
+[IVI03] A. Ivić (2003)  The Riemann zeta-function. Theory and applications.   Dover Publications, Inc., Mineola, NY.  Note: Reprint of the 1985 original  External Links: ISBN 0-486-42813-3, MathReview Entry  Cited by: §1.1, Lemma 7.1, §7.
+[IWA80] H. Iwaniec (1980)  Fourier coefficients of cusp forms and the Riemann zeta-function.  (English).  Note: Sémin. Théor. Nombres Bordeaux 1979-1980, Exp. No. 18, 36 pp.  External Links: Link  Cited by: §1.1, Proposition 8.1, §8, footnote 2.
+[IWA24] H. Iwaniec (2024)  The sixth power moment of partial Riemann zeta function and Kloosterman sums.  Funct. Approx. Comment. Math. 71 (1), pp. 121–125.  External Links: Document, Link  Cited by: §1.1.
+[JUT91] M. Jutila (1991)  Mean value estimates for exponential sums with applications to $L$-functions.  Acta Arith. 57 (2), pp. 93–114.  External Links: Document, Link  Cited by: §1.1.
+[KPY19] E. M. Kiral, I. Petrow, and M. P. Young (2019)  Oscillatory integrals with uniformity in parameters.  J. Théor. Nombres Bordeaux 31 (1), pp. 145–159.  External Links: ISSN 1246-7405,2118-8572, Document, Link, MathReview (Abdallah Benaissa)  Cited by: §6, §6.
+[MV74] H. L. Montgomery and R. C. Vaughan (1974)  Hilbert’s inequality.  J. London Math. Soc. (2) 8, pp. 73–82.  External Links: ISSN 0024-6107,1469-7750, Document, Link, MathReview (E. Grosswald)  Cited by: §1.2.
+[MV26] H. L. Montgomery and R. C. Vaughan (2026)  Multiplicative number theory. II. Primes and sieves.  Cambridge Studies in Advanced Mathematics, Vol. 218, Cambridge University Press, Cambridge.  Cited by: §3.
+[MON69] H. L. Montgomery (1969)  Mean and large values of Dirichlet polynomials.  Invent. Math. 8, pp. 334–345.  External Links: ISSN 0020-9910,1432-1297, Document, Link, MathReview (B. Berlowitz)  Cited by: §1.2.
+[PAN24] M. Pandey (2024)  Squarefree numbers in short intervals.  Preprint.  Note: arXiv:2401.13981  Cited by: §4.
+[STE93] E. M. Stein (1993)  Harmonic analysis: real-variable methods, orthogonality, and oscillatory integrals.  Princeton Mathematical Series, Vol. 43, Princeton University Press, Princeton, NJ.  External Links: ISBN 0-691-03216-5  Cited by: §3.
+[TY25] T. S. Trudgian and A. Yang (2025)  Toward optimal exponent pairs.  Math. Comp. 94 (353), pp. 1467–1502.  External Links: ISSN 0025-5718,1088-6842, Document, Link, MathReview (Gregory Debruyne)  Cited by: §1, §10, §10.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

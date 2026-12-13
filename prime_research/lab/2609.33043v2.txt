@@ -1,0 +1,131 @@
+More than 83.69% of the zeros of the Riemann zeta function are distinct               Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+2 The matrix inequalities
+3 Proof of Theorem
+4 Verification and nature of this work
+References      License: arXiv.org perpetual non-exclusive license   arXiv:2609.33043v2 [math.NT] 07 Oct 2026
+More than $83.69\%$ of the zeros of the Riemann zeta function are distinct   Kristian Muri Knausgård  Email address: kristianmk@ieee.org  Date: 26 September 2026 Abstract.
+The lower asymptotic proportion of distinct nontrivial zeros of the Riemann zeta function, relative to the total number counted with multiplicity, is at least $0.8369928814\ldots$. Earlier work proves $0.83625\ldots$, and a report we have not verified claims $0.83672\ldots$. As in the proof of the bound $0.83625$, an unconditional version of Montgomery’s pair-correlation theorem gives an asymptotic energy estimate. The new ingredient is a short matrix inequality with a free clipping parameter. It strengthens the lower bound for this energy in terms of the number of distinct zeros. The gain is a nonnegative correction from overlaps between different nearby zeros on the critical line, which is retained even when some of these zeros are double. The matrix inequality, the threshold lemma, the block dichotomy, the counting assembly and the exact arithmetic are proved formally in Lean 4. The constant relies on a computer-assisted local inequality from recent work that has not yet been refereed. That computation was re-run independently, and every imported input is listed. This paper is primarily an experiment in AI-assisted mathematical research (Section 4).
+1. Introduction
+The Riemann zeta function has infinitely many nontrivial zeros $\rho=\sigma+i\gamma$ with $0<\sigma<1$. It is conjectured that every zero is simple, meaning not repeated. Let $N(T)$ count the zeros with $0<\gamma\leq T$, with multiplicity, and let $N_{d}(T)$ count the distinct ones. If all zeros were simple, then $N_{d}=N$.
+Montgomery’s pair-correlation method [9] gives lower bounds for such proportions. An argument discovered by Claude (Anthropic) [5] and verified by Alpöge and Furman [1], together with a second proof by Lamzouri [7], shows unconditionally that $\liminf N_{d}(T)/N(T)\geq 0.8362503518\ldots$. Wang [15] improved this by about $3\cdot 10^{-8}$. Chandru [4] obtained $0.83652$ with a computer-assisted inequality for seven points, in a preprint that has not been refereed; the reports [10, 12] state $0.83671$ and $0.83672$. A report [16] claims a much larger value, $0.8981$, from trace moments of order up to six; its authors grade it as a candidate whose analytic part is not yet verified, and we do not count it among the values above. We have not verified these reports, and no result of this paper depends on them. The purpose of this paper is to prove the following bound.   Theorem 1.
+$\displaystyle\liminf_{T\to\infty}\frac{N_{d}(T)}{N(T)}\ \geq\ q:=\frac{16260119298029}{19426831050000}=0.83699288145242\ldots$
+The idea. Rescale the zeros so that their mean spacing is one: a zero $\rho=\frac{1}{2}+i\gamma$ on the critical line gets the coordinate $y_{\rho}=\gamma\log T/(2\pi)$. Fix an even probability density $f=\eta^{2}$ on $[-\frac{1}{2},\frac{1}{2}]$, and attach to this zero the wave packet
+$F_{y_{\rho}}(u)=\eta(u)\,e^{2\pi iuy_{\rho}}\in L^{2}\bigl(-\tfrac{1}{2},\tfrac{1}{2}\bigr).$
+These are unit vectors, and $\langle F_{y},F_{y^{\prime}}\rangle=\hat{f}(y-y^{\prime})$, where $\hat{f}(x)=\int f(u)e^{-2\pi ixu}\,du$. The overlap is $1$ for coincident zeros, close to $1$ for nearby zeros, and small for zeros far apart. Section 3 uses a smoothed version of these vectors, labelled there by $z_{\rho}=-y_{\rho}$.
+Zeros off the critical line come in pairs placed symmetrically about the line. Each pair contributes a Hermitian term with at most one positive eigenvalue, so the construction needs no assumption about where the zeros lie. Summing the projections onto the vectors above and these pair terms, with multiplicity, gives an operator $A$ with $\operatorname{tr}A=N$. The energy $E=\operatorname{tr}A^{2}$ is a pair sum over all zeros. For ordered pairs $(\rho,\rho^{\prime})$ on the critical line, including $\rho=\rho^{\prime}$, the summands are $\hat{f}(y_{\rho}-y_{\rho^{\prime}})^{2}$, counted with multiplicity. The full identity, including off-line zeros, is given in Section 3. Montgomery’s pair-correlation theorem, in its unconditional form [3], computes this energy asymptotically: for the smoothed operator, $E=(C_{\varepsilon}+o(1))N$ with $C_{\varepsilon}\to C=\int f^{2}+\iint|s-t|f(s)f(t)\,ds\,dt$, and $C\leq 2-H<2$ for the window used here (Proposition 5).
+A zero on the critical line of multiplicity $\nu$ contributes $\nu$ to the trace and $\nu^{2}$ to the diagonal part of the energy sum. A double zero contributes $4$ to this diagonal part, whereas two distinct simple zeros contribute $2$, with an additional mutual term $2\hat{f}(y-y^{\prime})^{2}$ that is small when they are far apart. Both configurations contribute $2$ to the trace. Linear algebra turns this into $E\geq 3N-2N_{d}$, hence $\liminf_{T\to\infty}N_{d}/N\geq\frac{3-C}{2}$. The Montgomery–Taylor window gives the bound $0.83625$ this way. The window used here gives up about $2\cdot 10^{-5}$ of that baseline in exchange for a larger gain below.
+The improvement adds a nonnegative defect term to this inequality. The defect measures how far the Gram matrix $U=(\hat{f}(y_{i}-y_{j}))$ of the distinct on-line zeros of multiplicity one or two is from the identity, and nearby zeros make it positive. The total spread of these points is at most $N+o(N)$. A certified local inequality (Proposition 6) relates the spread to the squared overlaps: for any seven consecutive points, a weighted sum of their squared overlaps plus a multiple of their spread is at least a fixed positive constant. As a result, the defect is at least a fixed amount per point, minus a penalty proportional to how widely the points are spread.
+Recent reports on simple zeros [2, 14, 11, 13], which have not been refereed, use such a defect for simple zeros. Counting distinct zeros requires keeping the defect when double zeros are present too, and Theorem 2 does exactly that.
+2. The matrix inequalities
+For Hermitian $X$ and real $f$ write $\operatorname{tr}f(X)=\sum_{i}f(\lambda_{i}(X))$. Write $X\preceq Y$ when $Y-X$ is positive semidefinite. For real $c$ and $\tau\geq 0$ let
+$\varphi_{c}(x)=\begin{cases}x^{2},&x\leq c,\\
+2cx-c^{2},&x>c,\end{cases}\qquad\Psi_{\tau}(x)=\begin{cases}(x-1)^{2},&x\leq 1+\tau,\\
+2\tau(x-1)-\tau^{2},&x>1+\tau.\end{cases}$
+Both functions are $C^{1}$ with nondecreasing derivative, hence convex on $\mathbb{R}$.   Theorem 2 (Mixed-multiplicity Gram inequality).
+Let $U$ be a Hermitian $l\times l$ matrix with unit diagonal, let $D=\operatorname{diag}(d_{i})$ with $1\leq d_{i}\leq 2$, and let $G=D^{1/2}UD^{1/2}$. If $\tau\geq 0$ and $c\geq\max(1+\tau,\,2+\tau/2)$, then
+$\operatorname{tr}\varphi_{c}(G)-\operatorname{tr}D^{2}\ \geq\ \operatorname{tr}\Psi_{\tau}(U).$      Lemma 3.
+If $G,B$ are Hermitian and $B\preceq 2cI$, then $\operatorname{tr}\varphi_{c}(G)\geq\operatorname{tr}(BG)-\frac{1}{4}\operatorname{tr}B^{2}$.
+In control-theoretic terms, Lemma 3 is a dual certificate. Every matrix $B$ that satisfies the linear matrix inequality $B\preceq 2cI$ yields a lower bound on $\operatorname{tr}\varphi_{c}(G)$, and the bound is attained at $B=2\min(G,cI)$. The proof of Theorem 2 exhibits one admissible $B$.   Proof of Lemma 3.
+In an eigenbasis of $G$, $\operatorname{tr}(BG)=\sum b_{ii}\lambda_{i}$ and $\operatorname{tr}B^{2}\geq\sum b_{ii}^{2}$, with $b_{ii}\leq 2c$. It suffices to show $b\lambda-\frac{1}{4}b^{2}=\lambda^{2}-(\lambda-\frac{b}{2})^{2}\leq\varphi_{c}(\lambda)$ for $b\leq 2c$. If $\lambda\leq c$ this is clear. If $\lambda>c$, then $\lambda-\frac{b}{2}\geq\lambda-c>0$, and the claim follows. ∎    Proof of Theorem 2.
+Let $\mathcal{C}$ be $U-I$ with each eigenvalue $\mu$ replaced by $\min(\mu,\tau)$, so that $\mathcal{C}\preceq\tau I$. Put $M=D^{-1/2}\mathcal{C}D^{-1/2}$ and $B=2D+2M$. Then $B\preceq 2D+2\tau D^{-1}\preceq 2cI$. For the last step, $d+\tau/d$ is convex on $[1,2]$, so it is at most $\max(1+\tau,2+\tau/2)\leq c$. Using $U_{ii}=1$ and cyclicity, $\operatorname{tr}(DG)=\operatorname{tr}D^{2}$, $\operatorname{tr}(MG)=\operatorname{tr}(\mathcal{C}U)$ and $\operatorname{tr}(DM)=\operatorname{tr}\mathcal{C}$. Hence
+$\operatorname{tr}(BG)-\tfrac{1}{4}\operatorname{tr}B^{2}-\operatorname{tr}D^{2}=2\operatorname{tr}\bigl(\mathcal{C}(U-I)\bigr)-\operatorname{tr}M^{2}.$
+Moreover $\operatorname{tr}M^{2}=\sum|\mathcal{C}_{ij}|^{2}/(d_{i}d_{j})\leq\operatorname{tr}\mathcal{C}^{2}$. By Lemma 3,
+$\operatorname{tr}\varphi_{c}(G)-\operatorname{tr}D^{2}\ \geq\ 2\operatorname{tr}\bigl(\mathcal{C}(U-I)\bigr)-\operatorname{tr}\mathcal{C}^{2}=\sum_{\mu}\bigl(2\mu\min(\mu,\tau)-\min(\mu,\tau)^{2}\bigr),$
+and each summand equals $\Psi_{\tau}(1+\mu)$. ∎
+The counting argument also requires a threshold inequality of the kind used in [5, 1]. The following proof avoids eigenvalue interlacing. For Hermitian $X$ let $X_{\pm}\succeq 0$ carry its positive and negative eigenvalues, so that $X=X_{+}-X_{-}$ and $X_{+}X_{-}=0$.   Lemma 4.
+Let $P\succeq 0$, let $Q$ be Hermitian with at most $b$ positive eigenvalues, let $A=P+Q$, and let $c$ be real. Then $\operatorname{tr}A^{2}\geq 2c\operatorname{tr}A-2c\operatorname{tr}P+\operatorname{tr}\varphi_{c}(P)-c^{2}b$.    Proof.
+Write $Z=Q_{-}$, so that $A=(P-Z)+Q_{+}$. The cross term is $2\operatorname{tr}((P-Z)Q_{+})=2\operatorname{tr}(PQ_{+})\geq 0$, since $ZQ_{+}=0$. Hence $\operatorname{tr}A^{2}\geq\operatorname{tr}(P-Z)^{2}+\operatorname{tr}Q_{+}^{2}$. Also $\operatorname{tr}Q_{+}^{2}\geq 2c\operatorname{tr}Q_{+}-c^{2}b$, because $x^{2}\geq 2cx-c^{2}$. It remains to show $\operatorname{tr}(P-Z)^{2}+2c\operatorname{tr}Z\geq\operatorname{tr}\varphi_{c}(P)$. Since $\varphi_{c}(p)=p^{2}-(p-c)_{+}^{2}$, this is $\operatorname{tr}X_{+}^{2}-2\operatorname{tr}(XZ)+\operatorname{tr}Z^{2}\geq 0$ with $X=P-cI$. Now $\operatorname{tr}(XZ)\leq\operatorname{tr}(X_{+}Z)$ because $\operatorname{tr}(X_{-}Z)\geq 0$. So the left side is at least $\operatorname{tr}(X_{+}-Z)^{2}\geq 0$. ∎
+3. Proof of Theorem 1
+The window. Following [14] (files design.py and kernel.py), put
+$v(u)=\cos(\sqrt{2}\,u)+10^{-9}\sum_{j=1}^{6}\kappa_{j}\cos(2\pi ju)\quad(|u|\leq\tfrac{1}{2}),\qquad f=v\Big/\!\int_{-1/2}^{1/2}v,$
+with $(\kappa_{j})=(3322500,-7609135,1190194,-731476,-1680572,1141360)$. Both $v$ and $f$ vanish outside $I=[-\frac{1}{2},\frac{1}{2}]$. On $I$, $v>0$ (its minimum there is about $0.75$), and $\int v=\sqrt{2}\sin(1/\sqrt{2})$. Let $K(x)=\hat{f}(x)=\int f(u)e^{-2\pi ixu}\,du$, so that $K(0)=1$ and $K^{2}=(\hat{v}/\hat{v}(0))^{2}$ is the verifier’s kernel.
+The operator. Let $L=\log T$ and $z_{\rho}=i(\rho-\frac{1}{2})L/(2\pi)$ for $0<\gamma\leq T$. On-line zeros give real $z_{\rho}$. An off-line zero pairs with $1-\bar{\rho}$, which has the same multiplicity and the point $\bar{z}_{\rho}$.
+The function $f$ jumps at $\pm\frac{1}{2}$, so $f\ast f$ is not twice differentiable, and the smoothing below is necessary. Since $\sqrt{f}$ is smooth and positive on the interior of $I$, multiplying it by even smooth cutoffs that tend to $\mathbf{1}_{I}$ and renormalising gives $f_{\varepsilon}=\eta_{\varepsilon}^{2}$. Here $\eta_{\varepsilon}$ is real, even, smooth and supported inside $I$, $\int f_{\varepsilon}=1$, $d_{\varepsilon}=\|f_{\varepsilon}-f\|_{1}\to 0$ and $f_{\varepsilon}\to f$ in $L^{2}$.
+Put $K_{\varepsilon}=\hat{f}_{\varepsilon}$ and $F_{z}(u)=\eta_{\varepsilon}(u)e^{-2\pi iuz}$. With inner products conjugate-linear in the first slot, $\langle F_{z},F_{w}\rangle=K_{\varepsilon}(w-\bar{z})$. The operator $A=\sum_{z}\nu_{z}F_{z}\langle F_{\bar{z}},\cdot\rangle$, where $\nu_{z}$ is the multiplicity, is Hermitian. It satisfies $\operatorname{tr}A=N$ and $\operatorname{tr}A^{2}=\sum_{z,w}\nu_{z}\nu_{w}K_{\varepsilon}(z-w)^{2}=:E_{\varepsilon}$, using that $K_{\varepsilon}$ is even. All operators act on the finite-dimensional span of the $F_{z}$.   Proposition 5 (analytic input [3, Lemma 5]; computer-assisted bound [14]).
+$E_{\varepsilon}=(C(f_{\varepsilon})+o(1))N$, where $C(g)=\int g^{2}+\iint|s-t|g(s)g(t)$. Moreover $C(f_{\varepsilon})\to C(f)\leq 2-H$ with $H=\frac{3362285207}{5000000000}$.
+The asymptotic is the unconditional Montgomery theorem [3, Lemma 5] (see also [7, 1]). It applies to real, even, integrable test functions supported in $[-1,1]$ and Lipschitz at $0$, and it sums over all zeros, on or off the line, with multiplicity. It carries the weight $w(\rho-\rho^{\prime})=4/(4-(\rho-\rho^{\prime})^{2})$. With $R_{\varepsilon}=f_{\varepsilon}*f_{\varepsilon}$,
+$\bigl(R_{\varepsilon}-R_{\varepsilon}^{\prime\prime}/(4L^{2})\bigr)^{\wedge}(x)=\Bigl(1+\frac{\pi^{2}x^{2}}{L^{2}}\Bigr)K_{\varepsilon}(x)^{2}.$
+At $x=z_{\rho}-z_{\rho^{\prime}}$ the factor is $1-(\rho-\rho^{\prime})^{2}/4=1/w(\rho-\rho^{\prime})$. Both $R_{\varepsilon}$ and $R_{\varepsilon}^{\prime\prime}$ are admissible fixed test functions. So applying the lemma to both removes the weight exactly. The $R_{\varepsilon}^{\prime\prime}$ term contributes $O_{\varepsilon}(N/L^{2})$, and the total error is $o_{\varepsilon}(N)$.
+The bound $C(f)\leq 2-H$ is a certified interval enclosure [14]. An independent 40-digit (non-interval) evaluation gives $2-C(f)=0.67245704141454428878\ldots$, consistent with it.
+Splitting. Let $n_{1},n_{2}$ count the distinct on-line zeros of multiplicity $1,2$. Let $h$ count those of multiplicity $\geq 3$, and let $k$ count off-line pairs. Then $N_{d}=n_{1}+n_{2}+h+2k$. Let $P$ be the part of $A$ coming from the $l=n_{1}+n_{2}$ low-multiplicity points $y_{j}$. Then $P=VDV^{*}$ with $Ve_{j}=F_{y_{j}}$, and $U=V^{*}V$ has $U_{ij}=K_{\varepsilon}(y_{i}-y_{j})$. So $P$ has the nonzero spectrum of $G=D^{1/2}UD^{1/2}$. Since $\varphi_{c}(0)=0$, it follows that $\operatorname{tr}\varphi_{c}(P)=\operatorname{tr}\varphi_{c}(G)$. Also $\operatorname{tr}P=n_{1}+2n_{2}$.
+In $Q=A-P$, each high point gives a positive rank-one term. Each off-line pair gives $\nu(vw^{*}+wv^{*})=\frac{\nu}{2}\bigl((v+w)(v+w)^{*}-(v-w)(v-w)^{*}\bigr)$, with $v=F_{z}$ and $w=F_{\bar{z}}$, which has at most one positive eigenvalue. Since $n_{+}(\sum_{j}Q_{j})\leq\sum_{j}n_{+}(Q_{j})$, $Q$ has at most $h+k$ positive eigenvalues.
+Fix $\tau\geq 0$ and $c\geq\max(1+\tau,2+\tau/2)$, so that $c\geq 2$. Lemma 4 with $b=h+k$ and Theorem 2 give
+$E_{\varepsilon}\ \geq\ 2cN-(2c-1)n_{1}-(4c-4)n_{2}-c^{2}(h+k)+\operatorname{tr}\Psi_{\tau}(U).$
+Compare this with $3N-2N_{d}$. A high point of multiplicity $j\geq 3$ leaves $(2c-3)j+2-c^{2}\geq r_{h}:=6c-7-c^{2}$, and an off-line pair of multiplicity $j\geq 1$ leaves $(4c-6)j+4-c^{2}\geq r_{k}:=4c-2-c^{2}$. Hence
+(1)  $E_{\varepsilon}\ \geq\ 3N-2N_{d}+\operatorname{tr}\Psi_{\tau}(U)+r_{h}h+r_{k}k.$
+The local defect.   Proposition 6 (imported, computer-assisted [14]).
+There are rational $w_{ij}\geq 0$ with $\sum_{i}w_{i,i+r}=2$ for $r=1,\dots,6$, such that for all real $y_{0}\leq\dots\leq y_{6}$,
+$\tfrac{1}{2736}(y_{6}-y_{0})+\textstyle\sum_{0\leq i<j\leq 6}w_{ij}K(y_{j}-y_{i})^{2}\ \geq\ \delta:=\tfrac{891}{200000}.$
+Take the Gram matrix $U_{B}$, built with $K$, of $m$ consecutive points. It is positive semidefinite because $f\geq 0$. Summing Proposition 6 over the $m-6$ windows gives weight at most $2$ per pair. Since $\operatorname{tr}(U_{B}-I)^{2}=2\sum_{i<j}K(y_{j}-y_{i})^{2}$, this gives $\operatorname{tr}(U_{B}-I)^{2}+\frac{1}{2736}W\geq\Delta_{m}:=(m-6)\delta$, where $W$ is the total window length. If $\Delta_{m}\leq\tau^{2}$, then $\operatorname{tr}\Psi_{\tau}(U_{B})+\frac{1}{2736}W\geq\Delta_{m}$. Indeed, if every eigenvalue is at most $1+\tau$, then $\operatorname{tr}\Psi_{\tau}(U_{B})=\operatorname{tr}(U_{B}-I)^{2}$. Otherwise one eigenvalue alone contributes at least $\tau^{2}$, and $\Psi_{\tau}\geq 0$.
+Replacing $K$ by $K_{\varepsilon}$ changes each entry by at most $d_{\varepsilon}$, so the block changes by at most $md_{\varepsilon}$ in norm. Both blocks are Gram matrices, so their eigenvalues lie in $[0,\infty)$, where $\Psi_{\tau}$ is $\max(2,2\tau)$-Lipschitz. By Weyl’s inequality, $\operatorname{tr}\Psi_{\tau}$ changes by at most $\max(2,2\tau)m^{2}d_{\varepsilon}$.
+By convexity of $\Psi_{\tau}$ (the pinching inequality $\operatorname{tr}\Psi_{\tau}(X)\geq\sum_{B}\operatorname{tr}\Psi_{\tau}(X_{BB})$), $\operatorname{tr}\Psi_{\tau}(U)$ dominates the sum over any partition into consecutive blocks. Average over the $m$ shifted partitions:
+•
+the full blocks over all shifts number at least $l-2m$, so the $\Delta_{m}$ terms total at least $\Delta_{m}(l-2m)/m$;
+•
+each window lies inside a block for at most $m-6$ of the shifts, and each gap lies in at most $6$ windows, so the $W$ terms total at most $6(m-6)(y_{l}-y_{1})/(2736m)$.
+The result is
+(2)  $\operatorname{tr}\Psi_{\tau}(U)\ \geq\ a\,l-\beta\,(y_{l}-y_{1})-O_{m,\tau}(d_{\varepsilon})\,N-O_{m}(1),\qquad a=\frac{\Delta_{m}}{m},\quad\beta=\frac{6(m-6)}{2736\,m}.$
+Here the spread $y_{l}-y_{1}$ is defined to be $0$ when $l\leq 1$. If no shift has a full block, (2) still holds: its right side is then at most $0$ once the constant in $O_{m}(1)$ is taken at least $2\Delta_{m}$, and $\operatorname{tr}\Psi_{\tau}(U)\geq 0$. Shifted-block pinching is from [2]. The window-in-block pressure count is from [13]; see also [14, 11]. What is new is the use of both on all distinct points of multiplicity one or two.
+Constants. Take $\tau=\frac{12}{5}$, $c=\frac{17}{5}$ and $m=1298$. Then $\Delta_{m}=\frac{287793}{50000}<\tau^{2}=\frac{144}{25}$, $a=\frac{26163}{5900000}$ and $\beta=\frac{17}{7788}$. Also $r_{h}-a=\frac{10829837}{5900000}>0$ and $r_{k}-2a=\frac{91837}{2950000}>0$.
+Conclusion. The points $y_{j}$ lie in an interval of length $TL/2\pi=N+O(T)=N+o(N)$, and $l=N_{d}-h-2k$. So (1), (2) and Proposition 5 give
+$(2-a)N_{d}\ \geq\ \bigl(3-C(f_{\varepsilon})-\beta-O_{m,\tau}(d_{\varepsilon})\bigr)N+(r_{h}-a)h+(r_{k}-2a)k-o(N).$
+Let $T\to\infty$ and then $\varepsilon\to 0$. This gives $\liminf N_{d}/N\geq(1+H-\beta)/(2-a)=q$ in exact arithmetic. ∎
+4. Verification and nature of this work
+Formal proofs. The following are proved in Lean 4 with Mathlib [8]; the source is in the ancillary files:
+•
+Lemma 3;
+•
+Theorem 2, for all $\tau\geq 0$ and $c\geq\max(1+\tau,2+\tau/2)$;
+•
+Lemma 4, in both exact-count and “at most $b$” forms;
+•
+the block dichotomy;
+•
+the combination of Lemma 4 and Theorem 2 (the inequality preceding (1));
+•
+the counting assembly leading to $(2-a)N_{d}\geq(1+H-\beta)N-{}$errors, from explicitly stated hypotheses;
+•
+all exact constants.
+Every theorem depends only on the axioms propext, Classical.choice and Quot.sound. The code contains no sorry.
+Not formalized:
+•
+the operator construction and its reduction to matrices: $\operatorname{tr}P=n_{1}+2n_{2}$, $\operatorname{tr}\varphi_{c}(P)=\operatorname{tr}\varphi_{c}(G)$, and $n_{+}(Q)\leq h+k$;
+•
+the energy asymptotic;
+•
+the certified local inequality;
+•
+the pinching and block averaging;
+•
+the smoothing $K\to K_{\varepsilon}$.
+These enter the Lean statements only as explicit hypotheses.
+Computation. Proposition 6 comes from the Arb-based [6] verifier of [14], commit 1610b97. Its exhaustive search was re-run on separate hardware: 96 shards and $2{,}168{,}370$ interval nodes, all verified. Both table hashes and all pruning counts match the published run. The run record is in the ancillary files. The verifier code was not audited line by line. As noted upstream, this certificate has no tangent-free replay yet: $453{,}136$ of its nodes are certified by a convex-tangent pruner. The enclosure of $C(f)$ is taken from [14], with the independent check stated above.
+Status. The analytic inputs [1, 7, 3] and the certificates [2, 14, 11, 13] are recent and mostly not yet refereed.
+Nature of this work. This paper is primarily an experiment in AI-assisted mathematical research. The arguments, the Lean formalization and much of the text were developed with substantial assistance from AI systems (OpenAI Codex and Anthropic Claude) under the author’s direction. The author defined and steered the research programme, reviewed all steps, and found the $\tau$-generalisation together with OpenAI Codex. The author takes full responsibility for the content.
+References
+[1]  L. Alpöge and R. Furman, More than two thirds of the zeta zeros are simple and on the critical line, arXiv:2608.13637, 2026.
+[2]  ainta, More than $67.3\%$ of the zeros of the Riemann zeta function are simple and lie on the critical line, public research repository, commit 040c5e8 of 11 August 2026, https://github.com/ainta/zeta-simple-zeros.
+[3]  S. A. C. Baluyot, D. A. Goldston, A. I. Suriajaya and C. L. Turnage-Butterbaugh, An unconditional Montgomery theorem for pair correlation of zeros of the Riemann zeta-function, Acta Arith. 214 (2024), 357–376; arXiv:2306.04799.
+[4]  R. Arun Chandru, Compensated Gram corrections for zero counts of the Riemann zeta function, preprint, September 2026, https://doi.org/10.5281/zenodo.22701203.
+[5]  Claude (Anthropic), More than two thirds of the zeros of the Riemann zeta function lie on the critical line, preprint, 2026, https://www-cdn.anthropic.com/564f962e60643842f5fcb4a17c9dbc8f608f1c37.pdf; Lean artifact in https://github.com/anthropics/formal-math (zeta23).
+[6]  F. Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans. Comput. 66 (2017), 1281–1292.
+[7]  Y. Lamzouri, A new proof that more than $2/3$ of the zeros of the Riemann zeta function are simple and on the critical line, arXiv:2609.02882, 2026.
+[8]  The mathlib Community, The Lean mathematical library, CPP 2020, 367–381.
+[9]  H. L. Montgomery, The pair correlation of zeros of the zeta function, Proc. Sympos. Pure Math. 24, AMS, 1973, 181–193.
+[10]  D. Schäfer, A certified finite refinement for simple and distinct zeros of the Riemann zeta function, preprint, 18 September 2026, https://doi.org/10.5281/zenodo.22837912.
+[11]  Y. Shi, A two-certificate trace–energy deduction for simple zeros of the Riemann zeta function, public research draft, version 0.1.0, 2026, https://doi.org/10.5281/zenodo.21926962; repository https://github.com/yuhangshi888/zeta-simple-zeros-673316977, commit 1aeda8e.
+[12]  K. Singh, An unconditional $67.345129\%$ lower bound for simple zeros of the Riemann zeta function on the critical line, preprint, version 1, 30 August 2026, https://doi.org/10.5281/zenodo.22119371.
+[13]  tawanerguo-cn, A certified unconditional $67.3192911473\%$ lower bound for simple zeros of the Riemann zeta function, public research repository, commit 45149f6 of 11 August 2026, https://github.com/tawanerguo-cn/zeta-simple-zeros; archived as https://doi.org/10.5281/zenodo.21892048.
+[14]  trmdy, A $67.3312742272\%$ lower-bound candidate for simple zeros of zeta, public research repository, with a paper by V. Ojha and a session operated by T. Haugland according to its citation file, commit 1610b97 of 12 August 2026, https://github.com/trmdy/zeta-simple-zeros-673137. The seven-term window comes from a multi-model AI session operated by T. Haugland. The certificate used here (pressure $1/2736$) is a follow-up retuning directed by V. Ojha with OpenAI Codex (docs/provenance.md).
+[15]  B. Wang, Proportions of the non-trivial zeros of the Riemann zeta function, arXiv:2609.24167, 2026.
+[16]  H. Yang and S. Yang, More than $79.62\%$ of the zeros of the Riemann zeta function are simple and on the critical line, preprint, version 1.0, 17 August 2026, https://doi.org/10.5281/zenodo.21975237.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

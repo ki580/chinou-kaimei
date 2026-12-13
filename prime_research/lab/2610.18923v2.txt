@@ -1,0 +1,416 @@
+Large value estimates for Dirichlet polynomials and trilinear sums over short intervals               Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+2 The Matomäki–Pandey–Pliego–Teräväinen–Wang Method
+3 Computational Lemmas
+4 Proof of Theorem 1 and Theorem 2
+4.1 The range $\frac{1}{2}<\theta\leqslant\frac{31}{55}$
+4.2 The range $\frac{31}{55}<\theta<1$
+References      License: CC BY-NC-SA 4.0   arXiv:2610.18923v2 [math.NT] 20 Nov 2026
+Large value estimates for Dirichlet polynomials and trilinear sums over short intervals   Runbo Li  Address: Department of Mathematics, Imperial College London, London SW7 2AZ, UK  Email address: runbo.li26@imperial.ac.uk, runbo.li.carey@gmail.com  Abstract.
+Recently, Matomäki, Pandey, Pliego, Teräväinen and Wang [8] improved the Baker–Harman–Pintz [2] estimate of trilinear sums over short intervals of length $x^{\theta}$, which naturally reduces to estimating mean values of products of three Dirichlet polynomials. Based on recent works of Guth and Maynard [4] and Chen, Gupta and Li [3] on new large value estimates for Dirichlet polynomials, they improved the Baker–Harman–Pintz estimate for $\theta>\frac{3}{5}$. In this paper, we use their method to improve the Baker–Harman–Pintz estimate for every $\frac{1}{2}<\theta<1$. Our result yields improvements on many problems, including the work of Li [7] on primes in short intervals of length $x^{0.52}$.   Key words and phrases: Large value estimates, Distribution of primes, Short intervals  2020 Mathematics Subject Classification11M06, 11N05, 11N35, 11N36  Contents
+1 Introduction
+2 The Matomäki–Pandey–Pliego–Teräväinen–Wang Method
+3 Computational Lemmas
+4 Proof of Theorem 1 and Theorem 2
+4.1 The range $\frac{1}{2}<\theta\leqslant\frac{31}{55}$
+4.2 The range $\frac{31}{55}<\theta<1$
+References
+Notation
+Throughout this paper, we always assume that $x$ is a sufficiently large integer, $\varepsilon$ is a sufficiently small positive number (sometimes depends on $\theta$) and $K\geqslant 1$. The appearance of $K$ in the exponent of a logarithm will always signify that the result holds for every $K\geqslant 1$ with an implied constant that depends on $K$. We shall ignore the presence of the integer multiples of $\varepsilon$ in many places below. The letter $p$, with or without subscript, is reserved for prime numbers. Let $c$ and $c_{i}$ ($i\in\mathbb{N}$) denote positive constants which may have different values at different places. We use both Landau and Vinogradov notations, and implied constants may depend on fixed parameters. We write $m\sim M$ to mean that $M\leqslant m<2M$ and $m\asymp M$ to mean that $c_{1}M<m<c_{2}M$. Let $\frac{1}{2}<\theta<1$, $y=x^{\theta+\varepsilon}$, $y_{1}=x\exp\left(-3(\log x)^{1/3}\right)$, $T=x^{1-\theta}$ and $T_{0}=\exp\left((\log x)^{1/3}\right)$. We use $M(s)$, $N(s)$, $R(s)$ and some other capital letters, with or without subscript, to denote some divisor-bounded Dirichlet polynomials
+$M(s)=\sum_{m\sim M}a_{m}m^{-s},\quad N(s)=\sum_{n\sim N}b_{n}n^{-s},\quad R(s)=\sum_{r\sim R}c_{r}r^{-s}.$
+Note that for a divisor-bounded Dirichlet polynomial $M(s)$, there exists $c_{d}$ such that for every $d\in\mathbb{N}$,
+$\sum_{m\leqslant M}|a_{m}|^{2d}\ll M(\log M)^{c_{d}}.$
+We say a Dirichlet polynomial $M(s)$ is prime-factored if we have
+$\left|M\left(\frac{1}{2}+it\right)\right|\ll M^{\frac{1}{2}}(\log x)^{-K}$
+for $T_{0}<|t|<T$. In fact, this holds when $a_{m}$ is the characteristic function of primes or of numbers with a bounded number of prime factors restricted to certain ranges. For example, if we have
+$a_{m}=\sum_{m=p_{1}\cdots p_{k}}1$
+and the least prime factor of $m$ is $\gg\exp\left((\log x)^{4/5}\right)$, then we know that $M(s)$ is prime-factored by [[5], Lemma 1.5].
+1. Introduction
+In this paper we seek the mean value estimates of products of three Dirichlet polynomials in the following form:
+$\int_{T_{0}}^{T}\left|M\left(\frac{1}{2}+it\right)N\left(\frac{1}{2}+it\right)R\left(\frac{1}{2}+it\right)\right|\ll x^{\frac{1}{2}}(\log x)^{-K},$  (1)
+where $M,N,R\gg x^{\varepsilon}$ and $MNR\asymp x$. This type of mean value estimates plays a crucial role in finding primes in short intervals. In fact, by [[2], Lemma 6] or [[5], Lemma 7.2], (1) implies the following asymptotic formula for trilinear sums:
+$\sum_{\begin{subarray}{c}mnr\in[x-y,x)\\
+m\sim M\\
+n\sim N\end{subarray}}a_{m}b_{n}c_{r}=\frac{y}{y_{1}}\sum_{\begin{subarray}{c}mnr\in[x-y_{1},x)\\
+m\sim M\\
+n\sim N\end{subarray}}a_{m}b_{n}c_{r}+O\left(y(\log x)^{-K}\right).$  (2)
+By various asymptotic formulas of the form (2), together with a combinatorial decomposition of prime counting function (usually done by applying Heath-Brown identity or Harman’s sieve), one would get an asymptotic formula or a nontrivial lower bound for the number of primes in a short interval $[x-y,x)$.
+In 1996, Baker, Harman and Pintz [1] proved (1) under the condition that $R(s)$ is prime-factored and $M,N$ lie in specific regions. Write $M=x^{\alpha_{1}}$ and $N=x^{\alpha_{2}}$, then their restrictions on $M,N$ becomes
+$|\alpha_{1}-\alpha_{2}|<2\theta-1,\qquad 1-\alpha_{1}-\alpha_{2}<\gamma(\theta),$  (3)
+where
+$\gamma(\theta)=\min\left(4\theta-2,\ \frac{20\theta-9}{11},\ \frac{72\theta-37}{11}\right).$
+Later in 2001, they [2] further generalize this result by replacing $\gamma(\theta)$ with a more flexible expression:
+$\gamma(\theta)=\max_{g\in\mathbb{N}}\gamma_{g}(\theta),\quad\gamma_{g}(\theta)=\min\left(4\theta-2,\ \frac{(8g-4)\theta-(4g-3)}{4g-1},\ \frac{24g\theta-(12g+1)}{4g-1}\right).$
+Taking $g=3$, this reduces to their 1996 result. Using this 2001 result (with $g=5$) as the main Type-II arithmetic information input to give asymptotic formulas of the form (2), together with an application of Harman’s sieve, they showed that there is always a prime number in the short interval $[x-y,x]$, where $\theta=0.525$. In 2025, Li [7] improved this to $\theta=0.52$, and he also used this 2001 result (with $g=6$) to produce asymptotic formulas of the form (2).
+The proof of the 2001 Baker–Harman–Pintz result uses large value estimates for Dirichlet polynomials, but only classical bounds from classical mean value estimate and Halász–Montgomery–Huxley large value estimate were available at that time. In 2026, Guth and Maynard [4] and Chen, Gupta and Li [3] proved new large value estimates for Dirichlet polynomials, which is better than classical bounds in some cases. Recently, Matomäki, Pandey, Pliego, Teräväinen and Wang [8] improved the 2001 Baker–Harman–Pintz result for $\theta>\frac{3}{5}$ by developing a new method and inserting those new large value estimates into the proof. In this paper, by applying the method developed in [8], we obtain an improvement over the 2001 Baker–Harman–Pintz result for any $\frac{1}{2}<\theta<1$.   Theorem 1.
+Let $\frac{1}{2}<\theta<1$. Write $M=x^{\alpha_{1}}$ and $N=x^{\alpha_{2}}$. Then (1) holds if one of $M(s)$, $N(s)$, $R(s)$ is prime-factored and
+$|\alpha_{1}-\alpha_{2}|<2\theta-1,\qquad 1-\alpha_{1}-\alpha_{2}<\gamma^{*}(\theta)-\varepsilon,$
+where
+$\displaystyle\gamma^{*}(\theta)=\begin{cases}\max\left(\Gamma_{0}(\theta),\ u_{k_{0}(\theta)}(\theta)\right),&\quad\frac{1}{2}<\theta\leqslant\frac{31}{55},\\
+20\theta-11,&\quad\frac{31}{55}<\theta\leqslant\frac{17}{30},\\
+\frac{5\theta-1}{4},&\quad\frac{17}{30}<\theta<1,\\
+\end{cases}$
+$\Gamma_{0}(\theta)=\max_{k\geqslant 2}\min\left(u_{k}(\theta),\ p_{k}(\theta),\ q_{k}(\theta)\right),\qquad k_{0}(\theta)=\max\left(2,\ \left\lfloor\frac{\theta-\Gamma_{0}(\theta)}{4\theta-2}\right\rfloor+1\right),$
+$u_{k}(\theta)=\frac{(4k-3)\theta-(2k-2)}{2k-1},\quad q_{k}(\theta)=\frac{(4k-1)(2\theta-1)}{2k-1},\qquad(k\in\mathbb{N})$
+$p_{k}(\theta)=\frac{5((8k-1)\theta-4k)}{4k-5}.\qquad(k\in\mathbb{N},\ k\geqslant 2)$      Remark.
+When $\theta=0.52$, the 2001 Baker–Harman–Pintz result $\gamma_{\operatorname{BHP}}(\theta)$ gives $\frac{2}{25}=0.08$, while our new $\gamma^{*}(\theta)$ gives $\frac{19}{225}\approx 0.0844$, giving a $5.5\%$ improvement.
+$\theta$ $\gamma^{*}(\theta)$ Exact Attained by $\theta$ $\gamma^{*}(\theta)$ Exact Attained by
+$0.501$ $0.00401$ $83/20700$ $\Gamma_{0}$, $k=104$ $0.526$ $0.11971$ $419/3500$ $u_{k_{0}}$, $k_{0}=4$
+$0.502$ $0.00805$ $33/4100$ $u_{k_{0}}$, $k_{0}=62$ $0.527$ $0.12157$ $851/7000$ $u_{k_{0}}$, $k_{0}=4$
+$0.503$ $0.01214$ $983/81000$ $u_{k_{0}}$, $k_{0}=41$ $0.528$ $0.12343$ $108/875$ $u_{k_{0}}$, $k_{0}=4$
+$0.504$ $0.01616$ $103/6375$ $\Gamma_{0}$, $k=26$ $0.529$ $0.12529$ $877/7000$ $u_{k_{0}}$, $k_{0}=4$
+$0.505$ $0.02024$ $83/4100$ $\Gamma_{0}$, $k=21$ $0.530$ $0.13200$ $33/250$ $\Gamma_{0}$, $k=3$
+$0.506$ $0.02436$ $67/2750$ $\Gamma_{0}$, $k=17$ $0.531$ $0.13640$ $341/2500$ $\Gamma_{0}$, $k=3$
+$0.507$ $0.02848$ $413/14500$ $\Gamma_{0}$, $k=15$ $0.532$ $0.14080$ $88/625$ $\Gamma_{0}$, $k=3$
+$0.508$ $0.03297$ $239/7250$ $u_{k_{0}}$, $k_{0}=15$ $0.533$ $0.15940$ $797/5000$ $u_{k_{0}}$, $k_{0}=3$
+$0.509$ $0.03678$ $423/11500$ $\Gamma_{0}$, $k=12$ $0.534$ $0.16120$ $403/2500$ $u_{k_{0}}$, $k_{0}=3$
+$0.510$ $0.04130$ $19/460$ $u_{k_{0}}$, $k_{0}=12$ $0.535$ $0.16300$ $163/1000$ $u_{k_{0}}$, $k_{0}=3$
+$0.511$ $0.04529$ $77/1700$ $\Gamma_{0}$, $k=9$ $0.536$ $0.16480$ $103/625$ $u_{k_{0}}$, $k_{0}=3$
+$0.512$ $0.04968$ $118/2375$ $u_{k_{0}}$, $k_{0}=10$ $0.537$ $0.16660$ $833/5000$ $u_{k_{0}}$, $k_{0}=3$
+$0.513$ $0.05465$ $929/17000$ $u_{k_{0}}$, $k_{0}=9$ $0.538$ $0.16840$ $421/2500$ $u_{k_{0}}$, $k_{0}=3$
+$0.514$ $0.05815$ $189/3250$ $\Gamma_{0}$, $k=7$ $0.539$ $0.17020$ $851/5000$ $\Gamma_{0}$, $k=3$
+$0.515$ $0.06233$ $187/3000$ $u_{k_{0}}$, $k_{0}=8$ $0.540$ $0.17200$ $43/250$ $\Gamma_{0}$, $k=3$
+$0.516$ $0.06646$ $108/1625$ $\Gamma_{0}$, $k=7$ $0.541$ $0.19133$ $287/1500$ $\Gamma_{0}$, $k=2$
+$0.517$ $0.07115$ $37/520$ $u_{k_{0}}$, $k_{0}=7$ $0.542$ $0.19600$ $49/250$ $\Gamma_{0}$, $k=2$
+$0.518$ $0.07527$ $207/2750$ $\Gamma_{0}$, $k=6$ $0.543$ $0.23833$ $143/600$ $u_{k_{0}}$, $k_{0}=2$
+$0.519$ $0.08173$ $899/11000$ $u_{k_{0}}$, $k_{0}=6$ $0.544$ $0.24000$ $6/25$ $u_{k_{0}}$, $k_{0}=2$
+$0.520$ $0.08444$ $19/225$ $\Gamma_{0}$, $k=5$ $0.545$ $0.24167$ $29/120$ $u_{k_{0}}$, $k_{0}=2$
+$0.521$ $0.08867$ $133/1500$ $\Gamma_{0}$, $k=5$ $0.546$ $0.24333$ $73/300$ $u_{k_{0}}$, $k_{0}=2$
+$0.522$ $0.09711$ $437/4500$ $u_{k_{0}}$, $k_{0}=5$ $0.547$ $0.24500$ $49/200$ $u_{k_{0}}$, $k_{0}=2$
+$0.523$ $0.09900$ $99/1000$ $u_{k_{0}}$, $k_{0}=5$ $0.548$ $0.24667$ $37/150$ $u_{k_{0}}$, $k_{0}=2$
+$0.524$ $0.10286$ $18/175$ $\Gamma_{0}$, $k=4$ $0.549$ $0.24833$ $149/600$ $u_{k_{0}}$, $k_{0}=2$
+$0.525$ $0.10714$ $3/28$ $\Gamma_{0}$, $k=4$ $0.550$ $0.25000$ $1/4$ $u_{k_{0}}$, $k_{0}=2$
+Table 1. Values of $\gamma^{*}(\theta)$
+Figure 1. The function $\gamma^{*}(\theta)$ for $\frac{1}{2}<\theta\leqslant\frac{11}{20}$. It is piecewise linear and monotonic increasing, with infinitely many pieces accumulating at $\theta=\frac{1}{2}$. The largest jumps occur at $\theta=\frac{19}{35},\frac{41}{77},\frac{71}{135},\frac{109}{209},\frac{155}{299}$.
+Apart from results with conditions similar to (3), we can also get new results with different types of conditions. Here we provide an example of such results.   Theorem 2.
+Let $\frac{1}{2}<\theta<1$. Write $M=x^{\alpha_{1}}$, $N=x^{\alpha_{2}}$ and $R=x^{\alpha_{3}}$. Then (1) holds if one of $M(s)$, $N(s)$, $R(s)$ is prime-factored, $\alpha_{1}\leqslant\alpha_{2}\leqslant\alpha_{3}$ and either $\alpha_{2}\geqslant 1-\theta$, or
+$\frac{5(1-\theta)}{8}<\alpha_{2}<1-\theta,\quad\text{and there exists }k\in\mathbb{Z},\ 1\leqslant k\leqslant\left\lceil\frac{1-\theta}{\alpha_{1}}\right\rceil$
+such that both of the following two inequalities hold:
+$\min\left(1-\theta-\frac{2}{5}\alpha_{2},\ \frac{3(1-\theta)}{2}-\alpha_{2}\right)>k\left(2(1-\theta)-\alpha_{2}-\min(\alpha_{3},1-\theta)\right),$
+$\displaystyle\ \min\left(1-\theta-\frac{2}{5}\alpha_{2},\ \frac{3(1-\theta)}{2}-\alpha_{2}\right)$
+$\displaystyle>$ $\displaystyle\ \min\left(1-\theta-2k\alpha_{1}+3k\left(2(1-\theta)-\alpha_{2}-\min(\alpha_{3},1-\theta)\right),\right.$
+$\displaystyle\ \qquad\qquad 1-\theta-k\alpha_{1}+k\left(2(1-\theta)-\alpha_{2}-\min(\alpha_{3},1-\theta)\right),$
+$\displaystyle\ \qquad\qquad\qquad\max\left(1-\theta-\frac{8}{5}k\alpha_{1}+2k\left(2(1-\theta)-\alpha_{2}-\min(\alpha_{3},1-\theta)\right),\right.$
+$\displaystyle\ \left.\left.\qquad\qquad\qquad\qquad\qquad\frac{1-\theta}{2}-k\alpha_{1}+2k\left(2(1-\theta)-\alpha_{2}-\min(\alpha_{3},1-\theta)\right)\right)\right).$
+There are many interesting applications of our Theorems. For example, by replacing the function $\gamma_{\operatorname{BHP}}(\theta)$ used in [7] with our new $\gamma^{*}(\theta)$ in Theorem 1, we can improve the exponent $\theta=0.52$ concerning primes in short intervals obtained in [7]. The upper and lower bounds for the functions $\mathbf{LB}(\theta)$ and $\mathbf{UB}(\theta)$ defined in [7] can also be improved.   Theorem 3.
+There exists a computable number $c>0$ such that, for all sufficiently large $x$, the interval $[x-x^{0.52-c},x]$ contains prime numbers.
+2. The Matomäki–Pandey–Pliego–Teräväinen–Wang Method
+In this section we briefly introduce the new method of obtaining (1) developed by Matomäki, Pandey, Pliego, Teräväinen and Wang [8] and state some results we need in the proof of Theorem 1 and Theorem 2. Let $\mathcal{T}\subseteq[T,2T]$. Define $\mathcal{N}_{M}(\nu;\mathcal{T})$ as the maximal cardinality of a $1$-separated subset $\mathcal{U}\subseteq\mathcal{T}$ such that
+$\left|M\left(\frac{1}{2}+it\right)\right|\geqslant M^{\frac{1}{2}-\nu}\quad\text{for all }t\in\mathcal{U}.$
+By applying the classical mean value estimate [[6], Theorem 9.7], Halász–Montgomery–Huxley large value estimate [[6], Corollary 9.9], Guth–Maynard large value estimate [[4], Theorem 1.1] and Chen–Gupta–Li large value estimate [[3], Theorem 1.1] to $M^{k}(s)$, Matomäki, Pandey, Pliego, Teräväinen and Wang [[8], Lemma 2.3(i)] obtained the following upper bound for $\mathcal{N}_{M}(\nu;\mathcal{T})$ that holds for every fixed $k\in\mathbb{N}$:
+$\mathcal{N}_{M}(\nu;\mathcal{T})\ll x^{\mathcal{K}(k\alpha,\nu;\theta)+o(1)},$  (4)
+where
+$\mathcal{K}(\alpha,\nu;\theta)=\min\left(1-\theta,\ \max\left(2\alpha\nu,\ \mathcal{K}_{0}(\alpha,\nu;\theta)\right)\right),$  (5)
+$\displaystyle\mathcal{K}_{0}(\alpha,\nu;\theta)=$ $\displaystyle\ \min\left(1-\theta+\alpha(6\nu-2),\ 1-\theta+\alpha(2\nu-1),\right.$
+$\displaystyle\left.\qquad\qquad\max\left(1-\theta+\alpha\left(4\nu-\frac{8}{5}\right),\ \frac{1-\theta}{2}+\alpha(4\nu-1)\right)\right).$  (6)    Lemma 2.1.
+Let $M_{j}=x^{\alpha_{j}}$. Suppose that $\alpha_{1}+\alpha_{2}+\alpha_{3}=1$ and $\alpha_{1},\alpha_{2},\alpha_{3}\geqslant\varepsilon$. Suppose also that one of $M_{1}(s)$, $M_{2}(s)$ and $M_{3}(s)$ is prime-factored. For $j=1,2,3$, define the function $P_{j}:[0,1-\theta]\to[0,\infty]$ as
+$P_{j}(t)=\inf\left\{\alpha_{j}\nu:\nu\in[\varepsilon^{6},\varepsilon^{-1}],\min_{1\leqslant k\leqslant\lceil\varepsilon^{-7}\rceil}\mathcal{K}(k\alpha_{j},\nu;\theta)\geqslant t\right\}.$
+If we have
+$P_{1}(t)+P_{2}(t)+P_{3}(t)>t+\varepsilon^{10}$
+for every $t\in[0,1-\theta]$, then we have
+$\int_{\mathcal{T}}\left|M_{1}\left(\frac{1}{2}+it\right)M_{2}\left(\frac{1}{2}+it\right)M_{3}\left(\frac{1}{2}+it\right)\right|\ll x^{\frac{1}{2}}(\log x)^{-K}.$      Proof.
+This is [[8], Proposition 3.2] with $J=3$, $\tau=1-\theta$ and
+$H_{j}(\nu)=\min_{1\leqslant k\leqslant\lceil\varepsilon^{-7}\rceil}\mathcal{K}(k\alpha_{j},\nu;\theta).$
+∎
+Let
+$f(t)=P_{1}(t)+P_{2}(t)+P_{3}(t)-t.$  (7)
+By a standard dyadic partition (note that $\mathcal{R}_{\alpha}(t)$, which will be defined later, is non-decreasing on $\theta$, considering $\max\theta$ suffices) together with Lemma 2.1, we can reduce the problem of proving (1) to the task of showing a piecewise-linear function $f(t)-\varepsilon^{10}$ is positive. In order to give a lower bound for $P_{j}(t)$, we define the following auxiliary function $\mathcal{R}_{\alpha}(t)$ as
+$\mathcal{R}_{\alpha}(t)=\alpha\inf\left\{\nu:\nu\geqslant 0,\ \mathcal{K}(\alpha,\nu;\theta)\geqslant t\right\}.$  (8)
+Since $\mathcal{K}(\alpha,\nu;\theta)$ has an explicit expression, we can also write $\mathcal{R}_{\alpha}(t)$ explicitly as
+$\displaystyle\mathcal{R}_{\alpha}(t)=$ $\displaystyle\ \max\left(0,\ \min\left(\frac{t}{2},\ \max\left(\frac{t-(1-\theta)+2\alpha}{6},\ \frac{t-(1-\theta)+\alpha}{2},\right.\right.\right.$
+$\displaystyle\qquad\qquad\qquad\qquad\qquad\qquad\left.\left.\left.\min\left(\frac{t-(1-\theta)+\frac{8}{5}\alpha}{4},\ \frac{t-\frac{1-\theta}{2}+\alpha}{4}\right)\right)\right)\right).$  (9)
+Moreover, we have
+$\displaystyle\mathcal{R}_{\alpha}(t)=\begin{cases}0,&\quad\varepsilon\leqslant\alpha\leqslant\frac{1-\theta}{2}\text{ and }0\leqslant t\leqslant 1-\theta-2\alpha,\\
+\frac{t-(1-\theta)+2\alpha}{6},&\quad\varepsilon\leqslant\alpha\leqslant\frac{1-\theta}{2}\text{ and }1-\theta-2\alpha\leqslant t\leqslant 1-\theta-\frac{4}{5}\alpha,\\
+\frac{t-(1-\theta)+\frac{8}{5}\alpha}{4},&\quad\varepsilon\leqslant\alpha\leqslant\frac{1-\theta}{2}\text{ and }1-\theta-\frac{4}{5}\alpha\leqslant t\leqslant 1-\theta-\frac{2}{5}\alpha,\\
+\frac{t-(1-\theta)+\alpha}{2},&\quad\varepsilon\leqslant\alpha\leqslant\frac{1-\theta}{2}\text{ and }1-\theta-\frac{2}{5}\alpha\leqslant t\leqslant 1-\theta,\\
+\frac{t}{2},&\quad\frac{1-\theta}{2}\leqslant\alpha\leqslant\frac{5(1-\theta)}{6}\text{ and }0\leqslant t\leqslant\alpha-\frac{1-\theta}{2},\\
+\frac{t-(1-\theta)+2\alpha}{6},&\quad\frac{1-\theta}{2}\leqslant\alpha\leqslant\frac{5(1-\theta)}{6}\text{ and }\alpha-\frac{1-\theta}{2}\leqslant t\leqslant 1-\theta-\frac{4}{5}\alpha,\\
+\frac{t-(1-\theta)+\frac{8}{5}\alpha}{4},&\quad\frac{1-\theta}{2}\leqslant\alpha\leqslant\frac{5(1-\theta)}{6}\text{ and }1-\theta-\frac{4}{5}\alpha\leqslant t\leqslant 1-\theta-\frac{2}{5}\alpha,\\
+\frac{t-(1-\theta)+\alpha}{2},&\quad\frac{1-\theta}{2}\leqslant\alpha\leqslant\frac{5(1-\theta)}{6}\text{ and }1-\theta-\frac{2}{5}\alpha\leqslant t\leqslant 1-\theta,\\
+\frac{t}{2},&\quad\frac{5(1-\theta)}{6}\leqslant\alpha\leqslant 1-\theta\text{ and }0\leqslant t\leqslant\alpha-\frac{1-\theta}{2},\\
+\frac{t-\frac{1-\theta}{2}+\alpha}{4},&\quad\frac{5(1-\theta)}{6}\leqslant\alpha\leqslant 1-\theta\text{ and }\alpha-\frac{1-\theta}{2}\leqslant t\leqslant\frac{3(1-\theta)}{2}-\alpha,\\
+\frac{t-(1-\theta)+\alpha}{2},&\quad\frac{5(1-\theta)}{6}\leqslant\alpha\leqslant 1-\theta\text{ and }\frac{3(1-\theta)}{2}-\alpha\leqslant t\leqslant 1-\theta,\\
+\frac{t}{2},&\quad\alpha>1-\theta.\\
+\end{cases}$  (10)
+Now, by the definitions of $P_{j}(t)$ and $\mathcal{R}_{\alpha}(t)$, we can easily deduce that
+$P_{j}(t)=\max_{1\leqslant k\leqslant\lceil\varepsilon^{-7}\rceil}\left(\frac{1}{k}\mathcal{R}_{k\alpha_{j}}(t)\right).$  (11)
+Thus, we can use $\mathcal{R}_{\alpha}(t)$ to give lower bounds for $P_{j}(t)$. We also note that for $t\leqslant\frac{\varepsilon^{6}}{2}$, we have $P_{1}(t)+P_{2}(t)+P_{3}(t)\geqslant(\alpha_{1}+\alpha_{2}+\alpha_{3})\varepsilon^{6}=\varepsilon^{6}$ and $f(t)-\varepsilon^{10}\geqslant\frac{\varepsilon^{6}}{2}-\varepsilon^{10}>0$. Hence we can assume that $t>\frac{\varepsilon^{6}}{2}$.
+For $0<\alpha\leqslant 1-\theta$, we define
+$w(\alpha)=\min\left(1-\theta-\frac{2}{5}\alpha,\ \frac{3(1-\theta)}{2}-\alpha\right),\ \phi(\alpha)=\min\left(\frac{2}{5}\alpha-\frac{1-\theta}{4},\ \frac{\alpha}{4}-\frac{1-\theta}{8}\right).$  (12)
+It is easy to see that
+$\displaystyle w(\alpha)=\begin{cases}1-\theta-\frac{2}{5}\alpha,&\quad\alpha\leqslant\frac{5(1-\theta)}{6},\\
+\frac{3(1-\theta)}{2}-\alpha,&\quad\alpha\geqslant\frac{5(1-\theta)}{6},\\
+\end{cases}\qquad\phi(\alpha)=\begin{cases}\frac{2}{5}\alpha-\frac{1-\theta}{4},&\quad\alpha\leqslant\frac{5(1-\theta)}{6},\\
+\frac{\alpha}{4}-\frac{1-\theta}{8},&\quad\alpha\geqslant\frac{5(1-\theta)}{6}.\\
+\end{cases}$
+Moreover, we have
+$\phi\left(\frac{5(1-\theta)}{8}+\delta\right)\geqslant\min\left(\frac{2\delta}{5},\ \frac{1-\theta}{12}\right)$  (13)
+for any $\delta\in[0,\frac{3(1-\theta)}{8}]$, since $\phi(\frac{5(1-\theta)}{8}+\delta)=\frac{2\delta}{5}$ if $\frac{5(1-\theta)}{8}+\delta\leqslant\frac{5(1-\theta)}{6}$ and $\phi(\alpha)\geqslant\phi(\frac{5(1-\theta)}{6})=\frac{1-\theta}{12}$ if $\alpha>\frac{5(1-\theta)}{6}$.   Lemma 2.2.
+Let $0<\alpha\leqslant 1-\theta$ and $0\leqslant t\leqslant 1-\theta$. Then
+$\mathcal{R}_{\alpha}(t)\geqslant\frac{t}{4}+\min\left(\frac{t}{4},\ \phi(\alpha)\right)+\frac{1}{4}\max(t-w(\alpha),0).$
+Moreover, we have
+$\phi(\alpha)\leqslant\frac{1-\theta}{8}\leqslant\frac{w(\alpha^{\prime})}{4}\quad(0<\alpha,\alpha^{\prime}\leqslant 1-\theta),\qquad\phi(\alpha)+\frac{1-\theta-w(\alpha)}{4}=\frac{\alpha}{2}-\frac{1-\theta}{4}.$      Proof.
+By (12), we have
+$\min\left(\frac{t-(1-\theta)+\frac{8}{5}\alpha}{4},\ \frac{t-\frac{1-\theta}{2}+\alpha}{4}\right)=\frac{t}{4}+\phi(\alpha),$
+and
+$\frac{t-(1-\theta)+\alpha}{2}=\frac{t}{2}+\phi(\alpha)-\frac{w(\alpha)}{4}.\qquad\text{(this proves the last identity)}$
+Hence
+$\displaystyle\ \max\left(\frac{t-(1-\theta)+\alpha}{2},\min\left(\frac{t-(1-\theta)+\frac{8}{5}\alpha}{4},\ \frac{t-\frac{1-\theta}{2}+\alpha}{4}\right)\right)$
+$\displaystyle\geqslant$ $\displaystyle\ \frac{t}{4}+\phi(\alpha)+\frac{1}{4}\max(t-w(\alpha),0).$
+By (9), we have
+$\displaystyle\mathcal{R}_{\alpha}(t)\geqslant$ $\displaystyle\ \min\left(\frac{t}{2},\ \max\left(\frac{t-(1-\theta)+\alpha}{2},\min\left(\frac{t-(1-\theta)+\frac{8}{5}\alpha}{4},\ \frac{t-\frac{1-\theta}{2}+\alpha}{4}\right)\right)\right)$
+$\displaystyle=$ $\displaystyle\ \min\left(\frac{t}{2},\ \frac{t}{4}+\phi(\alpha)+\frac{1}{4}\max(t-w(\alpha),0)\right)$
+$\displaystyle=$ $\displaystyle\ \frac{t}{4}+\min\left(\frac{t}{4},\ \phi(\alpha)+\frac{1}{4}\max(t-w(\alpha),0)\right).$
+Since $\alpha,\alpha^{\prime}\leqslant 1-\theta$, we have $\phi(\alpha)\leqslant\frac{\alpha}{4}-\frac{1-\theta}{8}\leqslant\frac{1-\theta}{8}$ and $w(\alpha^{\prime})\geqslant\min(\frac{3(1-\theta)}{5},\ \frac{1-\theta}{2})=\frac{1-\theta}{2}$, and thus
+$\phi(\alpha)\leqslant\frac{1-\theta}{8}\leqslant\frac{w(\alpha^{\prime})}{4}.$
+If $t\leqslant w(\alpha)$, then the first part of Lemma 2.2 holds. If $t>w(\alpha)$, then
+$\phi(\alpha)+\frac{\max(t-w(\alpha),0)}{4}=\phi(\alpha)+\frac{t-w(\alpha)}{4}\leqslant\frac{w(\alpha)}{4}+\frac{t-w(\alpha)}{4}=\frac{t}{4},$
+and
+$\min\left(\frac{t}{4},\ \phi(\alpha)+\frac{1}{4}\max(t-w(\alpha),0)\right)=\phi(\alpha)+\frac{1}{4}\max(t-w(\alpha),0).$
+Hence the first part of Lemma 2.2 also holds. ∎    Lemma 2.3.
+For $k\in\mathbb{N}$, write
+$l_{k}(\theta)=2k-(4k-1)\theta\quad\text{and}\quad a_{k}(\theta)=\frac{(12k-1)\theta-6k}{2k-1}.$
+Suppose that $2\theta-1<\alpha_{3}\leqslant\frac{5\theta-2}{3}$. Then we have
+$\frac{2-3\theta+\alpha_{3}}{4}-k\frac{\alpha_{3}-(2\theta-1)}{2}=\frac{(2k-1)(u_{k}(\theta)-\alpha_{3})}{4},$
+$\frac{\frac{2-3\theta+\alpha_{3}}{2}-(1-\theta)+2k\alpha_{3}}{6}-k\frac{\alpha_{3}-(2\theta-1)}{2}=\frac{(2k-1)(a_{k}(\theta)-\alpha_{3})}{12},$
+$\frac{\frac{2-3\theta+\alpha_{3}}{2}-(1-\theta)+k\alpha_{3}}{2}-k\frac{\alpha_{3}-(2\theta-1)}{2}=\frac{\alpha_{3}-l_{k}(\theta)}{4},$
+$\frac{\frac{2-3\theta+\alpha_{3}}{2}-\frac{1-\theta}{2}+k\alpha_{3}}{4}-k\frac{\alpha_{3}-(2\theta-1)}{2}=\frac{(2k-1)(q_{k}(\theta)-\alpha_{3})}{8},$
+$\frac{\frac{2-3\theta+\alpha_{3}}{2}-(1-\theta)+\frac{8}{5}k\alpha_{3}}{4}-k\frac{\alpha_{3}-(2\theta-1)}{2}=\frac{(4k-5)(p_{k}(\theta)-\alpha_{3})}{40},\qquad(k\geqslant 2)$
+$\frac{\frac{2-3\theta+\alpha_{3}}{2}-(1-\theta)+\frac{8}{5}\alpha_{3}}{4}-\frac{\alpha_{3}-(2\theta-1)}{2}=\frac{\alpha_{3}-(20-35\theta)}{40}.\qquad(k=1)$
+Consequently, $\frac{1}{k}\mathcal{R}_{k\alpha_{3}}(\frac{2-3\theta+\alpha_{3}}{2})>\frac{\alpha_{3}-(2\theta-1)}{2}+\varepsilon^{7}$ if $\alpha_{3}<u_{k}(\theta)-\varepsilon^{6}$ and at least one of the following holds:
+$\alpha_{3}<a_{k}(\theta)-\varepsilon^{6}$;
+$\alpha_{3}>l_{k}(\theta)+\varepsilon^{6}$;
+$\frac{\frac{2-3\theta+\alpha_{3}}{2}-(1-\theta)+\frac{8}{5}k\alpha_{3}}{4}>k\frac{\alpha_{3}-(2\theta-1)}{2}+\varepsilon^{6}$ and $\alpha_{3}<q_{k}(\theta)-\varepsilon^{6}$.    Proof.
+The identities in this lemma can be easily verified. The last assertion follows from (9), since $k\frac{\alpha_{3}-(2\theta-1)}{2}>0$. ∎    Lemma 2.4.
+Let $k\geqslant 2$. Then
+(i). $q_{k}(\theta)<u_{k}(\theta)$ if and only if $2\theta-1<\frac{1}{4k+1}$;
+(ii). $q_{k}(\theta)\leqslant p_{k}(\theta)$ if and only if $2\theta-1\geqslant\frac{10k-5}{48k^{2}-2k-5}$;
+(iii). $u_{k}(\theta)\leqslant p_{k}(\theta)$ if and only if $2\theta-1\geqslant\frac{7k-5}{32k^{2}-9k-5}$;
+(iv). $4\theta-2\leqslant u_{k}(\theta)$ if and only if $2\theta-1\leqslant\frac{1}{4k-1}$;
+(v). $4\theta-2\leqslant p_{k}(\theta)$ if and only if $2\theta-1\geqslant\frac{5}{24k+15}$;
+(vi). $l_{k}(\theta)<q_{k}(\theta)$ if and only if $2\theta-1>\frac{2k-1}{(4k-1)(2k+1)}$;
+(vii). $l_{k-1}(\theta)<u_{k}(\theta)$ if and only if $2\theta-1>\frac{1}{4k-1}$.
+Moreover, for $\frac{1}{2}<\theta<\frac{4}{7}$ we have
+$4\theta-2\leqslant\Gamma_{0}(\theta)\leqslant u_{2}(\theta)=\frac{5\theta-2}{3},$
+and for $\frac{5}{9}\leqslant\theta<\frac{4}{7}$ we have
+$\gamma^{*}(\theta)=\Gamma_{0}(\theta)=u_{2}(\theta)=\frac{5\theta-2}{3}.$      Proof.
+Each of (i)–(vii) is a linear inequality on $\theta$ and can be directly verified. Let $\frac{1}{2}<\theta<\frac{4}{7}$, then $0<2\theta-1<\frac{1}{7}$. The intervals $[\frac{5}{24k+15},\ \frac{1}{4k-1}]$ ($k\geqslant 2$) cover $(0,\ \frac{1}{7}]$ since $\frac{5}{24k+15}<\frac{1}{4k+3}$ and $\frac{5}{24k+15}\to 0$. Note that $q_{k}(\theta)=4\theta-2+\frac{2\theta-1}{2k-1}>4\theta-2$, by (iv) and (v) we know that there exists $k\geqslant 2$ such that $\min(u_{k}(\theta),p_{k}(\theta),q_{k}(\theta))\geqslant 4\theta-2$. We also have $\min(u_{k}(\theta),p_{k}(\theta),q_{k}(\theta))\leqslant u_{k}(\theta)\leqslant u_{2}(\theta)$. If $\theta\geqslant\frac{5}{9}$, then $2\theta-1\geqslant\frac{1}{9}$. By (i) and (iii), we have $q_{k}(\theta)\geqslant u_{k}(\theta)$ and $p_{k}(\theta)\geqslant u_{k}(\theta)$, hence $\Gamma_{0}(\theta)=u_{2}(\theta)=\frac{5\theta-2}{3}$. Note that $k_{0}(\theta)$ is the least integer $k\geqslant 2$ such that $l_{k}(\theta)<\Gamma_{0}(\theta)$. Now $l_{2}(\theta)=4-7\theta<u_{2}(\theta)$ gives $k_{0}=2$ and $\Gamma_{0}(\theta)=u_{2}(\theta)=\gamma^{*}(\theta)$, since $\theta>\frac{7}{13}$. ∎
+3. Computational Lemmas
+In this section we shall prove some lemmas that will be helpful in the proof of our Theorem 1 and Theorem 2.   Lemma 3.1.
+Suppose that $\alpha_{1}+\alpha_{2}+\alpha_{3}=1$, $\varepsilon\leqslant\alpha_{1}\leqslant\alpha_{2}\leqslant\alpha_{3}\leqslant 1-\theta$ and $\phi(\alpha_{j})\geqslant\frac{\varepsilon^{6}}{8}$ for $j=1,2,3$. Then for every $t\in[\frac{\varepsilon^{6}}{2},\ 1-\theta]$, we have
+$f(t)\geqslant\min\left(\frac{\varepsilon^{6}}{4},\ \phi(\alpha_{1})+\phi(\alpha_{2})+\phi(\alpha_{3})-\frac{w(\alpha_{3})}{4}\right).$      Proof.
+By Lemma 2.2 and (11), we have
+$f(t)\geqslant\sum_{j=1}^{3}\mathcal{R}_{\alpha_{j}}(t)-t\geqslant\sum_{j=1}^{3}\left(\min\left(\frac{t}{4},\ \phi(\alpha_{j})\right)+\frac{1}{4}\max(t-w(\alpha_{j}),0)\right)-\frac{t}{4}=F_{1}(t).$
+It is easy to see that $F_{1}(t)$ is continuous and piecewise-linear. By Lemma 2.2 we know that $4\phi(\alpha)\leqslant w(\alpha^{\prime})$ for any $0<\alpha,\alpha^{\prime}\leqslant 1-\theta$, hence we have
+$\frac{\varepsilon^{6}}{2}\leqslant 4\phi(\alpha_{1})\leqslant 4\phi(\alpha_{2})\leqslant 4\phi(\alpha_{3})\leqslant w(\alpha_{3})\leqslant w(\alpha_{2})\leqslant w(\alpha_{1})\leqslant 1-\theta$
+since $\phi(\alpha)$ is increasing and $w(\alpha)$ is decreasing. The slopes of $F_{1}(t)$ in the 7 intervals, given by $\frac{\varepsilon^{6}}{2}$, $1-\theta$ and the above 6 intermediate values, are
+$\frac{1}{2},\quad\frac{1}{4},\quad 0,\quad-\frac{1}{4},\quad 0,\quad\frac{1}{4},\quad\frac{1}{2}$
+respectively. Hence $F_{1}(t)$ is non-decreasing in $[\frac{\varepsilon^{6}}{2},\ 4\phi(\alpha_{3})]$, non-increasing in $[4\phi(\alpha_{3}),\ w(\alpha_{3})]$ and non-decreasing again in $[w(\alpha_{3}),\ 1-\theta]$. Since $F_{1}(\frac{\varepsilon^{6}}{2})=\frac{\varepsilon^{6}}{4}$, we only need to check the value of $F_{1}(w(\alpha_{3}))$. By Lemma 2.2, we have $\min\left(\frac{w(\alpha_{j})}{4},\ \phi(\alpha_{j})\right)=\phi(\alpha_{j})$ for $j=1,2,3$, hence
+$F_{1}(w(\alpha_{j}))=\phi(\alpha_{1})+\phi(\alpha_{2})+\phi(\alpha_{3})-\frac{w(\alpha_{j})}{4}+\frac{1}{4}\sum_{i}\max(w(\alpha_{j})-w(\alpha_{i}),0).$
+Since $w(\alpha_{3})\leqslant w(\alpha_{2})\leqslant w(\alpha_{1})$, we have
+$F_{1}(w(\alpha_{3}))=\phi(\alpha_{1})+\phi(\alpha_{2})+\phi(\alpha_{3})-\frac{w(\alpha_{3})}{4},$
+and the proof of Lemma 3.1 is completed. ∎    Lemma 3.2.
+Suppose that $\alpha_{1}+\alpha_{2}+\alpha_{3}=1$ and $\frac{5(1-\theta)}{8}\leqslant\alpha_{1}\leqslant\alpha_{2}\leqslant\alpha_{3}\leqslant 1-\theta$.
+(a). If $\alpha_{2}\leqslant\frac{5(1-\theta)}{6}$, then
+$\phi(\alpha_{1})+\phi(\alpha_{2})+\phi(\alpha_{3})-\frac{w(\alpha_{3})}{4}=\frac{\alpha_{3}-(6-10\theta)}{10}.$
+(b). If $\alpha_{1}\leqslant\frac{5(1-\theta)}{6}<\alpha_{2}\leqslant\alpha_{3}$, then
+$\phi(\alpha_{1})+\phi(\alpha_{2})+\phi(\alpha_{3})-\frac{w(\alpha_{3})}{4}\geqslant\frac{3}{8}-\frac{55}{64}(1-\theta).$
+(c). If $\alpha_{1}>\frac{5(1-\theta)}{6}$, then
+$\phi(\alpha_{1})+\phi(\alpha_{2})+\phi(\alpha_{3})-\frac{w(\alpha_{3})}{4}=\frac{1-3(1-\theta)+\alpha_{3}}{4}\geqslant\frac{1}{3}-\frac{3(1-\theta)}{4}.$      Proof.
+(a). If $\alpha_{3}\leqslant\frac{5(1-\theta)}{6}$, we have $\phi(\alpha_{1})+\phi(\alpha_{2})+\phi(\alpha_{3})=\frac{2}{5}-\frac{3(1-\theta)}{4}$ and $\frac{w(\alpha_{3})}{4}=\frac{1-\theta}{4}-\frac{\alpha_{3}}{10}$, hence
+$\phi(\alpha_{1})+\phi(\alpha_{2})+\phi(\alpha_{3})-\frac{w(\alpha_{3})}{4}=\frac{2}{5}-(1-\theta)+\frac{\alpha_{3}}{10}=\frac{\alpha_{3}-(6-10\theta)}{10}.$
+If $\alpha_{3}>\frac{5(1-\theta)}{6}$, we have
+$\displaystyle\ \phi(\alpha_{1})+\phi(\alpha_{2})+\phi(\alpha_{3})-\frac{w(\alpha_{3})}{4}$
+$\displaystyle=$ $\displaystyle\ \left(\frac{\alpha_{3}}{4}-\frac{1-\theta}{8}\right)+\left(\frac{2}{5}(1-\alpha_{3})-\frac{1-\theta}{2}\right)-\frac{3(1-\theta)}{8}+\frac{\alpha_{3}}{4}$
+$\displaystyle=$ $\displaystyle\ \frac{\alpha_{3}-(6-10\theta)}{10}.$
+(b). We have
+$\displaystyle\ \phi(\alpha_{1})+\phi(\alpha_{2})+\phi(\alpha_{3})-\frac{w(\alpha_{3})}{4}$
+$\displaystyle=$ $\displaystyle\ \left(\frac{\alpha_{2}+\alpha_{3}-(1-\theta)}{4}\right)+\left(\frac{2(1-\alpha_{2}-\alpha_{3})}{5}-\frac{1-\theta}{4}\right)-\frac{3(1-\theta)}{8}+\frac{\alpha_{3}}{4}$
+$\displaystyle=$ $\displaystyle\ \frac{2}{5}-\frac{7(1-\theta)}{8}+\frac{\alpha_{3}}{10}-\frac{3\alpha_{2}}{20}.$
+Since $\alpha_{2}\leqslant\alpha_{3}$ and $\alpha_{2}\leqslant\frac{\alpha_{2}+\alpha_{3}}{2}=\frac{1-\alpha_{1}}{2}\leqslant\frac{1}{2}-\frac{5(1-\theta)}{16}$, we have
+$\displaystyle\phi(\alpha_{1})+\phi(\alpha_{2})+\phi(\alpha_{3})-\frac{w(\alpha_{3})}{4}=$ $\displaystyle\ \frac{2}{5}-\frac{7(1-\theta)}{8}+\frac{\alpha_{3}}{10}-\frac{3\alpha_{2}}{20}$
+$\displaystyle\geqslant$ $\displaystyle\ \frac{2}{5}-\frac{7(1-\theta)}{8}-\frac{\alpha_{2}}{20}$
+$\displaystyle\geqslant$ $\displaystyle\ \frac{2}{5}-\frac{7(1-\theta)}{8}-\frac{1}{40}+\frac{1-\theta}{64}$
+$\displaystyle=$ $\displaystyle\ \frac{3}{8}-\frac{55}{64}(1-\theta).$
+(c). We have
+$\phi(\alpha_{1})+\phi(\alpha_{2})+\phi(\alpha_{3})-\frac{w(\alpha_{3})}{4}=\frac{1}{4}+\frac{3(1-\theta)}{8}-\frac{3(1-\theta)}{8}+\frac{\alpha_{3}}{4}=\frac{1-3(1-\theta)+\alpha_{3}}{4}.$
+Since $\alpha_{3}\geqslant\frac{1}{3}$, this is $\geqslant\frac{1}{3}-\frac{3(1-\theta)}{4}$. ∎    Lemma 3.3.
+Suppose that $\alpha_{1}+\alpha_{2}+\alpha_{3}=1$, $\alpha_{1}\geqslant\frac{1-\theta}{2}$, $\varepsilon\leqslant\alpha_{2},\alpha_{3}\leqslant 1-\theta$ and $\phi(\alpha_{j})\geqslant\frac{\varepsilon^{6}}{8}$ for $j=2,3$. Then for every $t\in[\frac{\varepsilon^{6}}{2},\ 1-\theta]$, we have
+$f(t)\geqslant\min\left(\frac{\varepsilon^{6}}{8},\ \phi(\alpha_{2})+\phi(\alpha_{3})-\frac{w(\max(\alpha_{2},\alpha_{3}))}{4}\right).$      Proof.
+The proof is similar to the proof of Lemma 3.1. By (10) we know that $P_{1}(t)\geqslant\frac{1}{2}\mathcal{R}_{2\alpha_{1}}(t)=\frac{t}{4}$. By Lemma 2.2, we have
+$f(t)\geqslant\frac{t}{4}+\sum_{j=2}^{3}\mathcal{R}_{\alpha_{j}}(t)-t\geqslant\sum_{j=2}^{3}\left(\min\left(\frac{t}{4},\ \phi(\alpha_{j})\right)+\frac{1}{4}\max(t-w(\alpha_{j}),0)\right)-\frac{t}{4}=F_{2}(t).$
+It is easy to see that $F_{2}(t)$ is continuous and piecewise-linear. By Lemma 2.2 we know that $4\phi(\alpha)\leqslant w(\alpha^{\prime})$ for any $0<\alpha,\alpha^{\prime}\leqslant 1-\theta$, hence we have
+$\frac{\varepsilon^{6}}{2}\leqslant 4\phi(\min(\alpha_{2},\alpha_{3}))\leqslant 4\phi(\max(\alpha_{2},\alpha_{3}))\leqslant w(\max(\alpha_{2},\alpha_{3}))\leqslant w(\min(\alpha_{2},\alpha_{3}))\leqslant 1-\theta$
+since $\phi(\alpha)$ is increasing and $w(\alpha)$ is decreasing. The slopes of $F_{2}(t)$ in the 5 intervals, given by $\frac{\varepsilon^{6}}{2}$, $1-\theta$ and the above 4 intermediate values, are
+$\frac{1}{4},\quad 0,\quad-\frac{1}{4},\quad 0,\quad\frac{1}{4}$
+respectively. Hence $F_{2}(t)$ is non-decreasing in $[\frac{\varepsilon^{6}}{2},\ 4\phi(\max(\alpha_{2},\alpha_{3}))]$, non-increasing in
+$[4\phi(\max(\alpha_{2},\alpha_{3})),\ w(\max(\alpha_{2},\alpha_{3}))]$ and non-decreasing again in $[w(\max(\alpha_{2},\alpha_{3})),\ 1-\theta]$. Since $F_{2}(\frac{\varepsilon^{6}}{2})=\frac{\varepsilon^{6}}{8}$, we only need to check the value of $F_{2}(w(\max(\alpha_{2},\alpha_{3})))$. Since we have
+$F_{2}(w(\max(\alpha_{2},\alpha_{3})))\geqslant\phi(\alpha_{2})+\phi(\alpha_{3})-\frac{w(\max(\alpha_{2},\alpha_{3}))}{4},$
+the proof of Lemma 3.3 is completed. ∎    Lemma 3.4.
+Suppose that $\alpha_{1}+\alpha_{2}+\alpha_{3}=1$, $\alpha_{1},\alpha_{2},\alpha_{3}\geqslant\varepsilon$ and
+$\frac{5(1-\theta)}{8}\leqslant\alpha_{2}\leqslant\min(\alpha_{3},1-\theta).$
+Assume that there exists an integer $k\geqslant 2$ such that
+$\frac{1}{k}\mathcal{R}_{k\alpha_{1}}(w(\alpha_{2}))>\frac{2(1-\theta)-\alpha_{2}-\min(\alpha_{3},1-\theta)}{2}+\varepsilon^{7}.$
+Then we have $f(t)>\varepsilon^{10}$ for every $t\in[\frac{\varepsilon^{6}}{2},\ 1-\theta]$. Moreover, we have $f(t)>\varepsilon^{10}$ for every $t\in[\frac{\varepsilon^{6}}{2},\ 1-\theta]$ if $\alpha_{2},\alpha_{3}\geqslant 1-\theta$.    Proof.
+Assume first that $\frac{5(1-\theta)}{8}\leqslant\alpha_{2}\leqslant\alpha_{3}\leqslant 1-\theta$. By (7) and (11), we have
+$f(t)\geqslant\frac{1}{k}\mathcal{R}_{k\alpha_{1}}(t)+\mathcal{R}_{\alpha_{2}}(t)+\mathcal{R}_{\alpha_{3}}(t)-t=F_{3}(t).$
+It is easy to see that $F_{3}(t)$ is continuous and piecewise-linear. For $t\in[\frac{\varepsilon^{6}}{2},\ \alpha_{2}-\frac{1-\theta}{2}]$, we have $\mathcal{R}_{\alpha_{2}}(t)=\mathcal{R}_{\alpha_{3}}(t)=\frac{t}{2}$, and by (7) we know that
+$f(t)=P_{1}(t)\geqslant\frac{1}{\lceil\frac{1-\theta}{\varepsilon}\rceil}\mathcal{R}_{\lceil\frac{1-\theta}{\varepsilon}\rceil\alpha_{1}}(t)=\frac{t}{2\lceil\frac{1-\theta}{\varepsilon}\rceil}>\varepsilon^{8}>\varepsilon^{10}$
+since $\alpha_{1}\geqslant\varepsilon$. Hence $f(t)>\varepsilon^{10}$ for $t\in[\frac{\varepsilon^{6}}{2},\ \alpha_{2}-\frac{1-\theta}{2}]$. For $t\in[\alpha_{2}-\frac{1-\theta}{2},\ w(\alpha_{2})]$, the slope of $\mathcal{R}_{\alpha_{2}}(t)$ is $\leqslant\frac{1}{4}$, the slope of $\mathcal{R}_{\alpha_{3}}(t)$ is $\leqslant\frac{1}{2}$, and the slope of $\frac{1}{k}\mathcal{R}_{k\alpha_{1}}(t)$ is $\leqslant\frac{1}{2k}\leqslant\frac{1}{4}$, hence $F_{3}(t)$ is non-increasing in $[\alpha_{2}-\frac{1-\theta}{2},\ w(\alpha_{2})]$. For $t\in[w(\alpha_{2}),\ 1-\theta]$, both $\mathcal{R}_{\alpha_{2}}(t)$ and $\mathcal{R}_{\alpha_{3}}(t)$ have slope $\frac{1}{2}$, hence $F_{3}(t)$ is non-decreasing in $[w(\alpha_{2}),\ 1-\theta]$. Thus, we only need to check the value of $F_{3}(w(\alpha_{2}))$. Now,
+$\displaystyle F_{3}(w(\alpha_{2}))=$ $\displaystyle\ \frac{1}{k}\mathcal{R}_{k\alpha_{1}}(w(\alpha_{2}))+\mathcal{R}_{\alpha_{2}}(w(\alpha_{2}))+\mathcal{R}_{\alpha_{3}}(w(\alpha_{2}))-w(\alpha_{2})$
+$\displaystyle=$ $\displaystyle\ \frac{1}{k}\mathcal{R}_{k\alpha_{1}}(w(\alpha_{2}))+w(\alpha_{2})-(1-\theta)+\frac{\alpha_{2}+\alpha_{3}}{2}-w(\alpha_{2})$
+$\displaystyle=$ $\displaystyle\ \frac{1}{k}\mathcal{R}_{k\alpha_{1}}(w(\alpha_{2}))+\frac{(2\theta-1)-\alpha_{1}}{2}>\varepsilon^{7}>\varepsilon^{10}$
+by (10) and our assumption.
+Assume next that $\frac{5(1-\theta)}{8}\leqslant\alpha_{2}\leqslant 1-\theta\leqslant\alpha_{3}$. By above discussions, we know that $f(t)>\varepsilon^{10}$ for $t\in[\frac{\varepsilon^{6}}{2},\ \alpha_{2}-\frac{1-\theta}{2}]$, and $F_{3}(t)$ is non-increasing in $[\alpha_{2}-\frac{1-\theta}{2},\ w(\alpha_{2})]$ and non-decreasing in $[w(\alpha_{2}),\ 1-\theta]$. Thus, we only need to check the value of $F_{3}(w(\alpha_{2}))$. Now,
+$\displaystyle F_{3}(w(\alpha_{2}))=$ $\displaystyle\ \frac{1}{k}\mathcal{R}_{k\alpha_{1}}(w(\alpha_{2}))+\mathcal{R}_{\alpha_{2}}(w(\alpha_{2}))+\mathcal{R}_{\alpha_{3}}(w(\alpha_{2}))-w(\alpha_{2})$
+$\displaystyle=$ $\displaystyle\ \frac{1}{k}\mathcal{R}_{k\alpha_{1}}(w(\alpha_{2}))+w(\alpha_{2})+\frac{\alpha_{2}-(1-\theta)}{2}-w(\alpha_{2})$
+$\displaystyle=$ $\displaystyle\ \frac{1}{k}\mathcal{R}_{k\alpha_{1}}(w(\alpha_{2}))+\frac{\alpha_{2}-(1-\theta)}{2}>\varepsilon^{7}>\varepsilon^{10}$
+by (10) and our assumption.
+If $\alpha_{2},\alpha_{3}\geqslant 1-\theta$, then we have $\mathcal{R}_{\alpha_{2}}(t)=\mathcal{R}_{\alpha_{3}}(t)=\frac{t}{2}$, and by (7) we know that
+$f(t)=P_{1}(t)\geqslant\frac{1}{\lceil\frac{1-\theta}{\varepsilon}\rceil}\mathcal{R}_{\lceil\frac{1-\theta}{\varepsilon}\rceil\alpha_{1}}(t)=\frac{t}{2\lceil\frac{1-\theta}{\varepsilon}\rceil}>\varepsilon^{8}>\varepsilon^{10}$
+since $\alpha_{1}\geqslant\varepsilon$. Now the proof of Lemma 3.4 is completed. ∎    Lemma 3.5.
+Suppose that $\alpha_{1}+\alpha_{2}+\alpha_{3}=1$ and $\alpha_{1},\alpha_{2},\alpha_{3}\geqslant\varepsilon$. Then we have $f(t)>\varepsilon^{10}$ for every $t\in[\frac{\varepsilon^{6}}{2},\ 1-\theta]$ if
+$|\alpha_{3}-\alpha_{2}|<2\theta-1,\quad\alpha_{3}\geqslant 1-\theta\quad\text{and}\quad\alpha_{1}\leqslant\frac{3(1-\theta)}{4}-\varepsilon^{5}.$      Proof.
+If $\theta>1-\varepsilon$, then we have $1-\theta<\varepsilon\leqslant\alpha_{2},\alpha_{3}$, and we have $f(t)>\varepsilon^{10}$ by Lemma 3.4. Now we can assume that $\theta\leqslant 1-\varepsilon$. Assume that $\alpha_{3}\geqslant 1-\theta$. If $\alpha_{2}\geqslant 1-\theta$, then we have $f(t)>\varepsilon^{10}$ by Lemma 3.4. Now we can assume that $\alpha_{2}<1-\theta$. Since $|\alpha_{3}-\alpha_{2}|<2\theta-1$ and $\alpha_{1}\leqslant\frac{3(1-\theta)}{4}$, we have
+$\alpha_{2}=\frac{1-\alpha_{1}-|\alpha_{3}-\alpha_{2}|}{2}>\frac{1-\alpha_{1}-2\theta+1}{2}=1-\theta-\frac{\alpha_{1}}{2}\geqslant\frac{5(1-\theta)}{8}.$
+By the discussions in Lemma 3.4, we only need to check the value of $F_{1}(w(\alpha_{2}))$. Now,
+$\displaystyle F_{3}(w(\alpha_{2}))=$ $\displaystyle\ \frac{1}{k}\mathcal{R}_{k\alpha_{1}}(w(\alpha_{2}))+\mathcal{R}_{\alpha_{2}}(w(\alpha_{2}))+\mathcal{R}_{\alpha_{3}}(w(\alpha_{2}))-w(\alpha_{2})$
+$\displaystyle=$ $\displaystyle\ \frac{1}{k}\mathcal{R}_{k\alpha_{1}}(w(\alpha_{2}))+w(\alpha_{2})+\frac{\alpha_{2}-(1-\theta)}{2}-w(\alpha_{2})$
+$\displaystyle=$ $\displaystyle\ \frac{1}{k}\mathcal{R}_{k\alpha_{1}}(w(\alpha_{2}))+\frac{\alpha_{2}-(1-\theta)}{2}=G(\alpha_{2}).$
+Note that $w(\alpha)$ has a slope $-\frac{2}{5}$ or $-1$, for fixed $k,\theta,\alpha_{1}$ and any $1-\theta-\frac{\alpha_{1}}{2}\leqslant z_{1}<z_{2}\leqslant 1-\theta$ we have
+$G(z_{2})-G(z_{1})\geqslant\frac{z_{2}-z_{1}}{2}-\frac{w(z_{1})-w(z_{2})}{2k}\geqslant\frac{k-1}{2k}(z_{2}-z_{1})>0.$
+Now we only need to find an integer $k\geqslant 2$ such that $G\left(1-\theta-\frac{\alpha_{1}}{2}\right)>\varepsilon^{7}$. We consider the following 3 cases:
+(1). $\varepsilon\leqslant\alpha_{1}<\frac{1-\theta}{3}$. Now $1-\theta-\frac{\alpha_{1}}{2}>\frac{5(1-\theta)}{6}$, and
+$w\left(1-\theta-\frac{\alpha_{1}}{2}\right)=\frac{3(1-\theta)}{2}-\left(1-\theta-\frac{\alpha_{1}}{2}\right)=\frac{1-\theta+\alpha_{1}}{2}.$
+Write $l=\lfloor\frac{1-\theta}{\alpha_{1}}\rfloor$. Taking $k=l\geqslant 3$. Then
+$\displaystyle G\left(1-\theta-\frac{\alpha_{1}}{2}\right)\geqslant$ $\displaystyle\ -\frac{\alpha_{1}}{4}+\frac{w\left(1-\theta-\frac{\alpha_{1}}{2}\right)-(1-\theta)+l\alpha_{1}}{2l}$
+$\displaystyle=$ $\displaystyle\ -\frac{\alpha_{1}}{4}+\frac{1-\theta+\alpha_{1}-2(1-\theta-l\alpha_{1})}{4l}$
+$\displaystyle\geqslant$ $\displaystyle\ \frac{-l\alpha_{1}+1-\theta+\alpha_{1}-2(1-\theta-l\alpha_{1})}{4l}$
+$\displaystyle=$ $\displaystyle\ \frac{\alpha_{1}-(1-\theta-l\alpha_{1})}{4l}.$
+Taking $k=l+1\geqslant 4$. Since $l+1\geqslant\lceil\frac{1-\theta}{\alpha_{1}}\rceil$, we have $\mathcal{R}_{k\alpha_{1}}\left(w\left(1-\theta-\frac{\alpha_{1}}{2}\right)\right)=\frac{w\left(1-\theta-\frac{\alpha_{1}}{2}\right)}{2}$. Then
+$\displaystyle G\left(1-\theta-\frac{\alpha_{1}}{2}\right)=$ $\displaystyle\ -\frac{\alpha_{1}}{4}+\frac{1-\theta+\alpha_{1}}{4(l+1)}$
+$\displaystyle=$ $\displaystyle\ \frac{1-\theta-l\alpha_{1}}{4(l+1)}.$
+Combining the two lower bounds, we have
+$\displaystyle G\left(1-\theta-\frac{\alpha_{1}}{2}\right)\geqslant$ $\displaystyle\ \frac{1}{2l+1}\left(l\frac{\alpha_{1}-(1-\theta-l\alpha_{1})}{4l}+(l+1)\frac{1-\theta-l\alpha_{1}}{4(l+1)}\right)$
+$\displaystyle=$ $\displaystyle\ \frac{\alpha_{1}}{4(2l+1)}.$
+Since $l\leqslant\frac{1-\theta}{\alpha_{1}}$, we have
+$G\left(1-\theta-\frac{\alpha_{1}}{2}\right)\geqslant\frac{\alpha_{1}}{4(2l+1)}\geqslant\frac{\alpha_{1}^{2}}{4(2(1-\theta)+\alpha_{1})}>\frac{\alpha_{1}^{2}}{12(1-\theta)}>\varepsilon^{3}>\varepsilon^{7}.$
+(2). $\frac{1-\theta}{3}\leqslant\alpha_{1}<\frac{1-\theta}{2}$. Now $\frac{3(1-\theta)}{4}<1-\theta-\frac{\alpha_{1}}{2}\leqslant\frac{5(1-\theta)}{6}$, and
+$w\left(1-\theta-\frac{\alpha_{1}}{2}\right)=1-\theta-\frac{2}{5}\left(1-\theta-\frac{\alpha_{1}}{2}\right)=\frac{3(1-\theta)+\alpha_{1}}{5}.$
+Since
+$G\left(1-\theta-\frac{\alpha_{1}}{2}\right)\geqslant-\frac{\alpha_{1}}{4}+\frac{1}{2}\mathcal{R}_{2\alpha_{1}}\left(w\left(1-\theta-\frac{\alpha_{1}}{2}\right)\right),$
+we only need to prove that
+$\mathcal{R}_{2\alpha_{1}}\left(w\left(1-\theta-\frac{\alpha_{1}}{2}\right)\right)>\frac{\alpha_{1}}{2}+\varepsilon^{6}.$
+By (9), this follows from the 3 conditions:
+$\frac{w\left(1-\theta-\frac{\alpha_{1}}{2}\right)}{2}-\frac{\alpha_{1}}{2}=\frac{3(1-\theta)-4\alpha_{1}}{10}>\varepsilon^{6},$
+$\frac{w\left(1-\theta-\frac{\alpha_{1}}{2}\right)-(1-\theta)+\frac{16}{5}\alpha_{1}}{4}-\frac{\alpha_{1}}{2}=\frac{7\alpha_{1}-2(1-\theta)}{20}>\varepsilon^{6},$
+$\frac{w\left(1-\theta-\frac{\alpha_{1}}{2}\right)-\frac{1-\theta}{2}+2\alpha_{1}}{4}-\frac{\alpha_{1}}{2}=\frac{(1-\theta)+2\alpha_{1}}{40}>\varepsilon^{6},$
+since $\frac{2(1-\theta)}{7}+\varepsilon^{5}<\frac{1-\theta}{3}\leqslant\alpha_{1}<\frac{1-\theta}{2}<\frac{3(1-\theta)}{4}-\varepsilon^{5}$.
+(3). $\frac{1-\theta}{2}\leqslant\alpha_{1}\leqslant\frac{3(1-\theta)}{4}-\varepsilon^{5}$. Now $\frac{5(1-\theta)}{8}<1-\theta-\frac{\alpha_{1}}{2}\leqslant\frac{3(1-\theta)}{4}$, and
+$w\left(1-\theta-\frac{\alpha_{1}}{2}\right)=1-\theta-\frac{2}{5}\left(1-\theta-\frac{\alpha_{1}}{2}\right)=\frac{3(1-\theta)+\alpha_{1}}{5}.$
+Now we have
+$\mathcal{R}_{2\alpha_{1}}\left(w\left(1-\theta-\frac{\alpha_{1}}{2}\right)\right)-\frac{\alpha_{1}}{2}=\frac{w\left(1-\theta-\frac{\alpha_{1}}{2}\right)}{2}-\frac{\alpha_{1}}{2}=\frac{3(1-\theta)-4\alpha_{1}}{10}>\varepsilon^{6}.$
+Combining the 3 cases, the proof of Lemma 3.5 is completed. ∎    Lemma 3.6.
+Suppose that $\alpha_{1}+\alpha_{2}+\alpha_{3}=1$ and $\alpha_{1},\alpha_{2},\alpha_{3}\geqslant\varepsilon$. Then we have $f(t)>\varepsilon^{10}$ for every $t\in[\frac{\varepsilon^{6}}{2},\ 1-\theta]$ if
+$\alpha_{1}\leqslant\alpha_{2}\leqslant 1-\theta\leqslant\alpha_{3}\quad\text{and}\quad\alpha_{1}+\alpha_{2}\geqslant\frac{5(1-\theta)}{4}+\varepsilon^{5}.$      Proof.
+If $\theta>1-\varepsilon$, then we have $1-\theta<\varepsilon\leqslant\alpha_{2},\alpha_{3}$, and we have $f(t)>\varepsilon^{10}$ by Lemma 3.4. Now we can assume that $\theta\leqslant 1-\varepsilon$. Since $\alpha_{1}\leqslant\alpha_{2}$ and $\alpha_{1}+\alpha_{2}\geqslant\frac{5(1-\theta)}{4}+\varepsilon^{5}$, we have $\alpha_{2}\geqslant\frac{5(1-\theta)}{8}+\frac{\varepsilon^{5}}{2}$.
+If $\alpha_{1}\geqslant\frac{1-\theta}{2}$, then $\frac{1}{2}\mathcal{R}_{2\alpha_{1}}(w(\alpha_{2}))=\frac{w(\alpha_{2})}{4}$, and $\frac{w(\alpha_{2})}{4}-\frac{1-\theta-\alpha_{2}}{2}=\phi(\alpha_{2})\geqslant\min(\frac{\varepsilon^{5}}{5},\frac{1-\theta}{12})>\varepsilon^{7}$ by Lemma 2.2. Now we have $f(t)>\varepsilon^{10}$ by Lemma 3.4.
+Let $\alpha_{1}<\frac{1-\theta}{2}$. Since $\alpha_{1}+\alpha_{2}\geqslant\frac{5(1-\theta)}{4}+\varepsilon^{5}$, we have $\frac{1-\theta}{2}\leqslant\frac{5(1-\theta)}{2}-2\alpha_{2}<2\alpha_{1}$. Since $\mathcal{R}_{\alpha}$ is non-decreasing, we have
+$\mathcal{R}_{2\alpha_{1}}(w(\alpha_{2}))\geqslant\mathcal{R}_{\frac{5(1-\theta)}{2}-2\alpha_{2}}(w(\alpha_{2})).$
+Now we only need to show that
+$\mathcal{R}_{\frac{5(1-\theta)}{2}-2\alpha_{2}}(w(\alpha_{2}))\geqslant 1-\theta-\alpha_{2}+\varepsilon^{7}.$
+If $\alpha_{2}\leqslant\frac{5(1-\theta)}{6}$, then $w(\alpha_{2})=1-\theta-\frac{2}{5}\alpha_{2}$ and
+$\frac{w(\alpha_{2})}{2}-(1-\theta-\alpha_{2})=\frac{4}{5}\alpha_{2}-\frac{1-\theta}{2}\geqslant\frac{2}{5}\varepsilon^{5}>\varepsilon^{7},$
+$\frac{w(\alpha_{2})-(1-\theta)+\frac{5(1-\theta)}{2}-2\alpha_{2}}{2}-(1-\theta-\alpha_{2})=\frac{1-\theta}{4}-\frac{1}{5}\alpha_{2}\geqslant\frac{1-\theta}{12}\geqslant\frac{\varepsilon}{12}>\varepsilon^{7}.$
+If $\alpha_{2}>\frac{5(1-\theta)}{6}$, then $w(\alpha_{2})=\frac{3(1-\theta)}{2}-\alpha_{2}$ and
+$\frac{w(\alpha_{2})}{2}-(1-\theta-\alpha_{2})=\frac{1}{2}\alpha_{2}-\frac{1-\theta}{4}\geqslant\frac{1-\theta}{16}\geqslant\frac{\varepsilon}{16}>\varepsilon^{7},$
+$\frac{w(\alpha_{2})-(1-\theta)+\frac{8}{5}\left(\frac{5(1-\theta)}{2}-2\alpha_{2}\right)}{4}-(1-\theta-\alpha_{2})=\frac{1-\theta}{8}-\frac{1}{20}\alpha_{2}\geqslant\frac{3(1-\theta)}{40}\geqslant\frac{3\varepsilon}{40}>\varepsilon^{7},$
+$\frac{w(\alpha_{2})-\frac{1-\theta}{2}+\frac{5(1-\theta)}{2}-2\alpha_{2}}{4}-(1-\theta-\alpha_{2})=\frac{1}{4}\alpha_{2}-\frac{1-\theta}{8}\geqslant\frac{1-\theta}{32}\geqslant\frac{\varepsilon}{32}>\varepsilon^{7}.$
+In both cases we have $\mathcal{R}_{\frac{5(1-\theta)}{2}-2\alpha_{2}}(w(\alpha_{2}))\geqslant 1-\theta-\alpha_{2}+\varepsilon^{7}$, hence $f(t)>\varepsilon^{10}$ by Lemma 3.4. Now the proof of Lemma 3.6 is completed. ∎
+4. Proof of Theorem 1 and Theorem 2
+By Lemma 2.1, we know that Theorem 2 is a direct corollary of Lemma 3.4. In order to prove Theorem 1, we first suppose that $\alpha_{1}<\gamma^{*}(\theta)-\varepsilon$. Without loss of generality, we can assume that $\alpha_{2}\leqslant\alpha_{3}$, and thus $\alpha_{3}-\alpha_{2}<2\theta-1$. We split the range of $\theta$ into two subranges.
+4.1. The range $\frac{1}{2}<\theta\leqslant\frac{31}{55}$
+Now we have $\gamma^{*}(\theta)=\max\left(\Gamma_{0}(\theta),\ u_{k_{0}(\theta)}(\theta)\right)$ and $\alpha_{1}<\max\left(\Gamma_{0}(\theta),\ u_{k_{0}(\theta)}(\theta)\right)-\varepsilon$. Since $u_{k}(\theta)=2\theta-1+\frac{1-\theta}{2k-1}\leqslant u_{2}(\theta)$, by Lemma 2.4 we have $\alpha_{1}<u_{2}(\theta)=\frac{5\theta-2}{3}<\frac{3(1-\theta)}{4}-\varepsilon^{5}$ ($\theta<\frac{17}{29}$). If $\alpha_{3}\geqslant 1-\theta$, the desired result holds by Lemma 3.5. Suppose that $\alpha_{3}<1-\theta$. Since $\alpha_{2}\leqslant\alpha_{3}$, we have $\alpha_{1}>1-2\alpha_{3}=2\theta-1$, and $\frac{\alpha_{1}-(2\theta-1)}{2}>0$. Since $\alpha_{2}=\frac{1-\alpha_{1}-(\alpha_{3}-\alpha_{2})}{2}>\frac{1-\alpha_{1}-(2\theta-1)}{2}=1-\theta-\frac{\alpha_{1}}{2}>\frac{5(1-\theta)}{8}$, we have $\frac{5(1-\theta)}{8}<\alpha_{2}\leqslant\alpha_{3}<1-\theta$. By Lemma 3.4, we need to find $k\geqslant 2$ such that
+$\frac{1}{k}\mathcal{R}_{k\alpha_{1}}(w(\alpha_{2}))>\frac{\alpha_{1}-(2\theta-1)}{2}+\varepsilon^{7}.$
+Since $\alpha_{2}\leqslant\frac{1-\alpha_{1}}{2}$ and $\frac{1-\alpha_{1}}{2}>\frac{5(1-\theta)}{6}$ ($\alpha_{1}>\frac{5\theta-2}{3}$), note that $w$ is decreasing and $\mathcal{R}_{k\alpha_{1}}$ is non-decreasing, we only need to show that
+$\frac{1}{k}\mathcal{R}_{k\alpha_{1}}\left(w\left(\frac{1-\alpha_{1}}{2}\right)\right)=\frac{1}{k}\mathcal{R}_{k\alpha_{1}}\left(\frac{2-3\theta+\alpha_{1}}{2}\right)>\frac{\alpha_{1}-(2\theta-1)}{2}+\varepsilon^{7}.$
+By (9), we have
+$\displaystyle\ \frac{1}{k}\mathcal{R}_{k\alpha_{1}}\left(\frac{2-3\theta+\alpha_{1}}{2}\right)-\frac{\alpha_{1}-(2\theta-1)}{2}$
+$\displaystyle\geqslant$ $\displaystyle\ \frac{1}{k}\min\left(\frac{2-3\theta+\alpha_{1}}{4}-k\frac{\alpha_{1}-(2\theta-1)}{2},\right.$
+$\displaystyle\ \qquad\qquad\qquad\max\left(\frac{\frac{2-3\theta+\alpha_{1}}{2}-(1-\theta)+k\alpha_{1}}{2}-k\frac{\alpha_{1}-(2\theta-1)}{2},\right.$
+$\displaystyle\ \qquad\qquad\qquad\qquad\min\left(\frac{\frac{2-3\theta+\alpha_{1}}{2}-\frac{1-\theta}{2}+k\alpha_{1}}{4}-k\frac{\alpha_{1}-(2\theta-1)}{2},\right.$
+$\displaystyle\ \left.\left.\left.\qquad\qquad\qquad\qquad\qquad\qquad\frac{\frac{2-3\theta+\alpha_{1}}{2}-(1-\theta)+\frac{8}{5}k\alpha_{1}}{4}-k\frac{\alpha_{1}-(2\theta-1)}{2}\right)\right)\right).$  (14)
+When $\alpha_{1}<\Gamma_{0}(\theta)-\varepsilon$, we choose $k\geqslant 2$ such that $\min\left(u_{k}(\theta),p_{k}(\theta),q_{k}(\theta)\right)$ reach the maximum value. By Lemma 2.3 and (14), we have
+$\displaystyle\ \frac{1}{k}\mathcal{R}_{k\alpha_{1}}\left(\frac{2-3\theta+\alpha_{1}}{2}\right)-\frac{\alpha_{1}-(2\theta-1)}{2}$
+$\displaystyle\geqslant$ $\displaystyle\ \frac{1}{k}\min\left(\frac{(2k-1)(u_{k}(\theta)-\alpha_{1})}{4},\ \frac{(4k-5)(p_{k}(\theta)-\alpha_{1})}{40},\ \frac{(2k-1)(q_{k}(\theta)-\alpha_{1})}{8}\right)\geqslant\frac{3\varepsilon}{80}>\varepsilon^{7},$
+and the desired result holds. When $\Gamma_{0}(\theta)-\varepsilon\leqslant\alpha_{1}<u_{k_{0}(\theta)}(\theta)$ (this only occurs when $u_{k_{0}(\theta)}(\theta)>\Gamma_{0}(\theta)$), we let $k=k_{0}(\theta)$. By the definition of $k_{0}(\theta)$, one can easily see that $k_{0}(\theta)$ is the smallest integer $k\geqslant 2$ such that $l_{k}(\theta)<\Gamma_{0}(\theta)$. Since $k_{0}(\theta)$, $\Gamma_{0}(\theta)$ and $l_{k}(\theta)$ are fixed for fixed $\theta$, we can choose $\varepsilon>0$ such that $l_{k}(\theta)+2\varepsilon<\Gamma_{0}(\theta)$. Now we have $l_{k}(\theta)<\Gamma_{0}(\theta)$, and thus $\alpha_{1}-l_{k}(\theta)\geqslant\Gamma_{0}(\theta)-l_{k}(\theta)-\varepsilon>\varepsilon$. Now by Lemma 2.3 and (14), we have
+$\displaystyle\ \frac{1}{k}\mathcal{R}_{k\alpha_{1}}\left(\frac{2-3\theta+\alpha_{1}}{2}\right)-\frac{\alpha_{1}-(2\theta-1)}{2}$
+$\displaystyle\geqslant$ $\displaystyle\ \frac{1}{k}\min\left(\frac{(2k-1)(u_{k}(\theta)-\alpha_{1})}{4},\ \frac{\alpha_{1}-l_{k}(\theta)}{4}\right)\geqslant\frac{\varepsilon}{4k}>\varepsilon^{7},$
+and the desired result holds. Now the proof of Theorem 1 in the range $\frac{1}{2}<\theta\leqslant\frac{31}{55}$ is completed.
+4.2. The range $\frac{31}{55}<\theta<1$
+Now we have $\alpha_{1}<\gamma^{*}(\theta)-\varepsilon\leqslant\frac{5\theta-1}{4}-\varepsilon$, and $\alpha_{3}\geqslant\frac{1-\alpha_{1}}{2}>\frac{5(1-\theta)}{8}+\frac{\varepsilon}{2}$. If $\theta\geqslant 1-\varepsilon$, then we have $\alpha_{2},\alpha_{3}\geqslant\varepsilon\geqslant 1-\theta$, and by Lemma 3.4 the desired result holds. Hence we can assume that $\theta<1-\varepsilon$. By (13), we know that $\phi(\alpha_{3})\geqslant\frac{\varepsilon}{12}$. If $\theta\leqslant\frac{17}{30}$, we also have $\alpha_{3}\geqslant\frac{1-\alpha_{1}}{2}>6-10\theta+\frac{\varepsilon}{2}$.
+If $\alpha_{1}\geqslant 1-\theta$, we can assume that $\alpha_{2}\leqslant\alpha_{3}<1-\theta$. Since we have $\alpha_{2}+\alpha_{3}=1-\alpha_{1}>\frac{5(1-\theta)}{4}+\varepsilon>\frac{5(1-\theta)}{4}+\varepsilon^{5}$, by Lemma 3.6 the desired result holds.
+If $\alpha_{1}<1-\theta\leqslant\alpha_{3}$, we can assume that $\alpha_{2}<1-\theta$. If $\alpha_{1}\leqslant\frac{3(1-\theta)}{4}-\varepsilon^{5}$, then by Lemma 3.5 the desired result holds. If $\alpha_{1}>\frac{3(1-\theta)}{4}-\varepsilon^{5}$, we have
+$\alpha_{1}+\alpha_{2}>\alpha_{1}+\left(1-\theta-\frac{\alpha_{1}}{2}\right)=\frac{11(1-\theta)}{8}-\frac{\varepsilon^{5}}{2},$
+and by Lemma 3.6 the desired result holds.
+If $\alpha_{1},\alpha_{3}<1-\theta$, we have $\alpha_{2}<\alpha_{3}<1-\theta$ and $\theta<\frac{2}{3}$. Now we have $\alpha_{1}>1-2\alpha_{3}>2\theta-1$ and $\alpha_{2}>1-\theta-\frac{\alpha_{1}}{2}>\frac{1-\theta}{2}$. If $\alpha_{2}<\frac{5(1-\theta)}{8}+\varepsilon$, we have $\alpha_{1}>1-\alpha_{2}-\alpha_{3}>1-\frac{13(1-\theta)}{8}-\varepsilon>\frac{5(1-\theta)}{8}+\varepsilon$ and $\phi(\alpha_{1})\geqslant\frac{\varepsilon}{12}$, since $\theta>\frac{5}{9}$. Now Lemma 3.3 gives
+$f(t)\geqslant\min\left(\frac{\varepsilon^{6}}{8},\ \phi(\alpha_{1})+\phi(\alpha_{3})-\frac{w(\max(\alpha_{1},\alpha_{3}))}{4}\right).$
+If $\alpha_{1},\alpha_{3}\leqslant\frac{5(1-\theta)}{6}$, then
+$\displaystyle\phi(\alpha_{1})+\phi(\alpha_{3})-\frac{w(\max(\alpha_{1},\alpha_{3}))}{4}=$ $\displaystyle\ \frac{2}{5}(1-\alpha_{2})-\frac{3(1-\theta)}{4}+\frac{\max(\alpha_{1},\alpha_{3})}{10}$
+$\displaystyle\geqslant$ $\displaystyle\ \frac{9}{20}(1-\alpha_{2})-\frac{3(1-\theta)}{4}$
+$\displaystyle>$ $\displaystyle\ \frac{9}{20}-\frac{33(1-\theta)}{32}-\varepsilon=\frac{33}{32}\left(\theta-\frac{31}{55}\right)-\varepsilon.$
+If exactly one of $\alpha_{1}$ and $\alpha_{3}$ is $>\frac{5(1-\theta)}{6}$, then
+$\displaystyle\phi(\alpha_{1})+\phi(\alpha_{3})-\frac{w(\max(\alpha_{1},\alpha_{3}))}{4}=$ $\displaystyle\ \left(\frac{\max(\alpha_{1},\alpha_{3})}{4}-\frac{1-\theta}{8}\right)+\left(\frac{2\min(\alpha_{1},\alpha_{3})}{5}-\frac{1-\theta}{4}\right)$
+$\displaystyle-\frac{1}{4}\left(\frac{3(1-\theta)}{2}-\max(\alpha_{1},\alpha_{3})\right)$
+$\displaystyle=$ $\displaystyle\ \frac{2}{5}(1-\alpha_{2})-\frac{3(1-\theta)}{4}+\frac{\max(\alpha_{1},\alpha_{3})}{10}$
+$\displaystyle>$ $\displaystyle\ \frac{2}{5}-\frac{1-\theta}{4}-\frac{3(1-\theta)}{4}+\frac{1-\theta}{12}-\varepsilon=\frac{11}{12}\left(\theta-\frac{31}{55}\right)-\varepsilon.$
+If $\alpha_{1},\alpha_{3}>\frac{5(1-\theta)}{6}$, then
+$\displaystyle\phi(\alpha_{1})+\phi(\alpha_{3})-\frac{w(\max(\alpha_{1},\alpha_{3}))}{4}=$ $\displaystyle\ \frac{\alpha_{1}+\alpha_{3}+\max(\alpha_{1},\alpha_{3})}{4}-\frac{5(1-\theta)}{8}$
+$\displaystyle\geqslant$ $\displaystyle\ \frac{3}{8}(1-\alpha_{2})-\frac{5(1-\theta)}{8}$
+$\displaystyle>$ $\displaystyle\ \frac{3}{8}-\frac{55(1-\theta)}{64}-\varepsilon=\frac{55}{64}\left(\theta-\frac{31}{55}\right)-\varepsilon.$
+Since for every $\theta>\frac{31}{55}$ we can choose $\varepsilon>0$ such that $\theta-\frac{31}{55}>10\varepsilon$, the desired result follows from Lemma 3.3.
+If $\alpha_{1},\alpha_{2}\geqslant\frac{5(1-\theta)}{8}+\varepsilon$, we have $\frac{5(1-\theta)}{8}+\varepsilon\leqslant\alpha_{1},\alpha_{2},\alpha_{3}<1-\theta$ and $\phi(\alpha_{j})\geqslant\frac{\varepsilon}{12}$ for $j=1,2,3$. Now Lemma 3.1 gives
+$f(t)\geqslant\min\left(\frac{\varepsilon^{6}}{4},\ \phi(\alpha_{1})+\phi(\alpha_{2})+\phi(\alpha_{3})-\frac{w(\max(\alpha_{1},\alpha_{3}))}{4}\right).$
+If exactly two of the three $\alpha_{j}$ are $>\frac{5(1-\theta)}{6}$, by Lemma 3.2 we have
+$\phi(\alpha_{1})+\phi(\alpha_{2})+\phi(\alpha_{3})-\frac{w(\max(\alpha_{1},\alpha_{3}))}{4}\geqslant\frac{3}{8}-\frac{55}{64}(1-\theta)=\frac{55}{64}\left(\theta-\frac{31}{55}\right)>\varepsilon,$
+since for every $\theta>\frac{31}{55}$ we can choose $\varepsilon>0$ such that $\theta-\frac{31}{55}>10\varepsilon$. If all three $\alpha_{j}$ are $>\frac{5(1-\theta)}{6}$, by Lemma 3.2 we have
+$\phi(\alpha_{1})+\phi(\alpha_{2})+\phi(\alpha_{3})-\frac{w(\max(\alpha_{1},\alpha_{3}))}{4}=\frac{1-3(1-\theta)+\alpha_{3}}{4}\geqslant\frac{1}{3}-\frac{3(1-\theta)}{4}>\varepsilon,$
+since $\theta>\frac{5}{9}+10\varepsilon$. Otherwise we have, by Lemma 3.2,
+$\phi(\alpha_{1})+\phi(\alpha_{2})+\phi(\alpha_{3})-\frac{w(\max(\alpha_{1},\alpha_{3}))}{4}=\frac{\max(\alpha_{1},\alpha_{3})-(6-10\theta)}{10}.$
+Since $\max(\alpha_{1},\alpha_{3})\geqslant\frac{1}{3}$, if $\theta>\frac{17}{30}$, we can choose $\varepsilon>0$ such that $\theta-\frac{17}{30}>\varepsilon$, and we have
+$\frac{\max(\alpha_{1},\alpha_{3})-(6-10\theta)}{10}>\varepsilon.$
+If $\theta\leqslant\frac{17}{30}$, we know that $\max(\alpha_{1},\alpha_{3})\geqslant\alpha_{3}\geqslant\frac{1-\alpha_{1}}{2}>6-10\theta+\frac{\varepsilon}{2}$, and
+$\frac{\max(\alpha_{1},\alpha_{3})-(6-10\theta)}{10}\geqslant\frac{\varepsilon}{20}.$
+Hence the desired result follows in all cases.
+If $\alpha_{1}<\frac{5(1-\theta)}{8}+\varepsilon$ and $\alpha_{2}\geqslant\frac{5(1-\theta)}{8}+\varepsilon$, we have $2\theta-1<\alpha_{1}<\frac{5(1-\theta)}{8}+\varepsilon$. Since for every $\theta>\frac{31}{55}$ we can choose $\varepsilon>0$ such that $\theta-\frac{31}{55}>10\varepsilon$, we have
+$u_{2}(\theta)-\alpha_{1}=\frac{5\theta-2}{3}-\alpha_{1}>\frac{5\theta-2}{3}-\frac{5(1-\theta)}{8}-\varepsilon=\frac{55\theta-31}{24}-\varepsilon>\varepsilon$
+and
+$\alpha_{1}-l_{2}(\theta)=\alpha_{1}+7\theta-4>9\theta-5>\varepsilon.$
+Since $\frac{5(1-\theta)}{8}+\varepsilon\leqslant\alpha_{2}\leqslant\alpha_{3}<1-\theta$, by Lemma 3.4, we only need to show that
+$\frac{1}{2}\mathcal{R}_{2\alpha_{1}}(w(\alpha_{2}))>\frac{\alpha_{1}-(2\theta-1)}{2}+\varepsilon^{7}.$
+Since $\alpha_{2}\leqslant\frac{1-\alpha_{1}}{2}$, $w$ is decreasing and $\mathcal{R}_{2\alpha_{1}}$ is non-decreasing, we have
+$\frac{1}{2}\mathcal{R}_{2\alpha_{1}}(w(\alpha_{2}))\geqslant\frac{1}{2}\mathcal{R}_{2\alpha_{1}}\left(w\left(\frac{1-\alpha_{1}}{2}\right)\right)=\frac{1}{2}\mathcal{R}_{2\alpha_{1}}\left(\frac{2-3\theta+\alpha_{1}}{2}\right).$
+By (9) and Lemma 2.3, we have
+$\frac{1}{2}\mathcal{R}_{2\alpha_{1}}\left(\frac{2-3\theta+\alpha_{1}}{2}\right)-\frac{\alpha_{1}-(2\theta-1)}{2}\geqslant\frac{1}{2}\min\left(\frac{3(u_{2}(\theta)-\alpha_{1})}{4},\ \frac{\alpha_{1}-l_{2}(\theta)}{4}\right)>\frac{\varepsilon}{8},$
+and the desired result holds. Now the proof of Theorem 1 in the range $\frac{31}{55}<\theta<1$ is completed. Combining the two ranges, the proof of Theorem 1 is completed.
+AI declaration
+ChatGPT-6 Astra (OpenAI) and Claude Opus 5.5 (Anthropic) were used in some numerical calculations and verifications in the proof of Theorem 1 and Theorem 2, and in the preparation of the manuscript.
+References
+[1] R. C. Baker, G. Harman, and J. Pintz (1997)  The exceptional set for Goldbach’s problem in short intervals.  In Sieve methods, exponential sums and their applications in number theory,  ed. G. R. H. Greaves, G. Harman and M. N. Huxley, Cambridge University Press, pp. 1–54.  Cited by: §1.
+[2] R. C. Baker, G. Harman, and J. Pintz (2001)  The difference between consecutive primes, II.  Proc. London Math. Soc. 83 (3), pp. 532–562.  External Links: Document  Cited by: §1, §1, Abstract..
+[3] B. Chen, V. Gupta, and Y. C. Li (2025)  Large value estimates for Dirichlet polynomials with characters and zero density of Dirichlet $L$-functions.  arXiv e-prints, pp. arXiv:2507.08296.  External Links: Document, 2507.08296  Cited by: §1, §2, Abstract..
+[4] L. Guth and J. Maynard (2026)  New large value estimates for Dirichlet polynomials.  Ann. of Math. 203 (2), pp. 623–675.  Cited by: §1, §2, Abstract..
+[5] G. Harman (2007)  Prime-detecting sieves.  London Mathematical Society Monographs (New Series), Vol. 33, Princeton University Press, Princeton, NJ.  Cited by: §1, Notation.
+[6] H. Iwaniec and E. Kowalski (2004)  Analytic number theory.  American Mathematical Society Colloquium Publications, Vol. 53, American Mathematical Society, Providence, RI.  External Links: ISBN 0-8218-3633-1, Document, Link, MathReview (K. Soundararajan)  Cited by: §2.
+[7] R. Li (2025)  The number of primes in short intervals and numerical calculations for Harman’s sieve.  arXiv e-prints, pp. arXiv:2308.04458.  External Links: Document, 2308.04458  Cited by: §1, §1, Abstract..
+[8] K. Matomäki, M. Pandey, J. Pliego, J. Teräväinen, and M. Wang (2026)  Higher order uniformity of the primes and cancellation of the Möbius function in shorter intervals.  arXiv e-prints, pp. arXiv:2610.09567.  External Links: Document, 2610.09567  Cited by: §1, §2, §2, §2, Abstract..         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

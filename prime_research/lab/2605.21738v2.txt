@@ -1,0 +1,857 @@
+Asymptotic Rank Speedup Theorems, Revisited              Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract
+1 Introduction
+Our approach.
+Small Coppersmith–Winograd tensor.
+Improved general upper bound on asymptotic rank.
+2 Technique overview
+2.1 Strassen calculus: Bounds via asymptotic spectrum
+2.2 Speedup theorems
+3 Preliminaries
+3.1 Tensors
+4 Strassen calculus
+4.1 Matrix multiplication
+4.2 Toy example
+4.3 Complicated example
+5 Speedup theorems
+5.1 Notation and blockwise restrictions
+5.2 Free-lunch speedup theorem
+5.2.1 Isolated summand
+5.3 Speedup by one slice
+5.4 Direct sum and compression of matrix multiplication
+6 Instantiations of speedup theorems
+7 Applications
+7.1 Small CW tensors
+7.2 General tensors
+7.3 A direct sum identity
+References
+A Degenerations between direct sums of matrix multiplication
+A.1 Strassen duality and asymptotic sum inequality in general rings
+General framework of Strassen duality.
+Relativization of matrix multiplication.
+Asymptotic sum inequality.
+B Analysis facts      License: arXiv.org perpetual non-exclusive license   arXiv:2605.21738v2 [cs.CC] 23 Sep 2026
+Asymptotic Rank Speedup Theorems, Revisited   Josh Alman ††thanks: Columbia University. josh@cs.columbia.edu. Supported in part by NSF Grant CCF-2238221 and a Packard Foundation Fellowship.   Baitian Li ††thanks: Columbia University. bl3052@columbia.edu. Supported in part by NSF Grant CCF-2238221, a Packard Foundation Fellowship, and a Columbia SEAS Presidential Fellowship. Abstract
+Motivated by fast matrix multiplication and recent connections between asymptotic tensor rank and fine-grained complexity, we revisit classical tools from the matrix multiplication literature and develop a framework for obtaining improved asymptotic rank upper bounds for tensors beyond matrix multiplication.
+In the 1980s, Coppersmith–Winograd and Strassen discovered a series of speedup theorems for asymptotic rank: in certain regimes, one can extract additional terms from a border rank upper bound on a tensor $T$, and then use these terms to obtain an improved asymptotic rank of $T$. We establish general speedup theorems that subsume these results and enable quantitative improvements. Two representative applications are:
+(1)
+The asymptotic rank of the small Coppersmith–Winograd tensor $\mathrm{cw}_{q}$ is less than its border rank. For instance, we prove $\AR(\mathrm{cw}_{2})<3.931$, improving on $\BR(\mathrm{cw}_{2})=4$. It is known that $\AR(\mathrm{cw}_{2})=3$ would imply $\omega=2$.
+(2)
+A general improvement over Strassen’s bound: we obtain an upper bound below $d^{2\omega/3}$ on the asymptotic rank of any $d\times d\times d$ tensor.
+To make full use of speedups, we analyze degenerations in which both sides are nontrivial direct sums, a setting where the optimal quantitative bound one can achieve was previously unclear. We do so via an approach we call Strassen calculus: a systematic method for converting such degeneration data into explicit asymptotic rank bounds using Strassen’s theory of the asymptotic spectrum.
+1 Introduction
+The exponent of matrix multiplication, $\omega$, is defined as the smallest real number such that two $n\times n$ matrices can be multiplied using at most $n^{\omega+o(1)}$ field operations. Because of the fundamental and widespread applications of matrix multiplication algorithms, determining the value of $\omega$ has become one of the most important open problems in computer science. Strassen’s famous algorithm [43] showed the first nontrivial bound $\omega\leq\log_{2}(7)<2.81$. Since then, a long line of follow-up work has culminated in the current best bound $\omega<2.371339$ [1]. The only known lower bound is the straightforward $\omega\geq 2$, since the input and output sizes are $n^{2}$. In fact, it is frequently conjectured that $\omega=2$.
+It has been known since Strassen’s work [44] that determining $\omega$ is equivalent to understanding the asymptotic rank of the matrix multiplication tensor. In fact, there are three different rank notions for a (3-mode/3-dimensional) tensor $T$ which have played a prominent role in the study of matrix multiplication algorithms: the rank $\Rk(T)$, the border rank $\BR(T)$ (roughly, the smallest $r$ such that $T$ is the limit of a sequence of tensors of rank $r$), and the asymptotic rank $\AR(T)$, where one takes the ranks of large tensor powers of $T$:
+$\AR(T):=\lim_{n\to\infty}(\Rk(T^{\otimes n})^{1/n}).$
+For instance, Strassen’s algorithm [43] showed that the rank of the tensor for multiplying $2\times 2$ matrices is at most 7. More generally, because of the recursive structure of matrix multiplication under tensor products, to upper bound $\omega$ it suffices to bound the asymptotic rank of matrix multiplication tensors. It also suffices to bound the border rank because of a connection due to Bini [8] which showed that, for any tensor $T$, we have
+$\AR(T)\leq\BR(T)\leq\Rk(T).$
+More recently, the asymptotic rank of tensors has found other algorithmic applications beyond matrix multiplication. Björklund and Kaski [11] and Pratt [34] showed that improved asymptotic rank bounds for certain tensors would give a faster algorithm for the Set Cover problem, which is conjectured in fine-grained complexity theory to be impossible. Follow-up work showed similar connections for other algorithmic problems including computing the chromatic number of a graph [9] and computing the permanent of a matrix [10]. Many exponential and parameterized algorithms rely on a (generalized) convolution problem, the complexity of which is determined by the asymptotic rank of the corresponding tensor [14].
+Amazingly, Strassen conjectured that every tensor has the minimum possible asymptotic rank given its dimensions (as long as it is “tight”, a technical condition satisfied by most tensors of interest):   Conjecture 1.1 (Asymptotic Rank Conjecture [45]).
+Every $d\times d\times d$ tensor $T$ which is concise and tight has $\AR(T)=d$.
+This would imply $\omega=2$ and lead to breakthrough algorithms for all the aforementioned problems.
+Unfortunately, despite the importance of asymptotic rank, we don’t know many techniques for bounding the asymptotic rank of a tensor $T$ beyond bounding the border rank of $T$ or a small tensor power of $T$. Even this approach, which often gives suboptimal bounds, is difficult to use, as bounding the rank or border rank of fairly small tensors has proven to be quite challenging. For example, it remains an open problem to determine the rank or border rank of $\langle 3,3,3\rangle$, the tensor for multiplying $3\times 3$ matrices (which is a $9\times 9\times 9$ tensor).
+Beyond this, the two most successful techniques for bounding asymptotic rank for the purposes of bounding $\omega$ have been the laser method (a combinatorial technique for restricting tensor powers of structured tensors into direct sums of matrix multiplication tensors), and the asymptotic sum inequality (a.k.a. Schönhage’s $\tau$ theorem) for taking advantage of such direct sums:   Theorem 1.1 (Asymptotic Sum Inequality [38]).
+Suppose a direct sum of matrix multiplication tensors has a border rank bound
+$\BR\left(\bigoplus_{i=1}^{\ell}\langle n_{i},m_{i},p_{i}\rangle\right)\leq r,$
+and that this is nontrivial (i.e., $n_{i}m_{i}p_{i}>1$ for at least one $i$). Let $\tau$ be the unique solution of the transcendental equation
+$\sum_{i=1}^{\ell}(n_{i}m_{i}p_{i})^{\tau}=r.$
+Then, $\omega\leq 3\tau$.
+It was then shown in follow-up work of Coppersmith and Winograd [22] that the asymptotic sum inequality is never tight: One always has the strict inequality $\omega<3\tau$! Their proof is constructive, in the sense that they found a systematic way to convert a given direct sum construction $\BR(T)\leq r$ into another one $\BR(T^{\prime})\leq r^{\prime}$, which yields a more effective bound on the matrix multiplication exponent $\omega$.
+This type of result is reminiscent of Blum’s classical speedup theorem for Turing machines [13], and so we refer to such results as speedup theorems in this paper. That said, Blum’s speedup theorem concerns non-constructible time functions, whereas the tensor speedup theorems we discuss here concern explicit problems of great interest like matrix multiplication.
+Our approach.
+In this paper, we revisit the approach of bounding the asymptotic ranks of tensors via speedup theorems. We establish a generalization of prior speedup theorems, and analyze them using a method we call Strassen calculus which makes use of Strassen’s theory of the asymptotic spectrum, in order to give new quantitative asymptotic rank bounds. We will discuss this in much more detail in Section 2 below, but we first present some applications of our approach.
+Small Coppersmith–Winograd tensor.
+As a main application, we give the first nontrivial upper bound on the asymptotic rank of the small Coppersmith–Winograd tensor, $\mathrm{cw}_{q}$. This is, for any integer $q\geq 2$, the $(q+1)\times(q+1)\times(q+1)$ tensor given by
+$\mathrm{cw}_{q}=\sum_{i=1}^{q}x_{0}y_{i}z_{i}+x_{i}y_{0}z_{i}+x_{i}y_{i}z_{0}.$
+The $\mathrm{cw}_{q}$ tensor was introduced in the celebrated work of Coppersmith and Winograd [23]. They further developed Strassen’s laser method, and applied it first to $\mathrm{cw}_{q}$ as their easy (warmup) construction [23, §6], then later to the big Coppersmith–Winograd tensor, $\mathrm{CW}_{q}$, the $(q+2)\times(q+2)\times(q+2)$ tensor which adds three “corner terms” to $\mathrm{cw}_{q}$,
+$\mathrm{CW}_{q}=x_{0}y_{0}z_{q+1}+x_{0}y_{q+1}z_{0}+x_{q+1}y_{0}z_{0}+\mathrm{cw}_{q}.$
+Coppersmith and Winograd showed that both $\mathrm{cw}_{q}$ and $\mathrm{CW}_{q}$ have border rank $q+2$ (and thus, asymptotic rank at most $q+2$). By virtue of the extra corner terms, they found $\mathrm{CW}_{q}$ to be more valuable in their laser method analysis, giving their bound $\omega<2.376$. The big tensor $\mathrm{CW}_{q}$ has since been used for all record-holding bounds on $\omega$, including the current bound $\omega<2.371339$ [1].
+However, the tensor $\mathrm{CW}_{q}$ is now known to be subject to a number of barrier results [6, 3, 18, 4] which show that it is not valuable enough to prove $\omega=2$. (The exact numerical barrier depends on which techniques one allows to analyze $\mathrm{CW}_{q}$, but the most general shows that even with the theoretically optimal asymptotic restrictions/degenerations, one cannot achieve a better bound on $\omega$ than $2.16$ using $\mathrm{CW}_{q}$.)
+There is no known barrier like this to using $\mathrm{cw}_{q}$. The key difference is in the dimensions of $\mathrm{cw}_{q}$ compared to $\mathrm{CW}_{q}$. Since $\mathrm{CW}_{q}$ is a concise (roughly meaning “nondegenerate”) tensor of dimensions $(q+2)\times(q+2)\times(q+2)$, it follows that $\AR(\mathrm{CW}_{q})\geq q+2$, and so the bound $\AR(\mathrm{CW}_{q})\leq q+2$ from [23] is tight. By contrast, for $\mathrm{cw}_{q}$ there is a gap between the lower bound $\AR(\mathrm{cw}_{q})\geq q+1$ from its dimensions, and the upper bound $\AR(\mathrm{CW}_{q})\leq q+2$ from [23]. Using their laser method analysis, Coppersmith and Winograd [23, §11] observed that closing this gap could have major implications:   Theorem 1.2 ([23]).
+If $\AR(\mathrm{cw}_{2})=3$ then $\omega=2$.
+Prior to our work, no bound better than Coppersmith and Winograd’s border rank bound $\AR(\mathrm{cw}_{2})\leq\BR(\mathrm{cw}_{2})=4$ was known. But because of Theorem 1.2, many prior works have studied and asked about improved bounds on $\AR(\mathrm{cw}_{q})$. See, for instance, [15, Remark 15.44 and Exercise 15.25], [12, Problem 9.8], and [21, Question 3].
+Most recently, Conner, Landsberg, Gesmundo, and Ventura [21] studied whether the border ranks of small Kronecker powers $\mathrm{cw}_{q}^{\otimes k}$ for $k=2,3$ could be used to improve the upper bound on $\AR(\mathrm{cw}_{q})$, but they achieved a negative result: $\BR(\mathrm{cw}_{q}^{\otimes 2})=(q+2)^{2}$ (for all $q>2$) and $\BR(\mathrm{cw}_{q}^{\otimes 3})=(q+2)^{3}$ (for all $q>4$). This suggests that one may need to take large Kronecker powers of $\mathrm{cw}_{q}$ before any border rank submultiplicativity is observed.
+As an application of our approach for bounding the asymptotic ranks of tensors, we achieve the first upper bound improvement:   Theorem 1.3.
+$\AR(\mathrm{cw}_{2})<3.931$.
+More generally, for any $q\geq 2$, we show there is a $\delta_{q}>0$ such that $\AR(\mathrm{cw}_{q})<q+2-\delta_{q}$; a table of these bounds for $2\leq q\leq 10$ is given in Table 1 in Section 7.1 below.
+We remark that, in hindsight, the existence of such a $\delta_{q}>0$ actually follows from Strassen’s original work on the asymptotic spectrum [41, Theorem 3.14]. That said, we believe that a quantitative bound on how large $\delta_{q}$ is requires the new analysis we introduce here. We will discuss this more in the technique overview in the next section.
+Improved general upper bound on asymptotic rank.
+Beyond Theorem 1.3, we prove additional upper bounds on the asymptotic rank of tensors, as well as new restrictions involving direct sums of tensors of interest. As one example, we obtain a new upper bound on the maximum possible asymptotic rank of a $d\times d\times d$ tensor.
+For small $d$, the generic rank bounds [39, 32] already yield nontrivial estimates, and recent geometric methods can slightly improve them [29, 31]; however, these bounds remain $\Omega(d^{2})$. For larger $d$, the best known general upper bound instead comes from a generic reduction of an arbitrary tensor to matrix multiplication, which implies that every $d\times d\times d$ tensor $T$ satisfies $\AR(T)\leq d^{\frac{2}{3}\omega}$ [41].
+It is natural to wonder whether this can be improved, and recently Kaski [30, Open Problem 1] asked this explicitly in the context of further understanding sequences of tensors related to Strassen’s asymptotic rank conjecture. We improve it as follows:   Theorem 1.4.
+For any $d\geq 3$, any $d\times d\times d$ tensor $T$ satisfies
+$\AR(T)\leq\sqrt{d^{\frac{4}{3}\omega}-\left\lfloor\frac{d}{3}\right\rfloor\cdot(2^{\frac{\omega}{3}}-1)d^{\frac{2}{3}\omega}}<d^{\frac{2}{3}\omega}.$
+2 Technique overview
+2.1 Strassen calculus: Bounds via asymptotic spectrum
+Traditionally, techniques for bounding the matrix multiplication exponent $\omega$ proceed by constructing a chain of border-rank upper bounds. This requires carefully tracking the orders of magnitude of intermediate tensors, and typically culminates in a degeneration of the form $\langle n,n,n\rangle\trianglelefteq\langle r\rangle$, which bounds $\omega$ via the basic inequality $\omega\leq\log_{n}\BR(\langle n,n,n\rangle)$. A major drawback is that these arguments often rely on ad hoc derivation chains. A prominent example is the standard proof of the asymptotic sum inequality (cf. [15, §15.5], [12, §7]), which hinges on a specific and rather involved degeneration.
+Furthermore, it is often unclear whether such a derivation yields the optimal bound theoretically obtainable from a given set of inequalities. For instance, in 1981, Schönhage [38] obtained the (record-holding at the time) bound $\omega<2.521801$ by proving and analyzing the direct sum degeneration (specifically, setting $k=5$ and $n=10$):
+$\langle 1,k,2n\rangle\oplus\langle n,2,k\rangle\oplus\langle 2k,n,1\rangle\trianglelefteq\langle 2(n+1)(k+1)\rangle\oplus(k+1)\odot\langle 1,1,2\rangle.$
+Schönhage’s analysis, however, was not optimal. Romani [36] later improved this estimate to $\omega<2.516649$ by exploiting the same identity more effectively. Even this is not tight: the best bound obtainable from the identity is $\omega\leq 3\tau<2.516094$, where $\tau$ is the solution of the following equation (which looks like a natural generalization of asymptotic sum inequality):
+$3\cdot(2kn)^{\tau}=2(n+1)(k+1)+(k+1)\cdot 2^{\tau},\quad k=5,n=10.$
+This was simultaneously noted by Pan [33, Appendix A] and Schönhage (and as claimed in Pan’s paper, a full proof is included in a unpublished manuscript of Schönhage). As far as we are aware, there is still no accessible proof of this analysis, likely because the community’s attention shifted to other methods to design matrix multiplication algorithms. We provide a proof in Appendix A below that $\omega\leq 2.516094$ can be achieved by analyzing this direct sum identity, and is the optimal bound one can achieve from it.
+In Section 4, we introduce Strassen calculus—a systematic framework for deriving bounds from a fixed collection of degenerations between direct sums of tensors—via Strassen’s theory of the asymptotic spectrum [41, 42, 46].
+Informally, the asymptotic spectrum provides a family of numerical “measures” for tensors. Concretely, an element of the asymptotic spectrum $\mathcal{X}$ is a function
+$\phi:\{\text{$\mathbb{F}$-tensors}\}\to\mathbb{R}_{\geq 0}$
+that behaves well with respect to the tensor operations. We refer to such a function $\phi$ as a spectral point; see Section 4 for the precise definitions.
+The key structural statement underlying the theory of the asymptotic spectrum is Strassen duality (Theorem 4.1). Roughly speaking, it says that asymptotic degeneration relations are exactly the relations that hold after applying all spectral points: if $T$ asymptotically degenerates to $S$, then $\phi(T)\leq\phi(S)$ for every $\phi$, and conversely, if this inequality holds for all $\phi$, then this implies the existence of the asymptotic degeneration. In particular, this characterizes asymptotic rank via a max formula,
+$\AR(T)=\max_{\phi\in\mathcal{X}}\phi(T).$
+Conceptually, this turns questions about asymptotic rank into optimization problems over the asymptotic spectrum.
+Of course, the space $\mathcal{X}$ of all spectral points is defined nonconstructively and may be infinite-dimensional a priori, so constructing explicit spectral points is generally difficult, although there has been significant progress in the past decade [19, 17, 37]. Our approach is therefore not to “parametrize” $\mathcal{X}$ directly. Instead, we start from a fixed collection of tensor degenerations, translate them into numerical inequalities that must be satisfied by every spectral point, and then use Strassen duality to turn the resulting constraints into explicit upper bounds on asymptotic rank. In favorable regimes one can solve the corresponding optimization problems analytically; more generally, one can obtain sharp bounds via computer-aided evaluation. Moreover, Strassen calculus is complete: for a fixed set of degenerations, optimizing over these constraints yields the best bound obtainable from those relations. In Appendix A, we provide a rigorous treatment of the notion of “optimal usage”, and show the completeness under this formalism.
+We emphasize that although the theory of the asymptotic spectrum was originally motivated by the study of tensor rank, its subsequent development has followed a curious trajectory. While the framework has flourished in other areas such as (quantum) information theory, its application to the asymptotic rank of tensors has remained largely conceptual. Prior to this work, the theory occupied a somewhat dormant role in its own founding domain, as to the best of our knowledge, no practical instances were identified to yield concrete, improved upper bounds.
+The following examples illustrate the utility of the framework in other areas, and highlight the gap between its success elsewhere and its (so far) limited impact on tensor rank:
+•
+Strassen’s Foundation. In his seminal paper [41], Strassen introduced the asymptotic spectrum to provide a new proof of the asymptotic sum inequality, setting the stage for a theory that, while foundational, remained difficult to apply to specific new bounds.
+•
+Barriers to Fast Matrix Multiplication. Improvements to the exponent $\omega$ over the past thirty years have largely relied on analyzing the big Coppersmith–Winograd tensor $\mathrm{CW}_{q}$. However, Christandl, Vrana, and Zuiddam [18] utilized spectral points to show that the laser method—even in a highly generalized form—applied on big CW tensors, cannot yield an upper bound better than $2.16$. Subsequent work [16] has established analogous barriers for the rectangular case.
+•
+Graph Theory. Zuiddam [49] applied the general theory of asymptotic spectrum (not confined to tensors) to study the Shannon capacity $\Theta(G)$ of graphs. Wigderson and Zuiddam [47, Theorem 4.1] utilized the asymptotic spectrum to show a striking equivalence: for graphs $G$ and $H$, where $G\boxtimes H$ and $G\sqcup H$ denote the strong product and disjoint union respectively, $\Theta(G\boxtimes H)>\Theta(G)\Theta(H)$ if and only if $\Theta(G\sqcup H)>\Theta(G)+\Theta(H)$.11 1 To appreciate this result, note that examples of graphs $G,H$ satisfying the first strict inequality were found in [26], yet it took decades before examples satisfying the second were discovered [5].
+•
+Circuit Complexity. Robere and Zuiddam [35] developed an analogous theory to study and generalize some results in the complexity of catalytic branching programs. Alman and Li [2] applied asymptotic spectrum theory to derive a duality theorem for depth-2 circuits, resolving the problem of optimally combining fixed constructions in that context.
+These developments demonstrate that Strassen duality is a mature and productive framework in other contexts. Our work aims to re-apply this machinery to its original setting by identifying concrete tensor degenerations for which it provably yields new, improved upper bounds.
+In Section 4 we provide two self-contained examples of Strassen calculus. They focus on how one can turn degenerations of the form
+$T\oplus\langle 1,t,1\rangle\trianglelefteq\langle r\rangle\oplus\langle 1,s,1\rangle$
+into explicit upper bounds on asymptotic rank. On the one hand, from such identities—with rectangular matrix multiplication tensors on the right-hand side—it was not previously understood what the optimal resulting asymptotic rank bound is. On the other hand, relations of this type (and more complicated variants) arise naturally in our generalized speedup theorems. For this reason, it is important to use the Strassen calculus in conjunction with our speedups.
+In particular, in Section 4.2, our first example is a toy example illustrating the basic principles of the framework, together with a detailed derivation. Despite its simplicity, it already yields a novel and interesting consequence: every $3\times 3\times 3$ tensor $T$ satisfies $\AR(T)\leq 3+2^{\omega/3}$ (Corollary 4.1), giving a first glimpse of the calculus in action. (Previously, to the best of our knowledge, the upper bound on $\AR(T)$ for a generic $3\times 3\times 3$ tensor $T$ was $5$, which is the generic rank. This result improves it to $3+2^{\omega/3}<4.7297$.)
+2.2 Speedup theorems
+In Section 5, we prove a general speedup theorem that subsumes the results of Coppersmith–Winograd [22] and Strassen [41, Theorem 3.14]. The Coppersmith–Winograd theorem fits the following paradigm: starting from a border rank bound $T\trianglelefteq\langle r\rangle$, one can (in certain regimes) “speed up” the degeneration by taking a direct sum with a one-slice matrix multiplication tensor on both sides, obtaining
+$T\oplus\langle 1,t,1\rangle\trianglelefteq\langle r\rangle\oplus\langle 1,s,1\rangle.$
+Strassen later generalized this by showing that the right-hand side does not necessarily need to be a diagonal tensor (i.e., a border rank bound). Specifically, a degeneration $T\trianglelefteq S$ can also be accelerated to $T\oplus\langle 1,t,1\rangle\trianglelefteq S\oplus\langle 1,s,1\rangle$. Our main theorem further generalizes this idea: under suitable hypotheses, it allows one to add arbitrary tensors on both sides of a degeneration, producing relations of the form $T\oplus T^{\prime}\trianglelefteq S\oplus S^{\prime}$.
+In Section 6, we present three concrete instantiations of the general speedup theorem. Each has different strengths and ranges of applicability; together, they form the main toolkit we use to derive explicit upper bounds on asymptotic rank.
+•
+The first result relates a certain variant of the min-rank problem to one-slice speedups of the form $T\oplus\langle 1,t,1\rangle\trianglelefteq S\oplus\langle 1,s,1\rangle$, thereby recovering Strassen’s speedup theorem.
+•
+The second result shows that, in a suitable regime, a degeneration of the form $T\oplus\langle 1,t,1\rangle\trianglelefteq S^{\prime}$ can be further accelerated to $T\oplus\langle 1,t^{\prime},1\rangle\trianglelefteq S^{\prime}$ for some $t^{\prime}>t$, while keeping the right-hand side fixed. In particular, if one takes an identity obtained from the first result and takes a tensor power of both sides, this acceleration always applies; thus the first method can be iterated. This generalizes a result of Coppersmith and Winograd [22, Theorem B].
+•
+The third result shows that, in a certain regime, one can add multiple one-slice tensors on both sides, obtaining degenerations of the form $T\oplus\bigoplus_{i}\langle 1,t_{i},1\rangle\trianglelefteq S\oplus\bigoplus_{j}\langle 1,s_{j},1\rangle$.
+As a motivating illustration, we use these methods to show that any non-minimal border rank bound $\BR(T)\leq r$ can be strictly improved (a qualitative fact first established by Strassen [41, Theorem 3.14]). The three instantiations above are formalized as Theorem 6.1, Theorem 6.2, and Theorem 6.3, and we give a quantitative comparison of the improvement achieved by each method using Strassen calculus.
+In Section 7, we apply these methods to obtain explicit bounds for concrete tensors of interest.
+•
+In Section 7.1, we prove Theorem 1.3, improving the asymptotic rank of the small Coppersmith–Winograd tensors $\mathrm{cw}_{q}$; for instance, we improve the best known bound for $\AR(\mathrm{cw}_{2})$ from $4$ (coming from border rank) to $3.931$ (see Table 1).
+•
+In Section 7.2, we prove Theorem 1.4, improving general upper bounds on asymptotic rank.
+•
+In Section 7.3, we use the speedup theorem to construct new degenerations between direct sums of matrix multiplication tensors in which the right-hand side is itself a direct sum of nontrivial matrix multiplication tensors. While this does not (at present) improve the matrix multiplication exponent, the resulting identities do not appear to follow easily from previously known ones, and may provide insights for future developments.
+Finally, it is natural to wonder whether this method yields faster algorithms for problems such as matrix multiplication or set cover. We find that our techniques are still not effective enough, although we are optimistic that further improvements along these lines may succeed. See Remark 7.1 and Remark 7.2 for further discussion.
+3 Preliminaries
+For a positive integer $n$, let $[n]:=\{1,\dots,n\}$. We use Iverson bracket notation: for a proposition $P$, let $\llbracket P\rrbracket=1$ if $P$ is true and $\llbracket P\rrbracket=0$ otherwise.
+3.1 Tensors
+Our notation largely follows [24, 48, 1].
+Fix a base field $\mathbb{F}$. Let $U,V,W$ be finite-dimensional vector spaces with bases $\{x_{1},\dots,x_{n}\}$ of $U$, $\{y_{1},\dots,y_{m}\}$ of $V$ and $\{z_{1},\dots,z_{p}\}$ of $W$. A tensor is an element $T\in U\otimes V\otimes W$. With respect to the chosen bases, we write $T$ via its coefficients $a_{ijk}\in\mathbb{F}$ as
+$T=\sum_{i=1}^{n}\sum_{j=1}^{m}\sum_{k=1}^{p}a_{ijk}x_{i}y_{j}z_{k}.$
+We say $U,V,W$ are the modes of the tensor.
+For two tensors $S\in U\otimes V\otimes W$ and $T\in U^{\prime}\otimes V^{\prime}\otimes W^{\prime}$, we write their direct sum $S\oplus T$ as the image of their sum inside the common space $(U\oplus U^{\prime})\otimes(V\oplus V^{\prime})\otimes(W\oplus W^{\prime})$, and their tensor product as the natural image inside the tensor product space $(U\otimes U^{\prime})\otimes(V\otimes V^{\prime})\otimes(W\otimes W^{\prime})$.
+A restriction from $S\in U\otimes V\otimes W$ to $T\in U^{\prime}\otimes V^{\prime}\otimes W^{\prime}$ is specified by linear maps $A\colon U\to U^{\prime}$, $B\colon V\to V^{\prime}$ and $C\colon W\to W^{\prime}$ such that $T=(A\otimes B\otimes C)S$. Concretely,
+$T=\sum_{i,j,k}a_{ijk}A(x_{i})B(y_{j})C(z_{k}).$
+In this case we say $S$ restricts to $T$, and write $T\leq S$.
+A degeneration is a one-parameter family of linear maps $A_{\lambda},B_{\lambda},C_{\lambda}$ (with entries rational in $\lambda$) such that $(A_{\lambda}\otimes B_{\lambda}\otimes C_{\lambda})S=T+O(\lambda^{d})$ for some $d$. In other words, write each entry of $A_{\lambda},B_{\lambda},C_{\lambda}$ as a rational function in $\lambda$ and then expand the resulting expression as a Laurent series in $\lambda$:
+$A_{\lambda}=\sum_{i\geq i_{0}}A_{i}\lambda^{i},$
+and similarly for $B_{\lambda},C_{\lambda}$, we have the $\lambda^{\ell}$-coefficient of $(A_{\lambda}\otimes B_{\lambda}\otimes C_{\lambda})S$ is
+$\sum_{i+j+k=\ell}(A_{i}\otimes B_{j}\otimes C_{k})S.$
+We require that the $\lambda^{0}$-coefficient is exactly $T$, and that the $\lambda^{\ell}$-coefficient is zero for all $\ell<0$. In this case we say $T$ is a degeneration of $S$, write $S$ degenerates to $T$, and denote this by $T\trianglelefteq S$.
+Two central families of tensors are diagonal tensors and matrix multiplication tensors. For any $n\geq 1$, the diagonal tensor is
+$\langle n\rangle=\sum_{i=1}^{n}x_{i}y_{i}z_{i},$
+and for any $n,m,p\geq 1$, the matrix multiplication tensor is
+$\langle n,m,p\rangle=\sum_{i=1}^{n}\sum_{j=1}^{m}\sum_{k=1}^{p}x_{ij}y_{jk}z_{ki}.$
+The rank $\Rk(T)$ of a tensor $T$ is the minimum $r$ such that $T\leq\langle r\rangle$. Similarly, the subrank $\Q(T)$ is the maximum $q$ such that $\langle q\rangle\leq T$ (equivalently, $T\geq\langle q\rangle$). The border rank $\BR(T)$ and border subrank $\BQ(T)$ are defined analogously by replacing $\leq$ with $\trianglelefteq$.
+We write the $n$-fold direct sum of $T$ as $n\odot T$; note that $n\odot T$ is equivalent to $\langle n\rangle\otimes T$.
+The asymptotic rank and subrank are defined as
+$\displaystyle\AR(T)$ $\displaystyle=\lim_{n\to\infty}\Rk(T^{\otimes n})^{1/n},$
+$\displaystyle\AQ(T)$ $\displaystyle=\lim_{n\to\infty}\Q(T^{\otimes n})^{1/n}.$
+By Fekete’s lemma, for $\AR$ ($\AQ$ resp.), the $\lim_{n\to\infty}$ can also be replaced by $\inf_{n\geq 1}$ ($\sup_{n\geq 1}$ resp.). Therefore, the matrix multiplication exponent $\omega$ is characterized by $\AR(\langle n,n,n\rangle)=n^{\omega}$.
+4 Strassen calculus
+We first briefly recall the notion of the asymptotic spectrum. The asymptotic spectrum of $\mathbb{F}$-tensors is the set $\mathcal{X}=\mathcal{X}_{\mathbb{F}}$ of functions $\phi$ from tensors to nonnegative real numbers $\mathbb{R}_{\geq 0}$ satisfying:
+•
+Additive under direct sum: $\phi(T\oplus S)=\phi(T)+\phi(S)$.
+•
+Multiplicative under tensor product: $\phi(T\otimes S)=\phi(T)\phi(S)$.
+•
+Normalized on diagonal tensors: $\phi(\langle n\rangle)=n$.
+•
+Monotone under restriction (degeneration22 2 It turns out that restriction and degeneration give equivalent definitions, i.e., they yield the same collection of functions; cf. [41, Theorem 3.1].): $\phi(T)\leq\phi(S)$ when $T\leq S$ ($T\trianglelefteq S$).
+From this definition, it is immediate that $\mathcal{X}$ only “remembers” asymptotic relations: if $T^{\otimes n}\leq S^{\otimes n+o(n)}$, then $\phi(T)\leq\phi(S)$ for all $\phi\in\mathcal{X}$. Surprisingly, the converse holds as well; this is the Strassen duality theorem (cf. [41, Theorem 3.2], [47, §3]).   Theorem 4.1 (Strassen duality).
+For two tensors $T,S$, the following are equivalent:
+(1)
+$T^{\otimes n}\leq S^{\otimes n+o(n)}$,
+(2)
+$T^{\otimes n}\trianglelefteq S^{\otimes n+o(n)}$,
+(3)
+For any $\phi\in\mathcal{X}$, have $\phi(T)\leq\phi(S)$.
+Moreover,
+$\AR(T)=\lim_{n\to\infty}\Rk(T^{\otimes n})^{1/n}=\lim_{n\to\infty}\BR(T^{\otimes n})^{1/n}=\max_{\phi\in\mathcal{X}}\phi(T),$
+and
+$\AQ(T)=\lim_{n\to\infty}\Q(T^{\otimes n})^{1/n}=\lim_{n\to\infty}\BQ(T^{\otimes n})^{1/n}=\min_{\phi\in\mathcal{X}}\phi(T).$
+For our purposes, it is enough to know Strassen duality; no further background on the asymptotic spectrum is required. For a complete treatment—including further properties and applications—we refer to Strassen’s founding paper [41] and the survey of Wigderson and Zuiddam [47].
+4.1 Matrix multiplication
+Before proceeding to the toy example, we first introduce a fundamental concept to facilitate our use of Strassen calculus.   Proposition 4.1 ([41, Proposition 4.3]).
+For any $\phi\in\mathcal{X}$, there exist unique real numbers $\theta_{1},\theta_{2},\theta_{3}$ such that
+$\phi(\langle n,m,p\rangle)=n^{\theta_{1}}m^{\theta_{2}}p^{\theta_{3}}$
+for any $n,m,p$.    Proof.
+Let $\theta_{1}=\log_{2}\phi(\langle 2,1,1\rangle)$. We will show that $\phi(\langle n,1,1\rangle)=n^{\theta_{1}}$ for all $n$. For any $k$, let $t=\lfloor\log_{2}(n^{k})\rfloor$, thus $2^{t}\leq n^{k}<2^{t+1}$ and we have the restrictions $\langle 2^{t},1,1\rangle\leq\langle n^{k},1,1\rangle\leq\langle 2^{t+1},1,1\rangle$. Since $\phi$ is monotone, we have
+$\phi(\langle 2^{t},1,1\rangle)\leq\phi(\langle n^{k},1,1\rangle)\leq\phi(\langle 2^{t+1},1,1\rangle).$
+Since $\langle n^{k},1,1\rangle=\langle n,1,1\rangle^{\otimes k}$ and $\phi$ is multiplicative, we can pull out the exponent:
+$\phi(\langle 2,1,1\rangle)^{t}\leq\phi(\langle n,1,1\rangle)^{k}\leq\phi(\langle 2,1,1\rangle)^{t+1}.$
+Thus
+$2^{-\theta_{1}}n^{k\theta_{1}}\leq 2^{\theta_{1}t}\leq\phi(\langle n,1,1\rangle)^{k}\leq 2^{\theta_{1}(t+1)}\leq 2^{\theta_{1}}n^{k\theta_{1}}.$
+Taking $k$th roots and letting $k\to\infty$, we conclude $\phi(\langle n,1,1\rangle)=n^{\theta_{1}}$. Similarly, we can obtain $\theta_{2},\theta_{3}$ such that $\phi(\langle 1,m,1\rangle)=m^{\theta_{2}}$ and $\phi(\langle 1,1,p\rangle)=p^{\theta_{3}}$.
+Finally, since $\langle n,m,p\rangle=\langle n,1,1\rangle\otimes\langle 1,m,1\rangle\otimes\langle 1,1,p\rangle$ and $\phi$ is multiplicative, we have
+$\displaystyle\phi(\langle n,m,p\rangle)$ $\displaystyle=\phi(\langle n,1,1\rangle\otimes\langle 1,m,1\rangle\otimes\langle 1,1,p\rangle)$
+$\displaystyle=\phi(\langle n,1,1\rangle)\cdot\phi(\langle 1,m,1\rangle)\cdot\phi(\langle 1,1,p\rangle)$
+$\displaystyle=n^{\theta_{1}}m^{\theta_{2}}p^{\theta_{3}}.\qed$
+Therefore, the behavior of the asymptotic spectrum on matrix multiplication tensors can be parametrized just by $\theta_{1},\theta_{2}$ and $\theta_{3}$. This leads to the notion of the spectrum of matrix multiplication.   Definition 4.1 ([41, §4]).
+The (logarithmic) spectrum $\Delta_{\mathrm{MM}}\subset\mathbb{R}^{3}$ of matrix multiplication are the points $(\theta_{1},\theta_{2},\theta_{3})$ that satisfy Proposition 4.1.
+All the basic facts of matrix multiplication tensor transfer to statements of $\Delta_{\mathrm{MM}}$.   Proposition 4.2.
+Every $\theta_{i}$ lies in $[0,1]$. The value $\theta_{1}+\theta_{2}+\theta_{3}$ over $\Delta_{\mathrm{MM}}$ attains minimum $2$ and maximum $\omega$.    Proof.
+For any positive integer $n$, since $\AQ(\langle n,1,1\rangle)=1$ and $\AR(\langle n,1,1\rangle)=n$, we have $\min\theta_{1}=0$ and $\max\theta_{1}=1$, and similarly for $\theta_{2},\theta_{3}$. The value $\theta_{1}+\theta_{2}+\theta_{3}$, by definition, equals $\log_{n}\phi(\langle n,n,n\rangle)$. Thus by Theorem 4.1, we have
+$\max_{(\theta_{1},\theta_{2},\theta_{3})\in\Delta_{\mathrm{MM}}}(\theta_{1}+\theta_{2}+\theta_{3})=\max_{\phi\in\mathcal{X}}\log_{n}\phi(\langle n,n,n\rangle)=\log_{n}\AR(\langle n,n,n\rangle),$
+and it follows from the definition of $\omega$ that $\AR(\langle n,n,n\rangle)=n^{\omega}$. Similarly, we have
+$\min_{(\theta_{1},\theta_{2},\theta_{3})\in\Delta_{\mathrm{MM}}}(\theta_{1}+\theta_{2}+\theta_{3})=\log_{n}\AQ(\langle n,n,n\rangle),$
+and matrix multiplication has optimal asymptotic subrank $\AQ(\langle n,n,n\rangle)=n^{2}$ [40, Theorem 6.6]. ∎
+4.2 Toy example  Proposition 4.3.
+Suppose $\mathbb{F}$ is an algebraically closed field. For any $3\times 3\times 3$ tensor $T$, we have $T\trianglelefteq\langle 3\rangle\oplus\langle 1,2,1\rangle$.    Proof.
+It is known that degeneration can be characterized topologically (cf. [40, Theorem 5.8], [15, Theorem 20.24]). Let $C\subseteq\mathbb{F}^{3}\otimes\mathbb{F}^{3}\otimes\mathbb{F}^{3}$ be the set of tensors that can be restricted from $\langle 3\rangle\oplus\langle 1,2,1\rangle$; then $T\trianglelefteq\langle 3\rangle\oplus\langle 1,2,1\rangle$ if and only if $T\in\overline{C}$, where $\overline{C}$ denotes the Zariski closure of $C$. Thus, it suffices to prove $T\leq\langle 3\rangle\oplus\langle 1,2,1\rangle$ for a generic $T$, and the statement follows.
+If $T$ is generic, we may first assume that the $z_{1}$-slice of $T$ is a nonsingular matrix. By a change of basis, we assume that the $z_{1}$-slice is of the form $x_{1}y_{1}+x_{2}y_{2}+x_{3}y_{3}$. Furthermore, we can assume the $z_{2}$-slice is a diagonalizable matrix; we then apply the corresponding similarity transformation which preserves the form of the first slice and transforms the second slice into $\alpha_{1}x_{1}y_{1}+\alpha_{2}x_{2}y_{2}+\alpha_{3}x_{3}y_{3}$. Now we can write the tensor $T$ as
+$\sum_{i=1}^{3}x_{i}y_{i}(z_{1}+\alpha_{i}z_{2})+(xMy)z_{3}$
+for some matrix $M$. Letting $\lambda$ be one of the eigenvalues of $M$, then we have
+$T=\sum_{i=1}^{3}x_{i}y_{i}(z_{1}+\alpha_{i}z_{2}+\lambda z_{3})+x(M-\lambda I)yz_{3}$
+where the first summation can be restricted from $\langle 3\rangle$ and the second term is a matrix of rank at most $2$, which is a restriction of $\langle 1,2,1\rangle$. ∎    Proposition 4.4.
+If tensor $T$ satisfies the degeneration relations on three directions,
+$\displaystyle T$ $\displaystyle\trianglelefteq\langle r\rangle\oplus\langle s,1,1\rangle,$  (4.1)
+$\displaystyle T$ $\displaystyle\trianglelefteq\langle r\rangle\oplus\langle 1,s,1\rangle,$  (4.2)
+$\displaystyle T$ $\displaystyle\trianglelefteq\langle r\rangle\oplus\langle 1,1,s\rangle,$  (4.3)
+then its asymptotic rank satisfies $\AR(T)\leq r+s^{\omega/3}$.    Proof.
+In this proof, we demonstrate the general principle of Strassen calculus.
+Step 1: Pass to asymptotic spectrum. Let $\phi\in\mathcal{X}$ be a point of the asymptotic spectrum. Recall that $\phi$ is monotone—it preserves degenerations—so we can apply it to (4.1), resulting in
+$\phi(T)\leq\phi(\langle r\rangle\oplus\langle s,1,1\rangle).$
+Using the additivity of $\phi$, we can pull out the direct sum:
+$\phi(T)\leq\phi(\langle r\rangle)+\phi(\langle s,1,1\rangle).$
+Moreover, $\phi$ is normalized, so $\phi(\langle r\rangle)=r$. As shown in Proposition 4.1, the value of a matrix multiplication tensor can be parametrized by $(\theta_{1},\theta_{2},\theta_{3})$ uniquely determined by $\phi$, such that $\phi(\langle s,1,1\rangle)=s^{\theta_{1}}$. We can apply the same argument to (4.2) and (4.3), obtaining
+$\phi(T)\leq r+s^{\theta_{1}},\quad\phi(T)\leq r+s^{\theta_{2}},\quad\phi(T)\leq r+s^{\theta_{3}}.$
+Step 2: Use known inequalities to estimate spectral values. Each of the three degenerations gives an upper bound of $\phi(T)$. To obtain the tightest bound, we take the minimum:
+$\phi(T)\leq r+\min\{s^{\theta_{1}},s^{\theta_{2}},s^{\theta_{3}}\}.$
+To translate this into an absolute value independent of the spectral point $\phi$, we utilize Proposition 4.2: $\theta_{1}+\theta_{2}+\theta_{3}\leq\omega$. We remind the reader that this inequality essentially stems from the fact that $\AR(\langle n,n,n\rangle)=n^{\omega}$. Since the $\theta_{i}$ are all non-negative, at least one must be less than or equal to the average $\omega/3$, thus
+$\phi(T)\leq r+s^{(\theta_{1}+\theta_{2}+\theta_{3})/3}\leq r+s^{\omega/3}.$
+Final step: Return to primal estimate. Now we have an absolute upper bound of $\phi(T)$ for any $\phi$. By Strassen duality theorem (Theorem 4.1), the asymptotic rank $\AR(T)$ of $T$ is the maximum of $\phi(T)$ over $\mathcal{X}$, so we get $\AR(T)\leq r+s^{\omega/3}$. ∎    Corollary 4.1.
+Any $3\times 3\times 3$ tensor $T$ has $\AR(T)\leq 3+2^{\omega/3}$.    Proof.
+Since asymptotic rank is invariant under field extension [15, Proposition 15.17], we may assume $\mathbb{F}$ is algebraically closed. Then by Proposition 4.3, we have $T\trianglelefteq\langle 3\rangle\oplus\langle 1,2,1\rangle$. Applying Proposition 4.3 on the tensor with modes relabeled yields the other two degenerations required by Proposition 4.4. Thus we have $\AR(T)\leq 3+2^{\omega/3}$. ∎
+Previously, to the best of our knowledge, the upper bound on $\AR(T)$ for a generic $3\times 3\times 3$ tensor $T$ was $5$, which is the generic rank. We see that $3+2^{\omega/3}<3+2=5$ represents an improvement. Numerically, using the current upper bound for $\omega$, we have $3+2^{\omega/3}<4.7297$.
+The generic rank (Strassen–Lickteig [39, 32]) establishes that for any $d\times d\times d$ tensor $T$, $T\trianglelefteq\langle r_{d}\rangle$, where
+$r_{d}=\begin{cases}5,&\text{if }d=3,\\
+\left\lceil\frac{d^{3}}{3d-2}\right\rceil,&\text{otherwise}.\end{cases}$
+This bound works well for small $d$, while for large $d$ the current best asymptotic rank bound comes from $T\leq\langle d,1,d\rangle$ (though we will refine this in Section 7.2). This suggests an alternative approach to improving the asymptotic rank of general tensors:   Problem 4.1.
+Find an intermediate tensor $S_{d}$ that admits degenerations for all $d\times d\times d$ tensors (or significant subclasses) to obtain better asymptotic rank estimates.
+We leave this question for future research.   Remark 4.1.
+For this example, it is not difficult to derive the same upper bound via traditional derivations. We encourage the reader to consider such an alternative proof, which may help in understanding the interplay between classical deductions and the operations in Strassen calculus. However, as the given degenerations become more complicated, the complexity of classical deduction grows rapidly and becomes unintuitive. In contrast, the Strassen calculus remains systematic, typically adding only a few lines of derivation. In certain regimes, such as those analyzed in Appendix A, the optimum of the optimization problem may be difficult to describe by an easy criterion, making it reasonable to rely on computer-aided evaluation. In such cases, a traditional derivation would need to incorporate different regimes and sensitively detect shifts in behavior as parameters change, which is a prohibitively complicated task.
+4.3 Complicated example
+In this subsection we present another example of Strassen calculus, based on a slightly more complicated set of identities that will also be used in later applications.   Proposition 4.5.
+If tensor $T$ satisfies the degeneration relations on three directions
+$\displaystyle T\oplus\langle t,1,1\rangle$ $\displaystyle\trianglelefteq\langle r\rangle\oplus\langle s,1,1\rangle,$  (4.4)
+$\displaystyle T\oplus\langle 1,t,1\rangle$ $\displaystyle\trianglelefteq\langle r\rangle\oplus\langle 1,s,1\rangle,$  (4.5)
+$\displaystyle T\oplus\langle 1,1,t\rangle$ $\displaystyle\trianglelefteq\langle r\rangle\oplus\langle 1,1,s\rangle,$  (4.6)
+for some $s,t\geq 1$, then its asymptotic rank satisfies
+$\AR(T)\leq\begin{cases}r+s^{2/3}-t^{2/3},&\text{if }t>s,\\
+r+s^{\omega/3}-t^{\omega/3},&\text{if }t\leq s.\end{cases}$      Proof.
+Fix an arbitrary spectral point $\phi\in\mathcal{X}$. Applying $\phi$ to the three degeneration relations yields:
+$\begin{array}[]{rcll}\phi(T)&\leq&r+s^{\theta_{1}}-t^{\theta_{1}}&\text{(apply $\phi$ to \eqref{eq:degen1})}\\[3.00003pt]
+\phi(T)&\leq&r+s^{\theta_{2}}-t^{\theta_{2}}&\text{(apply $\phi$ to \eqref{eq:degen2})}\\[3.00003pt]
+\phi(T)&\leq&r+s^{\theta_{3}}-t^{\theta_{3}}&\text{(apply $\phi$ to \eqref{eq:degen3})}\end{array}$
+where $\phi(\langle r\rangle)=r$ by normalization, and $\phi(\langle t,1,1\rangle)=t^{\theta_{1}}$, $\phi(\langle 1,t,1\rangle)=t^{\theta_{2}}$, $\phi(\langle 1,1,t\rangle)=t^{\theta_{3}}$ by Proposition 4.1.
+Taking the strongest bound among the three directions yields
+$\begin{array}[]{rcll}\phi(T)&\leq&r+\min_{i\in\{1,2,3\}}\bigl(s^{\theta_{i}}-t^{\theta_{i}}\bigr)&\text{(take the minimum over directions)}\\[3.99994pt]
+&=&r+\min_{i\in\{1,2,3\}}\tau(\theta_{i})&\text{(set $\tau(x)=s^{x}-t^{x}$).}\end{array}$
+Now we split into two cases.
+Case 1: $t>s$. Then $\tau$ is decreasing on $\mathbb{R}_{\geq 0}$, so $\min_{i}\tau(\theta_{i})=\tau(\max_{i}\theta_{i})$. Since $\theta_{1}+\theta_{2}+\theta_{3}\geq 2$ (Proposition 4.2), we have $\max_{i}\theta_{i}\geq 2/3$, and thus
+$\phi(T)\leq r+\tau(\max_{i}\theta_{i})\leq r+\tau(2/3)=r+s^{2/3}-t^{2/3}.$
+Case 2: $t\leq s$. Then $\tau$ is increasing on $\mathbb{R}_{\geq 0}$, so $\min_{i}\tau(\theta_{i})=\tau(\min_{i}\theta_{i})$. Since $\theta_{1}+\theta_{2}+\theta_{3}\leq\omega$ (Proposition 4.2), we have $\min_{i}\theta_{i}\leq(\theta_{1}+\theta_{2}+\theta_{3})/3\leq\omega/3$, and therefore
+$\phi(T)\leq r+\tau(\min_{i}\theta_{i})\leq r+\tau(\omega/3)=r+s^{\omega/3}-t^{\omega/3}.$
+Since the above inequality holds for every $\phi\in\mathcal{X}$, Strassen duality gives
+$\AR(T)=\max_{\phi\in\mathcal{X}}\phi(T)\leq\begin{cases}r+s^{2/3}-t^{2/3},&\text{if }t>s,\\
+r+s^{\omega/3}-t^{\omega/3},&\text{if }t\leq s.\end{cases}\qed$      Remark 4.2.
+The proof illustrates a typical feature of Strassen calculus: it can turn lower bounds into upper bounds. In the case $t>s$ we used the nontrivial inequality $\theta_{1}+\theta_{2}+\theta_{3}\geq 2$, which ultimately comes from the optimal asymptotic subrank bound $\AQ(\langle n,n,n\rangle)=n^{2}$.
+5 Speedup theorems
+5.1 Notation and blockwise restrictions
+To clarify our statements, we first introduce notation for handling tensor modes and restrictions. Let $T\in U^{\prime}\otimes V^{\prime}\otimes W^{\prime}$ and $S\in U\otimes V\otimes W$ be tensors. If a tensor mode is identified as a direct sum, such as $U=U_{1}\oplus U_{2}$ and $U^{\prime}=U^{\prime}_{1}\oplus U^{\prime}_{2}$, the linear map $A$ in a restriction $T\leq S$ can be written in blockwise form:
+$A=\begin{pmatrix}A_{11}&A_{12}\\
+A_{21}&A_{22}\end{pmatrix},$
+where $A_{ij}$ is a linear map from $U_{j}$ to $U^{\prime}_{i}$. Correspondingly, we may decompose the tensor $S$ as $S=S_{1}+S_{2}$ where $S_{j}\in U_{j}\otimes V\otimes W$. In this context, the restriction $T=(A\otimes B\otimes C)S$ can be expanded as:
+$T=\sum_{i,j}(A_{ij}\otimes B\otimes C)(S_{j}).$
+We also need to clarify the relationship between subspaces of functional spaces and the linear maps used in restrictions. Let $U^{\vee}$ denote the dual space of $U$, consisting of all linear functions $f\colon U\to\mathbb{F}$. Suppose $A\subseteq U^{\vee}$ is a subspace of dimension $d$. We can identify the entire subspace $A$ with a surjective linear map $U\to\mathbb{F}^{d}$: choosing a basis $\{f_{1},\dots,f_{d}\}$ for $A$ defines the coordinates of the image in $\mathbb{F}^{d}$. While this specific map depends on the choice of basis, any two such choices yield the same resulting tensor up to isomorphism. Thus, we may treat a subspace of $U^{\vee}$ as an “aggregate” linear map in a restriction $(A\otimes B\otimes C)S$ without ambiguity.
+5.2 Free-lunch speedup theorem
+We begin by describing a condition that allows one to obtain a direct sum on the left-hand side for free, without the need to add any additional terms to the right-hand side. For readers unfamiliar with these works, it is worth noting that the arguments of Coppersmith–Winograd [22, Theorem A] and Strassen [41, Lemma 3.11] likewise proceed in two distinct stages. Our approach follows this established logic, beginning here with the formulation of the first step.   Theorem 5.1 (Free-lunch speedup).
+Let $T\in U^{\prime}\otimes V^{\prime}\otimes W^{\prime}$ and $S\in U\otimes V\otimes W$ be two tensors, with a restriction $T\leq S$ given by the maps $(A,B,C)$. Let $C^{\perp}\subseteq W^{\vee}$ be the subspace of linear functions $f\colon W\to\mathbb{F}$ such that $(A\otimes B\otimes f)S=0$. For any chosen subspace $C^{\prime}\subseteq C^{\perp}$, define the subspaces $A^{\prime}\subseteq U^{\vee}$ and $B^{\prime}\subseteq V^{\vee}$ as follows:
+$\displaystyle A^{\prime}$ $\displaystyle=\{u\in U^{\vee}:(u\otimes B\otimes C^{\prime})S=0\},$
+$\displaystyle B^{\prime}$ $\displaystyle=\{v\in V^{\vee}:(A\otimes v\otimes C^{\prime})S=0\}.$
+Then we have the direct sum degeneration:
+$T\oplus T^{\prime}\trianglelefteq S,$
+where $T^{\prime}=(A^{\prime}\otimes B^{\prime}\otimes C^{\prime})S$.    Proof.
+The construction of the degeneration proceeds in two steps.
+Step 1. We first construct a restriction by augmenting the linear maps. We define the new maps as $(A,A^{\prime})$, $(B,B^{\prime})$, and $(C,C^{\prime})$, where the block structure corresponds to the direct sum of the target spaces. Consider the resulting tensor:
+$R=\left[\begin{pmatrix}A\\
+A^{\prime}\end{pmatrix}\otimes\begin{pmatrix}B\\
+B^{\prime}\end{pmatrix}\otimes\begin{pmatrix}C\\
+C^{\prime}\end{pmatrix}\right]S.$
+We examine the blocks of $R$ arising from the terms involving $C^{\prime}$. By the construction of our subspaces:
+•
+$(A\otimes B\otimes C^{\prime})S=0$ by the definition of $C^{\prime}$.
+•
+$(A^{\prime}\otimes B\otimes C^{\prime})S=0$ by the definition of $A^{\prime}$.
+•
+$(A\otimes B^{\prime}\otimes C^{\prime})S=0$ by the definition of $B^{\prime}$.
+Consequently, the only potentially non-zero block involving $C^{\prime}$ is $(A^{\prime}\otimes B^{\prime}\otimes C^{\prime})S=T^{\prime}$. In the overall block structure of $R$, the diagonal blocks are $R_{111}=T$ and $R_{222}=T^{\prime}$, while the blocks $R_{112},R_{122},$ and $R_{212}$ are guaranteed to be zero.
+Step 2. We now eliminate the remaining junk terms (namely $R_{121},R_{211},$ and $R_{221}$) via a monomial degeneration. We apply the following diagonal transformation to the tensor $R$:
+$\begin{pmatrix}1&\\
+&\lambda\end{pmatrix}\otimes\begin{pmatrix}1&\\
+&\lambda\end{pmatrix}\otimes\begin{pmatrix}\lambda^{2}&\\
+&1\end{pmatrix}R=\lambda^{2}(T+T^{\prime})+O(\lambda^{3}).$
+By scaling by $\lambda^{-2}$ and taking the limit as $\lambda\to 0$, the junk terms are eliminated, yielding the direct sum $T\oplus T^{\prime}$. In conclusion, we have obtained $T\oplus T^{\prime}\trianglelefteq R\leq S$, which implies $T\oplus T^{\prime}\trianglelefteq S$. ∎
+One might be concerned about why Theorem 5.1 only speaks about starting with a restriction rather than degeneration. This is because the degeneration version is obtained by bootstrapping the result: It is not using any specific property of degeneration, but just regarding it as a restriction over the field extension $\mathbb{F}(\lambda)$.   Corollary 5.1 (Free-lunch speedup, degeneration version).
+Let $T\trianglelefteq S$ be a degeneration of $\mathbb{F}$-tensors. More specifically, let $T_{\lambda}$ be a $\mathbb{F}(\lambda)$-tensor before taking $\lambda\to 0$, i.e.,
+$T+O(\lambda)=T_{\lambda}=(A_{\lambda}\otimes B_{\lambda}\otimes C_{\lambda})S$
+is the restriction of $\mathbb{F}(\lambda)$-tensors. Plug in $T\leq S$ with data $A_{\lambda},B_{\lambda}$ and $C_{\lambda}$ into Theorem 5.1, for any choice of $C^{\prime}$ thereby, let the resulting $\mathbb{F}(\lambda)$ tensor be $T^{\prime}_{\lambda}$, $T^{\prime}$ be the lowest order term of $T^{\prime}_{\lambda}$ ($0$ if $T^{\prime}_{\lambda}$ is completely zero). Then
+$T\oplus T^{\prime}\trianglelefteq S.$      Proof.
+Firstly, by Theorem 5.1, we obtain a degeneration of $\mathbb{F}(\lambda)$-tensors
+$T_{\lambda}\oplus T^{\prime}_{\lambda}\trianglelefteq S,$
+say this degeneration is parametrized by another symbol $\varepsilon$. We may scale by $\lambda$ and $\varepsilon$, to assume that the degeneration is given by $A_{\lambda,\varepsilon},B_{\lambda,\varepsilon}$ and $C_{\lambda,\varepsilon}$, and $T^{\prime}_{\lambda}=T^{\prime}+O(\lambda)$, such that
+$(T\oplus T^{\prime})+O(\lambda)+O_{\lambda}(\varepsilon)=(A_{\lambda,\varepsilon}\otimes B_{\lambda,\varepsilon}\otimes C_{\lambda,\varepsilon})S.$
+The notation means that $O(\lambda)$ term is purely a $\lambda$-high order term tensor over $\mathbb{F}$, but $O_{\lambda}(\varepsilon)$ term is a $\varepsilon$-high order term tensor that can also contain $\lambda$. One can again reduce to the regular definition of degeneration by substituting $\varepsilon$ by a large enough power $\varepsilon=\lambda^{k}$, then the whole restriction again becomes
+$(T\oplus T^{\prime})+O(\lambda)=(A_{\lambda,\lambda^{k}}\otimes B_{\lambda,\lambda^{k}}\otimes C_{\lambda,\lambda^{k}})S.$
+This concludes the degeneration. ∎
+5.2.1 Isolated summand
+We now introduce the notion of an isolated summand, a property defined by Coppersmith and Winograd [22, Definition 3.1] that is crucial for iterating speedup theorems.
+Let $T\oplus T^{\prime}\trianglelefteq S$ be a degeneration defined by the polynomial maps $A_{\lambda},B_{\lambda}$, and $C_{\lambda}$. Let $R_{\lambda}=(A_{\lambda}\otimes B_{\lambda}\otimes C_{\lambda})S$ denote the $\mathbb{F}(\lambda)$-tensor prior to taking the limit $\lambda\to 0$. By definition, we must have $(R_{\lambda})_{111}=T+O(\lambda)$ and $(R_{\lambda})_{222}=T^{\prime}+O(\lambda)$, while all other blocks $(R_{\lambda})_{ijk}$ (where indices are not all $1$ or all $2$) must satisfy $(R_{\lambda})_{ijk}=O(\lambda)$. We say that the direct summand $T^{\prime}$ is an isolated summand in the third mode with respect to the degeneration $(A_{\lambda},B_{\lambda},C_{\lambda})$ if $(R_{\lambda})_{ij2}$ is identically zero for all $(i,j)\neq(2,2)$.
+One can verify that this definition essentially coincides with Coppersmith and Winograd’s original formulation when $T^{\prime}=\langle 1,t,1\rangle$. Moreover, the following facts are readily established.   Proposition 5.1.
+The direct summand $T^{\prime}$ of $T\oplus T^{\prime}\trianglelefteq S$ produced by Theorem 5.1 or Corollary 5.1 is isolated in the third mode.
+The following proposition generalizes [22, Proposition 4.1]:   Proposition 5.2.
+Let $T_{1}^{\prime},T_{2}^{\prime}$ be isolated direct summands of degenerations
+$T_{1}\oplus T_{1}^{\prime}\trianglelefteq S_{1},\quad T_{2}\oplus T_{2}^{\prime}\trianglelefteq S_{2}.$
+Then, in the tensor product of these degenerations
+$(T_{1}\otimes T_{2})\oplus(T_{1}\otimes T_{2}^{\prime})\oplus(T_{1}^{\prime}\otimes T_{2})\oplus(T_{1}^{\prime}\otimes T_{2}^{\prime})\trianglelefteq S_{1}\otimes S_{2},$
+the term $T_{1}^{\prime}\otimes T_{2}^{\prime}$ remains an isolated summand in the third mode.
+5.3 Speedup by one slice
+In this subsection, we recover the classical speedup theorem of Coppersmith and Winograd, as well as Strassen’s generalization, in the case where the tensors appended to both sides are one-slice matrix multiplication tensors. We also refine the notion of fullness originally introduced by Coppersmith and Winograd [22, Definition 3.1].
+Usually, one cannot hope to directly use the free-lunch speedup theorem, because the first step requires choosing a subspace $C^{\prime}\subseteq C^{\perp}$. However, for a reasonable degeneration $T\trianglelefteq S$, the corresponding space $C^{\perp}$ is typically zero. Indeed, if $C^{\perp}$ were non-zero, then viewing $S$ as an “upper bound” for $T$, the tensor $S$ would contain redundant $W$-slices; removing these slices would essentially yield a more effective upper bound for $T$.
+Therefore, the standard speedup strategy proceeds as follows: First, artificially add a tensor $S^{\prime}$ to the right-hand side. This new summand $S^{\prime}$ contributes nothing to the degeneration $T\trianglelefteq S\oplus S^{\prime}$ because its component in the $C$-map is set to zero. However, its components in the $A$ and $B$ maps can be carefully chosen to satisfy the conditions of Theorem 5.1 (or Corollary 5.1), enabling the extraction of a non-trivial summand $T^{\prime}$.
+We first examine the implications of the free-lunch speedup theorem when $C^{\prime}$ is a one-dimensional subspace.   Proposition 5.3.
+Assume the setting of Theorem 5.1. Let $C^{\prime}\subseteq C^{\perp}$ be a one-dimensional subspace spanned by a linear function $f\colon W\to\mathbb{F}$. Let $r=\Rk((\id_{U}\otimes\id_{V}\otimes f)S)$ be the rank of the resulting matrix in $U\otimes V$. Then we have $T^{\prime}\cong\langle 1,t,1\rangle$, where
+$t\geq r-n-m,$
+with $n=\dim U^{\prime}$ and $m=\dim V^{\prime}$.    Proof.
+The restriction $T^{\prime}=(A^{\prime}\otimes B^{\prime}\otimes f)S$ can be viewed as first contracting the $W$-mode: $M=(\id_{U}\otimes\id_{V}\otimes f)S$ yields a matrix of rank $r$. The subspace $A^{\prime}$ is defined as the kernel of the map $u\mapsto(u\otimes B\otimes f)S$. Since this map maps to $V^{\prime}$, its kernel $A^{\prime}$ has codimension at most $\dim V^{\prime}=m$. Thus, restricting $M$ to $A^{\prime}$ reduces the rank by at most $m$. Similarly, restricting to $B^{\prime}$ reduces the rank by at most $n$. Consequently, $T^{\prime}=(A^{\prime}\otimes B^{\prime})M$ has rank at least $t\geq r-n-m$. A rank-$t$ matrix (viewed as a tensor) is isomorphic to $\langle 1,t,1\rangle$. ∎
+We now explain how to append a one-slice tensor to both sides of the degeneration.   Proposition 5.4 (One-slice speedup [41, Lemma 3.12]).
+Let $T\leq S$ be a restriction defined by maps $A,B,C$. For a linear function $f\colon W\to\mathbb{F}$, let $q=\Rk((\id_{U}\otimes\id_{V}\otimes f)S)$ be the rank of the corresponding matrix in $U\otimes V$, and let $s=\Rk((A\otimes B\otimes f)S)$ be the rank of the matrix in $U^{\prime}\otimes V^{\prime}$. Then there exists a restriction $T\leq S\oplus\langle 1,s,1\rangle$ extending $A,B,C$, such that there exists a linear function $f^{\prime}\colon(W\oplus\mathbb{F})\to\mathbb{F}$ (where $W\oplus\mathbb{F}$ corresponds to the third mode of $S\oplus\langle 1,s,1\rangle$) satisfying the conditions of Proposition 5.3 with $r=q+s$.    Proof.
+Since $M=(A\otimes B\otimes f)S$ has rank $s$, there exist linear maps $A^{\prime}\colon\mathbb{F}^{s}\to U^{\prime}$ and $B^{\prime}\colon\mathbb{F}^{s}\to V^{\prime}$ such that $M=(A^{\prime}\otimes B^{\prime})\langle 1,s,1\rangle$. It is then straightforward to verify that we can define the new restriction as
+$T=\left[\begin{pmatrix}A&A^{\prime}\end{pmatrix}\otimes\begin{pmatrix}B&B^{\prime}\end{pmatrix}\otimes\begin{pmatrix}C&0\end{pmatrix}\right](S\oplus\langle 1,s,1\rangle),$
+with the new linear function $f^{\prime}=\begin{pmatrix}f&-1\end{pmatrix}$. This function lies in the appropriate kernel, since
+$\left[\begin{pmatrix}A&A^{\prime}\end{pmatrix}\otimes\begin{pmatrix}B&B^{\prime}\end{pmatrix}\otimes\begin{pmatrix}f&-1\end{pmatrix}\right](S\oplus\langle 1,s,1\rangle)=M-(A^{\prime}\otimes B^{\prime})\langle 1,s,1\rangle=0,$
+and $({\id}\otimes{\id}\otimes f^{\prime})(S\oplus\langle 1,s,1\rangle)$ is the direct sum of the matrices $({\id_{U}}\otimes{\id_{V}}\otimes f)S$ and $\langle 1,s,1\rangle$, which has rank $r=q+s$. ∎
+Finally, we generalize Coppersmith and Winograd’s notion of fullness. Given a degeneration $T\oplus\langle 1,t,1\rangle\trianglelefteq S$, let $f\colon W\to\mathbb{F}(\lambda)$ be the component of the $C$-map projecting to the slice $\langle 1,t,1\rangle$. We define the fullness index of $\langle 1,t,1\rangle$ (or $f$) as $q=\Rk((\id_{U}\otimes\id_{V}\otimes f)S)$. If $q=\dim U=\dim V$, we say the slice is full.
+Like the isolated property, the fullness index behaves well under speedup theorems and tensor products.   Proposition 5.5.
+The slice $\langle 1,t,1\rangle$ constructed in Proposition 5.3 has fullness index $r$.    Proposition 5.6.
+Consider two degenerations
+$T_{1}\oplus\langle 1,t_{1},1\rangle\trianglelefteq S_{1},\quad T_{2}\oplus\langle 1,t_{2},1\rangle\trianglelefteq S_{2},$
+wherein the summands $\langle 1,t_{1},1\rangle$ and $\langle 1,t_{2},1\rangle$ have fullness indices $q_{1}$ and $q_{2}$, respectively. Then the direct summand $\langle 1,t_{1}t_{2},1\rangle$ in the tensor product of these two degenerations has fullness index $q_{1}q_{2}$. In particular, if $f_{1}$ and $f_{2}$ are full, then $f_{1}\otimes f_{2}$ is full.
+5.4 Direct sum and compression of matrix multiplication
+In the proof of Proposition 5.3, we used the following basic fact: for a one-slice matrix multiplication tensor $\langle 1,r,1\rangle$, restricting its first mode to a codimension-$p$ subspace yields a tensor isomorphic to $\langle 1,r-p,1\rangle$. Although this observation looks elementary, it can be viewed as the simplest instance of a much more general phenomenon.
+Strassen proved the following result (see [41, Proposition 6.4])33 3 Strassen’s original formulation and subsequent expositions (e.g., [41, Proposition 6.4] and [47, Part III]) often present a closely related variant in terms of an additive perturbation in the same tensor space: if $S=T+U$ where $U$ has small flattening rank in the $U$-mode, then one can find a “valuable” restriction $T^{\prime}\leq S$ that remains a direct sum of matrix multiplication tensors. The formulation we use here (starting from a direct sum and restricting one mode by a small-codimension subspace) is equivalent to that variant via the substitution method; we include this footnote to reconcile the two viewpoints.: if $T$ is a direct sum of matrix multiplication tensors and $A\subseteq U^{\vee}$ is a subspace of small codimension, then the partially restricted tensor $(A\otimes\id_{V}\otimes\id_{W})T$ still contains, as a restriction, a “valuable” tensor $T^{\prime}$ that is again a direct sum of matrix multiplication tensors. Informally, matrix multiplication is robust under losing a small amount of information in one mode. This is often referred to as the compression property of matrix multiplication tensors; see [47, Part III] for an exposition and generalizations. Algorithmic versions have also been developed recently [28, 27].
+For our purposes, we only need a compression statement in the special case where all summands are one-slice tensors. This case is simple enough that we include a short proof for the reader’s convenience. We also note that the concrete applications in this paper do not require the full generality of this theorem: the tensors and linear maps we use enjoy additional structure that simplifies the analysis. Nonetheless, we expect that the compression statement in this general form may be useful for more complicated degenerations in the future, for instance when the relevant linear maps are found via computer search.   Proposition 5.7.
+Let $T=\bigoplus_{i=1}^{k}\langle 1,n_{i},1\rangle$ be a direct sum of one-slice matrix multiplication tensors, and let $A\subseteq U^{\vee}$ be a subspace of codimension $p$. Then there exists a tensor
+$T^{\prime}\leq(A\otimes\id_{V}\otimes\id_{W})T$
+that is still a direct sum of one-slice matrix multiplication tensors:
+$T^{\prime}\cong\bigoplus_{i=1}^{k}\langle 1,n_{i}-p_{i},1\rangle,$
+where the integers $p_{i}$ satisfy $0\leq p_{i}\leq n_{i}$ and $\sum_{i=1}^{k}p_{i}=p$.    Proof.
+Let $(x^{(i)}_{j})_{1\leq j\leq n_{i}}$ and $(y^{(i)}_{j})_{1\leq j\leq n_{i}}$ denote the bases of the $U$- and $V$-modes of $T$ corresponding to the decomposition $T=\bigoplus_{i=1}^{k}\langle 1,n_{i},1\rangle$. Identify $A$ with a surjective linear map $A:U\to U^{\prime}$ where $\dim U^{\prime}=\dim U-p$.
+Consider the set of vectors $\{A(x^{(i)}_{j})\}\subseteq U^{\prime}$. Choose a subset $D\subseteq\{x^{(i)}_{j}\}$ of size $\dim U^{\prime}$ such that $\{A(x):x\in D\}$ is linearly independent (hence a basis of $U^{\prime}$). Now restrict $T$ by zeroing out every basis element $x^{(i)}_{j}$ (and the corresponding $y^{(i)}_{j}$) with $x^{(i)}_{j}\notin D$. This reduces the $i$th summand $\langle 1,n_{i},1\rangle$ to $\langle 1,n_{i}-p_{i},1\rangle$, where $p_{i}$ is the number of removed basis elements from the $i$th block. By construction, $\sum_{i}p_{i}=p$.
+Finally, the restriction of $A$ to $\Span D$ is an isomorphism onto $U^{\prime}$, so after the above zeroing-out operation the resulting tensor is indeed a restriction of $(A\otimes\id_{V}\otimes\id_{W})T$ and has the claimed direct-sum form. ∎
+6 Instantiations of speedup theorems
+The first method is the most naive version of the speedup theorem, which generalizes [22, Corollary 3.1].   Theorem 6.1 (One-slice speedup for nonminimal border rank).
+Let $T$ be an $n\times n\times n$ tensor over $\mathbb{F}$, and suppose that $T\trianglelefteq\langle r\rangle$. Let $\{a_{i}\},\{b_{i}\},\{c_{i}\}$ be the $\mathbb{F}(\lambda)$-vectors representing the border rank decomposition, i.e.,
+$\sum_{i=1}^{r}a_{i}b_{i}c_{i}=T+O(\lambda).$
+If there exist nonzero scalars $c_{i}^{\prime}\in\mathbb{F}(\lambda)\smallsetminus\{0\}$ such that the matrix
+$M=\sum_{i=1}^{r}a_{i}b_{i}c_{i}^{\prime}\in U^{\prime}\otimes V^{\prime}$
+has rank at most $s$, then there exists a degeneration
+$T\oplus\langle 1,r+s-2n,1\rangle\trianglelefteq\langle r\rangle\oplus\langle 1,s,1\rangle.$
+When $r>2n$, this yields the improved asymptotic rank bound
+$\AR(T)\leq r+s^{2/3}-(r+s-2n)^{2/3}<r.$
+In particular, if $r\geq n$, we have
+$T\oplus\langle 1,r-n,1\rangle\trianglelefteq\langle r\rangle\oplus\langle 1,n,1\rangle,$
+and for $r>2n$, this provides the strict improvement
+$\AR(T)\leq r+n^{2/3}-(r-n)^{2/3}<r.$      Proof.
+The hypothesis exactly matches the condition of Proposition 5.4. Applying that result, all the degeneration parameters align:
+$T\oplus\langle 1,r+s-2n,1\rangle\trianglelefteq\langle r\rangle\oplus\langle 1,s,1\rangle.$
+We refer to the setting of the three-direction speedup inequalities Equation 4.4–Equation 4.6 with parameters $t=r+s-2n$ and the same $s$. Since $r>2n$, we have $t>s$, and thus Equation 4.4–Equation 4.6 imply the asymptotic rank bound
+$\AR(T)\leq r+s^{2/3}-t^{2/3}=r+s^{2/3}-(r+s-2n)^{2/3}.\qed$
+We can assess the efficacy of this method by the order of magnitude of the improvement. For $r\geq 3n$, the bound simplifies to
+$\AR(T)\leq r-\Omega(r^{2/3}).$
+Although this method appears to yield an improvement only when $r>2n$, we can bootstrap this result to show that any non-minimal border rank upper bound for $T$ is not tight for its asymptotic rank.   Corollary 6.1.
+Let $T$ be an $n\times n\times n$ tensor with $\BR(T)\leq r$. If $r>n$, then $\AR(T)<r$.    Proof.
+Since $T\trianglelefteq\langle r\rangle$, taking tensor powers yields $T^{\otimes k}\trianglelefteq\langle r^{k}\rangle$. By choosing $k$ sufficiently large such that $r^{k}>2n^{k}$, Theorem 6.1 implies $\AR(T)^{k}=\AR(T^{\otimes k})<r^{k}$. ∎
+The second method demonstrates that the identity obtained via the first method can essentially always be iterated to yield a superior identity. This generalizes [22, Theorem B].   Theorem 6.2.
+Under the setting of Theorem 6.1, let $t=r+s-2n$. There exists a degeneration
+$T^{\otimes 2}\;\oplus\;2\odot T\otimes\langle 1,t,1\rangle\;\oplus\;\langle 1,t^{2}+2n^{2},1\rangle\;\trianglelefteq\;\langle r^{2}\rangle\;\oplus\;2r\odot\langle 1,s,1\rangle\;\oplus\;\langle 1,s^{2},1\rangle.$
+This effectively replaces the summand $\langle 1,t^{2},1\rangle$ in the tensor square of the result from Theorem 6.1 with $\langle 1,t^{2}+2n^{2},1\rangle$.    Proof.
+Since the summand $\langle 1,t,1\rangle$ appearing in the degeneration
+$T\oplus\langle 1,t,1\rangle\trianglelefteq\langle r\rangle\oplus\langle 1,s,1\rangle$
+is produced via the one-slice speedup theorem (Theorem 6.1), Proposition 5.1 and Proposition 5.5 guarantee that this summand is full and isolated w.r.t. the degeneration. Upon taking the tensor square, Proposition 5.2 and Proposition 5.6 guarantee that the summand $\langle 1,t^{2},1\rangle$ in the degeneration
+$T^{\otimes 2}\;\oplus\;2\odot T\otimes\langle 1,t,1\rangle\;\oplus\;\langle 1,t^{2},1\rangle\;\trianglelefteq\;\langle r^{2}\rangle\;\oplus\;2r\odot\langle 1,s,1\rangle\;\oplus\;\langle 1,s^{2},1\rangle$
+remains full and isolated. Let this summand be projected by a linear functional $f$ in the third mode. First, we zero out the variables of this summand in all three directions, so that for the remaining degeneration
+$T^{\otimes 2}\;\oplus\;2\odot T\otimes\langle 1,t,1\rangle\;\trianglelefteq\;\langle r^{2}\rangle\;\oplus\;2r\odot\langle 1,s,1\rangle\;\oplus\;\langle 1,s^{2},1\rangle,$
+$f$ satisfies the condition of Proposition 5.3, as $f$ is isolated. The parameter $r$ corresponds to the fullness of $f$, which in our case (since $f$ is full) is the dimension of the right-hand side, i.e., $(r+s)^{2}$. Thus the replaced direct summand
+$T^{\otimes 2}\;\oplus\;2\odot T\otimes\langle 1,t,1\rangle\;\oplus\;\langle 1,t^{\prime},1\rangle\;\trianglelefteq\;\langle r^{2}\rangle\;\oplus\;2r\odot\langle 1,s,1\rangle\;\oplus\;\langle 1,s^{2},1\rangle$
+has
+$t^{\prime}=(r+s)^{2}-2(n^{2}+2nt)=t^{2}+2n^{2}.\qed$
+Naturally, this iterative process can be continued indefinitely, but its improvement on the asymptotic rank would be marginal. Also, after some analysis, it turns out that Theorem 6.2 still gives an asymptotic rank bound of type $r-\Omega(r^{2/3})$ when $r\geq 3n$.
+The third method involves appending not merely a single one-slice tensor to both sides, but a direct sum of such tensors.   Theorem 6.3.
+Let $T\trianglelefteq\langle r\rangle$, and let $\{a_{i}\},\{b_{i}\},\{c_{i}\}$ be $\mathbb{F}(\lambda)$-vectors representing the degeneration. Suppose there exist nonzero scalars $c_{i}^{\prime}$ and a partition of $[r]$ into $p$ groups $[r]=I_{1}\sqcup\cdots\sqcup I_{p}$. For each $1\leq\alpha\leq p$, let $r_{\alpha}=|I_{\alpha}|$, let $M_{\alpha}=\sum_{i\in I_{\alpha}}a_{i}b_{i}c^{\prime}_{i}$, and let $s_{\alpha}\geq\Rk(M_{\alpha})$. If $r_{\alpha}+s_{\alpha}\geq 2n$ for all $\alpha$, then
+$T\oplus\bigoplus_{\alpha=1}^{p}\langle 1,r_{\alpha}+s_{\alpha}-2n,1\rangle\trianglelefteq\langle r\rangle\oplus\bigoplus_{\alpha=1}^{p}\langle 1,s_{\alpha},1\rangle.$
+We provide two proofs of this result. They are essentially equivalent; the first is simpler, while the second employs the concept of the compression theorem and generalizes to cases where the added terms are not direct sums of one-slice tensors (Theorem 7.3) or where the starting upper bound $S$ is not a diagonal tensor (Section 7.2).   First proof.
+In the spirit of Corollary 5.1, it suffices to prove the restriction case, i.e., working over $\mathbb{F}$ instead of $\mathbb{F}(\lambda)$. In that setting, we can write $T$ as a sum of tensors $T=\sum_{\alpha=1}^{p}T_{\alpha}$, where $T_{\alpha}=\sum_{i\in I_{\alpha}}a_{i}b_{i}c_{i}$. Then $\Rk(T_{\alpha})\leq r_{\alpha}$. We can apply Theorem 6.1 to each $T_{\alpha}$ individually and sum the results:
+$\bigoplus_{\alpha=1}^{p}(T_{\alpha}\oplus\langle 1,r_{\alpha}+s_{\alpha}-2n,1\rangle)\trianglelefteq\langle r\rangle\oplus\bigoplus_{\alpha=1}^{p}\langle 1,s_{\alpha},1\rangle.$
+The conclusion follows from $T\leq\bigoplus_{\alpha}T_{\alpha}$. ∎    Second proof.
+As in the first proof, we focus on the restriction case. We begin with the redundant restriction
+$T\leq\langle r\rangle\oplus\bigoplus_{\alpha=1}^{p}\langle 1,s_{\alpha},1\rangle.$
+Write
+$S\coloneq\langle r\rangle\oplus\bigoplus_{\alpha=1}^{p}\langle 1,s_{\alpha},1\rangle=\sum_{i=1}^{r}u_{i}v_{i}w_{i}-\sum_{\alpha=1}^{p}\sum_{j=1}^{s_{\alpha}}u^{\prime}_{\alpha j}v^{\prime}_{\alpha j}w^{\prime}_{\alpha},$
+where the minus sign is introduced to simplify subsequent cancellations. Since $M_{\alpha}$ has rank at most $s_{\alpha}$, there exist linear maps $A_{\alpha},B_{\alpha}$ such that $(A_{\alpha}\otimes B_{\alpha})\langle 1,s_{\alpha},1\rangle=M_{\alpha}$. The restriction is defined by the linear maps
+$\displaystyle A:$ $\displaystyle\qquad a_{i}\mapsfrom u_{i},\quad A_{\alpha}(u^{\prime}_{\alpha j})\mapsfrom u^{\prime}_{\alpha j},$
+$\displaystyle B:$ $\displaystyle\qquad b_{i}\mapsfrom v_{i},\quad B_{\alpha}(v^{\prime}_{\alpha j})\mapsfrom v^{\prime}_{\alpha j},$
+$\displaystyle C:$ $\displaystyle\qquad c_{i}\mapsfrom w_{i},\qquad\qquad 0\mapsfrom w^{\prime}_{\alpha}.$
+To apply the free-lunch speedup theorem (Theorem 5.1), define a subspace $C^{\prime}\subseteq W^{\vee}$ via the linear map defined as follows, where $\alpha(i)$ is the index such that $i\in I_{\alpha}$:
+$C^{\prime}:\quad c^{\prime}_{i}w^{\prime}_{\alpha(i)}\mapsfrom w_{i},\quad w^{\prime}_{\alpha}\mapsfrom w^{\prime}_{\alpha}.$
+A direct computation shows that $(A\otimes B\otimes C^{\prime})S=0$.
+Applying Theorem 5.1 yields a direct summand $T^{\prime}=(A^{\prime}\otimes B^{\prime}\otimes C^{\prime})S$ on the left-hand side. Let us first unwind the form of $({\id}\otimes{\id}\otimes C^{\prime})S$:
+$\displaystyle({\id}\otimes{\id}\otimes C^{\prime})S$ $\displaystyle=\sum_{i=1}^{r}u_{i}v_{i}\cdot c^{\prime}_{i}w^{\prime}_{\alpha(i)}-\sum_{\alpha=1}^{p}\sum_{j=1}^{s_{\alpha}}u^{\prime}_{\alpha j}v^{\prime}_{\alpha j}w^{\prime}_{\alpha}$
+$\displaystyle=\sum_{\alpha=1}^{p}\left(\sum_{i\in I_{\alpha}}c_{i}^{\prime}u_{i}v_{i}-\sum_{j=1}^{s_{\alpha}}u^{\prime}_{\alpha j}v^{\prime}_{\alpha j}\right)w^{\prime}_{\alpha},$
+which is evidently $\bigoplus_{\alpha=1}^{p}\langle 1,r_{\alpha}+s_{\alpha},1\rangle$. Recall that $A^{\prime}\subseteq U^{\vee}$, the space of linear functionals, is given by those $f\in U^{\vee}$ such that the following expression vanishes:
+$(f\otimes B\otimes C^{\prime})S=\sum_{\alpha=1}^{p}\left(\sum_{i\in I_{\alpha}}c_{i}^{\prime}f(u_{i})b_{i}-\sum_{j=1}^{s_{\alpha}}f(u^{\prime}_{\alpha j})B_{\alpha}(v^{\prime}_{\alpha j})\right)w^{\prime}_{\alpha}$
+The image, viewed as a vector in an $np$-dimensional space, defines $np$ linear equations on $f$, meaning $A^{\prime}$ is a subspace of codimension $\leq np$. Similarly, $B^{\prime}$ restricts to a subspace of codimension $\leq np$. Proposition 5.7 applies, which allows us to reduce the direct sum of matrix multiplication tensors by $2np$ terms. Notice that each equation associated with a component in $w^{\prime}_{\alpha}$ only concerns the values of $f$ on $\{u_{i}\}_{i\in I_{\alpha}}$ and $u^{\prime}_{\alpha j}$. Thus, we do not need the full generality of Proposition 5.7, but can instead perform compression on each direct summand separately. Consequently, $T^{\prime}$ can be compressed to $T^{\prime}\geq\bigoplus_{\alpha}\langle 1,r_{\alpha}+s_{\alpha}-2n,1\rangle$, proving the claim. ∎
+We now discuss the quantitative advantage of this method compared with previous ones. Using the naive asymptotic assumption $s\leq n$, one can take $p=\Omega(r/n)$ and let every $r_{\alpha}\geq 3n$. This gives the degeneration
+$T\oplus p\odot\langle 1,2n,1\rangle\trianglelefteq\langle r\rangle\oplus p\odot\langle 1,n,1\rangle,$
+and similar statements hold for the other two directions. Strassen calculus then yields an upper bound $\AR(T)\leq r-(2^{2/3}-1)pn^{2/3}=r-\Omega(r/n^{1/3})$, which is a superior bound when $r=\omega(n)$.   Remark 6.1.
+An intriguing question is how far we can improve the order of magnitude in the speedup theorem. For example, can we prove that any border rank upper bound $\BR(T)\leq r$ with $r>n^{1.0001}$ implies $\AR(T)\leq 0.9999r$? Any mild strengthening of this question would have surprising consequences in fine-grained complexity theory: the balanced partition tensor $T_{n}$ proposed by Pratt [34] is a family of tensors for which the currently known border rank upper bound is $r_{n}\approx N^{1.08}$ [25, Proposition 6.18], where $N$ is the dimension of $T_{n}$. If one could improve the asymptotic rank of $T_{n}$ to $o(r_{n}/\log r_{n})$, then Pratt showed that this would refute the set cover conjecture.
+7 Applications
+7.1 Small CW tensors
+Recall that the small Coppersmith–Winograd (CW) tensor $\mathrm{cw}_{q}$ has $q+1$ variables in each mode. It is commonly written as
+$\mathrm{cw}_{q}=\sum_{i=1}^{q}x_{0}y_{i}z_{i}+x_{i}y_{0}z_{i}+x_{i}y_{i}z_{0}.$
+The following identity, originally due to Coppersmith–Winograd, gives a border-rank upper bound of $q+2$.
+$\displaystyle\phantom{=}\sum_{i=1}^{q}\lambda^{-2}(x_{0}+\lambda x_{i})(y_{0}+\lambda y_{i})(z_{0}+\lambda z_{i})$
+$\displaystyle-\lambda^{-3}\left(x_{0}+\lambda^{2}\sum_{i=1}^{q}x_{i}\right)\left(y_{0}+\lambda^{2}\sum_{i=1}^{q}y_{i}\right)\left(z_{0}+\lambda^{2}\sum_{i=1}^{q}z_{i}\right)$
+$\displaystyle+(\lambda^{-3}-q\lambda^{-2})x_{0}y_{0}z_{0}$
+$\displaystyle=\mathrm{cw}_{q}+O(\lambda).$
+It is known that this border-rank bound is tight, i.e. $\BR(\mathrm{cw}_{q})=q+2$. Moreover, Conner, Gesmundo, Landsberg, and Ventura [20, Theorem 1.4] proved that the border rank does not drop for small powers: when $q>2$ and $n=2$, one has $\BR(\mathrm{cw}_{q}^{\otimes n})=(q+2)^{n}$, and likewise when $q>4$ and $n=3$. We show that the asymptotic rank of $\mathrm{cw}_{q}$ is strictly smaller than $q+2$, and hence this phenomenon must eventually fail for larger $n$.
+We begin by finding low-rank matrices in order to apply Theorem 6.1.   Lemma 7.1.
+Let $a_{i},b_{i},c_{i}$ be the data of the border-rank upper bound $\mathrm{cw}_{q}\trianglelefteq\langle q+2\rangle$ given above. Then there exist nonzero scalars $c_{i}^{\prime}$ such that the matrix $M=\sum_{i=1}^{q+2}c_{i}^{\prime}\cdot a_{i}b_{i}\in U^{\prime}\otimes V^{\prime}$ has rank $q$.    Proof.
+We first write the linear combination as
+$M=\sum_{i=1}^{q}c_{i}^{\prime}(x_{0}+\lambda x_{i})(y_{0}+\lambda y_{i})+c_{q+1}^{\prime}\left(x_{0}+\lambda^{2}\sum_{i=1}^{q}x_{i}\right)\left(y_{0}+\lambda^{2}\sum_{i=1}^{q}y_{i}\right)+c_{0}^{\prime}x_{0}y_{0}.$
+For notational convenience, we apply the change of basis $x_{i}^{\prime}\coloneq x_{0}+\lambda x_{i}$ for $i>0$ (and similarly for $y$). Then
+$M=c^{\prime}_{0}x_{0}y_{0}+\sum_{i=1}^{q}c_{i}^{\prime}x_{i}^{\prime}y_{i}^{\prime}+c^{\prime}_{q+1}\left((1-q\lambda)x_{0}+\lambda\sum_{i=1}^{q}x_{i}^{\prime}\right)\left((1-q\lambda)y_{0}+\lambda\sum_{i=1}^{q}y_{i}^{\prime}\right).$
+Assume $c_{i}^{\prime}=1$ for all $i\leq q$. We choose $c^{\prime}_{q+1}$ so that $M$ becomes singular. Writing $M$ in the form $M=I+c^{\prime}_{q+1}ab^{\mathsf{T}}$, we have
+$\det(M)=\det(I+c^{\prime}_{q+1}ab^{\mathsf{T}})=1+c^{\prime}_{q+1}b^{\mathsf{T}}a,$
+and a direct calculation gives $b^{\mathsf{T}}a=(1-q\lambda)^{2}+q\lambda^{2}\neq 0$. Taking $c^{\prime}_{q+1}=-1/(b^{\mathsf{T}}a)$ yields $\Rk(M)<q+1$. On the other hand,
+$\Rk(M)=\Rk(I+c^{\prime}_{q+1}ab^{\mathsf{T}})\geq\Rk(I)-\Rk(c^{\prime}_{q+1}ab^{\mathsf{T}})=q.$
+Therefore, this choice produces a rank-$q$ matrix. ∎    Proposition 7.1.
+For any $q\geq 2$ and $n\geq 1$, we have the tensor degeneration
+$\mathrm{cw}_{q}^{\otimes n}\oplus\langle 1,(q+2)^{n}-2(q+1)^{n}+q^{n},1\rangle\trianglelefteq\langle(q+2)^{n}\rangle\oplus\langle 1,q^{n},1\rangle.$      Proof.
+Let $f$ be the linear functional on the $W$-mode given by the previous lemma. Then $M=(A\otimes B\otimes f)\langle q+2\rangle$ satisfies $\Rk(M)=q$. Tensoring these maps gives a degeneration $\mathrm{cw}_{q}^{\otimes n}\trianglelefteq\langle(q+2)^{n}\rangle$, and $f^{\otimes n}$ is a linear functional such that
+$M^{\otimes n}=(A^{\otimes n}\otimes B^{\otimes n}\otimes f^{\otimes n})\langle(q+2)^{n}\rangle$
+has rank $q^{n}$. Applying Theorem 6.1 yields the desired degeneration. ∎
+Combining the above degeneration with Proposition 4.5 immediately yields the following asymptotic-rank bound.   Corollary 7.1.
+For any $q\geq 2$ and $n\geq 1$, define
+$\gamma_{q,n}\coloneq\left((q+2)^{n}+q^{2n/3}-((q+2)^{n}-2(q+1)^{n}+q^{n})^{2/3}\right)^{1/n}$
+and
+$\gamma_{q}^{(\ref{cor:ar-cw})}\coloneq\min_{n\geq 1}\gamma_{q,n}.$
+Then the small CW tensor satisfies
+$\AR(\mathrm{cw}_{q})\leq\gamma_{q}^{(\ref{cor:ar-cw})}<q+2.$
+We let $n^{(\ref{cor:ar-cw})}$ denote the $n$ that reaches the minimum in Corollary 7.1.
+We can further apply the second method to iteratively speed up the degeneration. By Theorem 6.2, we obtain
+$\displaystyle\phantom{=}\mathrm{cw}_{q}^{\otimes 2n}\;\oplus\;2\odot\mathrm{cw}_{q}^{\otimes n}\otimes\langle 1,(q+2)^{n}-2(q+1)^{n}+q^{n},1\rangle$
+$\displaystyle\oplus\langle 1,[(q+2)^{n}-2(q+1)^{n}+q^{n}]^{2}+2(q+1)^{2n},1\rangle$
+$\displaystyle\trianglelefteq(\langle(q+2)^{n}\rangle\oplus\langle 1,q^{n},1\rangle)^{\otimes 2}.$
+Strassen calculus then gives the upper bound
+$\AR(\mathrm{cw}_{q})\leq\max_{\theta\in[2/3,1]}F(\theta)$
+where
+$F(\theta)\coloneq\sqrt{(r+s^{\theta})^{2}-(t^{2}+2(q+1)^{2n})^{\theta}+t^{2\theta}}-t^{\theta}$
+with $r=(q+2)^{n}$, $s=q^{n}$, and $t=r+s-2(q+1)^{n}$. We denote the value obtained by taking $n=n^{(\ref{cor:ar-cw})}$ by ${\gamma_{q}^{\prime}}^{(\ref{cor:ar-cw})}$.
+The values of $\gamma_{q}^{(\ref{cor:ar-cw})},n^{(\ref{cor:ar-cw})}$ and ${\gamma_{q}^{\prime}}^{(\ref{cor:ar-cw})}$ for the first few values of $q$ are shown in Table 1 (computed via computer-aided evaluation; in fact, the maximizing $\theta$ in the definition of ${\gamma_{q}^{\prime}}^{(\ref{cor:ar-cw})}$ equals $\theta=2/3$).
+Note that this degeneration can be iterated indefinitely. We do not pursue further iterations here, as the resulting numerical improvements are marginal.
+We also remark that the following variant of the $\mathrm{cw}_{2}$ tensor, which first appears in [23, §11], is equally useful from the perspective of the laser method:
+$\mathrm{cw}_{2}^{\prime}\coloneq x_{1}y_{2}z_{3}+x_{1}y_{3}z_{2}+x_{2}y_{1}z_{3}+x_{2}y_{3}z_{1}+x_{3}y_{1}z_{2}+x_{3}y_{2}z_{1},$
+In particular, if one could prove $\AR(\mathrm{cw}_{2}^{\prime})=3$, then it would follow that $\omega=2$. Currently, the best known upper bound is $\Rk(\mathrm{cw}_{2}^{\prime})=4$ (over fields of characteristic $\neq 2$), via
+$\displaystyle\mathrm{cw}_{2}^{\prime}$ $\displaystyle=\frac{1}{4}[(x_{1}+x_{2}+x_{3})(y_{1}+y_{2}+y_{3})(z_{1}+z_{2}+z_{3})$
+$\displaystyle\phantom{\frac{1}{4}[}+(-x_{1}+x_{2}-x_{3})(-y_{1}+y_{2}-y_{3})(-z_{1}+z_{2}-z_{3})$
+$\displaystyle\phantom{\frac{1}{4}[}+(x_{1}-x_{2}-x_{3})(y_{1}-y_{2}-y_{3})(z_{1}-z_{2}-z_{3})$
+$\displaystyle\phantom{\frac{1}{4}[}+(-x_{1}-x_{2}+x_{3})(-y_{1}-y_{2}+y_{3})(-z_{1}-z_{2}+z_{3})].$
+Let the four rank-one summands in the decomposition above be $a_{i}b_{i}c_{i}$. Then
+$a_{1}b_{1}+a_{2}b_{2}-a_{3}b_{3}-a_{4}b_{4}=4(x_{1}y_{3}+x_{3}y_{1})$
+has rank $2$, matching the same parameter regime as in Lemma 7.1. Therefore, the preceding analysis applies to $\mathrm{cw}_{2}^{\prime}$ as well.   Corollary 7.2.
+If $\mathbb{F}$ has characteristic $\neq 2$, then we also have $\AR(\mathrm{cw}_{2}^{\prime})\leq{\gamma_{2}^{\prime}}^{(\ref{cor:ar-cw})}$.    Remark 7.1.
+If the asymptotic rank of the small CW tensor were optimal, i.e., $\AR(\mathrm{cw}_{q})=q+1$, then applying the laser method directly to $\mathrm{cw}_{q}$ would in fact yield a better upper bound on $\omega$ than the standard analysis based on the big CW tensors $\mathrm{CW}_{q}$. Since we improve the best known upper bounds on $\AR(\mathrm{cw}_{q})$, it is natural to ask whether these improvements already translate into a better bound on $\omega$.
+Starting from the degeneration above, the most straightforward way to bound $\omega$ combines the laser method with our new asymptotic rank bounds. Interestingly, we remark that this incurs a “composition loss”: the asymptotic rank bound transfers some matrix multiplication structure into diagonal tensors, which the laser method cannot exploit. A more faithful approach would start from the degeneration used in our proof and combine Strassen calculus with the laser method at that level, and this indeed achieves a slightly better bound than the straightforward approach.
+Nonetheless, our experiments indicate that, with the identities currently produced by our speedup theorems, this hybrid approach still performs worse than Coppersmith–Winograd’s analysis of the laser method applied to the first power $\mathrm{CW}_{q}^{\otimes 1}$.
+7.2 General tensors
+A nontrivial general upper bound on the asymptotic rank of tensors, due to Strassen (implicit in [41, Proposition 3.6]), states that every $d\times d\times d$ tensor satisfies $\AR(T)\leq d^{\frac{2}{3}\omega}$. In this subsection, we show how to slightly improve this bound.
+To explain our improvement, we first recall Strassen’s $\frac{2}{3}\omega$ bound. The following straightforward rewriting shows the restriction $T\leq\langle d,1,d\rangle$:
+$T=\sum_{i,j,k=1}^{d}a_{ijk}x_{i}y_{j}z_{k}=\sum_{i,j=1}^{d}x_{i}y_{j}\left(\sum_{k=1}^{d}a_{ijk}z_{k}\right)\leq\sum_{i,j,k=1}^{d}x_{i}y_{j}w_{ij}=\langle d,1,d\rangle.$
+Applying the same argument to the other modes yields $T\leq\langle d,d,1\rangle$ and $T\leq\langle 1,d,d\rangle$. Tensoring these three restrictions gives $T^{\otimes 3}\leq\langle d^{2},d^{2},d^{2}\rangle$, and hence $\AR(T)^{3}\leq d^{2\omega}$.
+We first present a one-slice speedup of the above argument.   Theorem 7.1.
+When $d\geq 3$, any $d\times d\times d$ tensor $T$ satisfies
+$\AR(T)\leq\sqrt{d^{\frac{4}{3}\omega}+d^{\frac{2}{3}\omega}-(d^{3}-d^{2})^{\frac{\omega}{3}}}<d^{\frac{2}{3}\omega}.$      Proof.
+We start with the restriction $T^{\otimes 2}\leq\langle d,d^{2},d\rangle$.
+We wish to apply Proposition 5.4 to append a slice to both sides of this restriction. To do so, we first need a linear functional $f\colon W\to\mathbb{F}$ for $S=\langle d,d^{2},d\rangle$ such that $({\id}\otimes{\id}\otimes f)S$ has large rank. Write
+$S=\sum_{i=1}^{d^{2}}\sum_{j=1}^{d}\sum_{k=1}^{d^{2}}x_{ij}y_{jk}z_{ki}.$
+Let $f$ be defined by $f(z_{ki})=\llbracket i=k\rrbracket$. Then
+$({\id}\otimes{\id}\otimes f)S=\sum_{i=1}^{d^{2}}\sum_{j=1}^{d}x_{ij}y_{ji}$
+is diagonal, hence has rank $s=d^{3}$. Applying Proposition 5.4 and Proposition 5.3, we obtain the degeneration
+$T^{\otimes 2}\oplus\langle 1,d^{3}-d^{2},1\rangle\trianglelefteq\langle d,d^{2},d\rangle\oplus\langle 1,d^{2},1\rangle.$
+Passing to the asymptotic spectrum, this means
+$\phi(T)^{2}\leq d^{\theta_{1}+2\theta_{2}+\theta_{3}}+d^{2\theta_{2}}-(d^{3}-d^{2})^{\theta_{2}}.$
+Writing $\varpi\coloneq\theta_{1}+\theta_{2}+\theta_{3}$, by permuting modes we obtain analogous inequalities, we have
+$\phi(T)^{2}\leq d^{\varpi+\theta_{i}}+d^{2\theta_{i}}-(d^{3}-d^{2})^{\theta_{i}}.$
+Since $\theta_{1}+\theta_{2}+\theta_{3}=\varpi$ and $\theta_{1},\theta_{2},\theta_{3}\geq 0$, there exists $i$ such that $\theta_{i}\leq\varpi/3$. One can show that the function
+$F(\theta)=d^{\varpi+\theta}+d^{2\theta}-(d^{3}-d^{2})^{\theta},\quad\theta\in[0,\varpi/3]$
+is maximized at $\theta=\varpi/3$ (the proof is deferred to Lemma B.1). Furthermore, by Lemma B.2, the quantity $F(\varpi/3)$ is increasing in $\varpi$ on $[2,\omega]$. Since $\varpi\leq\omega$ for all $(\theta_{1},\theta_{2},\theta_{3})\in\Delta_{\mathrm{MM}}$, we obtain
+$\phi(T)^{2}\leq d^{\frac{4}{3}\omega}+d^{\frac{2}{3}\omega}-(d^{3}-d^{2})^{\omega/3}.$
+The claim then follows from Strassen duality. ∎
+By appending direct sums rather than a single slice, we obtain a stronger bound.   Lemma 7.2.
+Let $\{d_{\alpha}\}_{1\leq\alpha\leq p}$ be positive integers such that $\sum_{\alpha}d_{\alpha}\leq d$. Then we have degeneration
+$T^{\otimes 2}\;\oplus\;\bigoplus_{\alpha=1}^{p}\langle 1,(d_{\alpha}-1)d^{2},1\rangle\;\trianglelefteq\;\langle d,d^{2},d\rangle\;\oplus\;p\odot\langle 1,d^{2},1\rangle.$      Proof.
+We start from the redundant restriction $T^{\otimes 2}\leq\langle d,d^{2},d\rangle\oplus p\odot\langle 1,d^{2},1\rangle$. Write
+$S\coloneq\langle d,d^{2},d\rangle\oplus p\odot\langle 1,d^{2},1\rangle=\sum_{i=1}^{d}\sum_{j=1}^{d^{2}}\sum_{k=1}^{d}u_{ij}v_{jk}w_{ki}-\sum_{\alpha=1}^{p}\sum_{\ell=1}^{d^{2}}u^{\prime}_{\alpha\ell}v^{\prime}_{\alpha\ell}w^{\prime}_{\alpha},$
+where the minus sign is introduced to simplify later cancellations. Fix a partition $[\sum_{\alpha}d_{\alpha}]=I_{1}\sqcup\cdots\sqcup I_{p}$ where $|I_{\alpha}|=d_{\alpha}$. Define the linear map $C$ by augmenting the corresponding linear map of $T^{\otimes 2}\leq\langle d,d^{2},d\rangle$ by zero on new components, and $C^{\prime}$ by
+$C^{\prime}:\quad w_{ki}\mapsto\begin{cases}w^{\prime}_{\alpha}&i=k\in I_{\alpha},\\
+0&\text{otherwise},\end{cases}\qquad w^{\prime}_{\alpha}\mapsto w^{\prime}_{\alpha},$
+and choose linear maps $A,B$ so that
+$\displaystyle 0$ $\displaystyle=(A\otimes B\otimes C^{\prime})S$
+$\displaystyle=\sum_{\alpha=1}^{p}\left(\sum_{i\in I_{\alpha}}\sum_{j=1}^{d^{2}}A(u_{ij})B(v_{ji})-\sum_{\ell=1}^{d^{2}}A(u^{\prime}_{\alpha\ell})B(v^{\prime}_{\alpha\ell})\right)w^{\prime}_{\alpha},$
+where the action on the $u$- and $v$-variables is already determined (since it stems from $T^{\otimes 2}\leq\langle d,d^{2},d\rangle$). Since $T^{\otimes 2}$ has dimension $d^{2}$ in each mode, we can choose $A(u^{\prime}_{\alpha\ell})$ and $B(v^{\prime}_{\alpha\ell})$ so that the terms cancel.
+Applying Theorem 5.1 yields a direct summand $T^{\prime}=(A^{\prime}\otimes B^{\prime}\otimes C^{\prime})S$ on the left-hand side. We first expand the form of $({\id}\otimes{\id}\otimes C^{\prime})S$:
+$({\id}\otimes{\id}\otimes C^{\prime})S=\sum_{\alpha=1}^{p}\underbracket{\left(\sum_{i\in I_{\alpha}}\sum_{j=1}^{d^{2}}u_{ij}v_{ji}-\sum_{\ell=1}^{d^{2}}u^{\prime}_{\alpha\ell}v^{\prime}_{\alpha\ell}\right)w^{\prime}_{\alpha}}_{\langle 1,(d_{\alpha}+1)d^{2},1\rangle}.$
+Then, as in the second proof of Theorem 6.3, after applying the contraction $A^{\prime}\otimes B^{\prime}$, each summand $\langle 1,(d_{\alpha}+1)d^{2},1\rangle$ restricts to $\langle 1,(d_{\alpha}-1)d^{2},1\rangle$. This completes the proof. ∎
+Compared with Theorem 7.1, this yields an improved bound in which the subtractive term is asymptotically stronger.   Theorem 7.2.
+When $d\geq 3$, any $d\times d\times d$ tensor $T$ satisfies
+$\AR(T)\leq\sqrt{d^{\frac{4}{3}\omega}-\left\lfloor\frac{d}{3}\right\rfloor\cdot(2^{\frac{\omega}{3}}-1)d^{\frac{2}{3}\omega}}.$      Proof.
+Apply the previous lemma with $p=\lfloor d/3\rfloor$ and $d_{\alpha}=3$ for all $\alpha$. It gives the degeneration
+$T^{\otimes 2}\oplus p\odot\langle 1,2d^{2},1\rangle\trianglelefteq\langle d,d^{2},d\rangle\oplus p\odot\langle 1,d^{2},1\rangle.$
+Fix an arbitrary spectral point $\phi\in\mathcal{X}$, and let $(\theta_{1},\theta_{2},\theta_{3})\in\Delta_{\mathrm{MM}}$ be its parameters. Passing to the asymptotic spectrum yields
+$\phi(T)^{2}\leq d^{\theta_{1}+2\theta_{2}+\theta_{3}}-(2^{\theta_{2}}-1)p\,d^{2\theta_{2}}.$
+By permuting tensor modes, we obtain the analogous bounds for $i\in\{1,2,3\}$:
+$\phi(T)^{2}\leq d^{\varpi+\theta_{i}}-(2^{\theta_{i}}-1)p\,d^{2\theta_{i}},\qquad\text{where }\varpi\coloneq\theta_{1}+\theta_{2}+\theta_{3}.$
+Let $\theta\coloneq\min\{\theta_{1},\theta_{2},\theta_{3}\}$, so $\theta\leq\varpi/3$. Define
+$h_{\varpi}(x)\coloneq d^{\varpi+x}-(2^{x}-1)p\,d^{2x}.$
+Then $\phi(T)^{2}\leq h_{\varpi}(\theta)$. By Lemma B.3, $h_{\varpi}$ is increasing on $[0,\varpi/3]$, hence
+$\phi(T)^{2}\leq h_{\varpi}(\varpi/3)=d^{4\varpi/3}-(2^{\varpi/3}-1)p\,d^{2\varpi/3}.$
+By Lemma B.4, the right-hand side is increasing in $\varpi$ on $[2,\omega]$; since $\varpi\leq\omega$ for every $(\theta_{1},\theta_{2},\theta_{3})\in\Delta_{\mathrm{MM}}$, we obtain
+$\phi(T)^{2}\leq d^{4\omega/3}-(2^{\omega/3}-1)p\,d^{2\omega/3}.$
+Finally, taking the maximum over $\phi\in\mathcal{X}$ and using Strassen duality yields
+$\AR(T)^{2}\leq d^{4\omega/3}-(2^{\omega/3}-1)p\,d^{2\omega/3},$
+i.e.,
+$\AR(T)\leq\sqrt{d^{\frac{4}{3}\omega}-\left\lfloor\frac{d}{3}\right\rfloor\cdot(2^{\frac{\omega}{3}}-1)d^{\frac{2}{3}\omega}}.\qed$
+Let $\sigma(d)$ denote the exponent of $d\times d\times d$ tensors [29], i.e., the smallest $\sigma$ such that every $d\times d\times d$ tensor $T$ satisfies $\AR(T)\leq d^{\sigma}$. Then the above results imply the following.   Corollary 7.3.
+For any $d>0$, $\sigma(d)<\frac{2}{3}\omega$.    Remark 7.2.
+This answers an open problem posed by Kaski [30, Open Problem 1], which asks whether Strassen’s bound $\sigma(d)\leq\frac{2}{3}\omega$ can be improved. It is worth emphasizing, however, that our improvement has the form $\sigma(d)\leq\frac{2}{3}\omega-\varepsilon_{d}$, where $\varepsilon_{d}\to 0$ rapidly as $d\to\infty$.
+In particular, to make progress on fine-grained questions such as the set cover conjecture [11, 34], one would need to achieve $\sigma(d)\leq 1.08$. While in the most ideal case $\omega=2$, currently we only have an exponent bound $\sigma(d)\leq 4/3-o(1)$. On the other hand, this current approach also seems ill-suited for improving $\omega$: the strategy is to reduce a generic tensor $T$ to matrix multiplication, but when $T$ is itself a matrix multiplication tensor, this reduction becomes too indirect to be effective.
+To make progress toward the (extended; see [29, Conjecture 2]) asymptotic rank conjecture, we propose the following question, which seems to require ideas beyond a naive application of the techniques developed in this paper.   Problem 7.1.
+Prove that there exists $\delta>0$ such that $\sigma(d)\leq\frac{2}{3}\omega-\delta$ for all $d$.
+7.3 A direct sum identity
+In this subsection, we use the speedup theorems developed above to derive an intriguing direct sum identity that generalizes Schönhage’s classical construction [38, Lemma 6.1]:
+$\langle n,1,m\rangle\oplus\langle 1,(n-1)(m-1),1\rangle\trianglelefteq\langle nm+1\rangle.$     Theorem 7.3.
+Let $p,q$ be positive integers, and let $\{n_{\alpha}\}_{1\leq\alpha\leq p}$ and $\{m_{\beta}\}_{1\leq\beta\leq q}$ be sequences of positive integers. Set
+$n=\sum_{\alpha=1}^{p}n_{\alpha},\qquad m=\sum_{\beta=1}^{q}m_{\beta}.$
+Then there exists a degeneration between direct sums of matrix multiplication tensors:
+$\langle n,1,m\rangle\oplus\bigoplus_{\begin{subarray}{c}1\leq\alpha\leq p\\
+1\leq\beta\leq q\end{subarray}}\langle 1,(n_{\alpha}-1)(m_{\beta}-1),1\rangle\ \trianglelefteq\ \langle nm\rangle\oplus\langle p,1,q\rangle.$
+Before proving Theorem 7.3, we briefly compare it with Schönhage’s original direct sum identity. Taking the direct sum over all $(\alpha,\beta)$ gives
+$\bigoplus_{\alpha,\beta}\langle n_{\alpha},1,m_{\beta}\rangle\oplus\bigoplus_{\alpha,\beta}\langle 1,(n_{\alpha}-1)(m_{\beta}-1),1\rangle\trianglelefteq\langle nm\rangle\oplus\langle pq\rangle.$
+Compared with Theorem 7.3, the direct-sum tensor $\bigoplus_{\alpha,\beta}\langle n_{\alpha},1,m_{\beta}\rangle$ on the left-hand side is more valuable than $\langle n,1,m\rangle$. However, this also comes with a bigger cost on the right-hand side: the slack term $\langle pq\rangle$ replaces the one-slice tensor $\langle p,1,q\rangle$.
+In the special case $n_{\alpha}=n$ and $m_{\beta}=m$ for all $\alpha,\beta$, our identity becomes
+$\langle pn,1,qm\rangle\oplus pq\odot\langle 1,(n-1)(m-1),1\rangle\trianglelefteq\langle pqnm\rangle\oplus\langle p,1,q\rangle.$
+If instead one tensors Schönhage’s identity for $(n,m)$ with $\langle p,1,q\rangle$, one obtains
+$\langle pn,1,qm\rangle\oplus\langle p,(n-1)(m-1),q\rangle\trianglelefteq nm\odot\langle p,1,q\rangle\oplus\langle p,1,q\rangle.$
+Here the direct summand $nm\odot\langle p,1,q\rangle$ on the right-hand side is cheaper than $\langle pqnm\rangle$, but the tensor $\langle p,(n-1)(m-1),q\rangle$ on the left-hand side is also less valuable than $pq\odot\langle 1,(n-1)(m-1),1\rangle$.
+In sum, our new identity does not seem to be easily derived from Schönhage’s identity alone.   Proof of Theorem 7.3.
+We start from a redundant restriction
+$\langle n,1,m\rangle\leq\langle nm\rangle\oplus\langle p,1,q\rangle.$
+Write
+$\langle n,1,m\rangle=\sum_{i=1}^{n}\sum_{j=1}^{m}x_{i}y_{j}z_{ij},\qquad S\coloneq\langle nm\rangle\oplus\langle p,1,q\rangle=\sum_{i=1}^{n}\sum_{j=1}^{m}u_{ij}v_{ij}w_{ij}-\sum_{\alpha=1}^{p}\sum_{\beta=1}^{q}u^{\prime}_{\alpha}v^{\prime}_{\beta}w^{\prime}_{\alpha\beta},$
+where the minus sign is introduced to simplify later cancellations.
+Fix partitions $[n]=I_{1}\sqcup\cdots\sqcup I_{p}$ and $[m]=J_{1}\sqcup\cdots\sqcup J_{q}$ with $|I_{\alpha}|=n_{\alpha}$ and $|J_{\beta}|=m_{\beta}$. Define linear maps $A,B,C$ by
+$\displaystyle A:$ $\displaystyle\quad x_{i}\mapsfrom u_{ij},\qquad\sum_{i\in I_{\alpha}}x_{i}\mapsfrom u^{\prime}_{\alpha},$
+$\displaystyle B:$ $\displaystyle\quad y_{j}\mapsfrom v_{ij},\qquad\sum_{j\in J_{\beta}}y_{j}\mapsfrom v^{\prime}_{\beta},$
+$\displaystyle C:$ $\displaystyle\quad z_{ij}\mapsfrom w_{ij},\qquad 0\mapsfrom w^{\prime}_{\alpha\beta}.$
+These maps define a restriction $\langle n,1,m\rangle\leq S$.
+To apply the free-lunch speedup theorem (Theorem 5.1), define a subspace $C^{\prime}\subseteq W^{\vee}$ via the linear map
+$C^{\prime}:\quad w^{\prime}_{\alpha(i)\beta(j)}\mapsfrom w_{ij},\qquad w^{\prime}_{\alpha\beta}\mapsfrom w^{\prime}_{\alpha\beta},$
+where $\alpha(i)$ (resp. $\beta(j)$) is the unique index such that $i\in I_{\alpha(i)}$ (resp. $j\in J_{\beta(j)}$). A direct computation shows that $(A\otimes B\otimes C^{\prime})S=0$.
+Applying Theorem 5.1 yields a direct summand $T^{\prime}=(A^{\prime}\otimes B^{\prime}\otimes C^{\prime})S$ on the left-hand side.
+Let us make the resulting subspaces $A^{\prime}\subseteq U^{\vee}$ and $B^{\prime}\subseteq V^{\vee}$ explicit. By definition,
+$A^{\prime}=\{u\in U^{\vee}:(u\otimes B\otimes C^{\prime})S=0\},\qquad B^{\prime}=\{v\in V^{\vee}:(A\otimes v\otimes C^{\prime})S=0\}.$
+Unwinding the maps $A,B$ and the definition of $C^{\prime}$, one checks that $A^{\prime}$ is the annihilator of the subspace spanned by the vectors
+$u^{\prime}_{\alpha}-\sum_{i\in I_{\alpha}}u_{ij}\quad(\text{for all }\alpha\in[p],\ j\in[m]),$
+and similarly $B^{\prime}$ is the annihilator of the subspace spanned by
+$v^{\prime}_{\beta}-\sum_{j\in J_{\beta}}v_{ij}\quad(\text{for all }\beta\in[q],\ i\in[n]).$
+In particular, in $T^{\prime}$ the relations
+$u^{\prime}_{\alpha}=\sum_{i\in I_{\alpha}}u_{ij}\quad(\text{for all }\alpha\in[p],\ j\in[m])\qquad\text{and}\qquad v^{\prime}_{\beta}=\sum_{j\in J_{\beta}}v_{ij}\quad(\text{for all }\beta\in[q],\ i\in[n])$
+hold simultaneously. For each $\alpha$ choose a distinguished index $i_{\alpha}^{*}\in I_{\alpha}$ and for each $\beta$ choose a distinguished index $j_{\beta}^{*}\in J_{\beta}$. These relations allow us to eliminate the variables $u_{i_{\alpha}^{*}j}$ and $v_{ij_{\beta}^{*}}$ via
+$u_{i_{\alpha}^{*}j}=u^{\prime}_{\alpha}-\sum_{i\in I_{\alpha}\smallsetminus\{i_{\alpha}^{*}\}}u_{ij},\qquad v_{ij_{\beta}^{*}}=v^{\prime}_{\beta}-\sum_{j\in J_{\beta}\smallsetminus\{j_{\beta}^{*}\}}v_{ij}.$
+We now impose a further restriction by applying suitable projections on the first two modes. Define linear maps $\pi_{U}$ and $\pi_{V}$ by
+$\pi_{U}(u^{\prime}_{\alpha})=0,\qquad\pi_{U}(u_{i\,j_{\beta}^{*}})=0\ (\forall i,\beta),\qquad\pi_{U}(u_{ij})=u_{ij}\ (j\neq j_{\beta(j)}^{*}),$
+and
+$\pi_{V}(v^{\prime}_{\beta})=0,\qquad\pi_{V}(v_{i_{\alpha}^{*}\,j})=0\ (\forall\alpha,j),\qquad\pi_{V}(v_{ij})=v_{ij}\ (i\neq i_{\alpha(i)}^{*}).$
+Applying $\pi_{U}$ and $\pi_{V}$ to the first two modes of $T^{\prime}$ yields a further restriction
+$T^{*}\coloneq(\pi_{U}\otimes\pi_{V}\otimes\id)T^{\prime}\leq T^{\prime}.$
+By construction, $\pi_{U}$ kills all $u^{\prime}_{\alpha}$ and all variables in the distinguished columns $\{u_{i\,j_{\beta}^{*}}\}$, and $\pi_{V}$ kills all $v^{\prime}_{\beta}$ and all variables in the distinguished rows $\{v_{i_{\alpha}^{*}\,j}\}$. After eliminating $u_{i_{\alpha}^{*}j}$ and $v_{ij_{\beta}^{*}}$ using the identities above, every term that contains an eliminated variable involves either $u^{\prime}_{\alpha}$ (or a distinguished column) or $v^{\prime}_{\beta}$ (or a distinguished row), and hence is annihilated by $\pi_{U}\otimes\pi_{V}$. Therefore, the only surviving terms are those with $i\in I_{\alpha}\smallsetminus\{i_{\alpha}^{*}\}$ and $j\in J_{\beta}\smallsetminus\{j_{\beta}^{*}\}$.
+The resulting tensor is
+$T^{*}=\sum_{\alpha=1}^{p}\sum_{\beta=1}^{q}\left(\sum_{i\in I_{\alpha}\smallsetminus\{i_{\alpha}^{*}\}}\sum_{j\in J_{\beta}\smallsetminus\{j_{\beta}^{*}\}}u_{ij}v_{ij}\right)w_{\alpha\beta}\ \cong\ \bigoplus_{\alpha,\beta}\langle 1,(n_{\alpha}-1)(m_{\beta}-1),1\rangle.$
+Composing the restrictions and degenerations yields the claimed identity. ∎
+References
+[1] J. Alman, R. Duan, V. V. Williams, Y. Xu, Z. Xu, and R. Zhou (2025)  More asymmetry yields faster matrix multiplication.  In Proceedings of the 2025 Annual ACM-SIAM Symposium on Discrete Algorithms (SODA),  pp. 2005–2039.  External Links: Document  Cited by: §1, §1, §3.1.
+[2] J. Alman and B. Li (2025)  Kronecker powers, orthogonal vectors, and the asymptotic spectrum.  In 2025 IEEE Annual Symposium on Foundations of Computer Science (FOCS),  pp. 1411–1441.  External Links: Document  Cited by: 4th item.
+[3] J. Alman and V. Vassilevska Williams (2023)  Limits on all known (and some unknown) approaches to matrix multiplication.  SIAM J. Comput. 52 (6), pp. FOCS18–285–FOCS18–315.  External Links: ISSN 0097-5397,1095-7111, Document, Link, MathReview Entry  Cited by: §1.
+[4] J. Alman (2021)  Limits on the universal method for matrix multiplication.  Theory Comput. 17, pp. Paper No. 1, 30.  External Links: ISSN 1557-2862, Document, Link, MathReview (Andreas Maletti)  Cited by: §1.
+[5] N. Alon (1998)  The Shannon capacity of a union.  Combinatorica 18 (3), pp. 301–310.  External Links: ISSN 0209-9683,1439-6912, Document, Link, MathReview Entry  Cited by: footnote 1.
+[6] A. Ambainis, Y. Filmus, and F. Le Gall (2015)  Fast matrix multiplication: limitations of the coppersmith-winograd method.  In Proceedings of the forty-seventh annual ACM symposium on Theory of Computing,  pp. 585–593.  External Links: Document  Cited by: §1.
+[7] T. Baker, J. Gill, and R. Solovay (1975)  Relativizations of the ${\mathcal{P}}=?{\mathcal{N}}{\mathcal{P}}$ question.  SIAM J. Comput. 4 (4), pp. 431–442.  External Links: ISSN 0097-5397, Document, Link, MathReview (Ronald V. Book)  Cited by: Appendix A.
+[8] D. Bini (1980)  Relations between exact and approximate bilinear algorithms. Applications.  Calcolo 17 (1), pp. 87–97.  External Links: ISSN 0008-0624, Document, Link, MathReview Entry  Cited by: §1.
+[9] A. Björklund, R. Curticapean, T. Husfeldt, P. Kaski, and K. Pratt (2025)  Fast deterministic chromatic number under the asymptotic rank conjecture.  In Proceedings of the 2025 Annual ACM-SIAM Symposium on Discrete Algorithms (SODA),  pp. 2804–2818.  External Links: Document  Cited by: §1.
+[10] A. Björklund, P. Kaski, T. Koana, and J. Nederlof (2026)  Kronecker scaling of tensors with applications to arithmetic circuits and algorithms.  In Proceedings of the 53rd EATCS International Colloquium on Automata, Languages, and Programming (ICALP 2026),  Leibniz International Proceedings in Informatics (LIPIcs).  Note: To appear  External Links: 2504.05772  Cited by: §1.
+[11] A. Björklund and P. Kaski (2024)  The asymptotic rank conjecture and the set cover conjecture are not both true.  In Proceedings of the 56th Annual ACM Symposium on Theory of Computing,  pp. 859–870.  External Links: Document  Cited by: §1, Remark 7.2.
+[12] M. Bläser (2013)  Fast matrix multiplication.  Graduate Surveys, Theory of Computing Library.  External Links: Document  Cited by: §1, §2.1.
+[13] M. Blum (1967)  A machine-independent theory of the complexity of recursive functions.  J. Assoc. Comput. Mach. 14, pp. 322–336 (English).  External Links: ISSN 0004-5411, Document  Cited by: §1.
+[14] C. Brand, R. Curticapean, B. Li, and K. Pratt (2026)  Faster convolutions: yates and strassen revisited.  In 2026 SIAM Symposium on Simplicity in Algorithms (SOSA),  pp. 328–339.  External Links: Document  Cited by: §1.
+[15] P. Bürgisser, M. Clausen, and M. A. Shokrollahi (2013)  Algebraic complexity theory.  Vol. 315, Springer Science & Business Media.  External Links: Document  Cited by: §1, §2.1, §4.2, §4.2.
+[16] M. Christandl, F. Le Gall, V. Lysikov, and J. Zuiddam (2025)  Barriers for rectangular matrix multiplication.  Comput. Complexity 34 (1), pp. Paper No. 4, 38.  External Links: ISSN 1016-3328,1420-8954, Document, Link, MathReview Entry  Cited by: 2nd item.
+[17] M. Christandl, V. Lysikov, and J. Zuiddam (2023)  Weighted slice rank and a minimax correspondence to Strassen’s spectra.  J. Math. Pures Appl. (9) 172, pp. 299–329.  External Links: ISSN 0021-7824,1776-3371, Document, Link, MathReview (Yuval Filmus)  Cited by: §2.1.
+[18] M. Christandl, P. Vrana, and J. Zuiddam (2021)  Barriers for fast matrix multiplication from irreversibility.  Theory Comput. 17, pp. Paper No. 2, 32.  External Links: ISSN 1557-2862, Document, Link, MathReview Entry  Cited by: §1, 2nd item.
+[19] M. Christandl, P. Vrana, and J. Zuiddam (2023)  Universal points in the asymptotic spectrum of tensors.  J. Amer. Math. Soc. 36 (1), pp. 31–79.  External Links: ISSN 0894-0347,1088-6834, Document, Link, MathReview (Alex Massarenti)  Cited by: §2.1.
+[20] A. Conner, F. Gesmundo, J. M. Landsberg, and E. Ventura (2022)  Rank and border rank of Kronecker powers of tensors and Strassen’s laser method.  Comput. Complexity 31 (1), pp. Paper No. 1, 40.  External Links: ISSN 1016-3328,1420-8954, Document, Link, MathReview (Joshua Maglione)  Cited by: §7.1.
+[21] A. Conner, J. M. Landsberg, F. Gesmundo, and E. Ventura (2020)  Kronecker powers of tensors and strassen’s laser method.  In 11th Innovations in Theoretical Computer Science Conference (ITCS 2020),  Vol. 151, pp. 10:1–10:28.  External Links: Document  Cited by: §1, §1.
+[22] D. Coppersmith and S. Winograd (1982)  On the asymptotic complexity of matrix multiplication.  SIAM J. Comput. 11 (3), pp. 472–492.  External Links: ISSN 0097-5397, Document, Link, MathReview (Francesco Romani)  Cited by: §1, 2nd item, §2.2, §5.2.1, §5.2.1, §5.2, §5.3, §6, §6.
+[23] D. Coppersmith and S. Winograd (1990)  Matrix multiplication via arithmetic progressions.  J. Symbolic Comput. 9 (3), pp. 251–280.  External Links: ISSN 0747-7171,1095-855X, Document, Link, MathReview (Werner Hartmann)  Cited by: §1, §1, Theorem 1.2, §7.1.
+[24] R. Duan, H. Wu, and R. Zhou (2023)  Faster matrix multiplication via asymmetric hashing.  In 2023 IEEE 64th annual symposium on Foundations of Computer Science (FOCS),  pp. 2129–2138.  External Links: Document  Cited by: §3.1.
+[25] C. Flavi, J. Jelisiejew, and M. Michałek (2025)  Symmetric powers: structure, smoothability, and applications.  Int. Math. Res. Not. IMRN (18), pp. Paper No. rnaf277, 40.  External Links: ISSN 1073-7928,1687-0247, Document, Link, MathReview Entry  Cited by: Remark 6.1.
+[26] W. Haemers (1979)  On some problems of Lovász concerning the Shannon capacity of a graph.  IEEE Trans. Inform. Theory 25 (2), pp. 231–232.  External Links: ISSN 0018-9448,1557-9654, Document, Link, MathReview (László Lovász)  Cited by: footnote 1.
+[27] S. Hirahara and N. Shimizu (2025)  An optimal error-correcting reduction for matrix multiplication.  In 52nd International Colloquium on Automata, Languages, and Programming (ICALP 2025),  pp. 97–1.  External Links: Document  Cited by: §5.4.
+[28] S. Hirahara and N. Shimizu (2025)  Error-correction of matrix multiplication algorithms.  In Proceedings of the 57th Annual ACM Symposium on Theory of Computing,  pp. 785–794.  External Links: Document  Cited by: §5.4.
+[29] P. Kaski and M. Michałek (2025)  A universal sequence of tensors for the asymptotic rank conjecture.  In 16th Innovations in Theoretical Computer Science Conference (ITCS 2025),  pp. 64:1–64:24.  External Links: Document  Cited by: §1, §7.2, §7.2.
+[30] P. Kaski (2025)  Tensor exponents and tensor sequences beyond matrix multiplication.   Simons Institute for the Theory of Computing, UC Berkeley.  Note: Talk at the Simons Institute for the Theory of Computing  External Links: Link  Cited by: §1, Remark 7.2.
+[31] K. Lee (2026)  Asymptotic rank bounds: a numerical census.  External Links: 2601.08119  Cited by: §1.
+[32] T. Lickteig (1985)  Typical tensorial rank.  Linear Algebra Appl. 69, pp. 95–120.  External Links: ISSN 0024-3795,1873-1856, Document, Link, MathReview Entry  Cited by: §1, §4.2.
+[33] V. Ya. Pan (1981)  New combinations of methods for the acceleration of matrix multiplication.  Comput. Math. Appl. 7 (1), pp. 73–125.  External Links: ISSN 0898-1221,1873-7668, Document, Link, MathReview Entry  Cited by: §2.1.
+[34] K. Pratt (2024)  A stronger connection between the asymptotic rank conjecture and the set cover conjecture.  In Proceedings of the 56th Annual ACM Symposium on Theory of Computing,  pp. 871–874.  External Links: Document  Cited by: §1, Remark 6.1, Remark 7.2.
+[35] R. Robere and J. Zuiddam (2021)  Amortized circuit complexity, formal complexity measures, and catalytic algorithms.  In 62nd IEEE Annual Symposium on Foundations of Computer Science, FOCS 2021, Denver, CO, USA, February 7-10, 2022,  pp. 759–769.  External Links: Link, Document  Cited by: 4th item.
+[36] F. Romani (1982)  Some properties of disjoint sums of tensors related to matrix multiplication.  SIAM J. Comput. 11 (2), pp. 263–267.  External Links: ISSN 0097-5397, Document, Link, MathReview Entry  Cited by: §2.1.
+[37] K. Sakabe, M. L. Doğan, and M. Walter (2026)  Strassen’s support functionals coincide with the quantum functionals.  External Links: 2601.21553  Cited by: §2.1.
+[38] A. Schönhage (1981)  Partial and total matrix multiplication.  SIAM J. Comput. 10 (3), pp. 434–455.  External Links: ISSN 0097-5397, Document, Link, MathReview Entry  Cited by: Theorem A.1, Appendix A, Theorem 1.1, §2.1, §7.3.
+[39] V. Strassen (1983)  Rank and optimal computation of generic tensors.  Linear Algebra Appl. 52/53, pp. 645–685.  External Links: ISSN 0024-3795,1873-1856, Document, Link, MathReview (Allen Tannenbaum)  Cited by: §1, §4.2.
+[40] V. Strassen (1987)  Relative bilinear complexity and matrix multiplication.  J. Reine Angew. Math. 375/376, pp. 406–443.  External Links: ISSN 0075-4102,1435-5345, Document, Link, MathReview (Francesco Romani)  Cited by: §4.1, §4.2.
+[41] V. Strassen (1988)  The asymptotic spectrum of tensors.  J. Reine Angew. Math. 384, pp. 102–152.  External Links: ISSN 0075-4102,1435-5345, Document, Link, MathReview (Francesco Romani)  Cited by: Appendix A, Appendix A, §1, §1, 1st item, §2.1, §2.2, §2.2, Definition 4.1, Proposition 4.1, §4, §4, §5.2, §5.4, Proposition 5.4, §7.2, footnote 2, footnote 3.
+[42] V. Strassen (1991)  Degeneration and complexity of bilinear maps: some asymptotic spectra.  J. Reine Angew. Math. 413, pp. 127–180.  External Links: ISSN 0075-4102,1435-5345, Document, Link, MathReview (Hans F. de Groote)  Cited by: §2.1.
+[43] V. Strassen (1969)  Gaussian elimination is not optimal.  Numer. Math. 13, pp. 354–356.  External Links: ISSN 0029-599X,0945-3245, Document, Link, MathReview (G. Fairweather)  Cited by: §1, §1.
+[44] V. Strassen (1973)  Vermeidung von Divisionen.  J. Reine Angew. Math. 264, pp. 184–202.  External Links: ISSN 0075-4102,1435-5345, Document, Link, MathReview Entry  Cited by: §1.
+[45] V. Strassen (1994)  Algebra and complexity.  In First European Congress of Mathematics Paris, July 6–10, 1992: Vol. II: Invited Lectures (Part 2),  pp. 429–446.  Cited by: Conjecture 1.1.
+[46] V. Strassen (2005)  Komplexität und Geometrie bilinearer Abbildungen.  Jahresber. Deutsch. Math.-Verein. 107 (1), pp. 3–31.  External Links: ISSN 0012-0456, MathReview (Peter Bürgisser)  Cited by: §2.1.
+[47] A. Wigderson and J. Zuiddam (2026)  Asymptotic spectra: theory, applications and extensions.  Bull. Amer. Math. Soc. 63 (2), pp. 199–331.  External Links: Document  Cited by: §A.1, Appendix A, 3rd item, §4, §4, §5.4, footnote 3.
+[48] V. V. Williams, Y. Xu, Z. Xu, and R. Zhou (2024)  New bounds for matrix multiplication: from alpha to omega.  In Proceedings of the 2024 Annual ACM-SIAM Symposium on Discrete Algorithms (SODA),  pp. 3792–3835.  External Links: Document  Cited by: §3.1.
+[49] J. Zuiddam (2019)  The asymptotic spectrum of graphs and the Shannon capacity.  Combinatorica 39 (5), pp. 1173–1184.  External Links: ISSN 0209-9683,1439-6912, Document, Link, MathReview (Xiaofeng Gu)  Cited by: 3rd item.
+Appendix A Degenerations between direct sums of matrix multiplication
+The goal of this appendix is to clarify how the direct-sum degeneration used by Schönhage [38, §8],
+$\langle 1,5,20\rangle\oplus\langle 10,2,5\rangle\oplus\langle 10,10,1\rangle\trianglelefteq\langle 132\rangle\oplus 6\odot\langle 1,1,2\rangle,$  (A.1)
+can be analyzed (via Strassen calculus) to obtain the inequality
+$3\cdot 100^{\omega/3}\leq 132+6\cdot 2^{\omega/3}.$  (A.2)
+Moreover, this analysis is optimal under a suitable formalization.
+More generally, given a single degeneration between direct sums of matrix multiplication tensors, one may ask for the best upper bound on $\omega$ that can be extracted from it:
+$\bigoplus_{i=1}^{t}\langle n_{i}^{(1)},n_{i}^{(2)},n_{i}^{(3)}\rangle\trianglelefteq\bigoplus_{j=1}^{s}\langle m_{j}^{(1)},m_{j}^{(2)},m_{j}^{(3)}\rangle.$  (A.3)
+We begin with a Strassen-calculus proof of the classical asymptotic sum inequality, which yields an upper bound in the special case where the right-hand side is diagonal, i.e., $m_{j}^{(1)}=m_{j}^{(2)}=m_{j}^{(3)}=1$. This proof is due to Strassen [41, §4].   Theorem A.1 (Asymptotic sum inequality [38, Theorem 7.1]).
+If there exists a degeneration,
+$\bigoplus_{i=1}^{t}\langle n_{i}^{(1)},n_{i}^{(2)},n_{i}^{(3)}\rangle\trianglelefteq\langle s\rangle,$
+let $\tau$ be the (unique) solution to the equation
+$\sum_{i=1}^{t}(n_{i}^{(1)}n_{i}^{(2)}n_{i}^{(3)})^{\tau}=s,$
+then $\omega\leq 3\tau$.    Proof.
+Step 1: Pass to the asymptotic spectrum. Fix $\phi\in\mathcal{X}$ with parameters $(\theta_{1},\theta_{2},\theta_{3})\in\Delta_{\mathrm{MM}}$. Applying $\phi$ to the degeneration yields
+$F(\theta_{1},\theta_{2},\theta_{3})\coloneq\sum_{i=1}^{t}(n_{i}^{(1)})^{\theta_{1}}(n_{i}^{(2)})^{\theta_{2}}(n_{i}^{(3)})^{\theta_{3}}\leq s.$
+Step 2: Symmetry of tensors. We can permute the modes and obtain degenerations that permute the parameters of matrix multiplication. For any $\sigma\in\mathfrak{S}_{3}$, we also have a degeneration
+$\bigoplus_{i=1}^{t}\langle n_{i}^{(\sigma^{-1}(1))},n_{i}^{(\sigma^{-1}(2))},n_{i}^{(\sigma^{-1}(3))}\rangle\trianglelefteq\langle s\rangle,$
+hence $F(\theta_{\sigma(1)},\theta_{\sigma(2)},\theta_{\sigma(3)})\leq s$.
+Step 3: Average by convexity. The function $F$ is convex (it is a sum of exponentials), so by Jensen’s inequality,
+$F\!\Bigl(\bbE_{\sigma}[(\theta_{\sigma(1)},\theta_{\sigma(2)},\theta_{\sigma(3)})]\Bigr)\leq\bbE_{\sigma}[F(\theta_{\sigma(1)},\theta_{\sigma(2)},\theta_{\sigma(3)})]\leq s.$
+Let $\varpi\coloneq\theta_{1}+\theta_{2}+\theta_{3}$. Averaging over $\sigma\in\mathfrak{S}_{3}$ gives
+$\bbE_{\sigma}[(\theta_{\sigma(1)},\theta_{\sigma(2)},\theta_{\sigma(3)})]=(\varpi/3,\varpi/3,\varpi/3).$
+Since $\varpi\leq\omega$ for all $(\theta_{1},\theta_{2},\theta_{3})\in\Delta_{\mathrm{MM}}$ and $F$ is coordinatewise nondecreasing, we obtain $F(\omega/3,\omega/3,\omega/3)\leq s$, which implies the claim. ∎
+We emphasize that the first two steps in the proof above amount to a simple geometric relaxation, which extends verbatim to the case where the right-hand side is also a direct sum of matrix multiplication tensors:
+Step 1: Pass to the asymptotic spectrum. Every point $(\theta_{1},\theta_{2},\theta_{3})\in\Delta_{\mathrm{MM}}$ must lie in the feasible region
+$\Delta_{\mathrm{MM}}\subseteq\Delta_{\eqref{eqn:disjoint_mm_degen}}\coloneq\left\{(\theta_{1},\theta_{2},\theta_{3}):\sum_{i=1}^{t}(n_{i}^{(1)})^{\theta_{1}}(n_{i}^{(2)})^{\theta_{2}}(n_{i}^{(3)})^{\theta_{3}}\leq\sum_{j=1}^{s}(m_{j}^{(1)})^{\theta_{1}}(m_{j}^{(2)})^{\theta_{2}}(m_{j}^{(3)})^{\theta_{3}}\right\}.$
+Step 2: Symmetry. Permuting tensor modes yields the containment
+$\Delta_{\mathrm{MM}}\subseteq\Delta_{\eqref{eqn:disjoint_mm_degen}}^{\sigma}=\{(\theta_{1},\theta_{2},\theta_{3}):(\theta_{\sigma(1)},\theta_{\sigma(2)},\theta_{\sigma(3)})\in\Delta_{\eqref{eqn:disjoint_mm_degen}}\}$
+for all $\sigma\in\mathfrak{S}_{3}$.
+Step 3: Optimize over the relaxation. Intersecting all six permuted regions gives the strongest symmetric relaxation: $\Delta_{\mathrm{MM}}\subseteq\Delta_{\eqref{eqn:disjoint_mm_degen}}^{\mathfrak{S}}\coloneq\bigcap_{\sigma\in\mathfrak{S}_{3}}\Delta_{\eqref{eqn:disjoint_mm_degen}}^{\sigma}$. By Strassen duality, we then obtain an upper bound on $\omega$:
+$\omega=\max_{\Delta_{\mathrm{MM}}}(\theta_{1}+\theta_{2}+\theta_{3})\leq\max_{\Delta_{\eqref{eqn:disjoint_mm_degen}}^{\mathfrak{S}}}(\theta_{1}+\theta_{2}+\theta_{3}).$
+From this viewpoint, the classical asymptotic sum inequality says that, in the diagonal case, the region $\Delta_{\eqref{eqn:disjoint_mm_degen}}$ is convex, so the maximum of $\theta_{1}+\theta_{2}+\theta_{3}$ over $\Delta_{\eqref{eqn:disjoint_mm_degen}}^{\mathfrak{S}}$ is attained on the principal diagonal $\theta_{1}=\theta_{2}=\theta_{3}$, which simplifies the analysis.
+Therefore, the analysis of the direct-sum identity (A.1) can be carried out via computer-aided optimization. The inequality induced by the degeneration is
+$\Delta_{\eqref{eqn:schonhage_degen}}\coloneq\left\{(\theta_{1},\theta_{2},\theta_{3}):5^{\theta_{2}}\cdot 20^{\theta_{3}}+10^{\theta_{1}}\cdot 2^{\theta_{2}}\cdot 5^{\theta_{3}}+10^{\theta_{1}}\cdot 10^{\theta_{2}}\leq 132+6\cdot 2^{\theta_{3}}\right\}.$
+It turns out (and can be verified in standard mathematical software packages) that the maximum of $\theta_{1}+\theta_{2}+\theta_{3}$ over $\Delta_{\eqref{eqn:schonhage_degen}}^{\mathfrak{S}}$ is attained at $\theta_{1}=\theta_{2}=\theta_{3}$. This justifies (A.2) as a valid upper bound on $\omega$.
+One may then ask whether an asymptotic-sum-inequality statement holds in full generality. Namely, can one conclude
+$\eqref{eqn:disjoint_mm_degen}\implies\sum_{i=1}^{t}(n_{i}^{(1)}n_{i}^{(2)}n_{i}^{(3)})^{\omega/3}\leq\sum_{j=1}^{s}(m_{j}^{(1)}m_{j}^{(2)}m_{j}^{(3)})^{\omega/3}.$  (A.4)
+The answer is nuanced: in a certain relativized sense the answer is no, but it is also plausible that the answer is yes for tensors.
+We first explain the no side. A natural first attempt is to let $\tau$ be the largest real satisfying
+$\sum_{i=1}^{t}(n_{i}^{(1)}n_{i}^{(2)}n_{i}^{(3)})^{\tau}\leq\sum_{j=1}^{s}(m_{j}^{(1)}m_{j}^{(2)}m_{j}^{(3)})^{\tau},$
+Then $(\tau,\tau,\tau)\in\Delta_{\eqref{eqn:disjoint_mm_degen}}^{\mathfrak{S}}$, so $3\tau$ provides a lower bound on the best upper bound on $\omega$ obtainable from the identity. However, the converse need not hold: the maximum of $\theta_{1}+\theta_{2}+\theta_{3}$ over $\Delta_{\eqref{eqn:disjoint_mm_degen}}^{\mathfrak{S}}$ may be attained away from the principal diagonal $\theta_{1}=\theta_{2}=\theta_{3}$. In such cases, the optimal bound on $\omega$ extracted from the degeneration can be strictly larger than $3\tau$.
+A cautious reader may notice that we have been deliberately vague about what it means to obtain “the best bound on $\omega$ from a single identity”. In particular, one should clarify what is meant by “using only the identity” as opposed to using additional tensor-specific facts.
+The underlying intuition is that the classical asymptotic sum inequality—and the bound (A.2) derived from (A.1)—is, in a sense, blind to the arithmetic structure of tensors. Once one abstracts the basic axioms governing rank and degeneration, the same argument goes through without using any additional tensor-specific structure. From the perspective of complexity theory, this can be phrased as a form of relativization [7]: in any mathematical structure that satisfies the same axioms and “knows” only the single identity (A.3), an asymptotic-sum-inequality type bound still holds. In particular, one can show that there exists a relativized world in which $\omega$ cannot be smaller than $\max_{\Delta_{\eqref{eqn:disjoint_mm_degen}}^{\mathfrak{S}}}(\theta_{1}+\theta_{2}+\theta_{3})$. One way to formalize this is to work in a universal commutative semiring that encodes the axioms together with the given identity. We give a rigorous treatment in the subsequent subsection.
+We briefly indicate why the answer might nevertheless be yes. The discussion above only shows that (A.4) is too strong to hold in all relativized settings; additional structure specific to tensors might still imply it. A natural candidate is Strassen’s convexity conjecture, which asserts that $\Delta_{\mathrm{MM}}$ is a convex subset of $\mathbb{R}^{3}$. If $\Delta_{\mathrm{MM}}$ were convex, then (A.4) would follow almost immediately. Moreover, the conjecture is not entirely speculative: Strassen proved partial results showing that $\Delta_{\mathrm{MM}}$ is star-convex with respect to the points $(0,1,1)$, $(1,0,1)$, and $(1,1,0)$; see [41, §5]. For further discussion, see [41, §4, 5] or the more detailed exposition in [47, Part II, III].
+A.1 Strassen duality and asymptotic sum inequality in general rings
+To make the preceding discussion precise, we briefly recall the general notion of rank and Strassen duality in the abstract setting of commutative semirings. This framework is explained in detail by Wigderson and Zuiddam [47, Part I].
+General framework of Strassen duality.
+Let $\mathcal{R}$ be a commutative semiring with additive identity $0$ and multiplicative identity $1$. We think of elements of $\mathcal{R}$ as the “objects” of interest. For example, in the $\mathbb{F}$-tensor world, $\mathcal{R}=\mathcal{R}_{\mathbb{F}}$ can be taken to be the set of all $\mathbb{F}$-tensors (up to isomorphism), with addition given by direct sum $\oplus$ and multiplication given by tensor product $\otimes$; the zero tensor plays the role of $0$, and the unit diagonal tensor $\langle 1\rangle$ plays the role of $1$.
+We also equip $\mathcal{R}$ with a preorder $P$ (written $\leq_{P}$), which encodes the basic comparison relation between objects (e.g., restriction or degeneration). In this setting, the rank of an element $a\in\mathcal{R}$ is defined as
+$\Rk_{P}(a)\coloneq\min\{n\in\mathbb{N}:a\leq_{P}n\},$
+where $n\in\mathcal{R}$ denotes the sum of $n$ copies of the unit $1$. To ensure that this notion behaves as expected, one assumes the following axioms; a preorder satisfying them will be called a Strassen preorder:  (Preorder)
+Reflexivity ($a\leq_{P}a$) and transitivity ($a\leq_{P}b,b\leq_{P}c\implies a\leq_{P}c$).  (Compatibility)
+$0\leq_{P}a$, and the preorder respects addition and multiplication: $a\leq_{P}b\implies a+c\leq_{P}b+c$ and $ac\leq_{P}bc$.  (Faithfulness on natural numbers)
+For $n,m\in\mathbb{N}$, one has $n\leq_{P}m$ if and only if $n\leq m$ as natural numbers.  (Strong Archimedean property)
+For any $a\neq 0$, there exists $n\in\mathbb{N}$ such that $1\leq_{P}a\leq_{P}n$.
+From now on, we omit $P$ when unambiguous. Under these axioms, the rank function is subadditive and submultiplicative, and one can define the asymptotic rank $\AR(a)$ in the usual way. For example, in the tensor setting, both restriction $\leq$ and degeneration $\trianglelefteq$ satisfy these axioms.
+One can then define the asymptotic spectrum $\mathcal{X}$ of $(\mathcal{R},\leq)$: it consists of all functions $\phi\colon\mathcal{R}\to\mathbb{R}_{\geq 0}$ that  (Semiring homomorphism)
+$\phi(a+b)=\phi(a)+\phi(b)$ and $\phi(ab)=\phi(a)\phi(b)$.  (Normalization)
+$\phi(n)=n$ for all $n\in\mathbb{Z}_{\geq 0}$.  (Monotonicity)
+$a\leq b\implies\phi(a)\leq\phi(b)$.
+Strassen duality (as discussed in Section 4) remains valid in this abstract setting. For our purposes, we mainly use the identity
+$\AR(a)=\max_{\phi\in\mathcal{X}}\phi(a).$
+Relativization of matrix multiplication.
+We now formulate an abstract semiring representing matrix multiplication, in order to study the asymptotic sum inequality. We define $\mathcal{R}_{\mathrm{MM}}$ to be the commutative semiring of finite formal $\mathbb{N}$-linear combinations of symbols $\langle n,m,p\rangle$:
+$\mathcal{R}_{\mathrm{MM}}=\left\{\sum_{n,m,p}a_{nmp}\langle n,m,p\rangle:a_{nmp}\in\mathbb{N},\sum_{n,m,p}a_{nmp}<\infty\right\}.$
+Addition in $\mathcal{R}_{\mathrm{MM}}$ is defined by adding coefficients coordinatewise, and multiplication is defined on generators by $\langle n,m,p\rangle\cdot\langle n^{\prime},m^{\prime},p^{\prime}\rangle=\langle nn^{\prime},mm^{\prime},pp^{\prime}\rangle$ and extended bilinearly:
+$\left(\sum_{n,m,p}a_{nmp}\langle n,m,p\rangle\right)\left(\sum_{n^{\prime},m^{\prime},p^{\prime}}b_{n^{\prime}m^{\prime}p^{\prime}}\langle n^{\prime},m^{\prime},p^{\prime}\rangle\right)=\sum_{\begin{subarray}{c}n,m,p\\
+n^{\prime},m^{\prime},p^{\prime}\end{subarray}}a_{nmp}b_{n^{\prime}m^{\prime}p^{\prime}}\langle nn^{\prime},mm^{\prime},pp^{\prime}\rangle.$
+Note that $\langle 1,1,1\rangle$ is the multiplicative identity, so we will identify $\langle 1,1,1\rangle$ with $1$.
+One may view elements of $\mathcal{R}_{\mathrm{MM}}$ as formal analogues of direct sums of matrix multiplication tensors, e.g., $\sum_{n,m,p}a_{nmp}\langle n,m,p\rangle$ corresponds heuristically to $\bigoplus_{n,m,p}a_{nmp}\odot\langle n,m,p\rangle$. However, elements of $\mathcal{R}_{\mathrm{MM}}$ are purely formal: they do not “know” anything about tensors beyond the axioms we impose below.
+We next define a preorder by specifying a set of axioms. Let $\Sigma$ be a collection of inequalities $a\leq b$ with $a,b\in\mathcal{R}_{\mathrm{MM}}$, encoding a minimal set of properties of matrix multiplication. Concretely, $\Sigma$ contains the following families of inequalities (for all $n\in\mathbb{Z}_{+}$):  (Monotonicity)
+For any $n\in\mathbb{Z}_{+}$, we have $\langle n,1,1\rangle\leq\langle n+1,1,1\rangle$, $\langle 1,n,1\rangle\leq\langle 1,n+1,1\rangle$ and $\langle 1,1,n\rangle\leq\langle 1,1,n+1\rangle$.  (Trivial upper bound)
+For any $n\in\mathbb{Z}_{+}$, we have $\langle n,1,1\rangle\leq n$, $\langle 1,n,1\rangle\leq n$ and $\langle 1,1,n\rangle\leq n$.
+Given a set of axioms $\Sigma$, we write $\Sigma\vdash a\leq b$ if the inequality $a\leq b$ can be derived from $\Sigma$ in finitely many steps using only (Preorder) and (Compatibility).
+We define a preorder $P(\Sigma)$ on $\mathcal{R}_{\mathrm{MM}}$ by declaring $a\leq_{P(\Sigma)}b$ if and only if $\Sigma\vdash a\leq b$.   Proposition A.1.
+The preorder $P(\Sigma)$ is a Strassen preorder.    Proof.
+By construction, $P(\Sigma)$ is a preorder and is compatible with addition and multiplication. We verify the remaining axioms.
+For (Strong Archimedean property), let $a=\sum_{n,m,p}a_{nmp}\langle n,m,p\rangle\in\mathcal{R}_{\mathrm{MM}}$. From $\Sigma$ one can derive
+$\sum_{n,m,p}a_{nmp}\leq\sum_{n,m,p}a_{nmp}\langle n,m,p\rangle\leq\sum_{n,m,p}a_{nmp}\cdot nmp.$
+If $a\neq 0$, then $\sum_{n,m,p}a_{nmp}\geq 1$, so in particular $1\leq a\leq N$ for some $N\in\mathbb{N}$.
+Finally, for (Faithfulness on natural numbers), observe that each inequality in $\Sigma$ holds when interpreting elements of $\mathcal{R}_{\mathrm{MM}}$ in the tensor semiring $\mathcal{R}_{\mathbb{F}}$ (with restriction preorder). Hence, if $\Sigma\vdash n\leq m$, then $\langle n\rangle\leq\langle m\rangle$ in the tensor world, which forces $n\leq m$ as natural numbers. ∎
+Since $P(\Sigma)$ is a Strassen preorder, Strassen duality applies, and it becomes meaningful to describe its asymptotic spectrum. In particular, the parametrization in Proposition 4.1 still holds: re-running the proof shows that it relies only on (Monotonicity), which is already contained in $\Sigma$. Moreover, in this setting the asymptotic spectrum is naturally parametrized by triples $(\theta_{1},\theta_{2},\theta_{3})$, since every element of $\mathcal{R}_{\mathrm{MM}}$ is built from generators $\langle n,m,p\rangle$.
+Now fix a collection $\Gamma$ of additional identities of interest (i.e., inequalities $a\leq b$ in $\mathcal{R}_{\mathrm{MM}}$). In principle, $\Gamma$ may be infinite—for instance, it could encode an abstracted family of degenerations arising from the laser method—but the reader may keep in mind the case where $\Gamma$ consists of a single identity, such as Schönhage’s.
+We analogously define the preorder $P(\Sigma\cup\Gamma)$ by closing $\Sigma\cup\Gamma$ under derivations. It is immediate that $P(\Sigma\cup\Gamma)$ satisfies the axioms of a Strassen preorder except, potentially, (Faithfulness on natural numbers): for an arbitrary choice of $\Gamma$, one could force a contradiction (e.g., by including $1\leq 0$). In the applications we have in mind, $\Gamma$ comes from genuine tensor identities, and faithfulness holds.
+From now on, we assume $P(\Sigma\cup\Gamma)$ is indeed a Strassen preorder, and now try to describe the structure of the corresponding $\Delta_{\mathrm{MM}}$ in this case, denoted as $\Delta_{\mathrm{MM}}(\Gamma)$.
+For an element in $\mathcal{R}_{\mathrm{MM}}$:
+$a=\sum_{n,m,p}a_{nmp}\langle n,m,p\rangle,$
+and for $(\theta_{1},\theta_{2},\theta_{3})$ we write
+$a(\theta_{1},\theta_{2},\theta_{3})\coloneq\sum_{n,m,p}a_{nmp}n^{\theta_{1}}m^{\theta_{2}}p^{\theta_{3}}.$     Proposition A.2.
+Let $\Delta_{\Gamma}$ be the feasible region cut out by the inequalities in $\Gamma$:
+$\Delta_{\Gamma}\coloneq\Bigl\{(\theta_{1},\theta_{2},\theta_{3}):a(\theta_{1},\theta_{2},\theta_{3})\leq b(\theta_{1},\theta_{2},\theta_{3})\text{ for all }(a\leq b)\in\Gamma\Bigr\}.$
+If $P(\Sigma\cup\Gamma)$ is a Strassen preorder, then $\Delta_{\mathrm{MM}}(\Gamma)=[0,1]^{3}\cap\Delta_{\Gamma}$.    Proof.
+The spectrum $\Delta_{\mathrm{MM}}(\Gamma)$, by definition, should be the set of $(\theta_{1},\theta_{2},\theta_{3})$ that the function defined by
+$\phi(a)=a(\theta_{1},\theta_{2},\theta_{3})$
+satisfies all the axioms of an asymptotic-spectrum point. It is straightforward to verify that $\phi$ is nonnegative and satisfies (Semiring homomorphism) and (Normalization).
+The only nontrivial condition is (Monotonicity). If $\Sigma\cup\Gamma\vdash a\leq b$, then we must have $a(\theta_{1},\theta_{2},\theta_{3})\leq b(\theta_{1},\theta_{2},\theta_{3})$. Since the derivation rules are compatible with passing to nonnegative real numbers, it suffices to enforce these inequalities for the generating set $\Sigma\cup\Gamma$.
+The inequalities in $\Gamma$ impose the region $\Delta_{\Gamma}$, while the axioms in $\Sigma$ impose:
+•
+(Monotonicity) implies $\theta_{i}\geq 0$.
+•
+(Trivial upper bound) implies $\theta_{i}\leq 1$.
+Thus $\Sigma$ forces $(\theta_{1},\theta_{2},\theta_{3})\in[0,1]^{3}$, and the claim follows. ∎
+Define
+$\omega_{\Gamma}\coloneq\log_{2}\bigl(\AR_{P(\Sigma\cup\Gamma)}(\langle 2,2,2\rangle)\bigr).$
+Since Proposition 4.2 can also be checked to relativize44 4 Strictly speaking, something breaks down for asymptotic subrank $\AQ$, but we will not use it., we obtain the characterization
+$\omega_{\Gamma}=\max_{\Delta_{\mathrm{MM}}(\Gamma)}(\theta_{1}+\theta_{2}+\theta_{3}).$
+On the one hand, $\omega_{\Gamma}$ is the optimum of $\theta_{1}+\theta_{2}+\theta_{3}$ over the feasible region $[0,1]^{3}\cap\Delta_{\Gamma}$. On the other hand, unwinding the definition yields the following “derivation-only” interpretation:
+•
+Start from the axioms $\Sigma$ together with the auxiliary identities $\Gamma$.
+•
+Derive (in finitely many steps, using only (Preorder) and (Compatibility)) an inequality of the form $\langle n,n,n\rangle\leq r$.
+•
+Conclude the bound $\omega\leq\log_{n}r$.
+•
+Take the infimum over all such bounds (using $\omega=\inf_{n\geq 1}\log_{n}\Rk(\langle n,n,n\rangle)$ in this abstract setting).
+This provides a precise meaning of “using only the identities in $\Gamma$”. Under this notion, Strassen calculus is complete: the optimum over $[0,1]^{3}\cap\Delta_{\Gamma}$ is not merely an upper bound on $\omega_{\Gamma}$; it equals $\omega_{\Gamma}$.
+Asymptotic sum inequality.
+We are now ready to formulate a relativized version of the asymptotic sum inequality. There is, however, one remaining ingredient that we have implicitly used but have not yet formalized in $\mathcal{R}_{\mathrm{MM}}$: the symmetry under permuting tensor modes.
+Let $a$ be an element
+$a=\sum_{n^{(1)},n^{(2)},n^{(3)}}a_{n^{(1)}n^{(2)}n^{(3)}}\langle n^{(1)},n^{(2)},n^{(3)}\rangle,$
+and let $\sigma\in\mathfrak{S}_{3}$ be a permutation. We write
+$a^{\sigma}\coloneq\sum_{n^{(1)},n^{(2)},n^{(3)}}a_{n^{(1)}n^{(2)}n^{(3)}}\langle n^{(\sigma^{-1}(1))},n^{(\sigma^{-1}(2))},n^{(\sigma^{-1}(3))}\rangle.$      (Symmetry)
+For any inequality $a\leq b$ and any $\sigma\in\mathfrak{S}_{3}$, the permuted inequality $a^{\sigma}\leq b^{\sigma}$ also holds.
+At first glance, (Symmetry) appears to be an additional derivation rule, which would force us to rebuild the preceding formalism. This is unnecessary: we can instead close the axiom set under permutations once and for all.   Lemma A.1.
+Let $\Gamma^{\sigma}\coloneq\{a^{\sigma}\leq b^{\sigma}:(a\leq b)\in\Gamma\}$, and let $\Gamma^{\mathfrak{S}}\coloneq\bigcup_{\sigma\in\mathfrak{S}_{3}}\Gamma^{\sigma}$. Then $P(\Sigma\cup\Gamma^{\mathfrak{S}})$ coincides with the preorder obtained from $\Sigma\cup\Gamma$ by allowing derivations using (Symmetry) in addition to (Preorder) and (Compatibility).    Proof.
+Let $P^{\prime}$ denote the preorder obtained by closing $\Sigma\cup\Gamma$ under derivations using (Preorder), (Compatibility), and (Symmetry). Since $P^{\prime}$ is closed under (Symmetry) by definition, it contains every permuted axiom in $\Gamma^{\mathfrak{S}}$, and hence $\Sigma\cup\Gamma^{\mathfrak{S}}\subseteq P^{\prime}$. Therefore $P(\Sigma\cup\Gamma^{\mathfrak{S}})\subseteq P^{\prime}$.
+Conversely, we claim that $P(\Sigma\cup\Gamma^{\mathfrak{S}})$ is closed under (Symmetry). Indeed, if $\Sigma\cup\Gamma^{\mathfrak{S}}\vdash a\leq b$, then there is a derivation of $a\leq b$ from axioms in $\Sigma\cup\Gamma^{\mathfrak{S}}$ using only (Preorder) and (Compatibility). Applying a fixed permutation $\sigma\in\mathfrak{S}_{3}$ to each line of the derivation yields a valid derivation of $a^{\sigma}\leq b^{\sigma}$, because $\Sigma\cup\Gamma^{\mathfrak{S}}$ is stable under permutation and the preorder/compatibility rules commute with permuting modes. Thus $P(\Sigma\cup\Gamma^{\mathfrak{S}})$ is closed under (Symmetry), so $P^{\prime}\subseteq P(\Sigma\cup\Gamma^{\mathfrak{S}})$.
+Combining the inclusions gives $P^{\prime}=P(\Sigma\cup\Gamma^{\mathfrak{S}})$. ∎
+Putting the preceding formalization together, we obtain a clean “complete” statement for the generalized asymptotic sum inequality in this relativized setting.   Proposition A.3 (Generalized asymptotic sum inequality).
+Let $\Gamma$ be a collection of inequalities in $\mathcal{R}_{\mathrm{MM}}$. Allowing derivations using (Preorder), (Compatibility), and (Symmetry), the optimal bound on $\omega$ obtainable from $\Gamma$ equals $\omega_{\Gamma^{\mathfrak{S}}}$. Equivalently, it is the maximum of $\theta_{1}+\theta_{2}+\theta_{3}$ over the feasible region $[0,1]^{3}\cap\Delta_{\Gamma^{\mathfrak{S}}}$.
+Appendix B Analysis facts  Lemma B.1.
+Let $d\geq 3$ and $\varpi\geq 2$. Define
+$f(\theta)=d^{\varpi+\theta}+d^{2\theta}-(d^{3}-d^{2})^{\theta},\qquad\theta\in[0,\varpi/3].$
+Then $f$ is strictly increasing on $[0,\varpi/3]$, hence
+$\max_{0\leq\theta\leq\varpi/3}f(\theta)=f(\varpi/3).$      Proof.
+Differentiate:
+$f^{\prime}(\theta)=(\ln d)\,d^{\varpi+\theta}+2(\ln d)\,d^{2\theta}-\ln(d^{3}-d^{2})\,(d^{3}-d^{2})^{\theta}.$
+Write $d^{3}-d^{2}=d^{3}(1-1/d)$ and set
+$\delta_{d}\coloneq-\frac{\ln(1-1/d)}{\ln d}>0,\quad\text{so}\quad\ln(d^{3}-d^{2})=(3-\delta_{d})\ln d.$
+Also $(d^{3}-d^{2})^{\theta}=d^{3\theta}(1-1/d)^{\theta}\leq d^{3\theta}$. Hence
+$\frac{f^{\prime}(\theta)}{\ln d}\geq d^{\varpi+\theta}+2d^{2\theta}-(3-\delta_{d})d^{3\theta}=d^{3\theta}\Bigl(d^{\varpi-2\theta}+2d^{-\theta}-(3-\delta_{d})\Bigr).$
+For $\theta\in[0,\varpi/3]$,
+$d^{\varpi-2\theta}+2d^{-\theta}\geq d^{\varpi/3}+2d^{-\varpi/3}\geq d^{2/3}+2d^{-2/3},$
+where the last inequality uses that $x\mapsto d^{x}+2d^{-x}$ is increasing for $x\geq\frac{\ln\sqrt{2}}{\ln d}$ and $\frac{\ln\sqrt{2}}{\ln d}<\frac{2}{3}\leq\varpi/3$. Therefore,
+$\frac{f^{\prime}(\theta)}{\ln d}\geq d^{3\theta}\Bigl(d^{2/3}+2d^{-2/3}-3\Bigr).$
+Let $g(d)=d^{2/3}+2d^{-2/3}$. Since
+$g^{\prime}(d)=\frac{2}{3}d^{-5/3}\bigl(d^{4/3}-2\bigr)>0\quad(d\geq 3)$
+and $g(3)=3^{2/3}+2\cdot 3^{-2/3}>3$, we have $d^{2/3}+2d^{-2/3}-3>0$ for all $d\geq 3$. Thus $f^{\prime}(\theta)>0$ on $[0,\varpi/3]$, so $f$ is strictly increasing there and the maximum is attained at $\theta=\varpi/3$. ∎    Lemma B.2.
+Let $d\geq 3$. For $\varpi\geq 2$, define
+$F(\varpi)\coloneq d^{4\varpi/3}+d^{2\varpi/3}-(d^{3}-d^{2})^{\varpi/3}.$
+Then $F$ is strictly increasing on $[2,3]$.    Proof.
+Differentiate:
+$\frac{\mathop{}\!\mathrm{d}}{\mathop{}\!\mathrm{d}\varpi}F(\varpi)=\frac{4}{3}(\ln d)d^{4\varpi/3}+\frac{2}{3}(\ln d)d^{2\varpi/3}-\frac{1}{3}\ln(d^{3}-d^{2})(d^{3}-d^{2})^{\varpi/3}.$
+Write $d^{3}-d^{2}=d^{3}(1-1/d)$ and set
+$\delta_{d}\coloneq-\frac{\ln(1-1/d)}{\ln d}>0,\qquad\text{so that}\qquad\ln(d^{3}-d^{2})=(3-\delta_{d})\ln d.$
+Moreover, $(d^{3}-d^{2})^{\varpi/3}=d^{\varpi}(1-1/d)^{\varpi/3}\leq d^{\varpi}$. Hence
+$\frac{3}{\ln d}\,\frac{\mathop{}\!\mathrm{d}}{\mathop{}\!\mathrm{d}\varpi}F(\varpi)\geq 4d^{4\varpi/3}+2d^{2\varpi/3}-(3-\delta_{d})d^{\varpi}.$
+Factor out $d^{2\varpi/3}$ to obtain
+$\frac{3}{\ln d}\,\frac{\mathop{}\!\mathrm{d}}{\mathop{}\!\mathrm{d}\varpi}F(\varpi)\geq d^{2\varpi/3}\Bigl(4d^{2\varpi/3}+2-(3-\delta_{d})d^{\varpi/3}\Bigr).$
+For $\varpi\in[2,3]$, we have $d^{\varpi/3}\in[d^{2/3},d]$, hence
+$4d^{2\varpi/3}+2-(3-\delta_{d})d^{\varpi/3}\geq 4d^{4/3}+2-(3-\delta_{d})d.$
+Using $\delta_{d}>0$ and $d\geq 3$, the right-hand side satisfies
+$4d^{4/3}+2-(3-\delta_{d})d>4d^{4/3}+2-3d=d\bigl(4d^{1/3}-3\bigr)+2>0.$
+Therefore $\frac{\mathop{}\!\mathrm{d}}{\mathop{}\!\mathrm{d}\varpi}F(\varpi)>0$ for all $\varpi\in[2,3]$, and $F$ is strictly increasing on this interval. ∎    Lemma B.3.
+Let $d\geq 3$, $p\in\mathbb{R}_{\geq 0}$, and $\varpi\geq 2$. Define
+$h_{\varpi}(\theta)\coloneq d^{\varpi+\theta}-(2^{\theta}-1)p\,d^{2\theta},\qquad\theta\in[0,\varpi/3].$
+If $p\leq\lfloor d/3\rfloor$, then $h_{\varpi}$ is strictly increasing on $[0,\varpi/3]$.    Proof.
+Differentiate:
+$h_{\varpi}^{\prime}(\theta)=(\ln d)\,d^{\varpi+\theta}-p\,\frac{\mathop{}\!\mathrm{d}}{\mathop{}\!\mathrm{d}\theta}\bigl((2^{\theta}-1)d^{2\theta}\bigr).$
+Using
+$\frac{\mathop{}\!\mathrm{d}}{\mathop{}\!\mathrm{d}\theta}\bigl((2^{\theta}-1)d^{2\theta}\bigr)=d^{2\theta}\Bigl((\ln 2)2^{\theta}+2(\ln d)(2^{\theta}-1)\Bigr),$
+we obtain
+$h_{\varpi}^{\prime}(\theta)=d^{2\theta}\Bigl((\ln d)\,d^{\varpi-\theta}-p\bigl((\ln 2)2^{\theta}+2(\ln d)(2^{\theta}-1)\bigr)\Bigr).$
+For $\theta\in[0,\varpi/3]$ we have $d^{\varpi-\theta}\geq d^{2\varpi/3}$ and, since $\varpi\leq\omega<3$ in our applications, also $\theta\leq 1$ and hence $2^{\theta}\leq 2$ and $2^{\theta}-1\leq 1$. Therefore,
+$h_{\varpi}^{\prime}(\theta)\geq d^{2\theta}\Bigl((\ln d)\,d^{2\varpi/3}-p(2\ln 2+2\ln d)\Bigr).$
+Using $p\leq\lfloor d/3\rfloor\leq d/3$ and $\varpi\geq 2$ (so $d^{2\varpi/3}\geq d^{4/3}$), the bracket is at least
+$(\ln d)d^{4/3}-\frac{d}{3}(2\ln 2+2\ln d)=d\Bigl((\ln d)d^{1/3}-\tfrac{2}{3}(\ln 2+\ln d)\Bigr).$
+For $d\geq 3$, we have $d^{1/3}>1$ and thus
+$(\ln d)d^{1/3}-\tfrac{2}{3}(\ln 2+\ln d)\geq(\ln 3)3^{1/3}-\tfrac{2}{3}(\ln 2+\ln 3)>0.$
+Hence $h_{\varpi}^{\prime}(\theta)>0$ on $[0,\varpi/3]$, so $h_{\varpi}$ is strictly increasing there. ∎    Lemma B.4.
+Let $d\geq 3$, $p\in\mathbb{R}_{\geq 0}$, and define for $\varpi\geq 2$,
+$g(\varpi)\coloneq d^{4\varpi/3}-(2^{\varpi/3}-1)p\,d^{2\varpi/3}.$
+If $p\leq\lfloor d/3\rfloor$, then $g$ is strictly increasing on $[2,3]$.    Proof.
+Differentiate:
+$g^{\prime}(\varpi)=\frac{4}{3}(\ln d)\,d^{4\varpi/3}-\frac{p}{3}\,\frac{\mathop{}\!\mathrm{d}}{\mathop{}\!\mathrm{d}\varpi}\Bigl((2^{\varpi/3}-1)d^{2\varpi/3}\Bigr).$
+Since
+$\frac{\mathop{}\!\mathrm{d}}{\mathop{}\!\mathrm{d}\varpi}\Bigl((2^{\varpi/3}-1)d^{2\varpi/3}\Bigr)=d^{2\varpi/3}\Bigl(\tfrac{\ln 2}{3}2^{\varpi/3}+\tfrac{2\ln d}{3}(2^{\varpi/3}-1)\Bigr),$
+we can write
+$g^{\prime}(\varpi)=\frac{1}{3}d^{2\varpi/3}\Bigl(4(\ln d)\,d^{2\varpi/3}-p\bigl((\ln 2)2^{\varpi/3}+2(\ln d)(2^{\varpi/3}-1)\bigr)\Bigr).$
+For $\varpi\in[2,3]$ we have $2^{\varpi/3}\leq 2$ and $2^{\varpi/3}-1\leq 1$, hence
+$g^{\prime}(\varpi)\geq\frac{1}{3}d^{2\varpi/3}\Bigl(4(\ln d)\,d^{2\varpi/3}-p(2\ln 2+2\ln d)\Bigr).$
+Using $p\leq d/3$ and $\varpi\geq 2$ (so $d^{2\varpi/3}\geq d^{4/3}$), it suffices to check
+$4(\ln d)d^{4/3}-\frac{d}{3}(2\ln 2+2\ln d)>0.$
+This is equivalent to
+$d\Bigl(4(\ln d)d^{1/3}-\tfrac{2}{3}(\ln 2+\ln d)\Bigr)>0,$
+which holds for all $d\geq 3$ (e.g., already at $d=3$ the bracket is positive, and it increases with $d$). Therefore $g^{\prime}(\varpi)>0$ on $[2,3]$, and $g$ is strictly increasing there. ∎         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

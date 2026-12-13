@@ -1,0 +1,239 @@
+Gaps between primes              Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+2 The GPY sieve method
+3 A modified GPY sieve method
+4 Consequences for small gaps between primes
+5 Large gaps between primes
+6 Limitations
+7 Other applications and further reading
+8 Acknowledgements
+References      License: arXiv.org perpetual non-exclusive license   arXiv:1910.13450v1 [math.NT] 29 Oct 2019
+Gaps between primes   James Maynard  Address: Mathematical Institute, Oxford, England OX1 4AU  Email address: james.alexander.maynard@gmail.com  Abstract.
+We discuss recent advances on weak forms of the Prime $k$-tuple Conjecture, and its role in proving new estimates for the existence of small gaps between primes and the existence of large gaps between primes.
+1. Introduction
+It follows from the Prime Number Theorem that the average gap between primes less than $X$ is of size roughly $\log{X}$ when $X$ is large. We expect, however, that occasionally these gaps are rather smaller than $\log{X}$, and occasionally rather larger. Specifically, based on random models and numerical evidence, we believe that the largest and smallest gaps are as described in the following two famous conjectures11 1 The original conjecture of Cramér [15] was a stronger statement which is no longer fully believed to be true. We expect the weaker version given here to hold..   Conjecture 1 (Twin Prime Conjecture).
+There are infinitely many pairs of primes which differ by exactly 2.    Conjecture 2 (Cramér’s Conjecture, weak form).
+Let $p_{n}$ denote the $n^{th}$ prime. Then
+$\sup_{p_{n}\leq X}(p_{n+1}-p_{n})=(\log{X})^{2+o(1)}.$
+Moreover, the Twin Prime Conjecture can be thought of as a special case of the far-reaching Prime $k$-tuple Conjecture describing more general patterns of many primes.   Conjecture 3 (Prime $k$-tuple Conjecture).
+Let $L_{1},\dots,L_{k}$ be integral linear functions $L_{i}(n)=a_{i}n+b_{i}$ such that for every prime $p$ there is an integer $n_{p}$ with $\prod_{i=1}^{k}L_{i}(n_{p})$ coprime to $p$. Then there are infinitely many integers $n$ such that all of $L_{1}(n),\dots,L_{k}(n)$ are primes.
+Unfortunately all these conjectures seem well beyond the current techniques, but we are able to make partial progress by showing that we do have gaps which are smaller or larger than the average gap. A key part of recent progress on results about gaps between primes has been weak versions of Conjecture 3, where one shows there are infinitely many integers $n$ such that several (rather all) of the linear functions are prime at $n$.   Theorem 1 ([40]).
+Let $L_{1},\dots,L_{k}$ be integral linear functions $L_{i}(n)=a_{i}n+b_{i}$ such that for every prime $p$ there is an integer $n_{p}$ with $\prod_{i=1}^{k}L_{i}(n_{p})$ coprime to $p$. Then there is a constant $c>0$ such that there are infinitely many integers $n$ where at least $c\log{k}$ of $L_{1}(n),\dots,L_{k}(n)$ are primes.
+Variants of Theorem 1 have been important in recent results on small and large gaps between primes, and have proven useful because the method of proof is quite flexible and can generalize to other situations. Specifically, we now know the following approximations to Conjecture 1 and Conjecture 2.   Theorem 2 ([50]).
+There are infinitely many pairs of primes which differ by at most $246$.    Theorem 3 ([18]).
+There exists a constant $c>0$ such that
+$\sup_{p_{n}\leq X}(p_{n+1}-p_{n})\geq c\frac{\log{X}\cdot\log\log{X}\cdot\log\log\log\log{X}}{\log\log\log{X}}.$
+Moreover, in the case of small gaps between primes, we can show the existence of many primes in bounded length intervals.   Theorem 4 ([41]).
+There exists a constant $c>0$ such that, for all $X\geq 2$ there are at least $cX\exp(-\sqrt{\log{X}})$ integers $x\in[X,2X]$ such that
+$\#\{\text{primes in }[x,x+y]\}\geq c\log{y}.$
+For example, this shows that there are infinitely many intervals of length $e^{m/c}$ containing $m$ primes, and, for fixed $\epsilon>0$, infinitely many $x$ such that the interval $[x,x+(\log{x})^{\epsilon}]$ contains $\epsilon c\log\log{x}$ primes.
+2. The GPY sieve method
+We aim to prove Theorem 1 by the ‘GPY method’, which can be interpreted as a first moment method which was introduced to study small gaps between primes by Goldston, Pintz and Yıldırım [22]. This takes the following basic steps, for some given set $\{L_{1},\dots,L_{k}\}$ of distinct functions satisfying the hypotheses of Conjecture 3:
+(1)
+We choose a probability measure $w$ supported on integers in $[X,2X]$.
+(2)
+We calculate the expected number of the functions $L_{i}(n)$ which are prime at $n$, if $n$ is chosen randomly with probability $w(n)$.
+(3)
+If this expectation is at least $m$, then there must be some $n\in[X,2X]$ such that at least $m$ of $L_{1}(n),\dots,L_{k}(n)$ are primes.
+(4)
+If this holds for all large $X$, then there are infinitely many such integers $n$.
+This procedure only works if we can find a probability measure $w$ which is suitably concentrated on integers $n$ where many of the $L_{i}(n)$ are prime, but at the same time is simple enough that we can calculate this expectation unconditionally. We note that by linearity of expectation, it suffices to be able to calculate the probability that any one of the linear functions is prime. However, any slowly changing smooth function $w$ is insufficient since the primes have density 0 in the integers, whereas any choice of $w$ explicitly depending on the joint distribution of prime values of the $L_{i}$ is likely to be too complicated to handle unconditionally.
+Sieve methods are a flexible set of tools, developed over the past century, which provide natural choices for the probability measure $w$. The situation of simultaneous prime values of $L_{1},\dots,L_{k}$ is a ‘$k$-dimensional’ sieve problem. For such problems when $k$ is large but fixed, the Selberg sieve tends to be the type of sieve which performs best. The standard choice of Selberg sieve weights (which are essentially optimal in closely related situations) are
+(2.1)  $w(n)\propto\Bigl(\sum_{\begin{subarray}{c}d|\prod_{i=1}^{k}L_{i}(n)\\
+d<R\end{subarray}}\mu(d)\Bigl(\log\frac{R}{d}\Bigr)^{k}\Bigr)^{2},$
+where $R$ is a parameter which controls the complexity of the sieve weights, and $w$ is normalized to sum to $1$ on $[X,2X]$.
+To calculate the probability that $L_{j}(n)$ is prime with this choice of $w(n)$, we wish to estimate the sum of $w(n)$ over $n\in[X,2X]$ such that $L_{j}(n)$ is prime. To do this we typically expand the divisor sum in the definition (2.1) and swap the order of summation. This reduces the problem to estimating the number of prime values of $L_{j}(n)$ for $n\in[X,2X]$ in many different arithmetic progressions with moduli of size about $R^{2}$. The Elliott-Halberstam conjecture [16] asserts that we should be able to do this when $R^{2}<X^{1-\epsilon}$, but unconditionally we only know how to do this when $R^{2}<X^{1/2-\epsilon}$, using the Bombieri-Vinogradov Theorem [8, 62]. After some computation one finds that, provided we do have suitable estimates for primes in arithmetic progressions, the choice (2.1) gives
+(2.2)  $\mathbb{E}\,\#\{1\leq i\leq k:L_{i}(n)\text{ prime}\}=\Bigl(2-\frac{2}{k+1}+o(1)\Bigr)\frac{\log{R}}{\log{X}}.$
+In particular, this is less than $1$ for all large $X$, even if we optimistically assume the Elliott-Halberstam conjecture and take $R\approx X^{1/2-\epsilon}$, and so it appears that we will not be able to conclude anything about primes in this manner.
+The groundbreaking work of Goldston-Pintz-Yıldırım [22] showed that a variant of this choice of weight actually performs much better. They considered
+(2.3)  $w(n)\propto\Bigl(\sum_{\begin{subarray}{c}d|\prod_{i=1}^{k}L_{i}(n)\\
+d<R\end{subarray}}\mu(d)\Bigl(\log\frac{R}{d}\Bigr)^{k+\ell}\Bigr)^{2},$
+where $\ell$ is an additional parameter to be optimized over. With the choice (2.3), one finds that provided we have suitable estimates for primes in arithmetic progressions, we obtain
+$\mathbb{E}\,\#\{1\leq i\leq k:L_{i}(n)\text{ prime}\}=\Bigl(4+O\Bigl(\frac{1}{\ell}\Bigr)+O\Bigl(\frac{\ell}{k}\Bigr)\Bigr)\frac{\log{R}}{\log{X}}.$
+This improves upon (2.2) by a factor of about 2 when $k$ is large and $\ell\approx k^{1/2}$. This falls just short of proving that two of the linear functions are simultaneously prime when $R=X^{1/4-\epsilon}$ as allowed by the Bombieri-Vinogradov theorem, but any small improvement allowing $R=X^{1/4+\epsilon}$ would give bounded gaps between primes! By considering additional possible primes, Goldston Pintz and Yıldırım were able to show
+$\liminf_{n}\frac{p_{n+1}-p_{n}}{\log{p_{n}}}=0,$
+finally extending a long sequence of improvements to upper bounds for the left hand side [17, 53, 55, 9, 44, 60, 29, 30, 31, 36].
+Building on earlier work of Bombieri, Fouvry, Friedlander and Iwaniec [20, 10, 11, 12], Zhang [64] succeeded in establishing an extended version of the Bombieri-Vinogradov Theorem for moduli with no large prime factors allowing $R=X^{1/4+\epsilon}$, and ultimately this allowed him to show
+$\mathbb{E}\,\#\{1\leq i\leq k:L_{i}(n)\text{ prime}\}>1,$
+if $k>$3\,500\,000$$ and $X$ is sufficiently large. The key breakthrough in Zhang’s work was this result on primes in arithmetic progressions of modulus slightly larger than $X^{1/2}$. By choosing suitable linear functions, this then showed that
+$\liminf_{n}(p_{n+1}-p_{n})\leq 7\cdot 10^{7}.$
+3. A modified GPY sieve method
+An alternative approach to extending the work of Goldston, Pintz and Yıldırım was developed independently by the author [40] and Tao (unpublished). The key difference was to consider the multidimensional generalization
+(3.1)  $w(n)\propto\Bigl(\sum_{\begin{subarray}{c}d_{1},\dots,d_{k}\\
+d_{i}|L_{i}(n)\\
+\prod_{i=1}^{k}d_{i}<R\end{subarray}}\mu(d)F\Bigl(\frac{\log{d_{1}}}{\log{R}},\dots,\frac{\log{d_{k}}}{\log{R}}\Bigr)\Bigr)^{2},$
+for suitable smooth functions $F:\mathbb{R}^{k}\rightarrow\mathbb{R}$ supported on $[0,\infty)^{k}$. The flexibility of allowing the function $F$ to depend on each divisor $d_{1},\dots,d_{k}$ of $L_{1}(n),\dots,L_{k}(n)$ allows us to make $w(n)$ more concentrated on integers $n$ when many of the $L_{i}(n)$ are prime.
+With this choice, after some computation, one finds that
+(3.2)  $\mathbb{E}\,\#\{1\leq i\leq k:L_{i}(n)\text{ prime}\}=\Bigl(\frac{\sum_{i=1}^{k}J_{i}(\tilde{F})}{I(\tilde{F})}+o(1)\Bigr)\frac{\log{R}}{\log{X}},$
+provided, as before, we are able to count primes in arithmetic progressions to modulus $R^{2}$ on average. Here the $J_{i}(\tilde{F})$ and $I(\tilde{F})$ are $k$-dimensional integrals depending on a transform22 2 $\tilde{F}$ is $F$ differentiated with respect to each coordinate. $\tilde{F}$ of $F$, given by
+$\displaystyle J_{\ell}(\tilde{F})$ $\displaystyle=\idotsint\limits_{\sum_{i\neq\ell}t_{i}\leq 1}\Bigl(\int_{0}^{1-\sum_{i\neq\ell}t_{i}}\tilde{F}(t_{1},\dots,t_{k})dt_{\ell}\Bigr)^{2}dt_{1}\dots dt_{\ell-1}dt_{\ell+1}\dots dt_{k},$
+$\displaystyle I(\tilde{F})$ $\displaystyle=\idotsint\limits_{\sum_{i=1}^{k}t_{i}\leq 1}\tilde{F}(t_{1},\dots,t_{k})^{2}dt_{1}\dots dt_{k}.$
+For any piecewise smooth choice of $\tilde{F}$ supported on $\sum_{i=1}^{k}t_{i}\leq 1$ there is a corresponding choice of $F$. In particular, we can show that many of the $L_{i}$ are simultaneously prime infinitely often, if we can show that $\sup_{\tilde{F}}(\sum_{i=1}^{k}J_{i}(\tilde{F})/I(\tilde{F}))\rightarrow\infty$ as $k\rightarrow\infty$.
+A key advantage of this generalization is that we can make use of high dimensional phenomena such as concentration of measure. We concentrate on functions $\tilde{F}$ the form
+$\tilde{F}(t_{1},\dots,t_{k})=\begin{cases}\prod_{i=1}^{k}G(t_{i}),\qquad&\sum_{i=1}^{k}t_{i}<1,\\
+0,&\text{otherwise,}\end{cases}$
+and make a probabilistic interpretation of the integrals $J_{i}(\tilde{F})$ and $I(\tilde{F})$. Let $Z_{1},\dots,Z_{k}$ be i.i.d. random variables on $[0,\infty]$ with probability density function $G^{2}$, expectation $\mu=\int_{0}^{\infty}tG(t)^{2}dt$ and variance $\sigma^{2}=\int_{0}^{\infty}(t-\mu)^{2}G(t)^{2}dt$. Then
+$\displaystyle I(\tilde{F})$ $\displaystyle=\mathbb{P}\Bigl(\sum_{i=1}^{k}Z_{i}<1\Bigr),\qquad J_{\ell}(\tilde{F})\geq\Bigl(\int_{0}^{1/2}G(t)dt\Bigr)^{2}\mathbb{P}\Bigl(\sum_{i=1}^{k}Z_{i}<\frac{1}{2}\Bigr).$
+The random variable $\sum_{i=1}^{k}Z_{i}$ has mean $k\mu$ and variance $k\sigma^{2}$, and so it becomes concentrated on $k\mu$ when $k$ is large provided $\sigma^{2}/\mu\rightarrow 0$ as $k\rightarrow\infty$. In particular, if $\mu<1/3k$ and $\sigma^{2}k\rightarrow 0$, then $\mathbb{P}(\sum_{i=1}^{k}Z_{i}<1/2)$ approaches 1 as $k\rightarrow\infty$. Therefore, to show that $\sum_{\ell=1}^{k}J_{\ell}(\tilde{F})/I(\tilde{F})\rightarrow\infty$ as $k\rightarrow\infty$, it suffices to find a function $G$ satisfying
+$\int_{0}^{\infty}tG(t)^{2}<\frac{1}{3k},\qquad\int_{0}^{\infty}G(t)^{2}dt=1,$
+$k\int_{0}^{\infty}t^{2}G(t)^{2}dt\rightarrow 0\quad\text{and}\quad k\Bigl(\int_{0}^{\infty}G(t)dt\Bigr)^{2}\rightarrow\infty\quad\text{as}\quad k\rightarrow\infty.$
+We find that choosing
+(3.3)  $G(t)\approx\begin{cases}\frac{\sqrt{k\log{k}}}{1+tk\log{k}},\qquad&t<k^{-3/4},\\
+0,&\text{otherwise,}\end{cases}$
+gives a function $G$ satisfying these constraints. (This choice can be found via the calculus of variations, and further calculations show that this choice is essentially optimal.) Putting this all together, we find that for some constant $c>0$
+$\mathbb{E}\,\#\{i:\,L_{i}(n)\text{ prime}\}\geq(c\log{k}+o(1))\frac{\log{R}}{\log{X}}.$
+In particular, taking $R=X^{1/4-o(1)}$ (as allowed by the Bombieri-Vinogradov theorem) and letting $k$ be sufficiently large, we find that there are infinitely many integers $n$ such that $(c\log{k})/4+o(1)$ of the $L_{i}(n)$ are simultaneously prime. Performing these calculations carefully allows one to take $c\approx 1$ when $k$ is large.
+Morally, the effect of such a choice of function $\tilde{F}$ is to make ‘typical’ divisors $(d_{1},\dots,d_{k})$ occurring in (3.1) to have $\prod_{i=1}^{k}d_{i}$ smaller, but for it to be more common that some of the components of $(d_{1},\dots,d_{k})$ are unusually large when compared with (2.1) or (2.3). This correspondingly causes the random integer $n$ chosen with probability $w(n)$ to be such that the $L_{i}(n)$ are more likely to have slightly smaller prime factors, but it is also more likely that some of the $L_{i}(n)$ are prime.
+4. Consequences for small gaps between primes
+The above argument shows that there is a constant $c>0$ such that for any set $\{L_{1},\dots,L_{k}\}$ of integral linear functions satisfying the hypotheses of Conjecture 3, at least $c\log{k}$ of the linear functions $L_{i}$ are simultaneously prime infinitely often. To show that there are primes close together, we simply take the linear functions to be of the form $L_{i}(n)=n+h_{i}$ for some integers $h_{1}\leq\dots\leq h_{k}$ chosen to make $\prod_{i=1}^{k}L_{i}(n)$ have no fixed prime divisor, and so that $h_{k}-h_{1}$ is small.
+In general, a good choice of the $h_{i}$ is to take $h_{i}$ to be the $i^{th}$ prime after the integer $k$. With this choice, $\prod_{i=1}^{k}L_{i}(n)$ has no fixed prime divisor and $h_{k}-h_{i}\approx k\log{k}$, so we can find intervals of length $k\log{k}$ containing $c\log{k}$ primes infinitely often. By working out the best possible implied constants, the argument we have sketched allows us to show that there are $m$ primes in an interval of length $O(m^{3}e^{4m})$ infinitely often. By incorporating refinements of the work of Zhang on primes in arithmetic progressions by the Polymath 8a project [51], and using some bounds from Harman’s sieve [27], this can be improved slightly to $O(e^{3.815m})$ by work of Baker-Irving [2].
+If we are only interested in just how small a single gap can be, then we can improve the analysis and get an explicit bound on the size of the gap by adopting a numerical analysis perspective. The key issue is to find the smallest value of $k$ such that for all large $X$
+$\mathbb{E}\,\#\{1\leq i\leq k:\,L_{i}(n)\text{ prime}\}>1,$
+since this immediately implies that two of the linear functions are simultaneously prime. Recalling that we can choose $R=x^{1/4-\epsilon}$ for any $\epsilon>0$, using (3.2) we reduce the problem to finding a value of $k$ as small as possible, such that we can find a function $\tilde{F}:[0,\infty)^{k}\rightarrow\mathbb{R}$ with
+$\frac{\sum_{i=1}^{k}J_{i}(\tilde{F})}{I(\tilde{F})}>4.$
+We fix some basis functions $g_{1},\dots,g_{r}:[0,\infty)^{k}\rightarrow\mathbb{R}$ which are supported on $(t_{1},\dots,t_{k})$ satisfying $\sum_{i=1}^{k}t_{i}\leq 1$, and restrict our attention to functions $\tilde{F}$ in the linear span of the $g_{i}$; that is functions $\tilde{F}$ of the form
+$\tilde{F}(t_{1},\dots,t_{k})=\sum_{i=1}^{r}f_{i}g_{i}(t_{1},\dots,t_{r}),$
+for some coefficients $\mathbf{f}=(f_{1},\dots f_{r})\in\mathbb{R}^{r}$ which we think of as variables we will optimize over. For such a choice, we find that $\sum_{i=1}^{k}J_{i}(\tilde{F})$ and $I(\tilde{F})$ are both quadratic forms in the variables $f_{1},\dots,f_{r}$, and the coefficients of these quadratic forms are explicit integrals in terms of $g_{1},\dots,g_{r}$. If we choose a suitably nice basis $g_{1},\dots,g_{r}$, then these integrals are explicitly computable, and so we obtain explicit $r\times r$ real symmetric matrices $M_{1}$ and $M_{2}$ such that
+$\frac{\sum_{i=1}^{k}J_{i}(\tilde{F})}{I(\tilde{F})}=\frac{\mathbf{f}^{T}M_{1}\mathbf{f}}{\mathbf{f}^{T}M_{2}\mathbf{f}}.$
+We then find that the choice of coefficients $\mathbf{f}$ which maximizes this ratio is the eigenvector of $M_{2}^{-1}M_{1}$ corresponding to the largest eigenvalue, and the value of the ratio is given by this largest eigenvalue. Thus the existence of a good function $\tilde{F}$ can be reduced to checking whether the largest eigenvalue of a finite matrix is larger than 4, which can be performed numerically by a computer.
+If we choose the $g_{i}$ to be symmetric polynomials of low degree, then this provides a nice basis since the corresponding integrals have a closed form solution, and allows one to make arbitrarily accurate numerical approximations to the optimal function $\tilde{F}$ with enough computation. For the problem at hand, these numerical calculations are large but feasible. This approach ultimately allows one to show that if $k=54$ there is a function $\tilde{F}$ such that $\sum_{i=1}^{54}J_{i}(\tilde{F})/I(\tilde{F})>4$.
+To turn this into small gaps between primes we need to choose the shifts $h_{i}$ in our linear functions $L_{i}(n)=n+h_{i}$ so that $\prod_{i=1}^{54}L_{i}(n)$ has no fixed prime divisor, and the $h_{i}$ are in as short an interval as possible. This is a feasible exhaustive numerical optimization problem, with an optimal choice of the $\{h_{1},\dots,h_{54}\}$ given by 33 3 Such computations were first performed by Engelsma - see http://www.opertech.com/primes/k-tuples.html
+$\displaystyle\{$ $\displaystyle 0,2,6,12,20,26,30,32,42,56,60,62,72,74,84,86,90,96,$
+$\displaystyle\quad 104,110,114,116,120,126,132,134,140,144,152,156,$
+$\displaystyle\quad 162,170,174,176,182,186,194,200,204,210,216,222,$
+$\displaystyle\quad 224,230,236,240,242,246,252,254,260,264,266,270\}.$
+Putting this together, we find
+$\liminf_{n}(p_{n+1}-p_{n})\leq 270.$
+This result is not quite the current record - in [50] we make some further technical refinements to the sieve, which corresponds to modifying the expressions $J_{i}(\tilde{F})$ and $I(\tilde{F})$ slightly. This ultimately allows us to improve $k=54$ to $k=50$ and correspondingly improve from gaps of size at most 270 to gaps of at most 246, giving Theorem 2. The main ideas are the same as above.
+5. Large gaps between primes
+It turns out that because Theorem 1 gives strong partial information about the joint distribution of prime solutions to linear equations, which lie at the heart of many basic estimates about primes, it can be used to make progress on the existence of large gaps between primes, although the connection is less direct than with small gaps.
+The first major breakthrough on large gaps between primes was due to Westzynthius [63], who showed that there were gaps which could be arbitrarily large compared with the average gap. During the 1930s this was refined with ideas due to Erdős [17] and Rankin [52], giving
+(5.1)  $\sup_{p_{n}\leq X}(p_{n+1}-p_{n})\geq c^{\prime}\frac{\log{X}\cdot\log\log{X}\cdot\log\log\log\log{X}}{(\log\log\log{X})^{2}},$
+for some constant $c^{\prime}>0$. Subsequent improvements over the next 75 years [56, 54, 37] were only in improving the value of the constant $c^{\prime}$, the strongest being $c^{\prime}=2e^{\gamma}+o(1)$, due to Pintz [45]. All of these approaches are based on a variant of the following lemma, which reduces the problem of constructing large gaps between primes to a combinatorial covering problem.   Lemma 5.
+If one can choose residue classes $a_{p}\ (\mathrm{mod}\ p)$ for $p\leq x$ such that every element of $\{1,\dots,y\}$ is congruent to $a_{p}\ (\mathrm{mod}\ p)$ for some $p\leq x$, then there is a prime $p_{n}\ll e^{x}$ such that $p_{n+1}-p_{n}\geq y$.
+This lemma (which is a simple consequence of the Chinese Remainder Theorem), can be thought of as a natural generalization of the argument that $n!+2,\dots,n!+n$ are $n$ consecutive composite integers, and so explicitly demonstrates a prime gap of size at least $n$. (This roughly corresponds to choosing $a_{p}=1$ for all primes $p$ and taking $y=x$.)
+The key idea in the Erdős-Rankin construction was to choose $a_{p}=0$ for ‘medium sized’ primes, and choose $a_{p}$ differently for small and large primes. Specifically, a version of their argument follows the following strategy to choose the $a_{p}$ in turn, for some parameter $2<z<x^{1/2}$:
+(1)
+Choose $a_{p}=0$ for ‘medium primes’ $p\in[z,x/3]$.
+(2)
+Choose $a_{p}=1$ for ‘small primes’ $p<z$.
+(3)
+Choose $a_{p}$ greedily for ‘large primes’ $p\in(x/3,x]$.
+By ‘choosing greedily’ we mean that we pick a residue class $a_{q}\ (\mathrm{mod}\ q)$ which contains the largest number of integers in $\{1,\dots,y\}$ which are not congruent to $a_{p}\ (\mathrm{mod}\ p)$ for some previously chosen $a_{p}$. There must be a residue class containing at least one uncovered element if we have not already covered all elements.
+By choosing $z$ appropriately44 4 $z=\exp(\log{x}\cdot\log\log\log{x}\,/\,2\log\log{x})$ gives a suitable choice., this allows one to cover $\{1,\dots,y\}$ by residue classes $a_{p}\ (\mathrm{mod}\ p)$ for $p\leq 7y(\log\log{y})^{2}/(\log{y}\cdot\log\log\log{y})$, which ultimately results in the bound (5.1). The key feature making this construction work is that choosing $a_{p}=0$ for a very large number of ‘medium primes’ is much more efficient that a typical choice. This is because integers in $\{1,\dots,y\}$ with no prime factors bigger than $z_{1}$ are much less common than integers avoiding a random residue class for each prime bigger than $z_{1}$.
+It was a well-known challenge of Erdős as to whether one could improve upon (5.1) by an arbitrarily large constant, and this was verified independently by Ford-Green-Konyagin-Tao [19] and the author [42]. Ultimately the approach of Ford-Green-Konyagin-Tao relied on the work of Green-Tao and Green-Tao-Ziegler on linear equations in primes [24, 25, 26], whereas the work of the author relied on versions of Theorem 1. So far this second approach has proved more flexible for gaining quantitative improvements over (5.1), the strongest known results being due to a collaboration between all these authors [18].
+We focus here on the approach based around Theorem 1, first thinking about obtaining an arbitrarily large constant improvement over (5.1). We follow the same overall strategy as Erdős-Rankin, but improve the analysis for the large primes. By choosing the residue classes in a more sophisticated manner, we are able to remove many uncovered elements on average, rather than just 1 element, and this is the key feature which allows us to improve on (5.1).
+Using the same choice of $a_{p}$ as Erdős-Rankin for $p\leq x/3$, we see that the elements of $\{1,\dots,y\}$ which are not covered by $a_{p}\ (\mathrm{mod}\ p)$ for $p\leq x/3$ are integers $n<y$ where $n$ has no prime factors in $[z,x/3]$ and $n-1$ has no prime factors less than $z$. Let us call the set of such integers $\mathcal{S}$. This is a set which is very similar to the primes, since most elements have a very large prime factor, and it is not clear that there are any possible $a_{p}$ which might cover more than one additional element. Indeed, a typical residue class $a_{p}\ (\mathrm{mod}\ p)$ for $p>x/3$ will contain no elements of $\mathcal{S}$. The problem of showing the existence of unusual residue classes containing many elements of $\mathcal{S}$ leads us to the following toy problem.   Problem 1.
+Given a prime modulus $q$, can we find a residue class $a_{q}\ (\mathrm{mod}\ q)$ which contains many primes all less than $q(\log{q})^{1/2}$?
+This toy problem can be answered in the positive by a variant of Theorem 1. If we choose our linear functions to be of the form $L_{i}(n)=n+h_{i}q$ for suitable constants $h_{i}$, then the existence of a residue class containing many small primes is implied by many of the $L_{i}$ being simultaneously prime at $n$ for some $n\leq q$. The underlying sieve methodology is flexible enough to handle the fact that now the linear functions depend on $q$, and so can solve the toy problem. This correspondingly shows that for each large prime $p$, there are some residue classes $a_{p}\ (\mathrm{mod}\ p)$ containing many elements of $\mathcal{S}$.55 5 The work of Green-Tao on linear equations in primes allows one to show for most large primes $q$ there are $k$ primes less than $q(\log{q})^{1/2}$ for any fixed $k$, which is sufficient to improve the estimates for large primes.
+To turn this into an actual covering, we need the residue classes for different large primes to be approximately ‘independent’ from one another. To do this we use the probabilistic method, by choosing a residue class at random for each large prime $p\in(x/3,x/2]$, and showing that with high probability this results in approximately independent behavior. Specifically, we choose $a_{p}$ randomly with
+$\mathbb{P}(a_{p}=a\ (\mathrm{mod}\ p))\propto\sum_{\begin{subarray}{c}n\equiv a\ (\mathrm{mod}\ p)\\
+L_{1}(n),\dots,L_{k}(n)\in\mathcal{S}\end{subarray}}w_{\mathcal{L}_{p}}(n),$
+where $w_{L_{p}}(n)$ is the normalized sieve weight introduced in Section 3 for the functions $L_{1},\dots,L_{k}$ with $L_{i}(n)=n+h_{i}p$. We make these choices independently for all $p\in(x/3,x/2]$, so
+$\displaystyle\mathbb{P}\,$ $\displaystyle(n\text{ not covered by large primes})=\prod_{p\in[x/3,x/2]}\Bigl(1-\sum_{m\equiv n\ (\mathrm{mod}\ p)}w_{\mathcal{L}_{p}}(m)\Bigr)$
+$\displaystyle\qquad\leq\exp\Bigl(-\mathbb{E}\,\#\{p\in[x/3,x/2]:\,n\equiv a_{p}\ (\mathrm{mod}\ p)\}\Bigr).$
+In particular, if the expected number of times any $n\in\mathcal{S}$ is congruent to $a_{p}\ (\mathrm{mod}\ p)$ for some $p\in(x/3,x/2]$ is at least $t$, then the expected number of elements of $\mathcal{S}$ which are not covered by $a_{p}\ (\mathrm{mod}\ p)$ for $p\leq x/2$ is at most $e^{-t}\#\mathcal{S}$. If $t$ is large, we can then greedily choose residue classes $a_{p}\ (\mathrm{mod}\ p)$ for $p\in(x/2,x]$ to cover these few remaining elements.
+Thus our new strategy for choosing the $a_{p}$ is:
+(1)
+Choose $a_{p}=0$ for ‘medium primes’ $p\in[z,x/3]$.
+(2)
+Choose $a_{p}=1$ for ‘small primes’ $p<z$.
+(3)
+Choose $a_{p}$ randomly according to the sieve weights $w_{\mathcal{L}_{p}}$ independently for ‘large primes’ $p\in(x/3,x/2]$.
+(4)
+Choose $a_{p}$ greedily for ‘very large primes’ $p\in(x/2,x]$.
+This gives an arbitrarily large constant improvement over (5.1) provided we show that we can take $t$ arbitrarily large. Calculations similar to those of Section 3 allow us to take $t$ to be of size $\log{k}$ when we consider $k$ linear functions, and so letting $k$ be large enough we succeed in showing that the constant in (5.1) can indeed be taken to be arbitrarily large.
+To get a quantitative improvement over (5.1) we run the essentially the same argument, but we need a version of Theorem 1 which has uniformity with respect to the number $k$ of linear functions we consider as well as uniformity with respect to the coefficients of the linear functions. Such a version of Theorem 1 was established in [41]. With some technical modifications, this would ultimately yield a bound
+$\sup_{p_{n}\leq X}(p_{n+1}-p_{n})\geq c^{\prime\prime}\frac{\log{X}\cdot\log\log{X}}{\log\log\log{X}}$
+for some constant $c^{\prime\prime}>0$. This is not quite as good as Theorem 3, because one can improve the quantitative argument further by being more careful about the manner in which we choose the $a_{p}$ for different large primes. If instead of choosing residue classes independently at random we use ideas based on the ‘semi-random’ or ‘Rödl nibble’ method from combinatorics, we are able to establish a hypergraph covering lemma which allows our covering by residue classes to have almost no overlaps. After working through the technical details, this ultimately gives an additional improvement of a factor $\log\log\log\log{X}$, and hence gives Theorem 3.
+6. Limitations
+Both Theorem 1 and Theorem 3 appear to be the qualitative limit of what these methods can give, and require an entirely new approach to do better. Theorem 2 depends on the quantitative aspects of Theorem 1, and can potentially be improved slightly. New ideas are likely needed to significantly improve upon Theorem 2, however.
+Optimal weights in high-dimensional sieves are poorly understood, and we do not know of general barriers beyond the parity phenomenon. In the context of Theorem 1 the parity phenomenon means that we cannot hope to prove $k/2$ of our linear functions are simultaneously prime based on a sieve argument. In particular, significant new ideas are required to attack the Twin Prime Conjecture.
+Although in principle this leaves open the possibility of having rather more than $\log{k}$ of the linear functions being simultaneously prime, since the Selberg sieve weights seem to perform best in high dimensional sieving situations, we expect that it is unlikely to be possible to much do better than (3.2) based on weights formed by short divisor sums, even if we cannot prove a direct obstruction. Heuristic arguments show that over fairly general classes of potential Selberg sieve weights, we do not expect to do better than the choice given by (3.1). Given the choice (3.1), it is possible to show that a choice of smooth function similar to (3.3) is essentially best possible.
+For the question of explicit small gaps between primes, there is some potential for further progress. Stronger results about primes in arithmetic progressions allow us to take $R$ in (3.2) larger, which should reduce the critical value of $k$, and hence the size of the gap. The current record of 246 in Theorem 2 does not make use of the new equidistribution estimates of Zhang or its refinements (but these would likely only lead to small improvements). If we assume optimistic conjectures on the distribution of primes then we can do significantly better. Under the Elliott-Halberstam conjecture one can show gaps of size 12 [40], and a generalization of the Elliott-Halberstam conjecture to numbers with several prime factors allows us to reach the absolute limit of these methods. Specifically, we have the following.   Theorem 6 ([50]).
+Assume the ‘Generalized Elliott-Halberstam Conjecture’ (see [50]). Then we have
+$\liminf_{n}(p_{n+1}-p_{n})\leq 6.$
+The parity phenomenon makes it impossible for a first moment method of this type to prove a result less than 6, and so Theorem 6 is the strongest result of this type we can hope to prove along these lines.
+All proofs showing the existence of large gaps between primes rely on some variant of Lemma 5, which allows one to construct a sequence of consecutive composite integers $n_{1},\dots,n_{1}+y$ all with a prime factor of size $O(\log{n_{1}})$. This places a severe limitation on how large the gaps we produce can be, since we expect that a large gap between primes will involve many composites $n$ whose smallest prime factor is much larger than $\log{n}$. Specifically, Maier and Pomerance [37] conjectured that the largest string of consecutive integers less than $X$ all containing such a small prime factor should be of length
+$\log{X}\cdot(\log\log{X})^{2+o(1)}.$
+Therefore we do not expect to be able to produce gaps larger than this without a new approach. The ‘semi-random’ method used in [18] to show the existence of a good choice residue classes for large primes is essentially as good as one can hope for, so any quantitative progress based on the same overall method would likely require an improvement to Problem 1, showing the existence of more than $\log\log{q}$ primes less than $q(\log{q})^{1/2}$ in some residue class modulo $q$. A uniform version of Conjecture 3 suggests that there should be residue classes containing roughly $(\log{q})^{1/2}/\log\log{q}$ such primes, but we do not know how to prove this.
+7. Other applications and further reading
+For a more thorough survey of the details of these ideas on small gaps between primes, as well as the ideas behind the breakthrough of Zhang, we refer the reader to the excellent survey articles of Granville [23] and Kowalski [33]. For a more details of the original work of Goldston, Pintz and Yıldırım we refer the reader to survey by Soundararajan [57].
+One useful feature of the argument of Section 3 is that the full strength of the Bombieri-Vinogradov theorem was not required to prove bounded gaps between primes. Provided we can estimate primes in arithmetic progressions with modulus of size $x^{\epsilon}$ on average, we would obtain a version of Theorem 1 with $c\epsilon\log{k}$ of the linear functions are prime. This allows one to show the existence of bounded gaps between primes in many subsets of the primes where one has this type of weaker arithmetic information. A general statement of this type was established in [41]. The fact that one can restrict the entire argument to an arithmetic progression also allows one to get some control on the joint distribution of various arithmetic functions. There have been many recent works making use of these flexibilities in the setup of the sieve method, including [58, 13, 7, 21, 48, 34, 3, 39, 4, 14, 61, 59, 46, 47, 28, 5, 6, 1, 32, 43, 49].
+New results on long gaps between primes have also found further applications to other situations [1, 38, 35]. It is hopeful that the ideas behind Theorems 1-4 can find further applications in the future.
+8. Acknowledgements
+The author is funded by a Clay Research Fellowship. This article was written whilst the author was a member of the Institute for Advanced Study, Princeton and supported by the National Science Foundation under Grant No. DMS - 1638352.
+References
+[1]  R. C. Baker and T. Freiberg.  Limit points and long gaps between primes.  Q. J. Math., 67(2):233–260, 2016.
+[2]  R. C. Baker and A. J. Irving.  Bounded intervals containing many primes.  Math. Z., 286(3-4):821–841, 2017.
+[3]  R. C. Baker and P. Pollack.  Bounded gaps between primes with a given primitive root, II.  Forum Math., 28(4):675–687, 2016.
+[4]  R. C. Baker and L. Zhao.  Gaps between primes in Beatty sequences.  Acta Arith., 172(3):207–242, 2016.
+[5]  R. C. Baker and L. Zhao.  Gaps of smallest possible order between primes in an arithmetic progression.  Int. Math. Res. Not. IMRN, (23):7341–7368, 2016.
+[6]  W. D. Banks, T. Freiberg, and J. Maynard.  On limit points of the sequence of normalized prime gaps.  Proc. Lond. Math. Soc. (3), 113(4):515–539, 2016.
+[7]  W. D. Banks, T. Freiberg, and C. Turnage-Butterbaugh.  Consecutive primes in tuples.  Acta Arith., 167(3):261–266, 2015.
+[8]  E. Bombieri.  On the large sieve.  Mathematika, 12:201–225, 1965.
+[9]  E. Bombieri and H. Davenport.  Small differences between prime numbers.  Proc. Roy. Soc. Ser. A, 293:1–18, 1966.
+[10]  E. Bombieri, J. B. Friedlander, and H. Iwaniec.  Primes in arithmetic progressions to large moduli.  Acta Math., 156(3-4):203–251, 1986.
+[11]  E. Bombieri, J. B. Friedlander, and H. Iwaniec.  Primes in arithmetic progressions to large moduli. II.  Math. Ann., 277(3):361–393, 1987.
+[12]  E. Bombieri, J. B. Friedlander, and H. Iwaniec.  Primes in arithmetic progressions to large moduli. III.  J. Amer. Math. Soc., 2(2):215–224, 1989.
+[13]  A. Castillo, C. Hall, R. Lemke Oliver, P. Pollack, and L. Thompson.  Bounded gaps between primes in number fields and function fields.  Proc. Amer. Math. Soc., 143(7):2841–2856, 2015.
+[14]  L. Chua, S. Park, and G. D. Smith.  Bounded gaps between primes in special sequences.  Proc. Amer. Math. Soc., 143(11):4597–4611, 2015.
+[15]  H. Cramér.  On the order of magnitude of the difference between consecutive prime numbers.  Acta Arithmetica, 2(1):23–46, 1936.
+[16]  P. D. T. A. Elliott and H. Halberstam.  A conjecture in prime number theory.  In Symposia Mathematica, Vol. IV (INDAM, Rome, 1968/69), pages 59–72. Academic Press, London, 1970.
+[17]  P. Erdös.  The difference of consecutive primes.  Duke Math. J., 6:438–441, 1940.
+[18]  K. Ford, B. Green, S. Konyagin, J. Maynard, and T. Tao.  Long gaps between primes.  J. Amer. Math. Soc., 31(1):65–105, 2018.
+[19]  K. Ford, S. Green, B.and Konyagin, and T. Tao.  Large gaps between consecutive prime numbers.  Ann. of Math. (2), 183(3):935–974, 2016.
+[20]  E. Fouvry and H. Iwaniec.  On a theorem of Bombieri-Vinogradov type.  Mathematika, 27(2):135–152 (1981), 1980.
+[21]  T. Freiberg.  Short intervals with a given number of primes.  J. Number Theory, 163:159–171, 2016.
+[22]  D. A. Goldston, J. Pintz, and C. Y. Yıldırım.  Primes in tuples. I.  Ann. of Math. (2), 170(2):819–862, 2009.
+[23]  A. Granville.  Primes in intervals of bounded length.  Bull. Amer. Math. Soc. (N.S.), 52(2):171–222, 2015.
+[24]  B. Green and T. Tao.  Linear equations in primes.  Ann. of Math. (2), 171(3):1753–1850, 2010.
+[25]  B. Green and T. Tao.  The Möbius function is strongly orthogonal to nilsequences.  Ann. of Math. (2), 175(2):541–566, 2012.
+[26]  B. Green, T. Tao, and T. Ziegler.  An inverse theorem for the Gowers $U^{s+1}[N]$-norm.  Ann. of Math. (2), 176(2):1231–1372, 2012.
+[27]  G. Harman.  Prime-detecting sieves, volume 33 of London Mathematical Society Monographs Series.  Princeton University Press, Princeton, NJ, 2007.
+[28]  W. Huang and X. Wu.  On the set of the difference of primes.  Proc. Amer. Math. Soc., 145(9):3787–3793, 2017.
+[29]  M. N. Huxley.  Small differences between consecutive primes.  Mathematika, 20:229–232, 1973.
+[30]  M. N. Huxley.  Small differences between consecutive primes. II.  Mathematika, 24(2):142–152, 1977.
+[31]  M. N. Huxley.  An application of the Fouvry-Iwaniec theorem.  Acta Arith., 43(4):441–443, 1984.
+[32]  D. A. Kaptan.  A note on small gaps between primes in arithmetic progressions.  Acta Arith., 172(4):351–375, 2016.
+[33]  E. Kowalski.  Gaps between prime numbers and primes in arithmetic progressions [after Y. Zhang and J. Maynard].  Astérisque, (367-368):Exp. No. 1084, ix, 327–366, 2015.
+[34]  H. Li and H. Pan.  Bounded gaps between primes of a special form.  Int. Math. Res. Not. IMRN, (23):12345–12365, 2015.
+[35]  J. Li, K. Pratt, and G. Shakan.  A lower bound for the least prime in an arithmetic progression.  Q. J. Math., 68(3):729–758, 2017.
+[36]  H. Maier.  Small differences between prime numbers.  Michigan Math. J., 35(3):323–344, 1988.
+[37]  H. Maier and C. Pomerance.  Unusually large gaps between consecutive primes.  Trans. Amer. Math. Soc., 322(1):201–237, 1990.
+[38]  H. Maier and M. T. Rassias.  Large gaps between consecutive prime numbers containing perfect $k$-th powers of prime numbers.  J. Funct. Anal., 272(6):2659–2696, 2017.
+[39]  K. Matomäki and X. Shao.  Vinogradov’s three primes theorem with almost twin primes.  Compos. Math., 153(6):1220–1256, 2017.
+[40]  J. Maynard.  Small gaps between primes.  Ann. of Math. (2), 181(1):383–413, 2015.
+[41]  J. Maynard.  Dense clusters of primes in subsets.  Compos. Math., 152(7):1517–1554, 2016.
+[42]  J. Maynard.  Large gaps between primes.  Ann. of Math. (2), 183(3):915–933, 2016.
+[43]  H. Parshall.  Small gaps between configurations of prime polynomials.  J. Number Theory, 162:35–53, 2016.
+[44]  G. Z. Pil′tjaĭ.  The magnitude of the difference between consecutive primes.  In Studies in number theory, No. 4 (Russian), pages 73–79. Izdat. Saratov. Univ., Saratov, 1972.
+[45]  J. Pintz.  Some new results on gaps between consecutive primes.  In Number theory, analysis, and combinatorics, De Gruyter Proc. Math., pages 261–278. De Gruyter, Berlin, 2014.
+[46]  J. Pintz.  On the ratio of consecutive gaps between primes.  In Analytic number theory, pages 285–304. Springer, Cham, 2015.
+[47]  J. Pintz.  Patterns of primes in arithmetic progressions.  In Number theory—Diophantine problems, uniform distribution and applications, pages 369–379. Springer, Cham, 2017.
+[48]  P. Pollack.  Bounded gaps between primes with a given primitive root.  Algebra Number Theory, 8(7):1769–1786, 2014.
+[49]  P. Pollack and L. Thompson.  Arithmetic functions at consecutive shifted primes.  Int. J. Number Theory, 11(5):1477–1498, 2015.
+[50]  D. H. J. Polymath.  Variants of the Selberg sieve, and bounded intervals containing many primes.  Res. Math. Sci., 1:Art. 12, 83, 2014.
+[51]  D. H. J. Polymath, W. Castryck, E. Fouvry, G Harcos, E Kowalski, P Michel, P Nelson, E. Paldi, J. Pintz, A. V. Sutherland, T. Tao, and X.-F. Xie.  New equidistribution estimates of Zhang type.  Algebra Number Theory, 8(9):2067–2199, 2014.
+[52]  R. A. Rankin.  The Difference between Consecutive Prime Numbers.  J. London Math. Soc., 13(4):242–247, 1938.
+[53]  R. A. Rankin.  The difference between consecutive prime numbers. IV.  Proc. Amer. Math. Soc., 1:143–150, 1950.
+[54]  R. A. Rankin.  The difference between consecutive prime numbers. V.  Proc. Edinburgh Math. Soc. (2), 13:331–332, 1962/1963.
+[55]  G. Ricci.  Sull’andamento della differenza di numeri primi consecutivi.  Riv. Mat. Univ. Parma, 5:3–54, 1954.
+[56]  A. Schönhage.  Eine Bemerkung zur Konstruktion grosser Primzahllücken.  Arch. Math. (Basel), 14:29–30, 1963.
+[57]  K. Soundararajan.  Small gaps between prime numbers: the work of Goldston-Pintz-Yıldırım.  Bull. Amer. Math. Soc. (N.S.), 44(1):1–18, 2007.
+[58]  J. Thorner.  Bounded gaps between primes in Chebotarev sets.  Res. Math. Sci., 1:1:4, 2014.
+[59]  L. Troupe.  Bounded gaps between prime polynomials with a given primitive root.  Finite Fields Appl., 37:295–310, 2016.
+[60]  S. Uchiyama.  On the difference between consecutive prime numbers.  Acta Arith., 27:153–157, 1975.  Collection of articles in memory of Juriĭ Vladimirovič Linnik.
+[61]  A. Vatwani.  Bounded gaps between Gaussian primes.  J. Number Theory, 171:449–473, 2017.
+[62]  A. I. Vinogradov.  The density hypothesis for Dirichet $L$-series.  Izv. Akad. Nauk SSSR Ser. Mat., 29:903–934, 1965.
+[63]  E. Westzynthius.  Über die Verteilung der Zahlen, die zu den $n$ ersten Primzahlen teilerfremd sind.  Commentat. Phys.-Math., 5(25):1–37, 1931.
+[64]  Y. Zhang.  Bounded gaps between primes.  Ann. of Math. (2), 179(3):1121–1174, 2014.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

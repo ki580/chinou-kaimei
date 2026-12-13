@@ -1,0 +1,413 @@
+Prescribing the binary digits of primes              Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Minor Arcs Contribution
+2 Major Arcs Analysis (I)
+3 Major Arcs Analysis (II)
+4 Further Estimates (I)
+5 Further Estimates (II)
+6 Conclusion of the Argument
+References      License: arXiv.org perpetual non-exclusive license   arXiv:1105.3895v2 [math.NT] 09 Jan 2012
+Prescribing the binary digits of primesThanks: This research was partially supported by NSF grants DMS-0808042 and DMS-0835373   Jean Bourgain  Address: School of Mathematics Institute for Advanced Study Princeton, NJ 08540  Abstract.
+We present a new result on counting primes $p<N=2^{n}$ for which $r$ (arbitrarily placed) digits in the binary expansion of $p$ are specified. Compared with earlier work of Harman and Katai, the restriction on $r$ is relaxed to $r<c\Big(\frac{n}{\log n}\Big)^{4/7}$. This condition results from the estimates of Gallagher and Iwaniec on zero-free regions of $L$-functions with ‘powerful’ conductor.
+(0). Summary
+This work is motivated by the paper [H-K] on the problem described in the title. We prove the following   Theorem.
+Let $N=2^{n}$, $n$ large enough, and $A\subset\{1,\ldots,n-1\}$ such that
+$$  $r=|A|<c\left(\frac{n}{\log n}\right)^{4/7}.$
+Then, considering binary expansions $x=\sum\nolimits_{j<n}x_{j}2^{j}$ $(x_{0}=1$ and $x_{j}=0,1$ for $1\leq j<n)$ and assignments $\alpha_{j}$ for $j\in A$, we have
+$$  $|\{p<N;\text{ for }j\in A,\text{ the $j$-digit of $p$ equals $x_{j}$}\}|\sim 2^{-r}\frac{N}{\log N}.$
+A few comments. Statement (0.2) can also be formulated as an asymptotic formula. Next, our result has an analogue for $q$-ary expansions (with essentially the same proof) and we restricted ourselves to $q=2$ only for simplicity.
+The paper [H-K] establishes a similar result under the assumption
+$$  $|A|<c\frac{\sqrt{n}}{\log n}.$
+A key ingredient in [H-K] and also here is the use of zero-free regions for $L$-functions $L(s,\chi)$. In particular, the restriction (0.1) follows from results of Gallagher and Iwaniec ([G], [I]) that provide the zero-free region $1-\sigma<c\frac{1}{(\log qT.\log\log qT)^{3/4}}$, $|\gamma|<T$ where $\rho=\sigma+i\gamma$, for special moduli $q$ that are powers of a fixed integer (here $q=2^{j}$). This region is larger than what’s available in the general case. Note that we dismiss here a possible Siegel zero, which is not a concern for $q$ specified as above. Although the Gallagher-Iwaniec theorem is one of the elements in the [H-K] argument, its full potential was unfortunately not exploited. As in [H-K], we use the circle method but with a smaller minor arcs region, leading to more saving for that contribution. As one expects, the major arcs analysis is more involved.
+Note that there are two multiplicative character sums entering the discussion (after conversion of the exponential sums in the circle method)
+$$  $\sum_{n<N}\Lambda(n)\chi(n)$
+and
+$$  $\sum_{n<N}f(n)\chi(n)$
+where $f=1_{[x_{j}=\alpha_{j}\text{ for }j\in A]}$ or a suitably modified version.
+The main additional idea in this paper may be roughly explained as follows. In general, again dismissing Siegel zeros, $L(s,\chi)$ has a zero-free region $1-\sigma<\frac{c}{\log qT},\hfill\penalty|\gamma|~<~T$. But, as implied by the usual density estimates, for ‘most’ characters, this zero-free region is much larger leading to better bounds on (0.4). For the remaining ‘bad’ characters, which are few (including possible Siegel zeros), we seek non-trivial estimates on the sum (0.5). This is clearly reasonable, in view of the additive structure of $f$. Perhaps not surprisingly, it turns out that the only situation that escapes this analysis (that in fact can be carried out as long $r<n^{\frac{2}{3}-\varepsilon})$ are precisely moduli of the form $2^{j}$. Thus at the end, it is the size of the [G], [I] zero-free region that dictates the restriction on $|A|$.
+1. Minor Arcs Contribution
+Let $N=2^{n}$. Write
+$$  $\sum_{k\leq N}\Lambda(k)f(k)=\int^{1}_{0}S(\alpha)\overline{S}_{f}(\alpha)d\alpha$
+denoting
+$$  $S(\alpha)=\sum\Lambda(k)e(k\alpha)$
+and
+$$  $S_{f}(\alpha)=\sum f(k)e(k\alpha).$
+We assume $f(k)=0$ for $k$ even, since obviously $k\equiv 1$ (mod 2) is a necessary condition.
+We fix a parameter $B=B(n)$ which will be specified in §6. At this point, let us just say that $\log B\sim n^{4/7}$, up to logarithmic factors.
+The major arcs are defined by
+$$  $\mathcal{M}(q,a)=\left[\left|\alpha-\frac{a}{q}\right|<\frac{B}{qN}\right]\ \text{ where }\ q<B.$
+Given $\alpha$, there is $q<\frac{N}{B}$ such that
+$\left|\alpha-\frac{a}{q}\right|<\frac{B}{qN}<\frac{1}{q^{2}}.$
+From Vinogradov’s estimate (Theorem 13.6 in [I-K])
+$|S(\alpha)|<\left(q^{\frac{1}{2}}N^{\frac{1}{2}}+q^{-\frac{1}{2}}N+N^{\frac{4}{5}}\right)(\log N)^{3}\\
+$
+$$  $\qquad\,\ll\left(\frac{N}{\sqrt{B}}+\frac{N}{\sqrt{q}}+N^{4/5}\right)(\log N)^{3}.$
+Hence if $q\geq B$,
+$$  $|S(\alpha)|\ll\frac{N}{\sqrt{B}}(\log N)^{3}.$
+Thus the minor arcs contribution in (1.1) is at most
+$$  $\ll\frac{N}{\sqrt{B}}(\log N)^{3}\|S_{f}\|_{1}.$
+Write $k=\sum_{0\leq j<n}k_{j}2^{j}$ with $k_{j}=0,1$. Given $A\subset\{1,\ldots,n-1\}$ and $\alpha_{j}=0$ or $1$ for $j\in A$, we define
+$$  $f(x)=\prod_{j\in A}h_{\alpha_{j}}\left(\frac{x}{2^{j+1}}\right)$
+where $0\leq h_{0}\leq 1$ is a smooth 1-periodic function satisfying
+$\begin{cases}h_{0}(t)=1&\text{ if }\frac{1}{n}\leq t\leq\frac{1}{2}-\frac{1}{n}\\
+h_{0}(t)=0&\text{ if }\frac{1}{2}\leq t\leq 1\end{cases}$
+($h_{1}$ is defined similarly). Thus
+$$  $\|\hat{h}_{\alpha}\|_{1}<C\log n$
+and, by approximation, we can assume that say
+$$  $\text{supp\,}\hat{h}_{\alpha}\subset[-n^{3},n^{3}]$
+the additional error term (for suitably chosen $h_{\alpha}$) being at most $e^{-n}<\frac{1}{N}$ and hence may be ignored.
+Note that in the formulation of the main theorem, we did not specify the error term as we do not intend to put emphasis on this aspect. Thus the function $f$ introduced in (1.8) suffices for our purpose, while establishing an asymptotic formula with specified error term would require an approximation of the functions $1_{[0,\frac{1}{2}[}$ and $1_{[\frac{1}{2},1[}$ which is better than given by $h_{0}$ and $h_{1}$.
+In particular $f$ satisfies
+$$  $\|S_{f}\|_{1}<(C\log n)^{|A|}.$
+Substitution in (1.7) gives then the bound
+$$  $\frac{N}{\sqrt{B}}(C\log n)^{|A|}n^{3}.$
+2. Major Arcs Analysis (I)
+Next, we analyze the major arcs contributions $(q<B)$
+$$  $\sum_{(a,q)=1}\ \int\limits_{|\alpha-\frac{a}{q}|<\frac{B}{qN}}S(\alpha)\overline{S}_{f}(\alpha)d\alpha.$
+Write $\alpha=\frac{a}{q}+\beta$. Defining
+$\tau(\chi)=\sum^{q}_{m=1}\chi(m)e_{q}(m)$
+we have (see [D], p. 147)
+$$  $S(\alpha)=\frac{1}{\phi(q)}\sum_{\chi}\tau(\overline{\chi})\chi(a)\left[\sum_{k\leq N}\chi(k)\Lambda(k)e(k\beta)\right]+O\big((\log N)^{2}\big)$
+where by partial summation
+$\left|\sum_{k\leq N}\chi(k)\Lambda(k)e(k\beta)\right|\leq(1+N|\beta|)\max_{u<N}|\psi(u,\chi)|$
+$$  $\qquad\qquad<\frac{B}{q}\,\max_{u<N}|\psi(u,\chi)|.$
+We subdivide the multiplicative characters $\chi$ in classes $\mathcal{G}$ and $\mathcal{B}$ (to be specified), depending on the zero set of $L(s,\chi)$.
+Thus
+$S(\alpha)=\frac{\mu(q)}{\phi(q)}\left[\sum_{k\leq N}\Lambda(k)e(k\beta)\right]+(2.4)+(2.5)$
+where the first term comes from the contribution of the principal character $\chi_{0}$ and
+$(2.4)=\frac{1}{\phi(q)}\sum_{\begin{subarray}{c}\chi(\text{mod\,}q)\\
+\chi\in\mathcal{G}\end{subarray}}\tau(\overline{\chi})\chi(a)\left[\sum_{k\leq N}\chi(k)\Lambda(k)e(k\beta)\right]$
+and
+$(2.5)=\frac{1}{\phi(q)}\sum_{\begin{subarray}{c}\chi(\text{mod\,}q)\\
+\chi\in\mathcal{B}\end{subarray}}\cdots\qquad\qquad\qquad\qquad\qquad\qquad$
+Hence
+$$  $|(2.4)|\lesssim\frac{B}{\sqrt{q}}\left[\max_{\begin{subarray}{c}u<N\\
+\chi(\text{mod\,}q),\chi\in\mathcal{G}\end{subarray}}|\psi(u,\chi)|\right]$
+by (2.3). The contribution of (2.6) in (2.1) is at most
+$(2.6).\quad\int\limits_{\bigcup_{(a,q)=1}\mathcal{M}(q,a)}|S_{f}(\alpha)|d\alpha.$
+Summing over $q<B$ and using the bound (1.10) gives the estimate
+$$  $B(C\log n)^{|A|}\Bigg\{\max_{\begin{subarray}{c}u<N\\
+\chi\in\mathcal{G}\end{subarray}}|\psi(u,\chi)|\Bigg\}$
+where in (2.7) the conductor of $\chi$ is at most $B$.
+3. Major Arcs Analysis (II)
+Next we treat $\chi=\chi_{0}$ and $\chi\in\mathcal{B}$.
+Assume $\chi$ is induced by $\chi_{1}$ which is primitive $(\text{mod\,}q_{1})$, $q_{1}|q$. Then from [D], p. 67
+$$  $\tau(\overline{\chi})=\mu\left(\frac{q}{q_{1}}\right)\overline{\chi}_{1}\left(\frac{q}{q_{1}}\right)\tau\left(\overline{\chi}_{1}\right)$
+which vanishes, unless $q_{2}=\frac{q}{q_{1}}$ is square free with $(q_{1},q_{2})=1$.
+The contribution of $\chi$ in (2.1) equals
+$$  $\frac{\tau(\overline{\chi})}{\phi(q)}\int\limits_{|\beta|<\frac{B}{qN}}\left[\sum_{k\leq N}\chi(k)\Lambda(k)e(k\beta)\right]\left[\sum_{k<N}f(k)\left(\sum^{q}_{a=1}\chi(a)e_{q}(-ak)\right)e(-k\beta)\right]d\beta.$
+We have
+$\displaystyle\sum^{q}_{a=1}e_{q}(ak)\chi(a)$ $\displaystyle=\sum_{(a,q)=1}e_{q}(ak)\chi_{1}(a)$
+$\displaystyle=\Bigg[\sum_{(a_{1},q_{1})=1}e_{q_{1}}(a_{1}k)\chi_{1}(a_{1})\Bigg]\Bigg[\sum_{(a_{2},q_{2})=1}e_{q_{2}}(a_{2}k)\Bigg]$
+$$  $=\chi_{1}(k)\tau(\chi_{1})c_{q_{2}}(k)\qquad\qquad$
+(cf. [D], p. 65) and
+$$  $c_{q_{2}}(k)=\frac{\mu\left(\frac{q_{2}}{(q_{2},k)}\right)\phi(q_{2})}{\phi\left(\frac{q_{2}}{(q_{2},k)}\right)}.$
+(cf. [D], p. 149).
+From (3.1), (3.3), (3.4)
+$\frac{\tau(\overline{\chi})}{\phi(q)}\left[\sum^{q}_{a=1}\chi(a)e_{q}(-ak)\right]=\frac{|\tau({\chi_{1}})|^{2}}{\phi(q_{1})}\ \frac{\bar{\chi}_{1}(q_{2})}{\phi\left(\frac{q_{2}}{(q_{2},k)}\right)}\,\mu\big((q_{2},k)\big)\mathcal{\chi}_{1}(k)\qquad\qquad\qquad$
+$$  $\qquad\qquad=\frac{q_{1}}{\phi(q_{1})}\ \frac{\overline{\chi}_{1}(q_{2})}{\phi(\frac{q_{2}}{(q_{2},k)})}\,\mu\big((q_{2},k)\big)\chi_{1}(k)$
+(cf. [D], p. 66).
+Returning to (3.2), rather than integrating in $\beta$ over the interval $|\beta|<\frac{B}{qN}$, we introduce a weight function
+$w\Big(\frac{qN}{B}\beta\Big)$
+where $0\leq w\leq 1$ is a smooth bumpfunction on $\mathbb{R}$ such that $w=1$ on $[-1,1]$, supp $w\subset[-2,2]$ and
+$|\hat{w}(y)|<Ce^{-|y|^{1/2}}.$
+(Note that this operation creates in (2.1) an error term that is captured by the minor arcs contribution (1.7)).
+Hence, substituting (3.5), (3.2) becomes
+$$  $\frac{q_{1}}{\phi(q_{1})}\overline{\mathcal{X}}_{1}(q_{2})\frac{B}{qN}\sum_{k_{1},k_{2}<N}\hat{w}\Big(\frac{B}{qN}(k_{1}-k_{2})\Big)\mathcal{X}(k_{1})\Lambda(k_{1})f(k_{2})\frac{u\big((q_{2},k_{2})\big)}{\phi\big(\frac{q_{2}}{(q_{2},k_{2})}\big)}\mathcal{X}_{1}(k_{2})$
+and we observe that by our assumption on $\hat{w}$ the $k_{1},k_{2}$ summation in (3.6) is restricted to $|k_{1}-k_{2}|<\frac{qN}{B}n^{3}$, up to a negligible error.
+We first examine the contribution of the principal characters.
+For $\mathcal{X}=\mathcal{X}_{0},q_{1}=1$ and (3.6) becomes
+$$  $\frac{B}{qN}\sum_{k_{1},k_{2}<N}\hat{w}\Big(\frac{B}{qN}(k_{1}-k_{2})\Big)\Lambda(k_{1})f(k_{2})\frac{\mu\big((q,k_{2})\big)}{\phi\big(\frac{q}{(q,k_{2})}\big)}.$
+Recall the distributional property of the primes ([I-K], Corollary 8.30)
+$$  $\sum_{k\leq x}\Lambda(k)=x+O\big(x\exp\big(-c(\log x)^{3/5}(\log\log x)^{-\frac{1}{5}}\big)\big)$
+and also our assumption $\log B\ll n^{4/7}$. Performing the $k_{1}$-summation in (3.7), partial summation together with (3.8) give
+$$   $\displaystyle\frac{B}{qN}\sum_{k_{1},k_{2}}\hat{w}\Big(\frac{B}{qN}(k_{1}-k_{2})\Big)f(k_{2})\frac{\mu\big((q,k_{2})\big)}{\phi\big(\frac{q}{(q,k_{2})}\big)}+O\big(N\exp\big(-c(\log N)^{3/5}(\log\log N)^{-\frac{1}{5}}\big)\big)$
+$\displaystyle=\sum_{k}f(k)\frac{\mu\big((q,k)\big)}{\phi\big(\frac{q}{(q,k)}\big)}+O\big(N\exp\big(-c(\log N)^{3/5}(\log\log N)^{-\frac{1}{5}}\big)\big)$
+Let $\kappa(q)$ be a function satisfying the following
+Assumption A. Let $q_{0}<B$ be odd and square free. Then
+$$  $\sum_{q_{0}|k,k<N}f(k)=\mathbb{E}[f]\frac{N}{q_{0}}+O\Big(\kappa(q_{0})\frac{N}{q_{0}}2^{-r}\Big)$
+where $\mathbb{E}[f]$ denotes the normalized average.
+Remark. Since the function $\kappa(q)$ at this stage remains unspecified and its properties will be established later (in §4), we thought this presentation more desirable than making a more technical statement here (cf. (4.26)).
+Assuming $q$ square-free (sf) and odd, the first term of (3.9) equals
+$\displaystyle\sum_{q^{\prime}|q}\,\frac{\mu(q^{\prime})}{\phi\big(\frac{q}{q^{\prime}})}\left[\sum_{(q,k)=q^{\prime}}f(k)\right]=$
+$\displaystyle\sum_{q^{\prime}|q}\,\frac{\phi(q^{\prime})}{\phi(q)}\mu(q^{\prime})\sum_{q^{\prime\prime}|\frac{q}{q^{\prime}}}\mu(q^{\prime\prime})\left[\sum_{\begin{subarray}{c}q^{\prime}q^{\prime\prime}|k\\
+k<N\end{subarray}}f(k)\right]$
+and substituting (3.10) we obtain
+$$  $N\,\mathbb{E}[f]\,\sum_{q^{\prime}|q}\,\frac{\mu(q^{\prime})}{\phi(q/q^{\prime})}\,\sum_{q^{\prime\prime}|\frac{q}{q^{\prime}}}\,\frac{\mu(q^{\prime\prime})}{q^{\prime}q^{\prime\prime}}$
+$$  $+O\left(N\,2^{-r}\sum_{q^{\prime}|q}\,\frac{\phi(q^{\prime})}{\phi(q)}\,\sum_{q^{\prime\prime}|\frac{q}{q^{\prime}}}\,\frac{\kappa(q^{\prime}q^{\prime\prime})}{q^{\prime}q^{\prime\prime}}\right).$
+Next
+$\displaystyle(3.11)$ $\displaystyle=N\,\mathbb{E}[f]\,\sum_{q^{\prime}|q}\,\frac{\mu(q^{\prime})}{\phi(q/q^{\prime})}\,\frac{1}{q^{\prime}}\prod_{p|\frac{q}{q^{\prime}}}\,\left(1-\frac{1}{p}\right)$
+$\displaystyle=N\,\mathbb{E}[f]\,\sum_{q^{\prime}|q}\,\frac{\mu(q^{\prime})}{\phi(q/q^{\prime})}\,\frac{1}{q}\,\phi(q/q^{\prime})$
+$$  $=\begin{cases}N\,\mathbb{E}[f]&\text{ if }\ q=1\\
+0&\text{ otherwise.}\end{cases}\qquad$
+Summing (3.12) over $q<B$ sf and odd, we have the estimate (setting $q_{1}=q^{\prime}q^{\prime\prime}$)
+$2^{-r}N\sum_{\begin{subarray}{c}q_{1}<B\\
+q_{1}\,sf\end{subarray}}\,\frac{\kappa(q_{1})}{q_{1}}\left[\sum_{\begin{subarray}{c}q^{\prime\prime}|q_{1},(q_{1},q_{2})=1\\
+q_{2}<B\,sf\end{subarray}}\,\frac{1}{\phi(q^{\prime\prime})\phi(q_{2})}\right]$
+$$  $<2^{-r}N(\log B)^{2}\left[\sum_{\begin{subarray}{c}q<B\\
+q\,sf,\text{ odd}\end{subarray}}\ \frac{\kappa(q)}{q}\right].$
+For $q$ $sf$ and even, set $q=2q_{1}$ and note that the first term of (3.9) equals
+$\sum_{q^{\prime}|q_{1}}\ \frac{\mu(q^{\prime})}{\phi\big(q_{1}/q^{\prime})}\ \left[\sum_{(q_{1},k)=q^{\prime}}f(k)\right]$
+and we proceed similarly as above with the same conclusion and $q$ replaced by $q_{1}$. From the preceding, the contribution of the principal characters equals
+$$  $2\mathbb{E}[f]N+CN2^{-r}(\log N)^{2}\left[\sum_{\begin{subarray}{c}q<B\\
+q\,sf\end{subarray}}\ \frac{\kappa(q)}{q}\right]+BN\exp\big(-c(\log N)^{3/5}(\log\log N)^{-\frac{1}{5}}\big).$
+Consider next $\chi_{1}\in\mathcal{B},\chi_{1}$ primitive.
+Returning to (3.6), estimate by
+$\frac{q_{1}}{\phi(q_{1})}\ \frac{B}{qN}\sum_{k_{1}<N}\Big|\sum_{k}\hat{w}\Big(\frac{B}{qN}(k_{1}-k)\Big)f(k)\frac{\mu\big((q_{2},k)\big)}{\phi\big(\frac{q_{2}}{(q_{2},k)}\big)}\mathcal{X}_{2}(k)\Big|\qquad\qquad$
+$$  $\leq\frac{q_{1}}{\phi(q_{1})}\ \frac{B}{q}\sum_{q_{2}^{\prime}|q_{2}}\frac{\phi(q_{2}^{\prime})}{\phi(q_{2})}\max_{k_{1}}\Big|\sum_{k,(k,q_{2})=q_{2}^{\prime}}\hat{w}\Big(\frac{B}{q_{N}}(k_{1}-k)\Big)f(k)\mathcal{X}_{1}(k)\Big|$
+We introduce another function $\alpha(q_{1},q_{0})$ satisfying
+Assumption B.
+Given $q_{0},q_{1}<B,(q_{0},q_{1})=1$ with $q_{0}$ $sf$ and odd, $\chi_{1}(\text{mod\,}q_{1})$ primitive,
+$$  $\left|\sum_{k\in J,q_{0}|k}\ f(k)\chi_{1}(k)\right|<2^{-r}\alpha(q_{1},q_{0})\,\frac{|J|}{q_{0}}$
+holds, whenever $J\subset[1,N]$ is an interval of size $\sim\frac{N}{B}$.
+The function $\alpha(q_{1},q_{0})$ which enters in (3.17) will be studied in §4, §5 and in particular can be chosen to satisfy (5.11). Partial summation using the decay estimate on $\hat{w}$ and (3.17) implies the following bound on (3.16)
+$$  $2^{-r}N(\log N)^{3}\ \frac{q_{1}}{\phi(q_{1})}\ \sum_{q_{2}^{\prime}|q_{2}}\ \frac{\phi(q_{2}^{\prime})}{\phi(q_{2})}\ \sum_{q_{2}^{\prime\prime}|\frac{q_{2}}{q_{2}^{\prime}}}\ \frac{\alpha(q_{1},q_{2}^{\prime}q_{2}^{\prime\prime})}{q_{2}^{\prime}q_{2}^{\prime\prime}}.$
+Summation of (3.18) over $sf$ $q_{2}<B,(q_{1},q_{2})=1$ gives the following bound for the $\mathcal{X}_{1}$-contribution
+$2^{-r}N(\log N)^{3}\frac{q_{1}}{\phi(q_{1})}\ \sum_{\begin{subarray}{c}q_{3}<B\\
+sf,\text{ odd}\end{subarray}}\ \frac{\alpha(q_{1},q_{3})}{q_{3}}\ \sum_{\begin{subarray}{c}q_{2}^{\prime\prime}|q_{3}\\
+q_{2}^{\prime\prime\prime}<B,(q_{2}^{\prime\prime\prime},q_{2}^{\prime\prime})=1\end{subarray}}\ \frac{1}{\phi(q_{2}^{\prime\prime})\phi(q_{2}^{\prime\prime\prime})}\\
+$
+$$  $<2^{-r}N(\log N)^{5}\ \frac{q_{1}}{\phi(q_{1})}\,\left\{\sum_{\begin{subarray}{c}q_{3}<B\\
+sf\text{ odd}\end{subarray}}\ \frac{\alpha(q_{1},q_{3})}{q_{3}}\right\}.$
+The necessary information on the functions $\kappa(q)$ and $\alpha(q_{1},q_{0})$ needed to bound (3.15) and (3.19) will be established in the next sections §4, §5.
+4. Further Estimates (I)
+Consider condition (3.10) and the expression (3.14).
+Let
+$A=\{j_{1}<j_{2}<\cdots<j_{r}\}\subset\{1,\ldots,n\}.$
+Let $1<J_{1}<J_{2}<n$ (to be specified) and write
+$x=\sum_{j<J_{1}}x_{j}2^{j}+\sum_{J_{1}\leq j<J_{2}}x_{j}2^{j}+\sum_{J_{2}\leq j<n}x_{j}2^{j}=u+v+w.$
+We evaluate (assuming $q_{0}$ odd)
+$\sum_{q_{0}|x}f(x)=\sum_{u,w}\left[\sum_{q_{0}|u+v+w}f(u+v+w)\right]$
+by evaluating the inner sum in $v$ with $u,w$ fixed.
+Clearly
+$f(x)=\prod_{j\in A}h\left(\frac{x}{2^{j+1}}\right)=\qquad\qquad\qquad\qquad$
+$$  $\prod_{\begin{subarray}{c}j\in A\\
+j\leq J_{1}\end{subarray}}h\left(\frac{u}{2^{j+1}}\right).\prod_{\begin{subarray}{c}j\in A\\
+J_{1}<j\leq J_{2}\end{subarray}}\left[h\left(\frac{v}{2^{j+1}}\right)+O(\|h\|_{C^{1}}2^{J_{1}-j})\right].\prod_{\begin{subarray}{c}j\in A\\
+J_{2}<j\leq n\end{subarray}}\left[h\left(\frac{w}{2^{j+1}}\right)+O(\|h\|_{C^{1}}2^{J_{2}-j})\right].$
+Fix $\Delta J=J_{2}-J_{1}>10\log B$ and take $J_{1},J_{2}$ satisfying
+$$  $\text{dist }(\{J_{1},J_{2}\},A)>\frac{n}{10r}$
+and
+$$  $|A\cap[J_{1},J_{2}]|<\frac{10r\Delta J}{n}.$
+Since $\|h\|_{C^{1}}\lesssim n^{2}$, assuming
+$$  $r<10^{-6}\frac{n}{\log n}$
+we have
+$f_{-}\leq f\leq f_{+}$
+with
+$f_{\pm}(x)=\prod_{\begin{subarray}{c}j\in A\\
+j\leq J_{1}\end{subarray}}h\left(\frac{u}{2^{j+1}}\right).\prod_{\begin{subarray}{c}j\in A\\
+J_{1}<j\leq J_{2}\end{subarray}}h_{\pm}\left(\frac{v}{2^{j+1}}\right).\prod_{\begin{subarray}{c}j\in A\\
+j>J_{2}\end{subarray}}h_{\pm}\left(\frac{w}{2^{j+1}}\right)$
+and
+$h_{\pm}=h\pm 2^{-\frac{n}{11r}}.$
+Note that
+$\mathbb{E}[f_{+}]-\mathbb{E}[f_{-}]\lesssim r2^{-\frac{n}{11r}}2^{-r}<2^{-\frac{n}{12r}}2^{-r}.$
+Obviously
+$\sum_{q_{0}|x}f_{-}(x)\leq\sum_{q_{0}|x}f(x)\leq\sum_{q_{0}|x}f_{+}(x)$
+and hence
+$\left|\sum_{q_{0}|x}f(x)-\frac{N}{q_{0}}\mathbb{E}[f]\right|<\max_{\pm}\left|\sum_{q_{0}|x}f_{\pm}(x)-\frac{N}{q_{0}}\mathbb{E}[f_{\pm}]\right|+2^{-\frac{n}{12r}}\frac{N}{q_{0}}2^{-r}.$
+Assume that for fixed $u,w$
+$\left|\sum_{\begin{subarray}{c}v\equiv-u-w\\
+(\text{mod\,}q_{0})\end{subarray}}\,\prod_{\begin{subarray}{c}j\in A\\
+J_{1}<j\leq J_{2}\end{subarray}}h_{+}\left(\frac{v}{2^{j+1}}\right)-\frac{2^{\Delta J}}{q_{0}}\mathbb{E}\left[\prod_{\begin{subarray}{c}j\in A\\
+J_{1}<j\leq J_{2}\end{subarray}}h_{+}\left(\frac{.}{2^{j+1-J_{1}}}\right)\right]\right|<$
+$$  $\kappa(q_{0})\frac{2^{\Delta J}}{q_{0}}2^{-|A\cap[J_{1},J_{2}]|}.$
+It will follow that
+$\left|\sum_{q_{0}|x}f_{+}(x)-\frac{N}{q_{0}}\mathbb{E}[f_{+}]\right|<\kappa(q_{0})2^{-r}\frac{N}{q_{0}}$
+(and similarly for $f_{-}$).
+Denote
+$A^{\prime}=A\cap]J_{1},J_{2}]=J_{1}-1+\{j_{1}^{\prime}<\cdots<j_{r_{1}}^{\prime}\}\ \text{ where }\ r_{1}<\frac{10r\Delta J}{n}.$
+Expanding as a Fourier series, we get
+$$  $\prod_{j\in A^{\prime}}h_{+}\left(\frac{v}{2^{j+1}}\right)-\mathbb{E}[\cdots]=\sideset{}{{}^{*}}{\sum}_{\{b_{j}\}_{j\in A^{\prime}}}\,\left[\prod_{j\in A^{\prime}}\widehat{h}_{+}(b_{j})\right]e\left(\sum_{j\in A^{\prime}}\,\frac{b_{j}}{2^{j+1}}v\right)$
+where $\sum^{*}$ refers to those $\{b_{j}\}_{j\in A^{\prime}}$ with $\sum_{j\in A^{\prime}}$ $\frac{b_{j}}{2^{j+1-J_{1}}}\not=0(\text{mod\,}1)$.
+Recall that $|b_{j}|<n^{3}$ and
+$$  $\sum_{\{b_{j}\}}\ \prod_{j\in A^{\prime}}|\widehat{h}_{+}(b_{j})|<(C\log n)^{r_{1}}.$
+Clearly, the left side of (4.5) is at most
+$\frac{2^{\Delta J}}{q_{0}}\sideset{}{{}^{*}}{\sum}_{\{b_{j}\}}\ \prod_{j\in A^{\prime}}|\widehat{h}_{+}(b_{j})|\left\{1_{\big[\|q_{0}(\sum_{j\in A^{\prime}}\frac{b_{j}}{2^{j+1-J_{1}}})\|<\frac{n^{2}q_{0}}{2^{\Delta J}}\big]}+2^{-n}\right\}$
+and we may take in (4.5)
+$$  $\kappa(q_{0})=2^{r_{1}}\sideset{}{{}^{*}}{\sum}_{\{b_{j}\}}\ \prod_{j\in A^{\prime}}|\widehat{h}_{+}(b_{j})|.1_{\big[\|q_{0}\sum_{j\in A^{\prime}}\frac{b_{j}}{2^{j+1-J_{1}}}\|<\frac{n^{2}q_{0}}{2^{\Delta J}}\big]}.$
+Denote $\beta_{s}=b_{j_{s}^{\prime}}(1\leq s\leq r_{1})$. Fix $\{\beta_{s}\}$ such that
+$$  $\sum^{r_{1}}_{s=1}\,\frac{\beta_{s}}{2^{j_{s}^{\prime}}}\not=0(\text{mod\,}1)$
+and estimate for given $Q<B$
+$$  $\sum_{\begin{subarray}{c}q\sim Q\\
+q\text{ odd}\end{subarray}}1_{\big[\|q(\sum_{s}\frac{\beta_{s}}{2^{j_{s}^{\prime}}})\|<\frac{n^{2}Q}{2^{\Delta J}}\big]}.$
+Since $q$ is odd, $q\left(\sum_{s}\frac{\beta_{s}}{2^{j_{s}^{\prime}}}\right)=\frac{b}{2^{j_{r_{1}}^{\prime}}}\not=0(\text{mod\,}1)$ and, if $(4.10)\not=0$, necessarily $2^{-j_{r_{1}}^{\prime}}<n^{2}Q2^{-\Delta J}$, $2^{-\frac{n}{10r}}\overset{(4.2)}{<}2^{J_{2}-J_{1}-j_{r_{1}}^{\prime}}<n^{2}Q$, implying
+$$  $Q>2^{\frac{n}{11r}}.$
+Let $(4.10)=\frac{Q}{K}$, $K\leq Q$. From the pigeon hole principle, there is some $1\leq q_{1}\leq K$ and $0\leq a_{1}<q_{1}$ with
+$$  $\left\|\sum\ \frac{\beta_{s}}{2^{j_{s}^{\prime}}}-\frac{a_{1}}{q_{1}}\right\|<\frac{n^{2}Q}{2^{\Delta J}}.$
+Note that $q|\sum\frac{\beta_{s}}{2^{j_{s}^{\prime}}}|<4Q\frac{n^{3}}{2^{j_{1}^{\prime}}}$. If $2^{j_{1}^{\prime}}>8Bn^{3}$, it would follow that $\|q.\big(\sum\ \frac{\beta_{s}}{2^{j_{s}^{\prime}}}\big)\|=q\big|\sum\frac{\beta_{s}}{2^{j_{s}^{\prime}}}\big|<Qn^{2}2^{-\Delta J}$ and $2^{-j_{r_{1}}^{\prime}}<2n^{j}2^{-\Delta J}$, contradicting (4.2).
+Hence $2^{j_{1}^{\prime}}\leq 8n^{3}B$.
+Let $D\gg 1$ be another parameter with
+$$  $r_{1}D<\frac{1}{10}\Delta J.$
+Clearly there is some $1\leq s_{0}\leq r_{1}$ such that
+$$  $j_{s_{0}}^{\prime}<j_{1}^{\prime}+r_{1}D$
+and, if $s_{0}<r_{1}$,
+$$  $j_{s_{0}+1}^{\prime}-j_{s_{0}}^{\prime}>D.$
+Hence
+$$  $2^{j_{s_{0}}^{\prime}}<8n^{3}B2^{r_{1}D}.$
+By (4.12), (4.15)
+$$  $\left\|\sum_{s\leq s_{0}}\frac{\beta_{s}}{2^{j_{s}^{\prime}}}-\frac{a_{1}}{q_{1}}\right\|<\frac{n^{2}B}{2^{\Delta J}}+\frac{n^{3}}{2^{j_{s_{0}}^{\prime}+D}}<\frac{1}{2^{j_{s_{0}}^{\prime}+\frac{1}{2}D}}$
+assuming
+$$  $D>10\log n\text{ and }\Delta J>10\log B$
+(4.17) implies that either $q_{1}\geq 2^{\frac{1}{2}D}$, hence
+$$  $K>2^{\frac{1}{2}D}$
+or
+$$  $\sum_{s\leq s_{0}}\ \frac{\beta_{s}}{2^{j_{s}^{\prime}}}=\frac{a_{1}}{q_{1}}\qquad(\text{mod\,}1).$
+Assuming (4.20), we deduce from (4.10), (4.12) that
+$\left\|qq_{1}\left(\sum_{s>s_{0}}\ \frac{\beta_{s}}{2^{j_{s}^{\prime}}}\right)\right\|<\frac{n^{2}q_{1}Q}{2^{\Delta J}}$
+and
+$\left\|\sum_{s>s_{0}}\ \frac{\beta_{s}}{2^{j_{s}^{\prime}}}\right\|<\frac{n^{2}Q}{2^{\Delta J}}.$
+By (4.18) and the preceding, $\|qq_{1}\big(\sum_{s>s_{0}}\,\frac{\beta_{s}}{2^{j_{s}^{\prime}}}\big)\|=qq_{1}\|\sum_{s>s_{0}}\,\frac{\beta_{s}}{2^{j_{s}^{\prime}}}\|$ so that $\|\sum_{s>s_{0}}\,\frac{\beta_{s}}{2^{j_{s}^{\prime}}}\|<\frac{2n^{2}}{2^{\Delta J}}$. Again using that $j_{r_{1}}^{\prime}<\Delta J-\frac{n}{10r}$, it follows that $\sum_{s>s_{0}}\,\frac{\beta_{s}}{2^{j_{s}^{\prime}}}=0$ $(\text{mod\,}1)$ and
+$$  $\sum_{s}\,\frac{\beta_{s}}{2^{j_{s}^{\prime}}}=\frac{a_{1}}{q_{1}}\not=0(\text{mod\,}1)$
+recalling (4.9).
+But then from (4.10), since $q_{1}$ is a power of 2 and $q$ is odd
+$\frac{1}{q_{1}}\leq\left\|q\frac{a_{1}}{q_{1}}\right\|<\frac{n^{2}B}{2^{\Delta J}}$
+(a contradiction).
+Thus (4.19) holds and
+$$  $(4.10)<2^{-\frac{1}{2}D}Q.$
+Returning to (4.8), (4.7), (4.22) and the bound $r_{1}<\frac{10r\Delta J}{n}$ imply that
+$$  $\sum_{\begin{subarray}{c}q\sim Q\\
+q\text{ odd}\end{subarray}}\kappa(q)<(C\log n)^{\frac{10r\Delta J}{n}}\ 2^{-\frac{1}{2}D}Q.$
+Recalling (4.13), take $D=\frac{1}{200}\frac{n}{r}$. Taking $\Delta J\sim\log B$ and assuming
+$$  $\log B<c(\log\log n)^{-1}\,\frac{n^{2}}{r^{2}}$
+we obtain
+$$  $(4.23)<2^{-10^{-3}\frac{n}{r}}Q.$
+Returning to (3.14), it follows in particular from the preceding that
+$N2^{-r}(\log B)^{2}\sum_{\begin{subarray}{c}q<B\\
+q\,sf,\text{ odd}\end{subarray}}\ \frac{\kappa(q)}{q}<$
+$$  $N2^{-r}(\log B)^{2}(2^{-\frac{n}{12r}}.\log B+2^{-10^{-3}\frac{n}{r}}\log B)<N2^{-r}2^{-10^{-4}\frac{n}{r}}$
+assuming (4.4), (4.24).
+Going over our analysis, it is clear that in (4.5) the condition $v\equiv-u-w(\text{mod\,}q_{0})$ can be replaced by $v\equiv a(\text{mod\,}q_{0})$ for arbitrary $a$. Also, $J_{1}$ may be taken at least $\frac{n}{2}$, so that the element $v\equiv 0(\text{mod\,}2^{[\frac{n}{2}]})$.
+This variant of the above argument gives the following statement.
+Let $q_{0}<B$ be odd and $m<\frac{n}{2}$. Then
+$$  $\sum_{\begin{subarray}{c}x\equiv a_{0}(\text{mod\,}q_{0})\\
+x\equiv a^{\prime}(\text{mod\,}2^{m})\end{subarray}}\ f(x)=\frac{1}{q_{0}}\left[1+0\big(\kappa(q_{0})+2^{-\frac{n}{12r}}\big)\right]\left[\sum_{\begin{subarray}{c}x\equiv a^{\prime}\\
+(\text{mod\,}2^{m})\end{subarray}}\ f(x)\right].$
+From (4.27), we derive a character sum estimate relevant to (3.17).
+Let $q_{1}=\tilde{q}_{1}2^{m}(1<\tilde{q}_{1}\text{ odd})$, $q_{1}<B$ and $\chi_{1}=\tilde{\chi}_{1}\chi^{\prime}$ with $\tilde{\chi}_{1}$ non-principal $(\text{mod\,}\tilde{q}_{1})$ and $\chi^{\prime}(\text{mod\,}2^{m})$. Let $q_{3}<B$ be square free, odd and $(q_{1},q_{3})=1$.
+We apply (4.27) with $q_{0}=\tilde{q}_{1}q_{3}$. Clearly
+$\left|\sum_{q_{3}|x}\chi_{1}(x)f(x)\right|\leq\sum_{a^{\prime}=1}^{2^{m_{-1}}}\Bigg|\sum_{a=1}^{\tilde{q}_{1}}\tilde{\chi}_{1}(a)\Bigg\{\sum_{\begin{subarray}{c}x\equiv a^{\prime}(\text{mod\,}2^{m})\\
+x\equiv a(\text{mod\,}\tilde{q}_{1})\\
+q_{3}|x\end{subarray}}\ f(x)\Bigg\}\Bigg|$
+$$  $\overset{(4.27)}{\lesssim}\frac{1}{q_{3}}\big(\kappa(q_{3}\tilde{q}_{1})+2^{-\frac{n}{12r}}\big)2^{-r}N.$
+Similarly, if $J\subset[1,N]$ is an interval of size $\frac{N}{B}$
+$$  $\left|\sum_{x\in J,q_{3}|x}\chi_{1}(x)f(x)\right|\lesssim\frac{1}{q_{3}}\big(\kappa(q_{3}\tilde{q}_{1})+2^{-\frac{n}{12r}}\big)2^{-r}|J|.$
+Hence, in (3.17)
+$$  $\alpha(q_{1},q_{3})\lesssim\kappa(q_{3}\tilde{q}_{1})+2^{-\frac{n}{12r}}.$
+Recall (4.23), (4.25), it follows that in (3.19)
+$\displaystyle\sum_{q_{3}<B}\ \frac{\alpha(q_{1},q_{3})}{q_{3}}$ $\displaystyle\lesssim(\log B)2^{-\frac{n}{12r}}+\sum_{q_{3}<B}\ \frac{\kappa(q_{3}\tilde{q}_{1})}{q_{3}}$
+$\displaystyle\lesssim(\log B)2^{-\frac{n}{12r}}+\tilde{q}_{1}\sum_{q<B\tilde{q}_{1}}\ \frac{\kappa(q)}{q}$
+$$  $\lesssim\tilde{q}_{1}2^{-10^{-3}\frac{n}{r}}\log N$
+which is conclusive for $1<\tilde{q}_{1}<2^{\frac{1}{2}10^{-3}\frac{n}{r}}$.
+5. Further Estimates (II)
+Next, we establish a second bound on $\alpha(q_{1},q_{0})$.
+Take $J=[1,N]$; the adaptation for $J$ an interval of size $\frac{N}{B}$ is straightforward.
+Proceeding as in §4, take $J_{1}<J_{2}$ satisfying (4.2), (4.3) and $\Delta J=J_{2}=J_{1}\sim\log B$. Write $x=\sum_{j<J_{1}}x_{j}2^{j}+\sum_{J_{1}\leq j<J_{2}}x_{j}2^{j}+\sum_{J_{2}\leq j<n}x_{j}2^{j}=u+v+w$.
+Evaluate
+$$  $\Big|\sum_{q_{0}|k}f(k)\mathcal{X}_{1}(k)\Big|\leq\sum_{u,w}\Big|\sum_{v\equiv-u-w}f(u+v+w)\mathcal{X}_{1}(u+v+w)\Big|$
+by evaluating the inner sum with $u,w$ fixed ($\equiv$ refers to $(\text{mod\,}q_{0})$).
+Using the notations from §4
+$$  $(5.1)\leq\sum_{u,w}\prod_{j\in A,j<J_{1}}h\Big(\frac{u}{2^{j}}\Big)\prod_{j\in A,j>J_{2}}h\Big(\frac{w}{2^{j}}\Big)\Big|\sum_{v\equiv-u-w}\prod_{j\in A,J_{1}<j<J_{2}}h\Big(\frac{v}{2^{j}}\Big)\mathcal{X}_{1}(u+v+w)\Big|$
+$$  $+2^{-\frac{n}{12r}}\sum_{q_{0}|k}f_{+}(k).$
+It follows in particular from the analysis in §4 that
+$$  $(5.3)<2^{-\frac{n}{12r}}2^{-r}\frac{N}{q_{0}}.$
+Denoting $F(v)=\prod_{j\in A,J_{1}<j<J_{2}}h\Big(\frac{v}{2^{j}}\Big)$, we have (cf. (4.7))
+$\displaystyle\|\hat{F}\|_{1}$ $\displaystyle<(C\log n)^{|A\cap[J_{1},J_{2}]|}$
+$\displaystyle<(C\log n)^{10\frac{r}{n}\Delta J}\qquad\qquad\text{ by }\ (4.3)$
+$$  $<B^{c\frac{r}{n}\log\log n}.\qquad\qquad\qquad$
+Recall that $(q_{0},q_{1})=1$ and $\mathcal{X}_{1}(\text{mod\,}q_{1})$ is primitive.
+Expanding $F$ in additive characters $(\text{mod\,}q_{1})$ and applying the Gauss sum bound, it follows from the preceding that
+$$  $\Big|\sum_{v\equiv-u-w}F(v)\mathcal{X}_{1}(u+v+w)\Big|\ll(\log q_{1})B^{C\frac{r}{n}\log\log n}\Big(1+\frac{2^{\Delta J}}{q_{0}q_{1}}\Big)\sqrt{q_{1}}.$
+Hence
+$\displaystyle(5.2)$ $\displaystyle<2^{n-\Delta J-|A\backslash[J_{1},J_{2}]|}.\ (5.6)$
+$\displaystyle<\frac{N2^{-r}}{q_{0}}C^{\frac{r}{n}\Delta J}B^{C\frac{r}{n}\log\log n}\Big(q_{0}\sqrt{q_{1}}\,2^{-\Delta J}+\frac{1}{\sqrt{q_{1}}}\Big)$
+$\displaystyle<\frac{N2^{-r}}{q_{0}}\Big(\frac{1}{B}+\frac{1}{\sqrt{q_{1}}}\,B^{C\frac{4}{n}\log\log n}\Big)\ \text{ for appropriate $\Delta J\sim\log B$}$
+$$  $<\frac{N2^{-r}}{q_{0}}\frac{1}{\sqrt{q_{1}}}\,B^{C\frac{r}{n}\log\log n}$
+and it follows that
+$$  $\alpha(q_{1},q_{0})<2^{-\frac{n}{12r}}+\frac{1}{\sqrt{q_{1}}}\,B^{C\frac{r}{n}\log\log n}.$
+Hence in (3.19), there is also the estimate
+$$  $\sum_{q_{3}<B}\frac{\alpha(q_{1},q_{3})}{q_{3}}<2^{-\frac{n}{12r}}(\log B)+\frac{B^{C\frac{r}{n}\log\log n}}{\sqrt{\tilde{q}_{1}}}(\log B).$
+Combined with (4.31), it follows that for $\tilde{q}_{1}>1$
+$$  $\sum_{q_{3}<B}\ \frac{\alpha(q_{1},q_{3})}{q_{3}}<2^{-\frac{1}{3}10^{-3}\frac{n}{r}}$
+provided
+$\log B<c\frac{n^{2}}{r^{2}}(\log\log n)^{-1}.$
+as already implied by (4.24).
+6. Conclusion of the Argument
+In this section, we address the subdivision in ‘good’ and ‘bad’ characters and complete the argument.
+Denote $N(\alpha,T;\chi)$ the number of zero’s of $L(s,\chi)$ such that
+$\alpha\leq\sigma\leq 1,|t|\leq T\quad(s=\sigma+it).$
+Then (see [Bom], Theorem 14)
+$$  $N(\alpha)=\sum_{q\leq Q}\quad\sideset{}{{}^{*}}{\sum}_{\chi(\text{mod\,}q)}\ N(\alpha,T;\chi)\ll(TQ)^{8(1-\alpha)}$
+where $\sum^{*}$ refers to summation over primitive characters.
+Let $\chi$ be a non-principal character. From Proposition 5.25 in [I-K], for $T\leq x$
+$$  $\psi(x,\chi)=-\sum_{\begin{subarray}{c}L(\rho,\chi)=0\\
+|\gamma|\leq T\end{subarray}}\ \frac{x^{\rho}-1}{\rho}+0\left(\frac{x}{T}(\log xq)^{2}\right)$
+where $\rho=\beta+i\gamma$. We denote
+$$  $\eta=\eta(\chi)=\min(1-\beta)$
+with min taken over all zero’s $\rho$ of $L(s,\chi)$ with $|\gamma|\leq T$.
+The subdivision of characters in classes $\mathcal{G}$ and $\mathcal{B}$ depends on whether $\eta\geq\eta^{*}$ (resp. $\eta<\eta^{*})$ with $\eta^{*}$ to be specified. Recall also that $q\leq B$.
+It follows from (6.2) that
+$$  $|\psi(x,\chi)|\leq x\left(\sum_{\rho}\frac{1}{\rho x^{1-\beta}}+\frac{(\log x)^{2}}{T}\right)$
+and from the density bound and (6.3), assuming $qT<x^{\frac{1}{20}}$
+$\displaystyle\sum\frac{1}{x^{1-\beta}}$ $\displaystyle=-2\int_{\frac{1}{2}}^{1-\eta}\frac{1}{x^{1-\alpha}}dN(\alpha)=2x^{-\frac{1}{2}}N\left(\frac{1}{2}\right)+2\log x\int_{\eta}^{\frac{1}{2}}\left[\frac{(TQ)^{8}}{x}\right]^{\tau}d\tau$
+$\displaystyle<\frac{(qT)^{4}}{x^{1/2}}+x^{-\eta/2}<x^{-\eta/2}.$
+Hence, for all $x$,
+$$  $|\psi(x,\chi)|<(QT)^{20}+\frac{x(\log x)^{2}}{T}+x^{1-\frac{\eta}{2}}.$
+Fix $B<T=T(N)<N^{\frac{1}{100}}$. Assuming $\eta\geq\eta_{*}$, substitution of (6.5) in (2.7) gives $(r=|A|)$
+$$  $B(C\log n)^{r}\left\{(BT)^{20}+\frac{n^{2}N}{T}+N^{1-\frac{1}{2}\eta^{*}}\right\}.$
+If we let
+$$  $\eta_{*}=C\frac{\log T}{\log N}$
+(with appropriate $C>0$), the contribution of
+$\mathcal{G}=\{\chi(\text{mod\,}q);q<B,\eta(\chi)\geq\eta_{*}\}$
+in (2.7) will be bounded by
+$$  $B(C\log n)^{r}\,n^{2}\,\frac{N}{T}.$
+Next, consider the contribution of primitive $\chi_{1}(\text{mod\,}q_{1})$ in $\mathcal{B}$, given by (3.19).
+Assuming $\tilde{q}_{1}>1$, (5.11) implies
+$$  $2^{-r}N(\log N)^{5}\sum_{\chi_{1}\in\mathcal{B}}\,\frac{q_{1}}{\phi(q_{1})}\sum_{\begin{subarray}{c}q_{3}<B\\
+q_{3}\,sf,\text{ odd }\end{subarray}}\ \frac{\alpha(q_{1},q_{3})}{q_{3}}<2^{-r}Nn^{6}\,2^{-\frac{1}{3}10^{-3}\frac{n}{r}}|\mathcal{B}|$
+where again by (6.1)
+$$  $|\mathcal{B}|=|\{\chi_{1}\text{ primitive }(\text{mod\,}q_{1})\text{ with }q_{1}<B\text{ and }\eta(\chi_{1})<\eta_{*}\}|<(TB)^{8\eta_{*}}.$
+Hence
+$$  $(6.9)<2^{-r}N2^{-\frac{1}{4}10^{-3}\frac{n}{r}}$
+provided
+$$  $\log T<c\frac{n}{\sqrt{r}}$
+(for appropriate $c>0$).
+Recall also assumption (4.24)
+$$  $\log B<c(\log\log n)^{-1}\frac{n^{2}}{r^{2}}.$
+Finally, consider the case $\tilde{q}_{1}=1$, i.e. $q_{1}$ is a power of 2.
+From the Gallagher-Iwaniec result (cf. [H-K], Lemma 5), we obtain the following improved zero-free region
+$$  $\eta(\chi_{1})\gtrsim[(\log q_{1}T)(\log\log q_{1}T)]^{-3/4}\gg(\log T.\log\log T)^{-3/4}.$
+In order for $\chi$ to be induced by such $\chi_{1}$ to be in $\mathcal{G}$, we require
+$\frac{\log T}{\log N}<c(\log T.\log\log T)^{-3/4}$
+i.e
+$$  $\log T\ll n^{4/7}(\log n)^{-3/7}.$
+Collecting the bounds (1.11), (6.8), (3.15), (4.26), (3.19), (6.11), we obtain
+$(1.1)-2\mathbb{E}[f]N=$
+$$  $N2^{-r}O\left\{\frac{n^{3}(C\log n)^{r}}{\sqrt{B}}+\frac{n^{2}B(C\log n)^{r}}{T}+B\,2^{r}\exp\left(-c\frac{n^{3/5}}{(\log n)^{1/5}}\right)+2^{-10^{-4}\frac{n}{r}}\right\}.$
+Fix $0<\gamma<1$. If we let
+$B=n^{6}(C\log n)^{2r}\gamma^{-2}\text{ and }T=n^{8}(C\log n)^{3r}\gamma^{-3}$
+and in order to fulfill (6.12), (6.13), (6.15), we assume
+$$  $r<\left(\frac{n}{\log n}\right)^{4/7}$
+then (6.16) implies
+$(1.1)-2\mathbb{E}[f]N<\gamma\mathbb{E}[f].$
+This proves the following   Theorem.
+Let $N=2^{n}$, $n$ large enough. Under assumption (6.17), choosing a set $A\subset\{1,\ldots,n\}$, $|A|=r$ of binary digits and assigned values $\alpha_{j}=0,1$ for $j\in A$, we have
+$|\{p<N;p\text{ has $j$-digit equal to $\alpha_{j}$ for $j\in A$}\}|=$
+$\big(1+o(1)\big)\frac{N}{\log N}2^{-r}.$
+The argument permits to give a better error term that we do not specify here.
+Acknowledgement. The author is grateful to the referee for his comments and suggestions to improve the presentation.
+References
+[Bom]  E. Bombieri, Le grand crible dans la théorie analytique des nombres, Astérisque 18.
+[D]  H. Davenport, Multiplicative number theory, Springer GTM 74.
+[Ga]  P.X. Gallagher, Primes in progressions to prime-power modulus, Inventiones 16 (1972), 191-201.
+[I]  H. Iwaniec, On zero’s of Dirichlet $L$-series, Inventiones 23 (1974), 97–104.
+[I-K]  H. Iwaniec, E. Kowalski, Analytic number theory, AMS Colloquium Publ, Vol. 53.
+[H-K]  G. Harman, I. Katai, Primes with preassigned digits II, Acta. Arith. 133.2 (2008), 171–184.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

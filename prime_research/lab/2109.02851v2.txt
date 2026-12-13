@@ -1,0 +1,848 @@
+A modification of the linear sieve, and thecount of twin primes                Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+1.1 Application to twin primes
+1.2 Outline of main ideas in Theorem
+2 Technical setup and results
+2.1 Factorization of weights and their level of distribution
+2.2 Sieve theory setup and bounds
+3 Programmably factorable support
+3.1 Refined factorization of $\mathcal{D}^{\textnormal{well}}$
+4 Modification of the linear sieve
+4.1 Sieve function computation
+5 Factorable remainder, after Iwaniec
+5.1 Variable level of distribution for the linear sieve weights
+5.2 Equidistribution for products of primes
+6 Upper bound for twin primes
+6.1 Lemmas
+6.2 Computations
+6.3 Completing the proof of Theorem
+References      License: arXiv.org perpetual non-exclusive license   arXiv:2109.02851v2 [math.NT] 14 Feb 2024
+A modification of the linear sieve, and the count of twin primes   Jared Duker Lichtman  Address: Mathematical Institute, University of Oxford, Oxford, OX2 6GG, UK  Email address: jared.d.lichtman@gmail.com  Date: February 14, 2024. Abstract.
+We introduce a modification of the linear sieve whose weights satisfy strong factorization properties, and consequently equidistribute primes up to size $x$ in arithmetic progressions to moduli up to $x^{10/17}$. This surpasses the level of distribution $x^{4/7}$ with the linear sieve weights from well-known work of Bombieri, Friedlander, and Iwaniec, and which was recently extended to $x^{7/12}$ by Maynard. As an application, we obtain a new upper bound on the count of twin primes. Our method simplifies the 2004 argument of Wu, and gives the largest percentage improvement since the 1986 bound of Bombieri, Friedlander, and Iwaniec.   Key words and phrases: linear sieve, well-factorable weights, level of distribution, switching principle, Buchstab identity  2010 Mathematics Subject ClassificationPrimary 11N35, 11N36; Secondary 11N05
+1. Introduction
+Given a finite set $\mathcal{A}$ of positive integers, sieve methods offer a broad framework for estimating the number of elements in $\mathcal{A}$ all whose prime factors exceed $z$, denoted $S(\mathcal{A},z)$, in terms of the approximate density $g_{\mathcal{A}}(d)=g(d)$ of multiples of $d$ in $\mathcal{A}$, denoted $\mathcal{A}_{d}$. Note one often expects $S(\mathcal{A},z)\approx|\mathcal{A}|\prod_{p<z}\big(1-g(p)\big)$. Combinatorial sieves may be viewed as refinements of the basic inclusion-exclusion principle, and are described by a sequence of weights $\lambda(d)\in\{-1,0,1\}$ supported on integers up to some level $D{\,\geqslant}1$. We refer the reader to Opera de Cribro [11] for a more thorough introduction to the subject.
+In particular, the upper bound weights $\lambda^{+}(d)$ for the linear sieve satisfy
+(1.1)  $\displaystyle S(\mathcal{A},z)\ {\,\leqslant}\ |\mathcal{A}|\prod_{p<z}\big(1-g(p)\big)\,\Big(F\big(\tfrac{\log D}{\log z}\big)+o(1)\Big)\ +\ \sum_{\begin{subarray}{c}d{\,\leqslant}D\\
+p\mid d\Rightarrow p<z\end{subarray}}\lambda^{+}(d)\,\big(|\mathcal{A}_{d}|-|\mathcal{A}|g(d)\big)$
+as $D\to\infty$, provided $g=g_{\mathcal{A}}$ satisfies some mild conditions. Here the function $F:{\mathbb{R}}_{{\,\geqslant}1}\to{\mathbb{R}}_{{\,\geqslant}1}$ is defined by a delay-differential equation, as in (2.5). For sets $\mathcal{A}$ sufficiently equidistributed in arithmetic progressions the second sum over $d{\,\leqslant}D$ in (1.1) contributes negligibly, in which case the main term is $S(\mathcal{A},z)\lesssim|\mathcal{A}|\prod_{p<z}\big(1-g(p)\big)F(s)$, where $z=D^{1/s}$. In fact, $F(s)\to 1$ as $s\to\infty$ so the main term confirms the naïve expectation in this case. Moreover, $F$ is optimal in the sense that the bound (1.1) is attained sharply for a particular set $\mathcal{A}$.
+We introduce this sieve theory setup more formally in §2.2 below, and define the sieve weights $\lambda^{+}$ explicitly in §3. See [11, §12] for further details on the linear sieve ($\beta=2$), as well as [11, §11] for its generalization to the $\beta$-sieve.
+The linear sieve is powerful when combined with equidistribution estimates which make the final sum in (1.1) small. For example, the Bombieri–Vinogradov Theorem shows that for every ${\varepsilon},A>0$, letting $Q=x^{\frac{1}{2}-{\varepsilon}}$ we have
+(1.2)  $\displaystyle\sum_{q{\,\leqslant}Q}\sup_{(a,q)=1}\Big|\pi(x;q,a)-\frac{\pi(x)}{{\varphi}(q)}\Big|\ \ll_{{\varepsilon},A}\ \frac{x}{(\log x)^{A}}.$
+So by taking $D=Q$, (1.1) can give a good upper bound when the set $\mathcal{A}$ is related to the primes, such as when $\mathcal{A}=\{p+2:p{\,\leqslant}x\}$, in which case (1.1) gives an upper bound for the count of twin primes.
+The estimate (1.2) may be viewed as an assertion of the Generalized Riemann Hypothesis on average over moduli up to $Q=x^{\frac{1}{2}-{\varepsilon}}$. It remains an important open problem to extend the range to $Q=x^{\frac{1}{2}+\delta}$ for some fixed $\delta>0$. Indeed, Elliott and Halberstam [7] conjectured such an extension up to $Q=x^{1-{\varepsilon}}$ for any ${\varepsilon}>0$.
+In some contexts it suffices to relax the setup in (1.2) in order to raise the level of distribution. In particular, in the case of a fixed residue class $a\in{\mathbb{Z}}$, and the absolute values replaced by well-factorable weights $\lambda(q)$ (c.f. Def. 2.1), the celebrated result of Bombieri–Friedlander–Iwaniec [2] raised the level up to $Q=x^{\frac{4}{7}-{\varepsilon}}$,
+(1.3)  $\displaystyle\sum_{\begin{subarray}{c}q{\,\leqslant}Q\\
+(q,a)=1\end{subarray}}\lambda(q)\,\Big(\pi(x;q,a)-\frac{\pi(x)}{{\varphi}(q)}\Big)\ \ll_{a,A,{\varepsilon}}\ \frac{x}{(\log x)^{A}}.$
+While the linear sieve weights are not themselves well-factorable, Iwaniec [14] constructed a well-factorable variant $\widetilde{\lambda}^{+}$ of the weights $\lambda^{+}$ (and so (1.3) holds with $\lambda=\widetilde{\lambda}^{+}$), which are only slightly altered from $\lambda^{+}$ so that $\widetilde{\lambda}^{+}$ enjoys an analogous linear sieve bound as in (1.1), notably with an identical form of the main term,
+(1.4)  $\displaystyle S(\mathcal{A},z)\ {\,\leqslant}\ |\mathcal{A}|\prod_{p<z}\big(1-g(p)\big)\,\Big(F\big(\tfrac{\log D}{\log z}\big)+o(1)\Big)\ +\ \sum_{\begin{subarray}{c}d{\,\leqslant}D\\
+p\mid d\Rightarrow p<z\end{subarray}}\widetilde{\lambda}^{+}(d)\,\big(|\mathcal{A}_{d}|-|\mathcal{A}|g(d)\big).$
+The bound (1.3) stood for several decades, but quite recently Maynard [16] managed to extend the level in (1.3) further to $Q=x^{\frac{7}{12}-{\varepsilon}}$ in the case of the weights $\lambda=\widetilde{\lambda}^{+}$. Given the currently available equidistribution estimates for primes, we note the level $x^{\frac{7}{12}}$ is a natural barrier for these weights.
+In this article, we modify the technical construction of the linear sieve weights to avoid this barrier, and thereby produce new sieve weights that induce stronger equidistribution estimates for primes.   Theorem 1.1.
+Let $D=x^{\frac{10}{17}-{\varepsilon}}$. There exists a sequence $\widetilde{\lambda}^{*}(d)\in\{-1,0,1\}$ satisfying:
+(1) Equidistribution for primes: for any fixed $a\in{\mathbb{Z}}$, $A,{\varepsilon}>0$, we have
+$\displaystyle\sum_{\begin{subarray}{c}d{\,\leqslant}D\\
+(d,a)=1\end{subarray}}\widetilde{\lambda}^{*}(d)\,\Big(\pi(x;d,a)-\frac{\pi(x)}{{\varphi}(d)}\Big)\ \ll_{a,A,{\varepsilon}}\ \frac{x}{(\log x)^{A}}.$
+(2) Sieve upper bound: for $s{\,\geqslant}1$, $z=D^{1/s}$, we have
+$\displaystyle S(\mathcal{A},z)\ {\,\leqslant}\ |\mathcal{A}|\prod_{p<z}\big(1-g(p)\big)\big(F^{*}(s)+o(1)\big)\ +\ \sum_{\begin{subarray}{c}d{\,\leqslant}D\\
+p\mid d\Rightarrow p<z\end{subarray}}\widetilde{\lambda}^{*}(d)\,\big(|\mathcal{A}_{d}|-|\mathcal{A}|g(d)\big),$
+where $F^{*}(s)\,{\,\leqslant}\,1.000081\,F(s)$ when $1{\,\leqslant}s{\,\leqslant}3$, for the linear sieve function $F$ as in (2.5).
+The key feature of Theorem 1.1 is to obtain equidistribution up to level $x^{\frac{10}{17}}$ at the cost of only a tiny loss in the main term. See Theorem 2.12 and Proposition 5.4 for full technical statements and additional variations that may be of independent interest.
+1.1. Application to twin primes
+We expect that Theorem 1.1 should give numerous improvements to sieve bounds related to the primes. As proof of concept in this direction, we give a new upper bound for the count of twin primes up to $x$, denoted $\pi_{2}(x)$. Recall Hardy and Littlewood [13] conjectured the asymptotic formula
+(1.5)  $\displaystyle\pi_{2}(x)\ \sim\ \frac{2x}{(\log x)^{2}}\prod_{p>2}\frac{1-2/p}{(1-1/p)^{2}}=:\Pi(x).$     Theorem 1.2.
+As $x$ tends to infinity, we have
+$\displaystyle\pi_{2}(x)\ \lesssim\ 3.29956\,\Pi(x).$
+Theorem 1.2 gives a $2.94\%$ refinement from the previous record bound of Wu [21]. For reference, this gives the largest percentage improvement since the work of Bombieri, Friedlander, and Iwaniec [2]. See below for a chronology of the known upper bounds on $\pi_{2}(x)/\Pi(x)$. Also see Siebert [19], Riesel–Vaughan [17, Lemma 5] for numerically explicit forms of Selberg’s bound [18].
+Year Author(s) $\pi_{2}(x)/\Pi(x)\,\lesssim$
+1919 Brun [3] O(1)
+1947 Selberg [18] 8
+1964 Pan [12] 6
+1966 Bombieri–Davenport [1] 4
+1978 Chen [6] 3.9171
+1983 Fouvry–Iwaniec [9] $3.7777\cdots=34/9$
+1984 Fouvry [8] $3.7647\cdots=64/17$
+1986 Bombieri–Friedlander–Iwaniec [2] 3.5
+1986 Fouvry–Grupp [10] 3.454
+1990 Wu [20] 3.418
+2003 Cai–Lu [4] 3.406
+2004 Wu [21] 3.39951
+The main ingredients for these results come from applying sieve bounds to the set $\mathcal{A}=\{p+2:p{\,\leqslant}x\}$, and using equidistribution of primes in arithmetic progressions to handle remainder terms. Bombieri–Davenport obtained $\pi_{2}(x)/\Pi(x)\,\lesssim\,4$ as a consequence of the Bombieri–Vinogradov theorem (1.2) and a standard sieve upper bound of level $x^{\frac{1}{2}-{\varepsilon}}$. More generally, if one proves level of distribution $x^{\theta-{\varepsilon}}$ then one immediately obtains $\pi_{2}(x)/\Pi(x)\,\lesssim\,2/\theta$. Bombieri–Friedlander–Iwaniec proved $\pi_{2}(x)/\Pi(x)\,\lesssim\,7/2$ by the well-factorable variant (1.3) level of distribution $x^{\frac{4}{7}-{\varepsilon}}$, together with the linear sieve with well-factorable remainder (1.4).
+The other key ingredient to subsequent improvements is the switching principle, introduced in Chen’s celebrated result that there are infinitely many primes $p$ such that $p+2$ has at most two prime factors [5]. The basic insight is to use a weighted sieve inequality to split the problem into multiple cases, apply sieve bounds to $\mathcal{A}=\{p+2:p{\,\leqslant}x\}$ in certain cases, and then reinterpret the remaining cases as new sieving problems for switched sets $\mathcal{B}=\{m-2{\,\leqslant}x\}$ where the numbers $m$ are constructed from $\mathcal{A}$ (as prescribed depending on the case).
+1.2. Outline of main ideas in Theorem 1.1
+Maynard’s new equidistribution results show equidistribution of the primes with sieve weights $\widetilde{\lambda}^{+}(d)$, provided $d=p_{1}\cdots p_{r}$ is restricted to suitably well-factorable integers. Unfortunately, the original linear sieve weights only partially satisfy these well-factorable conditions. In particular for $\eta>0$, when looking at the linear sieve of level $x^{\frac{7}{12}+\eta}$, some integers $d$ in its support do not satisfy the conditions, which means that $x^{\frac{7}{12}}$ is the limit for the linear sieve given our current equidistribution technology. Nevertheless, the key observation here is that only a few exceptional $d$ fail to satisfy these conditions. Moreover up to level $x^{\frac{10}{17}}$, i.e. $\eta<1/204$, the anatomy of exceptional $d$ may be precisely characterized in terms of $\eta$ (given specifically as $\mathcal{P}_{4}$, $\mathcal{P}_{6}$ in (3.6)). In particular, as $\eta>0$ grows the family of exceptional integers contribute $O(\eta^{5})$ to the sieve bound. However, we note this characterization breaks down when $\eta{\,\geqslant}1/204$, and the contribution becomes considerably larger and more complicated.
+As such we carefully revise the construction of the linear sieve, altering a few particular inclusion-exclusion steps in order to avoid the exceptional integers $d$ with bad factorizations. Once these terms no longer contribute to the sieve, this produces a worse and more complicated main term, but since there are only a very small number of such terms the resulting loss is small. And since these modified weights now satisfy stronger factorization properties in their support, we can now leverage the full strength of Maynard’s equidistribution results.
+Notation
+We use the Vinogradov $\ll$ and $\gg$ asymptotic notation, and the big oh $O(\cdot)$ and $o(\cdot)$ asymptotic notation. We use $f\sim g$, $f\lesssim g$, and $f\gtrsim g$ to denote $f=(1+o(1))g$, $f{\,\leqslant}(1+o(1))g$, and $f{\,\geqslant}(1+o(1))g$, respectively. Dependence on a parameter will be denoted by a subscript.
+The letter $p$ will always be reserved to denote a prime number, $\pi(x)$ is the prime counting function, and $\pi(x;d,a)$ is the count of primes up to $x$ congruent to $a$ (mod $d$). We use $\varphi$ to denote the Euler totient function, $\mu$ the Möbius function, and $e(x):=e^{2\pi ix}$ the complex exponential. We use ${\mathbf{1}}$ to denote the indicator function of a statement. For example, for a set $A$ denote
+${\mathbf{1}}_{a\in A}=\begin{cases}1,&\text{if }a\in A,\\
+0,&\text{else.}\end{cases},\qquad{\mathbf{1}}_{a_{1},\ldots,a_{i}\in A}^{a_{0}\notin A}=\begin{cases}1,&\text{if }a_{1},\ldots,a_{i}\in A\ \text{and }a_{0}\notin A,\\
+0,&\text{else.}\end{cases}$
+Finally, we refer to various sieve weights referred places throughout the article, so we take a moment to list them here:
+We generically write $\lambda$ to denote a sequence of weights in $\{0,\pm 1\}$. In particular, $\lambda^{+}$ and $\lambda^{-}$ refer to the (upper and lower bound) weights of the linear sieve, given by restrictions of the Möbius function, $\lambda^{\pm}(d)=\mu(d){\mathbf{1}}_{d\in\mathcal{D}^{\pm}}$. Analogously, the modified (upper bound) linear sieve weights $\lambda^{*}$ are given by $\lambda^{*}(d)=\mu(d){\mathbf{1}}_{d\in\mathcal{D}^{*}}$. Here the support sets $\mathcal{D}^{\pm}$ and $\mathcal{D}^{*}$ are defined in (3.1) and (3.5). We also write $\lambda^{(r)}$ to refer to the weights $\lambda^{+}$ or $\lambda^{-}$ (and $\mathcal{D}^{(r)}$ to refer to $\mathcal{D}^{+}$ or $\mathcal{D}^{-}$), depending on whether $r$ is odd or even.
+The well-factorable weights $\widetilde{\lambda}^{\pm}$ are defined in (5.17). Following Iwaniec, this construction involves certain auxiliary weights at intermediate steps, namely, $\lambda_{(D_{1},\ldots,D_{r})}$ defined in (5.14), and $\lambda_{(D_{1},\ldots,D_{r})}^{(r)}=\lambda_{(D_{1},\ldots,D_{r})}\ast\lambda^{(r)}$ defined in (5.15). The analogous construction starting from $\lambda^{*}$ gives modified weights $\widetilde{\lambda}^{*}$, defined in (5.16).
+2. Technical setup and results
+2.1. Factorization of weights and their level of distribution  Definition 2.1 (well-factorable).
+Let $Q\in{\mathbb{R}}_{{\,\geqslant}1}$. A sequence $\lambda(q)$ is well-factorable of level $Q$, if for every factorization $Q=Q_{1}Q_{2}$ into $Q_{1},Q_{2}\in{\mathbb{R}}_{{\,\geqslant}1}$, there exist sequences $\gamma_{1},\gamma_{2}$ such that
+(1)
+$|\gamma_{1}(q_{1})|,|\gamma_{2}(q_{2})|{\,\leqslant}1$ for all $q_{1},q_{2}\in{\mathbb{N}}$,
+(2)
+$\gamma_{i}(q)=0$ if $q\notin[1,Q_{i}]$ for $i=1,2$,
+(3)
+We have $\lambda=\gamma_{1}\ast\gamma_{2}$, i.e.,
+$\displaystyle\lambda(q)=\sum_{q=q_{1}q_{2}}\gamma_{1}(q_{1})\gamma_{2}(q_{2}).$
+In [2, Theorem 10], Bombieri–Friedlander–Iwaniec established level of distribution $x^{\frac{4}{7}-{\varepsilon}}$ with well-factorable weights.   Theorem 2.2 (Bombieri–Friedlander–Iwaniec [2]).
+Fix any $a\in{\mathbb{Z}}$ and let $A,{\varepsilon}>0$. For any well-factorable sequence $\lambda$ of level $Q{\,\leqslant}x^{\frac{4}{7}-{\varepsilon}}$, we have
+$\displaystyle\sum_{\begin{subarray}{c}q{\,\leqslant}Q\\
+(q,a)=1\end{subarray}}\lambda(q)\,\Big(\pi(x;q,a)-\frac{\pi(x)}{{\varphi}(q)}\Big)\ \ll_{a,A,{\varepsilon}}\ \frac{x}{(\log x)^{A}}.$
+Maynard [16] considered a natural strengthening of well-factorable sequences.   Definition 2.3 (triply well-factorable).
+Let $Q\in{\mathbb{R}}_{{\,\geqslant}1}$. A sequence $\lambda(q)$ is triply well-factorable of level $Q$, if for every factorization $Q=Q_{1}Q_{2}Q_{3}$ into $Q_{1},Q_{2},Q_{3}\in{\mathbb{R}}_{{\,\geqslant}1}$, there exist sequences $\gamma_{1},\gamma_{2},\gamma_{3}$ such that
+(1)
+$|\gamma_{1}(q_{1})|,|\gamma_{2}(q_{2})|,|\gamma_{3}(q_{3})|{\,\leqslant}1$ for all $q_{1},q_{2},q_{3}\in{\mathbb{N}}$,
+(2)
+$\gamma_{i}(q)=0$ if $q\notin[1,Q_{i}]$ for $i=1,2,3$,
+(3)
+We have $\lambda=\gamma_{1}\ast\gamma_{2}\ast\gamma_{3}$, i.e.,
+$\displaystyle\lambda(q)=\sum_{q=q_{1}q_{2}q_{3}}\gamma_{1}(q_{1})\gamma_{2}(q_{2})\gamma_{3}(q_{3}).$
+The definitions of well-factorable and triply well-factorable sequences are quite natural and relatively simple from a conceptual standpoint. In [16, Theorem 1.1], Maynard obtains powerful equidistribution results for triply well-factorability that are beyond the scope of well-factorability. Unfortunately, triply well-factorability is too restrictive a condition for us to produce Theorem 1.1. As such we are forced to identify the precise mechanism that enables Maynard’s equidistribution results, and extract the following technical definition that is implicit in [16].11 1 Indeed, the definition of programmably factorable in the special case $Q_{3}=1$ gives the implicit condition (which is implied by well-factorable) that enables Bombieri–Friedlander–Iwaniec to get equidistribution (1.3). Also see Lemma 5 in [10].   Definition 2.4 (programmably factorable).
+Let $0<\delta<10^{-5}$. For $x\in{\mathbb{R}}_{>1}$, a sequence $\lambda(q)$ is programmably factorable of level $Q$ (relative to $x$, $\delta$), if for every $N\in[x^{2\delta},x^{\frac{1}{3}+\delta/2}]$ there exists a factorization $Q=Q_{1}Q_{2}Q_{3}$ with $Q_{1},Q_{2},Q_{3}\in{\mathbb{R}}_{{\,\geqslant}1}$, satisfying the system
+$\displaystyle Q_{1}$ $\displaystyle{\,\leqslant}\;Nx^{-\delta},$
+(2.1)  $\displaystyle N^{2}Q_{2}Q_{3}^{2}$ $\displaystyle{\,\leqslant}\;x^{1-\delta},$
+$\displaystyle N^{2}Q_{1}Q_{2}^{4}Q_{3}^{3}$ $\displaystyle{\,\leqslant}\;x^{2-\delta},$
+$\displaystyle NQ_{1}Q_{2}^{5}Q_{3}^{2}$ $\displaystyle{\,\leqslant}\;x^{2-\delta}.$
+And for every such factorization $Q=Q_{1}Q_{2}Q_{3}$ there exist sequences $\gamma_{1},\gamma_{2},\gamma_{3}$ such that
+(1)
+$|\gamma_{1}(q_{1})|,|\gamma_{2}(q_{2})|,|\gamma_{3}(q_{3})|{\,\leqslant}1$ for all $q_{1},q_{2},q_{3}\in{\mathbb{N}}$,
+(2)
+$\gamma_{i}(q)=0$ if $q\notin[1,Q_{i}]$ for $i=1,2,3$,
+(3)
+We have $\lambda=\gamma_{1}\ast\gamma_{2}\ast\gamma_{3}$, i.e.,
+$\displaystyle\lambda(q)=\sum_{q=q_{1}q_{2}q_{3}}\gamma_{1}(q_{1})\gamma_{2}(q_{2})\gamma_{3}(q_{3}).$
+Programmable factorability is the key technical definition in this article. It is named in allusion to the linear programming-type system of inequalities (2.1) that the factors satisfy. The diagram below displays the various implications among the definitions.
+$\displaystyle\lambda\ $ $\displaystyle\text{is {\bf triply well-factorable} of level }Q.\qquad\Longrightarrow\qquad\lambda\text{ is {\bf well-factorable} of level }Q.$
+$\displaystyle\qquad\qquad\qquad\Big\Downarrow$
+$\displaystyle\lambda\ $ $\displaystyle\text{is {\bf programmably factorable} of level }Q\text{ (relative to $x$, $\delta$)}.$
+In the key result [16, Theorem 1.1], Maynard extended the level of distribution up to $Q<x^{\frac{3}{5}}$ for programmably factorable weights. Note that level $x^{\frac{3}{5}}$ is the natural barrier for (2.1) to admit a solution.   Theorem 2.5 (Maynard [16]).
+Fix any $a\in{\mathbb{Z}}$ and let $A,{\varepsilon}>0$. For any programmably factorable sequence $\lambda$ of level $Q{\,\leqslant}x^{\frac{3}{5}-{\varepsilon}}$ (relative to $x$, ${\varepsilon}/50$), we have
+$\displaystyle\sum_{\begin{subarray}{c}q{\,\leqslant}Q\\
+(q,a)=1\end{subarray}}\lambda(q)\,\Big(\pi(x;q,a)-\frac{\pi(x)}{{\varphi}(q)}\Big)\ \ll_{a,A,{\varepsilon}}\ \frac{x}{(\log x)^{A}}.$      Remark 2.6.
+[16, Theorem 1.1] was stated for triply-factorable sequences, but its proof in fact gives the result for programmably factorable sequences.
+Note the weights $\widetilde{\lambda}^{+}$ are composed of well-factorable—but not neccessarily programmably factorable—sequences of given level $D$. Nevertheless, Maynard showed the upper bound weights $\widetilde{\lambda}^{+}$ of sieve level $D=x^{\frac{7}{12}-{\varepsilon}}$ are programmably factorable of level $D{\,\leqslant}Q=x^{\frac{3}{5}-{\varepsilon}}$ (relative to $x$, ${\varepsilon}/50$). By Theorem 2.5 this gives [16, Theorem 1.2] below.   Corollary 2.7 (Maynard [16]).
+For any fixed $a\in{\mathbb{Z}}$ and $A,{\varepsilon}>0$, the weights $\widetilde{\lambda}^{+}$ from (2.4) of sieve level $D=x^{\frac{7}{12}-{\varepsilon}}$ satisfy
+$\displaystyle\sum_{\begin{subarray}{c}d{\,\leqslant}D\\
+(d,a)=1\end{subarray}}\widetilde{\lambda}^{+}(d)\,\Big(\pi(x;d,a)-\frac{\pi(x)}{{\varphi}(d)}\Big)\ \ll_{a,A,{\varepsilon}}\ \frac{x}{(\log x)^{A}}.$
+Later, in Proposition 5.4, we shall obtain technical improvements of Corollary 2.7 for Iwaniec’s weights $\widetilde{\lambda}^{\pm}$ (both upper and lower), in special cases where equidistribution is restricted to moduli which are smooth, or otherwise amenable to programmable factorization.
+We may summarize the definitions and results of the section up to this point as follows:
+$\displaystyle\lambda\ $ $\displaystyle\text{is {\bf triply well-factorable} of level }Q.\qquad\qquad\quad\lambda\ \text{is {\bf well-factorable} of level }Q.$
+$\displaystyle\ \bullet\text{equidistributed for }Q<x^{\frac{3}{5}}.\qquad\qquad\qquad\qquad\quad\bullet\text{equidistributed for }Q<x^{\frac{4}{7}}.$
+$\displaystyle\ \bullet\text{can take }\lambda=\widetilde{\lambda}^{+}\text{ for }D{\,\leqslant}\,Q^{\frac{2}{3}}.\qquad\qquad\qquad\qquad\bullet\text{can take }\lambda=\widetilde{\lambda}^{+}\text{ for }D{\,\leqslant}\,Q.$
+$\displaystyle\lambda\ $ $\displaystyle\text{is {\bf programmably factorable} of level }Q\text{ (relative to $x$, $\delta$)}.$
+$\displaystyle\ \bullet\text{equidistributed for }Q<x^{\frac{3}{5}}.$
+$\displaystyle\ \bullet\text{can take }\lambda=\widetilde{\lambda}^{+}\text{ for }D{\,\leqslant}\,Q<x^{\frac{7}{12}}.$
+For each type of sequence, we have outlined their corresponding levels of distribution, and the levels at which the type is satisfied by the upper bound weights for the linear sieve. Observe well-factorability is flexible enough to accommodate the linear sieve to any level, but has weaker equidistribution. On the other hand, triple well-factorability has stronger equidistribution, but is too rigid to accommodate the linear sieve (at nontrivial levels). Finally, programmable factorability also has strong equidistribution in addition to (nontrivially) accommodating the linear sieve, though at the cost of conceptual technicality.   Remark 2.8.
+In general, $\lambda$ well-factorable of level $Q$ directly implies $\lambda$ triply well-factorable of level $Q^{\frac{2}{3}}$.22 2 Indeed, take any factorization $Q=Q_{1}Q_{2}Q_{3}$, with (say) $Q_{1}{\,\geqslant}Q_{2}{\,\geqslant}Q_{3}{\,\geqslant}1$. Note $Q_{3}{\,\leqslant}Q^{1/3}$. If $\lambda$ is well-factorability of level $Q/Q_{3}=Q_{1}Q_{2}$, there are sequences $\gamma_{1},\gamma_{2}$ supported on $[1,Q_{1}]$, $[1,Q_{2}]$ with $\lambda=\gamma_{1}\ast\gamma_{2}=\gamma_{1}\ast\gamma_{2}\ast\delta$. Here $\delta(q)={\mathbf{1}}_{q=1}$. Hence $\lambda$ is triply well-factorable of level $\inf_{Q=Q_{1}Q_{2}Q_{3}}Q/Q_{3}{\,\geqslant}Q^{2/3}$. In particular, for $\lambda=\widetilde{\lambda}^{+}$ the triply well-factoble level $Q^{\frac{2}{3}}<x^{\frac{2}{5}}$ is sharp.33 3 Indeed, consider the factorization $Q=Q_{1}Q_{2}Q_{3}$ with $(Q_{1},Q_{2},Q_{3})=(Q^{\frac{1}{3}-{\varepsilon}},Q^{\frac{1}{3}-{\varepsilon}},Q^{\frac{1}{3}+2{\varepsilon}})$. Then for $q=p_{1}p_{2}p_{3}$ of size $p_{1},p_{2}\sim Q^{\frac{1}{3}}$, $p_{3}\sim Q^{\frac{1}{9}}$, we see $p_{1},p_{2}>Q_{1}=Q_{2}$. Thus all sequences $\gamma_{i}$ supported on $Q_{i}$ satisy $\gamma_{1}\ast\gamma_{2}\ast\gamma_{3}(q)=0$. In particular $\gamma_{1}\ast\gamma_{2}\ast\gamma_{3}\neq\widetilde{\lambda}^{+}$.
+2.2. Sieve theory setup and bounds
+We recall the standard sieve-theoretic notation. Given a finite set $\mathcal{A}\subset{\mathbb{N}}$, set of primes $\mathcal{P}$, and a threshold $z>0$, we define $\mathcal{A}_{d}=\{n\in\mathcal{A}:d\mid n\}$ and remainder $r_{\mathcal{A}}$ via
+$\displaystyle|\mathcal{A}_{d}|=g(d)|\mathcal{A}|+r_{\mathcal{A}}(d),$
+where $g$ is a multiplicative function, with $0{\,\leqslant}g(p)<1$ for $p\in\mathcal{P}$ (we assume $g(p)=0$ if $p\notin\mathcal{P}$). Also define $P(z)=\prod_{p<z,p\in\mathcal{P}}p$ and $V(z)=\prod_{p\mid P(z)}\big(1-g(p)\big)$. The central object of interest is the sifted sum
+(2.2)  $\displaystyle S(\mathcal{A},z)=S(\mathcal{A},\mathcal{P},z)=\sum_{n\in\mathcal{A}}{\mathbf{1}}_{(n,P(z))=1}.$
+Later for our application of interest, we will set $g(d)=1/{\varphi}(d)$. For now, it suffices for us to assume for all $2{\,\leqslant}w{\,\leqslant}z$,
+(2.3)  $\displaystyle\frac{V(w)}{V(z)}=\prod_{\begin{subarray}{c}w{\,\leqslant}p<z\\
+p\in\mathcal{P}\end{subarray}}\big(1-g(p)\big)\ =\ \frac{\log z}{\log w}\bigg(1+O\Big(\frac{1}{\log w}\Big)\bigg).$     Remark 2.9.
+The proof of the upper bound for the standard linear sieve only requires a one-sided inequality for $V(w)/V(z)$, whereas our modification requires the above two-sided condition (2.3).
+The basic result which we shall adapt is the linear sieve with well-factorable remainder, as in [11, Theorem 12.20].   Theorem 2.10 (Iwaniec [11]).
+Let ${\varepsilon}>0$ and $D>1$ be sufficiently small and large, respectively. Then for $s{\,\geqslant}1$ and $z=D^{1/s}$, we have
+$\displaystyle S(\mathcal{A},z)\ $ $\displaystyle{\,\leqslant}\ |\mathcal{A}|V(z)\big(F(s)+O({\varepsilon})\big)\ +\ \sum_{d\mid P(z)}\widetilde{\lambda}^{+}(d)\,r_{\mathcal{A}}(d),$
+$\displaystyle S(\mathcal{A},z)\ $ $\displaystyle{\,\geqslant}\ |\mathcal{A}|V(z)\big(f(s)+O({\varepsilon})\big)\ -\ \sum_{d\mid P(z)}\widetilde{\lambda}^{-}(d)\,r_{\mathcal{A}}(d),$
+where the implied constant only depends that of (2.3). Here the weights $\widetilde{\lambda}^{\pm}$ are
+(2.4)  $\displaystyle\widetilde{\lambda}^{\pm}(d)=\sum_{j{\,\leqslant}\exp(\eps^{-3})}\lambda_{j}^{\pm}(d)$
+for some well-factorable sequences $\lambda_{j}^{\pm}$ of level $D$. The functions $F,f:{\mathbb{R}}^{+}\to{\mathbb{R}}$ satisfy the system of delay-differential equations
+$\displaystyle sF(s)$ $\displaystyle=2e^{\gamma}\qquad[s{\,\leqslant}3]$ $\displaystyle\big(sF(s)\big)^{\prime}$ $\displaystyle=f(s-1),$
+(2.5)  $\displaystyle sf(s)$ $\displaystyle=0\quad\qquad[s{\,\leqslant}2]$ $\displaystyle\big(sf(s)\big)^{\prime}$ $\displaystyle=F(s-1).$      Remark 2.11.
+See Iwaniec [14, Theorem 1] for an alternate formulation and proof, which gives sharper quantitative bounds than $O({\varepsilon})$. However, it is more technical than necessary for our purposes.
+The main result of this article is the following modification of the linear sieve with programmably factorable remainder.   Theorem 2.12.
+Let $\mathcal{A}$ be a finite set of positive integers with density function $g(d)$ satisfying (2.3), and $F(s)$ the function defined by the system (2.5). Let ${\varepsilon}>0$ and $x>1$ be sufficiently small and large, respectively. Then for $\eta{\,\geqslant}0$, $D=x^{\frac{7}{12}+\eta}$, $s{\,\geqslant}1$, and $z=D^{1/s}$, we have
+$\displaystyle S(\mathcal{A},z)\ {\,\leqslant}\ |\mathcal{A}|V(z)\big(F^{*}(s)+O({\varepsilon})\big)\ +\ \sum_{d\mid P(z)}\widetilde{\lambda}^{*}(d)\,r_{\mathcal{A}}(d),$
+where the implied constant only depends that of (2.3). Here the weights $\widetilde{\lambda}^{*}$ are
+(2.6)  $\displaystyle\widetilde{\lambda}^{*}(d)=\sum_{j{\,\leqslant}\exp(\eps^{-3})}\lambda_{j}^{*}(d)$
+for some programmably factorable sequences $\lambda_{j}^{*}$ of level $D$ (relative to $x$, ${\varepsilon}/50$). For $\eta<\frac{1}{204}$ we have $F^{*}(s)=F(s)+O(\eta^{5})$, and $F^{*}(s)\,{\,\leqslant}\,1.000081\,F(s)$ for $1{\,\leqslant}s{\,\leqslant}3$, $\eta=\frac{1}{204}$.
+Note Theorem 2.5, applied to each $\lambda=\lambda_{j}^{*}$ above, immediately implies the following.   Corollary 2.13.
+Given any fixed $a\in{\mathbb{Z}}$ and $A$. For $\eta<\frac{1}{204}$, the weights $\widetilde{\lambda}^{*}$ as in (2.6) of level $D=x^{\frac{7}{12}+\eta}$ satisfy
+$\displaystyle\sum_{\begin{subarray}{c}d{\,\leqslant}D\\
+(d,a)=1\end{subarray}}\widetilde{\lambda}^{*}(d)\,\Big(\pi(x;d,a)-\frac{\pi(x)}{{\varphi}(d)}\Big)\ \ll_{a,A,\eta}\ \frac{x}{(\log x)^{A}}.$
+3. Programmably factorable support
+The upper and lower bound weights $\lambda^{\pm}$ for the linear sieve of level $D$ are defined by
+$\displaystyle\lambda^{\pm}(d)=\mu(d){\mathbf{1}}_{d\in\mathcal{D}^{\pm}},$
+where $\mathcal{D}^{\pm}=\mathcal{D}^{\pm}(D)$ are the standard support sets
+(3.1)  $\displaystyle\mathcal{D}^{+}$ $\displaystyle=\{p_{1}\cdots p_{r}\;:\;D^{1/2}{\,\geqslant}p_{1}{\,\geqslant}\cdots{\,\geqslant}p_{r},\text{ and }p_{1}\cdots p_{l-1}p_{l}^{3}{\,\leqslant}D\ \text{ for each odd }l{\,\leqslant}r\},$
+$\displaystyle\mathcal{D}^{-}$ $\displaystyle=\{p_{1}\cdots p_{r}\;:\;D^{1/2}{\,\geqslant}p_{1}{\,\geqslant}\cdots{\,\geqslant}p_{r},\text{ and }p_{1}\cdots p_{l-1}p_{l}^{3}{\,\leqslant}D\ \text{ for each even }l{\,\leqslant}r\}.$
+We may also write $\mathcal{D}^{(r)}$ to denote $\mathcal{D}^{+}$ or $\mathcal{D}^{-}$, when $r$ is even or odd, respectively.
+Observe that both sets satisfy the containment $\mathcal{D}^{\pm}(D)\subset\mathcal{D}^{\textnormal{well}}(D)$, where
+(3.2)  $\displaystyle\mathcal{D}^{\textnormal{well}}=\{p_{1}\cdots p_{r}\;:\;D^{1/2}{\,\geqslant}p_{1}{\,\geqslant}\cdots{\,\geqslant}p_{r},\text{ and }p_{1}\cdots p_{l-1}p_{l}^{2}{\,\leqslant}D\ \text{ for each }l{\,\leqslant}r\}.$
+We shall return to this observation later in the section.
+In [16], Maynard deduces Corollary 2.7 for $\widetilde{\lambda}^{+}$ from the general Theorem 2.5 by means of the following key result [16, Proposition 9.1] (along with a construction of Iwaniec we shall address in later sections), which programmably factorizes elements of the support $\mathcal{D}^{+}$.   Proposition 3.1 (Maynard [16]).
+Let $0<\delta<10^{-3}$ and let $D=x^{\frac{7}{12}-50\delta}$, $N\in[x^{2\delta},x^{\frac{1}{3}+\delta/2}]$. Then every $d\in\mathcal{D}^{+}(D)$ has a factorization $d=d_{1}d_{2}d_{3}$ such that $d_{1}{\,\leqslant}\;Nx^{-\delta}$ and
+(3.3)  $\begin{split}N^{2}d_{2}d_{3}^{2}&{\,\leqslant}\;x^{1-\delta},\\
+N^{2}d_{1}d_{2}^{4}d_{3}^{3}&{\,\leqslant}\;x^{2-\delta},\\
+Nd_{1}d_{2}^{5}d_{3}^{2}&{\,\leqslant}\;x^{2-\delta}.\end{split}$      Remark 3.2.
+The level $x^{\frac{7}{12}}$ is sharp in this construction. Indeed, heuristically speaking, the linear sieve weights are not programmably factorable of level $D=x^{\frac{7}{12}+\eta}$ for any $\eta>0$, because the support set contains obstructing (families of) elements $d\in\mathcal{D}^{+}(D)$ of the form $d=p_{1}\cdots p_{r}$ where $p_{1}\approx\cdots\approx p_{6}\approx D^{\frac{1}{7}}$, or where $p_{1}\approx p_{2}\approx D^{\frac{2}{7}}$ and $p_{3}\approx p_{4}\approx D^{\frac{1}{7}}$. This heuristic description of the obstructions is made precise by the families $\mathcal{P}_{4}$, $\mathcal{P}_{6}$ (in (3.6) below), and thereby tells us how we should restrict the support set in order to increase the level (namely, to $\mathcal{D}^{*}$ in (3.5) below).
+For $\eta>0$, level $D=x^{\frac{7}{12}+\eta}$, we define the modified weights $\lambda^{*}=\lambda_{\eta}^{*}$,
+(3.4)  $\displaystyle\lambda^{*}(d)=\mu(d){\mathbf{1}}_{d\in\mathcal{D}^{*}},$
+for the support set $\mathcal{D}^{*}$,
+(3.5)  $\displaystyle\mathcal{D}^{*}\ =\ \mathcal{D}^{+}(x^{\frac{7}{12}})\cup\{p_{1}\cdots p_{r}\in\mathcal{D}^{+}(x^{\frac{7}{12}+\eta}):p_{1}\cdots p_{i}\notin\mathcal{P}_{i},i{\,\leqslant}r,i\in\{4,6\}\}.$
+Here $\mathcal{P}_{4}$ and $\mathcal{P}_{6}=\mathcal{P}_{6,1}\cup\mathcal{P}_{6,2}$ are exceptional subsets of $\mathcal{D}^{+}(x^{\frac{7}{12}+\eta})$, given by
+$\displaystyle\mathcal{P}_{4}$ $\displaystyle=\{p_{1}\cdots p_{4}\;:\;p_{1}<x^{\frac{1}{6}+2\eta}\ \text{ and }\ p_{2}p_{4}>x^{\frac{1}{4}-3\eta}\},$
+(3.6)  $\displaystyle\mathcal{P}_{6,1}$ $\displaystyle=\{p_{1}\cdots p_{6}\;:\;p_{1}p_{2}<x^{\frac{1}{6}+2\eta}\ \text{ and }\ p_{2}p_{3}p_{4}>x^{\frac{1}{4}-3\eta}\ \text{ and }\ p_{6}>x^{\frac{1}{12}-5\eta}\},$
+$\displaystyle\mathcal{P}_{6,2}$ $\displaystyle=\{p_{1}\cdots p_{6}\;:\;p_{1},\;p_{2}p_{3}<x^{\frac{1}{6}+2\eta}\ \text{ and }\ p_{1}p_{4},\;p_{2}p_{3}p_{4}>x^{\frac{1}{4}-3\eta}\ \text{ and }\ p_{6}>x^{\frac{1}{12}-5\eta}\}.$
+The modified support set $\mathcal{D}^{*}=\mathcal{D}^{*}_{\eta}$ is understood to depend on $\eta>0$ (as do $\mathcal{P}_{4}$, $\mathcal{P}_{6}$), but we will suppress this for notational convenience.
+In this section, we establish a programmable factorization of the elements of the support $\mathcal{D}^{*}$ provided $D<x^{\frac{10}{17}}$, i.e. $\eta<\frac{1}{204}$. This will serve as the key technical input for the proof of Theorem 2.12.   Proposition 3.3 (Factorization of elements of $\mathcal{D}^{*}$).
+Let $0<\delta<10^{-5}$, and take $0<\eta<\frac{1}{204}-3\delta$ and $N\in[x^{\delta},x^{\frac{1}{3}-\delta/2}]$. If $d\in\mathcal{D}^{*}$ for $D=x^{\frac{7}{12}+\eta-50\delta}$, then we may factor $d=d_{1}d_{2}d_{3}$ such that $d_{1}{\,\leqslant}Nx^{-\delta}$ and
+(3.7)  $\begin{split}N^{2}\ d_{2}d_{3}^{2}&\ {\,\leqslant}\ x^{1-\delta},\\
+N^{2}d_{1}d_{2}^{4}d_{3}^{3}&\ {\,\leqslant}\ x^{2-\delta},\\
+Nd_{1}d_{2}^{5}d_{3}^{2}&\ {\,\leqslant}\ x^{2-\delta}.\end{split}$
+On the first attempt working through technicalities, we encourage the reader to set $\delta=0$ in order to better view the key features.
+Before proving the proposition, we need some lemmas. The first gives a general-purpose criterion to factor an integer $d$.   Lemma 3.4.
+Let $D=x^{\frac{7}{12}+\eta-50\delta}$ for $-\frac{1}{84}<\eta<\frac{1}{60}$. A factorization $d=d_{1}d_{2}d_{3}$ satisfies (3.7), provided $d_{1},d_{2},d_{3}{\,\geqslant}1$ satisfy
+(3.8)  $\displaystyle d_{2}\in[x^{\frac{1}{6}+2\eta},x^{\frac{1}{4}-3\eta}],$
+$\displaystyle d_{1}{\,\leqslant}Nx^{-\delta},\quad\text{and}\quad d_{3}{\,\leqslant}D/Nd_{2}.$      Proof.
+By (3.8), $Nd_{3}{\,\leqslant}D/d_{2}$ and so
+$\displaystyle N^{2}\ d_{2}d_{3}^{2}$ $\displaystyle\ {\,\leqslant}\ D^{2}/d_{2}{\,\leqslant}x^{2(\frac{7}{12}+\eta-50\delta)-(\frac{1}{6}+2\eta)}=x^{1-\delta},$
+$\displaystyle N^{2}d_{1}d_{2}^{4}d_{3}^{3}$ $\displaystyle\ {\,\leqslant}\ D^{3}d_{2}{\,\leqslant}x^{3(\frac{7}{12}+\eta-50\delta)+(\frac{1}{4}-3\eta)}=x^{2-\delta},$
+$\displaystyle Nd_{1}d_{2}^{5}d_{3}^{2}$ $\displaystyle\ {\,\leqslant}\ D^{2}d_{2}^{3}{\,\leqslant}x^{2(\frac{7}{12}+\eta-50\delta)+3(\frac{1}{4}-3\eta)}=x^{\frac{23}{12}-7\eta-100\delta}<x^{2-\delta},$
+using $\eta\in(-\frac{1}{84},\frac{1}{60})$. This gives (3.7). ∎
+The above criterion implies factorizations in the following special cases.   Lemma 3.5.
+Let $D=x^{\frac{7}{12}+\eta-50\delta}$ for $\eta<\frac{1}{60}$. For $r{\,\geqslant}4$, let $x^{\frac{1}{6}+2\eta}>p_{1}{\,\geqslant}\cdots{\,\geqslant}p_{r}$ be primes for which $d=p_{1}\cdots p_{r}\in\mathcal{D}^{+}(D)$. Suppose $d_{2}$ is one of the subproducts in $\{p_{1}p_{4},p_{2}p_{3},p_{2}p_{4},p_{2}p_{3}p_{4}\}$. Then $d$ has a factorization $d=d_{1}d_{2}d_{3}$ satisfying (3.7), provided
+$\displaystyle d_{2}\in[x^{\frac{1}{6}+2\eta},x^{\frac{1}{4}-3\eta}].$      Proof.
+Let $C=D/Nd_{2}$ and note either $p_{1}{\,\leqslant}N$ or $p_{1}{\,\leqslant}C$, since
+$\displaystyle p_{1}^{2}{\,\leqslant}D^{\frac{2}{3}}=x^{\frac{2}{3}(\frac{7}{12}+\eta-50\delta)}<x^{\frac{1}{3}+4\eta-50\delta}{\,\leqslant}D/d_{2}=NC.$
+We proceed by induction on $r{\,\geqslant}4$. As the base case $r=4$, by Lemma 3.4 it suffices for each $b$ to factor $p_{1}\cdots p_{4}/d_{2}=d_{1}d_{3}$ for $d_{1}{\,\leqslant}N,d_{3}{\,\leqslant}C$. Indeed, this holds when $d_{2}=p_{2}p_{3}p_{4}$ since $p_{1}^{2}{\,\leqslant}AC$, and similarly:
+•
+If $d_{2}=p_{2}p_{4}$ then $p_{3}^{2}{\,\leqslant}D/p_{1}p_{2}p_{3}{\,\leqslant}NC/p_{1}$ implies $p_{1}p_{3}=d_{1}d_{3}$ for some $d_{1}{\,\leqslant}N$, $d_{3}{\,\leqslant}C$.
+•
+If $d_{2}=p_{1}p_{4}$ then $p_{3}^{2}{\,\leqslant}D/p_{1}p_{2}p_{3}{\,\leqslant}NC/p_{2}$ implies $p_{2}p_{3}=d_{1}d_{3}$ for some $d_{1}{\,\leqslant}N$, $d_{3}{\,\leqslant}C$.
+•
+If $d_{2}=p_{2}p_{3}$ then $p_{4}^{2}{\,\leqslant}D/p_{1}p_{2}p_{3}{\,\leqslant}NC/p_{1}$ implies $p_{1}p_{4}=d_{1}d_{3}$ for some $d_{1}{\,\leqslant}N$, $d_{3}{\,\leqslant}C$.
+Now for $r{\,\geqslant}5$, we inductively assume a factorization $p_{1}\cdots p_{r-1}=d_{1}d_{2}d_{3}$ with $d_{1}{\,\leqslant}N$, $d_{3}{\,\leqslant}C$. Then $p_{r}^{2}{\,\leqslant}D/p_{1}\cdots p_{r-1}=NC/(ac)$ so either $d_{1}p_{r}{\,\leqslant}N$ or $d_{3}p_{r}{\,\leqslant}C$, extending the factorization. Hence Lemma 3.4 applies again, and completes the proof. ∎
+Finally, if the primes dividing $d$ are small enough, we may use the greedy algorithm to factor $d$ as follows.   Lemma 3.6.
+Let $D=x^{\frac{7}{12}+\eta-50\delta}$ for $\eta<\frac{1}{60}$. For $r{\,\geqslant}4$, let $x^{\frac{1}{6}+2\eta}>p_{1}{\,\geqslant}\cdots{\,\geqslant}p_{r}$ be primes for which $d=p_{1}\cdots p_{r}\in\mathcal{D}^{+}(D)$, and $p_{6}<x^{\frac{1}{12}-5\eta}$ if $r{\,\geqslant}6$. Then $d$ has a factorization $d=abc$ satisfying (3.7), provided there is a factorization $p_{1}p_{2}p_{3}p_{4}=d_{1}d_{2}d_{3}$ satisfying
+(3.9)  $\displaystyle d_{1}{\,\leqslant}Nx^{-\delta},\quad d_{3}{\,\leqslant}x^{1-2\delta}/DN,\quad d_{2}{\,\leqslant}D^{2}/x^{1-3\delta}=x^{\frac{1}{6}+2\eta+3\delta}.$      Proof.
+Let $D_{1}=Nx^{-\delta}$, $D_{2}=D^{2}/x^{1-3\delta}$, $D_{3}=x^{1-2\delta}/(DN)$, so that $d_{i}{\,\leqslant}D_{i}$ by assumption.
+We now greedily append primes to $d_{i}$ while preserving $d_{i}{\,\leqslant}D_{i}$ for all $i$, i.e. where at the $j$th step we replace $d_{i}\mapsto d_{i}p_{j}$ (for one of $i=1,2,3$) provided $d_{i}p_{j}{\,\leqslant}D_{i}$. Starting from $j=5$, we stop either when we have exhausted all primes (i.e. $j=r$), or $d_{i}p_{j}>D_{i}$ for each $i=1,2,3$. In the former case, we have the desired $d_{1}d_{2}d_{3}=d=p_{1}\cdots p_{r}$ and $d_{i}{\,\leqslant}D_{i}$ so we easily get
+$\displaystyle D_{1}$ $\displaystyle=Nx^{-\delta},$
+$\displaystyle N^{2}D_{2}D_{3}^{2}$ $\displaystyle=x^{1-\delta},$
+$\displaystyle N^{2}D_{1}D_{2}^{4}D_{3}^{3}$ $\displaystyle=D^{5}x^{-1+5\delta}{\,\leqslant}x^{5\cdot\frac{3}{5}-1-245\delta}<x^{2-\delta},$
+$\displaystyle ND_{1}D_{2}^{5}D_{3}^{2}$ $\displaystyle=D^{8}x^{-3+10\delta}{\,\leqslant}x^{8\cdot\frac{3}{5}-3-390\delta}<x^{2-\delta}.$
+Thus $d_{1}d_{2}d_{3}=d=p_{1}\cdots p_{r}$ gives the desired factorisation.
+In the latter case, there exists a terminal index $j<r$ for which $d_{i}p_{j}>D_{i}$ for all $i=1,2,3$. Note if $j$ is odd, then $d_{i}p_{j}{\,\leqslant}D_{i}$ for some $i$, since
+$\displaystyle p_{j}^{3}{\,\leqslant}\frac{D}{p_{1}\cdots p_{j-1}}=\frac{D_{1}D_{2}D_{3}}{d_{1}d_{2}d_{3}}.$
+So the terminal $j$ is even with $j{\,\geqslant}6$. By assumption $p_{j}{\,\leqslant}p_{6}{\,\leqslant}x^{\frac{1}{12}-5\eta}$ is smaller than the width of the interval $[x^{\frac{1}{6}+2\eta},x^{\frac{1}{4}-3\eta}]$. And since $d_{2}{\,\leqslant}D_{2}=x^{\frac{1}{6}+2\eta}<d_{2}p_{j}$, we deduce $e_{2}:=d_{2}p_{j}$ lies in the interval $e_{2}\in[x^{\frac{1}{6}+2\eta},x^{\frac{1}{4}-3\eta}]$.
+Thus letting $E_{3}:=D_{2}D_{3}/e_{2}$, for each $l>j$ in turn we shall greedily append the prime $p_{l}$ onto either $d_{1}$ or $d_{3}$ while preserving $d_{1}<D_{1}$ and $d_{3}<E_{3}$. Indeed, for all $l>j$,
+$\displaystyle p_{l}^{2}{\,\leqslant}\frac{D}{p_{1}\cdots p_{l-1}}=\frac{D_{1}D_{2}D_{3}}{d_{1}d_{2}d_{3}p_{j}\cdots p_{l-1}}{\,\leqslant}\frac{D_{1}E_{3}}{d_{1}d_{3}p_{j+1}\cdots p_{l-1}},$
+so there is a factorization $e_{1}e_{3}=d_{1}d_{3}p_{j+1}\cdots p_{l}$ with $e_{1}{\,\leqslant}D_{1}=N$ and $e_{3}{\,\leqslant}E_{3}=D/(Ae_{2}x^{2\delta})$. Hence the result now follows by Lemma 3.4 for the factorization $e_{1}e_{2}e_{3}=d_{1}d_{2}d_{3}p_{j}\cdots p_{l}=p_{1}\cdots p_{l}$. ∎    Proof of Proposition 3.3.
+We shall consider 3 cases, depending on the sizes of $p_{1}$ and $p_{2}p_{3}$ compared to the endpoints of the key interval $[x^{\frac{1}{6}+2\eta},x^{\frac{1}{4}-3\eta}]$.
+CASE 1: $p_{1}{\,\geqslant}D^{2}/x=x^{\frac{1}{6}+2\eta}$.
+Let $d_{2}:=p_{1}$, $C:=D/Nd_{2}$. Note $C=D/Nd_{2}{\,\geqslant}D^{\frac{2}{3}}/N{\,\geqslant}1$.
+Next $D{\,\geqslant}p_{1}^{3}{\,\geqslant}p_{1}p_{2}^{2}$ implies $p_{2}^{2}{\,\leqslant}D/p_{1}=NC$, so either $p_{2}{\,\leqslant}N$ or $p_{2}{\,\leqslant}C$. Similarly, since $p_{1}\cdots p_{j-1}p_{j}^{2}{\,\leqslant}D$ for all $j{\,\leqslant}r$, we get $p_{j}^{2}{\,\leqslant}\frac{AC}{p_{2}\cdots p_{j-1}}$ for $3{\,\leqslant}j{\,\leqslant}r$. As such, we may factor $p_{2}\cdots p_{r}=d_{1}d_{3}$ for $d_{1}{\,\leqslant}N,d_{3}{\,\leqslant}C$. Hence by Lemma 3.4 $p_{1}\cdots p_{r}=d_{1}d_{2}d_{3}$ satisfies (3.7).
+In the remaining cases, we assume $p_{1}<x^{\frac{1}{6}+2\eta}$. By Lemma 3.5, it remains to consider $p_{2}p_{3}>x^{\frac{1}{4}-3\eta}$ or $p_{2}p_{3}<x^{\frac{1}{6}+2\eta}$. Note
+(3.10)  $\displaystyle p_{2}p_{3}{\,\leqslant}p_{1}^{\frac{1}{3}}(p_{1}p_{2}p_{3}^{3})^{\frac{1}{3}}{\,\leqslant}(x^{\frac{1}{6}+2\eta})^{\frac{1}{3}}D^{\frac{1}{3}}=x^{\frac{1}{3}(\frac{1}{6}+\frac{7}{12}+3\eta-50\eta)}<x^{\frac{1}{4}+\eta-16\delta}.$
+CASE 2: $p_{2}p_{3}>x^{\frac{1}{4}-3\eta}$ and $p_{1}<x^{\frac{1}{6}+2\eta}$.
+The proof follows by Lemma 3.5 if $p_{2}p_{4}\in[x^{\frac{1}{6}+2\eta},x^{\frac{1}{4}-3\eta}]$. Thus by definition of $\mathcal{P}_{4}$, in this case we may assume
+(3.11)  $\displaystyle p_{2}p_{4}<x^{\frac{1}{6}+2\eta}.$
+Hence we have $p_{4}<x^{12\eta+50\delta}$, since
+(3.12)  $\displaystyle p_{2}>p_{2}(p_{1}p_{2}p_{3}^{3})/D>(p_{2}p_{3})^{3}/D>x^{3(\frac{1}{4}-3\eta)}/D=x^{\frac{1}{6}-10\eta+50\delta}.$
+If $p_{1}p_{4}>x^{\frac{1}{6}+2\eta}$, then the proof follows by Lemma 3.5 where $d_{2}=p_{1}p_{4}$ is $<x^{(\frac{1}{6}+2\eta)+12\eta+50\delta}<x^{\frac{1}{4}-3\eta}$, since $\eta<\frac{1}{204}-3\delta$.
+Else $p_{1}p_{4}<x^{\frac{1}{6}+2\eta}$. We shall apply Lemma 3.6 with $d_{2}=p_{1}p_{4}$.
+If either $Nx^{-\delta}$ or $x^{1-2\delta}/DN$ is greater than $x^{\frac{1}{4}+\eta-16\delta}{\,\geqslant}p_{2}p_{3}$, by (3.10), then Lemma 3.6 completes the proof with $(d_{1},d_{3})=(p_{2}p_{3},1)$ or $(1,p_{2}p_{3})$, respectively. Otherwise, $Nx^{-\delta},x^{1-2\delta}/DN\in[x^{\frac{1}{6}-2\eta-64\delta},x^{\frac{1}{4}+\eta-16\delta}]$, since $x/D=x^{\frac{5}{12}-\eta+50\delta}$. But then, using $\eta<\frac{1}{108}$,
+$\displaystyle\max(Nx^{-\delta},x^{1-2\delta}/DN){\,\geqslant}\;(x^{1-2\delta}/D)^{\frac{1}{2}}=x^{\frac{5/2}{12}-\eta/2+24\delta}>x^{\frac{1}{6}+2\eta}>p_{2},$
+(3.13)  $\displaystyle\min(Nx^{-\delta},x^{1-2\delta}/DN){\,\geqslant}\;x^{\frac{1}{6}-2\eta-64\delta}>x^{\frac{1}{8}+\eta/2-8\delta}{\,\geqslant}(p_{2}p_{3})^{1/2}{\,\geqslant}p_{3},$
+by (3.10), which suffices again for Lemma 3.6. Note $p_{6}<x^{12\eta+50\delta}<x^{\frac{1}{12}-5\eta}$ when $r{\,\geqslant}6$, using $\eta<\frac{1}{204}-3\delta$.
+CASE 3: $p_{2}p_{3}<x^{\frac{1}{6}+2\eta}$ and $p_{1}<x^{\frac{1}{6}+2\eta}$.
+By Lemma 3.5, it suffices to consider either $p_{1}p_{4}<x^{\frac{1}{6}+2\eta}$ or $p_{1}p_{4}>x^{\frac{1}{4}-3\eta}$.
+Subcase 3.1: $p_{1}p_{4}<x^{\frac{1}{6}+2\eta}$.
+Suppose we can show $p_{6}<x^{\frac{1}{12}-5\eta}$ (when $r{\,\geqslant}6$). Then since $x^{1-3\delta}/D>D^{4}/x^{2-6\delta}$, either $Nx^{-\delta}$ or $x^{1-2\delta}/DN$ is greater than $D^{2}/x^{1-3\delta}$. Thus Lemma 3.6 will complete the proof, with $(d_{1},d_{2},d_{3})=(p_{1}p_{4},p_{2}p_{3},1)$ or $(1,p_{2}p_{3},p_{1}p_{4})$.
+If $p_{1}p_{3}>x^{\frac{1}{4}-3\eta}$ then in this subcase
+$\displaystyle x^{\frac{1}{12}+\eta}>(p_{2}p_{3})^{\frac{1}{2}}{\,\geqslant}p_{3}=p_{4}\frac{p_{1}p_{3}}{p_{1}p_{4}}>p_{4}x^{\frac{1}{12}-5\eta},$
+so $p_{4}<x^{6\eta}$. Hence $p_{6}{\,\leqslant}p_{4}<x^{\frac{1}{12}-5\eta}$ since $\eta<\frac{1}{108}$, which completes the proof.
+Else $p_{1}p_{3}<x^{\frac{1}{4}-3\eta}$. By Lemma 3.5, it suffices $p_{1}p_{3}<x^{\frac{1}{6}+2\eta}$. Then we see $p_{3}>x^{\frac{1}{12}-5\eta}$ implies $p_{1}<x^{\frac{1}{12}+7\eta}$. If further $p_{1}p_{2}>x^{\frac{1}{4}-3\eta}$, then similarly
+$\displaystyle x^{\frac{1}{12}+7\eta}>p_{1}{\,\geqslant}p_{2}=p_{3}\frac{p_{1}p_{2}}{p_{1}p_{3}}>p_{3}x^{\frac{1}{12}-5\eta},$
+so $p_{3}<x^{12\eta}$. Hence $p_{6}{\,\leqslant}p_{3}<x^{\frac{1}{12}-5\eta}$ since $\eta<\frac{1}{204}$, which completes the proof.
+Else $p_{1}p_{2}<x^{\frac{1}{4}-3\eta}$. By Lemma 3.5, we may assume $p_{1}p_{2}<x^{\frac{1}{6}+2\eta}$.
+Similarly, suppose $p_{2}p_{3}p_{4}<x^{\frac{1}{4}-3\eta}$. By Lemma 3.5 we may assume $p_{2}p_{3}p_{4}<x^{\frac{1}{6}+2\eta}$, and so
+$\displaystyle p_{6}{\,\leqslant}(p_{2}p_{3}p_{4})^{\frac{1}{3}}{\,\leqslant}x^{\frac{(2/3)}{12}+(2/3)\eta}{\,\leqslant}x^{\frac{1}{12}-5\eta},$
+using $\eta<\frac{1}{204}$, which completes the proof.
+Thus we may assume $p_{2}p_{3}p_{4}>x^{\frac{1}{4}-3\eta}$. But unless $p_{6}<x^{\frac{1}{12}-5\eta}$, this subcase will contradict the definition of $\mathcal{P}_{6,1}$ in (3.6), hence completing the proof.
+Subcase 3.2: $p_{1}p_{4}>x^{\frac{1}{4}-3\eta}$.
+If $d_{2}=p_{2}p_{3}p_{4}<x^{\frac{1}{6}+2\eta}$, then Lemma 3.6 completes the proof with $(d_{1},d_{3})=(p_{1},1)$ or $(1,p_{1})$, since
+$\displaystyle p_{6}{\,\leqslant}(p_{2}p_{3}p_{4})^{\frac{1}{3}}{\,\leqslant}x^{\frac{1}{3}(\frac{1}{6}+2\eta)}{\,\leqslant}x^{\frac{1}{12}-5\eta}$
+for $\eta<\frac{1}{204}$. And if $p_{2}p_{3}p_{4}\in[x^{\frac{1}{6}+2\eta},x^{\frac{1}{4}-3\eta}]$ the proof follows by Lemma 3.5.
+Else $p_{2}p_{3}p_{4}>x^{\frac{1}{4}-3\eta}$. Note $p_{4}<x^{\frac{1}{12}+\eta}$ and $p_{1}=p_{1}p_{4}/p_{4}>x^{\frac{1}{6}-4\eta}$ and $p_{2}p_{3}p_{4}<x^{\frac{1}{4}+3\eta}$. Also note we may factor $p_{1}p_{4}=d_{1}d_{3}$ for $d_{1}{\,\leqslant}N$, $d_{3}{\,\leqslant}x^{1-2\delta}/DN$ (Indeed this follows if $N$ or $x^{1-2\delta}/DN$ exceeds $x^{\frac{1}{4}+3\eta}{\,\geqslant}p_{1}p_{4}$. Else $N,x^{1-2\delta}/DN\in[x^{\frac{1}{6}-4\eta-2\delta},x^{\frac{1}{4}+3\eta}]$, which also works similarly as with (3.13), since $p_{4}<x^{\frac{1}{12}+\eta}<x^{\frac{1}{6}-4\eta-2\delta}$ and $p_{1}<x^{\frac{1}{6}+2\eta}<x^{\frac{1}{2}(\frac{5}{12}-\eta-\delta)}$ by $\eta<\frac{1}{60}$)
+If further $p_{6}>x^{\frac{1}{12}-5\eta}$, then this subcase contradicts the definition of $\mathcal{P}_{6,2}$ in (3.6). Hence we have $p_{6}{\,\leqslant}x^{\frac{1}{12}-5\eta}$, and so by the above paragraph Lemma 3.6 completes the proof with $d_{2}=p_{2}p_{3}$.
+Combining all cases completes the proof of Proposition 3.3. ∎
+3.1. Refined factorization of $\mathcal{D}^{\textnormal{well}}$
+Proposition 3.3 (programmably) factorizes each $d\in\mathcal{D}^{*}\subset\mathcal{D}^{+}(x^{\frac{7}{12}+\eta})$, and forms the key step to prove the weights $\lambda^{*}$ are programmably factorable. With applications in mind to twin primes, we shall similarly (programmably) factorize certain subsets of the well-factorable support $\mathcal{D}^{\textnormal{well}}$, as in (3.2).
+In the following result, we factorize $d\in\mathcal{D}^{\textnormal{well}}(D)$ for variable level $D\in(x^{\frac{4}{7}},x^{\frac{3}{5}})$, depending on the anatomy of $d$. As $\mathcal{D}^{\pm}\subset\mathcal{D}^{\textnormal{well}}$, this has implications to both upper and lower bounds for the standard linear sieve.   Proposition 3.7.
+Let $\mathcal{D}^{\textnormal{well}}(D)$ as in (3.2) for $D=x^{\frac{7}{12}+\eta-50\delta}$ and $-\frac{1}{84}<\eta<\frac{1}{60}-30\delta$. Let $x^{\frac{1}{4}-3\eta}{\,\geqslant}p_{1}{\,\geqslant}\cdots{\,\geqslant}p_{r}$ be primes for which $d=p_{1}\cdots p_{r}\in\mathcal{D}^{\textnormal{well}}(D)$. Then $d$ has factorization $d=abc$ satisfying (3.7) if $p_{3}\ {\,\leqslant}\ x^{\frac{1}{12}-5\eta}$, or if
+$\displaystyle d_{2}\in[x^{\frac{1}{6}+2\eta},x^{\frac{1}{4}-3\eta}]\qquad\textnormal{with }\ d_{2}\mid p_{1}p_{2}p_{3},d_{2}\neq p_{3}.$      Proof.
+For $i=1,2,3$, suppose $d_{2}=p_{1}\cdots p_{i}$ lies $[x^{\frac{1}{6}+2\eta},x^{\frac{1}{4}-3\eta}]$, and let $A=Nx^{-\delta}$, $C=x^{\delta}D/Nd_{2}$. Since $p_{1}\cdots p_{j-1}p_{j}^{2}{\,\leqslant}D$ for all $i<j{\,\leqslant}r$, we get $p_{j}^{2}{\,\leqslant}\frac{AC}{p_{i+1}\cdots p_{j-1}}$ for $i<j{\,\leqslant}r$. As such, we may factor $p_{i+1}\cdots p_{r}=d_{1}d_{3}$ for $d_{1}{\,\leqslant}A,d_{3}{\,\leqslant}C$. Hence by Lemma 3.4 $p_{1}\cdots p_{r}=d_{1}d_{2}d_{3}$ satisfies (3.7).
+Else, by assumption $p_{1}<x^{\frac{1}{4}-3\eta}$ so we may assume further $p_{1}<x^{\frac{1}{6}+2\eta}$. In particular this gives $p_{1}^{2}{\,\leqslant}D/d_{2}$. For the remaining $d_{2}\mid p_{1}p_{2}p_{3}$:
+•
+If $d_{2}=p_{2}p_{3}$ then $p_{1}^{2}{\,\leqslant}D/d_{2}=AC$ implies $p_{1}{\,\leqslant}A$ or $p_{1}{\,\leqslant}C$.
+•
+If $d_{2}=p_{1}p_{3}$ then $p_{2}^{2}{\,\leqslant}D/d_{2}=AC$ implies $p_{2}{\,\leqslant}A$ or $p_{2}{\,\leqslant}C$.
+•
+If $d_{2}=p_{2}$ then $p_{3}^{2}{\,\leqslant}D/p_{1}d_{2}$ implies a factorization $p_{1}p_{3}=d_{1}d_{3}$ for $d_{1}{\,\leqslant}A,d_{3}{\,\leqslant}C$.
+For each $d_{2}$ above, we factored $p_{1}p_{2}p_{3}=d_{1}d_{2}d_{3}$ for $d_{1}{\,\leqslant}A,d_{3}{\,\leqslant}C$. Since $p_{1}\cdots p_{j-1}p_{j}^{2}{\,\leqslant}D$ for all $j{\,\leqslant}r$, by induction we may factor $p_{1}\cdots p_{r}=d_{1}d_{2}d_{3}$ for $d_{1}{\,\leqslant}A,d_{3}{\,\leqslant}C$. By Lemma 3.4 $p_{1}\cdots p_{r}=d_{1}d_{2}d_{3}$ satisfies (3.7).
+Finally, suppose $p_{3}\ {\,\leqslant}\ x^{\frac{1}{12}-5\eta}$ is less than the width of the interval $[x^{\frac{1}{6}+2\eta},x^{\frac{1}{4}-3\eta}]$. Since $p_{1}<x^{\frac{1}{6}+2\eta}$, we have $p_{1}p_{3}<x^{\frac{1}{4}-3\eta}$ so by the above argument we may assume $d_{2}:=p_{1}p_{3}<x^{\frac{1}{6}+2\eta}$. Then $p_{2}^{3}{\,\leqslant}p_{1}p_{2}^{2}{\,\leqslant}D$ implies
+$\displaystyle p_{2}^{2}{\,\leqslant}x^{\frac{2}{3}(\frac{7}{12}+\eta)}<x^{\frac{5}{12}-\eta+47\delta}=\frac{x^{1-3\delta}}{D},$
+since $\eta<\frac{1}{60}-30\delta$. Thus $p_{2}{\,\leqslant}Nx^{-\delta}$ or $p_{2}{\,\leqslant}x^{1-2\delta}/DN$, so there is a factorization $p_{1}p_{2}p_{3}=d_{1}d_{2}d_{3}$ satisfying (3.9). Hence the same greedy argument as in Lemma 3.6 completes the proof, with $p_{3}$ playing the role of $p_{6}$. ∎
+Taking the maximum valid $\eta$ as above, we may re-express the above factorization of level $x^{\theta}$, $\theta=\frac{7}{12}+\eta$, as follows. Note the maximum $\theta$ for which $t\in[\frac{1}{6}+2\eta,\frac{1}{4}-3\eta]$ is given by
+(3.14)  $\displaystyle\theta(t)=\begin{cases}\frac{2-t}{3}&\text{if}\ \ t>\frac{1}{5},\\
+\frac{1+t}{2}&\text{if}\ \ t{\,\leqslant}\,\frac{1}{5}.\end{cases}$
+Similarly the maximum $\theta=\frac{7}{12}+\eta$ for which $t{\,\leqslant}\frac{1}{12}-5\eta$ is $(3-t)/5$.   Corollary 3.8.
+Let $p_{1}{\,\geqslant}\cdots{\,\geqslant}p_{r}$ be primes and write $p_{i}=x^{t_{i}}$. If $d=p_{1}\cdots p_{r}\in\mathcal{D}^{\textnormal{well}}(x^{\theta-50\delta})$, then there is a factorization $d=d_{1}d_{2}d_{3}$ satisfying (3.7) provided
+$\displaystyle\theta\ {\,\leqslant}\ \theta(t_{1}),$
+for $\theta(t)$ as in (3.14). Moreover if $t_{1}{\,\leqslant}\,\frac{1}{5}$, then it suffices that
+(3.15)  $\displaystyle\theta\ {\,\leqslant}\ \theta(t_{1},t_{2},t_{3}):=\max\Big\{\,$ $\displaystyle\frac{3-t_{3}}{5},\,\theta(t_{1}),\,\theta(t_{2}),\,\theta(t_{1}+t_{2}+t_{3}),$
+$\displaystyle\ \ \theta(t_{1}+t_{2}),\,\theta(t_{1}+t_{3}),\,\theta(t_{2}+t_{3})\Big\}.$
+4. Modification of the linear sieve
+In this section we shall bound the modified linear sieve, analogous to the bounds for the linear sieve (sometimes called the Jurkat–Richert theorem). This bound will form the basis for our final result in the next section, in which we modify the construction of Iwaniec’s weights.   Proposition 4.1.
+Let ${\varepsilon}>0$ be sufficiently small. For $\eta{\,\leqslant}\frac{1}{204}$, the modified weights $\lambda^{*}$ as in (3.4) of level $D=x^{\frac{7}{12}+\eta-{\varepsilon}}$ satisfy
+$\displaystyle S(\mathcal{A},z)\ {\,\leqslant}\ |\mathcal{A}|V(z)\Big(F^{*}(\tfrac{\log D}{\log z})+o(1)\Big)+\sum_{d\mid P(z)}\lambda^{*}(d)\,r_{\mathcal{A}}(d),$
+where $F^{*}=F^{*}_{\eta}$ is a function satisfying $F^{*}(s)=F(s)+O(\eta^{5})$ for $F$ as in (2.5).    Remark 4.2.
+It suffices for our purposes to obtain qualitative error $o(1)$ in the factor accompanying $F^{*}$. Though as with the Jurkat–Richert theorem, with greater care one should obtain a quantitative refinement, e.g. $O((\log D)^{-1/6})$. See (12.4)–(12.8) in [11].
+We now adapt the proof. Let $D=x^{\frac{7}{12}+\eta}$ and $D_{0}=x^{\frac{7}{12}}$. For $n{\,\geqslant}1$, primes $p_{1}{\,\geqslant}\cdots{\,\geqslant}p_{n}$, if $p_{1}\cdots p_{n}\notin\mathcal{D}^{+}(D)$ then there exists a minimal index $l{\,\leqslant}n$ such that $p_{1}\cdots p_{l}\notin\mathcal{D}^{+}(D)$. By definition such minimal $l$ is odd. (Explicitly, this occurs when $p_{1}\cdots p_{l-1}p_{l}^{3}>D$ but $p_{1}\cdots p_{m-1}p_{m}^{3}{\,\leqslant}D$ for all odd $m<l$.) Similarly, if $p_{1}\cdots p_{n}\notin\mathcal{D}^{*}$ there exists a minimal index $l{\,\leqslant}n$ such that $p_{1}\cdots p_{l}\notin\mathcal{D}^{*}$, which is also odd.
+Indeed, to show this let $l{\,\leqslant}n$ be the minimal index such that $p_{1}\cdots p_{l}\notin\mathcal{D}^{*}$. If $(p_{1},\ldots,p_{j})\notin\mathcal{P}_{j}$ for all $j{\,\leqslant}l$, $j\in\{4,6\}$, then clearly $l>j$ must be odd, as with $\mathcal{D}^{+}(D)$. On the other hand, if $(p_{1},\ldots,p_{j})\in\mathcal{P}_{j}$ for some $j{\,\leqslant}l$, $j\in\{4,6\}$, a priori one might expect $l$ could be even. However, the key point in this case is that $p_{1}\cdots p_{j}\in\mathcal{D}^{+}(D_{0})\subset\mathcal{D}^{*}$ (since $p_{1}\cdots p_{j}\approx D^{\frac{6}{7}}$ by definition of $\mathcal{P}_{j}$). Thus $l>j$ is the minimal index such that $p_{1}\cdots p_{l}\notin\mathcal{D}^{+}(D_{0})$, and hence must be odd as claimed.
+Using this minimal index, we show the following lemma.   Lemma 4.3.
+Let $h$ be a multiplicative function with $0{\,\leqslant}h(p){\,\leqslant}1$ for all primes $p$. Then we have
+$\displaystyle\prod_{p\mid n}(1-h(p))\ {\,\leqslant}\ \sum_{d\mid n}\lambda^{*}(d)h(d).$      Proof.
+Note if $h=1$ identically, we interpret the product as ${\mathbf{1}}_{n=1}$. Now by definition,
+$\displaystyle\sum_{d\mid n}\lambda^{*}(d)h(d)-\prod_{p\mid n}(1-h(p))\ =\ \sum_{\begin{subarray}{c}d\mid n\\
+d\in\mathcal{D}^{*}\end{subarray}}\mu(d)h(d)-\sum_{d\mid n}\mu(d)h(d)\ =\ -\sum_{\begin{subarray}{c}d\mid n\\
+d\notin\mathcal{D}^{*}\end{subarray}}\mu(d)h(d).$
+Then splitting up $d\notin\mathcal{D}^{*}$ by its minimal index,
+$\displaystyle-\sum_{\begin{subarray}{c}d\mid n\\
+d\notin\mathcal{D}^{*}\end{subarray}}\mu(d)h(d)$ $\displaystyle=\sum_{\text{odd }l}\sum_{\begin{subarray}{c}p_{l}<\cdots<p_{1}<z\\
+p_{1}\cdots p_{l-1}\in\mathcal{D}^{*}\\
+p_{1}\cdots p_{l}\notin\mathcal{D}^{*}\end{subarray}}h(p_{1}\cdots p_{l})\sum_{\begin{subarray}{c}p_{1}\cdots p_{l}b\mid n\\
+b\mid P(p_{l})\end{subarray}}\mu(b)h(b)\ {\,\geqslant}\ 0,$
+since $h{\,\geqslant}0$ and the inner sum over $b$ factors as $\prod_{p\mid(P(p_{l}),n)}(1-h(p)){\,\geqslant}0$, since $h(p){\,\leqslant}1$. ∎
+By Lemma 4.3 with $h(d)=1$, we have
+(4.1)  $\displaystyle{\mathbf{1}}_{n=1}\ {\,\leqslant}\ \sum_{d\mid n}\lambda^{*}(d),$
+in which case we obtain
+$\displaystyle S(\mathcal{A},\mathcal{P},z)$ $\displaystyle=\sum_{n\in A}{\mathbf{1}}_{(n,P(z))=1}\ {\,\leqslant}\ \sum_{n\in A}\sum_{d\mid(n,P(z))}\lambda^{*}(d)=\sum_{d\mid P(z)}\lambda^{*}(d)|\mathcal{A}_{d}|$
+(4.2)   $\displaystyle\qquad=X\sum_{d\mid P(z)}\lambda^{*}(d)\,g(d)+\sum_{d\mid P(z)}\lambda^{*}(d)\,r_{\mathcal{A}}(d)\ =:\ XV^{*}(D,z)+R^{*}_{\mathcal{A}}(D,z).$
+Following Lemma 4.3 with $h=g$, we have the identity
+(4.3)  $\displaystyle V^{*}(D,z)$ $\displaystyle:=\sum_{\begin{subarray}{c}d\mid P(z)\\
+d\in\mathcal{D}^{*}\end{subarray}}\mu(d)g(d)=V(z)+\sum_{\text{odd }n}\sum_{\begin{subarray}{c}p_{n}<\cdots<p_{1}<z\\
+p_{1}\cdots p_{n-1}\in\mathcal{D}^{*}\\
+p_{1}\cdots p_{n}\notin\mathcal{D}^{*}\end{subarray}}g(p_{1}\cdots p_{n})V(p_{n}),$
+and similarly
+(4.4)  $\displaystyle V^{+}(D,z)$ $\displaystyle=V(z)+\sum_{\text{odd }n}\sum_{\begin{subarray}{c}p_{n}<\cdots<p_{1}<z\\
+p_{1}\cdots p_{n-1}\in\mathcal{D}^{+}(D)\\
+p_{1}\cdots p_{n}\notin\mathcal{D}^{+}(D)\end{subarray}}g(p_{1}\cdots p_{n})V(p_{n})\ =:\ V(z)+\sum_{\text{odd }n}V_{n}(D,z).$
+Then the difference of $V^{*}$ and $V^{+}$ is
+(4.5)  $\displaystyle V^{*}(D,z)\ -\ $ $\displaystyle V^{+}(D,z)\ =\ \sum_{\text{odd }n}\sum_{p_{n}<\cdots<p_{1}<z}g(p_{1}\cdots p_{n})V(p_{n})\,{\bf\Delta},$
+where ${\bf\Delta}$ is the difference of indicator functions,
+$\displaystyle{\bf\Delta}:=\ {\mathbf{1}}_{\begin{subarray}{c}p_{1}\cdots p_{n}\notin\mathcal{D}^{*}\\
+p_{1}\cdots p_{n-1}\in\mathcal{D}^{*}\end{subarray}}\ -\ {\mathbf{1}}_{\begin{subarray}{c}p_{1}\cdots p_{n}\notin\mathcal{D}^{+}(D)\\
+p_{1}\cdots p_{n-1}\in\mathcal{D}^{+}(D)\end{subarray}}$ $\displaystyle\ =\ {\mathbf{1}}_{\begin{subarray}{c}p_{1}\cdots p_{n}\in\mathcal{D}^{+}(D)\setminus\mathcal{D}^{*}\\
+p_{1}\cdots p_{n-1}\in\mathcal{D}^{*}\end{subarray}}\ -\ {\mathbf{1}}_{\begin{subarray}{c}p_{1}\cdots p_{n}\notin\mathcal{D}^{+}(D)\\
+p_{1}\cdots p_{n-1}\in\mathcal{D}^{+}(D)\setminus\mathcal{D}^{*}\end{subarray}},$
+recalling $\mathcal{D}^{*}\subset\mathcal{D}^{+}(D)$. Note if a point is $(p_{1},..,p_{6})\in\mathcal{P}_{6}$ then its projection is $(p_{1},..,p_{4})\notin\mathcal{P}_{4}$. So by definitions of $\mathcal{D}^{*}$, $\mathcal{D}^{+}(D)$ from (3.5), (3.1), for odd $n$ we have the identities,
+(4.6)  $\displaystyle{\mathbf{1}}_{\begin{subarray}{c}p_{1}\cdots p_{n}\in\mathcal{D}^{+}(D)\setminus\mathcal{D}^{*}\\
+p_{1}\cdots p_{n-1}\in\mathcal{D}^{*}\end{subarray}}$ $\displaystyle=\sum_{\begin{subarray}{c}j\in\{4,6\}\\
+j<n\end{subarray}}{\mathbf{1}}_{(p_{1},..,p_{j})\in\mathcal{P}_{j}}\cdot{\mathbf{1}}_{\begin{subarray}{c}p_{1}\cdots p_{n}\in\mathcal{D}^{+}(D)\setminus\mathcal{D}^{+}(D_{0})\\
+p_{1}\cdots p_{n-1}\in\mathcal{D}^{+}(D_{0})\end{subarray}},$
+(4.7)  $\displaystyle{\mathbf{1}}_{\begin{subarray}{c}p_{1}\cdots p_{n}\notin\mathcal{D}^{+}(D)\\
+p_{1}\cdots p_{n-1}\in\mathcal{D}^{+}(D)\setminus\mathcal{D}^{*}\end{subarray}}$ $\displaystyle=\sum_{\begin{subarray}{c}j\in\{4,6\}\\
+j<n\end{subarray}}{\mathbf{1}}_{(p_{1},..,p_{j})\in\mathcal{P}_{j}}\cdot{\mathbf{1}}_{\begin{subarray}{c}p_{1}\cdots p_{n}\notin\mathcal{D}^{+}(D)\\
+p_{1}\cdots p_{n-1}\in\mathcal{D}^{+}(D)\setminus\mathcal{D}^{+}(D_{0})\end{subarray}}.$
+We may plug (4.6) and (4.7) into ${\bf\Delta}$. In addition, we strategically add and subtract the indicator function of $\{p_{1}\cdots p_{n}\notin\mathcal{D}^{+}(D)$, $p_{1}\cdots p_{n-1}\in\mathcal{D}^{+}(D_{0})\}$, which together give
+$\displaystyle{\bf\Delta}$ $\displaystyle\ =\ \sum_{\begin{subarray}{c}j\in\{4,6\}\\
+j<n\end{subarray}}{\mathbf{1}}_{(p_{1},..,p_{j})\in\mathcal{P}_{j}}\cdot\bigg({\mathbf{1}}_{\begin{subarray}{c}p_{1}\cdots p_{n}\in\mathcal{D}^{+}(D)\setminus\mathcal{D}^{+}(D_{0})\\
+p_{1}\cdots p_{n-1}\in\mathcal{D}^{+}(D_{0})\end{subarray}}-{\mathbf{1}}_{\begin{subarray}{c}p_{1}\cdots p_{n}\notin\mathcal{D}^{+}(D)\\
+p_{1}\cdots p_{n-1}\in\mathcal{D}^{+}(D)\setminus\mathcal{D}^{+}(D_{0})\end{subarray}}\bigg)$
+$\displaystyle=\sum_{\begin{subarray}{c}j\in\{4,6\}\\
+j<n\end{subarray}}{\mathbf{1}}_{(p_{1},..,p_{j})\in\mathcal{P}_{j}}\cdot\bigg({\mathbf{1}}_{\begin{subarray}{c}p_{1}\cdots p_{n}\in\mathcal{D}^{+}(D)\setminus\mathcal{D}^{+}(D_{0})\\
+p_{1}\cdots p_{n-1}\in\mathcal{D}^{+}(D_{0})\end{subarray}}+{\mathbf{1}}_{\begin{subarray}{c}p_{1}\cdots p_{n}\notin\mathcal{D}^{+}(D)\\
+p_{1}\cdots p_{n-1}\in\mathcal{D}^{+}(D_{0})\end{subarray}}$
+$\displaystyle\qquad\qquad\qquad\qquad\qquad\qquad-{\mathbf{1}}_{\begin{subarray}{c}p_{1}\cdots p_{n}\notin\mathcal{D}^{+}(D)\\
+p_{1}\cdots p_{n-1}\in\mathcal{D}^{+}(D)\setminus\mathcal{D}^{+}(D_{0})\end{subarray}}-{\mathbf{1}}_{\begin{subarray}{c}p_{1}\cdots p_{n}\notin\mathcal{D}^{+}(D)\\
+p_{1}\cdots p_{n-1}\in\mathcal{D}^{+}(D_{0})\end{subarray}}\bigg)$
+$\displaystyle\ =\ \sum_{\begin{subarray}{c}j\in\{4,6\}\\
+j<n\end{subarray}}{\mathbf{1}}_{(p_{1},..,p_{j})\in\mathcal{P}_{j}}\cdot\bigg({\mathbf{1}}_{\begin{subarray}{c}p_{1}\cdots p_{n}\notin\mathcal{D}^{+}(D_{0})\\
+p_{1}\cdots p_{n-1}\in\mathcal{D}^{+}(D_{0})\end{subarray}}-{\mathbf{1}}_{\begin{subarray}{c}p_{1}\cdots p_{n}\notin\mathcal{D}^{+}(D)\\
+p_{1}\cdots p_{n-1}\in\mathcal{D}^{+}(D)\end{subarray}}\bigg).$
+Thus plugging ${\bf\Delta}$ back into (4.5) gives
+$\displaystyle V^{*}(D,z)\ -\ $ $\displaystyle V^{+}(D,z)\ =\ \sum_{j\in\{4,6\}}\sum_{\begin{subarray}{c}p_{j}<\cdots<p_{1}<z\\
+(p_{1},..,p_{j})\in\mathcal{P}_{j}\end{subarray}}\sum_{\text{odd }n>j}\times$
+$\displaystyle\times\sum_{p_{n}<\cdots p_{j+1}<p_{j}}g(p_{1}\cdots p_{n})V(p_{n})\bigg({\mathbf{1}}_{\begin{subarray}{c}p_{1}\cdots p_{n}\notin\mathcal{D}^{+}(D_{0})\\
+p_{1}\cdots p_{n-1}\in\mathcal{D}^{+}(D_{0})\end{subarray}}-{\mathbf{1}}_{\begin{subarray}{c}p_{1}\cdots p_{n}\notin\mathcal{D}^{+}(D)\\
+p_{1}\cdots p_{n-1}\in\mathcal{D}^{+}(D)\end{subarray}}\bigg).$
+Recalling the definition of $V_{n}(D,z)$ in (4.4), since $g$ is multiplicative we have
+$\displaystyle V^{*}(D,z)$ $\displaystyle-V^{+}(D,z)$
+$\displaystyle=\ \sum_{j\in\{4,6\}}\sum_{\begin{subarray}{c}p_{j}<\cdots<p_{1}<z\\
+(p_{1},..,p_{j})\in\mathcal{P}_{j}\end{subarray}}g(p_{1}\cdots p_{j})\sum_{\text{odd }n>j}\Big(V_{n-j}\big(\tfrac{D_{0}}{p_{1}\cdots p_{j}},p_{j}\big)-V_{n-j}\big(\tfrac{D}{p_{1}\cdots p_{j}},p_{j}\big)\Big)$
+(4.8)   $\displaystyle=\sum_{j\in\{4,6\}}\sum_{\begin{subarray}{c}p_{j}<\cdots<p_{1}<z\\
+(p_{1},..,p_{j})\in\mathcal{P}_{j}\end{subarray}}g(p_{1}\cdots p_{j})\Big(V^{+}\big(\tfrac{D_{0}}{p_{1}\cdots p_{j}},p_{j}\big)-V^{+}\big(\tfrac{D}{p_{1}\cdots p_{j}},p_{j}\big)\Big).$
+as $V^{+}(D,z)-V^{+}(D^{\prime},z)=\sum_{\text{odd }n}[V_{n}(D,z)-V_{n}(D^{\prime},z)]$.
+Now assuming the two-sided condition (2.3) for $g$, the proof of [11, Theorem 11.12] (c.f. (12.4)–(12.8)) gives asymptotic equality,
+(4.9)  $\displaystyle V^{+}(D,z)\ $ $\displaystyle=\ V(z)\Big\{F(\tfrac{\log D}{\log z})\ +\ O\big((\log D)^{-1/6}\big)\Big\}\qquad(z{\,\leqslant}D),$
+so that (4.8) becomes
+$\displaystyle V^{*}(D,z)\ $ $\displaystyle=\ V(z)\Big\{F(\tfrac{\log D}{\log z})\ +\ O\big((\log D)^{-\frac{1}{6}}\big)\Big\}$
+(4.10)   $\displaystyle+\sum_{j\in\{4,6\}}\sum_{\begin{subarray}{c}p_{j}<\cdots<p_{1}<z\\
+(p_{1},..,p_{j})\in\mathcal{P}_{j}\end{subarray}}g(p_{1}\cdots p_{j})V(p_{j})\times$
+$\displaystyle\qquad\quad\times\Big\{F(\tfrac{\log D_{0}/p_{1}\cdots p_{j}}{\log p_{j}})-F(\tfrac{\log D/p_{1}\cdots p_{j}}{\log p_{j}})\ +\ O\big(\log\big(\tfrac{D}{p_1\cdots p_j}\big)^{-\frac{1}{6}}\big)\Big\}$
+By partial summation and the prime number theorem, for each $j$ we have,
+$\displaystyle\sum_{\begin{subarray}{c}p_{j}<\cdots<p_{1}<z\\
+(p_{1},..,p_{j})\in\mathcal{P}_{j}\end{subarray}}g(p_{1}$ $\displaystyle\cdots p_{j})V(p_{j})F(\tfrac{\log D_{0}/p_{1}\cdots p_{j}}{\log p_{j}})$
+$\displaystyle=(\tfrac{7}{12}+\eta)\int_{(x_{1},..,x_{j})\in P_{j}}\frac{\differential{x_1}\cdots\differential{x_j}}{x_{1}\cdots x_{j-1}x_{j}^{2}}F\Big(\tfrac{\frac{7}{12}-x_{1}-\cdots x_{j}}{x_{j}}\Big)+O\big((\log D)^{-\frac{1}{6}}\big).$
+Here $P_{j}$ is the polytope in Euclidean space ${\mathbb{R}}^{j}$ corresponding to $\mathcal{P}_{j}$, as below.
+Hence from (4.10), we obtain
+(4.11)  $\displaystyle V^{*}(D,z)=V(z)\Big\{F^{*}(\tfrac{\log D}{\log z})\ +\ O\big((\log D)^{-\frac{1}{6}}\big)\Big\}\qquad(z{\,\leqslant}D),$
+where the function $F^{*}$ satisfies
+(4.12)  $\displaystyle sF^{*}(s)\ -\ sF($ $\displaystyle s)\ =$
+$\displaystyle(\tfrac{7}{12}+\eta)$ $\displaystyle\cdot\sum_{j\in\{4,6\}}\int_{(x_{1},..,x_{j})\in P_{j}}\frac{\differential{x_1}\cdots\differential{x_j}}{x_{1}\cdots x_{j-1}x_{j}^{2}}\bigg[F\Big(\tfrac{\frac{7}{12}-x_{1}-\cdots x_{j}}{x_{j}}\Big)-F\Big(\tfrac{\frac{7}{12}+\eta-x_{1}-\cdots x_{j}}{x_{j}}\Big)\bigg].$
+Namely, $P_{4}\subset{\mathbb{R}}^{4}$ is given by
+$\displaystyle P_{4}=\{(x_{1},...,x_{4})\in\mathrm{D}^{+}(\tfrac{7}{12}+\eta)\;$ $\displaystyle:\;x_{1}<\tfrac{1}{6}+2\eta\ \text{ and }\ x_{2}+x_{4}>\tfrac{1}{4}-3\eta\},$
+and $P_{6}=P_{6,1}\cup P_{6,2}\subset{\mathbb{R}}^{6}$ is given by
+(4.13)  $\displaystyle P_{6,1}=\{(x_{1},...,x_{6})\in\mathrm{D}^{+}(\tfrac{7}{12}+\eta)\;$ $\displaystyle:\;x_{1}+x_{2}<\tfrac{1}{6}+2\eta\ \text{ and }\ x_{6}>\tfrac{1}{12}-5\eta$
+$\displaystyle\qquad\text{ and }\ x_{2}+x_{3}+x_{4}>\tfrac{1}{4}-3\eta\},$
+$\displaystyle P_{6,2}=\{(x_{1},...,x_{6})\in\mathrm{D}^{+}(\tfrac{7}{12}+\eta)\;$ $\displaystyle:\;x_{1},\;x_{2}+x_{3}<\tfrac{1}{6}+2\eta\ \text{ and }\ x_{6}>\tfrac{1}{12}-5\eta$
+$\displaystyle\qquad\text{ and }\ x_{1}+x_{4},\;x_{2}+x_{3}+x_{4}>\tfrac{1}{4}-3\eta\},$
+Similarly, $\mathrm{D}^{+}$ is the set in Euclidean space corresponding to $\mathcal{D}^{+}$, namely,
+$\displaystyle\mathrm{D}^{+}(\tau)=\{(x_{1},\ldots,x_{r})\;:$ $\displaystyle\;x_{1}>\cdots>x_{r}>0,$
+$\displaystyle\text{ and }x_{1}+\cdots x_{l-1}+3x_{l}<\tau\ \text{ for each odd }1{\,\leqslant}l{\,\leqslant}r\}.$
+Hence Proposition 4.1 follows.
+4.1. Sieve function computation
+We now compute $F^{*}$ in terms of $F$.   Proposition 4.4.
+Let $\eta=\frac{1}{204}$. Then for $1{\,\leqslant}\;s{\,\leqslant}\;3$, we have
+(4.14)  $\displaystyle F^{*}(s)\ {\,\leqslant}\ 1.000081\,F(s).$      Proof.
+From (4.12) we have
+(4.15)  $\displaystyle sF^{*}(s)=sF(s)+\big(\tfrac{7}{12}+\eta\big)\cdot 2e^{\gamma}\eta(J_{4}+J_{6}),$
+for integrals $J_{j}$, $j\in\{4,6\}$,
+$\displaystyle J_{j}\ $ $\displaystyle:=\ \frac{1}{2e^{\gamma}\eta}\int_{(x_{1},..,x_{j})\in P_{j}}\frac{\differential{x_1}\cdots\differential{x_j}}{x_{1}\cdots x_{j-1}x_{j}^{2}}\bigg[F\Big(\tfrac{\frac{7}{12}-x_{1}-\cdots x_{j}}{x_{j}}\Big)-F\Big(\tfrac{\frac{7}{12}+\eta-x_{1}-\cdots x_{j}}{x_{j}}\Big)\bigg]$
+$\displaystyle=\ \int_{(x_{1},..,x_{j})\in P_{j}}\frac{\differential{x_1}\cdots\differential{x_j}}{x_{1}\cdots x_{j}}\Big[(\tfrac{7}{12}-x_{1}-\cdots x_{j})(\tfrac{7}{12}+\eta-x_{1}-\cdots x_{j})\Big]^{-1},$
+since $sF(s)=2e^{\gamma}$ for $s\in[1,3]$. In particular $|P_{j}|=O(\eta^{j})$ implies $J_{j}=O(\eta^{j})$, and so from (4.15) we obtain $F^{*}(s)=F(s)+O(\eta^{5})$.
+For $\eta=\frac{1}{204}$, we use Mathematica44 4 The Mathematica package and code are available at arxiv.org/abs/2109.02851 to compute that
+(4.16)  $\displaystyle J_{4}\ {\,\leqslant}\ 0.016896.$
+Next we bound $J_{6}$. For $(x_{1},..,x_{6})\in P_{6}$ we have $x_{4}<\frac{1}{2}(x_{2}+x_{3})<\frac{1}{12}+\eta$ and $\frac{7}{12}+\eta-x_{1}-\cdots x_{6}>x_{5}$ so
+$\displaystyle J_{6}\ {\,\leqslant}\ \int_{\overline{P_{6}}}$ $\displaystyle\frac{\differential{x_1}\differential{x_2}\differential{x_3}}{x_{1}x_{2}x_{3}}\int_{\frac{1}{12}-5\eta<x_{6}<x_{5}<x_{4}<\frac{1}{12}+\eta}\frac{\differential{x_4}\differential{x_5}\differential{x_6}}{x_{4}x_{5}^{2}x_{6}(x_{5}-\eta)},$
+where $\overline{P_{6}}=\overline{P_{6,1}}\cup\overline{P_{6,2}}$ is the (3-dimensional) projection of $P_{6}$, given explicitly by
+$\displaystyle\overline{P_{6,1}}=\{(x_{1},x_{2},x_{3})\in\mathrm{D}^{+}(\tfrac{7}{12}+\eta)\;$ $\displaystyle:\;x_{1}+x_{2}<\tfrac{1}{6}+2\eta\ \text{ and }\ x_{3}>\tfrac{1}{12}-5\eta$
+$\displaystyle\qquad\text{ and }\ x_{2}+2x_{3}>\tfrac{1}{4}-3\eta\},$
+$\displaystyle\overline{P_{6,2}}=\{(x_{1},x_{2},x_{3})\in\mathrm{D}^{+}(\tfrac{7}{12}+\eta)\;$ $\displaystyle:\;x_{1},\,x_{2}+x_{3}<\tfrac{1}{6}+2\eta\ \text{ and }\ x_{3}>\tfrac{1}{12}-5\eta$
+$\displaystyle\qquad\ \text{ and }\ x_{1}+x_{3},\;x_{2}+2x_{3}>\tfrac{1}{4}-3\eta\}.$
+For $\eta=\frac{1}{204}$, we compute $J_{6}\ {\,\leqslant}\ (J_{6,1}+J_{6,2})J_{6,0}$ where
+$\displaystyle J_{6,0}$ $\displaystyle=\int_{\frac{1}{12}-5\eta<x_{6}<x_{5}<x_{4}<\frac{1}{12}+\eta}\frac{\differential{x_4}\differential{x_5}\differential{x_6}}{x_{4}x_{5}^{2}x_{6}(x_{5}-\eta)}\ {\,\leqslant}\ 2.33838,$
+$\displaystyle J_{6,1}$ $\displaystyle=\int_{\overline{P_{6,1}}}\frac{\differential{x_1}\differential{x_2}\differential{x_3}}{x_{1}x_{2}x_{3}}\ {\,\leqslant}\ 0.000806853,$
+$\displaystyle J_{6,2}$ $\displaystyle=\int_{\overline{P_{6,2}}}\frac{\differential{x_1}\differential{x_2}\differential{x_3}}{x_{1}x_{2}x_{3}}\ {\,\leqslant}\ 0.00397946.$
+Hence combining with (4.16), for $s\in[1,3]$ we conclude
+$\displaystyle\frac{F^{*}(s)}{F(s)}\ {\,\leqslant}\ 1+(\tfrac{7}{12}+\eta)\cdot\eta\big(J_{4}+(J_{6,1}+J_{6,2})J_{6,0}\big)\ {\,\leqslant}\ 1.000081.$
+5. Factorable remainder, after Iwaniec
+In Theorem 2.10, Iwaniec constructed a well-factorable variant $\widetilde{\lambda}^{\pm}$ of the weights $\lambda^{\pm}$ from the (Jurkat–Richert) linear sieve. In this section, we prove Theorem 2.12 for the programmably factorable variant $\widetilde{\lambda}^{*}$ by adapting Iwaniec’s construction, similarly building on the Jurkat–Richert type Proposition 4.1 that we obtained in the previous section. We shall also prove a technical variation on this result, with a variable level depending on anatomy of the moduli.
+To set up the construction, we first adapt [11, Proposition 12.18]. Denote $P(z,u)=P(z)/P(u)=\prod_{u<p{\,\leqslant}z}p$.   Proposition 5.1.
+Let $\eta>0$, and $D=x^{(\frac{7}{12}+\eta)/(1+{\varepsilon}+\tau)}$ for ${\varepsilon}>0$ sufficiently small. Let ${\bf D}_{r}^{*}$ be defined by (5.8). Let $\lambda^{(r)}$ be the standard (upper and lower, for $r$ odd and even, resp.) weights for the linear sieve of level $D^{\varepsilon}$. Then for $u=D^{{\varepsilon}^{2}}$, $\tau={\varepsilon}^{9}$,
+$\displaystyle S(\mathcal{A},z)$ $\displaystyle\ {\,\leqslant}\ |\mathcal{A}|V(z)\big\{F^{*}(s)+O({\varepsilon}^{5})\big\}$
+(5.1)   $\displaystyle+\sum_{0{\,\leqslant}r{\,\leqslant}{\varepsilon}^{-2}}\sum_{(D_{1},..,D_{r})\in\mathbf{D}_{r}^{*}}\frac{(-1)^{r}}{\gamma(D_{1},\ldots,D_{r})}\sum_{\begin{subarray}{c}p_{1}\cdots p_{r}\mid P(z,u)\\
+D_{j}<p_{j}{\,\leqslant}D_{j}^{1+\tau}\end{subarray}}\sum_{\begin{subarray}{c}b\mid P(u)\\
+b{\,\leqslant}D^{{\varepsilon}}\end{subarray}}\lambda^{(r)}(b)\,r_{\mathcal{A}}(bp_{1}\cdots p_{r}).$      Proof.
+First we write
+(5.2)  $\displaystyle S(\mathcal{A},z)\ {\,\leqslant}\ S^{*}(\mathcal{A},z)-\sum_{\textnormal{odd }n{\,\leqslant}N}S_{n}(\mathcal{A},z)$
+for any $N{\,\geqslant}1$, where
+$\displaystyle S^{*}(\mathcal{A},z):=\sum_{0{\,\leqslant}r{\,\leqslant}{\varepsilon}^{-2}}(-1)^{r}\sum_{\begin{subarray}{c}u{\,\leqslant}p_{r}<\cdots p_{1}<z\\
+p_{1}\cdots p_{r}\in\mathcal{D}^{*}\end{subarray}}|\mathcal{A}_{p_{1}\cdots p_{r}}|,\quad S_{n}(\mathcal{A},z):=\sum_{\begin{subarray}{c}p_{n}<\cdots<p_{1}<z\\
+p_{1}\cdots p_{n-1}\in\mathcal{D}^{*}\\
+p_{1}\cdots p_{n}\notin\mathcal{D}^{*}\end{subarray}}S(\mathcal{A}_{p_{1}\cdots p_{n}},p_{n}).$
+We apply the inequality (5.2), not for $\mathcal{A}=(a_{n})$ itself but rather for the subsequence $\tilde{\mathcal{A}}=(a_{n}{\mathbf{1}}_{(n,P(u))=1})$. Here we take $u=D^{{\varepsilon}^{2}}$, and then return to $\mathcal{A}$ by means of the Fundamental Lemma.
+Let $z=D^{1/s}$ with $2{\,\leqslant}s{\,\leqslant}{\varepsilon}^{-1}$. Since $z>u$, the only change to the above bound (5.2) when passing to $\tilde{\mathcal{A}}$ is the term $S^{*}(\tilde{\mathcal{A}},z)$, provided that $N$ is not too large in terms of ${\varepsilon}$. Specifically, we require the lower bound for $p_{n}$ (by induction, the linear sieve conditions imply $p_{1}\cdots p_{m}<D^{1-2^{-m}}$)
+(5.3)  $\displaystyle p_{n}{\,\geqslant}(D/p_{1}\cdots p_{n-1})^{1/3}{\,\geqslant}D^{2^{1-N}/3}$
+to be larger than $u=D^{{\varepsilon}^{2}}$, which certainly holds provided
+(5.4)  $\displaystyle N{\,\leqslant}\frac{1}{2}\log\frac{1}{{\varepsilon}}.$
+Now it remains to evaluate $S^{*}(\tilde{\mathcal{A}},z)$,
+(5.5)  $\displaystyle S^{*}(\tilde{\mathcal{A}},z)=\sum_{0{\,\leqslant}r{\,\leqslant}{\varepsilon}^{-2}}(-1)^{r}\sum_{\begin{subarray}{c}u{\,\leqslant}p_{r}<\cdots p_{1}<z\\
+p_{1}\cdots p_{r}\in\mathcal{D}^{*}\end{subarray}}|\tilde{\mathcal{A}}_{p_{1}\cdots p_{r}}|.$
+For each $r$, we break the range in the inner sum into boxes. Namely, we let $D_{1},...,D_{r}$ run over numbers of form
+(5.6)  $\displaystyle D^{{\varepsilon}^{2}(1+\tau)^{j}},\quad j=0,1,2,\ldots$
+with $\tau={\varepsilon}^{9}$. We denote by $\mathbf{D}_{r}^{+}=\mathbf{D}_{r}^{+}(D)$ the set of $r$-tuples $(D_{1},...,D_{r})$ with $D_{r}{\,\leqslant}\cdots{\,\leqslant}D_{1}{\,\leqslant}\sqrt{D}$, such that
+$\displaystyle\mathbf{D}_{r}^{+}$ $\displaystyle=\begin{cases}\{(D_{1},...,D_{r}):D_{1}\cdots D_{m-1}D_{m}^{3}<D\qquad\text{ for all }\text{odd }m{\,\leqslant}r\}&\text{if $r$ even},\\
+\{(D_{1},...,D_{r}):D_{1}\cdots D_{m-1}D_{m}^{3}<D^{1/(1+\tau)}\quad\text{for all }\text{odd }m{\,\leqslant}r\}&\text{if $r$ odd}.\end{cases}$
+We note, for ${\varepsilon}>0$ sufficiently small, the cardinalities of the $\mathbf{D}_{r}^{+}$ are bounded by
+(5.7)  $\displaystyle\sum_{0{\,\leqslant}r{\,\leqslant}{\varepsilon}^{-2}}|\mathbf{D}_{r}^{+}|\ {\,\leqslant}\ \exp(\eps^{-3}).$
+Hereafter let $D=x^{(\frac{7}{12}+\eta)/(1+\tau+{\varepsilon})}$, and define
+(5.8)  $\displaystyle\mathbf{D}_{r}^{*}$ $\displaystyle=\{(D_{1},...,D_{r})\in\mathbf{D}_{r}^{+}(D):(D_{1},...,D_{i})\notin\mathbf{P}_{i,r}\text{ for }i{\,\leqslant}r,i\in\{4,6\}\}.$
+where $\mathbf{P}_{4,r},\mathbf{P}_{6,r}$ are ($\tau$-enlarged, for even $r$) analogues of the polytopes $\mathcal{P}_{4}$, $\mathcal{P}_{6}$ in (3.6), e.g.
+$\displaystyle\mathbf{P}_{4,r}$ $\displaystyle=\begin{cases}\{(D_{1},\ldots,D_{4})\;:\;D_{1}^{1+\tau}<x^{\frac{1}{6}+2\eta}\ \text{ and }\ (D_{2}D_{4})^{1/(1+\tau)}>x^{\frac{1}{4}-3\eta}\}&\text{if $r$ even},\\
+\{(D_{1},\ldots,D_{4})\;:\;D_{1}<x^{\frac{1}{6}+2\eta}\ \text{ and }\ D_{2}D_{4}>x^{\frac{1}{4}-3\eta}\}&\text{if $r$ odd}.\end{cases}$
+Observe each integer $p_{1}\cdots p_{r}$ has a unique vector $(D_{1},\ldots,D_{r})$ such that $p_{i}\in(D_{i},D_{i}^{1+\tau}]$ for all $i{\,\leqslant}r$, inducing a map $\nu:\mathbb{N}\to\bigcup_{r}\mathbf{D}_{r}^{+}$. As a convention $\nu(1)=()$ is the empty vector. By construction, for even $r$ if $p_{1}\cdots p_{4}\notin\mathcal{P}_{4}$ then $\nu(p_{1}\cdots p_{4})\notin\mathbf{P}_{4,r}$, and if $(D_{1},\ldots,D_{4})\notin\mathbf{P}_{4,r}$ then $\nu^{-1}(D_{1},\ldots,D_{4})\cap\mathcal{P}_{4}=\emptyset$ for odd $r$. Continuing this argument, we deduce
+(5.9)  $\displaystyle p_{1}\cdots p_{r}\in\mathcal{D}^{*}$ $\displaystyle\ \implies\ \nu(p_{1}\cdots p_{r})\in\mathbf{D}_{r}^{*}$ $\displaystyle\text{if $r$ even},$
+$\displaystyle(D_{1},\ldots,D_{r})\in\mathbf{D}_{r}^{*}$ $\displaystyle\ \implies\ \nu^{-1}(D_{1},\ldots,D_{r})\subset\mathcal{D}^{*}$ $\displaystyle\text{if $r$ odd}.$
+Without loss, we may restrict $\mathbf{D}_{r}^{*}$ to vectors with nonempty preimage in $\mathcal{D}^{*}$. Hence by construction, (5.5) becomes55 5 Indeed, we have reverse engineered the definition of $\mathbf{D}_{r}^{*}$ just so that (5.10) holds.
+(5.10)  $\displaystyle S^{*}(\tilde{\mathcal{A}},z){\,\leqslant}\sum_{0{\,\leqslant}r{\,\leqslant}{\varepsilon}^{-2}}\sum_{(D_{1},..,D_{r})\in\mathbf{D}_{r}^{*}}\frac{(-1)^{r}}{\gamma(D_{1},\ldots,D_{r})}\sum_{\begin{subarray}{c}p_{1}\cdots p_{r}\mid P(z)\\
+D_{j}<p_{j}{\,\leqslant}D_{j}^{1+\tau}\end{subarray}}|\tilde{\mathcal{A}}_{p_{1}\cdots p_{r}}|,$
+where $\gamma(D_{1},\ldots,D_{r})=k_{1}!\cdots k_{\ell}!$ for the corresponding multiplicities $k_{i}{\,\geqslant}1$ (i.e. we have $r=k_{1}+\cdots+k_{\ell}$ and $D_{1}=\cdots=D_{k_{1}}<D_{k_{1}+1}=\cdots=D_{k_{2}}<\cdots=D_{r}$.). Note the term $r=0$ corresponds to $|\tilde{\mathcal{A}}|$ with $p_{1}=\cdots=p_{r}=1$.
+Now by the Fundamental Lemma [11, Theorem 6.9], we have upper (and lower) bounds
+$\displaystyle|\tilde{\mathcal{A}}_{p_{1}\cdots p_{r}}|$ $\displaystyle=S(\mathcal{A}_{p_{1}\cdots p_{r}},u)$
+$\displaystyle{\,\leqslant}\;g(p_{1}\cdots p_{r})|\mathcal{A}|V(u)\{1+O(e^{-1/{\varepsilon}})\}\ +\ \sum_{b{\,\leqslant}D^{{\varepsilon}}}\lambda^{(r)}(b)\,r_{\mathcal{A}}(bp_{1}\cdots p_{r}),$
+(with ${\,\leqslant}$ replaced by ${\,\geqslant}$ for the lower bound) where $\lambda^{(r)}$ is the upper (lower) bound $\beta$-sieve of level $D^{\varepsilon}$ when $r$ is even (odd). For further details on the Fundamental Lemma and $\beta$-sieve, we refer the reader to [11, §6 & §11].
+Plugging back into (5.10), we get
+(5.11)  $\displaystyle S(\mathcal{A},z)\ {\,\leqslant}\ $ $\displaystyle S^{*}(\tilde{\mathcal{A}},z){\,\leqslant}\sum_{0{\,\leqslant}r{\,\leqslant}{\varepsilon}^{-2}}\sum_{(D_{1},..,D_{r})\in\mathbf{D}_{r}^{*}}\frac{(-1)^{r}}{\gamma(D_{1},\ldots,D_{r})}\sum_{\begin{subarray}{c}p_{1}\cdots p_{r}\mid P(z)\\
+D_{j}<p_{j}{\,\leqslant}D_{j}^{1+\tau}\end{subarray}}\times$
+$\displaystyle\times\bigg\{g(p_{1}\cdots p_{r})|\mathcal{A}|V(u)\{1+O(e^{-1/{\varepsilon}})\}\ +\ \sum_{b{\,\leqslant}D^{{\varepsilon}}}\lambda^{(r)}(b)\,r_{\mathcal{A}}(bp_{1}\cdots p_{r})\bigg\}.$
+We now compare the main term above to that of the modified linear sieve, as in (4.3)–(4.11) from the proof of Proposition 4.1, namely,
+$\displaystyle V^{*}(D,z):=\sum_{d\mid P(z)/P(u)}\lambda^{*}(d)g(d)\ =\ V(z)\big\{F^{*}(s)+o(1)\big\}.$
+The difference between these main terms is accounted for by those $d$ with two close prime factors, within a ratio $D^{\tau}$, and those $d$ near the boundary. The former contribution is
+$\displaystyle\sum_{\begin{subarray}{c}d\mid P(z)/P(u)\\
+p{\,\leqslant}p^{\prime}<pD^{\tau}\\
+pp^{\prime}\mid d\end{subarray}}g(d){\,\leqslant}\sum_{\begin{subarray}{c}u{\,\leqslant}p<z\\
+p{\,\leqslant}p^{\prime}<pD^{\tau}\end{subarray}}g(pp^{\prime})\cdot\prod_{u{\,\leqslant}p<z}(1+g(p)),$
+and the latter contribution is
+(5.12)  $\displaystyle\sum_{r}\sum_{\begin{subarray}{c}u<p_{r}<\cdots p_{1}<z\\
+D^{1/(1+\tau)}<p_{1}\cdots p_{m}^{3}<D\end{subarray}}g(p_{1}\cdots p_{r}),$
+where $m$ is the first index ($m{\,\leqslant}r$) for which this occurs. Both contributions may be shown to be $O({\varepsilon}^{5})$, see [11, pp. 254-255]. Hence the Proposition follows. ∎    Remark 5.2.
+We make a minor technical point. Namely, at an admissible cost $O({\varepsilon}^{5})$ we may assume Proposition 5.1 holds, where $\mathbf{D}_{r}^{*}$ is further restricted to vectors $(D_{1},\ldots,D_{r})$ satisfying
+(5.13)  $\displaystyle\nu^{-1}(D_{1}^{\frac{1}{1+\tau}},\ldots,D_{r}^{\frac{1}{1+\tau}})\subset\mathcal{D}^{*},$
+regardless of parity of $r$. To show this, note by definitions of $\mathbf{P}_{4,r},\mathbf{P}_{6,r}$ the integers $p_{1}\cdots p_{r}$ with $p_{j}\in[D_{j}^{1/(1+\tau)},D_{j}]$, $j{\,\leqslant}r$, that lie outside $\mathcal{D}^{*}$ must satisfy
+$\displaystyle x^{\frac{1}{6}+2\eta}/p_{1}\quad\textnormal{or}\quad x^{\frac{1}{12}-5\eta}/p_{6}\ \in\ [x^{-2\tau},x^{2\tau}].$
+Then for $B_{1}=x^{\frac{1}{6}+2\eta+2\tau}$, $B_{6}=x^{\frac{1}{12}-5\eta+2\tau}$, we have
+$\displaystyle\sum_{B_{i}{\,\geqslant}p_{i}{\,\geqslant}\max(B/x^{4\tau},u)}g(p_{i})\ \ll\ \log\frac{\log B_{i}}{\log\max(B_{i}/x^{4\tau},u)}\ll\frac{\log x^{4\tau}}{\log u}\ll\frac{\tau}{{\varepsilon}^{2}},$
+and so the contribution of such integers to the main term of (5.11) is
+$\displaystyle\ll\sum_{r}\sum_{\begin{subarray}{c}u<p_{r}<\cdots p_{1}<z\\
+B_{i}{\,\geqslant}p_{i}>\max(B_{i}/x^{4\tau},u),\;i\in\{1,6\}\end{subarray}}g(p_{1}\cdots p_{r})\ll\frac{\tau}{{\varepsilon}^{2}}\prod_{u<p<z}\big(1+g(p)\big)\ll\frac{\tau}{{\varepsilon}^{2}}\frac{\log z}{\log u}\ll{\varepsilon}^{5}.$
+Hence (5.13) follows.
+We now proceed to Theorem 2.12. For each vector $(D_{1},..,D_{r})\in\mathbf{D}_{r}$ we define the weight $\lambda_{(D_{1},..,D_{r})}$ supported on $d$ in $\nu^{-1}(D_{1},..,D_{r})$, namely,
+(5.14)  $\displaystyle\lambda_{(D_{1},..,D_{r})}(d)\ :=\ {\mathbf{1}}^{d=p_{1}\cdots p_{r}}_{D_{j}<p_{j}{\,\leqslant}\;D_{j}^{1+\tau}\;\forall j}.$
+Next, we may decompose an integer $d$ into its $u$-smooth and rough components, $d=b(p_{1}\cdots p_{r})$. Recall $\mathcal{D}^{(r)}=\mathcal{D}^{\pm}$, $\lambda^{(r)}=\lambda^{\pm}$ (depending on the parity of $r$), and for $b\mid P(u)$ we have $\lambda^{(r)}(b)=\mu(b)$ if $b\in\mathcal{D}^{(r)}$, and $\lambda^{(r)}(b)=0$ else. Thus we may define the convolution $\lambda_{(D_{1},..,D_{r})}^{(r)}:=\lambda_{(D_{1},..,D_{r})}\ast\lambda^{(r)}$, i.e.
+(5.15)  $\displaystyle\lambda_{(D_{1},..,D_{r})}^{(r)}(d)\ =\ \begin{cases}\mu(b)&\text{if }d=bp_{1}\cdots p_{r}\ \text{ for }\ b\in\mathcal{D}^{(r)}(D^{\varepsilon}),\ b\mid P(D^{{\varepsilon}^{2}}),\\
+&\qquad\qquad\qquad\quad\text{ and }\,D_{j}<p_{j}{\,\leqslant}\;D_{j}^{1+\tau}\;\forall j{\,\leqslant}r.\\
+0&\text{else.}\end{cases}$
+Hence the remainder in (5.1) equals
+$\displaystyle\sum_{0{\,\leqslant}r{\,\leqslant}{\varepsilon}^{-2}}\sum_{(D_{1},..,D_{r})\in\mathbf{D}_{r}^{*}}\frac{(-1)^{r}}{\gamma(D_{1},\ldots,D_{r})}\sum_{d\mid P(z)}\lambda_{(D_{1},..,D_{r})}^{(r)}(d)\,r_{\mathcal{A}}(d)\ =\ \sum_{d\mid P(z)}\widetilde{\lambda}^{*}(d)\,r_{\mathcal{A}}(d),$
+for the weights
+(5.16)  $\displaystyle\widetilde{\lambda}^{*}=\sum_{0{\,\leqslant}r{\,\leqslant}{\varepsilon}^{-2}}\sum_{(D_{1},..,D_{r})\in\mathbf{D}_{r}^{*}}\frac{(-1)^{r}}{\gamma(D_{1},\ldots,D_{r})}\lambda_{(D_{1},..,D_{r})}^{(r)}.$
+Recalling the cardinality of $\mathbf{D}_{r}^{*}\subset\mathbf{D}_{r}^{+}$ from (5.7), it suffices to show the weights $\lambda_{(D_{1},..,D_{r})}^{(r)}$ are programmably factorable for each vector in $\mathbf{D}_{r}^{*}$. To this we have the following.   Lemma 5.3.
+For an integer $d$ denote the vector $\nu(d)=(D_{1},\ldots,D_{r})$ from (5.9). If $d$ has a factorization as in (3.7) at level $D$, then the corresponding weights $\lambda_{\nu(d)}$ and $\lambda_{\nu(d)}^{(r)}$, as in (5.14) and (5.15), resp., are programmably factorable sequences of levels $D^{1+\tau}$ and $D^{1+\tau+{\varepsilon}}=x^{\frac{7}{12}+\eta}$, resp. (relative to $x$, ${\varepsilon}/50$).    Proof.
+By assumption for each $N\in[1,x^{1/3}]$, there is a factorization $d=d_{1}d_{2}d_{3}$ satisfying the system (3.7). For $j=1,2,3$, write $d_{j}=\prod_{i\in I_{j}}p_{i}$ for the induced partition of indices $\{1,...,r\}=I_{1}\cup I_{2}\cup I_{3}$. Thus letting $Q_{j}=\prod_{i\in I_{j}}D_{i}$, the factorization $D_{1}\cdots D_{r}=Q_{1}Q_{2}Q_{3}$ satisfies (2.1), since $D_{i}<p_{i}$.
+Further, writing the corresponding subvectors $(D_{i})_{i\in I_{j}}$ for $j=1,2,3$, the weights $\lambda_{(D_{i})_{i\in I_{j}}}$ are 1-bounded, supported on $[1,Q_{j}^{1+\tau}]$, and give the desired triple convolution,
+$\displaystyle\lambda_{(D_{1},\ldots,D_{r})}=\lambda_{(D_{i})_{i\in I_{1}}}\ast\lambda_{(D_{i})_{i\in I_{2}}}\ast\lambda_{(D_{i})_{i\in I_{3}}}.$
+Hence $\lambda_{(D_{1},\ldots,D_{r})}$ is programmably factorable of level $D^{1+\tau}$ as claimed. Similarly $\lambda_{(D_{1},\ldots,D_{r})}^{(r)}=\lambda_{(D_{i})_{i\in I_{1}}}\ast\lambda_{(D_{i})_{i\in I_{2}}}\ast\lambda_{(D_{i})_{i\in I_{3}}}^{(r)}$ is programmably factorable of level $D^{1+\tau+{\varepsilon}}$. ∎
+Now for each vector $(D_{1},\ldots,D_{r})\in\mathbf{D}^{*}_{r}$, by (5.13) there exists $d=p_{1}\cdots p_{r}\in\mathcal{D}^{*}$ for some primes $p_{i}\in(D_{i}^{1/(1+\tau)},D_{i}]$. Then for all $N\in[1,x^{1/3}]$ Proposition 3.3 gives a factorization of $d$ as in (3.7), and so by Lemma 5.3 $\lambda_{(D_{1},\ldots,D_{r})}^{(r)}$ is programmably factorable of level $x^{\frac{7}{12}+\eta}$.
+This completes the proof of Theorem 2.12.
+5.1. Variable level of distribution for the linear sieve weights
+We now return to Iwaniec’s well-factorable weights $\widetilde{\lambda}^{\pm}$ for the (upper and lower) linear sieve, given explicitly from (5.15) as the weighted sum,
+(5.17)  $\displaystyle\widetilde{\lambda}^{\pm}=\sum_{0{\,\leqslant}r{\,\leqslant}{\varepsilon}^{-2}}\sum_{(D_{1},..,D_{r})\in\mathbf{D}_{r}^{\pm}}\frac{(-1)^{r}}{\gamma(D_{1},\ldots,D_{r})}\;\lambda^{(r)}_{(D_{1},..,D_{r})}.$
+We introduce the analogous set of well-factorable vectors $\mathbf{D}_{r}^{\textnormal{well}}=\mathbf{D}_{r}^{\textnormal{well}}(D)$,
+(5.18)  $\displaystyle\mathbf{D}_{r}^{\textnormal{well}}$ $\displaystyle=\{(D_{1},...,D_{r}):D_{1}\cdots D_{m-1}D_{m}^{2}<D\quad\text{ for all }m{\,\leqslant}r\}.$
+Note $\mathbf{D}_{r}^{\pm}\subset\mathbf{D}_{r}^{\textnormal{well}}$, having dropped parity conditions on the indices $m{\,\leqslant}r$.
+We have the following technical variation on Theorem 2.12 for the original linear sieve.   Proposition 5.4.
+Let $(D_{1},...,D_{r})\in\mathbf{D}_{r}^{\textnormal{well}}(D)$ and write $D=x^{\theta}$, $D_{i}=x^{t_{i}}$ for $i{\,\leqslant}r$. If $\theta{\,\leqslant}\theta(t_{1})-{\varepsilon}$ as in (3.14), then
+(5.19)  $\displaystyle\sum_{\begin{subarray}{c}b=p_{1}\cdots p_{r}\\
+D_{i}<p_{i}{\,\leqslant}D_{i}^{1+\tau}\end{subarray}}\sum_{\begin{subarray}{c}d=bc\leq x^{\theta}\\
+c\mid P(p_{r})\\
+(d,a)=1\end{subarray}}\widetilde{\lambda}^{\pm}(d)\,\Big(\pi(x;d,a)-\frac{\pi(x)}{{\varphi}(d)}\Big)\ \ll_{a,A,{\varepsilon}}\ \frac{x}{(\log x)^{A}}.$
+Moreover if $t_{1}{\,\leqslant}\,\frac{1}{5}$ and $r{\,\geqslant}3$, then (5.19) holds provided that $\theta\,{\,\leqslant}\,\theta(t_{1},t_{2},t_{3})-{\varepsilon}$ as in (3.15).
+If $t_{1}{\,\leqslant}\,\frac{1}{5}$ and $r{\,\leqslant}2$, then provided $\theta{\,\leqslant}\frac{3-u}{5}-{\varepsilon}$,
+$\displaystyle\sum_{\begin{subarray}{c}b=p_{1}\cdots p_{r}\\
+D_{i}<p_{i}{\,\leqslant}D_{i}^{1+\tau}\end{subarray}}\sum_{\begin{subarray}{c}d=bc{\,\leqslant}x^{\theta}\\
+c\mid P(x^{u})\\
+(d,a)=1\end{subarray}}$ $\displaystyle\widetilde{\lambda}^{\pm}(d)\,\Big(\pi(x;d,a)-\frac{\pi(x)}{{\varphi}(d)}\Big)\ \ll_{a,A,{\varepsilon}}\frac{x}{(\log x)^{A}}.$
+In particular for $r=0$ (i.e. the empty vector), $\theta{\,\leqslant}\frac{3-u}{5}-{\varepsilon}$, this simplifies as
+$\displaystyle\sum_{\begin{subarray}{c}d{\,\leqslant}x^{\theta}\\
+d\mid P(x^{u})\\
+(d,a)=1\end{subarray}}$ $\displaystyle\widetilde{\lambda}^{\pm}(d)\,\Big(\pi(x;d,a)-\frac{\pi(x)}{{\varphi}(d)}\Big)\ \ll_{a,A,{\varepsilon}}\frac{x}{(\log x)^{A}}.$      Proof.
+Given $(D_{1},...,D_{r})$, take an integer $b=p_{1}\cdots p_{r}$ with $D_{i}<p_{i}{\,\leqslant}D_{i}^{1+\tau}$. Then for all multiples $d$ of $b$ with $d/b\mid P(p_{r})$, the weight $\lambda^{(s)}_{(D^{\prime}_{1},..,D^{\prime}_{s})}(d)$ vanishes unless the vector $(D^{\prime}_{1},..,D^{\prime}_{s})$ extends $(D_{1},...,D_{r})$. That is, $D^{\prime}_{i}=D_{i}$ for all $i{\,\leqslant}r$. Conversely, given such a vector $(D^{\prime}_{1},..,D^{\prime}_{s})$ we have $\lambda^{(s)}_{(D^{\prime}_{1},..,D^{\prime}_{s})}(d^{\prime})=0$ unless the first $s$ primes of $d^{\prime}$ are $p_{1}\cdots p_{s}$ with $D_{i}<p_{i}{\,\leqslant}D_{i}^{1+\tau}$, $i{\,\leqslant}r$. So by definition of $\widetilde{\lambda}^{\pm}$ as in (5.17), we have
+(5.20)  $\displaystyle\sum_{\begin{subarray}{c}b=p_{1}\cdots p_{r}\\
+D_{i}<p_{i}{\,\leqslant}D_{i}^{1+\tau}\end{subarray}}\sum_{\begin{subarray}{c}d=bc{\,\leqslant}x^{\theta}\\
+c\mid P(p_{r})\\
+(d,a)=1\end{subarray}}$ $\displaystyle\widetilde{\lambda}^{\pm}(d)=\sum_{r{\,\leqslant}s{\,\leqslant}{\varepsilon}^{-2}}\sum_{\begin{subarray}{c}(D^{\prime}_{1},\ldots,D^{\prime}_{s})\in\mathbf{D}_{s}^{\pm}\\
+D^{\prime}_{i}=D_{i},\,i{\,\leqslant}r\end{subarray}}\frac{(-1)^{s}}{\gamma(D_{1}^{\prime},\ldots,D^{\prime}_{s})}\sum_{\begin{subarray}{c}d{\,\leqslant}x^{\theta}\\
+(d,a)=1\end{subarray}}\lambda^{(s)}_{(D_{1}^{\prime},..,D^{\prime}_{s})}(d).$
+Here we have extended (by zero) the inner sum to all $d{\,\leqslant}x^{\theta}$, $(d,a)=1$.
+Next, take such a vector $(D^{\prime}_{1},...,D^{\prime}_{s})\in\mathbf{D}_{s}^{\pm}(x^{\theta})$ with $D^{\prime}_{i}=D_{i}$ for $i{\,\leqslant}r$. Each integer $d=p_{1}\cdots p_{s}$ with $D_{i}^{\prime}<p_{i}{\,\leqslant}(D_{i}^{\prime})^{1+\tau}$ lies in $d\in\mathcal{D}^{\textnormal{well}}(x^{\theta+\tau})$. In particular $p_{1}{\,\leqslant}D_{1}^{1+\tau}{\,\leqslant}x^{t_{1}+\tau}$ so by Corollary 3.8, $d$ has a factorization as in (3.7) at level $x^{\theta(t_{1}+\tau)}$. Since $\theta(t)$ is continuous (in fact, piecewise linear), for $\tau>0$ sufficiently small $\theta(t_{1}+\tau){\,\geqslant}\,\theta(t_{1})-{\varepsilon}{\,\geqslant}\,\theta$. Thus by Lemma 5.3 the weights $\lambda^{(s)}_{(D_{1},..,D_{s})}$ are programmably factorable sequences of level $x^{\theta}$. Hence for each such vector, by Theorem 2.5 we have
+(5.21)  $\displaystyle\sum_{\begin{subarray}{c}d{\,\leqslant}x^{\theta}\\
+(d,a)=1\end{subarray}}\lambda^{(s)}_{(D_{1}^{\prime},..,D^{\prime}_{s})}(d)\ \ll_{a,A,{\varepsilon}}\ \frac{x}{(\log x)^{A}}.$
+Plugging (5.21) back into (5.20) gives the bound (5.19), as claimed.
+Moreover, if $t_{1}{\,\leqslant}\frac{1}{5}$ and $r{\,\geqslant}3$ then proceeding as in the above paragraph, by Corollary 3.8 $d$ will factor as in (3.7) to level $x^{\theta(t_{1}+\tau,t_{2}+\tau,\tau_{3}+\tau)}$. Again $\theta(t,u,v)$ is continuous, so for $\tau>0$ sufficiently small $\theta(t_{1}+\tau,t_{2}+\tau,\tau_{3}+\tau){\,\geqslant}\,\theta(t_{1},t_{2},t_{3})-{\varepsilon}{\,\geqslant}\,\theta$. Hence (5.19) also follows in this case.
+Similarly if $t_{1}{\,\leqslant}\frac{1}{5}$ and $r{\,\leqslant}2$, proceeding as above with $d=p_{1}\cdots p_{s}$, the assumption $d/b\mid P(x^{u})$ implies $s{\,\leqslant}2$ or $p_{3}{\,\leqslant}D_{3}^{1+\tau}{\,\leqslant}x^{u+\tau}$. Thus by Corollary 3.8 $d$ will factor as in (3.7) to level $x^{(3-u-\tau)/5}{\,\geqslant}x^{\theta}$. Hence (5.19) follows in this case as well. ∎
+5.2. Equidistribution for products of primes
+We use an extension of Theorem 2.5 to products of $k$ primes. This is the analogue in the programmably factorable setting of Lemma 7 [20] extending Theorem 2.2 of Bombieri–Friedlander–Iwaniec.   Proposition 5.5.
+Let ${\varepsilon}>0$ and $\lambda$ be a programmably factorable sequence of level $D{\,\leqslant}x^{\frac{3}{5}-{\varepsilon}}$ (relative to $x$, ${\varepsilon}/50$). Take real numbers ${\varepsilon}_{1},\ldots,{\varepsilon}_{k}{\,\geqslant}{\varepsilon}$ such that $\sum_{i{\,\leqslant}k}{\varepsilon}_{i}=1$. Then for any fixed integer $a\in{\mathbb{Z}}$, $A,B>0$, letting $\Delta=1+(\log x)^{-B}$ we have
+(5.22)  $\displaystyle\sum_{\begin{subarray}{c}d{\,\leqslant}D\\
+(d,a)=1\end{subarray}}\lambda(d)\bigg(\sum_{\begin{subarray}{c}p_{1}\cdots p_{k}\equiv a\,({\rm mod}\,d)\\
+x^{{\varepsilon}_{i}}/\Delta<p_{i}{\,\leqslant}x^{{\varepsilon}_{i}}\,\forall i{\,\leqslant}k\end{subarray}}1\ -\ \frac{1}{{\varphi}(d)}\sum_{\begin{subarray}{c}(p_{1}\cdots p_{k},d)=1\\
+x^{{\varepsilon}_{i}}/\Delta<p_{i}{\,\leqslant}x^{{\varepsilon}_{i}}\,\forall i{\,\leqslant}k\end{subarray}}1\bigg)\ \ll_{a,{\varepsilon},A,B}\ \frac{x}{(\log x)^{A}}.$      Proof.
+This follows by the same proof method as in Theorem 2.5 (i.e. Maynard’s [16, Theorem 1.1]). Indeed, Maynard just uses the Heath–Brown identity to decompose the indicator function of primes into Type I/II sums. A similar decomposition holds for products of $k$ primes, after which we may apply the same Type I/II estimates in Propositions 5.1 and 5.2 of [16]. ∎
+In addition, by replacing Theorem 2.5 with Proposition 5.5 in the proof, we obtain analogues of Proposition 5.4 for the linear sieve weights $\lambda=\widetilde{\lambda}^{\pm}$ in the case of products of $k$ primes.   Corollary 5.6.
+Let $(D_{1},...,D_{r})\in\mathbf{D}_{r}^{\textnormal{well}}(D)$ and write $D=x^{\theta}$, $D_{i}=x^{t_{i}}$ for $i{\,\leqslant}r$. Let ${\varepsilon}>0$ and real numbers ${\varepsilon}_{1},\ldots,{\varepsilon}_{k}{\,\geqslant}{\varepsilon}$ such that $\sum_{i{\,\leqslant}k}{\varepsilon}_{i}=1$. Fix an integer $a\in{\mathbb{Z}}$, $A,B>0$, and let $\Delta=1+(\log x)^{-B}$. If $\theta{\,\leqslant}\theta(t_{1})-{\varepsilon}$ as in (3.14),
+(5.23)  $\displaystyle\sum_{\begin{subarray}{c}b=p_{1}^{\prime}\cdots p_{r}^{\prime}\\
+D_{i}<p_{i}^{\prime}{\,\leqslant}D_{i}^{1+\tau}\end{subarray}}\sum_{\begin{subarray}{c}d=bc{\,\leqslant}x^{\theta}\\
+c\mid P(p_{r}^{\prime})\\
+(d,a)=1\end{subarray}}\widetilde{\lambda}^{\pm}(d)\,\bigg(\sum_{\begin{subarray}{c}p_{1}\cdots p_{k}\equiv a\,({\rm mod}\,d)\\
+x^{{\varepsilon}_{i}}/\Delta<p_{i}{\,\leqslant}x^{{\varepsilon}_{i}}\,\forall i{\,\leqslant}k\end{subarray}}1\ $ $\displaystyle-\ \frac{1}{{\varphi}(d)}\sum_{\begin{subarray}{c}(p_{1}\cdots p_{k},d)=1\\
+x^{{\varepsilon}_{i}}/\Delta<p_{i}{\,\leqslant}x^{{\varepsilon}_{i}}\,\forall i{\,\leqslant}k\end{subarray}}1\bigg)$
+$\displaystyle\ll_{a,{\varepsilon},A,B}\ \frac{x}{(\log x)^{A}}.$
+Moreover if $t_{1}{\,\leqslant}\,\frac{1}{5}$, $r{\,\geqslant}3$, then (5.23) holds provided that $\theta\,{\,\leqslant}\,\theta(t_{1},t_{2},t_{3})-{\varepsilon}$ as in (3.15).
+In addition, if $r{\,\leqslant}2$, $u{\,\leqslant}t_{r}$, $t_{1}{\,\leqslant}\,\frac{1}{5}$, and $\theta{\,\leqslant}\frac{3-u}{5}-{\varepsilon}$, then
+(5.24)  $\displaystyle\sum_{\begin{subarray}{c}b=p_{1}^{\prime}\cdots p_{r}^{\prime}\\
+D_{i}<p_{i}^{\prime}{\,\leqslant}D_{i}^{1+\tau}\end{subarray}}\sum_{\begin{subarray}{c}d=bc{\,\leqslant}x^{\theta}\\
+c\mid P(x^{u})\\
+(d,a)=1\end{subarray}}\widetilde{\lambda}^{\pm}(d)\,\bigg(\sum_{\begin{subarray}{c}p_{1}\cdots p_{k}\equiv a\,({\rm mod}\,d)\\
+x^{{\varepsilon}_{i}}/\Delta<p_{i}{\,\leqslant}x^{{\varepsilon}_{i}}\,\forall i{\,\leqslant}k\end{subarray}}1\ $ $\displaystyle-\ \frac{1}{{\varphi}(d)}\sum_{\begin{subarray}{c}(p_{1}\cdots p_{k},d)=1\\
+x^{{\varepsilon}_{i}}/\Delta<p_{i}{\,\leqslant}x^{{\varepsilon}_{i}}\,\forall i{\,\leqslant}k\end{subarray}}1\bigg)$
+$\displaystyle\ll_{a,{\varepsilon},A,B}\ \frac{x}{(\log x)^{A}}.$
+6. Upper bound for twin primes
+Now we shall apply the modified sieve to the set of twin primes
+$\displaystyle\mathcal{A}:=\{p+2:p{\,\leqslant}x\}.$
+In this case the sieve notation specializes as $\mathcal{P}=\{p>2\}$ and $g(d)=1/{\varphi}(d)$ for odd $d$, so that $V(z)=\prod_{2<p<z}(1-1/{\varphi}(p))$. Recall $V(z)\sim\mathfrak{S}_{2}/e^{\gamma}\log z$ by Mertens theorem, for the Hardy–Littlewood constant $\mathfrak{S}_{2}=2\prod_{p>2}\frac{1-2/p}{(1-1/p)^{2}}$ appearing in $\Pi(x)=\mathfrak{S}_{2}\,x/(\log x)^{2}$.
+We begin in the spirit of Fouvry–Grupp [10], and apply a weighted sieve inequality. To each non-switched term, we apply the Buchstab identity in order to lower the sieve threshhold down to $z=x^{\epsilon}$ for some tiny $\epsilon>0$. By Proposition 5.4, such smooth sums will satisfy level of distribution $\frac{3-\epsilon}{5}$. Combined with variations on a theme, which identify programmably-factorable weights in certain cases, the consequent increase in level will be sufficient to obtain the bound in Theorem 1.2. For a final bit of savings, we use refinements obtained by Wu’s iteration method [21].
+Before moving on, we note that sieve methods and the switching principle have also yielded progress on the Goldbach problem. Indeed, the upper bound in Wu [21, Theorem 3] for twin primes is obtained by using the same formulae as in [21, Theorem 1] for the Goldbach problem, except for altering the level from $\frac{1}{2}$ to $\frac{4}{7}$ (this amounts to replacing factors of $4$ with $7/2$ in a few instances). Importantly, the quantitative upper bounds for twin primes are much stronger than those of the Goldbach problem. This is because the latter relies on level $\frac{1}{2}$ from Bombieri–Vinogradov for a growing residue $a=N$, while the former may appeal to level of distribution $\frac{4}{7}$ from Bombieri–Friedlander–Iwaniec for the fixed residue $a=2$ (and now the subsequent improvements of Maynard). As such our methods have nothing new to say for the Goldbach problem.
+6.1. Lemmas
+We begin with a standard lemma for $x^{1/u}$-rough numbers in terms of the Buchstab function $\omega(u)=\big(f(u)+F(u)\big)/(2e^{\gamma})$ for linear sieve functions $f$, $F$ as in Theorem 2.10. Alternatively, $\omega$ is directly defined via
+$\displaystyle\omega(u)$ $\displaystyle=\frac{1}{u}$ $\displaystyle\text{for}\quad 1{\,\leqslant}u{\,\leqslant}2,$
+$\displaystyle\big(u\,\omega(u)\big)^{\prime}$ $\displaystyle=\omega(u-1)$ $\displaystyle\text{for}\ \quad 2{\,\leqslant}u.\quad$     Lemma 6.1.
+Let $x{\,\geqslant}2$ and $y=x^{1/u}$. Then we have
+$\displaystyle\sum_{\begin{subarray}{c}n{\,\leqslant}x\\
+p\mid n\Rightarrow p{\,\geqslant}y\end{subarray}}1=\omega(u)\,\frac{x}{\log y}+O\Big(\frac{x}{(\log y)^{2}}\Big).$      Proof.
+This is [20, Lemma 12]. ∎
+The argument of Wu makes essential use of weighted sieve inequalities, as in Lemmas 4.1 and 4.2 [21]. We shall employ the latter inequality in the special case $d=1$, $\sigma=1$.   Lemma 6.2.
+For $3/10{\,\geqslant}\rho{\,\geqslant}\tau_{3}>\tau_{2}>\tau_{1}{\,\geqslant}\rho^{\prime}{\,\geqslant}1/20$, we have
+$\displaystyle 5S(\mathcal{A},x^{\rho})\ \lesssim\ \sum_{1{\,\leqslant}n{\,\leqslant}21}\Gamma_{n},$
+where
+$\begin{aligned} \Gamma_{1}:=&\ 4S(\mathcal{A},x^{\rho^{\prime}})\ +\ S(\mathcal{A},x^{\tau_{1}}),\\
+\Gamma_{2}:=&-\sum_{x^{\rho^{\prime}}{\,\leqslant}p<x^{\rho}}S(\mathcal{A}_{p},x^{\rho^{\prime}}),\\
+\Gamma_{3}:=&-\sum_{x^{\rho^{\prime}}{\,\leqslant}p<x^{\tau_{2}}}S(\mathcal{A}_{p},x^{\rho^{\prime}}),\\
+\Gamma_{4}:=&-\sum_{x^{\rho^{\prime}}{\,\leqslant}p<x^{\tau_{3}}}S(\mathcal{A}_{p},x^{\rho^{\prime}}),\\
+\Gamma_{5}:=&\underset{x^{\rho^{\prime}}{\,\leqslant}p_{1}<p_{2}<x^{\tau_{2}}}{\sum\sum}S(\mathcal{A}_{p_{1}p_{2}},x^{\rho^{\prime}}),\\
+\Gamma_{6}:=&\underset{\begin{subarray}{c}x^{\rho^{\prime}}{\,\leqslant}p_{1}<x^{\tau_{1}}\\
+x^{\tau_{2}}{\,\leqslant}p_{2}<x^{\tau_{3}}\end{subarray}}{\sum\sum}S(\mathcal{A}_{p_{1}p_{2}},x^{\rho^{\prime}}),\\
+\Gamma_{7}:=&\underset{\begin{subarray}{c}x^{\rho^{\prime}}{\,\leqslant}p_{1}<p_{2}<x^{\tau_{1}}\end{subarray}}{\sum\sum}S(\mathcal{A}_{p_{1}p_{2}},p_{1}),\\
+\Gamma_{8}:=&\underset{\begin{subarray}{c}x^{\rho^{\prime}}{\,\leqslant}p_{1}<x^{\tau_{1}}{\,\leqslant}p_{2}<x^{\tau_{2}}\end{subarray}}{\sum\sum}S(\mathcal{A}_{p_{1}p_{2}},p_{1}),\end{aligned}\quad\begin{aligned} \Gamma_{9}:=&\underset{\begin{subarray}{c}x^{\tau_{1}}{\,\leqslant}p_{1}<p_{2}<p_{3}<x^{\tau_{3}}\end{subarray}}{\sum\sum\sum}S(\mathcal{A}_{p_{1}p_{2}p_{3}},p_{2}),\\
+\Gamma_{10}:=&\underset{\begin{subarray}{c}x^{\tau_{1}}{\,\leqslant}p_{1}<p_{2}<x^{\tau_{2}}{\,\leqslant}p_{3}<x^{\rho}\end{subarray}}{\sum\sum\sum}S(\mathcal{A}_{p_{1}p_{2}p_{3}},p_{2}),\\
+\Gamma_{11}:=&\underset{\begin{subarray}{c}x^{\tau_{1}}{\,\leqslant}p_{1}<x^{\tau_{2}}{\,\leqslant}p_{2}<p_{3}<x^{\tau_{3}}\end{subarray}}{\sum\sum\sum}S(\mathcal{A}_{p_{1}p_{2}p_{3}},p_{2}),\\
+\Gamma_{12}:=&\underset{\begin{subarray}{c}x^{\rho^{\prime}}{\,\leqslant}p_{1}<p_{2}<x^{\tau_{1}}\\
+x^{\tau_{3}}{\,\leqslant}p_{3}<x^{\rho}\end{subarray}}{\sum\sum\sum}S(\mathcal{A}_{p_{1}p_{2}p_{3}},p_{2}),\\
+\Gamma_{13}:=&\underset{\begin{subarray}{c}x^{\rho^{\prime}}{\,\leqslant}p_{1}<x^{\tau_{1}}{\,\leqslant}p_{2}<x^{\tau_{2}}{\,\leqslant}p_{3}<x^{\rho}\end{subarray}}{\sum\sum\sum}S(\mathcal{A}_{p_{1}p_{2}p_{3}},p_{2}),\\
+\Gamma_{14}:=&\underset{\begin{subarray}{c}x^{\rho^{\prime}}{\,\leqslant}p_{1}<x^{\tau_{1}}\\
+x^{\tau_{2}}{\,\leqslant}p_{2}<p_{3}<x^{\rho}\end{subarray}}{\sum\sum\sum}S(\mathcal{A}_{p_{1}p_{2}p_{3}},p_{2}),\\
+\Gamma_{15}:=&\underset{\begin{subarray}{c}x^{\tau_{1}}{\,\leqslant}p_{1}<x^{\tau_{2}}{\,\leqslant}p_{2}<x^{\tau_{3}}{\,\leqslant}p_{3}<x^{\rho}\end{subarray}}{\sum\sum\sum}S(\mathcal{A}_{p_{1}p_{2}p_{3}},p_{2}),\end{aligned}$
+$\displaystyle\Gamma_{16}:=$ $\displaystyle\underset{\begin{subarray}{c}x^{\tau_{2}}{\,\leqslant}p_{1}<p_{2}<p_{3}<p_{4}<x^{\tau_{3}}\end{subarray}}{\sum\sum\sum\sum}S(\mathcal{A}_{p_{1}p_{2}p_{3}p_{4}},p_{3}),$
+$\displaystyle\Gamma_{17}:=$ $\displaystyle\underset{\begin{subarray}{c}x^{\tau_{2}}{\,\leqslant}p_{1}<p_{2}<p_{3}<x^{\tau_{3}}{\,\leqslant}p_{4}<x^{\rho}\end{subarray}}{\sum\sum\sum\sum}S(\mathcal{A}_{p_{1}p_{2}p_{3}p_{4}},p_{3}),$
+$\displaystyle\Gamma_{18}:=$ $\displaystyle\underset{\begin{subarray}{c}x^{\tau_{2}}{\,\leqslant}p_{1}<p_{2}<x^{\tau_{3}}{\,\leqslant}p_{3}<p_{4}<x^{\rho}\end{subarray}}{\sum\sum\sum\sum}S(\mathcal{A}_{p_{1}p_{2}p_{3}p_{4}},p_{3}),$
+$\displaystyle\Gamma_{19}:=$ $\displaystyle\underset{\begin{subarray}{c}x^{\tau_{1}}{\,\leqslant}p_{1}x^{\tau_{2}}\\
+x^{\tau_{3}}{\,\leqslant}p_{2}<p_{3}<p_{4}<x^{\rho}\end{subarray}}{\sum\sum\sum\sum}S(\mathcal{A}_{p_{1}p_{2}p_{3}p_{4}},p_{3}),$
+$\displaystyle\Gamma_{20}:=$ $\displaystyle\underset{\begin{subarray}{c}x^{\tau_{2}}{\,\leqslant}p_{1}<x^{\tau_{3}}{\,\leqslant}p_{2}<p_{3}<p_{4}<p_{5}<x^{\rho}\end{subarray}}{\sum\sum\sum\sum\sum}S(\mathcal{A}_{p_{1}p_{2}p_{3}p_{4}p_{5}},p_{4}),$
+$\displaystyle\Gamma_{21}:=$ $\displaystyle\underset{\begin{subarray}{c}x^{\tau_{3}}{\,\leqslant}p_{1}<p_{2}<p_{3}<p_{4}<p_{5}<p_{6}<x^{\rho}\end{subarray}}{\sum\sum\sum\sum\sum\sum}S(\mathcal{A}_{p_{1}p_{2}p_{3}p_{4}p_{5}p_{6}},p_{5}).$      Proof.
+This is [21, Lemma 4.2] from Wu with $d=1$, $\sigma=1$. Here we simplify Wu’s notation slightly, using $(\underline{d}^{1/s},\underline{d}^{1/\kappa_{3}},\underline{d}^{1/\kappa_{2}},\underline{d}^{1/\kappa_{1}},\underline{d}^{1/s^{\prime}})=(x^{\rho},x^{\tau_{3}},x^{\tau_{2}},x^{\tau_{1}},x^{\rho^{\prime}})$. The basic proof idea is to iterate the Buchstab identity and to strategically neglect some terms by positivity. ∎
+6.2. Computations
+Given $0.1{\,\leqslant}\rho^{\prime}{\,\leqslant}\tau_{1}<0.2{\,\leqslant}\tau_{2}<\tau_{3}{\,\leqslant}\rho{\,\leqslant}0.3.$, we define integrals $I_{n}=I_{n}(\rho,\rho^{\prime},\tau_{1},\tau_{2},\tau_{3})$ by
+$\displaystyle I_{n}$ $\displaystyle=\int_{{\mathbb{D}}_{n}}\omega\Big(\frac{1-t-u-v}{u}\Big)\frac{\differential{t}\differential{u}\differential{v}}{tu^{2}v}\quad\qquad\qquad(9{\,\leqslant}n{\,\leqslant}15),$
+(6.1)  $\displaystyle I_{n}$ $\displaystyle=\int_{{\mathbb{D}}_{n}}\omega\Big(\frac{1-t-u-v-w}{v}\Big)\frac{\differential{t}\differential{u}\differential{v}\differential{w}}{tuv^{2}w}\quad\qquad(16{\,\leqslant}n{\,\leqslant}19),$
+$\displaystyle I_{20}$ $\displaystyle=\int_{{\mathbb{D}}_{20}}\omega\Big(\frac{1-t-u-v-w-x}{w}\Big)\frac{\differential{t}\differential{u}\differential{v}\differential{w}\differential{x}}{tuvw^{2}x},$
+$\displaystyle I_{21}$ $\displaystyle=\int_{{\mathbb{D}}_{21}}\omega\Big(\frac{1-t-u-v-w-x-y}{x}\Big)\frac{\differential{t}\differential{u}\differential{v}\differential{w}\differential{x}\differential{y}}{tuvwx^{2}y},$
+where $\omega$ is the Buchstab function, and where the domains ${\mathbb{D}}_{n}$ are
+$\displaystyle{\mathbb{D}}_{9}$ $\displaystyle=\{(t,u,v):\tau_{1}<t<u<v<\tau_{3}\},$
+$\displaystyle{\mathbb{D}}_{10}$ $\displaystyle=\{(t,u,v):\tau_{1}<t<u<\tau_{2}<v<\rho\},$
+$\displaystyle{\mathbb{D}}_{11}$ $\displaystyle=\{(t,u,v):\tau_{1}<t<\tau_{2}<u<v<\tau_{3}\},$
+$\displaystyle{\mathbb{D}}_{12}$ $\displaystyle=\{(t,u,v):\rho^{\prime}<t<u<\tau_{1},\ \tau_{3}<v<\rho\},$
+$\displaystyle{\mathbb{D}}_{13}$ $\displaystyle=\{(t,u,v):\rho^{\prime}<t<\tau_{1}<u<\tau_{2}<v<\rho\},$
+$\displaystyle{\mathbb{D}}_{14}$ $\displaystyle=\{(t,u,v):\rho^{\prime}<t<\tau_{1},\ \tau_{2}<u<v<\rho\},$
+$\displaystyle{\mathbb{D}}_{15}$ $\displaystyle=\{(t,u,v):\tau_{1}<t<\tau_{2}<u<\tau_{3}<v<\rho\},$
+$\displaystyle{\mathbb{D}}_{16}$ $\displaystyle=\{(t,u,v,w):\tau_{2}<t<u<v<w<\tau_{3}\},$
+$\displaystyle{\mathbb{D}}_{17}$ $\displaystyle=\{(t,u,v,w):\tau_{2}<t<u<v<\tau_{3}<w<\rho\},$
+$\displaystyle{\mathbb{D}}_{18}$ $\displaystyle=\{(t,u,v,w):\tau_{2}<t<u<\tau_{3}<v<w<\rho\},$
+$\displaystyle{\mathbb{D}}_{19}$ $\displaystyle=\{(t,u,v,w):\tau_{1}<t<\tau_{2},\ \tau_{3}<u<v<w<\rho\},$
+$\displaystyle{\mathbb{D}}_{20}$ $\displaystyle=\{(t,u,v,w,x):\tau_{2}<t<\tau_{3}<u<v<w<x<\rho\},$
+$\displaystyle{\mathbb{D}}_{21}$ $\displaystyle=\{(t,u,v,w,x,y):\tau_{3}<t<u<v<w<x<y<\rho\}.$
+Recall the definitions (3.14) and (3.15),
+$\displaystyle\theta(t)=\begin{cases}\frac{2-t}{3}&\text{if}\ \ t>\frac{1}{5},\\
+\frac{1+t}{2}&\text{if}\ \ t{\,\leqslant}\,\frac{1}{5}.\end{cases}$
+We let $\theta_{\epsilon}=\frac{3-\epsilon}{5}$ and
+$\displaystyle\theta(t,u,v):=\max\Big\{\,$ $\displaystyle\frac{3-v}{5},\,\theta(t),\,\theta(u),\,\theta(t+u+v),$
+$\displaystyle\ \ \theta(t+u),\,\theta(t+v),\,\theta(u+v)\Big\}.$
+We also define
+(6.2)  $\displaystyle G_{1}$ $\displaystyle=4G(\rho^{\prime})+G(\tau_{1}),$ $\displaystyle G_{3}$ $\displaystyle=G_{0}+\overline{G}(\tau_{2}),$
+$\displaystyle G_{2}$ $\displaystyle=G_{0}+\overline{G}(\rho),$ $\displaystyle G_{4}$ $\displaystyle=G_{0}+\overline{G}(\tau_{3}),$
+where for $c{\,\leqslant}1/5$,
+(6.3)  $\displaystyle G(c)$ $\displaystyle=\frac{1}{\epsilon}\,F\big(\theta_{\epsilon}/\epsilon\big)-\frac{1}{\epsilon}\int_{\epsilon}^{c}\frac{\differential{t}}{t}f\big((\theta_{\epsilon}-t)/\epsilon\big)+\frac{1}{\epsilon}\int_{\epsilon}^{c}\int_{\epsilon}^{t}\frac{\differential{t}\differential{u}}{tu}F\big((\theta_{\epsilon}-t-u)/\epsilon\big)$
+$\displaystyle\ -\int_{\epsilon}^{c}\int_{\epsilon}^{t}\int_{\epsilon}^{u}\frac{\differential{t}\differential{u}\differential{v}}{tuv^{2}}f\big((\theta(t,u,v)-t-u-v)/v\big),$
+and for $c>1/5$,
+(6.4)  $\displaystyle\overline{G}(c)$ $\displaystyle=-\frac{1}{\epsilon}\int_{1/5}^{c}\frac{\differential{t}}{t}f\big((\theta(t)-t)/\epsilon\big)+\int_{1/5}^{c}\int_{\epsilon}^{\rho^{\prime}}\frac{\differential{t}\differential{u}}{tu^{2}}F\big((\theta(t)-t-u)/u\big)$
+as well as
+(6.5)  $\displaystyle G_{0}$ $\displaystyle=-\frac{1}{\epsilon}\int_{\rho^{\prime}}^{1/5}\frac{\differential{t}}{t}f\big((\theta_{\epsilon}-t)/\epsilon\big)+\frac{1}{\epsilon}\int_{\rho^{\prime}}^{1/5}\int_{\epsilon}^{\rho^{\prime}}\frac{\differential{t}\differential{u}}{tu}F\big((\theta_{\epsilon}-t-u)/\epsilon\big)$
+$\displaystyle\ -\int_{\rho^{\prime}}^{1/5}\int_{\epsilon}^{\rho^{\prime}}\int_{\epsilon}^{u}\frac{\differential{t}\differential{u}\differential{v}}{tuv^{2}}f\big((\theta(t,u,v)-t-u-v)/v\big).$
+We similarly let
+$\displaystyle G_{5}$ $\displaystyle=\frac{1}{\epsilon}\int_{\rho^{\prime}}^{1/5}\int_{\rho^{\prime}}^{t}\frac{\differential{t}\differential{u}}{tu}\,F\big((\theta_{\epsilon}-t-u)/\epsilon\big)\ +\ \frac{1}{\rho^{\prime}}\int_{1/5}^{\tau_{2}}\int_{\rho^{\prime}}^{t}\frac{\differential{t}\differential{u}}{tu}\,F\big((\theta(t)-t-u)/\rho^{\prime}\big)$
+$\displaystyle\ -\int_{\rho^{\prime}}^{1/5}\int_{\rho^{\prime}}^{t}\int_{\epsilon}^{\rho^{\prime}}\frac{\differential{t}\differential{u}\differential{v}}{tuv^{2}}\,f\big((\theta(t,u,v)-t-u-v)/v\big),$
+(6.6)  $\displaystyle G_{6}$ $\displaystyle=\frac{1}{\rho^{\prime}}\int_{\tau_{2}}^{\tau_{3}}\int_{\rho^{\prime}}^{\tau_{1}}\frac{\differential{t}\differential{u}}{tu}\,F\big((\theta(t)-t-u)/\rho^{\prime}\big),$
+$\displaystyle G_{7}$ $\displaystyle=\frac{1}{\epsilon}\int_{\rho^{\prime}}^{\tau_{1}}\int_{\rho^{\prime}}^{t}\frac{\differential{t}\differential{u}}{tu}\,F\big((\theta_{\epsilon}-t-u)/\epsilon\big)$
+$\displaystyle\ -\int_{\rho^{\prime}}^{\tau_{1}}\int_{\rho^{\prime}}^{t}\int_{\epsilon}^{u}\frac{\differential{t}\differential{u}\differential{v}}{tuv^{2}}\,f\big((\theta(t,u,v)-t-u-v)/v\big),$
+$\displaystyle G_{8}$ $\displaystyle=\frac{1}{\epsilon}\int_{\tau_{1}}^{1/5}\int_{\rho^{\prime}}^{\tau_{1}}\frac{\differential{t}\differential{u}}{tu}\,F\big((\theta_{\epsilon}-t-u)/\epsilon\big)\ +\int_{1/5}^{\tau_{2}}\int_{\rho^{\prime}}^{\tau_{1}}\frac{\differential{t}\differential{u}}{tu^{2}}\,F\big((\theta(t)-t-u)/u\big)$
+$\displaystyle\ -\int_{\tau_{1}}^{1/5}\int_{\rho^{\prime}}^{\tau_{1}}\int_{\epsilon}^{u}\frac{\differential{t}\differential{u}\differential{v}}{tuv^{2}}\,f\big((\theta(t,u,v)-t-u-v)/v\big).$
+Recall the sieve functions $F,f$ satisfy $F(s)=2e^{\gamma}/s$ for $s\in[1,3]$, $f(s)=2e^{\gamma}\log(s-1)/s$ for $s\in[2,4]$ and $F(s)=2e^{\gamma}/s\cdot[1+\int_{2}^{s-1}f(t)\differential{t}]$ for all $s{\,\geqslant}1$.
+The main bound is the following.   Proposition 6.3.
+Let $0<\epsilon{\,\leqslant}0.1{\,\leqslant}\rho^{\prime}{\,\leqslant}\tau_{1}<0.2{\,\leqslant}\tau_{2}<\tau_{3}{\,\leqslant}\rho{\,\leqslant}0.3.$ Then for $I_{n}$, $G_{n}$, and $G(c)$ as in (6.1),(6.2),(6.6), and (6.3), we have
+(6.7)  $\displaystyle S(\mathcal{A},x^{\rho})\ \lesssim\ \frac{\Pi(x)}{5e^{\gamma}}\bigg(\sum_{n=1}^{8}G_{n}\ +\ G(\tfrac{1}{5})\sum_{n=9}^{21}I_{n}\bigg).$      Proof.
+We first bound $S(\mathcal{A},x^{c})$ for $c\in[\epsilon,1/5]$. By the Buchstab identity,
+$\displaystyle S(\mathcal{A},x^{c})=S(\mathcal{A},x^{\epsilon})-\sum_{x^{\epsilon}{\,\leqslant}p<x^{c}}S(\mathcal{A}_{p},p).$
+Iterating twice more, we obtain
+(6.8)  $\displaystyle S(\mathcal{A},x^{c})\ $ $\displaystyle=\ S(\mathcal{A},x^{\epsilon})-\sum_{x^{\epsilon}{\,\leqslant}p_{1}<x^{c}}S(\mathcal{A}_{p_{1}},x^{\epsilon})$
+$\displaystyle+\sum_{x^{\epsilon}{\,\leqslant}p_{2}<p_{1}<x^{c}}S(\mathcal{A}_{p_{1}p_{2}},x^{\epsilon})-\sum_{x^{\epsilon}{\,\leqslant}p_{3}<p_{2}<p_{1}<x^{c}}S(\mathcal{A}_{p_{1}p_{2}p_{3}},p_{3}).$
+To each term $S(\mathcal{A}_{d},x^{\epsilon})$ above, we apply the linear sieve of level $x^{\theta_{\epsilon}}$ for $\theta_{\epsilon}=\frac{3-\epsilon}{5}$, as in Theorem 2.10. And to each term $S(\mathcal{A}_{p_{1}p_{2}p_{3}},p_{3})$, we apply the linear sieve of level $x^{\theta}$ for $\theta=\theta(t_{1},t_{2},t_{3})$, where $p_{i}=x^{t_{i}}$.
+To handle the corresponding error terms, note for primes $x^{\epsilon}{\,\leqslant}p_{2}<p_{1}<x^{c}{\,\leqslant}x^{1/5}$ and $d\in\{1,p_{1},p_{1}p_{2}\}$, the prime factors of $q/d$ above are bounded by $x^{\epsilon}$ so that the sets $\mathcal{A}_{q}$ are equidistributed to level $\theta_{\epsilon}$. Hence for each $x^{\epsilon}{\,\leqslant}p_{2}<p_{1}<x^{1/5}$, by Proposition 5.4 with $u=\epsilon$, $b=1$, $p_{1}$, $p_{1}p_{2}$, we have
+$\displaystyle\sum_{\begin{subarray}{c}q{\,\leqslant}x^{\theta_{\epsilon}}\\
+q\mid P(x^{\epsilon})\end{subarray}}\widetilde{\lambda}^{+}(q)\,\Big(|\mathcal{A}_{q}|-\frac{|\mathcal{A}|}{{\varphi}(q)}\Big)=\sum_{\begin{subarray}{c}q{\,\leqslant}x^{\theta_{\epsilon}}\\
+q\mid P(x^{\epsilon})\end{subarray}}\widetilde{\lambda}^{+}(q)\,\Big(\pi(x;q,-2)-\frac{\pi(x)}{{\varphi}(q)}\Big)\ \ll_{A}\ \frac{x}{(\log x)^{A}},$
+and
+$\displaystyle\sum_{p_{1}}\sum_{\begin{subarray}{c}q=p_{1}m{\,\leqslant}x^{\theta_{\epsilon}}\\
+m\mid P(x^{\epsilon})\end{subarray}}\widetilde{\lambda}^{-}(q)\,\Big(|\mathcal{A}_{q}|-\frac{|\mathcal{A}|}{{\varphi}(q)}\Big)\ll_{A}\frac{x}{(\log x)^{A}},$
+and
+$\displaystyle\sum_{p_{2},p_{1}}\sum_{\begin{subarray}{c}q=p_{1}p_{2}m{\,\leqslant}x^{\theta_{\epsilon}}\\
+m\mid P(x^{\epsilon})\end{subarray}}\widetilde{\lambda}^{+}(q)\,\Big(|\mathcal{A}_{q}|-\frac{|\mathcal{A}|}{{\varphi}(q)}\Big)\ll_{A}\frac{x}{(\log x)^{A}}.$
+In addition for each $p_{3}<p_{2}<p_{1}<x^{1/5}$, $p_{i}=x^{t_{i}}$, letting $\theta=\theta(t_{1},t_{2},t_{3})$, by Proposition 5.4 with $b=p_{1}p_{2}p_{3}$,
+$\displaystyle\sum_{p_{3},p_{2},p_{1}}\sum_{\begin{subarray}{c}q=p_{1}p_{2}p_{3}m{\,\leqslant}x^{\theta}\\
+m\mid P(p_{3})\end{subarray}}\widetilde{\lambda}^{-}(q)\,\Big(|\mathcal{A}_{q}|-\frac{|\mathcal{A}|}{{\varphi}(q)}\Big)\ \ll_{A}\ \frac{x}{(\log x)^{A}}.$
+Thus for $c{\,\leqslant}\frac{1}{5}$, the linear sieve bounds give
+(6.9)  $\displaystyle S(\mathcal{A},x^{\epsilon})\ \lesssim\ |\mathcal{A}|V(x^{\epsilon})F\big(\tfrac{\theta_{\epsilon}}{\epsilon}\big),$
+and
+(6.10)  $\displaystyle\sum_{x^{\epsilon}{\,\leqslant}p_{1}<x^{c}}S(\mathcal{A}_{p_{1}},x^{\epsilon})\ \gtrsim\ \sum_{x^{\epsilon}{\,\leqslant}p_{1}<x^{c}}|\mathcal{A}|g(p_{1})V(x^{\epsilon})f\big(\tfrac{\theta_{\epsilon}-t_{1}}{\epsilon}\big),$
+and
+(6.11)  $\displaystyle\sum_{x^{\epsilon}{\,\leqslant}p_{2}<p_{1}<x^{c}}S(\mathcal{A}_{p_{1}p_{2}},x^{\epsilon})\ \lesssim\ \sum_{x^{\epsilon}{\,\leqslant}p_{2}<p_{1}<x^{c}}|\mathcal{A}|g(p_{1}p_{2})V(x^{\epsilon})F\big(\tfrac{\theta_{\epsilon}-t_{1}-t_{2}}{\epsilon}\big),$
+and
+(6.12)  $\displaystyle\sum_{x^{\epsilon}{\,\leqslant}p_{3}<p_{2}<p_{1}<x^{c}}S(\mathcal{A}_{p_{1}p_{2}p_{3}},p_{3})\ \gtrsim\ \sum_{x^{\epsilon}{\,\leqslant}p_{3}<p_{2}<p_{1}<x^{c}}|\mathcal{A}|g(p_{1}p_{2}p_{3})V(p_{3})f\big(\tfrac{\theta-t_{1}-t_{2}-t_{3}}{t_{3}}\big).$
+Hence by (6.9), (6.10), (6.11), (6.12), we observe that (6.8) becomes
+(6.13)   $\displaystyle S(\mathcal{A},x^{c})\ \lesssim\ -\ |\mathcal{A}|\sum_{x^{\epsilon}{\,\leqslant}p_{3}<p_{2}<p_{1}<x^{c}}g(p_{1}p_{2}p_{3})V(p_{3})f\big(\tfrac{\theta-t_{1}-t_{2}-t_{3}}{\epsilon}\big)$
+$\displaystyle\ +\ |\mathcal{A}|V(x^{\epsilon})\bigg(F\big(\tfrac{\theta_{\epsilon}}{\epsilon}\big)-\sum_{x^{\epsilon}{\,\leqslant}p_{1}<x^{c}}g(p_{1})f\big(\tfrac{\theta_{\epsilon}-t_{1}}{\epsilon}\big)+\sum_{x^{\epsilon}{\,\leqslant}p_{2}<p_{1}<x^{c}}g(p_{1}p_{2})F\big(\tfrac{\theta_{\epsilon}-t_{1}-t_{2}}{\epsilon}\big)\bigg).$
+Recall $V(z)\sim\mathfrak{S}_{2}/e^{\gamma}\log z$ by Mertens theorem. Thus by partial summation and the prime number theorem, we obtain
+(6.14)  $\displaystyle S(\mathcal{A},x^{c})\ \lesssim\ \frac{\Pi(x)}{e^{\gamma}}G(c),$
+for $G(c)$ as in (6.3). Hence for $c=\rho^{\prime},\tau_{1}$ we have $c\in[\epsilon,1/5]$, so we bound $\Gamma_{1}$ as
+$\displaystyle\Gamma_{1}=4S(\mathcal{A},x^{\rho^{\prime}})+S(\mathcal{A},x^{\tau_{1}})\ \lesssim\ \frac{\Pi(x)}{e^{\gamma}}\Big(4G(\rho^{\prime})+G(\tau_{1})\Big)=\frac{\Pi(x)}{e^{\gamma}}G_{1}.$
+Now consider $c,c^{\prime}\in[1/5,2/7]$. We shall apply the linear sieve of level $\theta(t_{1})$, as in (3.14). In general, for $p_{1}=x^{t_{1}}$ and $\theta(t_{1})$ as in (3.14), Proposition 5.4 gives
+$\displaystyle\sum_{p_{1}}\sum_{\begin{subarray}{c}p_{1}\mid q,\;q{\,\leqslant}x^{\theta(t_{1})}\\
+q/p_{1}\mid P(p_{1})\end{subarray}}\widetilde{\lambda}^{-}(q)\,\Big(|\mathcal{A}_{q}|-\frac{|\mathcal{A}|}{{\varphi}(q)}\Big)\ \ll_{A}\ \frac{x}{(\log x)^{A}},$
+so that for $c,c^{\prime}\in[1/5,2/7]$, the linear sieve of level $\theta(t_{1})$ gives
+(6.15)  $\displaystyle\sum_{x^{c^{\prime}}{\,\leqslant}p_{1}<x^{c}}S(\mathcal{A}_{p_{1}},p_{1})\ \gtrsim\ \sum_{x^{c^{\prime}}{\,\leqslant}p_{1}<x^{c}}|\mathcal{A}|g(p_{1})V(p_{1})f\big(\tfrac{\theta(t_{1})-t_{1}}{t_{1}}\big).$
+Thus by partial summation and the prime number theorem,
+$\displaystyle\Gamma_{2}=\sum_{x^{\rho^{\prime}}{\,\leqslant}p<x^{\rho}}S(\mathcal{A}_{p},x^{\rho^{\prime}})\lesssim\frac{\Pi(x)}{e^{\gamma}}\big(G+\overline{G}(\rho)\big)=\frac{\Pi(x)}{e^{\gamma}}\,G_{2}.$
+Similarly, we obtain
+(6.16)  $\displaystyle\Gamma_{n}\ \lesssim\ \frac{\Pi(x)}{e^{\gamma}}G_{n}\qquad\qquad\text{for }1{\,\leqslant}n{\,\leqslant}8.$
+Finally, for the remaining $\Gamma_{n}$, we apply the switching principle. Namely, for $\Gamma_{9}$ we have
+(6.17)  $\displaystyle\Gamma_{9}=\underset{\begin{subarray}{c}x^{\tau_{1}}{\,\leqslant}p_{1}<p_{2}<p_{3}<x^{\tau_{3}}\end{subarray}}{\sum\sum\sum}S(\mathcal{A}_{p_{1}p_{2}p_{3}},p_{2})\ =\ S(\mathcal{B},x^{1/2})\ +\ O(x^{1/2})$
+for the set
+(6.18)  $\displaystyle\mathcal{B}\;=\;\{p_{1}p_{2}p_{3}m-2{\,\leqslant}x\;:\;x^{\tau_{1}}{\,\leqslant}$ $\displaystyle p_{1}<p_{2}<p_{3}<x^{\tau_{3}},\ p^{\prime}\mid m\Rightarrow p^{\prime}{\,\geqslant}p_{2}\}.$
+Note since $p_{2},p_{1}>x^{\tau_{1}}>x^{0.1}$, each $m$ above has at most 7 prime factors.
+Now by a standard subdivision argument, $\mathcal{B}$ is similarly equidstributed in arithmetic progressions as is $\mathcal{A}$. Indeed, the basic idea is to partition $\mathcal{B}=\bigcup_{r{\,\leqslant}7}\mathcal{B}^{(r)}$, where $\mathcal{B}^{(r)}$ is the subset corresponding to integers $m$ with $r$ prime factors. Then we cover the prime tuples $(p_{1},\ldots,p_{r})$ into hypercubes of the form
+$\displaystyle\big[\Delta^{l_{1}},\Delta^{l_{1}+1}\big)\times\cdots\times\big[\Delta^{l_{r}},\Delta^{l_{r}+1}\big),$
+for $\Delta=1+(\log x)^{-B}$ with $B>0$ sufficiently large, and apply Corollary 5.6 with $u=\epsilon$, $b=1$. This gives
+$\displaystyle\sum_{\begin{subarray}{c}q{\,\leqslant}x^{\theta_{\epsilon}}\\
+q\mid P(x^{\epsilon})\end{subarray}}\widetilde{\lambda}^{+}(q)\,\Big(|\mathcal{B}_{q}|-\frac{|\mathcal{B}|}{{\varphi}(q)}\Big)\ \ll_{A}\ \frac{x}{(\log x)^{A}}.$
+Similarly for each $x^{\varepsilon}<p_{3}^{\prime}<p_{2}^{\prime}<p_{1}^{\prime}<x^{1/5}$, by Corollary 5.6 with $u=\epsilon$ and $b=p_{1}^{\prime}$, $p_{1}^{\prime}p_{2}^{\prime}$, we have
+$\displaystyle\sum_{p_{1}^{\prime}}\sum_{\begin{subarray}{c}q=p_{1}^{\prime}m^{\prime}{\,\leqslant}x^{\theta_{\epsilon}}\\
+m^{\prime}\mid P(x^{\epsilon})\end{subarray}}\widetilde{\lambda}^{-}(q)\,\Big(|\mathcal{B}_{q}|-\frac{|\mathcal{B}|}{{\varphi}(q)}\Big)\ \ll_{A}\ \frac{x}{(\log x)^{A}},$
+and
+$\displaystyle\sum_{p_{2}^{\prime},p_{1}^{\prime}}\sum_{\begin{subarray}{c}q=p_{1}^{\prime}p_{2}^{\prime}m^{\prime}{\,\leqslant}x^{\theta_{\epsilon}}\\
+m^{\prime}\mid P(x^{\epsilon})\end{subarray}}\widetilde{\lambda}^{+}(q)\,\Big(|\mathcal{B}_{q}|-\frac{|\mathcal{B}|}{{\varphi}(q)}\Big)\ \ll_{A}\ \frac{x}{(\log x)^{A}}.$
+In addition for each $p_{3}^{\prime}<p_{2}^{\prime}<p_{1}^{\prime}<x^{1/5}$, $p_{i}^{\prime}=x^{t_{i}}$, letting $\theta=\theta(t_{1},t_{2},t_{3})$, by Corollary 5.6 with $b=p_{1}^{\prime}p_{2}^{\prime}p_{3}^{\prime}$, we have
+$\displaystyle\sum_{p_{3}^{\prime},p_{2}^{\prime},p_{1}^{\prime}}\sum_{\begin{subarray}{c}q=p_{1}^{\prime}p_{2}^{\prime}p_{3}^{\prime}m^{\prime}{\,\leqslant}x^{\theta}\\
+m^{\prime}\mid P(p_{3}^{\prime})\end{subarray}}\widetilde{\lambda}^{-}(q)\,\Big(|\mathcal{B}_{q}|-\frac{|\mathcal{B}|}{{\varphi}(q)}\Big)\ \ll_{A}\ \frac{x}{(\log x)^{A}}.$
+Iterating the Buchstab identity, we have
+$\displaystyle S(\mathcal{B},x^{1/2}){\,\leqslant}S(\mathcal{B},x^{1/5})\ $ $\displaystyle=\ S(\mathcal{B},x^{\epsilon})-\sum_{x^{\epsilon}{\,\leqslant}p_{1}^{\prime}<x^{1/5}}S(\mathcal{B}_{p_{1}^{\prime}},x^{\epsilon})$
+$\displaystyle+\sum_{x^{\epsilon}{\,\leqslant}p_{2}^{\prime}<p_{1}^{\prime}<x^{1/5}}S(\mathcal{B}_{p_{1}^{\prime}p_{2}^{\prime}},x^{\epsilon})-\sum_{x^{\epsilon}{\,\leqslant}p_{3}^{\prime}<p_{2}^{\prime}<p_{1}^{\prime}<x^{1/5}}S(\mathcal{B}_{p_{1}^{\prime}p_{2}^{\prime}p_{3}^{\prime}},p_{3}^{\prime}),$
+and hence by the linear sieve bounds we obtain
+(6.19)  $\displaystyle\Gamma_{9}\lesssim S(\mathcal{B},x^{1/2}){\,\leqslant}S(\mathcal{B},x^{1/5})\ $ $\displaystyle\lesssim\ e^{-\gamma}\,\frac{G(\tfrac{1}{5})}{\log x}\mathfrak{S}_{2}|\mathcal{B}|.$
+Now to compute $|\mathcal{B}|$ in (6.18), by Lemma 6.1 we have
+$\displaystyle|\mathcal{B}|\ \sim\ \frac{x}{\log x}\int_{\tau_{1}<t_{1}<t_{2}<t_{3}<\tau_{2}}\frac{\differential{t_1}\differential{t_2}\differential{t_3}}{t_{1}t_{2}^{2}t_{3}}\omega\Big(\frac{1-t_{1}-t_{2}-t_{3}}{t_{2}}\Big)=\frac{x}{\log x}\cdot I_{9}.$
+Thus we have $\Gamma_{9}\lesssim e^{-\gamma}G(\tfrac{1}{5})\Pi(x)I_{9}$. Similarly, we obtain
+(6.20)  $\displaystyle\Gamma_{n}\ \lesssim\ G(\tfrac{1}{5})\frac{\Pi(x)}{e^{\gamma}}\,I_{n}\qquad\qquad(\text{for }9{\,\leqslant}n{\,\leqslant}21).$
+Hence plugging (6.16), (6.20) into Lemma 6.2 completes the proof. ∎
+Let
+$\displaystyle\rho$ $\displaystyle=0.27195,$ $\displaystyle\tau_{3}$ $\displaystyle=0.24589,$
+(6.21)  $\displaystyle\rho^{\prime}$ $\displaystyle=0.12313,$ $\displaystyle\tau_{2}$ $\displaystyle=0.20867,$
+$\displaystyle\epsilon$ $\displaystyle=0.002,$ $\displaystyle\tau_{1}$ $\displaystyle=0.16288.$
+For such choices of parameters, we compute the following integrals from Proposition 6.3,
+$\displaystyle\sum_{9{\,\leqslant}n{\,\leqslant}21}I_{n}\ {\,\leqslant}\ 0.174404,\qquad\sum_{1{\,\leqslant}n{\,\leqslant}8}G_{n}\ {\,\leqslant}\ 28.34581,\qquad G(\tfrac{1}{5})\ {\,\leqslant}\ 5.99237.$
+Thus by Proposition 6.3, we obtain the bound
+(6.22)  $\displaystyle\pi_{2}(x)\ $ $\displaystyle\lesssim\ S(\mathcal{A},x^{\rho})\ \lesssim\ \frac{\Pi(x)}{5e^{\gamma}}\bigg(\sum_{n=1}^{8}G_{n}\ +\ G(\tfrac{1}{5})\sum_{n=9}^{21}I_{n}\bigg)\ \lesssim\ 3.30042\,\Pi(x).$
+We also record the individual bounds (see table at end of paper).
+6.3. Completing the proof of Theorem 1.2
+We shall refine our argument in certain cases for which Wu’s iteration method [21] applies directly without modification. As such we have chosen simplicity over full optimization.
+In the lemma below, we consider the cases of sets $\mathcal{A}_{p_{1}p_{2}}$, where $p_{1},p_{2}$ lie in a prescribed range, and such that for all multiples $bp_{1}p_{2}$, the sets $\mathcal{A}_{bp_{1}p_{2}}$ are equidistributed to level $x^{\theta}$ (we also need level $x^{\theta}$ for corresponding switched sets $\mathcal{B}$ of integers $mbp_{1}p_{2}-2$).   Lemma 6.4.
+Let $\theta\in[1/2,1]$, $s\in[2,3]$, and $\mathcal{A}=\{p+2:p{\,\leqslant}x\}$. There is a function $H_{\theta}(s)$, monotonically increasing in $\theta$ for fixed $s$ and decreasing in $s$ for fixed $\theta$, such that the following holds: For each $(D_{1},D_{2})\in{\bf D}_{2}^{\textnormal{well}}(x^{\theta})$, we have
+(6.23)  $\displaystyle\sum_{\begin{subarray}{c}D_{1}<p_{1}<D_{1}^{1+\tau}\\
+D_{2}<p_{2}<D_{2}^{1+\tau}\end{subarray}}S(\mathcal{A}_{p_{1}p_{2}},z)\ \lesssim\ \frac{\Pi(x)}{e^{\gamma}}\sum_{\begin{subarray}{c}D_{1}<p_{1}<D_{1}^{1+\tau}\\
+D_{2}<p_{2}<D_{2}^{1+\tau}\end{subarray}}\frac{\log x}{{\varphi}(p_{1}p_{2})\log z}\big(F(s)-\frac{2e^{\gamma}}{s}H_{\theta}(s)\big),$
+where $z^{s}=x^{\theta}/p_{1}p_{2}$, provided (5.22) holds for $\lambda=\widetilde{\lambda}^{+}$ at level $D=x^{\theta}$ with $(x^{{\varepsilon}_{1}},x^{{\varepsilon}_{2}})=(D_{1},D_{2})$, and provided for all vectors $(D_{1},\ldots,D_{r})\in{\bf D}_{r}^{\textnormal{well}}(x^{\theta})$ extending $(D_{1},D_{2})$,
+$\displaystyle\sum_{\begin{subarray}{c}b=p_{1}\cdots p_{r}\\
+D_{i}<p_{i}{\,\leqslant}D_{i}^{1+\tau}\end{subarray}}\sum_{\begin{subarray}{c}b\mid d,\;d{\,\leqslant}x^{\theta}\\
+(d,a)=1\end{subarray}}$ $\displaystyle\widetilde{\lambda}^{\pm}(d)\,\Big(\pi(x;d,a)-\frac{\pi(x)}{{\varphi}(d)}\Big)\ \ll_{a,{\varepsilon},A}\frac{x}{(\log x)^{A}}.$      Proof.
+Wu iterates the weighted sieve inequality (Lemmas 4.1 and 4.2 [21]), on the subset of (non-switched) terms whose sieving parameter $s$ lies in the interval $s\in[2,3]$. This yields a recurrence relation for a function $H_{\theta}(s)$, which encodes the percent savings over the (normalized) linear sieve $sF(s)/(2e^{\gamma})$.
+Starting from a term $S(\mathcal{A}_{p_{1}p_{2}},z)$, each successive iteration of the weighted sieve inequality is composed of terms of the form $S(\mathcal{A}_{bp_{1}p_{2}},z^{\prime})$ for some multiple $bp_{1}p_{2}$ corresponding to some vector extending $(D_{1},D_{2})$. By assumption, all such sets are equidistributed to level $x^{\theta}$, when weighted by the upper/lower linear sieve. Similarly, the switched sets are also equidistributed to level $x^{\theta}$ (here we only need the upper bound weights $\widetilde{\lambda}^{+}$). Finally, the savings function $H_{\theta}(s)$ inherits the stated monotonicity properties by construction of the iteration. ∎
+The function $H_{\theta}$ depends on the known level of distribution $x^{\theta}$ (i.e. Wu used $\theta=\frac{1}{2}$ for Goldbach, and $\theta=\frac{4}{7}$ for twin primes). For parameters as in Tables 1 and 2 [21, pp.30–32],
+$H_{1/2}(t){\,\geqslant}\begin{cases}0.0223939\qquad\text{if}\ 2.0<t{\,\leqslant}\,2.2,\\
+0.0217196\qquad\text{if}\ 2.2<t{\,\leqslant}\,2.3,\\
+0.0202876\qquad\text{if}\ 2.3<t{\,\leqslant}\,2.4,\\
+0.0181433\qquad\text{if}\ 2.4<t{\,\leqslant}\,2.5,\\
+0.0158644\qquad\text{if}\ 2.5<t{\,\leqslant}\,2.6,\\
+0.0129923\qquad\text{if}\ 2.6<t{\,\leqslant}\,2.7,\\
+0.0100686\qquad\text{if}\ 2.7<t{\,\leqslant}\,2.8,\\
+0.0078162\qquad\text{if}\ 2.8<t{\,\leqslant}\,2.9,\\
+0.0072943\qquad\text{if}\ 2.9<t{\,\leqslant}\,3.0,\\
+0\qquad\qquad\qquad\textnormal{else,}\end{cases}$
+and
+$H_{4/7}(t){\,\geqslant}\begin{cases}0.0287118\qquad\text{if}\ 2.0\,{\,\leqslant}\,t{\,\leqslant}\,2.1,\\
+0.0280509\qquad\text{if}\ 2.1<t{\,\leqslant}\,2.2,\\
+0.0264697\qquad\text{if}\ 2.2<t{\,\leqslant}\,2.3,\\
+0.0241936\qquad\text{if}\ 2.3<t{\,\leqslant}\,2.4,\\
+0.0214619\qquad\text{if}\ 2.4<t{\,\leqslant}\,2.5,\\
+0.0183875\qquad\text{if}\ 2.5<t{\,\leqslant}\,2.6,\\
+0.0149960\qquad\text{if}\ 2.6<t{\,\leqslant}\,2.7,\\
+0.0117724\qquad\text{if}\ 2.7<t{\,\leqslant}\,2.8,\\
+0.0094724\qquad\text{if}\ 2.8<t{\,\leqslant}\,2.9,\\
+0.0090024\qquad\text{if}\ 2.9<t{\,\leqslant}\,3.0,\\
+0\qquad\qquad\qquad\textnormal{else.}\end{cases}$
+As such, in [21, Theorem 3] Wu obtained $\pi_{2}(x)/\Pi(x)\lesssim(7/2)(1-H_{4/7}(2.1)){\,\leqslant}3.39951$.
+To complete our proof of Theorem 1.2 we apply Lemma 6.4, now valid up to level $x^{\frac{7}{12}}$ by Corollary 2.7 and Proposition 5.5 for $\widetilde{\lambda}^{+}$. Note when the largest integration variable is $t{\,\geqslant}\frac{1}{5}$, we have $\theta(t)=\frac{2-t}{3}{\,\leqslant}\,\frac{7}{12}$ iff $t{\,\geqslant}\frac{1}{4}$. A key feature we use to satisfy the conditions of Lemma 6.4 is that the level $x^{\theta(t_{1})}$ persists, since the largest prime $p_{1}=x^{t_{1}}$ is preserved through successive iterations.
+Thus in practice, Lemma 6.4 simply amounts to modifying the integral in $G_{2}$ by substituting $F(s)-\frac{2e^{\gamma}}{s}H_{\theta}(s)$ in for $F(s)$, $s=(\theta(t)-t-u)/u$, when $t{\,\geqslant}\frac{1}{4}$ (the only parameter ${\,\geqslant}\frac{1}{4}$ is $\rho$, so we only refine $G_{2}$). Denote this as $G^{\textnormal{Wu}}_{2}$. For ease we also use $H_{\theta}(s){\,\geqslant}H_{4/7}(s)$, by monotonicity in $\theta$. Doing so, with the same parameter choices (6.21), we obtain $G_{2}^{\textnormal{Wu}}{\,\leqslant}\,-5.598667$ and hence
+(6.24)  $\displaystyle\pi_{2}(x)\ $ $\displaystyle\lesssim\ \frac{\Pi(x)}{5e^{\gamma}}\bigg(G_{2}^{\textnormal{Wu}}+\sum_{1{\,\leqslant}n\neq 2{\,\leqslant}8}G_{n}\ +\ G(\tfrac{1}{5})\sum_{9{\,\leqslant}\,n{\,\leqslant}\,21}I_{n}\bigg)\ \lesssim\ 3.299552\,\Pi(x).$
+This completes the proof of Theorem 1.2.
+For slight numerical gains, one may compute $H_{\theta}(s)$ when $\theta\in[\frac{4}{7},\frac{7}{12}]$, by tweaking the formulae in [21]. More substantially, Wu defined a lower bound savings $h_{\theta}(s)$, for a substitution of $f(s)$ by $f(s)+\frac{2e^{\gamma}}{s}h_{\theta}(s)$. But in practice, to compute $h$ would require derivations (analogous to $H$) of as yet undetermined formulae. We leave these to the reader.
+$n$ $G_{n}$ $n$ $I_{n}$ $n$ $I_{n}$
+1 39.00163 9 0.0332157 17 0.000315
+2 $-$5.591009 10 0.0228322 18 0.000269
+3 $-$3.986553 11 0.0092564 19 0.000164
+4 $-$5.060499 12 0.0150101 20 ${\,\leqslant}\ 2.70\cdot 10^{-6}$
+5 1.864133 13 0.0547244 21 ${\,\leqslant}\ 5.50\cdot 10^{-9}$
+6 0.741181 14 0.0260202
+7 0.453663 15 0.0124636
+8 0.923736 16 0.0001314
+Acknowledgments
+The author is grateful to James Maynard for suggesting the problem and for many valuable discussions. The author also thanks Carl Pomerance, Kyle Pratt, and the anonymous referee for helpful feedback. The author was supported by a Clarendon Scholarship at the University of Oxford.
+References
+[1]  E. Bombieri, H. Davenport, Small differences between prime numbers, Proc. Roy. Soc. Ser. A 239 (1966), 1–18.
+[2]  E. Bombieri, J. Friedlander, H. Iwaniec, Primes in arithmetic progressions to large moduli, Acta Math. 156 (1986), 203–251.
+[3]  V. Brun, La série $1/5+1/7+1/11+1/13+1/17+1/19+1/29+1/31+1/41+1/43+1/59+1/61+\cdots$, où les dénominateurs sont nombres premiers jumeaux est convergente ou finie, Bulletin des sciences mathématiques, 43 (1919) 100–104, 124–128.
+[4]  Y.C. Cai, M.G. Lu, On the upper bound for $\pi_{2}(x)$, Acta Arith. 110 (2003), 275–298.
+[5]  J.R. Chen, On the representation of a larger even integer as the sum of a prime and the product of at most two primes, Sci. Sinica 16 (1973), 157–176.
+[6]  J.R. Chen, On the Goldbach’s problem and the sieve methods, Sci. Sinica 21 (1978), 701–739.
+[7]  P. D. T. A. Elliott, H. Halberstam, A conjecture in prime number theory, Symposia Mathematica, Vol. IV, Academic Press, London, (1970), 59–72.
+[8]  E. Fouvry, Autour du théorème de Bombieri–Vinogradov, Acta Math. 152 (1984), 219–244.
+[9]  E. Fouvry, H. Iwaniec. Primes in arithmetic progressions, Acta Arith., 42 (1983), 197–218
+[10]  E. Fouvry, F. Grupp, On the switching principle in sieve theory, J. reine angew. Math. 370 (1986), 101–125.
+[11]  J. Friedlander, H. Iwaniec, Opera de Cribro Amer. Math. Soc. Colloquium Publications, 57 (2010).
+[12]  C. D. Pan, A new application of the Yu. V. Linnik large sieve method, Chinese Math. Acta 5 (1964), 642–652.
+[13]  G. H. Hardy, J. E. Littlewood, Some Problems of ‘Partitio Numerorum.’ III. On the Expression of a Number as a Sum of Primes, Acta Math. 44 (1923), 1–70.
+[14]  H. Iwaniec. A new form of the error term in the linear sieve, Acta Arith., 37 (1980), 307–320.
+[15]  H. Iwaniec, E. Kowalski. Analytic number theory, Amer. Math. Soc. Colloquium Publications, 53 (2004).
+[16]  J. Maynard, Primes in arithmetic progressions to large moduli II: well-factorable estimates, preprint (2020) arXiv:2006.07088
+[17]  H. Riesel, R.C. Vaughan, On sums of primes, Ark. Mat. 21 (1983), 45–74.
+[18]  A. Selberg, On elementary methods in prime number theory and their limitations, in: 11 Skand. Mat. kongr., Trondheim 1949, 13–22.
+[19]  H. Siebert, Montgomery’s weighted sieve for dimension two, Monatsh. Math. 82 (1976), 327–336.
+[20]  J. Wu, Sur la suite des nombres premiers jumeaux, Acta Arith. 55 (1990), 365–394.
+[21]  J. Wu, Chen’s double sieve, Goldbach’s conjecture and the twin prime problem, Acta Arith. 114 (2004), 215–273.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

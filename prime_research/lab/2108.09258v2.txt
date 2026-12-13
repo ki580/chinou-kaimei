@@ -1,0 +1,819 @@
+On Montgomery’s pair correlation conjecture:a tale of three integrals               Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+1.1 Background
+1.2 Equivalences to Montgomery’s pair correlation conjecture
+1.3 Summary of results
+1.3.1 The integral of $F(\alpha)$ in bounded intervals
+1.3.2 Primes in short intervals
+1.3.3 The second moment of the logarithmic derivative of $\zeta(s)$
+1.3.4 Hilbert spaces and the pair correlation of zeta zeros
+1.4 Notation
+2 The integral of $F(\alpha)$ in bounded intervals
+2.1 Fourier optimization
+2.1.1 Three extremal problems in Fourier analysis
+2.1.2 A general bound
+2.1.3 Strengths and limitations
+2.2 Stacking triangles
+2.3 Dirichlet kernels
+2.3.1 Minima of Dirichlet kernels
+2.3.2 A max-min optimization
+2.4 Proof of Theorem  and Corollary
+2.4.1 Upper bound
+2.4.2 Lower bound
+2.5 Limitations to mollifying $\zeta(s)$ on the critical line.
+3 Primes in short intervals
+3.1 Sunrise approximations to the Fejér kernel
+3.2 Asymptotic inequalities
+3.3 Relating primes in short intervals to pair correlation
+4 The second moment of the logarithmic derivative of $\zeta(s)$
+4.1 Preliminaries
+4.1.1 Relating $I(a,T)$ to the Poisson kernel
+4.1.2 Extremal bandlimited approximations
+4.1.3 A weighted integral of $F(\alpha)$
+4.2 Proof of Theorem
+4.2.1 Upper bound
+4.2.2 Lower bound
+5 Appendix A: Minima of Dirichlet kernels
+6 Appendix B: Hilbert spaces and pair correlation
+6.1 Sharp equivalence of norms
+6.2 Proof 1: Interpolation approach
+6.2.1 Setup and uniqueness of extremizer
+6.2.2 An equivalent inequality and Lagrange multipliers
+6.2.3 Conclusion
+6.3 Proof 2: Variational approach
+6.3.1 Existence of extremizers
+6.3.2 Solving the Euler-Lagrange equation
+References      License: arXiv.org perpetual non-exclusive license   arXiv:2108.09258v2 [math.NT] 18 Feb 2022
+On Montgomery’s pair correlation conjecture: a tale of three integrals   Emanuel Carneiro, Vorrapan Chandee, Andrés Chirre and Micah B. Milinovich  Address:  ICTP - The Abdus Salam International Centre for Theoretical Physics, Strada Costiera, 11, I - 34151, Trieste, Italy.  Email address: carneiro@ictp.it  Address: Mathematics Department, Kansas State University, 125 Cardwell Hall, Manhattan, KS, 66503 USA.  Email address: chandee@ksu.edu  Address: Department of Mathematical Sciences, Norwegian University of Science and Technology, NO-7491 Trondheim, Norway.  Email address: carlos.a.c.chavez@ntnu.no   Address: Department of Mathematics, University of Mississippi, University, MS 38677 USA.  Email address: mbmilino@olemiss.edu  Abstract.
+We study three integrals related to the celebrated pair correlation conjecture of H. L. Montgomery. The first is the integral of Montgomery’s function $F(\alpha,T)$ in bounded intervals, the second is an integral introduced by Selberg related to estimating the variance of primes in short intervals, and the last is the second moment of the logarithmic derivative of the Riemann zeta-function near the critical line. The conjectured asymptotic for any of these three integrals is equivalent to Montgomery’s pair correlation conjecture. Assuming the Riemann hypothesis, we substantially improve the known upper and lower bounds for these integrals by introducing new connections to certain extremal problems in Fourier analysis. In an appendix, we study the intriguing problem of establishing the sharp form of an embedding between two Hilbert spaces of entire functions naturally connected to Montgomery’s pair correlation conjecture.   Key words and phrases: Primes in short intervals, Riemann zeta-function, pair correlation conjecture, Riemann hypothesis, Fourier optimization  2010 Mathematics Subject Classification11M06, 11M26, 41A30
+1. Introduction
+1.1. Background
+Let $\zeta(s)$ denote the Riemann zeta-function and let
+$\displaystyle\psi(x)=\sum_{n\leq x}\Lambda(n),$
+where $\Lambda(n)=\log p$ if $n=p^{k}$ for a prime $p$ and $k\in\mathbb{N}$, and $\Lambda(n)=0$ otherwise. In order to study the distribution of primes in short intervals, Selberg [23] introduced the integrals
+$I(a,T):=\int_{1}^{T}\left|\frac{\zeta^{\prime}}{\zeta}\left(\frac{1}{2}+\frac{a}{\log T}+it\right)\right|^{2}\mathrm{d}t$
+for $a>0$ and
+$J(\beta,T):=\int_{1}^{T^{\beta}}\left(\psi\!\left(x+\frac{x}{T}\right)-\psi(x)-\frac{x}{T}\right)^{\!2}\frac{\mathrm{d}x}{x^{2}}$  (1.1)
+for $\beta\geq 0$. For $0\leq\beta\leq 1$, Gallagher and Mueller [11] proved that
+$J(\beta,T)\sim\frac{\beta^{2}}{2}\frac{\log^{2}T}{T},\quad\text{as }T\to\infty.$  (1.2)
+Assuming the Riemann hypothesis (RH), Selberg [23] proved an upper bound for $I(a,T)$ when $a\geq 10$ and used this to show that
+$J(\beta,T)=O_{\beta}\!\left(\frac{\log^{2}T}{T}\right),\quad\text{as }T\to\infty,$  (1.3)
+for $1<\beta\leq 4$. Selberg’s proof can be modified to show that the estimate in (1.3) holds for each fixed $\beta>1$. Assuming RH, for each $\beta>1$, it is now known that there are constants $D^{\pm}$ such that
+$\big(D^{-}\beta+o(1)\big)\cdot\frac{\log^{2}T}{T}\leq J(\beta,T)\leq\big(D^{+}\beta+o(1)\big)\cdot\frac{\log^{2}T}{T},$  (1.4)
+as $T\to\infty$. In particular, we see that the dependence on the parameter $\beta$ is linear. The proof of the upper bound in this form was first given by Montgomery (unpublished) while alternate proofs have been given in [11, 14, 15, 16]. The proof of the lower bound is due to Goldston and Gonek [14].
+1.2. Equivalences to Montgomery’s pair correlation conjecture
+In order to study the pair correlation of the zeros of $\zeta(s)$, for $\alpha\in\mathbb{R}$ and $T\geq 2$, Montgomery [20] introduced the form factor
+$F(\alpha):=F(\alpha,T)=\frac{2\pi}{T\log T}\sum_{0<\gamma,\gamma^{\prime}\leq T}T^{i\alpha(\gamma-\gamma^{\prime})}w(\gamma-\gamma^{\prime}),$
+where $w(u)=4/(4+u^{2})$. Here the double sum runs over the ordinates $\gamma,\gamma^{\prime}$ of two sets of non-trivial zeros of $\zeta(s)$, counted with multiplicity. We use the shorthand notation $F(\alpha)$ for simplicity, but the reader should always keep in mind that this is also a function of the parameter $T$. It follows from the definition that $F(\alpha)$ is even and real-valued. Moreover, since
+$\sum_{0<\gamma,\gamma^{\prime}\leq T}T^{i\alpha(\gamma-\gamma^{\prime})}w(\gamma-\gamma^{\prime})=2\pi\int_{-\infty}^{\infty}e^{-4\pi|u|}\bigg|\sum_{0<\gamma\leq T}T^{i\alpha\gamma}e^{2\pi i\gamma u}\bigg|^{2}\mathrm{d}u,$
+it follows that $F(\alpha)\geq 0$ for all $\alpha\in\mathbb{R}$. Montgomery was interested in the asymptotic behavior of the function $F(\alpha)$ since, by Fourier inversion, we have
+$\sum_{0<\gamma,\gamma^{\prime}\leq T}R\!\left((\gamma-\gamma^{\prime})\frac{\log T}{2\pi}\right)w(\gamma-\gamma^{\prime})=\frac{T\log T}{2\pi}\int_{-\infty}^{\infty}\widehat{R}(\alpha)\,F(\alpha)\,\mathrm{d}\alpha$  (1.5)
+for any function $R\in L^{1}(\mathbb{R})$ such that $\widehat{R}\in L^{1}(\mathbb{R})$, where
+$\widehat{R}(\alpha)=\int_{-\infty}^{\infty}e^{-2\pi i\alpha x}\,R(x)\,\mathrm{d}x$
+denotes the usual Fourier transform of $R$. Assuming RH, it is known that
+$F(\alpha,T)=\Big(T^{-2|\alpha|}\log T+|\alpha|\Big)\left(1+O\!\left(\sqrt{\frac{\log\log T}{\log T}}\right)\right),\quad\text{as }T\to\infty,$  (1.6)
+uniformly for $0\leq|\alpha|\leq 1$. This was proved by Goldston and Montgomery [16, Lemma 8], refining the original work of Montgomery [20]. This asymptotic formula allows one to estimate the sum on the left-hand side of (1.5) for $R\in L^{1}(\mathbb{R})$ with $\mathrm{supp}(\widehat{R})\subset[-1,1]$. Montgomery conjectured that $F(\alpha)\sim 1$ for $|\alpha|>1$, uniformly for $\alpha$ in bounded intervals. This is sometimes called Montgomery’s strong pair correlation conjecture. This assumption, via approximating the characteristic function of an interval by bandlimited functions, led Montgomery to further conjecture that, for any fixed $\beta>0$,
+(I)
+$\displaystyle N(\beta,T):=\!\!\!\sum_{\begin{subarray}{c}0<\gamma,\gamma^{\prime}\leq T\\
+0<\gamma-\gamma^{\prime}\leq\frac{2\pi\beta}{\log T}\end{subarray}}1\ \sim\ \frac{T\log T}{2\pi}\int_{0}^{\beta}\left\{1-\Big(\frac{\sin\pi u}{\pi u}\Big)^{2}\right\}\,\mathrm{d}u,\quad\text{as }T\to\infty.$
+This is known as Montgomery’s pair correlation conjecture. Since there are $\displaystyle\sim T\log T/(2\pi)$ non-trivial zeros of $\zeta(s)$ with ordinates in the interval $(0,T]$ as $T\to\infty$, the function $N(\beta,T)$ counts the number of pairs of zeros within $\beta$ times the average spacing between zeros.
+Assuming RH, from the works of Gallagher and Mueller [11], Goldston [13], and Goldston, Gonek and Montgomery [15], it is known that the following asymptotic formulae are equivalent to the validity of Montgomery’s pair correlation conjecture in (I) for each fixed $\beta>0$:
+(II)
+$\displaystyle\int_{b}^{b+\ell}F(\alpha,T)\,\text{\rm d}\alpha\sim\ell,\quad\text{as }T\to\infty\text{ for any fixed}\ b\geq 1\ {\rm and}\ \ell>0$;
+(III)
+$\displaystyle J(\beta,T)\sim\left(\beta-\frac{1}{2}\right)\frac{\log^{2}T}{T},\quad\text{as }T\to\infty\text{ for any fixed }\beta>1$;
+(IV)
+$\displaystyle I(a,T)\sim\left(\frac{1-e^{-2a}}{4a^{2}}\right)T\log^{2}T,\!\quad\text{as }T\to\infty\text{ for any fixed }a>0$.
+Since Montgomery’s pair correlation conjecture remains a difficult open problem, it is natural to instead ask for upper and lower bounds for the functions $N(\beta,T)$, $\int_{b}^{b+\ell}F(\alpha,T)\,\text{\rm d}\alpha$, $J(\beta,T)$, and $I(a,T)$ in place of asymptotic formulae. Assuming RH, extending previous work of Gallagher [10], it was shown in [3] that
+$N(T)\left(\beta-\frac{7}{6}+\frac{1}{2\pi^{2}\beta}+O\left(\frac{1}{\beta^{2}}\right)+o(1)\right)\,\leq\,N(\beta,T)\,\leq\,N(T)\left(\beta+\frac{1}{2\pi^{2}\beta}+O\left(\frac{1}{\beta^{2}}\right)+o(1)\right),$
+as $T\to\infty$, for all $\beta>0$, by using (1.5), (1.6), and certain extremal functions of exponential type. Here $N(T)$ denotes the number of non-trivial zeros of $\zeta(s)$ with ordinates in the interval $(0,T]$, and the term $7/6$ in the lower bound can be replaced by 1 if we further assume that almost all zeros of $\zeta(s)$ are simple.
+The purpose of this paper is to continue this direction of investigation and, using tools from Fourier analysis, substantially improve the current upper and lower bounds for the integrals in (II), (III), and (IV) assuming RH. As we shall see, novel insights and certain Fourier optimization problems emerge when we treat each of these integrals.
+1.3. Summary of results
+We now present an overview of some of our main results. Theorems 1 and 3 below (and their corollaries) are representatives of a much more detailed discussion that follows in Sections 2 and 3, respectively. These sample results already give a clear perspective of the magnitude of the improvements in this paper over previous results.
+1.3.1. The integral of $F(\alpha)$ in bounded intervals
+An important feature of this paper is the development of a general theoretical framework relating the objects we want to bound in analytic number theory to certain extremal problems in Fourier analysis. For some of these extremal problems, achieving the exact answer is a hard task, and we must rely on certain test configurations to provide reasonable approximations. For instance, we define universal constants ${\bf C}^{+}$ and ${\bf C}^{-}$ in §2.4.1 and §2.4.2 as solutions of two such extremal problems, and use them to prove the following theorem.   Theorem 1.
+Assume RH, let $b\geq 1$, and let $\varepsilon>0$ be an arbitrary number. For large $\ell$, as $T\to\infty$, we have
+$({\bf C}^{-}-\varepsilon)\,\ell+o(1)\leq\int_{b}^{b+\ell}F(\alpha,T)\,\text{\rm d}\alpha\leq({\bf C}^{+}+\varepsilon)\,\ell+o(1),$
+where the constants ${\bf C}^{+}$ and ${\bf C}^{-}$ are defined in (2.52) and (2.57), respectively.
+We establish the bounds
+$0.9278<{\bf C}^{-}\leq{\bf C}^{+}<1.3302$  (1.7)
+for these universal constants, which immediately leads to the following corollary.   Corollary 2.
+Assume RH and let $b\geq 1$. For large $\ell$, as $T\to\infty$, we have
+$0.9278\,\ell+o(1)\leq\int_{b}^{b+\ell}F(\alpha,T)\,\text{\rm d}\alpha\leq 1.3302\,\ell+o(1).$  (1.8)
+We use this theorem to give information about the distribution of primes in short intervals. Furthermore, the work of Radziwiłł [22] illustrates a connection between Theorem 1 and the theoretical limitations of mollifying the Riemann zeta-function on the critical line (see §2.5). Previously, the best known bounds in (1.8) were due to Goldston [12, Lemma A] and Goldston and Gonek [14, Lemma], respectively, where an estimate with $\frac{1}{3}$ in place of $0.9278$ in the lower bound and $2$ in place of $1.3302$ in the upper bound can be established for sufficiently large $\ell$ by adding up integrals of length 2.
+Theorem 1 and Corollary 2 are proved in Section 2, which actually brings a full discussion on effective bounds for each $b\geq 1$ and $\ell>0$. This section is of utmost importance for us, as it brings the foundations on the extremal problems in Fourier analysis that are connected to bounding the integral of $F(\alpha)$, and how one can properly explore them. For instance, the proof of the lower bound in (1.8), which treads strikingly close to the conjectured value of $\ell+o(1)$ for large $\ell$, relies partly on the insight that Dirichlet kernels cannot be large and negative. In fact, letting
+$c_{0}:=\min_{x\in\mathbb{R}}\frac{\sin x}{x}=-0.21723\ldots\,,$
+we see how the number
+$1+\frac{c_{0}}{3}=0.92758\ldots$  (1.9)
+appears naturally in our discussion. We first obtain (1.8) with any constant smaller than (1.9) multiplying $\ell$ in the lower bound, and any constant greater than $4/3$ multiplying $\ell$ in the upper bound. A minor, yet conceptually important, improvement leads us to sharpen these multiplying factors to $0.9278$ in the lower bound and to $1.3302$ in the upper bound. Our general theoretical framework may be amenable to further slight numerical refinements through the search of more complicated test functions. A posteriori, the reader will notice that the fundamental pillar of the Section 2 is Theorem 7, a powerful general result that governs all the others in the section, including Theorem 1 and Corollary 2. We need a little bit of preparation in order to present it.
+1.3.2. Primes in short intervals
+In (3.1) and (3.2) below, we properly define the precise constants ${\bf L}^{\pm}$ which can be approximated by
+$\displaystyle{\bf L^{-}}=0.9028\ldots\ \ \ {\rm and}\ \ \ \ {\bf L^{+}}=1.0736\ldots.$
+Using the definitions of ${\bf L}^{\pm}$, a Tauberian argument, and the estimates for the integral of $F(\alpha)$ in bounded intervals, we deduce upper and lower bounds for the (weighted) variance of primes in short intervals.   Theorem 3.
+Assume RH and let $\varepsilon>0$ be an arbitrary number. For large $\beta$, as $T\to\infty$, we have
+$\Big(\big({\bf L}^{-}{\bf C}^{-}-\varepsilon\big)\beta+o(1)\Big)\frac{\log^{2}T}{T}\leq J(\beta,T)\leq\Big(\big({\bf L}^{+}{\bf C}^{+}+\varepsilon\big)\beta+o(1)\Big)\frac{\log^{2}T}{T}.$
+The multiplying factors ${\bf L}^{\pm}$ arise from what we call sunrise approximations for the Fejér kernel. Using the bounds for ${\bf C}^{\pm}$ in (1.7), we deduce the following result.   Corollary 4.
+Assume RH. For large $\beta$, as $T\to\infty$, we have
+$\big(0.8376\,\beta+o(1)\big)\frac{\log^{2}T}{T}\leq J(\beta,T)\leq\big(1.4283\,\beta+o(1)\big)\frac{\log^{2}T}{T}.$  (1.10)
+Previously, the best known bounds in (1.10) were implicit in the work of Goldston and Gonek [14], yielding $0.153$ in place of $0.8376$ in the lower bound, and $10.824$ in place of $1.4283$ in the upper bound. In Section 3, we present a full discussion on bounds for $J(\beta,T)$ for each $\beta>1$.
+1.3.3. The second moment of the logarithmic derivative of $\zeta(s)$
+Our next result establishes the sharpest known bounds for $I(a,T)$, for any fixed $a>0$, assuming RH. Our upper bound for $I(a,T)$ uses a formula of Goldston, Gonek, and Montgomery [15, Theorem 1] combined with the solution of the Beurling–Selberg extremal problem for the Poisson kernel given in [5, 6]. This argument is inspired by the previous calculations in [7] and [4], where explicit formula methods were combined with the solutions of the Beurling–Selberg extremal problem to give the sharpest known bounds for the modulus and argument of $\zeta(s)$ on the critical line, assuming RH. Our lower bound for $I(a,T)$ also uses [15, Theorem 1] together with a method developed in [3, Theorem 7] to prove the existence of small gaps between the non-trivial zeros of $\zeta(s)$ using known pair correlation estimates.   Theorem 5.
+Assume RH. Then, for $T^{-1}(\log T)^{5/2}\leq a\leq(\log T)^{1/4}/(\log\log T)^{1/2}$, we have
+$\big(1+o(1)\big)\,U^{-}(a)\,T\log^{2}T\leq I(a,T)\leq\big(1+o(1)\big)\,U^{+}(a)\,T\log^{2}T$
+as $T\to\infty$, where
+$\begin{split}U^{-}(a)&=\frac{1-(1+2a)\,e^{-2a}}{4a^{2}}+\left(\frac{1}{2a}+\frac{1}{\sqrt{3}}\right)e^{-2a(1+1/\sqrt{3})},\\
+U^{+}(a)&=\dfrac{\coth a}{4a^{2}}-\dfrac{(\mathrm{csch}\,a)^{2}}{4a}+\dfrac{\coth a}{2}-\dfrac{1}{2},\end{split}$
+and the terms of $o(1)$ are $O\big(1/\sqrt{\log\log T}\big)$.
+To compare Theorem 5 to the conjectural asymptotic formula in (IV), let
+$G^{\pm}(a)=U^{\pm}(a)\bigg/\left(\frac{1-e^{-2a}}{4a^{2}}\right).$
+We then have $G^{-}(0^{+})=1$, $G^{+}(0^{+})=4/3$, $\min_{a>0}G^{-}(a)=0.899\ldots$ attained at $a_{0}=0.998\ldots$, and $\max_{a>0}G^{+}(a)=1.434\ldots$ attained at $a_{0}=0.620\ldots$ . Both $G^{\pm}(a)\to 1$ rapidly as $a\to\infty$, for example $G^{-}(a)\geq 0.999$ if $a\geq 4.55$ and $G^{+}(a)\leq 1.001$ if $a\geq 5.83$. See Figure 1. Assuming RH, in the range $T^{-1}\log^{3}T\leq a\ll 1$, Goldston, Gonek, and Montgomery [15] had previously proved that
+$\big(1+o(1)\big)\,V^{-}(a)\,T\log^{2}T\leq I(a,T)\leq\big(1+o(1)\big)\,V^{+}(a)\,T\log^{2}T,$
+where
+$V^{-}(a)=\frac{1\!-\!(1\!+\!2a)\,e^{-2a}}{4a^{2}}+\frac{2}{3\,(e^{6a}\!-\!e^{2a})}\ \text{ and }\ V^{+}(a)=\frac{1\!-\!(1\!+\!2a)\,e^{-2a}}{4a^{2}}+\frac{29}{12\,(e^{2a}\!-\!1)}.$
+The bounds in Theorem 5 are sharper for any fixed $a>0$ and substantially better for small $a$. See Figure 2.
+1.3.4. Hilbert spaces and the pair correlation of zeta zeros
+In Appendix B, we revisit the framework of [3] to find the sharp form of an embedding between two Hilbert spaces of entire functions naturally connected to Montgomery’s pair correlation conjecture. Using tools from complex analysis, interpolation, and variational methods, we are led to the intriguing result presented in Theorem 19.
+1.4. Notation
+Throughout the paper, $\lfloor x\rfloor$ denotes the largest integer that is less than or equal to $x$; $\lceil x\rceil$ denotes the smallest integer that is greater than or equal to $x$; and $\{x\}=x-\lfloor x\rfloor$ denotes the fractional part of $x$. We also write $x_{+}:=\max\{x,0\}$ and $\chi_{E}$ for the characteristic function of a set $E$. The real part of complex number $z$ is denoted by ${\rm Re}(z)$ and its imaginary part by ${\rm Im}(z)$.
+2. The integral of $F(\alpha)$ in bounded intervals
+2.1. Fourier optimization
+We start with a broad principle to generate upper and lower bounds for the integral of $F(\alpha)$ in bounded intervals. This is motivated by some particular constructions of Goldston [12] and Goldston and Gonek [14], though we now set up the problem in a more general framework.
+Throughout the paper we let $\mathcal{A}$ be the class of continuous, even, and non-negative functions $g\in L^{1}(\mathbb{R})$ such that $\widehat{g}(\alpha)\leq 0$ for $|\alpha|\geq 1$. One can check, via approximations of the identity, that if $g\in\mathcal{A}$ then $\widehat{g}\in L^{1}(\mathbb{R})$. For each $g\in\mathcal{A}$, we define the quantity
+$\rho(g):=\widehat{g}(0)+\int_{-1}^{1}\widehat{g}(\alpha)\,|\alpha|\,\mathrm{d}\alpha\,,$  (2.1)
+which is always non-negative since $|\widehat{g}(\alpha)|\leq\widehat{g}(0)$ for all $\alpha\in\mathbb{R}$. In fact, (2.1) is strictly positive if $g\neq 0$. If $g\in\mathcal{A}$, from (1.5), the fact that $F$ is non-negative, and (1.6), we observe that
+$\displaystyle\begin{split}\frac{2\pi}{T\log T}\sum_{0<\gamma,\gamma^{\prime}\leq T}&g\!\left((\gamma-\gamma^{\prime})\frac{\log T}{2\pi}\right)w(\gamma-\gamma^{\prime})=\ \int_{-\infty}^{\infty}\widehat{g}(\alpha)\,F(\alpha,T)\,\mathrm{d}\alpha\\
+&\leq\int_{-1}^{1}\widehat{g}(\alpha)\,F(\alpha,T)\,\mathrm{d}\alpha=\rho(g)+o(1)\end{split}$  (2.2)
+as $T\to\infty$. We define $\mathcal{A}_{0}\subset\mathcal{A}$ as the subclass of continuous, even, and non-negative functions $g\in L^{1}(\mathbb{R})$ such that ${\rm supp}(\widehat{g})\subset[-1,1]$. If $g\in\mathcal{A}_{0}$, then we have equality in (2.2), and also the alternative representation
+$\rho(g)=g(0)+\int_{-\infty}^{\infty}g(x)\left\{1-\left(\frac{\sin\pi x}{\pi x}\right)^{2}\right\}\text{\rm d}x\,,$  (2.3)
+which follows by Plancherel’s theorem.
+2.1.1. Three extremal problems in Fourier analysis
+We now introduce the following problems.
+Extremal problem 1 (EP1)
+Let $\ell>0$. Consider a finite collection of functions $g_{1},g_{2},\ldots,g_{N}\in\mathcal{A}$ and points $\xi_{1},\xi_{2},\ldots,\xi_{N}\in\mathbb{R}$ such that
+$\sum_{j=1}^{N}\widehat{g_{j}}(\alpha-\xi_{j})\geq\chi_{[0,\ell]}(\alpha)$  (2.4)
+for all $\alpha\in\mathbb{R}$. Over all such possibilities, find the infimum
+$\mathcal{W}^{+}(\ell):=\inf\sum_{j=1}^{N}\rho(g_{j}).$  (2.5)
+Extremal problem 2 (EP2)
+Let $\ell>0$. Consider a finite collection of functions $g_{1},g_{2},\ldots,g_{N}\in\mathcal{A}$ and points $\xi_{1},\xi_{2},\ldots,\xi_{N}\in\mathbb{R}$ such that
+$\sum_{j=1}^{N}\widehat{g_{j}}(\alpha-\xi_{j})\leq\chi_{[0,\ell]}(\alpha)$  (2.6)
+for all $\alpha\in\mathbb{R}$. Over all such possibilities, find the supremum
+$\mathcal{W}^{-}(\ell):=\sup\sum_{j=1}^{N}\big(2g_{j}(0)-\rho(g_{j})\big).$  (2.7)
+Extremal problem 3 (EP3)
+Let $b,\beta\in\mathbb{R}$ with $b<\beta$. Consider a finite collection of functions $g_{1},g_{2},\ldots,g_{N}\in\mathcal{A}$, points $\eta_{1},\eta_{2},\ldots,\eta_{N}\in\mathbb{R}$, and values $\mathfrak{r}_{1},\mathfrak{r}_{2},\ldots,\mathfrak{r}_{N}\in(-\infty,1]$ with $\mathfrak{r}_{j}\leq 0$ if $g_{j}\in\mathcal{A}\setminus\mathcal{A}_{0}\ (j=1,2,\ldots,N)$, such that
+$\sum_{j=1}^{N}\widehat{g_{j}}(\alpha-\eta_{j})\leq\chi_{[b,\beta]}(\alpha)$  (2.8)
+for all $\alpha\in\mathbb{R}$, and
+${\rm Re}\left(\sum_{j=1}^{N}e^{2\pi i\eta_{j}x}g_{j}(x)\right)\geq\sum_{j=1}^{N}\mathfrak{r}_{j}\,g_{j}(x)$  (2.9)
+for all $x\in\mathbb{R}$. Over all such possibilities, find the supremum
+$\mathcal{W}_{*}^{-}(b,\beta):=\sup\sum_{j=1}^{N}\big(g_{j}(0)+\mathfrak{r}_{j}\big(\rho(g_{j})-g_{j}(0)\big)\big).$  (2.10)
+Remark 1: Note that by a uniform translation of all the $\xi_{j}$’s one can consider any interval of length $\ell$ in (2.4) and (2.6) instead of the interval $[0,\ell]$. The situation is slightly different in (EP3) since, for fixed $g_{j}$’s and $\mathfrak{r}_{j}$’s, condition (2.9) is not necessarily invariant under translations of the $\eta_{j}$’s, and hence the answer may depend on the particular interval $[b,\beta]$ that we choose in (2.8). Throughout this section, we reserve the variable $\ell$ for the length of the interval, hence the change of variables $\beta=b+\ell$ is sometimes used. In (2.9) note that the choice $\mathfrak{r}_{1}=\mathfrak{r}_{2}=\ldots=\mathfrak{r}_{N}=-1$ is always admissible.
+Remark 2: In the next subsections, we see that collections of functions and points that satisfy (2.4), (2.6), or (2.8)–(2.9) indeed exist. We do not take the supremum and infimum over empty sets.
+At this point we collect some basic facts about the newly introduced functions $\mathcal{W}^{+},\mathcal{W}^{-}$ and $\mathcal{W}^{-}_{*}$.   Proposition 6.
+The following statements hold:
+(i)
+The functions $\ell\mapsto\mathcal{W}^{+}(\ell)$, $\ell\mapsto\mathcal{W}^{-}(\ell)$ and $\ell\mapsto\mathcal{W}^{-}_{*}(b,b+\ell)$ are non-decreasing for $b\in\mathbb{R}$ and $\ell>0.$
+(ii)
+For each $b\in\mathbb{R}$ and $\ell>0$ we have
+$\mathcal{W}^{-}(\ell)\leq\mathcal{W}^{-}_{*}(b,b+\ell).$  (2.11)
+(iii)
+For each $\ell_{1},\ell_{2}>0$ we have
+$\mathcal{W}^{+}(\ell_{1}+\ell_{2})\leq\mathcal{W}^{+}(\ell_{1})+\mathcal{W}^{+}(\ell_{2})\ \ \ {\rm and}\ \ \ \mathcal{W}^{-}(\ell_{1}+\ell_{2})\geq\mathcal{W}^{-}(\ell_{1})+\mathcal{W}^{-}(\ell_{2}).$  (2.12)
+(iv)
+For $b<c<d$ we have
+$\mathcal{W}^{-}_{*}(b,d)\geq\mathcal{W}^{-}_{*}(b,c)+\mathcal{W}^{-}_{*}(c,d).$  (2.13)       Proof.
+(i) This should be clear from the definitions of the extremal problems (EP1), (EP2) and (EP3).
+(ii) Assume that (2.6) is verified. Then, letting $\eta_{j}=\xi_{j}+b$, we verify (2.8) with $\beta=b+\ell$. We may choose $\mathfrak{r}_{1}=\mathfrak{r}_{2}=\ldots=\mathfrak{r}_{N}=-1$ in (2.9) to arrive at inequality (2.11).
+(iii) If $\big(\{g_{1,j}\}_{j=1}^{N_{1}},\{\xi_{1,j}\}_{j=1}^{N_{1}}\big)$ verifies (2.4) with $\ell=\ell_{1}$ and $\big(\{g_{2,j}\}_{j=1}^{N_{2}},\{\xi_{2,j}\}_{j=1}^{N_{2}}\big)$ verifies (2.4) with $\ell=\ell_{2}$, then the collection $\big(\{g_{3,j}\}_{j=1}^{N_{1}+N_{2}},\{\xi_{3,j}\}_{j=1}^{N_{1}+N_{2}}\big)$ verifies (2.4) with $\ell=\ell_{1}+\ell_{2}$, where
+$g_{3,j}=\left\{\begin{array}[]{ll}g_{1,j},&\ {\rm for}\ 1\leq j\leq N_{1};\\
+g_{2,j-N_{1}}&\ {\rm for}\ N_{1}+1\leq j\leq N_{1}+N_{2};\end{array}\right.\ \ ;\ \ \xi_{3,j}=\left\{\begin{array}[]{ll}\xi_{1,j},&\ {\rm for}\ 1\leq j\leq N_{1};\\
+\xi_{2,j-N_{1}}+\ell_{1}&\ {\rm for}\ N_{1}+1\leq j\leq N_{1}+N_{2}.\end{array}\right.$
+This leads us to (2.12) for $\mathcal{W}^{+}$. A similar concatenation argument yields the inequality for $\mathcal{W}^{-}$.
+(iv) Assume that the configuration $\big(\{g_{1,j}\}_{j=1}^{N_{1}},\{\eta_{1,j}\}_{j=1}^{N_{1}},\{\mathfrak{r}_{1,j}\}_{j=1}^{N_{1}}\big)$ verifies (2.8) – (2.9) for the interval $[b,c]$, and that $\big(\{g_{2,j}\}_{j=1}^{N_{2}},\{\eta_{2,j}\}_{j=1}^{N_{2}},\{\mathfrak{r}_{2,j}\}_{j=1}^{N_{2}}\big)$ verifies (2.8)–(2.9) for the interval $[c,d]$. Then the collection $\big(\{g_{3,j}\}_{j=1}^{N_{1}},\{\eta_{3,j}\}_{j=1}^{N_{1}+N_{2}},\{\mathfrak{r}_{3,j}\}_{j=1}^{N_{1}+N_{2}}\big)$ verifies (2.8)–(2.9) for the interval $[b,d]$, where
+$g_{3,j}=\left\{\begin{array}[]{ll}g_{1,j},&\ {\rm for}\ 1\leq j\leq N_{1};\\
+g_{2,j-N_{1}}&\ {\rm for}\ N_{1}+1\leq j\leq N_{1}+N_{2};\end{array}\right.\ \ ;\ \ \eta_{3,j}=\left\{\begin{array}[]{ll}\eta_{1,j},&\ {\rm for}\ 1\leq j\leq N_{1};\\
+\eta_{2,j-N_{1}}&\ {\rm for}\ N_{1}+1\leq j\leq N_{1}+N_{2};\end{array}\right.$
+and
+$\mathfrak{r}_{3,j}=\left\{\begin{array}[]{ll}\mathfrak{r}_{1,j},&\ {\rm for}\ 1\leq j\leq N_{1};\\
+\mathfrak{r}_{2,j-N_{1}}&\ {\rm for}\ N_{1}+1\leq j\leq N_{1}+N_{2}.\end{array}\right.$
+This leads us to (2.13). ∎
+2.1.2. A general bound
+We now relate the three extremal problems introduced above to the integral of $F(\alpha)$ in the following general result.   Theorem 7.
+Assume RH, let $b\in\mathbb{R}$ and $\ell>0$. Then, as $T\to\infty$, we have
+$\displaystyle\!\!\!\!\!\!\!\mathcal{W}^{-}(\ell)+o(1)\leq\mathcal{W}^{-}_{*}(b,b+\ell)+o(1)\leq\int_{b}^{b+\ell}F(\alpha,T)\,\text{\rm d}\alpha\leq\mathcal{W}^{+}(\ell)+o(1).$  (2.14)     Proof.
+The first inequality on the left-hand side of (2.14) was already established in Proposition 6 (ii).
+Assume that (2.4) holds. Then, using (2.4), (1.5) and (2.2) we have
+$\displaystyle\int_{b}^{b+\ell}F(\alpha)\,\text{\rm d}\alpha$ $\displaystyle\leq\sum_{j=1}^{N}\int_{\mathbb{R}}F(\alpha)\,\widehat{g_{j}}(\alpha-\,b-\xi_{j})\,\text{\rm d}\alpha$
+$\displaystyle=\frac{2\pi}{T\log T}\sum_{j=1}^{N}\ \sum_{0<\gamma,\gamma^{\prime}\leq T}T^{i(b+\xi_{j})(\gamma-\gamma^{\prime})}\,g_{j}\!\left((\gamma-\gamma^{\prime})\frac{\log T}{2\pi}\right)\,w(\gamma-\gamma^{\prime})$
+$\displaystyle\leq\frac{2\pi}{T\log T}\sum_{j=1}^{N}\ \sum_{0<\gamma,\gamma^{\prime}\leq T}g_{j}\!\left((\gamma-\gamma^{\prime})\frac{\log T}{2\pi}\right)\,w(\gamma-\gamma^{\prime})$
+$\displaystyle\leq\sum_{j=1}^{N}\rho(g_{j})+o(1),$
+which leads us to the upper bound in (2.14).
+Now assume that (2.8) and (2.9) hold, with $\beta=b+\ell$. For the lower bound, we are inspired by a trick of Goldston [12, p. 172]. Letting $m_{\gamma}$ denote the multiplicity of a zero $\frac{1}{2}+i\gamma$ of $\zeta(s)$, we use (2.8), (1.5), (2.9), and (2.2) (recall that $\mathfrak{r}_{j}\leq 0$ if $g_{j}\in\mathcal{A}\setminus\mathcal{A}_{0}$) to get
+$\displaystyle\int_{b}^{b+\ell}F(\alpha)\,\text{\rm d}\alpha$ $\displaystyle\geq\sum_{j=1}^{N}\int_{\mathbb{R}}F(\alpha)\,\widehat{g_{j}}(\alpha-\eta_{j})\,\text{\rm d}\alpha$
+$\displaystyle=\frac{2\pi}{T\log T}\sum_{j=1}^{N}\ \sum_{0<\gamma,\gamma^{\prime}\leq T}T^{\,i\,\eta_{j}(\gamma-\gamma^{\prime})}\,g_{j}\left((\gamma-\gamma^{\prime})\frac{\log T}{2\pi}\right)\,w(\gamma-\gamma^{\prime})$
+$\displaystyle=\frac{2\pi}{T\log T}\sum_{j=1}^{N}\left\{g_{j}(0)\sum_{0<\gamma\leq T}m_{\gamma}\,+\sum_{\begin{subarray}{c}0<\gamma,\gamma^{\prime}\leq T\\
+\gamma\neq\gamma^{\prime}\end{subarray}}T^{\,i\,\eta_{j}(\gamma-\gamma^{\prime})}\,g_{j}\left((\gamma-\gamma^{\prime})\frac{\log T}{2\pi}\right)\,w(\gamma-\gamma^{\prime})\right\}$
+$\displaystyle\geq\frac{2\pi}{T\log T}\sum_{j=1}^{N}\left\{g_{j}(0)\sum_{0<\gamma\leq T}m_{\gamma}\,+\mathfrak{r}_{j}\sum_{\begin{subarray}{c}0<\gamma,\gamma^{\prime}\leq T\\
+\gamma\neq\gamma^{\prime}\end{subarray}}g_{j}\left((\gamma-\gamma^{\prime})\frac{\log T}{2\pi}\right)\,w(\gamma-\gamma^{\prime})\right\}$  (2.15)
+$\displaystyle=\frac{2\pi}{T\log T}\sum_{j=1}^{N}\left\{g_{j}(0)\,(1-\mathfrak{r}_{j})\sum_{0<\gamma\leq T}m_{\gamma}\,+\mathfrak{r}_{j}\sum_{0<\gamma,\gamma^{\prime}\leq T}g_{j}\left((\gamma-\gamma^{\prime})\frac{\log T}{2\pi}\right)\,w(\gamma-\gamma^{\prime})\right\}$
+$\displaystyle\geq\sum_{j=1}^{N}\big(g_{j}(0)+\mathfrak{r}_{j}\big(\rho(g_{j})-g_{j}(0)\big)\big)+o(1).$
+Here we have used the trivial bound
+$\sum_{0<\gamma\leq T}m_{\gamma}\geq\sum_{0<\gamma\leq T}1\sim\frac{T\log T}{2\pi},\quad\text{as }T\to\infty,$
+to derive the final inequality. This leads us to the lower bound for the integral of $F(\alpha)$ in (2.14). ∎
+Remark: It is an interesting problem to determine when the lower bounds in Theorem 7 start beating the trivial bound of $0$. For instance, in Theorem 9 below we show that $\mathcal{W}^{-}(\ell)>0$ for $\ell>6-2\sqrt{6}=1.10102\ldots$
+In the case $b=1$ we may take advantage of the symmetry around the origin and (1.6) to provide alternative upper and lower bounds as follows.   Corollary 8.
+Assume RH and let $\beta>1$. Then, as $T\to\infty$, we have
+$\frac{\mathcal{W}^{-}_{*}(-\beta,\beta)}{2}-1+o(1)\leq\int_{1}^{\beta}F(\alpha,T)\,\text{\rm d}\alpha\leq\frac{\mathcal{W}^{+}(2\beta)}{2}-1+o(1).$  (2.16)     Proof.
+The estimate in (1.6) implies that
+$\int_{-1}^{1}F(\alpha)\,\mathrm{d}\alpha=2+o(1).$  (2.17)
+Using (2.17) and the fact that $F(\alpha)$ is even we have
+$\displaystyle\int_{-\beta}^{\beta}F(\alpha)\,\mathrm{d}\alpha=2\int_{1}^{\beta}F(\alpha)\,\text{\rm d}\alpha+2+o(1).$  (2.18)
+The desired bounds in (2.16) now follow from (2.18) and Theorem 7. ∎
+2.1.3. Strengths and limitations
+Finding the exact answer in the general case of extremal problems (EP1), (EP2) and (EP3) above is, in principle, something non-trivial. There are too many parameters in play. On the other hand, an advantage of this method and Theorem 7 is that, for a fixed interval $[b,b+\ell]$, it is possible to bring in sophisticated computational tools to approximate the solutions of these extremal problems.
+As noted in Proposition 6 (ii) and Theorem 7, the extremal problem (EP2) provides a weaker lower bound than (EP3), but has the advantage of being a simpler problem. In fact, if one wants to obtain effective estimates for all intervals in a more systematic way, it is simpler to narrow down the search to certain families of functions within the subclass $\mathcal{A}_{0}$ and work with (EP1) and (EP2) to start. We proceed along these lines in the next subsection. We note that the larger class $\mathcal{A}$ has proved useful to sharpen some bounds in the theory of the Riemann zeta-function via sophisticated numerical experimentation [8] and, though numerics is not our main focus here, we have already laid the foundational theoretical framework for such endeavors.
+Montgomery and Taylor [21] showed that for each function $0\neq g\in\mathcal{A}_{0}$ one has
+$\frac{\rho(g)}{g(0)}\,\geq\,{\bf C_{MT}}:=\frac{1}{2}+2^{-\frac{1}{2}}\cot\left(2^{-\frac{1}{2}}\right)=1.32749\ldots,$  (2.19)
+with equality if and only if
+$g(x)=\frac{c}{(1-2\pi^{2}x^{2})^{2}}\left(\cos(\pi x)-2^{\frac{1}{2}}\pi x\cot\big(2^{-\frac{1}{2}}\big)\sin(\pi x)\right)^{2}\ \ \ \ (c>0).$
+For an alternative proof using reproducing kernel Hilbert spaces, see [3, Corollary 14]. See also [18, Appendix A]. Assuming that (2.4) holds, we integrate to get
+$\displaystyle\sum_{j=1}^{N}g_{j}(0)=\int_{\mathbb{R}}\left(\sum_{j=1}^{N}\widehat{g_{j}}(\alpha-\xi_{j})\right)\text{\rm d}\alpha\geq\int_{\mathbb{R}}\chi_{[0,\ell]}(\alpha)\,\text{\rm d}\alpha=\ell.$  (2.20)
+If all functions $g_{j}$ are in the subclass $\mathcal{A}_{0}$, from (2.19) and (2.20), we see that
+$\sum_{j=1}^{N}\rho(g_{j})\geq{\bf C_{MT}}\sum_{j=1}^{N}g_{j}(0)\geq{\bf C_{MT}}\,\ell=(1.32749\ldots)\,\ell.$  (2.21)
+Analogously, if in extremal problem (EP2) we restrict our attention to functions $g_{j}$ in the subclass $\mathcal{A}_{0}$, by integrating (2.6) and using (2.19), we get
+$\sum_{j=1}^{N}\big(2g_{j}(0)-\rho(g_{j})\big)\leq\big(2-{\bf C_{MT}}\big)\,\ell=(0.67250\ldots)\,\ell.$  (2.22)
+These are universal limitations of this method when using the extremal problems (EP1) and (EP2) restricted to the subclass $\mathcal{A}_{0}$. For the lower bound, in the regime when $\ell$ is large, we see in §2.2 that we can in fact get very close to the threshold (2.22) but, at the end, with the refined framework of §2.3 we see that the extremal problem (EP3) yields a substantially better lower bound. For the upper bound, we show in §2.2 and §2.4 that we can get very close to the threshold (2.21).
+2.2. Stacking triangles
+A simple and effective way to use Theorem 7, with the lower bound given by (EP2), is by considering the functions $\widehat{g_{j}}$ being triangles. The linearity allows for a reasonable control over restrictions (2.4) and (2.6). In fact, the key observation here is that the superposition (addition) of equally spaced triangular graphs morally results in a constant function. This idea is already hinted in the work of Goldston and Gonek [14, Lemma], and we further explore it here. For $0<\Delta\leq 1$, consider the Fourier pair
+$K_{\Delta}(x)=\Delta\left(\frac{\sin\pi\Delta x}{\pi\Delta x}\right)^{\!2}\quad\text{and}\quad\widehat{K_{\Delta}}(\xi)=\left(1-\frac{|\xi|}{\Delta}\right)_{\!+}.$  (2.23)
+Note that the graph of $\widehat{K_{\Delta}}$ is a triangle with base $2\Delta$ (centered at the origin) and height $1$. In this case, (2.1) yields
+$\rho(K_{\Delta})=1+\frac{\Delta^{2}}{3}.$  (2.24)
+We establish the following effective bounds.   Theorem 9 (Triangle bounds).
+Assume RH, let $b\geq 1$, and let $\ell>0$. Then, as $T\to\infty$, we have
+$\mathcal{C}^{-}_{\blacktriangle}(\ell)+o(1)\leq\int_{b}^{b+\ell}F(\alpha,T)\,\text{\rm d}\alpha\leq\mathcal{C}^{+}_{\blacktriangle}(\ell)+o(1),$
+where
+$\mathcal{C}^{+}_{\blacktriangle}(\ell)=\left\{\begin{array}[]{ll}\frac{4}{3}(\ell+1)+\frac{\{\ell\}^{3}}{12}-\frac{\{\ell\}}{3}-\frac{1}{4}\left(1-\{\ell\}-\{\ell\}^{2}\right)_{\!+}\,,\ \ {\rm for}\ \ \ell\geq 1;\\
+\min\left\{\frac{4}{3}(\ell+1)+\frac{\ell^{3}}{12}-\frac{\ell}{3}-\frac{1}{4}\left(1-\ell-\ell^{2}\right)_{\!+}\,\,;\,\,(1+c)\left(1+\frac{\ell^{2}(1+c)^{2}}{12c^{2}}\right)\right\},\\
+\hskip 144.54pt{\rm for}\ \ 0<\ell\leq 1,\,{\rm with}\ c=\max\left\{6^{-1/3}\,\ell^{2/3}\,,\,\frac{\ell}{2-\ell}\right\};\end{array}\right.$  (2.25)
+and
+$\mathcal{C}^{-}_{\blacktriangle}(\ell)=\left\{\begin{array}[]{ll}\frac{2}{3}(\ell-1)-\frac{2\{\ell\}}{3}+\left(\frac{1+\{\ell\}}{2}\right)\left(\{\ell\}-\frac{(1+\{\ell\})^{2}}{12}\right)_{\!+}\,,\ \ {\rm for}\ \ \ell\geq 2;\\
+\left(\ell-1-\frac{\ell^{2}}{12}\right)_{\!+}\ ,\,{\rm for}\ \ 0<\ell\leq 2.\end{array}\right.$  (2.26)
+Before moving on to the proof of Theorem 9, let us make a few comments. The main point of this theorem is to bring in some relatively simple bounds, that can be explicitly stated for all $\ell$. Nevertheless, we pay attention to some important details that could be useful in other contexts. For instance, note that the functions $\ell\mapsto\mathcal{C}^{\pm}_{\blacktriangle}(\ell)$ are continuous and non-decreasing. Note also that our bound $\mathcal{C}^{+}_{\blacktriangle}(\ell)$ (which comes from a particular choice of functions in (EP1)) establishes that
+$\lim_{\ell\to 0^{+}}\mathcal{W}^{+}(\ell)=\lim_{\ell\to 0^{+}}\mathcal{C}^{+}_{\blacktriangle}(\ell)=1.$  (2.27)
+In fact, from (1.6) we get $\int_{-\varepsilon}^{\varepsilon}F(\alpha)\,\mathrm{d}\alpha\geq 1+o(1)$ for any fixed $\varepsilon>0$. Then, from Theorem 7 we get
+$1\leq\mathcal{W}^{+}(\ell)\leq\mathcal{C}^{+}_{\blacktriangle}(\ell)$
+for all $\ell>0$, and we may pass the limit as $\ell\to 0^{+}$ to obtain (2.27). Recall that we cannot rule out the existence of delta spikes in $F(\alpha)$ for $|\alpha|\geq 1$. The connection between this phenomenon and the so-called alternative hypothesis to Montgomery’s strong pair correlation conjecture is investigated by Baluyot in [2].
+In the regime $0<\ell\leq 1$, our upper bound $\mathcal{C}^{+}_{\blacktriangle}(\ell)$ is realized by the first function for $1/6\leq\ell\leq\theta_{1}=0.3576\ldots$ and $0.7222\ldots=\theta_{2}\leq\ell\leq 1$, and by the second function for $0<\ell\leq 1/6$ and $\theta_{1}\leq\ell\leq\theta_{2}$ (and in this range the transition of $c$ occurs at $\theta_{3}=0.5297\ldots$). We note that the lower bound $\mathcal{C}^{-}_{\blacktriangle}(\ell)$ in (2.26) starts to be non-trivial at $\ell=6-2\sqrt{6}=1.10102\ldots$. Finally, we note that Theorem 9 recovers a result of Goldston and Gonek [14, Lemma, Eqs.(3), (4) and (5)] in the cases $0\leq\ell\leq 2$ (lower bound) and $\ell=1$ (upper bound), and refines it in all the other cases. Figure 3 brings the plot of our triangle bounds for small values of $\ell$.   Proof of Theorem 9.
+The idea here is simply to establish that
+$\mathcal{C}^{-}_{\blacktriangle}(\ell)\leq\mathcal{W}^{-}(\ell)\leq\mathcal{W}^{+}(\ell)\leq\mathcal{C}^{+}_{\blacktriangle}(\ell)\,,$  (2.28)
+and the result will follow from Theorem 7. Let us split the proof into its different regimes.
+Step 1. Upper bound. The strategy here is to consider $n$ big triangles and $2$ small triangles, one at each end, to adjust for the fractional part of $\ell$. Specifically, in the setup of extremal problem (EP1), we consider a configuration with $N=n+2$ functions given by $\widehat{g_{2}}=\widehat{g_{3}}=\ldots=\widehat{g_{n+1}}=\widehat{K_{1}}$ (the triangle of height $1$ and base $2$; if $n=0$ this block is disregarded) and $\widehat{g_{1}}=\widehat{g_{n+2}}=\Delta\widehat{K_{\Delta}}$ (the triangle of height $\Delta$ and base $2\Delta$), where $0<\Delta\leq 1$. Assume further that
+$(n-1)+2\Delta=\ell$  (2.29)
+and observe that condition (2.4) is verified for the translates given by $\xi_{1}=0$; $\xi_{j}=(j-2)+\Delta$, for $j=2,3,\ldots,n+1$; and $\xi_{n+2}=(n-1)+2\Delta$. For this particular configuration, we have
+$\sum_{j=1}^{n+2}\rho(g_{j})=\frac{4n}{3}+2\Delta\left(1+\frac{\Delta^{2}}{3}\right).$  (2.30)
+When $\ell\in\mathbb{N}$, since $0<\Delta\leq 1$, identity (2.29) can only be verified if $(n,\Delta)=(\ell,\tfrac{1}{2})$ or $(\ell-1,1)$. Among these two possibilities, the former optimizes (2.30), yielding the upper bound $\tfrac{4}{3}\ell+\tfrac{13}{12}$. When $\ell\notin\mathbb{N}$, from (2.29) we may have $(n,\Delta)=\big(\lfloor\ell\rfloor+1,\{\ell\}/2\big)$ or $\big(\lfloor\ell\rfloor,(1+\{\ell\})/2\big)$. The minimum of these two in (2.30) yields the quantity:
+$\frac{4}{3}(\ell+1)+\frac{\{\ell\}^{3}}{12}-\frac{\{\ell\}}{3}-\frac{1}{4}\left(1-\{\ell\}-\{\ell\}^{2}\right)_{+}$
+Note that the transition between the two possibilities occurs when $\{\ell\}=\frac{\sqrt{5}-1}{2}$.
+Step 2. Alternative upper bound when $0<\ell<1$. When $\ell$ is small, it is slightly better if we consider just one triangle. Let $\widehat{g_{1}}=(1+c)\,\widehat{K_{\Delta}}$ (the triangle of height $1+c$ and base $2\Delta$). For $\frac{\ell}{2}<\Delta\leq 1$ and $c\geq\frac{\ell}{2-\ell}$ such that
+$\frac{c}{1+c}=\frac{\ell/2}{\Delta}\,,$  (2.31)
+this triangle contains a segment of length $\ell$ at height $1$. In other words, under (2.31), we have the validity of (2.4) for $\xi_{1}=\ell/2$. In this case, we have
+$\rho(g_{1})=(1+c)\left(1+\frac{\Delta^{2}}{3}\right)=(1+c)\left(1+\frac{\ell^{2}(1+c)^{2}}{12c^{2}}\right)\,,$  (2.32)
+and we may minimize it over $c$. From calculus, we see that this amounts to solving a cubic polynomial,
+$\left(1+\frac{12}{\ell^{2}}\right)c^{3}-3c-2=0.$
+This can be computed explicitly and yields a solution of the form
+$c=6^{-1/3}\,\ell^{2/3}+o(\ell^{2/3})\ \ \ ({\rm as}\ \ell\to 0).$
+For simplicity, we take
+$c=\max\left\{6^{-1/3}\,\ell^{2/3}\,,\,\frac{\ell}{2-\ell}\right\}.$
+Plugging this choice of $c$ in (2.32) leads to the remaining upper bound stated in (2.25).
+Step 3. Lower bound. The quantity appearing in (2.7) for $K_{\Delta}$ is
+$2K_{\Delta}(0)-\rho(K_{\Delta})=2\Delta-1-\frac{\Delta^{2}}{3}.$  (2.33)
+Hence, it is only profitable to include a triangle $\widehat{K_{\Delta}}$ in our configuration if the quantity in (2.33) is non-negative, that is, if $\Delta\geq 3-\sqrt{6}=0.5505\ldots$. If $0<\ell<2$ we just choose $\widehat{g_{1}}=\widehat{K_{\ell/2}}$ and $\xi_{1}=\ell/2$ in (2.6), provided that $\ell/2\geq 3-\sqrt{6}$, otherwise we go with the trivial lower bound $0$.
+If $\ell\geq 2$, the idea here is to consider $n$ big triangles and (possibly) one small triangle at the end to adjust for the fractional part of $\ell$. We let $n=\lfloor\ell\rfloor-1$ and $\Delta=(1+\{\ell\})/2$. Observe then that $n+2\Delta=\ell$. In the setup of extremal problem (EP2), we consider a configuration with $N=n$ or $n+1$ functions given by $\widehat{g_{1}}=\widehat{g_{2}}=\ldots=\widehat{g_{n}}=\widehat{K_{1}}$ and $\widehat{g_{n+1}}=\Delta\widehat{K_{\Delta}}$, with $\xi_{j}=j$ for $j=1,2,\ldots,n$ and $\xi_{n+1}=n+\Delta$, where the last pair $(\widehat{g_{n+1}},\xi_{n+1})$ is only included if $\Delta\geq 3-\sqrt{6}$. Observe that (2.6) is verified, and this configuration yields our desired lower bound
+$\sum_{j=1}^{N}\big(2g_{j}(0)-\rho(g_{j})\big)=\frac{2}{3}n+\Delta\left(2\Delta-1-\frac{\Delta^{2}}{3}\right)_{\!+}.$
+∎
+Observe that, when $\ell$ is large, the effective upper bound in Theorem 9 with the multiplying factor $4/3$ is very close to the conceptual threshold (2.21) for the extremal problem (EP1) restricted to $\mathcal{A}_{0}$, and almost yields what we claim in Corollary 2, but not quite there yet. We return to this point in §2.4. As for the lower bound in Theorem 9, when $\ell$ is large, the multiplying factor $2/3$ is very close to the threshold (2.22) for the extremal problem (EP2) restricted to $\mathcal{A}_{0}$.
+2.3. Dirichlet kernels
+We now discuss the reach of the extremal problem (EP3) in the setup of Corollary 8. The case when the lower endpoint $b$ is equal to $1$ is precisely the situation that is most useful when bounding the integral $J(\beta,T)$ in the next section.
+2.3.1. Minima of Dirichlet kernels
+For $n\in\mathbb{Z}_{\geq 0}$ we consider the Dirichlet kernel $D_{n}$ given by
+$D_{n}(x)=\sum_{k=-n}^{n}e^{ikx}=1+2\sum_{k=1}^{n}\cos(kx)=\frac{\sin\big((n+1/2)x\big)}{\sin(x/2)}.$  (2.34)
+Let us define the minimum
+$\mathfrak{m}(n):=\min_{\theta\in[0,2\pi]}\frac{\sin\big((2n+1)\theta\big)}{\sin\theta}=\min_{x\in\mathbb{R}}D_{n}(x)\,,$  (2.35)
+and the universal constant
+$c_{0}:=\min_{x\in\mathbb{R}}\frac{\sin x}{x}=-0.21723\ldots.$  (2.36)
+In Appendix A, we briefly verify the bounds
+$2c_{0}-\frac{(2\pi-1)}{n}\ \leq\ \frac{\mathfrak{m}(n)}{n}\ \leq\ 2c_{0}+\frac{5.4935}{n}$  (2.37)
+for $n\geq 1$, which in particular implies that
+$\displaystyle\lim_{n\to\infty}\dfrac{\mathfrak{m}(n)}{n}=2c_{0}.$
+Hence, the moral is that Dirichlet kernels cannot be too negative when compared to their maximal value (attained at the origin). One of the main insights here is how to properly take advantage of that information in our context.
+2.3.2. A max-min optimization
+We establish the following effective upper and lower bounds for the integral of $F(\alpha)$ in the interval $[1,\beta]$. Our lower bound is stated in terms of the minima $\mathfrak{m}(n)$ and, although our main focus is the behavior for large $\beta$, we try also to be careful for small values of $\beta$. In the argument below, we choose the degree of the Dirichlet kernel in order to optimize the effect that the minimum $\mathfrak{m}(n)$ is not too negative.   Theorem 10 (Symmetric bounds).
+Assume RH and let $\beta>1$. Let $c_{0}$ be given by (2.36) and $\mathcal{C}^{+}_{\blacktriangle}$ given by (2.25). Then, as $T\to\infty$, we have
+$\mathcal{C}^{-}(1,\beta)+o(1)\leq\int_{1}^{\beta}F(\alpha,T)\,\text{\rm d}\alpha\leq\mathcal{C}^{+}(1,\beta)+o(1),$  (2.38)
+where
+$\mathcal{C}^{+}(1,\beta)=\frac{\mathcal{C}^{+}_{\blacktriangle}(2\beta)}{2}-1$  (2.39)
+and
+$\displaystyle\mathcal{C}^{-}(1,\beta)=\max_{n\in\mathbb{N}}G_{n}(\beta)\ \geq\ \left(1+\frac{c_{0}}{3}\right)(\lfloor\beta\rfloor-1)-\frac{(\pi+1)}{3}.$  (2.40)
+Here the functions $\{G_{n}\}_{n\in\mathbb{N}}$ are given by
+$\displaystyle\ \ G_{1}(\beta)=\min\left\{\left(\beta+\tfrac{2}{3\beta}-2\right)_{+}\,,\,\tfrac{1}{3}\right\};$  (2.41)
+$\displaystyle G_{n}(\beta)=\left(n-\frac{1}{2}\right)\min\left\{1,\frac{\beta}{n}\right\}+\mathfrak{m}(n-1)\left(\frac{\min\big\{1,\frac{\beta}{n}\big\}^{2}}{6}-\frac{\min\big\{1,\frac{\beta}{n}\big\}}{2}+\frac{1}{2}\right)-1\ \ \ (n\geq 2).$  (2.42)
+Before moving to the proof of this result, let us make a few comments. Observe that when $2\beta$ is integer, the constant in (2.39) is reduced to
+$\mathcal{C}^{+}(1,\beta)=\frac{4}{3}(\beta-1)+\frac{7}{8}.$
+We have also already observed that the function $\beta\mapsto\mathcal{C}^{+}(1,\beta)$ is continuous and non-decreasing. Note that (2.37) guarantees that the maximum in (2.40) is attained for some $n\leq 13\,\beta$ (from that value on we actually have $G_{n}(\beta)\leq 0$). In particular, the function $\beta\mapsto\mathcal{C}^{-}(1,\beta)$ is, locally, a maximum of a finite number of continuous functions, hence it is also continuous. It is also clear that $\beta\mapsto\mathcal{C}^{-}(1,\beta)$ is non-decreasing. The particular choice $n=\lfloor\beta\rfloor\geq 3$ in (2.40) (which is generally near-optimal) gives us the effective lower bound
+$\mathcal{C}^{-}(1,\beta)\geq\lfloor\beta\rfloor-\frac{3}{2}+\frac{\mathfrak{m}(\lfloor\beta\rfloor-1)}{6}\geq\left(1+\frac{c_{0}}{3}\right)(\lfloor\beta\rfloor-1)-\frac{(\pi+1)}{3},$
+stated in (2.40). Note the use of (2.37) in the last inequality above. Observe that, for large $\beta$, the multiplying factor
+$1+\frac{c_{0}}{3}=0.92758\ldots$
+on the right-hand side of (2.40) is only slightly short of the conjectured value of $1$ in (II), and is one of the highlights of this theorem. The first few values of $\mathfrak{m}(n)$ are
+$\mathfrak{m}(0)=1\ ;\ \mathfrak{m}(1)=-1\ ;\ \mathfrak{m}(2)=-\frac{5}{4}\ ;\ \mathfrak{m}(3)=-\frac{14\sqrt{7}+7}{27}=-1.63113\ldots\ ;\ \mathfrak{m}(4)=-2.03911\ldots$
+Our lower bound $\mathcal{C}^{-}(1,\beta)$ starts to be non-trivial at $\beta_{1}=1.57735\ldots$ and from that value up to $\beta_{2}=1.77243\ldots$ the maximum in (2.40) is attained when $n=1$. From $\beta_{2}$ up to $\beta_{3}=3.02404\ldots$ the maximum is attained when $n=3$. From $\beta_{3}$ up to $\beta_{4}=4.04983\ldots$ the maximum is attained when $n=4$ and so on. In particular, we have
+$\mathcal{C}^{-}(1,2)=\frac{79}{216}=0.36574\ldots\ ;\ \mathcal{C}^{-}(1,3)=\frac{31}{24}=1.29166\ldots\ ;\ \mathcal{C}^{-}(1,4)=2.22814\ldots$
+See Figure 4 for the graphs of $\beta\mapsto\mathcal{C}^{+}(1,\beta)$ and $\beta\mapsto\mathcal{C}^{-}(1,\beta)$ for small values of $\beta$.
+We remark that, in this symmetric setup, the bounds coming from Theorem 10 are better than the triangle bounds coming from Theorem 9, that is, for all $\beta>1$, one has
+$\mathcal{C}^{+}(1,\beta)=\frac{\mathcal{C}^{+}_{\blacktriangle}(2\beta)}{2}-1\leq\mathcal{C}^{+}_{\blacktriangle}(\beta-1)$  (2.43)
+and
+$\mathcal{C}^{-}(1,\beta)\geq\mathcal{C}^{-}_{\blacktriangle}(\beta-1).$  (2.44)
+Inequality (2.43) is a routine explicit computation. Inequality (2.44) follows from (2.40) for large $\beta$ (say, for $\beta\geq 12$) and for small $\beta$ we verify it numerically. Figure 4 also illustrates this dominance.
+Remark: In the small range $\frac{3}{2}<\beta<\frac{11}{7}$, we note that Radziwiłł [22] obtains, with different methods, the lower bound
+$\int_{1}^{\beta}\widetilde{F}(\alpha,T)\,\mathrm{d}\alpha\geq\beta-\frac{3}{2}+o(1),$
+as $T\to\infty$, for the integral of the variant $\widetilde{F}(\alpha,T)$ defined in (2.60).   Proof of Theorem 10.
+The upper bound in (2.38) plainly follows from Corollary 8 and (2.28).
+For the lower bound, first let $n\in\mathbb{N}$, $n\geq 2$ and let $\Delta=\min\{1,\beta/n\}$. In the setup of extremal problem (EP3), we consider a configuration with $N=2n-1$ functions given by $\widehat{g_{1}}=\widehat{g_{2}}=\ldots=\widehat{g}_{2n-1}=\widehat{K_{\Delta}}$; $\eta_{j}=(n-j)\Delta$ for $j=1,2,\ldots,2n-1$; and $\mathfrak{r}_{1}=\mathfrak{r}_{2}=\ldots=\mathfrak{r}_{2n-1}=\mathfrak{r}$ given by
+$\displaystyle\mathfrak{r}=\inf_{\begin{subarray}{c}x\in\mathbb{R}\\
+K_{\Delta}(x)\neq 0\end{subarray}}\frac{K_{\Delta}(x)\ {\rm Re}\left(\sum_{j=1}^{2n-1}e^{2\pi i(n-j)\Delta x}\right)}{(2n-1)K_{\Delta}(x)}=\min_{x\in\mathbb{R}}\frac{D_{n-1}(2\pi\Delta x)}{(2n-1)}=\frac{\mathfrak{m}(n-1)}{2n-1}.$  (2.45)
+Definition (2.45) assures the validity of (2.9). Observe also that (2.8) is verified (with $b=-\beta$), that is
+$\displaystyle\sum_{j=1}^{2n-1}\widehat{K_{\Delta}}(\alpha-(n-j)\Delta)=\sum_{k=-(n-1)}^{n-1}\widehat{K_{\Delta}}(\alpha+k\Delta)\leq\chi_{[-\beta,\beta]}(\alpha)$  (2.46)
+for all $\alpha\in\mathbb{R}$. Therefore, recalling (2.24), the outcome appearing in (2.10) for this particular configuration is
+$\displaystyle\sum_{j=1}^{2n-1}\big(g_{j}(0)+\mathfrak{r}\big(\rho(g_{j})-g_{j}(0)\big)\big)=(2n-1)\Delta+\mathfrak{m}(n-1)\left(1+\frac{\Delta^{2}}{3}-\Delta\right)\leq\mathcal{W}_{*}^{-}(-\beta,\beta).$
+Dividing by $2$ and subtracting $1$ we have
+$\displaystyle G_{n}(\beta):=\left(n-\frac{1}{2}\right)\Delta+\mathfrak{m}(n-1)\left(\frac{1}{2}+\frac{\Delta^{2}}{6}-\frac{\Delta}{2}\right)-1\leq\frac{\mathcal{W}_{*}^{-}(-\beta,\beta)}{2}-1\,,$  (2.47)
+and the lower bounds with each of these functions $G_{n}(\beta)$, for $n\geq 2$, follow from Corollary 8. We can now optimize the choice of the parameter $n$ here. Note that $n=1$ would have given a negative value for the term on the left-hand side of (2.47), and that is the reason we are not considering it for the moment. Therefore, we define the function $G_{1}$ differently.
+When $1<\beta\leq 2$ and we consider $n=2$ in the configuration above, note that $\Delta=\beta/2$ and we may replace (2.46) by the slightly stronger inequality
+$\left(\sum_{k=-1}^{1}\widehat{K_{\Delta}}(\alpha+k\Delta)\right)+\frac{\big(|\alpha|-\Delta\big)}{\Delta}\,\chi_{\{\Delta\leq|\alpha|\leq 1\}}(\alpha)\leq\chi_{[-\beta,\beta]}(\alpha).$
+Following the same computation as in (2.15) for the integral of $F(\alpha)$ from $-\beta$ to $\beta$, using (1.6) and the fact that $\mathfrak{r}=\mathfrak{m}(1)/3=-1/3$, we would then obtain
+$\int_{1}^{\beta}F(\alpha)\,\mathrm{d}\alpha\geq 2\Delta+\frac{1}{3\Delta}-2+o(1)=\beta+\frac{2}{3\beta}-2+o(1).$
+This is the function we called $G_{1}(\beta)$ in (2.41) (technically speaking, its non-negative part). This concludes the proof of Theorem 10. ∎
+For completeness, we record here the most refined explicit versions of upper and lower bounds for the integral of $F(\alpha)$ over a generic interval, by combining Theorems 9 and 10.   Corollary 11.
+Assume RH, let $\beta>b>1$ and set $\ell=\beta-b$. Then, as $T\to\infty$, we have
+$\mathcal{C}^{-}(b,\beta)+o(1)\leq\int_{b}^{\beta}F(\alpha,T)\,\text{\rm d}\alpha\leq\mathcal{C}^{+}(b,\beta)+o(1),$
+where
+$\mathcal{C}^{-}(b,\beta)=\max\left\{\mathcal{C}^{-}_{\blacktriangle}(\ell)\,,\,\mathcal{C}^{-}(1,\beta)-\mathcal{C}^{+}(1,b)\right\}$  (2.48)
+and
+$\mathcal{C}^{+}(b,\beta)=\min\left\{\mathcal{C}^{+}_{\blacktriangle}(\ell)\,,\,\mathcal{C}^{+}(1,\beta)-\mathcal{C}^{-}(1,b)\right\}.$  (2.49)     Proof.
+The triangle bounds come directly from Theorem 9, while the identity
+$\displaystyle\int_{b}^{\beta}F(\alpha)\,\mathrm{d}\alpha=\int_{1}^{\beta}F(\alpha)\,\mathrm{d}\alpha-\int_{1}^{b}F(\alpha)\,\mathrm{d}\alpha$  (2.50)
+allows us to use the symmetric bounds from Theorem 10. ∎
+Note that the bounds $\mathcal{C}^{\pm}(b,\beta)$ in (2.48) and (2.49) are continuous functions of two variables. For a fixed $b>1$, the lower bound in (2.48) is going to be $\mathcal{C}^{-}(1,\beta)-O(1)$ for large $\beta$. As observed in (2.40), this comes with a multiplying factor of
+$1+\frac{c_{0}}{3}=0.92758\ldots$
+which is almost what we claim in Corollary 2 but, technically speaking, not quite there yet. We return to this point in the next subsection.
+2.4. Proof of Theorem 1 and Corollary 2
+2.4.1. Upper bound
+A natural idea to deal with the asymptotic upper bound is to morally consider, in the formulation of (EP1), copies a single function $g$. Let $\mathcal{A}_{1}\subset\mathcal{A}$ be the subclass of bandlimited functions in $\mathcal{A}$, i.e. the functions $g\in\mathcal{A}$ such that $\widehat{g}$ has compact support. Note that $\mathcal{A}_{0}\subset\mathcal{A}_{1}\subset\mathcal{A}$. For each $g\in\mathcal{A}_{1}$, we define its periodization on the Fourier side
+$P_{\widehat{g}}(\alpha):=\sum_{n\in\mathbb{Z}}\widehat{g}(\alpha+n).$
+This is a continuous and 1-periodic function, and
+$\int_{0}^{1}P_{\widehat{g}}(\alpha)\,\text{\rm d}\alpha=\int_{\mathbb{R}}\widehat{g}(\alpha)\,\text{\rm d}\alpha=g(0)\geq 0.$  (2.51)
+For our next extremal problem, it is convenient to restrict matters to the subclass $\mathcal{A}_{1}$.
+Extremal problem 4 (EP4)
+Find the infimum
+${\bf C}^{+}:=\inf_{0\neq g\in\mathcal{A}_{1}}\ \frac{\rho(g)}{\displaystyle\min_{0\leq\alpha\leq 1}\big|P_{\widehat{g}}(\alpha)\big|}.$  (2.52)
+Let us see how this fits into our framework of problem (EP1). Let $0\neq g\in\mathcal{A}_{1}$, and assume that
+$\min_{0\leq\alpha\leq 1}\big|P_{\widehat{g}}(\alpha)\big|\neq 0.$  (2.53)
+Since $P_{\widehat{g}}$ is 1-periodic and continuous, from (2.51) and (2.53) we must have $P_{\widehat{g}}(\alpha)>0$ for all $0\leq\alpha\leq 1$. By multiplying $g$ by an appropriate constant (note that the ratio in (2.52) is invariant under such operation), we may hence assume that
+$\min_{0\leq\alpha\leq 1}\big|P_{\widehat{g}}(\alpha)\big|=\min_{0\leq\alpha\leq 1}P_{\widehat{g}}(\alpha)=1.$  (2.54)
+Assume that ${\rm supp}(\widehat{g})\subset[-M,M]$, where $M\in\mathbb{N}$. Given $\ell>0$ large, in the setup of (EP1) let $N=\lceil\ell\rceil+2M-1$ and consider the configuration given by $\widehat{g_{1}}=\widehat{g_{2}}=\ldots=\widehat{g_{N}}=\widehat{g}$ and $\xi_{j}=(j-M)$ for $j=1,2,\ldots,N$. From the fact that $\widehat{g}$ is continuous and ${\rm supp}(\widehat{g})\subset[-M,M]$, together with (2.54), we have
+$\sum_{j=1}^{N}\widehat{g_{j}}(\alpha-\xi_{j})=P_{\widehat{g}}(\alpha)\geq 1$  (2.55)
+for $0\leq\alpha\leq\lceil\ell\rceil$ (and in particular for $0\leq\alpha\leq\ell$). Every term in the sum on the left-hand side of (2.55) is zero if $\alpha\leq-2M+1$ or $\alpha\geq\lceil\ell\rceil+2M-1$, hence the sum itself is zero in this range. If the sum is non-negative in the remaining set $[-2M+1,0]\cup\big[\lceil\ell\rceil,\lceil\ell\rceil+2M-1\big]$ we will have achieved (2.4). There is, however, the possibility that the sum on the left-hand side of (2.55) is negative in some parts of the set $[-2M+1,0]\cup\big[\lceil\ell\rceil,\lceil\ell\rceil+2M-1\big]$, but this is not going to be a big issue here, for in this case we can fix the situation in order to achieve (2.4) by further including in our configuration a finite number of triangles of the form $c\widehat{K_{1}}$, where the number of triangles and their height $c$ may depend on $g$, but not on $\ell$. We have then showed that
+$\mathcal{W}^{+}(\ell)\leq\ell\,\rho(g)+O(1),$
+where the constant in $O(1)$ may depend on $g$, but not on $\ell$. This implies that, for any fixed $\varepsilon>0$, we have
+$\mathcal{W}^{+}(\ell)\leq\ell\,({\bf C}^{+}+\varepsilon)$
+for large $\ell$. Hence, for any fixed $\varepsilon>0$, from Theorem 7 we have
+$\int_{b}^{b+\ell}F(\alpha,T)\,\text{\rm d}\alpha\leq\ell\,({\bf C}^{+}+\varepsilon)+o(1)$
+for large $\ell$, as $T\to\infty$. This establishes the upper bound proposed in Theorem 1.
+Finding the exact value of the constant ${\bf C}^{+}$ seems to be a hard problem. At the moment we can provide a reasonable approximation by working within the subclass $\mathcal{A}_{0}\subset\mathcal{A}_{1}$. If $g\in\mathcal{A}_{0}$, a classical result of Krein [1, p. 154] guarantees that $g(x)=|h(x)|^{2}$, where $h\in L^{2}(\mathbb{R})$ and ${\rm supp}(\widehat{h})\subset[-\tfrac{1}{2},\tfrac{1}{2}]$. As we have seen in Theorem 9, a natural choice is $g(x)=K_{1}(x)=\big(\frac{\sin\pi x}{\pi x}\big)^{2}$, for which $\widehat{g}(\alpha)=(1-|\alpha|)_{+}$ has the triangular graph. This corresponds to the 2choice $\widehat{h}(\alpha)=\chi_{[-\frac{1}{2},\frac{1}{2}]}(\alpha)$ in Krein’s decomposition, and yields the outcome of $4/3$. We experimented with polynomial perturbations of low degree (up to $8$) of this function and the search routine provided some better options, for instance
+$\widehat{h}(\alpha)=\big(10+2\alpha^{2}-35\alpha^{4}\big)\,\chi_{[-\frac{1}{2},\frac{1}{2}]}(\alpha)\,,$
+which yields the outcome
+$\frac{\rho(g)}{\displaystyle\min_{0\leq\alpha\leq 1}\big|P_{\widehat{g}}(\alpha)\big|}=1.33017\ldots.$
+This establishes the rightmost inequality in (1.7) and hence the upper bound proposed in Corollary 2.
+2.4.2. Lower bound
+The idea here is similar, now considering copies of a suitable function $g\in\mathcal{A}$ in the centered formulation of (EP3). Let $g\in\mathcal{A}$ and assume that $g(0)>0$ (this assumption is harmless here since $g(0)=0$ would yield an undesirable negative numerator in the formulation (2.57) below). For $m\in\mathbb{N}$ we define
+$K_{m}(g):=\max_{\alpha\in\mathbb{R}}\sum_{n=0}^{m}\widehat{g}(\alpha+n).$  (2.56)
+Note that
+$\int_{-1}^{0}\left(\sum_{n=0}^{m}\widehat{g}(\alpha+n)\right)\,\text{\rm d}\alpha=\int_{-1}^{m}\widehat{g}(\alpha)\,\text{\rm d}\alpha\geq\int_{-\infty}^{\infty}\widehat{g}(\alpha)\,\text{\rm d}\alpha=g(0).$
+Hence $K_{m}(g)\geq g(0)>0$. The fact that the maximum is indeed attained in (2.56) follows from the fact that the sum is continuous and goes to zero as $|\alpha|\to\infty$ (Riemann-Lebesgue lemma). We observe that $\{K_{m}(g)\}_{m\in\mathbb{N}}$ is a non-increasing sequence and set
+$K(g):=\lim_{m\to\infty}K_{m}(g)\geq g(0)>0.$
+Let $c_{0}$ be the constant given by (2.36). We consider the following extremal problem.
+Extremal problem 5 (EP5)
+Find the supremum
+${\bf C}^{-}:=\sup_{\begin{subarray}{c}0\neq g\in\mathcal{A}\\
+g(0)>0\end{subarray}}\ \frac{g(0)+c_{0}\big(\rho(g)-g(0)\big)}{K(g)}.$  (2.57)
+Let us see how this fits into the framework of (EP3). Let $0\neq g\in\mathcal{A}$ with $g(0)>0$ and assume without loss of generality that $K(g)=1$. Given $\delta>0$ small, let $m_{0}=m_{0}(\delta)$ be such that
+$1\leq K_{m}(g)\leq 1+\delta$  (2.58)
+for $m\geq m_{0}$. Let $\beta$ be large, in particular with $2\lfloor\beta\rfloor\geq m_{0}+2$, and set $n=\lfloor\beta\rfloor$. In the framework of (EP3) we let $N=2n-1$ and consider the configuration given by $\widehat{g_{1}}=\widehat{g_{2}}=\ldots=\widehat{g}_{2n-1}=\widehat{g}/(1+\delta)$ ; $\eta_{j}=(n-j)$ for $j=1,2,\ldots,2n-1$; and $\mathfrak{r}_{1}=\mathfrak{r}_{2}=\ldots=\mathfrak{r}_{2n-1}=\mathfrak{r}$ given by
+$\displaystyle\mathfrak{r}=\inf_{\begin{subarray}{c}x\in\mathbb{R}\\
+g(x)\neq 0\end{subarray}}\frac{\frac{g(x)}{1+\delta}\ {\rm Re}\left(\sum_{j=1}^{2n-1}e^{2\pi i(n-j)x}\right)}{(2n-1)\,\frac{g(x)}{1+\delta}}=\min_{x\in\mathbb{R}}\frac{D_{n-1}(2\pi x)}{(2n-1)}=\frac{\mathfrak{m}(n-1)}{2n-1}.$
+This assures the validity of (2.9). From the fact that $g\in\mathcal{A}$ (in particular, the condition $\widehat{g}(\alpha)\leq 0$ for $|\alpha|\geq 1$), together with (2.56) and (2.58), one can verify (2.8) (with $b=-\beta$). For this configuration, the outcome appearing in (2.10) yields
+$\frac{(2n-1)}{1+\delta}\left(g(0)+\frac{\mathfrak{m}(n-1)}{2n-1}\big(\rho(g)-g(0)\big)\right)\leq\mathcal{W}_{*}^{-}(-\beta,\beta).$
+By using (2.37), we arrive at the inequality
+$\frac{\beta}{1+\delta}\left(g(0)+c_{0}\big(\rho(g)-g(0)\big)\right)-O(1)\leq\frac{\mathcal{W}_{*}^{-}(-\beta,\beta)}{2}\,,$
+where the constant in $O(1)$ may depend on $g$, but not on $\beta$. Therefore, for any fixed $\varepsilon>0$, we have
+$\beta\left({\bf C}^{-}\!-\varepsilon\right)\leq\frac{\mathcal{W}_{*}^{-}(-\beta,\beta)}{2}$
+for large $\beta$. Hence, for any fixed $\varepsilon>0$ and $b\geq 1$, from Corollary 8 and a decomposition as in (2.50) we have
+$\ell\,({\bf C}^{-}-\varepsilon)+o(1)\leq\int_{b}^{b+\ell}F(\alpha,T)\,\text{\rm d}\alpha$
+for large $\ell$, as $T\to\infty$. This establishes the lower bound proposed in Theorem 1.
+As in the extremal problem (EP4), the precise value of the constant ${\bf C}^{-}$ is unknown to us but we can provide a reasonable approximation by working within the subclass $\mathcal{A}_{0}\subset\mathcal{A}$. In this case, note that $K_{m}(g)=K_{1}(g)$ for all $m\in\mathbb{N}$. As argued before, if $g\in\mathcal{A}_{0}$, Krein’s decomposition [1, p. 154] guarantees that $g(x)=|h(x)|^{2}$, where $h\in L^{2}(\mathbb{R})$ and ${\rm supp}(\widehat{h})\subset[-\tfrac{1}{2},\tfrac{1}{2}]$. We have seen in Theorem 10 that the choice $g(x)=\big(\frac{\sin\pi x}{\pi x}\big)^{2}$, corresponding to $\widehat{h}(\alpha)=\chi_{[-\frac{1}{2},\frac{1}{2}]}(\alpha)$, yields the outcome
+$1+\frac{c_{0}}{3}=0.92758\ldots.$
+Experimenting with polynomials perturbations of low degree (up to $8$) of this function, the search routine provided some slightly better options, for instance
+$\widehat{h}(\alpha)=\big(5-\alpha^{2}\big)\chi_{[-\frac{1}{2},\frac{1}{2}]}(\alpha)\,,$
+which yields the outcome
+$\frac{g(0)+c_{0}\big(\rho(g)-g(0)\big)}{K(g)}=0.92781\ldots.$
+This establishes the leftmost inequality in (1.7) and hence the lower bound proposed in Corollary 2.
+2.5. Limitations to mollifying $\zeta(s)$ on the critical line.
+We now comment on an application of our explicit bounds for $F(\alpha)$. Following Radziwiłł [22], let
+$\mathcal{I}(M_{\theta}):=\frac{1}{T}\int_{T}^{2T}\big|1-\zeta(\tfrac{1}{2}+it)M_{\theta}(\tfrac{1}{2}+it)\big|^{2}\,\mathrm{d}t,\quad\text{where }\ M_{\theta}(s)=\sum_{n\leq T^{\theta}}\frac{a(n)}{n^{s}}$
+is a Dirichlet polynomial with $a(1)=1$ and $a(n)\ll_{\varepsilon}n^{\varepsilon}$ for all $\varepsilon>0$. For a fixed $\theta>0$, an important problem in the theory of the zeta function is to choose $M_{\theta}(s)$ so that $\mathcal{I}(M_{\theta})$ is as small as possible, e.g. [9, 19]. In [22, Theorem 1], it is shown that there is an absolute constant $c>0$ such that
+$\mathcal{I}(M_{\theta})\geq\frac{c}{\theta},$  (2.59)
+when $T$ is sufficiently large. When $\theta<\frac{1}{2}$, an unpublished argument of Soundararajan is presented which shows that $\mathcal{I}(M_{\theta})\geq\frac{1}{\theta}+o(1)$, as $T\to\infty$. Assuming RH, Radziwiłł further connects the problem to the pair correlation of the zeros of $\zeta(s)$, by using a slight variant of our $F(\alpha)$ function, namely,
+$\displaystyle\widetilde{F}(\alpha):=\widetilde{F}(\alpha,T)=\frac{2\pi}{T\log T}\sum_{T\leq\gamma,\gamma^{\prime}\leq 2T}T^{i\alpha(\gamma-\gamma^{\prime})}w(\gamma-\gamma^{\prime}).$  (2.60)
+Under the additional assumption11 1 In [22], the assumption is $a(p^{k})\ll 1$ for primes $p$ and $k\in\mathbb{N}$, but it is sufficient to assume only the case $k=1$ in Radziwiłł’s proof. that $a(p)\ll 1$ for primes $p$ , for fixed $\theta>0$ and sufficiently large $T$, [22, Theorem 3] gives
+$\mathcal{I}(M_{\theta})\geq\left(\frac{1}{2}+\int_{1}^{1+\theta+\varepsilon}\widetilde{F}(\alpha,T)\,\mathrm{d}\alpha\right)^{\!-1}$  (2.61)
+assuming RH, where $\varepsilon>0$ is arbitrary. Note that when $\theta$ is large, under Montgomery’s strong pair correlation conjecture, $c$ in (2.59) can be taken to be $1^{-}$. Based upon these results, Radziwiłł suggests that the inequality (2.59) holds with $c=1$ for all $\theta>0$.
+With the alternative definition (2.60) we still have the validity of (1.5), (1.6) and therefore (2.2), and our framework yields the exact same bounds of §2.1–§2.4 for the integral of $\widetilde{F}(\alpha)$ in bounded intervals. Relation (2.61) immediately leads us to the following corollary of Theorem 10.   Corollary 12.
+Assume RH. For fixed $\theta>0$ and $M_{\theta}(s)$ as above, assume also that $a(p)\ll 1$ for primes $p$. Then, as $T\to\infty$, we have
+$\mathcal{I}(M_{\theta})\geq\left(\frac{1}{2}\,+\,\mathcal{C}^{+}\big(1,1+\theta\big)\right)^{\!-1}+o(1).$
+When $\theta$ is large, from (2.61) and the discussion in §2.4.1 we see that, under RH and $a(p)\ll 1$, the value of $c$ in (2.59) can be taken to be constant less than $1/{\bf C}^{+}$. We have seen that
+$1/{\bf C}^{+}>1/(1.3302)>0.7517,$
+which is close to the conjectured bound of 1.
+3. Primes in short intervals
+3.1. Sunrise approximations to the Fejér kernel
+In this subsection we develop some preliminaries for the upcoming discussion on the integral $J(\beta,T)$. The following extremal problem in analysis is going to be relevant for our purposes.
+Extremal problem 6 (EP6)
+Construct continuous functions $g^{\pm}:[0,\infty)\to\mathbb{R}$ verifying:
+(i)
+$g^{\pm}$ are non-increasing;
+(ii)
+$0\leq g^{-}(x)\leq\bigg(\dfrac{\sin x}{x}\bigg)^{2}\leq g^{+}(x)$ for all $x\geq 0$;
+(iii)
+$\int_{0}^{\infty}g^{-}(x)\,\text{\rm d}x$ is as large as possible and $\int_{0}^{\infty}g^{+}(x)\,\text{\rm d}x$ is as small as possible.
+This problem admits unique solutions with the functions $g^{\pm}$ constructed as follows. We have
+$g^{-}(x)=\left\{\begin{array}[]{cl}\left(\dfrac{\sin x}{x}\right)^{2},&\mbox{if $0\leq x\leq\pi$;}\\
+0,&\mbox{if $x\geq\pi$,}\end{array}\right.$
+with
+$\displaystyle{\bf L^{-}}:=\dfrac{\displaystyle\int_{0}^{\infty}g^{-}(x)\,\text{\rm d}x}{\displaystyle\int_{0}^{\infty}\bigg(\dfrac{\sin x}{x}\bigg)^{2}\text{\rm d}x}=\dfrac{2}{\pi}\displaystyle\int_{0}^{\pi}\bigg(\dfrac{\sin x}{x}\bigg)^{2}\,\text{\rm d}x=0.9028\ldots.$  (3.1)
+The construction of $g^{+}$ is as follows. Let $0=m_{0}<m_{1}<m_{2}<m_{3}<\ldots$ be the sequence of local maxima of $(\sin x/x)^{2}$ in $[0,\infty)$. For each $k\geq 1$, let $a_{k}\in(m_{k-1},m_{k})$ be such that $(\sin a_{k}/a_{k})^{2}=(\sin m_{k}/m_{k})^{2}$ (note that such $a_{k}$ indeed exists). Then $g^{+}$ is defined by
+$g^{+}(x)=\left\{\begin{array}[]{cl}\left(\dfrac{\sin x}{x}\right)^{2},&\mbox{if $x\in[m_{k-1},a_{k})\,,\,k\geq 1$;}\\
+\left(\dfrac{\sin m_{k}}{m_{k}}\right)^{2},&\mbox{if $x\in[a_{k},m_{k})\,,\,k\geq 1$,}\end{array}\right.$
+(see Figure 5) and a numerical verification yields
+$\displaystyle{\bf L^{+}}:=\dfrac{\displaystyle\int_{0}^{\infty}g^{+}(x)\,\text{\rm d}x}{\displaystyle\int_{0}^{\infty}\bigg(\dfrac{\sin x}{x}\bigg)^{2}\text{\rm d}x}=\dfrac{2}{\pi}\displaystyle\int_{0}^{\infty}g^{+}(x)\,\text{\rm d}x=1.0736\ldots.$  (3.2)
+The idea to consider this pair of functions is inspired in the classical sunrise lemma in harmonic analysis. When the sun rises over the graph of the Fejér kernel from the right (resp. from the left) the visible portion is $g^{+}$ (resp. $g^{-}$). Throughout this section we reserve the notation $g^{\pm}$ for these sunrise approximations, and ${\bf L}^{\pm}$ for the constants in (3.1) and (3.2).
+3.2. Asymptotic inequalities
+The following lemma is a modification of Goldston [13, Lemma 2], replacing the assumption of asymptotic relations in that paper by inequalities in the present setting. The sunrise approximations $g^{\pm}(x)$, from §3.1, play important roles in the proof below.   Lemma 13.
+Let $f:[0,\infty)\times[2,\infty)\to\mathbb{R}$ be a non-negative continuous function such that $f(t,\eta)\ll\log^{2}(t+2)$. Let $K(T,\eta):=\int_{0}^{T}f(t,\eta)\,\text{\rm d}t$ and $c\geq 0$.
+(i)
+Suppose that $K(T,\eta)\leq\big(c+o(1)\big)\,T$, as $T\to\infty$, uniformly for $\eta\log^{-3}\eta\leq T\leq\eta\log^{3}\eta$. Then
+$\int_{0}^{\infty}\bigg(\dfrac{\sin(\kappa t)}{t}\bigg)^{2}f(t,\eta)\,\text{\rm d}t\leq\big(c+o(1)\big)\,\dfrac{\pi}{2}\,{\bf L}^{+}\,\kappa$
+as $\kappa\to 0$, for $\eta\asymp 1/\kappa$.
+(ii)
+Suppose that $\big(c+o(1)\big)\,T\leq K(T,\eta)\ll T$, as $T\to\infty$, uniformly for $\eta\log^{-3}\eta\leq T\leq\eta\log^{3}\eta$. Then
+$\int_{0}^{\infty}\bigg(\dfrac{\sin(\kappa t)}{t}\bigg)^{2}f(t,\eta)\,\text{\rm d}t\geq\big(c+o(1)\big)\,\dfrac{\pi}{2}\,{\bf L}^{-}\,\kappa$
+as $\kappa\to 0$, for $\eta\asymp 1/\kappa$.      Proof.
+We only prove part (i), as the proof of part (ii) follows the same outline. We suppose that $\eta\asymp 1/\kappa$ and divide the integral to be bounded into four ranges:
+$\begin{split}\int_{0}^{\infty}\bigg(\dfrac{\sin(\kappa t)}{t}\bigg)^{2}f(t,\eta)\,\text{\rm d}t&=\int_{0}^{\eta\log^{-3}\eta}+\int_{\eta\log^{-3}\eta}^{\eta\log\eta}+\int_{\eta\log\eta}^{\eta\log^{3}\eta}+\int_{\eta\log^{3}\eta}^{\infty}\\
+&:=A_{1}+A_{2}+A_{3}+A_{4}.\end{split}$
+The main contribution will come from $A_{2}$, while the integrals $A_{1},A_{3},$ and $A_{4}$ will contribute an error term. Using the fact that $f(t,\eta)\ll\log^{2}(t+2)$, we have
+$A_{1}=\kappa^{2}\int_{0}^{\eta\log^{-3}\eta}\bigg(\dfrac{\sin(\kappa t)}{\kappa t}\bigg)^{2}f(t,\eta)\,\text{\rm d}t\ll\kappa^{2}\int_{0}^{\eta\log^{-3}\eta}\log^{2}(t+2)\,\text{\rm d}t\ll\kappa^{2}\dfrac{\eta}{\log\eta}\ll\dfrac{\kappa}{\log\eta}$
+and
+$A_{4}=\int_{\eta\log^{3}\eta}^{\infty}\bigg(\dfrac{\sin(\kappa t)}{t}\bigg)^{2}f(t,\eta)\,\text{\rm d}t\ll\int_{\eta\log^{3}\eta}^{\infty}\dfrac{\log^{2}t}{t^{2}}\,\text{\rm d}t\ll\dfrac{1}{\eta\log\eta}\ll\dfrac{\kappa}{\log\eta}.$
+Since $f$ is non-negative, we use integration by parts to get
+$\begin{split}A_{3}&=\int_{\eta\log\eta}^{\eta\log^{3}\eta}\bigg(\dfrac{\sin(\kappa t)}{t}\bigg)^{2}f(t,\eta)\,\text{\rm d}t\leq\int_{\eta\log\eta}^{\eta\log^{3}\eta}\dfrac{1}{t^{2}}\,(K(t,\eta))^{\prime}\,\text{\rm d}t\\
+&=\dfrac{K(\eta\log^{3}\eta,\eta)}{(\eta\log^{3}\eta)^{2}}-\dfrac{K(\eta\log\eta,\eta)}{(\eta\log\eta)^{2}}+2\int_{\eta\log\eta}^{\eta\log^{3}\eta}\dfrac{1}{t^{3}}\,K(t,\eta)\,\text{\rm d}t\ll\dfrac{1}{\eta\log\eta}\ll\dfrac{\kappa}{\log\eta}.\end{split}$
+We now analyze the contribution from the integral $A_{2}$. Using integration by parts, we have
+$\displaystyle A_{2}$ $\displaystyle=\kappa^{2}\int_{\eta\log^{-3}\eta}^{\eta\log\eta}\bigg(\dfrac{\sin(\kappa t)}{\kappa t}\bigg)^{2}f(t,\eta)\,\text{\rm d}t\leq\kappa^{2}\int_{\eta\log^{-3}\eta}^{\eta\log\eta}g^{+}(\kappa t)\,f(t,\eta)\,\text{\rm d}t$
+$\displaystyle=\kappa^{2}\int_{\eta\log^{-3}\eta}^{\eta\log\eta}\big(-g^{+}(\kappa t)\big)^{\prime}K(t,\eta)\,\text{\rm d}t+O\left(\frac{\kappa}{\log\eta}\right),$
+where we have used the fact that $g^{+}(x)\leq\min\big\{1,\frac{1}{x^{2}}\big\}$ to estimate the error term above. Since $g^{+}$ is non-increasing and absolutely continuous, we get
+$\begin{split}\kappa^{2}\int_{\eta\log^{-3}\eta}^{\eta\log\eta}\big(-g^{+}(\kappa t)\big)^{\prime}K(t,\eta)\,\text{\rm d}t&\leq\kappa^{2}\int_{\eta\log^{-3}\eta}^{\eta\log\eta}\big(-g^{+}(\kappa t)\big)^{\prime}\,t\,(c+o(1))\,\text{\rm d}t.\end{split}$
+Again using that $g^{+}(x)\leq\min\big\{1,\frac{1}{x^{2}}\big\}$, an integration by parts yields
+$\displaystyle\kappa^{2}\int_{\eta\log^{-3}\eta}^{\eta\log\eta}\big(-g^{+}(\kappa t)\big)^{\prime}\,t\,\text{\rm d}t$ $\displaystyle=\kappa^{2}\int_{\eta\log^{-3}\eta}^{\eta\log\eta}g^{+}(\kappa t)\,\text{\rm d}t+O\bigg(\dfrac{\kappa}{\log\eta}\bigg)$
+$\displaystyle=\kappa^{2}\int_{0}^{\infty}g^{+}(\kappa t)\,\text{\rm d}t-\kappa^{2}\int_{0}^{\eta\log^{-3}\eta}g^{+}(\kappa t)\,\text{\rm d}t-\kappa^{2}\int_{\eta\log\eta}^{\infty}g^{+}(\kappa t)\,\text{\rm d}t+O\bigg(\dfrac{\kappa}{\log\eta}\bigg)$
+$\displaystyle=\kappa\int_{0}^{\infty}g^{+}(t)\,\text{\rm d}t+O\bigg(\dfrac{\kappa}{\log\eta}\bigg).$
+Combining estimates, the lemma follows. ∎
+3.3. Relating primes in short intervals to pair correlation
+Our next theorem gives an explicit relationship between the integral $J(\beta,T)$ and the integral of $F(\alpha)$ in bounded intervals.   Theorem 14.
+Assume RH and let $\beta>b>0$. Let ${\bf L}^{-}$ ​and ${\bf L}^{+}$ be the constants defined in (3.1) and (3.2). Then, as $T\to\infty$, we have
+$\displaystyle\begin{split}{\bf L}^{-}\left(\lim_{\varepsilon\to 0^{+}}\,\liminf_{\tau\to\infty}\int_{b+\varepsilon}^{\beta-\varepsilon}F(\alpha,\tau)\,\mathrm{d}\alpha+o(1)\right)\,&\frac{\log^{2}T}{T}\leq J(\beta,T)-J(b,T)\\
+&\leq{\bf L}^{+}\left(\lim_{\varepsilon\to 0^{+}}\,\limsup_{\tau\to\infty}\int_{b-\varepsilon}^{\beta+\varepsilon}F(\alpha,\tau)\,\mathrm{d}\alpha+o(1)\right)\,\frac{\log^{2}T}{T}.\end{split}$  (3.3)
+Remark: From (1.2) and (1.6) it should be clear that, when $0<b\leq 1$, the lower endpoints in the integrals appearing in (3.3) can be taken to be $b$ $($instead of $b+\varepsilon$ and $b-\varepsilon$, respectively$)$. For the lower bound when $0<b<1$ and the upper bound when $0<b\leq 1$ this follows directly by (1.6). For the lower bound when $b=1$, we estimate instead $J(\beta,T)-J(1-\delta,T)$ and then send $\delta\to 0$ using (1.2).
+From (1.2), Theorem 10, Corollary 11 and Theorem 14 (including the remark thereafter) we immediately get the following corollary.   Corollary 15.
+Assume RH and let $\beta>1$. Then, as $T\to\infty$, we have
+$\left({\bf L}^{-}\,\mathcal{C}^{-}(1,\beta)+\frac{1}{2}+o(1)\right)\frac{\log^{2}T}{T}\leq J(\beta,T)\leq\left({\bf L}^{+}\,\mathcal{C}^{+}(1,\beta)+\frac{1}{2}+o(1)\right)\frac{\log^{2}T}{T}.$  (3.4)
+In general, if $\beta>b>1$, as $T\to\infty$, we have
+$\left({\bf L}^{-}\,\mathcal{C}^{-}(b,\beta)+o(1)\right)\frac{\log^{2}T}{T}\leq J(\beta,T)-J(b,T)\leq\left({\bf L}^{+}\,\mathcal{C}^{+}(b,\beta)+o(1)\right)\frac{\log^{2}T}{T}.$  (3.5)
+Previously, assuming RH, Goldston and Gonek in [14] had proved that for any $b>0$ one has
+$\displaystyle(0.307+o(1))\,\dfrac{\log^{2}T}{T}\leq J(b+2,T)-J(b,T)\leq(21.647+o(1))\,\dfrac{\log^{2}T}{T}$
+as $T\to\infty$. As we already observed in the introduction, from this estimate one can deduce that, for large $\beta$,
+$\displaystyle(0.153\beta+o(1))\,\dfrac{\log^{2}T}{T}\leq J(\beta,T)\leq(10.824\beta+o(1))\,\dfrac{\log^{2}T}{T}$
+(the lower bound actually holds for all $\beta>1$). In direct comparison, (2.48), (2.49) and (3.5) imply that
+$\displaystyle\left(\frac{2}{3}\,{\bf L}^{-}+o(1)\right)\frac{\log^{2}T}{T}\leq J(b+2,T)-J(b,T)\leq\left(\frac{15}{4}\,{\bf L}^{+}+o(1)\right)\frac{\log^{2}T}{T},$  (3.6)
+as $T\to\infty$. The constants in (3.6) are $\tfrac{2}{3}\,{\bf L}^{-}=0.6018\ldots$ and $\frac{15}{4}\,{\bf L}^{+}=4.026\ldots$. For large $\beta$, inequality (3.4) in Corollary 15 implies that, in (1.4), $D^{-}$ can be taken to be any constant less than ${\bf L}^{-}\left(1+\frac{c_{0}}{3}\right)=0.8374\ldots$ while $D^{+}$ can be taken to be any constant greater than $\frac{4}{3}{\bf L}^{+}=1.431\ldots$. These values are substantially closer to the conjectured value $1$. We now establish the further small improvement proposed in Theorem 3 and Corollary 4.   Proof of Theorem 3 and Corollary 4.
+From Theorem 14 and Theorem 1, we see that, for large $\beta$, the value $D^{+}$ in (1.4) can be taken to be any constant greater than ${\bf L}^{+}{\bf C}^{+}$. We have shown that ${\bf L}^{+}{\bf C}^{+}<{\bf L}^{+}(1.3302)<1.4283$. Similarly, Theorem 14 and and Theorem 1 show that the value $D^{-}$ in (1.4) can be taken to be any constant less than ${\bf L}^{-}{\bf C}^{-}$. We have showed that ${\bf L}^{-}{\bf C}^{-}>{\bf L}^{-}(0.9278)>0.8376$. This completes the proof.
+∎    Proof of Theorem 14.
+We partially follow the idea developed by Goldston and Gonek in [14]. Throughout the proof let
+$0\leq a_{1}<a_{2}<a_{3}<a_{4}$
+be fixed real numbers (that will be conveniently specialized later). We let $g:=g_{a_{1},a_{2},a_{3},a_{4}}:\mathbb{R}\to\mathbb{C}$ be a Schwartz function verifying
+$|\widehat{g}|\leq 1\ {\rm on}\ \mathbb{R}\ \ ;\ \ \mathrm{supp}(\widehat{g})\subset[a_{1},a_{4}]\ \ ;\ \ \widehat{g}\equiv 1\ {\rm on}\ [a_{2},a_{3}].$
+Then, from definition (1.1), we plainly see that
+$J(a_{3},T)-J(a_{2},T)\leq\int_{1}^{\infty}\left(\psi\left(x+\frac{x}{T}\right)-\psi(x)-\frac{x}{T}\right)^{2}\left|\,\widehat{g}\left(\frac{\log x}{\log T}\right)\right|^{2}\frac{\mathrm{d}x}{x^{2}}\leq J(a_{4},T)-J(a_{1},T).$  (3.7)
+From [14, Eq. (8)], with $e^{2\kappa}=1+\frac{1}{T}$, we have
+$\displaystyle\begin{split}&\int_{1}^{\infty}\left(\psi\left(x+\frac{x}{T}\right)-\psi(x)-\frac{x}{T}\right)^{2}\left|\,\widehat{g}\left(\frac{\log x}{\log T}\right)\right|^{2}\,\frac{\mathrm{d}x}{x^{2}}\\
+&=\frac{2}{\pi}\log^{2}T\int_{0}^{\infty}\left(\frac{\sin(\kappa t)}{t}\right)^{2}\left(\left|\sum_{\gamma}g\left((t-\gamma)\frac{\log T}{2\pi}\right)\right|^{2}+\left|\sum_{\gamma}g\left((\gamma-t)\frac{\log T}{2\pi}\right)\right|^{2}\right)\,\mathrm{d}t+O(1/T).\end{split}$  (3.8)
+The implicit constant in the error term above may, in principle, depend on the function $g$. From now on let us write
+$f(t,\eta):=\left|\sum_{\gamma}g\left((t-\gamma)\frac{\log\eta}{2\pi}\right)\right|^{2}+\left|\sum_{\gamma}g\left((\gamma-t)\frac{\log\eta}{2\pi}\right)\right|^{2}.$
+Using [13, Eqs. (5.1), (5.2) and (5.3)]22 2 See also [14, Eq. (7)], where there seems to be a typo and the lower endpoint of the integral should be zero. we get
+$\int_{0}^{T}f(t,\eta)\,\mathrm{d}t=2T\int_{0}^{\infty}F(\alpha,T)\,|\widehat{g}(\alpha)|^{2}\,\mathrm{d}\alpha+o(T),$
+uniformly for $\eta\log^{-3}\eta\leq T\leq\eta\log^{3}\eta$. In this range of $T$ and $\eta$, using our assumptions on $\widehat{g}$ and the fact that $F\geq 0$, we arrive at
+$\displaystyle\begin{split}&\left(2\liminf_{\tau\to\infty}\int_{a_{2}}^{a_{3}}F(\alpha,\tau)\,\mathrm{d}\alpha+o(1)\right)T\leq\left(2\int_{a_{2}}^{a_{3}}F(\alpha,T)\,\mathrm{d}\alpha+o(1)\right)T\\
+&\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \leq\int_{0}^{T}f(t,\eta)\,\mathrm{d}t\\
+&\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \leq\left(2\int_{a_{1}}^{a_{4}}F(\alpha,T)\,\mathrm{d}\alpha+o(1)\right)T\leq\left(2\limsup_{\tau\to\infty}\int_{a_{1}}^{a_{4}}F(\alpha,\tau)\,\mathrm{d}\alpha+o(1)\right)T.\end{split}$  (3.9)
+Upper bound. From the fast decay of $g$ and the classical estimate for the number of zeros in an interval, one can show that $f(t,\eta)\ll\log^{2}(t+2)$ (see, for instance, [14, p. 618]). Then, by (3.9) and Lemma 13 (i), we obtain
+$\displaystyle\int_{0}^{\infty}\bigg(\dfrac{\sin(\kappa t)}{t}\bigg)^{2}f(t,\eta)\,\text{\rm d}t\leq\left(2\limsup_{\tau\to\infty}\int_{a_{1}}^{a_{4}}F(\alpha,\tau)\,\mathrm{d}\alpha+o(1)\right)\dfrac{\pi}{2}\,{\bf L}^{+}\,\kappa$  (3.10)
+as $\kappa\to 0$, for $\eta\asymp 1/\kappa$. Choosing $\eta=T$ in (3.10), and combining with (3.7) and (3.8) (recall that $\kappa=\frac{1}{2T}(1+o(1))$) we get
+$J(a_{3},T)-J(a_{2},T)\leq\left(\limsup_{\tau\to\infty}\int_{a_{1}}^{a_{4}}F(\alpha,\tau)\,\mathrm{d}\alpha+o(1)\right){\bf L}^{+}\,\frac{\log^{2}T}{T}$
+as $T\to\infty$. At this point we can take $a_{3}=\beta$, $a_{2}=b$, $a_{1}\to a_{2}^{-}$ and $a_{4}\to a_{3}^{+}$ to conclude.
+Lower bound. By (3.9) and Lemma 13 (ii) we have
+$\displaystyle\int_{0}^{\infty}\bigg(\dfrac{\sin(\kappa t)}{t}\bigg)^{2}f(t,\eta)\,\text{\rm d}t\geq\left(2\liminf_{\tau\to\infty}\int_{a_{2}}^{a_{3}}F(\alpha,\tau)\,\mathrm{d}\alpha+o(1)\right)\dfrac{\pi}{2}\,{\bf L}^{-}\,\kappa$  (3.11)
+as $\kappa\to 0$, for $\eta\asymp 1/\kappa$. As before, choosing $\eta=T$ in (3.11) and combining with (3.7) and (3.8), we get
+$J(a_{4},T)-J(a_{1},T)\geq\left(\liminf_{\tau\to\infty}\int_{a_{2}}^{a_{3}}F(\alpha,\tau)\,\mathrm{d}\alpha+o(1)\right){\bf L}^{-}\,\frac{\log^{2}T}{T}$
+as $T\to\infty$. We now take $a_{4}=\beta$, $a_{1}=b$, $a_{2}\to a_{1}^{+}$ and $a_{3}\to a_{4}^{-}$ to conclude.
+∎
+4. The second moment of the logarithmic derivative of $\zeta(s)$
+4.1. Preliminaries
+We start by presenting some auxiliary tools for the upcoming proof of Theorem 5.
+4.1.1. Relating $I(a,T)$ to the Poisson kernel
+Our starting point for the proof of Theorem 5 is a result of Goldston, Gonek, and Montgomery which, assuming RH, relates the integral $I(a,T)$ to the Poisson kernel
+$h_{b}(x):=\frac{b}{b^{2}+x^{2}}.$  (4.1)    Lemma 16.
+Assume RH and let $0<a\leq\sqrt{\log T}$. Then
+$\begin{split}I(a,T)=\log T\displaystyle\sum_{0<\gamma,\gamma^{\prime}\leq T}&h_{a/\pi}\!\left((\gamma-\gamma^{\prime})\frac{\log T}{2\pi}\right)w(\gamma-\gamma^{\prime})-\dfrac{1}{2}\int_{1}^{T}\log^{2}\bigg(\dfrac{t}{2\pi}\bigg)\text{\rm d}t\\
+&+O\bigg(\dfrac{\log^{4}T}{a^{2}}\bigg)+O(aT\log T),\end{split}$
+where $w(u)=4/(4+u^{2})$.33 3 The weight function $w(u)=2h_{2}(u)$ is also a Poisson kernel, but we keep Montgomery’s notation $w(u)$ to illustrate the connection to the Fourier inversion formula (1.5).     Proof.
+This formula is stated in [15, Theorem 1] without the weight function $w(\gamma-\gamma^{\prime})$ in the double sum over zeros and with the constraint $0<a\ll 1$. The proof in [15] goes through unchanged with the condition $0<a\leq\sqrt{\log T}$ and a calculation on p. 115 of [15, Section 2] shows that the factor $w(\gamma-\gamma^{\prime})$ can be added at the expense of a term that is $O(aT\log T)$. ∎
+4.1.2. Extremal bandlimited approximations
+Our argument for the upper bound for the second moment of the logarithmic derivative of $\zeta(s)$ is related to the following extremal problem in Fourier analysis.
+Extremal problem 7 (EP7)
+Fix $b>0$ and let $h_{b}(x)$ be the Poisson kernel defined in (4.1). Find a continuous and integrable function $m_{b}:\mathbb{R}\to\mathbb{R}$ such that
+(i)
+$h_{b}(x)\leq m_{b}(x)$ for all $x\in\mathbb{R}$;
+(ii)
+${\rm supp}(\widehat{m_{b}})\subset[-1,1];$
+(iii)
+$\int_{\mathbb{R}}\big(m_{b}(x)-h_{b}(x)\big)\,\mathrm{d}x$ is as small as possible.
+This is called the Beurling-Selberg majorant problem (for the function $h_{b}$). As discussed in [5, Lemma 9], the solution of this particular problem comes from the general Gaussian subordination framework of Carneiro, Littmann, and Vaaler [6]. Such extremal function exists and is unique, being given by
+$m_{b}(x)=\left(\frac{b}{b^{2}+x^{2}}\right)\left(\frac{e^{2\pi b}+e^{-2\pi b}-2\cos(2\pi x)}{\left(e^{\pi b}-e^{-\pi b}\right)^{2}}\right).$
+Its Fourier transform is given by
+$\widehat{m}_{b}(\alpha)=\dfrac{\pi}{2}\dfrac{\sinh(2\pi b(1-|\alpha|))}{(\sinh(\pi b))^{2}}\chi_{[-1,1]}(\alpha).$
+4.1.3. A weighted integral of $F(\alpha)$
+For the lower bound in Theorem 5 we shall use a different approach rather than bandlimited approximations. Following Goldston [12, Section 7], we define the function
+$\mathfrak{I}(\xi)=\int_{1}^{\xi}(\xi-\alpha)F(\alpha)\,\mathrm{d}\alpha$
+and we observe that $\mathfrak{I}^{\prime\prime}(\xi)=F(\xi)$ for $\xi\geq 1$. The following lemma gives a non-trivial lower bound for $\mathfrak{I}(\xi)$ when $\xi\geq 1+1/\sqrt{3}$.   Lemma 17.
+Assume RH. Then, as $T\to\infty$, we have
+$\mathfrak{I}(\xi)\geqslant\frac{\xi^{2}}{2}-\xi+\frac{1}{3}+O\!\left(\xi^{2}\sqrt{\frac{\log\log T}{\log T}}\,\right)$
+uniformly for $\xi\geq 1$.    Proof.
+This is a slight refinement of [3, Lemma 17], using (1.6) in the proof that appears there. ∎
+4.2. Proof of Theorem 5
+4.2.1. Upper bound
+We use the special function $m_{b}(x)$ and Lemma 16. Since $\widehat{m}_{b}(\alpha)$ and $F(\alpha)$ are even and $\mathrm{supp}(\widehat{m}_{b})\subset[-1,1]$, by (1.5) and (1.6) we have
+$\displaystyle\sum_{0<\gamma,\gamma^{\prime}\leq T}$ $\displaystyle h_{a/\pi}\!\left((\gamma-\gamma^{\prime})\frac{\log T}{2\pi}\right)w(\gamma-\gamma^{\prime})$
+$\displaystyle\qquad\leq\sum_{0<\gamma,\gamma^{\prime}\leq T}m_{a/\pi}\!\left((\gamma-\gamma^{\prime})\frac{\log T}{2\pi}\right)w(\gamma-\gamma^{\prime})$
+$\displaystyle\qquad=\frac{T\log T}{2\pi}\int_{-1}^{1}\widehat{m}_{a/\pi}(\alpha)\,F(\alpha)\,\mathrm{d}\alpha$
+$\displaystyle\qquad=T\log T\left\{\int_{0}^{1}\frac{\sinh(2a(1-\alpha))}{2\,(\sinh a)^{2}}\big(\alpha+T^{-2\alpha}\log T\big)\left(1+O\Bigg(\sqrt{\frac{\log\log T}{\log T}}\Bigg)\right)\text{\rm d}\alpha\right\}$
+$\displaystyle\qquad=T\log T\left\{\dfrac{\coth a}{4a^{2}}-\dfrac{(\mathrm{csch}\,a)^{2}}{4a}+\dfrac{\coth a}{2}+O\Bigg(\bigg(\frac{1}{a}+1\bigg)\sqrt{\frac{\log\log T}{\log T}}\Bigg)\right\},$
+where the big-$O$ term is obtained by using the fact that $0<a\leq\sqrt{\log T}$. Since
+$\int_{1}^{T}\log^{2}\bigg(\dfrac{t}{2\pi}\bigg)\text{\rm d}t=T\log^{2}T+O\big(T\log T\big),$
+the upper bound in Theorem 5 now follows from Lemma 16 by using the additional constraints
+$\frac{(\log T)^{5/2}}{T}\leq a\leq\frac{(\log T)^{1/4}}{(\log\log T)^{1/2}}$  (4.2)
+and the fact that $U^{+}(a)=\frac{2}{3a}-\frac{1}{2}+O(a)$ as $a\to 0^{+}$ and $U^{+}(a)\sim\frac{1}{4a^{2}}$ as $a\to\infty$, in order to group the error terms.
+4.2.2. Lower bound
+We now use Lemmas 16 and 17. Since $\widehat{h}_{b}(\alpha)=\pi e^{-2\pi b|\alpha|}$, by (1.5), (1.6), and the fact that $F(\alpha)$ is even, we have
+$\displaystyle\sum_{0<\gamma,\gamma^{\prime}\leq T}$ $\displaystyle h_{a/\pi}\!\left((\gamma-\gamma^{\prime})\frac{\log T}{2\pi}\right)w(\gamma-\gamma^{\prime})=\frac{T\log T}{2\pi}\int_{-\infty}^{\infty}\widehat{h}_{a/\pi}(\alpha)\,F(\alpha)\,\mathrm{d}\alpha$
+$\displaystyle\qquad=T\log T\,\bigg\{\int_{0}^{1}e^{-2a\alpha}\big(\alpha+T^{-2\alpha}\log T\big)\left(1+O\Bigg(\sqrt{\frac{\log\log T}{\log T}}\Bigg)\right)\text{\rm d}\alpha$
+$\displaystyle\qquad\qquad\qquad\qquad+\int_{1}^{\infty}e^{-2a\alpha}\,F(\alpha)\,\mathrm{d}\alpha\bigg\}$
+$\displaystyle\qquad=T\log T\,\bigg\{\frac{1\!-\!(1\!+\!2a)\,e^{-2a}}{4a^{2}}+\frac{1}{2}+O\Bigg(\sqrt{\frac{\log\log T}{\log T}}\Bigg)+\int_{1}^{\infty}e^{-2a\alpha}\,F(\alpha)\,\mathrm{d}\alpha\bigg\},$
+where the big-$O$ term is obtained by using the fact that $0<a\leq\sqrt{\log T}$. To estimate the integral from 1 to $\infty$, we integrate by parts twice (from the work of Goldston [12, Section 7] we have $\mathfrak{I}^{\prime}(\xi)=O(\xi)$ and $\mathfrak{I}(\xi)=O(\xi^{2})$ for $\xi\geq 1$). Since $\mathfrak{I}(1)=\mathfrak{I}^{\prime}(1)=0$ and $\mathfrak{I}(\alpha)\geq 0$ for $\alpha\geq 1$, we apply Lemma 17 to deduce that
+$\displaystyle\int_{1}^{\infty}e^{-2a\alpha}\,F(\alpha)\,\mathrm{d}\alpha$ $\displaystyle=4a^{2}\int_{1}^{\infty}\mathfrak{I}(\alpha)\,e^{-2a\alpha}\,\mathrm{d}\alpha$
+$\displaystyle\geq 4a^{2}\int_{1+1/\sqrt{3}}^{\infty}\left(\frac{\alpha^{2}}{2}-\alpha+\frac{1}{3}\right)e^{-2a\alpha}\,\mathrm{d}\alpha+O\left(a^{2}\sqrt{\frac{\log\log T}{\log T}}\int_{1+1/\sqrt{3}}^{\infty}\alpha^{2}\,e^{-2a\alpha}\,\mathrm{d}\alpha\right)$
+$\displaystyle=\left(\frac{1}{2a}+\frac{1}{\sqrt{3}}\right)e^{-2a(1+1/\sqrt{3})}+O\left(\frac{1}{a}\,\sqrt{\frac{\log\log T}{\log T}}\right).$
+Again since
+$\int_{1}^{T}\log^{2}\bigg(\dfrac{t}{2\pi}\bigg)\text{\rm d}t=T\log^{2}T+O\big(T\log T\big),$
+the lower bound in Theorem 5 now follows from Lemma 16 by using the additional constraints in (4.2) and the fact that $U^{-}(a)=\frac{1}{2a}-\frac{1}{2}+O(a^{2})$ as $a\to 0^{+}$ and $U^{-}(a)\sim\frac{1}{4a^{2}}$ as $a\to\infty$, in order to group the error terms. This concludes the proof.
+5. Appendix A: Minima of Dirichlet kernels
+Complementing the discussion in §2.3.1, we present a brief proof of inequality (2.37). Let $\mathfrak{m}(n)$ as in (2.35) and $c_{0}$ as in (2.36).   Proposition 18.
+For each $n\in\mathbb{N}$, the following bounds hold
+$2c_{0}-\frac{(2\pi-1)}{n}\ \leq\ \frac{\mathfrak{m}(n)}{n}\ \leq\ 2c_{0}+\frac{5.4935}{n}.$      Proof.
+We rewrite (2.34) as
+$D_{n}(n)=1+2n\displaystyle\sum_{k=1}^{n}\cos\bigg(xn\dfrac{k}{n}\bigg)\dfrac{1}{n}.$
+Using the mean value theorem we get, for $x\geq 0$,
+$\displaystyle\Bigg|\displaystyle\sum_{k=1}^{n}$ $\displaystyle\cos\bigg(xn\dfrac{k}{n}\bigg)\dfrac{1}{n}-\displaystyle\int_{0}^{1}\cos(xnt)\,\text{\rm d}t\,\Bigg|=\Bigg|\displaystyle\sum_{k=1}^{n}\cos\bigg(xn\dfrac{k}{n}\bigg)\dfrac{1}{n}-\displaystyle\sum_{k=1}^{n}\displaystyle\int_{(k-1)/n}^{k/n}\cos(xnt)\,\text{\rm d}t\,\Bigg|$
+$\displaystyle\leq\displaystyle\sum_{k=1}^{n}\Bigg|\displaystyle\int_{(k-1)/n}^{k/n}\bigg(\cos\bigg(xn\dfrac{k}{n}\bigg)-\cos(xnt)\bigg)\,\text{\rm d}t\,\Bigg|$
+$\displaystyle\leq\displaystyle\sum_{k=1}^{n}\displaystyle\int_{(k-1)/n}^{k/n}xn\left(\frac{k}{n}-t\right)\text{\rm d}t$
+$\displaystyle=\frac{x}{2}.$
+Therefore,
+$\displaystyle\dfrac{1}{n}+\dfrac{2\sin(nx)}{nx}-x\leq\dfrac{D_{n}(x)}{n}\leq\dfrac{1}{n}+\dfrac{2\sin(nx)}{nx}+x.$  (5.1)
+Let $x_{1}=4.49340\ldots$ be the unique real positive number such that
+$c_{0}=\min_{x\in\mathbb{R}}\frac{\sin x}{x}=\frac{\sin x_{1}}{x_{1}}=-0.21723\ldots\!.$
+Plugging $x_{n}=x_{1}/n$ in (5.1) we obtain
+$\displaystyle\dfrac{\mathfrak{m}(n)}{n}$ $\displaystyle\leq\dfrac{D_{n}(x_{n})}{n}\leq\dfrac{1}{n}+\dfrac{2\sin(nx_{n})}{nx_{n}}+x_{n}=\dfrac{1}{n}+\dfrac{2\sin(x_{1})}{x_{1}}+\dfrac{x_{1}}{n}\leq 2c_{0}+\dfrac{5.4935}{n}.$
+On the other hand, using the fact that $D_{n}(x)$ is an even periodic function with period $2\pi$, it follows that $\mathfrak{m}(n)=\displaystyle\min_{x\in[0,\pi]}D_{n}(x)$. Let $\xi\in[0,\pi]$ be a real number where such minimum is attained. If $2\pi/(2n+1)\leq\xi\leq 4\pi/(2n+1)$, using (5.1) we get
+$\displaystyle\dfrac{\mathfrak{m}(n)}{n}=\dfrac{D_{n}(\xi)}{n}\geq\dfrac{1}{n}+2c_{0}-\dfrac{4\pi}{2n+1}>2c_{0}-\dfrac{(2\pi-1)}{n}.$
+If $6\pi/(2n+1)\leq\xi\leq\pi$, using the fact that $\sin t\geq 2t/{\pi}$ for $t\in\big[0,\frac{\pi}{2}\big]$ we have
+$\displaystyle\dfrac{\mathfrak{m}(n)}{n}=\dfrac{D_{n}(\xi)}{n}$ $\displaystyle=\frac{\sin((n+1/2)\xi)}{n\sin(\xi/2)}\geq\frac{-1}{n\sin(\xi/2)}\geq-\dfrac{\pi}{n\xi}\geq-\dfrac{2n+1}{6n}>2c_{0}-\dfrac{(2\pi-1)}{n}.$
+Finally, in the cases $0\leq\xi<2\pi/(2n+1)$ or $4\pi/(2n+1)<\xi<6\pi/(2n+1)$, it is clear that $D_{n}(\xi)\geq 0$, and such points will not be points where the global minimum is attained. This concludes the proof. ∎
+6. Appendix B: Hilbert spaces and pair correlation
+6.1. Sharp equivalence of norms
+We conclude by revisiting a result of [3], a paper that provides a study of the pair correlation of zeros of zeta via the framework of Hilbert spaces of entire functions. Let us first recall some basic terminology. For $\Delta>0$ we say that an entire function $f:\mathbb{C}\rightarrow\mathbb{C}$ has exponential type at most $2\pi\Delta$ if, for all $\varepsilon>0$, there exists a positive constant $C_{\varepsilon}$ such that $|f(z)|\leq C_{\varepsilon}\,e^{(2\pi\Delta+\varepsilon)|z|}$ for all $z\in\mathbb{C}$. Let $\mathcal{B}_{2}(\pi\Delta)$ be the classical Paley–Wiener space, i.e. the Hilbert space of entire functions of exponential type at most $\pi\Delta$ with norm
+$\|f\|_{2}=\left(\int_{-\infty}^{\infty}|f(x)|^{2}\,\text{\rm d}x\right)^{1/2}<\infty.$
+Functions in $\mathcal{B}_{2}(\pi\Delta)$ have Fourier transforms supported in the interval $[-\Delta/2,\Delta/2]$ (by the Paley–Wiener theorem). For a survey on such spaces, their interpolation formulas and some classical applications to analytic number theory we refer the reader to the work of J. D. Vaaler [24].
+Write $\text{\rm d}\mu(x)=\big\{1-\left(\frac{\sin\pi x}{\pi x}\right)^{2}\!\big\}\,\text{\rm d}x$ for the pair correlation measure and denote by $\mathcal{B}_{2}(\pi,\mu)$ the normed vector space of entire functions $f$ of exponential type at most $\pi$ with norm
+$\|f\|_{L^{2}(\text{\rm d}\mu)}=\left(\int_{-\infty}^{\infty}|f(x)|^{2}\,\text{\rm d}\mu(x)\right)^{1/2}<\infty.$
+Using the uncertainty principle for the Fourier transform, it was shown in [3, Lemma 12] that the vector spaces $\mathcal{B}_{2}(\pi)$ and $\mathcal{B}_{2}(\pi,\mu)$ are the same (as sets), with the norms being equivalent. That is, there is a universal constant ${\bf D}>0$ such that
+${\bf D}\,\|f\|_{2}\leq\|f\|_{L^{2}(\text{\rm d}\mu)}\leq\|f\|_{2}$  (6.1)
+whenever $f\in\mathcal{B}_{2}(\pi)$. In particular, $\mathcal{B}_{2}(\pi,\mu)$ is also a Hilbert space. It should be clear that the inequality on the right-hand side of (6.1) is sharp and that there are no extremizers. In fact, given any $f_{0}\in\mathcal{B}_{2}(\pi)$, the sequence $f_{n}(z):=f_{0}(z-n)$ is an extremizing sequence as $n\to\infty$. In this appendix we discuss the problem of finding the value of the sharp constant ${\bf D}$.
+Extremal problem 8 (EP8)
+Find
+$\displaystyle{\bf D}^{2}:=\inf_{\begin{subarray}{c}f\in\mathcal{B}_{2}(\pi)\\
+f\neq 0\end{subarray}}\ \frac{\|f\|_{L^{2}(\text{\rm d}\mu)}^{2}}{\|f\|_{2}^{2}}=\inf_{\begin{subarray}{c}g\in\mathcal{A}_{0}\\
+g\neq 0\end{subarray}}\ \frac{\rho(g)-g(0)}{\widehat{g}(0)}.$  (6.2)
+Remark: We comment briefly on the equality between the infima above, as it relates to the class $\mathcal{A}_{0}$ defined in §2.1, the quantity $\rho(g)$ defined in (2.1) (which is equal to (2.3) in this case), and some of the other extremal problems that have been considered in this paper. This is essentially a consequence of the Paley–Wiener theorem and Krein’s decomposition [1, p. 154]: a continuous and non-negative function $g\in L^{1}(\mathbb{R})$ has ${\rm supp}(\widehat{g})\subset[-1,1]$ if and only if it is the restriction to $\mathbb{R}$ of an entire function of exponential type $2\pi$ (that we keep calling $g(z)$) and $g(z)=f(z)\overline{f(\overline{z})}$ for some $f\in\mathcal{B}_{2}(\pi)$. The fact that we can restrict the search on the right-hand side of (6.2) to even functions comes from a standard symmetrization procedure: if $g$ is not even, we can consider $h(x)=\frac{1}{2}(g(x)+g(-x))$ without affecting the ratio.
+Finding the sharp forms of embeddings between function spaces is usually a rich and non-trivial problem in analysis. As we shall see, extremal problem (EP8) has a particularly intriguing answer.   Theorem 19.
+We have
+${\bf D}^{2}=1-\frac{1}{2\pi^{2}\theta^{2}}=0.3244\ldots\,,$
+where $0<\theta<\frac{1}{2}$ is the unique solution of
+$\ \ \ \ \ \ \ \ \ \qquad\qquad\ \ \ \ \left(\pi\theta\right)\,\tan\left(\pi\theta\right)=1\ \ \ \ ;\ \ \ \ (\theta=0.27385\ldots).$
+Moreover, there is a unique $($up to multiplication by a non-zero complex constant $)$ extremal function $f\in\mathcal{B}_{2}(\pi)$ such that $\|f\|_{L^{2}(\text{\rm d}\mu)}/\|f\|_{2}={\bf D}$, namely
+$f(z)=\frac{\sin\pi(z+\theta)}{\pi(z+\theta)}+\frac{\sin\pi(z-\theta)}{\pi(z-\theta)}.$  (6.3)
+We shall give two different proofs of this result. The first one relies on classical interpolation formulas and we work mostly on the entire function side. The second one uses a variational approach and we work mostly on the Fourier transform side.
+6.2. Proof 1: Interpolation approach
+6.2.1. Setup and uniqueness of extremizer
+If $h\in\mathcal{B}_{2}(\pi\Delta)$, from the Paley–Wiener theorem and Plancherel’s identity, the norm $\|h\|_{2}$ can be inferred from $(1/\Delta)$-equally spaced samples as follows: for any $x_{0}\in\mathbb{R}$,
+$\|h\|_{2}^{2}=\frac{1}{\Delta}\sum_{k\in\mathbb{Z}}\big|h\big(x_{0}+\tfrac{k}{\Delta}\big)\big|^{2}.$  (6.4)
+Let $f\in\mathcal{B}_{2}(\pi)$, and assume without loss of generality that $\|f\|_{2}=1$. Then, from (6.4),
+$1=\|f\|_{2}^{2}=\sum_{n\in\mathbb{Z}}\big|f\big(n-\tfrac{1}{2}\big)\big|^{2}.$  (6.5)
+In fact, given any square summable sequence $\big\{f\big(n-\frac{1}{2}\big)\big\}_{n\in\mathbb{Z}}$, this completely determines the function $f$ via the interpolation formula
+$f(z)=\sum_{n\in\mathbb{Z}}f\big(n-\tfrac{1}{2}\big)\frac{\sin\pi\big(z-n+\tfrac{1}{2}\big)}{\pi\big(z-n+\tfrac{1}{2}\big)}.$  (6.6)
+In particular, we have
+$f(0)=\sum_{n\in\mathbb{Z}}f\big(n-\tfrac{1}{2}\big)\frac{\sin\pi\big(-n+\tfrac{1}{2}\big)}{\pi\big(-n+\tfrac{1}{2}\big)}=\sum_{n\in\mathbb{Z}}f\big(n-\tfrac{1}{2}\big)\frac{(-1)^{n+1}}{\pi\big(n-\tfrac{1}{2}\big)}.$  (6.7)
+Since $f(z)\left(\frac{\sin\pi z}{\pi z}\right)\in\mathcal{B}_{2}(2\pi)$, we may apply (6.4) to get
+$\displaystyle\begin{split}\|f\|_{L^{2}(\text{\rm d}\mu)}^{2}&=\int_{-\infty}^{\infty}|f(x)|^{2}\,\text{\rm d}x-\int_{-\infty}^{\infty}|f(x)|^{2}\,\left(\frac{\sin\pi x}{\pi x}\right)^{2}\,\text{\rm d}x\\
+&=1-\frac{1}{2}\sum_{k\in\mathbb{Z}}\big|f\big(\tfrac{k}{2}\big)\big|^{2}\,\left(\frac{\sin\pi\big(\tfrac{k}{2}\big)}{\pi\big(\tfrac{k}{2}\big)}\right)^{2}\\
+&=1-\frac{1}{2}|f(0)|^{2}-\frac{1}{2\pi^{2}}\sum_{n\in\mathbb{Z}}\frac{\big|f\big(n-\tfrac{1}{2}\big)\big|^{2}}{\big|n-\tfrac{1}{2}\big|^{2}}.\end{split}$  (6.8)
+The problem then becomes: given a square summable sequence of coefficients $\big\{f\big(n-\frac{1}{2}\big)\big\}_{n\in\mathbb{Z}}$, normalized as in (6.5), we seek to maximize the quantity
+$\frac{1}{2}|f(0)|^{2}+\frac{1}{2\pi^{2}}\sum_{n\in\mathbb{Z}}\frac{\big|f\big(n-\tfrac{1}{2}\big)\big|^{2}}{\big|n-\tfrac{1}{2}\big|^{2}}.$
+By the triangle inequality, from (6.7) we have
+$|f(0)|\leq\sum_{n\in\mathbb{Z}}\frac{\big|f\big(n-\tfrac{1}{2}\big)\big|}{\pi\big|n-\tfrac{1}{2}\big|}.$  (6.9)
+Equality holds in (6.9) if and only if there is a complex number $c$, with $|c|=1$, such that
+$\frac{f\big(n-\tfrac{1}{2}\big)(-1)^{n+1}}{\big(n-\tfrac{1}{2}\big)}=c\ \frac{\big|f\big(n-\tfrac{1}{2}\big)\big|}{\big|n-\tfrac{1}{2}\big|}$  (6.10)
+for all $n\in\mathbb{Z}$, and we may henceforth assume that this is the case. It is then enough to decide what is the best sequence of absolute values $\big\{\big|f\big(n-\frac{1}{2}\big)\big|\big\}_{n\in\mathbb{Z}}$, in order to maximize
+$\frac{1}{2}|f(0)|^{2}+\frac{1}{2\pi^{2}}\sum_{n\in\mathbb{Z}}\frac{\big|f\big(n-\tfrac{1}{2}\big)\big|^{2}}{\big(n-\tfrac{1}{2}\big)^{2}}=\frac{1}{2\pi^{2}}\left(\left(\sum_{n\in\mathbb{Z}}\frac{\big|f\big(n-\tfrac{1}{2}\big)\big|}{\big|n-\tfrac{1}{2}\big|}\right)^{2}+\sum_{n\in\mathbb{Z}}\frac{\big|f\big(n-\tfrac{1}{2}\big)\big|^{2}}{\big|n-\tfrac{1}{2}\big|^{2}}\right).$  (6.11)
+Note that if we symmetrize the sequence by considering
+$\big|\widetilde{f}\big(n-\tfrac{1}{2}\big)\big|:=\left(\frac{\big|f\big(n-\tfrac{1}{2}\big)\big|^{2}+\big|f\big(-n+\tfrac{1}{2}\big)\big|^{2}}{2}\right)^{1/2}\,,$
+we get an outcome at least as good in (6.11), doing strictly better if there is $n\in\mathbb{Z}$ for which $\big|f\big(n-\tfrac{1}{2}\big)\big|\neq\big|f\big(-n+\tfrac{1}{2}\big)\big|$ (observe that the second sum on the right-hand side of (6.11) remains unchanged while the first one, before raising to the power $2$, does not decrease by an application of the inequality $a+b\leq 2((a^{2}+b^{2})/2)^{1/2}$ to the symmetric pairs). Therefore, from now on we can also assume that
+$\big|f\big(n-\tfrac{1}{2}\big)\big|=\big|f\big(-n+\tfrac{1}{2}\big)\big|$  (6.12)
+for all $n\in\mathbb{Z}$. By a similar argument, we can also make the following remark: if two sequences $\big\{\big|f_{1}\big(n-\frac{1}{2}\big)\big|\big\}_{n\in\mathbb{Z}}$ and $\big\{\big|f_{2}\big(n-\frac{1}{2}\big)\big|\big\}_{n\in\mathbb{Z}}$, verifying (6.5) and (6.12), yield the same value in (6.11), we can construct a third sequence $\big\{\big|f_{3}\big(n-\frac{1}{2}\big)\big|\big\}_{n\in\mathbb{Z}}$ by
+$\big|f_{3}\big(n-\tfrac{1}{2}\big)\big|:=\left(\frac{\big|f_{1}\big(n-\tfrac{1}{2}\big)\big|^{2}+\big|f_{2}\big(n-\tfrac{1}{2}\big)\big|^{2}}{2}\right)^{1/2}\,,$
+and get an outcome at least as good in (6.11). This follows since
+$\sum_{n\in\mathbb{Z}}\frac{\big|f_{3}\big(n-\tfrac{1}{2}\big)\big|^{2}}{\big|n-\tfrac{1}{2}\big|^{2}}=\frac{1}{2}\left(\sum_{n\in\mathbb{Z}}\frac{\big|f_{1}\big(n-\tfrac{1}{2}\big)\big|^{2}}{\big|n-\tfrac{1}{2}\big|^{2}}+\sum_{n\in\mathbb{Z}}\frac{\big|f_{2}\big(n-\tfrac{1}{2}\big)\big|^{2}}{\big|n-\tfrac{1}{2}\big|^{2}}\right),$
+and
+$\displaystyle\left(\sum_{n\in\mathbb{Z}}\frac{\big|f_{3}\big(n-\tfrac{1}{2}\big)\big|}{\big|n-\tfrac{1}{2}\big|}\right)^{2}$ $\displaystyle=\sum_{n\in\mathbb{Z}}\frac{\big|f_{3}\big(n-\tfrac{1}{2}\big)\big|^{2}}{\big|n-\tfrac{1}{2}\big|^{2}}+\sum_{m\neq n}\frac{\big|f_{3}\big(n-\tfrac{1}{2}\big)\big|\ \big|f_{3}\big(m-\tfrac{1}{2}\big)\big|}{\big|n-\tfrac{1}{2}\big|\ \big|m-\tfrac{1}{2}\big|}$
+$\displaystyle\geq\sum_{n\in\mathbb{Z}}\frac{\big|f_{3}\big(n-\tfrac{1}{2}\big)\big|^{2}}{\big|n-\tfrac{1}{2}\big|^{2}}+\frac{1}{2}\left(\sum_{m\neq n}\frac{\big|f_{1}\big(n-\tfrac{1}{2}\big)\big|\ \big|f_{1}\big(m-\tfrac{1}{2}\big)\big|}{\big|n-\tfrac{1}{2}\big|\ \big|m-\tfrac{1}{2}\big|}+\sum_{m\neq n}\frac{\big|f_{2}\big(n-\tfrac{1}{2}\big)\big|\ \big|f_{2}\big(m-\tfrac{1}{2}\big)\big|}{\big|n-\tfrac{1}{2}\big|\ \big|m-\tfrac{1}{2}\big|}\right)$
+$\displaystyle=\frac{1}{2}\left(\left(\sum_{n\in\mathbb{Z}}\frac{\big|f_{1}\big(n-\tfrac{1}{2}\big)\big|}{\big|n-\tfrac{1}{2}\big|}\right)^{2}+\left(\sum_{n\in\mathbb{Z}}\frac{\big|f_{2}\big(n-\tfrac{1}{2}\big)\big|}{\big|n-\tfrac{1}{2}\big|}\right)^{2}\right).$
+Note above the use of the inequality $(ab+cd)\leq(a^{2}+c^{2})^{1/2}\,(b^{2}+d^{2})^{1/2}$. Equality of the outcome in (6.11) happens if and only if
+$\big|f_{1}\big(n-\tfrac{1}{2}\big)\big|\ \big|f_{2}\big(m-\tfrac{1}{2}\big)\big|=\big|f_{2}\big(n-\tfrac{1}{2}\big)\big|\ \big|f_{1}\big(m-\tfrac{1}{2}\big)\big|$
+for all $m,n\in\mathbb{Z}$. This means that the two sequences would have to be proportional and the normalization (6.5) would force them to be equal. This discussion leads us to the following conclusion: once we prove that a maximizer exists, it is going to be unique (modulo multiplication by a constant $c$ as in (6.10)).
+Under the symmetry condition (6.12) we may rewrite the quantity on the right-hand side of (6.11) as
+$\frac{4}{\pi^{2}}\left(2\left(\sum_{n=1}^{\infty}\frac{\big|f\big(n-\tfrac{1}{2}\big)\big|}{2n-1}\right)^{2}+\sum_{n=1}^{\infty}\frac{\big|f\big(n-\tfrac{1}{2}\big)\big|^{2}}{(2n-1)^{2}}\right).$  (6.13)
+This needs to be maximized under the constraint
+$\sum_{n=1}^{\infty}\big|f\big(n-\tfrac{1}{2}\big)\big|^{2}=\frac{1}{2}.$
+6.2.2. An equivalent inequality and Lagrange multipliers
+We now consider a reformulation of our problem, which is the case $N=\infty$ below. It is convenient for our purposes to also consider a finite-dimensional formulation in the upcoming discussion.
+Extremal problem 9 (EP9)
+Let $N\in\mathbb{N}$ or $N=\infty$. Let $\{a_{n}\}_{n=1}^{N}$ a sequence of non-negative real numbers, such that
+$\sum_{n=1}^{N}a_{n}^{2}=\frac{1}{2}.$
+Find the supremum $Q_{N}$ of
+$F\big(\{a_{n}\}\big)=2\left(\sum_{n=1}^{N}\frac{a_{n}}{2n-1}\right)^{2}+\sum_{n=1}^{N}\frac{a_{n}^{2}}{(2n-1)^{2}}.$
+One can verify that $\{Q_{N}\}_{N\in\mathbb{N}}$ is an increasing sequence and that
+$\lim_{N\to\infty}Q_{N}=Q_{\infty}.$  (6.14)
+Let us then focus in understanding the problem at a fixed level $N<\infty$. Observe first that we can assume without loss of generality that our sequence is ordered as $a_{1}\geq a_{2}\geq a_{3}\geq\ldots\geq a_{N}$. This is a consequence of the rearrangement inequality for sequences. Also, since $0\leq a_{n}\leq\frac{\sqrt{2}}{2}$ for $1\leq n\leq N$ and our functional $F$ is continuous, the maximum $Q_{N}$ is attained by some sequence. Our domain, in principle, is the cube $\big[0,\frac{\sqrt{2}}{2}\big]^{N}$, and we are restricted by the constraint function:
+$G(a_{1},a_{2},\ldots,a_{N})=\sum_{n=1}^{N}a_{n}^{2}=\frac{1}{2}.$  (6.15)
+We first study the critical points in the interior of our domain. Assume that $(a_{1},a_{2},a_{3},\ldots,a_{N})$ with
+$a_{1}\geq a_{2}\geq a_{3}\geq\ldots\geq a_{N}>0$
+is a critical point of our functional (note that the assumption that $a_{N}>0$ automatically implies that $\frac{\sqrt{2}}{2}>a_{1}$ and all these points are in the open interval $\big(0,\frac{\sqrt{2}}{2}\big)$). By the Lagrange multiplier theorem, we must have
+$\frac{\partial F}{\partial a_{k}}=\lambda\frac{\partial G}{\partial a_{k}}$
+for $k=1,2,\ldots,N$ and some $\lambda\in\mathbb{R}$. This gives us the following system of equations:
+$4\left(\sum_{n=1}^{N}\frac{a_{n}}{2n-1}\right)\frac{1}{(2k-1)}+2\frac{a_{k}}{(2k-1)^{2}}=2\lambda a_{k}\ \ \ \ ;\ \ \ (k=1,2,\ldots,N).$  (6.16)
+From (6.16) with $k=1$, we plainly see that $\lambda>1$. We may rewrite (6.16) as
+$2\left(\sum_{n=1}^{N}\frac{a_{n}}{2n-1}\right)=a_{k}\left((2k-1)\lambda-\frac{1}{(2k-1)}\right)\ \ \ \ ;\ \ \ (k=1,2,\ldots,N).$  (6.17)
+Since the quantity on the left-hand side of (6.17) is fixed, we must have
+$a_{k}=a_{1}\frac{\lambda-1}{\left((2k-1)\lambda-\frac{1}{(2k-1)}\right)}\ \ ;\ \ (k=1,2,\ldots,N).$  (6.18)
+We can now use (6.17) and (6.18) to find the value of $\lambda$, getting
+$\left(\sum_{n=1}^{N}\frac{1}{(2n-1)^{2}\lambda-1}\right)=\frac{1}{2}.$  (6.19)
+This uniquely determines our $\lambda=:\lambda_{N}$ (in case we need to highlight the dependence on the parameter $N$, we shall use $\lambda_{N}$). Once $\lambda=\lambda_{N}$ is found, the value of $a_{1}$ can be computed by the constraint function (6.15) and (6.18), giving
+$a_{1}^{2}\sum_{n=1}^{N}\frac{(\lambda-1)^{2}}{\left((2n-1)\lambda-\frac{1}{(2n-1)}\right)^{2}}=\frac{1}{2}.$  (6.20)
+From (6.18) we have the other $a_{k}$’s. Hence this interior critical point is unique. We can also find the explicit value it yields in the outcome functional $F$. Dividing (6.16) by $2$, multiplying by $a_{k}$, and adding up over $k$ from $1$ to $N$, we get
+$\displaystyle F(a_{1},a_{2},\ldots,a_{N})=\frac{\lambda_{N}}{2}.$  (6.21)
+Alternatively, we can obtain (6.21) directly from (6.18), (6.19), and (6.20).
+6.2.3. Conclusion
+It is clear from (6.19) that
+$\lambda_{1}<\lambda_{2}<\ldots<\lambda_{N}<\lambda_{N+1}<\ldots$
+This is important for us for the following reason. Suppose that we are solving the problem at level $N<\infty$ and we have a global maximizer with $a_{1}\geq a_{2}\geq a_{3}\geq\ldots\geq a_{N}\geq 0$. Suppose that $a_{M+1}=\ldots=a_{N}=0$ and that $a_{M}>0$. Then $(a_{1},a_{2},\ldots,a_{M})$ must be a global maximizer at level $M$ (for if we had a sequence doing better, we would just add some zeros and do better at level $N$ as well). Hence, this sequence $(a_{1},a_{2},\ldots,a_{M})$ at level $M$ is an interior critical point, which we have seen is unique and yields the value
+$F(a_{1},a_{2},\ldots,a_{M})=\frac{\lambda_{M}}{2}.$
+On the other hand, we know that the interior critical point at level $N$ gives the value $\lambda_{N}/2$, which is strictly bigger than $\lambda_{M}/2$, a contradiction. Hence, a global maximizer at level $N$ must have $a_{N}>0$, and it will be the unique interior critical point constructed with the Lagrange multipliers. The conclusion is that
+$Q_{N}=\frac{\lambda_{N}}{2}.$
+Note that $\displaystyle\lim_{N\to\infty}\lambda_{N}=\lambda_{\infty}\,,$ where $\lambda=\lambda_{\infty}>1$ solves the equation (see [17, Eq. 1.421-1])
+$\ \ \ \ \ \ \ \frac{1}{2}=\left(\sum_{n=1}^{\infty}\frac{1}{(2n-1)^{2}\lambda-1}\right)=\left(\frac{\pi}{4\sqrt{\lambda}}\right)\ \tan\left(\frac{\pi}{2\sqrt{\lambda}}\right)\ \ \ ;\ \ \ (\lambda_{\infty}=3.33354\ldots).$  (6.22)
+The final answer of extremal problem (EP9) in the case $N=\infty$ is then given by (6.14), namely
+$Q_{\infty}=\frac{\lambda_{\infty}}{2}.$  (6.23)
+We observe that there exists a maximizing sequence. This is given by (6.18) and (6.20) for this particular choice of $\lambda=\lambda_{\infty}$ (taking $N=\infty$ in these identities). The ideas in the discussion at the end of §6.2.1 show that such maximizing sequence is unique for problem (EP9) when $N=\infty$, as well.
+As for our original problem, from (6.8), (6.11), (6.13), and (6.23), we conclude that
+$\|f\|_{L^{2}(\text{\rm d}\mu)}^{2}\geq 1-\frac{2\lambda_{\infty}}{\pi^{2}}=0.3244\ldots$
+Equality can be attained and the unique maximizer is given by (6.10), (6.12), (6.18), and (6.20) (with $N=\infty$ in the last two), yielding
+$f\big(-n+\tfrac{1}{2}\big)=f\big(n-\tfrac{1}{2}\big)=(-1)^{n+1}\,\frac{\sqrt{2}}{2}\frac{1}{\left((2n-1)\lambda_{\infty}-\frac{1}{(2n-1)}\right)}\left(\sum_{k=1}^{\infty}\frac{1}{\left((2k-1)\lambda_{\infty}-\frac{1}{(2k-1)}\right)^{2}}\right)^{-1/2}.$  (6.24)
+We remark that, for any $\lambda>1$, we have the identity (that follows from (6.22) by differentiation)
+$\displaystyle\sum_{k=1}^{\infty}\frac{1}{\left((2k-1)\lambda-\frac{1}{(2k-1)}\right)^{2}}=\frac{\pi^{2}\sec^{2}\left(\frac{\pi}{2\sqrt{\lambda}}\right)+2\pi\sqrt{\lambda}\tan\left(\frac{\pi}{2\sqrt{\lambda}}\right)}{16\lambda^{2}}.$  (6.25)
+Hence, when $\lambda=\lambda_{\infty}$, we can use (6.22) to simplify (6.25) to $\frac{\pi^{2}}{16\lambda_{\infty}^{2}}+\frac{1}{2\lambda_{\infty}}$.
+With the substitution $\theta=\frac{1}{2\sqrt{\lambda_{\infty}}}$, we may check directly that the function presented in (6.3), when evaluated at $\mathbb{Z}+\frac{1}{2}$, gives something proportional to (6.24). The interpolation formula (6.6) then guarantees that (6.3) is indeed (a multiple of) our maximizer. This concludes the proof.
+6.3. Proof 2: Variational approach
+6.3.1. Existence of extremizers
+The first step in this approach is to show that there exists $f\in\mathcal{B}_{2}(\pi)$ that extremizes (6.2) (i.e. such that $\|f\|_{L^{2}(\text{\rm d}\mu)}/\|f\|_{2}={\bf D}$). As we have argued in (6.2) and the remark thereafter, it is enough to find an extremizer in the class $\mathcal{A}_{0}$ defined in §2.1 for
+$1-{\bf D}^{2}:=\sup_{\begin{subarray}{c}g\in\mathcal{A}_{0}\\
+g\neq 0\end{subarray}}\frac{\int_{-\infty}^{\infty}g(x)\left(\frac{\sin\pi x}{\pi x}\right)^{2}\,\text{\rm d}x}{\int_{-\infty}^{\infty}g(x)\,\text{\rm d}x}.$  (6.26)
+Let $\{g_{n}\}_{n\geq 1}\subset\mathcal{A}_{0}$ be an extremizing sequence for (6.26), normalized so that $\|g_{n}\|_{1}=1$ for all $n$. Hence,
+$\int_{-\infty}^{\infty}g_{n}(x)\left(\frac{\sin\pi x}{\pi x}\right)^{2}\,\text{\rm d}x\to 1-{\bf D}^{2}$
+as $n\to\infty$. Recall that ${\rm\supp}(\widehat{g_{n}})\subset[-1,1]$ and that $\|\widehat{g_{n}}\|_{\infty}=\widehat{g_{n}}(0)=\|g_{n}\|_{1}=1$. Therefore $\|\widehat{g_{n}}\|_{2}^{2}\leq 2\|\widehat{g_{n}}\|_{\infty}^{2}\leq 2$, and we see that $\{g_{n}\}_{n\geq 1}$ is a bounded sequence in $\mathcal{B}_{2}(2\pi)$. By reflexivity, passing to a subsequence if necessary, we may assume that $g_{n}$ converges weakly to a certain $g^{\sharp}\in\mathcal{B}_{2}(2\pi)$. In particular,
+$\displaystyle 1-{\bf D}^{2}=\lim_{n\to\infty}\int_{-\infty}^{\infty}g_{n}(x)\left(\frac{\sin\pi x}{\pi x}\right)^{2}\,\text{\rm d}x=\int_{-\infty}^{\infty}g^{\sharp}(x)\left(\frac{\sin\pi x}{\pi x}\right)^{2}\,\text{\rm d}x,$  (6.27)
+and hence $g^{\sharp}\neq 0$. Since $\mathcal{B}_{2}(2\pi)$ is a reproducing kernel Hilbert space, we also have the pointwise convergence
+$\displaystyle\lim_{n\to\infty}g_{n}(y)=\lim_{n\to\infty}\int_{-\infty}^{\infty}g_{n}(x)\,\frac{\sin 2\pi(y-x)}{\pi(y-x)}\,\text{\rm d}x=\int_{-\infty}^{\infty}g^{\sharp}(x)\,\frac{\sin 2\pi(y-x)}{\pi(y-x)}\,\text{\rm d}x=g^{\sharp}(y)$
+for all $y\in\mathbb{R}$. Hence $g^{\sharp}$ is even and non-negative on $\mathbb{R}$. Moreover, by Fatou’s lemma, it follows that
+$\|g^{\sharp}\|_{1}\leq\liminf_{n\to\infty}\|g_{n}\|_{1}=1,$  (6.28)
+which implies that $g^{\sharp}\in\mathcal{A}_{0}$. From (6.27) and (6.28), we see that this particular $g^{\sharp}$ is an extremizer for (6.26).
+6.3.2. Solving the Euler-Lagrange equation
+For a generic $0\neq h\in\mathcal{B}_{2}(\pi)$ let us write
+$\Phi(h)=\frac{\int_{-\infty}^{\infty}|h(x)|^{2}\left(\frac{\sin\pi x}{\pi x}\right)^{2}\,\text{\rm d}x}{\int_{-\infty}^{\infty}|h(x)|^{2}\,\text{\rm d}x}.$  (6.29)
+For instance, for $h(x)=\frac{\sin\pi x}{\pi x}$, we have $\Phi(h)=\tfrac{2}{3}$. Let $0\neq f\in\mathcal{B}_{2}(\pi)$ be a maximizer for (6.29), normalized so that $\|f\|_{2}=1$. That is,
+$\Phi(f)=1-{\bf D}^{2}.$
+In what follows let us write $K_{1}(x)=\left(\frac{\sin\pi x}{\pi x}\right)^{2}$, recalling our notation (2.23). For any $h\in\mathcal{B}_{2}(\pi)$ with $\|h\|_{2}=1$ and $h\perp f$, we have $\Phi(f+\varepsilon h)\leq\Phi(f)$ for any $\varepsilon\in\mathbb{R}$, with equality if $\varepsilon=0$. Therefore
+$\displaystyle 0=\frac{\partial}{\partial\varepsilon}\Phi(f+\varepsilon h)\Big|_{\varepsilon=0}=2\,{\rm Re}\left(\int_{-\infty}^{\infty}f(x)\overline{h(x)}K_{1}(x)\,\text{\rm d}x\right).$
+Similarly, for $\varepsilon\in\mathbb{R}$,
+$\displaystyle 0=\frac{\partial}{\partial\varepsilon}\Phi(f+i\varepsilon h)\Big|_{\varepsilon=0}=2\,{\rm Im}\left(\int_{-\infty}^{\infty}f(x)\overline{h(x)}K_{1}(x)\,\text{\rm d}x\right).$
+We then conclude that
+$\displaystyle 0=\int_{-\infty}^{\infty}f(x)K_{1}(x)\overline{h(x)}\,\text{\rm d}x=\int_{-\infty}^{\infty}\big(\widehat{f}*\widehat{K_{1}}\big)(\alpha)\,\overline{\widehat{h}(\alpha)}\,\text{\rm d}\alpha.$
+Since this holds for any $h\perp f$ in $\mathcal{B}_{2}(\pi)$, the function $\widehat{f}$ must verify the following Euler–Lagrange equation:
+$\big(\widehat{f}*\widehat{K_{1}}\big)\,\chi_{[-\frac{1}{2},\frac{1}{2}]}=\eta\,\widehat{f},$  (6.30)
+as functions in $L^{2}[-\frac{1}{2},\frac{1}{2}]$, for some $\eta\in\mathbb{C}$. At this point observe that (6.30) yields
+$1-{\bf D}^{2}=\Phi(f)=\int_{-\infty}^{\infty}\big(\widehat{f}*\widehat{K_{1}}\big)(\alpha)\,\overline{\widehat{f}(\alpha)}\,\text{\rm d}\alpha=\eta.$
+Hence $\eta\in\mathbb{R}$ and we have seen that $1>\eta\geq\tfrac{2}{3}$.
+Since the left-hand side of (6.30) is continuous in $[-\frac{1}{2},\frac{1}{2}]$, we may assume that $\widehat{f}$ is continuous in $[-\frac{1}{2},\frac{1}{2}]$ and hence
+$\displaystyle\big(\widehat{f}*\widehat{K_{1}}\big)(\alpha)=\int_{-\infty}^{\infty}\widehat{f}(\xi)\,\widehat{K_{1}}(\alpha-\xi)\,\text{\rm d}\xi=\eta\,\widehat{f}(\alpha)$  (6.31)
+for all $\alpha\in[-\frac{1}{2},\frac{1}{2}]$. Since $\widehat{K_{1}}$ is a Lipschitz function, the integral in (6.31) (as a function of $\alpha$) is differentiable for all $\alpha\in(-\frac{1}{2},\frac{1}{2})$. Recalling that $\big(\widehat{K_{1}}\big)^{\prime}(\alpha)=\chi_{(-1,0)}(\alpha)-\chi_{(0,1)}(\alpha)$, and that ${\rm supp}(\widehat{f})\subset[-\frac{1}{2},\frac{1}{2}]$, we have
+$\displaystyle\ \ \ \ \ \ \ \ \ \ -\int_{-\frac{1}{2}}^{\alpha}\widehat{f}(\xi)\,\text{\rm d}\xi+\int_{\alpha}^{\frac{1}{2}}\widehat{f}(\xi)\,\text{\rm d}\xi=\eta\,\big(\widehat{f}\big)^{\prime}(\alpha)\ \ \ \ \ \ \ \ \ \big(\alpha\in\big(-\tfrac{1}{2},\tfrac{1}{2}\big)\big).$  (6.32)
+The left-hand side of (6.32) is again differentiable in $\alpha$, and an application of the fundamental theorem of calculus now yields
+$\displaystyle-2\widehat{f}(\alpha)=\eta\,\big(\widehat{f}\big)^{\prime\prime}(\alpha)\ \ \ \ \ \ \ \ \ \big(\alpha\in\big(-\tfrac{1}{2},\tfrac{1}{2}\big)\big).$
+The general solution of this linear differential equation is
+$\displaystyle\widehat{f}(\alpha)=\left(A\,e^{i\alpha\sqrt{2/\eta}}+B\,e^{-i\alpha\sqrt{2/\eta}}\right)\chi_{\big(-\frac{1}{2},\frac{1}{2}\big)}(\alpha)\,,$
+where $A,B\in\mathbb{C}$. Plugging this back into (6.32) we find the relation
+$\cos\left(\frac{1}{\sqrt{2\eta}}\right)(A-B)=0.$
+Since $\eta\geq\tfrac{2}{3}>\tfrac{2}{\pi^{2}}$, we have $\cos(1/\sqrt{2\eta})>0$ and therefore $A=B\neq 0$. Evaluating (6.31) at $\alpha=0$ we arrive at the condition
+$\displaystyle\left(\frac{1}{\sqrt{2\eta}}\right)\tan\left(\frac{1}{\sqrt{2\eta}}\right)=1\,,$  (6.33)
+that determines our $\eta$ uniquely ($\eta=0.67551\ldots$). Finally, the normalization $\|\widehat{f}\|_{L^{2}[-\frac{1}{2},\frac{1}{2}]}=1$ together with (6.33) yields the value $|A|=\big((2\eta+1)/(8\eta+2)\big)^{1/2}$.
+In sum, our extremal function is unique (up to multiplication by a complex number) and its Fourier transform, with the substitution $\theta=(2\pi^{2}\eta)^{-1/2}$, is given by
+$\displaystyle\widehat{f}(\alpha)=2A\cos\left(2\pi\theta\,\alpha\right)\,\chi_{\big(-\frac{1}{2},\frac{1}{2}\big)}(\alpha),$
+which, by Fourier inversion, leads us to (6.3).
+Acknowledgments
+Part of this paper was written while A.C. was a Visiting Researcher in Department of Mathematics at the University of Mississippi. He is grateful for their kind hospitality. We thank Oscar Quesada-Herrera for the design and implementation of the search algorithms in §2.4 and for the numerical computation of the constant in (3.2). We are also thankful to Jonathan Bober for an independent numerical computation of the constant in (3.2), and to Dan Goldston and Mateus Sousa for some helpful comments on an early draft of the paper. E.C. acknowledges support from FAPERJ - Brazil. V.C. acknowledges support from an AMS-Simons Travel Grant and a Simons Foundation Collaboration Grant for Mathematicians. A.C. was supported by FAPERJ - Brazil and by Grant $275113$ of the Research Council of Norway. M.B.M. was supported in part by a Simons Foundation Collaboration Grant for Mathematicians.
+References
+[1]  N. I. Achieser,  Theory of Approximation,  New York, 1956.
+[2]  S. Baluyot,  On the pair correlation conjecture and the alternative hypothesis,  J. Number Theory 169 (2016), 183–226.
+[3]  E. Carneiro, V. Chandee, F. Littmann, and M. B. Milinovich,  Hilbert spaces and the pair correlation of zeros of the Riemann zeta-function,  J. Reine Angew. Math. 725 (2017), 143–182.
+[4]  E. Carneiro, V. Chandee, and M. B. Milinovich,  Bounding $S(t)$ and $S_{1}(t)$ on the Riemann hypothesis,  Math. Ann. 356 (2013), no. 3, 939–968.
+[5]  E. Carneiro, A. Chirre and M. B. Milinovich,  Bandlimited approximations and estimates for the Riemann zeta-function,  Publ. Mat. 63 (2019), no. 2, 601–661.
+[6]  E. Carneiro, F. Littmann and J. D. Vaaler,  Gaussian subordination for the Beurling-Selberg extremal problem,  Trans. Amer. Math. Soc. 365 (2013), no. 7, 3493–3534.
+[7]  V. Chandee and K. Soundararajan,  Bounding $|\zeta(\tfrac{1}{2}+it)|$ on the Riemann hypothesis,  Bull. Lond. Math. Soc. 43 (2011), no. 2, 243–250.
+[8]  A. Chirre, F. Gonçalves and D. de Laat,  Pair correlation estimates for the zeros of the zeta function via semidefinite programming,  Adv. Math. 361 (2020), 106926, 22 pp.
+[9]  J. B. Conrey,  More than two fifths of the zeros of the Riemann zeta function are on the critical line,  J. Reine Angew. Math. 399 (1989), 1–26.
+[10]  P. X. Gallagher,  Pair correlation of zeros of the zeta function,  J. Reine Angew. Math. 362 (1985), 72–86.
+[11]  P. X. Gallagher and J. H. Mueller,  Primes and zeros in short intervals,  J. Reine Angew. Math. 303/304 (1978), 205–220.
+[12]  D. A. Goldston,  On the function $S(T)$ in the theory of the Riemann zeta-function,  J. Number Theory 27 (1987), no. 2, 149–177.
+[13]  D. A. Goldston,  On the pair correlation conjecture for zeros of the Riemann zeta-function,  J. Reine Angew. Math. 385 (1988), 24–40.
+[14]  D. A. Goldston and S. M. Gonek,  A note on the number of primes in short intervals,  Proc. Amer. Math. Soc. 108 (1990), no. 3, 613–620.
+[15]  D. A. Goldston, S. M. Gonek, and H. L. Montgomery,  Mean values of the logarithmic derivative of the Riemann zeta function with applications to primes in short intervals,  J. Reine Angew. Math. 537 (2001), 105–126.
+[16]  D. A. Goldston and H. L. Montgomery,  Pair correlation of zeros and primes in short intervals,  Analytic number theory and Diophantine problems (Stillwater, OK, 1984), 183–203, Progr. Math., 70, Birkhäuser Boston, Boston, MA, 1987.
+[17]  I. S. Gradshteyn and I. M. Ryzhik,  Table of integrals, series, and products,  Translated from Russian. Translation edited and with a preface by Alan Jeffrey and Daniel Zwillinger. Seventh edition. Elsevier/Academic Press, Amsterdam (2007).
+[18]  H. Iwaniec, W. Luo and P. Sarnak,  Low lying zeros of families of $L$-functions,  Inst. Hautes Études Sci. Publ. Math. No. 91 (2000), 55–131.
+[19]  N. Levinson,  More than one third of zeros of Riemann’s zeta-function are on $\sigma=1/2$,  Adv. Math. 13 (1974), 383–436.
+[20]  H. L. Montgomery,  The pair correlation of zeros of the zeta function,  Analytic number theory (Proc. Sympos. Pure Math., Vol. XXIV, St. Louis Univ., St. Louis, Mo., 1972), pp. 181–193. Amer. Math. Soc., Providence, R.I., 1973.
+[21]  H. L. Montgomery,  Distribution of the zeros of the Riemann zeta function,  Proceedings of the International Congress of Mathematicians (Vancouver, B. C., 1974), Vol. 1, pp. 379–381. Canad. Math. Congress, Montreal, Que., 1975.
+[22]  M. Radziwiłł,  Limitations to mollifying $\zeta(s)$,  preprint, arXiv:1207.6583.
+[23]  A. Selberg,  On the normal density of primes in small intervals, and the difference between consecutive primes,  Arch. Math. Naturvid. 47 (1943), 87–105.
+[24]  J. D. Vaaler,  Some extremal functions in Fourier analysis,  Bull. Amer. Math. Soc. 12 (1985), 183–215.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

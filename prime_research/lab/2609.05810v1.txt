@@ -1,0 +1,1542 @@
+Primes with Restricted-Digit Differences              Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract
+1 Introduction
+2 Preliminaries
+2.1 Exact Fourier representation for the two-term counting problem
+2.2 Exact Fourier representation for the three-term counting problem
+2.3 Major and minor arcs
+2.4 Prime exponential sums on the minor arcs
+2.5 Prime exponential sums on the major arcs
+2.6 Decay away from $b$-smooth denominators
+3 Prime pairs with restricted-digit difference
+3.1 Minor arcs
+3.2 Major arcs and evaluation of the main term
+3.3 Averaging the local factor
+4 Three-term progressions in primes with restricted-digit common difference
+4.1 Minor arcs for the three-term problem
+4.1.1 A three-point minor-arc lemma
+4.1.2 The identity involving three inner frequencies
+4.1.3 The identity involving two inner frequencies and the outer frequency
+4.1.4 Minor arc contributions for the three-term problem
+4.2 Major arcs for the three-term problem
+4.2.1 Reduction on the good major arcs
+4.2.2 Reduction to smooth alpha
+4.2.3 Averaging the three-term local factor
+5 Alternative-range variants
+6 From von Mangoldt weights to genuine prime configurations
+7 A transfer-operator bound for the Fourier exponent
+7.1 Consecutive digit intervals
+7.2 One missing digit
+7.3 Several missing digits
+Acknowledgments
+A  Bad-denominator decay for the restricted-digit Fourier transform
+B Evaluation of the projected three-prime local factor
+References      License: arXiv.org perpetual non-exclusive license   arXiv:2609.05810v1 [math.NT] 05 Sep 2026
+Primes with Restricted-Digit Differences   Rui Han    Yaghoub Rahimi    Fan Yang  Abstract
+Fix a base $b\geq 2$ and a digit set $\mathcal{D}\subset\{0,1,\dots,b-1\}$, and let $\mathcal{C}_{k}$ be the set of integers in $[0,b^{k})$ whose $k$ base-$b$ digits all lie in $\mathcal{D}$. We study prime pairs and three-term arithmetic progressions in primes whose difference, or common difference, belongs to $\mathcal{C}_{k}$. Under a natural digit non-resonance condition, we establish a localized Fourier criterion guaranteeing asymptotic formulae with explicit leading constants for both problems. Using a transfer-operator argument, we verify this criterion in explicit parameter ranges for several natural families of digit sets.  Contents
+1 Introduction
+2 Preliminaries
+2.1 Exact Fourier representation for the two-term counting problem
+2.2 Exact Fourier representation for the three-term counting problem
+2.3 Major and minor arcs
+2.4 Prime exponential sums on the minor arcs
+2.5 Prime exponential sums on the major arcs
+2.6 Decay away from $b$-smooth denominators
+3 Prime pairs with restricted-digit difference
+3.1 Minor arcs
+3.2 Major arcs and evaluation of the main term
+3.3 Averaging the local factor
+4 Three-term progressions in primes with restricted-digit common difference
+4.1 Minor arcs for the three-term problem
+4.1.1 A three-point minor-arc lemma
+4.1.2 The identity involving three inner frequencies
+4.1.3 The identity involving two inner frequencies and the outer frequency
+4.1.4 Minor arc contributions for the three-term problem
+4.2 Major arcs for the three-term problem
+4.2.1 Reduction on the good major arcs
+4.2.2 Reduction to smooth alpha
+4.2.3 Averaging the three-term local factor
+5 Alternative-range variants
+6 From von Mangoldt weights to genuine prime configurations
+7 A transfer-operator bound for the Fourier exponent
+7.1 Consecutive digit intervals
+7.2 One missing digit
+7.3 Several missing digits
+Acknowledgments
+A  Bad-denominator decay for the restricted-digit Fourier transform
+B Evaluation of the projected three-prime local factor
+References
+1 Introduction
+Additive patterns in the primes form a central theme of analytic number theory. Hardy–Littlewood heuristics, developed through the circle method, predict asymptotic formulae for many additive configurations in the primes, with main terms governed by products of local density factors [22, 43]. In the special case of arithmetic progressions, van der Corput proved that the primes contain infinitely many three-term progressions [42]. Later work revealed a much richer structure: Green proved a Roth theorem inside the primes [16], Green and Tao proved that the primes contain arbitrarily long arithmetic progressions [18], and developed a general asymptotic theory for systems of affine-linear forms in the primes [19].
+In this paper we study a difference-set variant of these problems. Rather than restricting the prime variables themselves, we impose a sparse arithmetic constraint on the difference. More precisely, we ask for prime pairs and prime three-term arithmetic progressions whose difference, or common difference, belongs to a restricted-digit set.
+Our Fourier-analytic approach closely follows Maynard’s work on primes and polynomial values with restricted digits [33, 34]. Our setting is closely related but distinct: the prime variables are unrestricted, while the restricted-digit condition is imposed on their difference.
+The study of sparse sets of allowable differences goes back to Sárközy’s work on intersective sequences and difference sets [40]. For the shifted-prime set $\{p-1:p\in\mathbb{P}\}$, quantitative density bounds were subsequently obtained and refined by Lucier, Ruzsa–Sanders, Wang, and Green [30, 38, 45, 17]. These works ask when a dense set must realize a prescribed difference and, quantitatively, how large a set avoiding such differences can be. By contrast, our goal is a quantitative Hardy–Littlewood asymptotic for prime configurations after averaging over all restricted-digit differences of a given length.
+Fix a base $b\geq 2$, let
+$\mathcal{D}\subset\{0,1,\dots,b-1\},\qquad r:=|\mathcal{D}|,$
+with $r\geq 2$, and put $X:=b^{k}$. We write $e(t):=\exp(2\pi it)$.   Definition 1.1 (Digit non-resonance).
+We say that $\mathcal{D}$ is non-resonant with the base $b$ if every prime divisor of
+$g_{\mathcal{D}}:=\gcd\{a-a^{\prime}:a,a^{\prime}\in\mathcal{D}\}$
+divides $b$.
+Throughout the paper we assume this digit non-resonance condition; see Remark 2.6 for the obstruction it excludes.
+Define
+$\mathcal{C}_{k}:=\left\{\sum_{j=0}^{k-1}d_{j}b^{j}:d_{j}\in\mathcal{D}\right\}\subset[0,X),$
+and
+$\mathcal{C}:=\bigcup_{k\geq 1}\mathcal{C}_{k}\subset\mathbb{Z}_{\geq 0}.$
+Clearly $|\mathcal{C}_{k}|=r^{k}$.   Remark 1.2.
+The set $\mathcal{C}_{k}$ should not always be interpreted as the truncation of the infinite restricted-digit set at height $b^{k}$. When $0\in\mathcal{D}$, the sets $\mathcal{C}_{k}$ are nested and
+$\mathcal{C}_{k}=\mathcal{C}\cap[0,b^{k}).$
+However, when $0\notin\mathcal{D}$, the sets $\mathcal{C}_{k}$ are fixed-length layers rather than nested truncations. In that case the layers are disjoint and
+$\mathcal{C}\cap[0,b^{k})=\bigsqcup_{1\leq j\leq k}\mathcal{C}_{j}.$
+Thus, in this case, $\mathcal{C}_{k}$ does not include the smaller restricted-digit numbers of shorter length. In fact, if $a_{*}:=\min\mathcal{D}$, then the smallest element of $\mathcal{C}_{k}$ is
+$a_{*}\frac{b^{k}-1}{b-1}.$
+We keep the fixed-length convention because it gives the exact product formula for the Fourier transform,
+$\widehat{C}_{k}(\theta)=\prod_{j=0}^{k-1}\sum_{d\in\mathcal{D}}e(db^{j}\theta),$
+and hence is the natural object for the circle-method and transfer-operator estimates used below.
+The arithmetic of integers with restricted digits has a substantial earlier literature. Their distribution in residue classes was initiated by Erdős, Mauduit, and Sárközy and refined by Konyagin [13, 28]. Related work treats prime factors, almost-primes, character sums, and more general arithmetic properties of digitally restricted sets [14, 9, 10, 2, 3]. Drmota and Mauduit developed Weyl-sum estimates for affine digit restrictions [12], while the recent work of Saavedra-Araya gives a general residue-class criterion via Markov chains [39]. These results emphasize that the base and the congruence structure of the allowed digits can create genuine local obstructions, a point reflected in the non-resonance hypothesis used below.
+There is also a growing additive-combinatorial theory of integer Cantor sets. Walker and Walker studied arithmetic progressions lying inside restricted-digit sets [44], and Yu investigated additive intersections between sets defined by different digital expansions [21]. Glasscock, Moreira, and Richter placed such examples in a broader class of fractal sets in the integers [15]. More recently, Burgin, Fragkos, Lacey, Mena, and Reguera studied the intersective, uniform-distribution, ergodic, and pair-correlation properties of integer Cantor sets [6]; in a companion work they proved a Szemerédi theorem along Cantor sets, giving arithmetic progressions in positive-density sets whose common differences belong to an integer Cantor set [7]. The latter is especially close to our setting, since it also requires the common difference to lie in an integer Cantor set. However, it is a qualitative density theorem, whereas the present paper seeks asymptotic counts in the sparse ambient set of primes. Green’s work on Waring’s problem with restricted digits gives another recent circle-method application in which the summation variables themselves have restricted expansions [20].
+Digital restrictions have also been imposed directly on prime variables. The literature on primes with prescribed or restricted digits includes work of Wolke, Harman, Harman–Kátai, Bourgain, and Swaenepoel [46, 23, 24, 4, 41]; related joint digital statistics along the primes were studied by Mauduit–Rivat and Martin–Mauduit–Rivat [32, 31]. Maynard proved the existence and asymptotic distribution of primes and polynomial values with one or more forbidden digits [33, 34]. Building on Maynard’s Fourier-analytic method, Burgin proved a Sárközy-type theorem in which the prescribed difference is of the form $p-1$, with $p$ a prime having restricted digits [5]. Nath established Bombieri–Vinogradov-type distribution results for primes with a missing digit [36], Leng and Sawhney proved a Vinogradov theorem with all three prime summands restricted by their digits [29], and Pratt combined a missing-digit condition with primes represented by a quadratic form [37]. In a different direction, Cumberbatch proved that almost all even target integers in a restricted-digit set are sums of two unrestricted primes [8]; Kim obtained a conditional short-interval version for targets with a missing digit [27].
+In this paper, we study the weighted counting functions
+$T_{k}^{(2)}:=\sum_{0\leq n<X}\mathbf{1}_{\mathcal{C}_{k}}(n)\sum_{0\leq m<X-n}\Lambda(m)\Lambda(m+n)$
+for prime pairs with restricted-digit difference, and
+$T_{k}^{(3)}:=\sum_{0\leq n\leq X/2}\mathbf{1}_{\mathcal{C}_{k}}(n)\sum_{0\leq m<X-2n}\Lambda(m)\Lambda(m+n)\Lambda(m+2n)$
+for three-term arithmetic progressions in primes with restricted-digit common difference.
+A central quantitative input is a localized packetwise $L^{1}$-bound for the restricted-digit Fourier transform. This type of hybrid estimate was introduced by Maynard in his work on primes with restricted digits [33, 34], and it is a main analytic innovation in studying restricted-digit integers. We use this packetwise $L^{1}$ framework in a form adapted to the present configuration. Related applications appear in the work of Nath and Burgin [36, 5]; see also [12] for closely related Weyl-sum estimates for digital restrictions.
+Throughout the rest of the paper, $d\sim D$ means $D\leq d<2D$. For $B\geq 1$, the notation $|\eta|\sim B$ means $B\leq|\eta|<2B$, while $|\eta|\sim 0$ means $|\eta|<1$. When the endpoint and nonzero shifts are treated on a common scale, we write $\max(1,|\eta|)\sim B$ to mean $B\leq\max(1,|\eta|)<2B$.   Definition 1.3 ($\alpha_{b,\mathcal{D}}$-admissibility).
+For $\alpha_{b,\mathcal{D}}>0$, we say that $\widehat{C}_{k}$ is $\alpha_{b,\mathcal{D}}$-admissible if there exists a constant $K_{b,\mathcal{D}}>0$, independent of $k,D,B,N$, such that, for every integer $N$ with $3X\leq N\leq 4X$, and for all $D,B\geq 1$ satisfying
+$D^{2}B\leq 8X,$
+one has
+$\sum_{d\sim D}\sum_{\begin{subarray}{c}1\leq\ell\leq d\\
+(\ell,d)=1\end{subarray}}\sum_{\begin{subarray}{c}|\eta|<B\\
+N\ell/d+\eta\in\mathbb{Z}\end{subarray}}\left|\widehat{C}_{k}\!\left(\frac{\ell}{d}+\frac{\eta}{N}\right)\right|\leq K_{b,\mathcal{D}}\,|\mathcal{C}_{k}|\,(D^{2}B)^{\alpha_{b,\mathcal{D}}}.$  (1.1)
+Here $\eta$ ranges over the shifted lattice $\mathbb{Z}-N\ell/d$, and need not be an integer. The fixed constant $8$ only provides room for dyadic endpoints; replacing it by another fixed constant changes only $K_{b,\mathcal{D}}$.
+The exponent $\alpha_{b,\mathcal{D}}$ measures the strength of the available hybrid control on the digit side. In the one-missing-digit setting, Maynard’s work provides the underlying $b$-adic $\ell^{1}$ mechanism and the explicit benchmark
+$\frac{\log\!\left(C_{b}\,\dfrac{b}{b-1}\log b\right)}{\log b},\qquad C_{b}\leq 1+\frac{3}{\log b},$
+on the natural $b$-adic grid [33, 34]. The uniform shifted-grid admissibility used here is established in section 7.
+For $d\geq 1$ and $a\in\mathbb{Z}$, let
+$c_{d}(a):=\sum_{\begin{subarray}{c}1\leq\ell\leq d\\
+(\ell,d)=1\end{subarray}}e\!\left(\frac{\ell a}{d}\right)$  (1.2)
+denote the Ramanujan sum.
+Our first theorem gives an asymptotic formula for prime pairs with restricted-digit difference.   Theorem 1.4 (Prime pairs with restricted-digit difference).
+Let $X=b^{k}$. Assume that $\mathcal{D}$ is non-resonant with $b$ in the sense of Definition 1.1, and that $\widehat{C}_{k}$ is $\alpha_{b,\mathcal{D}}$-admissible with
+$0<\alpha_{b,\mathcal{D}}<\frac{2}{5}.$
+Then, for every fixed $A>0$,
+$T_{k}^{(2)}={\left(1-\frac{\sum_{a\in\mathcal{D}}a}{(b-1)|\mathcal{D}|}\right)\overline{\mathfrak{S}}^{(2)}_{b,\mathcal{D}}\,X|\mathcal{C}_{k}|}+O_{b,\mathcal{D},A}\!\left(|\mathcal{C}_{k}|X(\log X)^{-A}\right),$
+where
+$\overline{\mathfrak{S}}^{(2)}_{b,\mathcal{D}}:=\frac{1}{|\mathcal{D}|}\sum_{a\in\mathcal{D}}\sum_{d\mid b}\frac{\mu(d)^{2}}{\phi(d)^{2}}c_{d}(a).$
+Moreover, the leading coefficient is positive if and only if either $b$ is odd or $\mathcal{D}$ contains an even digit.
+The two-term problem is comparatively favorable. On the Fourier side, the restricted-digit condition appears through a single factor $\widehat{C}_{k}$, and the minor-arc analysis reduces to estimating packets in which the prime side is controlled by classical exponential-sum bounds. The threshold $\alpha_{b,\mathcal{D}}<2/5$ is exactly the point at which these packet estimates are strong enough to yield a power-saving total minor-arc contribution.
+Our main theorem concerns three-term arithmetic progressions in primes. Here the same restricted-digit Fourier transform appears, but the prime side is encoded by a genuinely new three-frequency kernel, and the analysis becomes substantially more delicate.   Theorem 1.5 (Three-term progressions in primes with restricted-digit common difference).
+Let $X=b^{k}$. Assume that $\mathcal{D}$ is non-resonant with $b$ in the sense of Definition 1.1, and that $\widehat{C}_{k}$ is $\alpha_{b,\mathcal{D}}$-admissible with
+$0<\alpha_{b,\mathcal{D}}<\frac{1}{6}.$
+Then, for every fixed $A>0$,
+$T_{k}^{(3)}=\kappa_{b,\mathcal{D}}\,\overline{\mathfrak{S}}^{(3)}_{b,\mathcal{D}}\,X|\mathcal{C}_{k}|+O_{b,\mathcal{D},A}\!\left(|\mathcal{C}_{k}|X(\log X)^{-A}\right),$
+where
+$\overline{\mathfrak{S}}^{(3)}_{b,\mathcal{D}}:=\frac{1}{|\mathcal{D}|}\sum_{a\in\mathcal{D}}\mathfrak{S}_{b}^{(3)}(a)$
+is the averaged projected three-prime local factor, and $\kappa_{b,\mathcal{D}}$ is the archimedean factor arising from the restriction $m,m+n,m+2n<X$. These constants are evaluated explicitly in section 4.2.3. Moreover,
+$\kappa_{b,\mathcal{D}}\,\overline{\mathfrak{S}}^{(3)}_{b,\mathcal{D}}>0$
+if and only if
+$\min\mathcal{D}<\frac{b-1}{2}\qquad\text{and}\qquad\mathcal{D}\cap\gcd(b,6)\mathbb{Z}\neq\emptyset.$
+The leading coefficients in Theorems 1.4 and 1.5 split naturally into an archimedean factor and an arithmetic factor. In the two-term theorem,
+$1-\frac{\sum_{a\in\mathcal{D}}a}{(b-1)|\mathcal{D}|}$
+is the normalized archimedean factor, while $\overline{\mathfrak{S}}^{(2)}_{b,\mathcal{D}}$ is the averaged arithmetic factor. In the three-term theorem, $\kappa_{b,\mathcal{D}}$ is the archimedean factor, while $\overline{\mathfrak{S}}^{(3)}_{b,\mathcal{D}}$ is the averaged arithmetic factor. The arithmetic factors record the local congruence densities of the prime configurations. The archimedean factors arise from requiring all prime variables to lie in $[0,X)$: for a fixed difference $n$, there are $X-n$ admissible starting points in the two-term problem and $X-2n$ in the three-term problem. Thus only $n<X/2$ contributes in the three-term count, which is also the source of the condition
+$\min\mathcal{D}<\frac{b-1}{2}$
+in its non-vanishing criterion.
+The main technical difficulty in the paper lies in the proof of Theorem 1.5. It is already visible in the exact Fourier identity
+$T_{k}^{(3)}=\frac{1}{N}\sum_{\alpha\in\mathcal{G}_{N}}\widehat{H}_{\Lambda}(\alpha)\widehat{C}_{k}(\alpha),$
+where
+$\mathcal{G}_{N}:=N^{-1}\mathbb{Z}/\mathbb{Z}=\left\{\frac{a}{N}:0\leq a<N\right\},$
+and
+$\widehat{H}_{\Lambda}(\alpha):=\frac{1}{N}\sum_{\beta\in\mathcal{G}_{N}}\widehat{\Lambda}_{X}(\beta)\widehat{\Lambda}_{X}(\alpha-2\beta)\widehat{\Lambda}_{X}(\beta-\alpha).$
+Thus the prime-side kernel involves the three interacting frequencies
+$\beta,\qquad\alpha-2\beta,\qquad\beta-\alpha.$
+The key minor-arc input is a three-point lemma, Lemma 4.1 showing that, when the outer frequency $\alpha$ is minor, at least one of these three prime frequencies is minor in a quantitatively useful sense. After Cauchy–Schwarz and Parseval control the other two factors, the resulting bound is paired with the packetwise digit estimate. This yields a summable dyadic contribution only under
+$\alpha_{b,\mathcal{D}}<\frac{1}{6},$
+which is stricter than the two-term threshold $\alpha_{b,\mathcal{D}}<2/5$. On the major arcs, the three-term argument also requires an inner $\beta$-decomposition and an approximate decoupling of the resulting arithmetic and archimedean variables. These are the two places where the proof genuinely goes beyond the prime-pair argument.
+The two-term proof supplies the basic circle-method template, and the three-term proof retains this outer architecture while adding the three-frequency analysis just described. The two proof roadmaps are shown in figures 1 and 2.
+We also consider alternative-range variants. Here only the starting point $m$ and the restricted-digit difference $n$ are required to lie in $[0,X)$, while the remaining prime variables are allowed to lie in the larger intervals forced by these choices:
+$T_{k,\mathrm{alt}}^{(2)}:=\sum_{0\leq n,m<X}\mathbf{1}_{\mathcal{C}_{k}}(n)\Lambda(m)\Lambda(m+n),$
+and
+$T_{k,\mathrm{alt}}^{(3)}:=\sum_{0\leq n,m<X}\mathbf{1}_{\mathcal{C}_{k}}(n)\Lambda(m)\Lambda(m+n)\Lambda(m+2n).$
+For every $n\in\mathcal{C}_{k}$, both alternative-range counts have exactly $X$ admissible starting points $m$. Hence the normalized archimedean factor is $1$, while the arithmetic factors are unchanged. The resulting main terms therefore involve only the averaged projected local factors. The proofs of the variants are essentially the same as those of the main theorems, so we only sketch the necessary modifications in section 5.   Theorem 1.6 (Prime pairs with restricted-digit difference, alternative range).
+Let $X=b^{k}$. Assume that $\mathcal{D}$ is non-resonant with $b$ in the sense of Definition 1.1, and that $\widehat{C}_{k}$ is $\alpha_{b,\mathcal{D}}$-admissible with
+$0<\alpha_{b,\mathcal{D}}<\frac{2}{5}.$
+Then, for every fixed $A>0$,
+$T_{k,\mathrm{alt}}^{(2)}=\overline{\mathfrak{S}}^{(2)}_{b,\mathcal{D}}\,X|\mathcal{C}_{k}|+O_{b,\mathcal{D},A}\!\left(|\mathcal{C}_{k}|X(\log X)^{-A}\right),$
+where
+$\overline{\mathfrak{S}}^{(2)}_{b,\mathcal{D}}:=\frac{1}{|\mathcal{D}|}\sum_{a\in\mathcal{D}}\sum_{d\mid b}\frac{\mu(d)^{2}}{\phi(d)^{2}}c_{d}(a),$
+with $c_{d}(a)$ denoting the Ramanujan sum. Moreover,
+$\overline{\mathfrak{S}}^{(2)}_{b,\mathcal{D}}>0$
+if and only if either $b$ is odd or $\mathcal{D}$ contains an even digit.    Theorem 1.7 (Three-term progressions, alternative range).
+Let $X=b^{k}$. Assume that $\mathcal{D}$ is non-resonant with $b$ in the sense of Definition 1.1, and that $\widehat{C}_{k}$ is $\alpha_{b,\mathcal{D}}$-admissible with
+$0<\alpha_{b,\mathcal{D}}<\frac{1}{6}.$
+Then, for every fixed $A>0$,
+$T_{k,\mathrm{alt}}^{(3)}=\overline{\mathfrak{S}}^{(3)}_{b,\mathcal{D}}\,X|\mathcal{C}_{k}|+O_{b,\mathcal{D},A}\!\left(|\mathcal{C}_{k}|X(\log X)^{-A}\right),$
+where
+$\overline{\mathfrak{S}}^{(3)}_{b,\mathcal{D}}:=\frac{1}{|\mathcal{D}|}\sum_{a\in\mathcal{D}}\mathfrak{S}_{b}^{(3)}(a).$
+Moreover,
+$\overline{\mathfrak{S}}^{(3)}_{b,\mathcal{D}}>0$
+if and only if
+$\mathcal{D}\cap\gcd(b,6)\mathbb{Z}\neq\emptyset.$
+For each of these four counts, whenever the corresponding leading constant is positive, configurations in which at least one von Mangoldt argument is a proper prime power contribute negligibly. If $0\in\mathcal{C}_{k}$, the diagonal $n=0$ is negligible as well; if $0\notin\mathcal{C}_{k}$, it is absent from the count. Removing these contributions yields nontrivial configurations of genuine primes; see section 6.
+The paper is organized as follows. In section 3 we prove the prime-pair asymptotic formula. In section 4 we prove a three-point minor-arc lemma and establish the three-term asymptotic formula. In section 5 we prove the alternative-range variants. In section 6 we remove configurations involving proper prime powers and, when present, the diagonal, thereby passing from the von Mangoldt-weighted asymptotic formulae above to nontrivial configurations of genuine primes. In section 7 we derive explicit sufficient bounds for the admissibility exponent. The appendices prove the bad-denominator decay estimate and evaluate the projected three-prime local factor.
+2 Preliminaries
+For a function $h:\mathbb{Z}/N\mathbb{Z}\to\mathbb{C}$, define its Fourier transform by
+$\widehat{h}\!\left(\frac{a}{N}\right):=\sum_{x\in\mathbb{Z}/N\mathbb{Z}}h(x)e\!\left(\frac{ax}{N}\right),\qquad a\in\mathbb{Z}/N\mathbb{Z}.$
+With this convention, Fourier inversion takes the form
+$h(x)=\frac{1}{N}\sum_{a=0}^{N-1}\widehat{h}\!\left(\frac{a}{N}\right)e\!\left(-\frac{ax}{N}\right).$
+2.1 Exact Fourier representation for the two-term counting problem
+If
+$\Lambda_{X}(t):=\begin{cases}\Lambda(t),&0\leq t<X,\\
+0,&\text{otherwise},\end{cases}$
+then
+$T_{k}^{(2)}=\sum_{0\leq n<X}\mathbf{1}_{\mathcal{C}_{k}}(n)\sum_{m\in\mathbb{Z}}\Lambda_{X}(m)\Lambda_{X}(m+n).$
+This form makes the support restriction $m+n<X$ automatic.
+For the two-term problem we take $N=3X$, and we view $\Lambda_{X}$ and $\mathbf{1}_{\mathcal{C}_{k}}$ as functions on $\mathbb{Z}/N\mathbb{Z}$, both supported in $[0,X)$. Thus
+$\widehat{\Lambda}_{X}(\theta):=\sum_{0\leq m<X}\Lambda(m)e(m\theta),\qquad\widehat{C}_{k}(\theta):=\sum_{0\leq n<X}\mathbf{1}_{\mathcal{C}_{k}}(n)e(n\theta).$     Proposition 2.1 (Exact discrete Fourier representation for prime pairs).
+One has
+$\displaystyle T_{k}^{(2)}=\frac{1}{N}\sum_{a=0}^{N-1}\left|\widehat{\Lambda}_{X}\!\left(\frac{a}{N}\right)\right|^{2}\widehat{C}_{k}\!\left(-\frac{a}{N}\right).$  (2.1)     Proof.
+Since $N>2X$, one has the exact cyclic identity
+$T_{k}^{(2)}=\sum_{m,n\;(\mathrm{mod}\,N)}\Lambda_{X}(m)\Lambda_{X}(m+n)\mathbf{1}_{\mathcal{C}_{k}}(n).$
+Indeed, the factors $\Lambda_{X}(m)$ and $\mathbf{1}_{\mathcal{C}_{k}}(n)$ force $0\leq m,n<X$. Hence $0\leq m+n<2X<N$, so the residue class $m+n\pmod{N}$ is represented by the ordinary integer $m+n$. The factor $\Lambda_{X}(m+n)$ is therefore nonzero precisely when $m+n<X$, which is exactly the truncation in the definition of $T_{k}^{(2)}$.
+Applying Fourier inversion to the three factors gives
+$\displaystyle T_{k}^{(2)}$ $\displaystyle=\frac{1}{N^{3}}\sum_{m,n\;(\mathrm{mod}\,N)}\sum_{a_{1},a_{2},a_{3}=0}^{N-1}\widehat{\Lambda}_{X}\!\left(\frac{a_{1}}{N}\right)\widehat{\Lambda}_{X}\!\left(\frac{a_{2}}{N}\right)\widehat{C}_{k}\!\left(\frac{a_{3}}{N}\right)$
+$\displaystyle\qquad\qquad\qquad\times e\!\left(-\frac{(a_{1}+a_{2})m+(a_{2}+a_{3})n}{N}\right).$
+The sums over $m$ and $n$ impose the congruences
+$a_{1}+a_{2}\equiv 0\pmod{N},\qquad a_{2}+a_{3}\equiv 0\pmod{N}.$
+Writing $a=a_{2}$, we obtain
+$T_{k}^{(2)}=\frac{1}{N}\sum_{a=0}^{N-1}\widehat{\Lambda}_{X}\!\left(-\frac{a}{N}\right)\widehat{\Lambda}_{X}\!\left(\frac{a}{N}\right)\widehat{C}_{k}\!\left(-\frac{a}{N}\right),$
+and the stated identity follows. ∎
+2.2 Exact Fourier representation for the three-term counting problem
+For the three-term problem we take $N=4X$, and again view $\mathbf{1}_{\mathcal{C}_{k}}$ and $\Lambda_{X}$ as functions on $\mathbb{Z}/N\mathbb{Z}$. Since $N>3X$, there is no wraparound in the expressions $m$, $m+n$, and $m+2n$. Indeed, if $0\leq m,n<X$, then
+$0\leq m+2n<3X<N,$
+so the residue classes $m+n\pmod{N}$ and $m+2n\pmod{N}$ are represented by the corresponding ordinary integers.   Proposition 2.2 (Exact Fourier representation for three-term counting).
+One has
+$T_{k}^{(3)}=\frac{1}{N^{2}}\sum_{a,b=0}^{N-1}\widehat{\Lambda}_{X}\!\left(\frac{a}{N}\right)\widehat{\Lambda}_{X}\!\left(\frac{b-2a}{N}\right)\widehat{\Lambda}_{X}\!\left(\frac{a-b}{N}\right)\widehat{C}_{k}\!\left(\frac{b}{N}\right).$  (2.2)     Proof.
+By Fourier inversion,
+$\displaystyle T_{k}^{(3)}$ $\displaystyle=\frac{1}{N^{4}}\sum_{m,n\;(\mathrm{mod}\,N)}\sum_{a_{1},a_{2},a_{3},a_{4}=0}^{N-1}\widehat{\Lambda}_{X}\!\left(\frac{a_{1}}{N}\right)\widehat{\Lambda}_{X}\!\left(\frac{a_{2}}{N}\right)\widehat{\Lambda}_{X}\!\left(\frac{a_{3}}{N}\right)\widehat{C}_{k}\!\left(\frac{a_{4}}{N}\right)$
+$\displaystyle\qquad\qquad\times e\!\left(-\frac{(a_{1}+a_{2}+a_{3})m+(a_{2}+2a_{3}+a_{4})n}{N}\right).$
+The sums over $m$ and $n$ impose
+$a_{1}+a_{2}+a_{3}\equiv 0\pmod{N},\qquad a_{2}+2a_{3}+a_{4}\equiv 0\pmod{N}.$
+Writing $a:=a_{1}$ and $b:=a_{4}$, equivalently
+$a_{1}\equiv a,\qquad a_{2}\equiv b-2a,\qquad a_{3}\equiv a-b\pmod{N},$
+gives (2.2). ∎
+It is convenient to introduce the prime-side three-term kernel
+$\widehat{H}_{\Lambda}(\alpha):=\frac{1}{N}\sum_{\beta\in\mathcal{G}_{N}}\widehat{\Lambda}_{X}(\beta)\widehat{\Lambda}_{X}(\alpha-2\beta)\widehat{\Lambda}_{X}(\beta-\alpha),\qquad\alpha\in\mathcal{G}_{N}.$  (2.3)
+Then Proposition 2.2 becomes the one-dimensional identity
+$T_{k}^{(3)}=\frac{1}{N}\sum_{\alpha\in\mathcal{G}_{N}}\widehat{H}_{\Lambda}(\alpha)\widehat{C}_{k}(\alpha).$  (2.4)
+The restricted-digit set enters only through $\widehat{C}_{k}$, while the prime variables are encoded by $\widehat{H}_{\Lambda}$.
+We also record the combinatorial form of $\widehat{H}_{\Lambda}$.   Proposition 2.3 (Combinatorial form of $\widehat{H}_{\Lambda}$).
+For every $\alpha\in\mathcal{G}_{N}$,
+$\widehat{H}_{\Lambda}(\alpha)=\sum_{\begin{subarray}{c}0\leq m_{1},m_{2},m_{3}<X\\
+m_{1}+m_{3}=2m_{2}\end{subarray}}\Lambda(m_{1})\Lambda(m_{2})\Lambda(m_{3})e\!\left((m_{2}-m_{3})\alpha\right).$  (2.5)     Proof.
+Expanding the definition (2.3), we obtain
+$\displaystyle\widehat{H}_{\Lambda}(\alpha)$ $\displaystyle=\frac{1}{N}\sum_{\beta\in\mathcal{G}_{N}}\sum_{0\leq m_{1},m_{2},m_{3}<X}\Lambda(m_{1})\Lambda(m_{2})\Lambda(m_{3})$
+$\displaystyle\qquad\qquad\times e\!\left(m_{1}\beta+m_{2}(\alpha-2\beta)+m_{3}(\beta-\alpha)\right)$
+$\displaystyle=\sum_{0\leq m_{1},m_{2},m_{3}<X}\Lambda(m_{1})\Lambda(m_{2})\Lambda(m_{3})e\!\left((m_{2}-m_{3})\alpha\right)$
+$\displaystyle\qquad\qquad\times\frac{1}{N}\sum_{\beta\in\mathcal{G}_{N}}e\!\left((m_{1}-2m_{2}+m_{3})\beta\right).$
+By orthogonality on $\mathcal{G}_{N}$, the inner sum is $1$ when
+$m_{1}-2m_{2}+m_{3}\equiv 0\pmod{N}$
+and $0$ otherwise. Since $0\leq m_{i}<X$ and $N=4X$, one has
+$|m_{1}-2m_{2}+m_{3}|<2X<N,$
+so the congruence is equivalent to the equality $m_{1}+m_{3}=2m_{2}$. This gives (2.5). ∎
+2.3 Major and minor arcs
+Let $N$ be a large integer, and let $D_{0}\geq 1$ be a parameter. By Dirichlet’s approximation theorem, for each $\alpha\in\mathbb{T}$ there is a reduced fraction $\ell/d$, interpreted in $\mathbb{R}/\mathbb{Z}$, such that
+$1\leq d\leq D_{0},\qquad 1\leq\ell\leq d,\qquad(\ell,d)=1,\qquad\left\|\alpha-\frac{\ell}{d}\right\|_{\mathbb{R}/\mathbb{Z}}\leq\frac{1}{dD_{0}}.$
+For the dyadic decompositions below, choose one such fraction by first minimizing $d$ and then choosing the least representative $\ell\in\{1,\dots,d\}$. Then there is a unique $\eta\in(-N/2,N/2]$ for which
+$\alpha=\frac{\ell}{d}+\frac{\eta}{N}\pmod{1},\qquad|\eta|\leq\frac{N}{dD_{0}}.$
+This convention includes the zero frequency as $(d,\ell,\eta)=(1,1,0)$. Throughout the paper, unless otherwise stated, a sum over primitive numerators means $1\leq\ell\leq d$ and $(\ell,d)=1$.
+If $\alpha\in\mathcal{G}_{N}$, then $\eta$ need not be an integer. For fixed $(d,\ell)$, it lies in the shifted lattice
+$\eta\in\mathbb{Z}-\frac{N\ell}{d}.$
+In particular, $\eta\in\mathbb{Z}$ when $d\mid N$. All estimates below are uniform in the selected Dirichlet triple.
+Let
+$L:=(\log X)^{A},$
+where the cutoff exponent $A>0$ will be chosen sufficiently large for the required final logarithmic saving. We define the major arcs by existence:
+$\displaystyle\mathfrak{M}_{A}^{(N)}:=\left\{\alpha\in\mathcal{G}_{N}:\alpha=\frac{\ell}{d}+\frac{\eta}{N}\pmod{1}\text{ for some }d\leq L,\ |\eta|\leq L,\ 1\leq\ell\leq d,\ (\ell,d)=1\right\}.$  (2.6)
+The minor arcs are
+$\displaystyle\mathfrak{m}_{A}^{(N)}:=\mathcal{G}_{N}\setminus\mathfrak{M}_{A}^{(N)}.$  (2.7)
+For all sufficiently large $X$, it is clear that a major-arc representation in the displayed range is unique. Also, if $\alpha\in\mathfrak{m}_{A}^{(N)}$, every selected Dirichlet triple has either $d>L$ or $|\eta|>L$.
+2.4 Prime exponential sums on the minor arcs
+We next record the minor-arc estimate for the prime exponential sum $\widehat{\Lambda}_{X}$. We use Maynard’s nonzero-shift estimate [34, Lemma 4.2], together with the exact-rational endpoint used in the proof of [34, Lemma 6.1].   Lemma 2.4 (Prime minor-arc decay).
+Assume that
+$\theta=\frac{\ell}{d}+\beta,\qquad(\ell,d)=1,\qquad 0<|\beta|<\frac{1}{d^{2}}.$
+Then
+$\widehat{\Lambda}_{X}(\theta)\ll\left(X^{4/5}+\frac{X^{1/2}}{|d\beta|^{1/2}}+X|d\beta|^{1/2}\right)(\log X)^{4}.$
+In particular, if $d\sim D$, $|\eta|\sim B$, and $D^{2}B\ll N,$ then
+$\left|\widehat{\Lambda}_{X}\!\left(\frac{\ell}{d}+\frac{\eta}{N}\right)\right|\ll\left(X^{4/5}+\frac{X}{(DB)^{1/2}}+X^{1/2}(DB)^{1/2}\right)(\log X)^{4}.$
+At the exact rational point $\beta=0$, one has
+$\widehat{\Lambda}_{X}\!\left(\frac{\ell}{d}\right)\ll\left(X^{4/5}+\frac{X}{d^{1/2}}+X^{1/2}d^{1/2}\right)(\log X)^{4}.$  (2.8)
+Consequently, by partial summation, if $d\sim D$ and $|\eta|\sim 0$, then
+$\left|\widehat{\Lambda}_{X}\!\left(\frac{\ell}{d}+\frac{\eta}{N}\right)\right|\ll\left(X^{4/5}+\frac{X}{D^{1/2}}+X^{1/2}D^{1/2}\right)(\log X)^{4}.$  (2.9)
+2.5 Prime exponential sums on the major arcs
+We next record the major-arc approximation for the von Mangoldt exponential sum. Since the Siegel–Walfisz input yields an arbitrary power saving in $\log X$, we record a stronger form than will ultimately be needed.   Lemma 2.5 (Prime major-arc approximation).
+Uniformly for
+$(\ell,d)=1,\qquad d\leq L^{2},\qquad|\eta|\leq 3L,$
+one has
+$\widehat{\Lambda}_{X}\!\left(\frac{\ell}{d}+\frac{\eta}{N}\right)=\frac{\mu(d)}{\phi(d)}U_{X}\!\left(\frac{\eta}{N}\right)+O_{A}\!\left(X(\log X)^{-4A}\right),$
+where
+$U_{X}(t):=\sum_{0\leq m<X}e(mt),$  (2.10)
+and
+$\displaystyle|U_{X}(t)|\leq\min\left(X,\frac{1}{2\|t\|}\right).$  (2.11)     Proof.
+This is the standard Siegel–Walfisz major-arc approximation for $\widehat{\Lambda}_{X}$; see [25, Ch. 5]. It holds uniformly for $d\leq(\log X)^{C}$ and $|\eta|\leq(\log X)^{C}$ for any fixed $C$. The stated form follows by taking $C$ sufficiently large in terms of $A$. ∎
+2.6 Decay away from $b$-smooth denominators
+We conclude the digit-side input with a Maynard-type decay estimate away from denominators supported on primes dividing $b$. There is one small resonance issue which should be separated from the estimate itself.
+The following remark explains why the digit non-resonance condition is necessary for decay at denominators containing a prime factor outside the base.   Remark 2.6 (Digit resonances).
+Let
+$g_{\mathcal{D}}:=\gcd\{a-a^{\prime}:a,a^{\prime}\in\mathcal{D}\}.$
+Since $|\mathcal{D}|\geq 2$, this is a positive integer. Let
+$P_{\mathcal{D}}(x)=\sum_{a\in\mathcal{D}}e(ax).$
+The points at which the one-digit polynomial $P_{\mathcal{D}}(x)$ has maximal modulus are exactly
+$\left\{x\in\mathbb{T}:|P_{\mathcal{D}}(x)|=|\mathcal{D}|\right\}=\left\{x\in\mathbb{T}:g_{\mathcal{D}}x\in\mathbb{Z}\right\}.$
+Indeed, equality in the triangle inequality occurs precisely when all phases $e(ax)$, $a\in\mathcal{D}$, are equal, which is equivalent to
+$(a-a^{\prime})x\in\mathbb{Z}\qquad\text{for all }a,a^{\prime}\in\mathcal{D}.$
+Thus, if $g_{\mathcal{D}}>1$, the digit polynomial can have full modulus at non-integral rational points. For example, take $b=10$ and
+$\mathcal{D}=\{0,3,6,9\}.$
+Then all digits in $\mathcal{D}$ are congruent modulo $3$, and therefore
+$|P_{\mathcal{D}}(1/3)|=|\mathcal{D}|=4.$
+Since $10\equiv 1\pmod{3}$, we also have
+$|P_{\mathcal{D}}(10^{j}/3)|=4\qquad(j\geq 0).$
+Consequently,
+$|\widehat{C}_{k}(1/3)|=\prod_{j=0}^{k-1}|P_{\mathcal{D}}(10^{j}/3)|=4^{k}=|\mathcal{C}_{k}|.$
+Thus there is no decay at the denominator $3$, even though $3\nmid b$.
+For this reason, the bad-denominator decay below is valid, in the stated $b$-smooth form, under the following non-resonance condition: every prime divisor of $g_{\mathcal{D}}$ already divides the base $b$. Equivalently, $g_{\mathcal{D}}$ has no prime factor outside the prime factors of $b$. Under this condition, every prime $p\nmid b$ is genuinely non-resonant for the digit polynomial, and denominators involving such a prime give decay. Without this condition, one should instead regard primes dividing $g_{\mathcal{D}}$ as additional good primes. Closely related congruence obstructions occur in the residue-class distribution theory of restricted-digit sets; see [13, 28, 39, 6].
+The following is a slightly adapted form of [34, Lemma 5.4]; we give the proof in Appendix A.   Lemma 2.7 (Decay away from $b$-smooth denominators).
+Assume that $\mathcal{D}$ is non-resonant with $b$ in the sense of Definition 1.1. Let $A>0$ be fixed. There exists $c_{b,\mathcal{D},A}>0$ such that the following holds. Suppose $3X\leq N\leq 4X$ and
+$\theta=\frac{\ell}{d}+\frac{\eta}{N},\qquad(\ell,d)=1,\qquad 1\leq d\leq L,\qquad|\eta|\leq L,\qquad L=(\log X)^{A}.$
+If $d$ has a prime factor not dividing $b$, then
+$|\widehat{C}_{k}(\theta)|\ll_{b,\mathcal{D},A}|\mathcal{C}_{k}|\exp\!\left(-c_{b,\mathcal{D},A}\frac{\log X}{\log\log X}\right).$
+Equivalently, since $X=b^{k}$,
+$|\widehat{C}_{k}(\theta)|\ll_{b,\mathcal{D},A}|\mathcal{C}_{k}|\exp\!\left(-c_{b,\mathcal{D},A}\frac{k}{\log k}\right).$
+3 Prime pairs with restricted-digit difference
+For any subset $\Omega\subset\mathcal{G}_{N}$, define
+$T_{k}^{(2)}(\Omega):=\frac{1}{N}\sum_{\alpha\in\Omega}\widehat{C}_{k}(-\alpha)\left|\widehat{\Lambda}_{X}(\alpha)\right|^{2}.$
+Recall the definitions of major and minor arcs in (2.6) and (2.7) and consider
+$D_{0}:=X^{1/2}.$
+We decompose the prime pair sum (2.1) into major arc and minor arc sums:
+$T_{k}^{(2)}=T_{k}^{(2)}\!\left(\mathfrak{M}_{A}^{(N)}\right)+T_{k}^{(2)}\!\left(\mathfrak{m}_{A}^{(N)}\right).$
+3.1 Minor arcs
+As in [34], we decompose the minor arcs into dyadic pieces. For $B\geq 1$, let
+$\mathcal{E}^{(2)}(D,B):=\frac{1}{N}\sum_{d\sim D}\sum_{\begin{subarray}{c}1\leq\ell\leq d\\
+(\ell,d)=1\end{subarray}}\sum_{\begin{subarray}{c}|\eta|\sim B\\
+|\eta|<N/d^{2}\\
+N\ell/d+\eta\in\mathbb{Z}\end{subarray}}\left|\widehat{C}_{k}\!\left(\frac{\ell}{d}+\frac{\eta}{N}\right)\right|\left|\widehat{\Lambda}_{X}\!\left(\frac{\ell}{d}+\frac{\eta}{N}\right)\right|^{2},$
+and let
+$\mathcal{E}^{(2)}(D,0):=\frac{1}{N}\sum_{d\sim D}\sum_{\begin{subarray}{c}1\leq\ell\leq d\\
+(\ell,d)=1\end{subarray}}\sum_{\begin{subarray}{c}|\eta|\sim 0\\
+N\ell/d+\eta\in\mathbb{Z}\end{subarray}}\left|\widehat{C}_{k}\!\left(\frac{\ell}{d}+\frac{\eta}{N}\right)\right|\left|\widehat{\Lambda}_{X}\!\left(\frac{\ell}{d}+\frac{\eta}{N}\right)\right|^{2}.$     Proposition 3.1 (Dyadic minor-arc estimate).
+Let $1\leq D\leq D_{0}$, and let $B\geq 1$ satisfy $B\leq\frac{N}{DD_{0}}$. Assume that $\widehat{C}_{k}$ is $\alpha_{b,\mathcal{D}}$-admissible. Then
+$\mathcal{E}^{(2)}(D,B)\ll|\mathcal{C}_{k}|\,X(\log X)^{8}\left((D^{2}B)^{\alpha_{b,\mathcal{D}}-\frac{2}{5}}+\frac{X^{\alpha_{b,\mathcal{D}}}}{D_{0}}\right),$  (3.1)
+and the endpoint range satisfies:
+$\mathcal{E}^{(2)}(D,0)\ll|\mathcal{C}_{k}|\,X(\log X)^{8}\left(D^{2\alpha_{b,\mathcal{D}}-\frac{4}{5}}+\frac{D_{0}^{2\alpha_{b,\mathcal{D}}+1}}{X}\right).$  (3.2)     Proof.
+We first treat the range $|\eta|\sim B$, with $B\geq 1$. Lemma 2.4 yields, recall $N=3X$,
+$\left|\widehat{\Lambda}_{X}\!\left(\frac{\ell}{d}+\frac{\eta}{N}\right)\right|\ll\left(X^{4/5}+\frac{X}{(DB)^{1/2}}+X^{1/2}(DB)^{1/2}\right)(\log X)^{4}.$
+The shell is contained in the cumulative packet $|\eta|<2B$, so $\alpha_{b,\mathcal{D}}$-admissibility gives
+$\displaystyle\mathcal{E}^{(2)}(D,B)$
+$\displaystyle\ll\frac{1}{X}\left(X^{4/5}+\frac{X}{(DB)^{1/2}}+X^{1/2}(DB)^{1/2}\right)^{2}(\log X)^{8}\cdot\left(\sum_{d\sim D}\sum_{\begin{subarray}{c}1\leq\ell\leq d\\
+(\ell,d)=1\end{subarray}}\sum_{\begin{subarray}{c}|\eta|<2B\\
+N\ell/d+\eta\in\mathbb{Z}\end{subarray}}\left|\widehat{C}_{k}\!\left(\frac{\ell}{d}+\frac{\eta}{N}\right)\right|\right)$
+$\displaystyle\ll\frac{|\mathcal{C}_{k}|}{X}(D^{2}B)^{\alpha_{b,\mathcal{D}}}\left(X^{4/5}+\frac{X}{(DB)^{1/2}}+X^{1/2}(DB)^{1/2}\right)^{2}(\log X)^{8}$
+$\displaystyle\ll|\mathcal{C}_{k}|(\log X)^{8}\left(X^{3/5}(D^{2}B)^{\alpha_{b,\mathcal{D}}}+X\frac{(D^{2}B)^{\alpha_{b,\mathcal{D}}}}{DB}+(D^{2}B)^{\alpha_{b,\mathcal{D}}}DB\right).$
+Since $D^{2}B\lesssim X$, the first term is bounded by
+$X^{3/5}(D^{2}B)^{\alpha_{b,\mathcal{D}}}=X\cdot X^{-2/5}(D^{2}B)^{\alpha_{b,\mathcal{D}}}\lesssim X(D^{2}B)^{\alpha_{b,\mathcal{D}}-\frac{2}{5}}.$
+also, since $B\geq 1,$
+$X\frac{(D^{2}B)^{\alpha_{b,\mathcal{D}}}}{DB}\leq X(D^{2}B)^{\alpha_{b,\mathcal{D}}-\frac{1}{2}}\leq X(D^{2}B)^{\alpha_{b,\mathcal{D}}-\frac{2}{5}}.$
+Finally, from $B\leq N/(DD_{0})$ and $N=3X$, we have $DB\lesssim X/D_{0}$, and hence
+$(D^{2}B)^{\alpha_{b,\mathcal{D}}}DB\lesssim\frac{X}{D_{0}}(D^{2}B)^{\alpha_{b,\mathcal{D}}}\lesssim\frac{X^{1+\alpha_{b,\mathcal{D}}}}{D_{0}}.$
+This proves (3.1).
+It remains to treat $|\eta|\sim 0$. In this endpoint range, Lemma 2.4 gives
+$\left|\widehat{\Lambda}_{X}\!\left(\frac{\ell}{d}+\frac{\eta}{N}\right)\right|\ll\left(X^{4/5}+\frac{X}{D^{1/2}}+X^{1/2}D^{1/2}\right)(\log X)^{4},$
+uniformly for $d\sim D$ and $|\eta|\sim 0$. Applying $\alpha_{b,\mathcal{D}}$-admissibility, we get
+$\displaystyle\mathcal{E}^{(2)}(D,0)$ $\displaystyle\ll\frac{|\mathcal{C}_{k}|}{X}D^{2\alpha_{b,\mathcal{D}}}\left(X^{4/5}+\frac{X}{D^{1/2}}+X^{1/2}D^{1/2}\right)^{2}(\log X)^{8}$
+$\displaystyle\ll|\mathcal{C}_{k}|(\log X)^{8}\left(X^{3/5}D^{2\alpha_{b,\mathcal{D}}}+XD^{2\alpha_{b,\mathcal{D}}-1}+D^{2\alpha_{b,\mathcal{D}}+1}\right).$
+Since $D\leq D_{0}\leq X^{1/2}$, we have
+$X^{3/5}D^{2\alpha_{b,\mathcal{D}}}=X\cdot X^{-2/5}D^{2\alpha_{b,\mathcal{D}}}\leq XD^{2\alpha_{b,\mathcal{D}}-\frac{4}{5}}.$
+Also, since $D\geq 1$,
+$XD^{2\alpha_{b,\mathcal{D}}-1}\leq XD^{2\alpha_{b,\mathcal{D}}-\frac{4}{5}}.$
+Finally,
+$D^{2\alpha_{b,\mathcal{D}}+1}\leq D_{0}^{2\alpha_{b,\mathcal{D}}+1}=X\frac{D_{0}^{2\alpha_{b,\mathcal{D}}+1}}{X}.$
+This proves (3.2). ∎    Proposition 3.2 (Total minor-arc contribution).
+Assume that $\alpha_{b,\mathcal{D}}<\frac{2}{5}.$ Then, after choosing $A$ sufficiently large,
+$T_{k}^{(2)}\!\left(\mathfrak{m}_{A}^{(N)}\right)\ll_{b,\mathcal{D},A}|\mathcal{C}_{k}|\,X(\log X)^{-A}.$      Proof.
+For each $\theta\in\mathfrak{m}_{A}^{(N)}$, consider the Dirichlet approximation
+$\theta=\frac{\ell}{d}+\frac{\eta}{N},\qquad(\ell,d)=1,\qquad 1\leq d\leq D_{0},\qquad|\eta|\leq\frac{N}{dD_{0}}.$
+We decompose these chosen approximations into dyadic ranges $d\sim D$ and either $|\eta|\sim B$, with $B\geq 1$, or $|\eta|\sim 0$. The number of dyadic parameters is at most $O((\log X)^{2})$.
+Since $\theta$ belongs to the minor arcs, it has no representation with $d\leq L$ and $|\eta|\leq L$. Hence, for the chosen approximation, either $D\gg L$ or $B\gg L$ in the range $|\eta|\sim B$. Therefore
+$D^{2}B\gg L.$
+Therefore
+$\displaystyle T_{k}^{(2)}\!\left(\mathfrak{m}_{A}^{(N)}\right)\leq\sum_{D^{2}B\gg L}\mathcal{E}^{(2)}(D,B)+\sum_{D\gg L}\mathcal{E}^{(2)}(D,0).$  (3.3)
+For each $\mathcal{E}^{(2)}(D,B)$ with $D^{2}B\gg L$: since $\alpha_{b,\mathcal{D}}<2/5$, the first term in (3.1) satisfies
+$(D^{2}B)^{\alpha_{b,\mathcal{D}}-\frac{2}{5}}\ll(\log X)^{-A(2/5-\alpha_{b,\mathcal{D}})}.$
+The second term in (3.1) gives
+$\frac{X^{\alpha_{b,\mathcal{D}}}}{D_{0}}=X^{\alpha_{b,\mathcal{D}}-\frac{1}{2}}.$
+Since $\alpha_{b,\mathcal{D}}<2/5$, this is a fixed negative power of $X$, and hence is $O_{A}((\log X)^{-A})$ for every fixed $A>0$.
+In the endpoint range $|\eta|\sim 0$, the minor-arc condition forces $D\gg L$. Therefore
+$D^{2\alpha_{b,\mathcal{D}}-\frac{4}{5}}\ll(\log X)^{-A(4/5-2\alpha_{b,\mathcal{D}})}.$
+Also,
+$\frac{D_{0}^{2\alpha_{b,\mathcal{D}}+1}}{X}=X^{\alpha_{b,\mathcal{D}}-\frac{1}{2}}=O_{A}((\log X)^{-A}).$
+Summing over $O((\log X)^{2})$ dyadic blocks gives
+$T_{k}^{(2)}\!\left(\mathfrak{m}_{A}^{(N)}\right)\ll|\mathcal{C}_{k}|\,X(\log X)^{10}\left((\log X)^{-A(2/5-\alpha_{b,\mathcal{D}})}+O_{A}((\log X)^{-A-10})\right).$
+Increasing the logarithmic parameter $A$ if necessary completes the proof. ∎
+3.2 Major arcs and evaluation of the main term
+We now evaluate the major-arc contribution. The main point is that the restricted-digit Fourier transform is large only near rationals whose denominators are supported on the prime factors of the base $b$. We split the major arcs according to Lemma 2.7. Define the good major arcs by
+$\mathfrak{M}_{A,\mathrm{good}}^{(N)}:=\left\{\theta=\frac{\ell}{d}+\frac{\eta}{N}\in\mathfrak{M}_{A}^{(N)}:p\mid d\Longrightarrow p\mid b\right\},$
+where $p$ represents a prime number, and set
+$\mathfrak{M}_{A,\mathrm{bad}}^{(N)}:=\mathfrak{M}_{A}^{(N)}\setminus\mathfrak{M}_{A,\mathrm{good}}^{(N)}.$
+For $X$ sufficiently large, the major arcs are disjoint, since $L^{3}\ll N$. Hence each major-arc point has a unique representation
+$\theta=\frac{\ell}{d}+\frac{\eta}{N},\qquad(\ell,d)=1,\qquad d\leq L,\qquad|\eta|\leq L,$
+with $N\ell/d+\eta\in\mathbb{Z}$.   Lemma 3.3 (Bad major arcs).
+There exists $c_{b,\mathcal{D},A}>0$ such that
+$T_{k}^{(2)}\!\left(\mathfrak{M}_{A,\mathrm{bad}}^{(N)}\right)\ll_{b,\mathcal{D},A}|\mathcal{C}_{k}|\,X\,\exp\!\left(-c_{b,\mathcal{D},A}\frac{\log X}{\log\log X}\right).$      Proof.
+On $\mathfrak{M}_{A,\mathrm{bad}}^{(N)}$, Lemma 2.7 gives
+$|\widehat{C}_{k}(-\theta)|\ll_{b,\mathcal{D},A}|\mathcal{C}_{k}|\exp\!\left(-c_{b,\mathcal{D},A}\frac{\log X}{\log\log X}\right).$
+Using the trivial estimate
+$|\widehat{\Lambda}_{X}(\theta)|\ll X$
+and the fact that there are $O(L^{3})$ admissible triples $(d,\ell,\eta)$, we obtain
+$T_{k}^{(2)}\!\left(\mathfrak{M}_{A,\mathrm{bad}}^{(N)}\right)\ll\frac{1}{N}L^{3}|\mathcal{C}_{k}|\exp\!\left(-c_{b,\mathcal{D},A}\frac{\log X}{\log\log X}\right)X^{2}.$
+Since $N\asymp X$ and $L=(\log X)^{A}$, the factor $L^{3}$ is absorbed into the exponential saving. ∎    Proposition 3.4 (Major-arc reduction).
+One has
+$\displaystyle T_{k}^{(2)}\!\left(\mathfrak{M}_{A}^{(N)}\right)$ $\displaystyle=\frac{1}{N}\sum_{d\mid b}\frac{\mu(d)^{2}}{\phi(d)^{2}}\sum_{\begin{subarray}{c}0\leq\ell<d\\
+(\ell,d)=1\end{subarray}}\sum_{\begin{subarray}{c}|\eta|\leq L\\
+\eta\in\mathbb{Z}\end{subarray}}\widehat{C}_{k}\!\left(-\frac{\ell}{d}-\frac{\eta}{N}\right)\left|U_{X}\!\left(\frac{\eta}{N}\right)\right|^{2}$
+$\displaystyle\qquad+O_{b,\mathcal{D},A}\!\left(|\mathcal{C}_{k}|X(\log X)^{-A}\right).$  (3.4)     Proof.
+The contribution of $\mathfrak{M}_{A,\mathrm{bad}}^{(N)}$ is handled by Lemma 3.3, and its sub-exponential saving is stronger than any fixed power of $\log X$.
+On $\mathfrak{M}_{A,\mathrm{good}}^{(N)}$, apply Lemma 2.5 to get
+$|\widehat{\Lambda}_{X}(\frac{\ell}{d}+\frac{\eta}{N})|^{2}=\frac{\mu(d)^{2}}{\phi(d)^{2}}\left|U_{X}\!\left(\frac{\eta}{N}\right)\right|^{2}+O_{A}\!\left(X^{2}(\log X)^{-4A}\right).$
+Consequently, the total contribution of the error term is then
+$\ll\frac{1}{N}(\sum_{d\leq L}\sum_{\begin{subarray}{c}(\ell,d)=1\end{subarray}}\sum_{\begin{subarray}{c}|\eta|\leq L\\
+N\ell/d+\eta\in\mathbb{Z}\end{subarray}}|\widehat{C}_{k}(-\ell/d-\eta/N)|)\cdot X^{2}(\log X)^{-4A}.$
+Using the trivial bound,
+$|\widehat{C}_{k}(\theta)|\leq|\mathcal{C}_{k}|$
+and counting $O(L^{3})$ triples $(d,\ell,\eta)$, this is
+$\ll|\mathcal{C}_{k}|X(\log X)^{-4A}L^{3}=|\mathcal{C}_{k}|X(\log X)^{-A},$
+since $L=(\log X)^{A}$.
+It remains to simplify the denominator condition in the main term. On the good major arcs, every prime divisor of $d$ divides $b$. Moreover, the main coefficient contains the factor $\mu(d)^{2}$, so only squarefree $d$ contribute. Hence the nonzero contribution has
+$d\mid b.$
+For $X$ sufficiently large, all such divisors satisfy $d\leq L$. Finally, since $d\mid b$, $X=b^{k}$, and $N=3X$, one has $d\mid N$. Hence the condition $N\ell/d+\eta\in\mathbb{Z}$ implies that $\eta\in\mathbb{Z}$. This gives the displayed main term. ∎
+Define the projected two-prime local factor by
+$\mathfrak{S}_{b}^{(2)}(n):=\sum_{d\mid b}\frac{\mu(d)^{2}}{\phi(d)^{2}}c_{d}(n),$  (3.5)
+where $c_{d}(n)$ is the Ramanujan sum defined in (1.2). The factor $\mathfrak{S}_{b}^{(2)}(n)$ is the $b$-local part of the usual Hardy–Littlewood prime-pair singular series, whose Ramanujan-sum expansion, for $n\neq 0$, is
+$\mathfrak{S}^{(2)}(n)=\sum_{q\geq 1}\frac{\mu(q)^{2}}{\phi(q)^{2}}c_{q}(n).$
+See, for example, [11, Ch. 17] and [35, Ch. 17].
+Indeed, $\mathfrak{S}_{b}^{(2)}(n)$ retains only the squarefree moduli $d$ whose prime factors divide $b$. Equivalently, since $\mu(d)^{2}$ restricts the sum to squarefree $d$, one may view $\mathfrak{S}_{b}^{(2)}(n)$ as the projection of the singular series onto the squarefree divisors of $b$. Additionally, $\mathfrak{S}_{b}^{(2)}(n)$ is only dependent on the least significant digit of $n$ in base $b.$   Proposition 3.5 (Evaluation of the major arcs).
+One has
+$T_{k}^{(2)}\!\left(\mathfrak{M}_{A}^{(N)}\right)=\sum_{0\leq n<X}\mathbf{1}_{\mathcal{C}_{k}}(n)(X-n)\mathfrak{S}_{b}^{(2)}(n)+O_{b,\mathcal{D},A}\!\left(|\mathcal{C}_{k}|X(\log X)^{-A}\right).$      Proof.
+Starting from Proposition 3.4, we extend the $\eta$-sum in the main term from $|\eta|\leq L$ to all residue classes modulo $N$. Since the main term now involves only the finite set $d\mid b$, the omitted tail is easy to control.
+For each fixed $d\mid b$ and $\ell$,
+$\displaystyle\frac{1}{N}\sum_{L<|\eta|\leq N/2}\left|\widehat{C}_{k}\!\left(-\frac{\ell}{d}-\frac{\eta}{N}\right)\right|\left|U_{X}\!\left(\frac{\eta}{N}\right)\right|^{2}\ll\frac{|\mathcal{C}_{k}|}{N}\sum_{|\eta|>L}\frac{N^{2}}{\eta^{2}}\ll|\mathcal{C}_{k}|\frac{N}{L}\ll|\mathcal{C}_{k}|\frac{X}{L},$
+where we used (2.11) to estimate $U_{X}$. After summing over the $O_{b}(1)$ possible $d,\ell$, this contributes
+$O_{b}(|\mathcal{C}_{k}|X/L)=O_{b,\mathcal{D},A}\!\left(|\mathcal{C}_{k}|X(\log X)^{-A}\right).$
+Thus
+$\displaystyle T_{k}^{(2)}\!\left(\mathfrak{M}_{A}^{(N)}\right)$ $\displaystyle=\frac{1}{N}\sum_{d\mid b}\frac{\mu(d)^{2}}{\phi(d)^{2}}\sum_{\begin{subarray}{c}0\leq\ell<d\\
+(\ell,d)=1\end{subarray}}\sum_{\eta\;(\mathrm{mod}\,N)}\widehat{C}_{k}\!\left(-\frac{\ell}{d}-\frac{\eta}{N}\right)\left|U_{X}\!\left(\frac{\eta}{N}\right)\right|^{2}$
+$\displaystyle\qquad+O_{b,\mathcal{D},A}\!\left(|\mathcal{C}_{k}|X(\log X)^{-A}\right).$
+Now
+$|U_{X}(\eta/N)|^{2}=\sum_{h=-(X-1)}^{X-1}(X-|h|)e\!\left(\frac{h\eta}{N}\right),$
+and
+$\widehat{C}_{k}\!\left(-\frac{\ell}{d}-\frac{\eta}{N}\right)=\sum_{0\leq n<X}\mathbf{1}_{\mathcal{C}_{k}}(n)e\!\left(-\frac{\ell n}{d}\right)e\!\left(-\frac{\eta n}{N}\right).$
+Orthogonality in the $\eta$-variable gives
+$\frac{1}{N}\sum_{\eta\;(\mathrm{mod}\,N)}\widehat{C}_{k}\!\left(-\frac{\ell}{d}-\frac{\eta}{N}\right)|U_{X}(\eta/N)|^{2}=\sum_{0\leq n<X}\mathbf{1}_{\mathcal{C}_{k}}(n)e\!\left(-\frac{\ell n}{d}\right)(X-n).$
+Indeed, the congruence $h\equiv n\pmod{N}$, with
+$|h|<X,\qquad 0\leq n<X,\qquad N>2X,$
+forces $h=n$. Summing over $d\mid b$ and $\ell$ gives the desired formula. ∎
+Combining Proposition 3.5 with the minor-arc estimate from Proposition 3.2, we obtain the following global formula.   Theorem 3.6 (Major and minor arcs).
+Assume
+$0<\alpha_{b,\mathcal{D}}<\frac{2}{5}.$
+Then, after choosing $A$ sufficiently large,
+$T_{k}^{(2)}=\sum_{0\leq n<X}\mathbf{1}_{\mathcal{C}_{k}}(n)(X-n)\mathfrak{S}^{(2)}_{b}(n)+O_{b,\mathcal{D},A}\!\left(|\mathcal{C}_{k}|X(\log X)^{-A}\right).$
+3.3 Averaging the local factor
+It remains to average the arithmetic local factor over $\mathcal{C}_{k}$. Since $d\mid b$, the residue class of $n$ modulo $d$ is determined by the final base-$b$ digit of $n$. Thus this computation is finite and explicit.
+Define
+$\overline{\mathfrak{S}}^{(2)}_{b,\mathcal{D}}:=\frac{1}{|\mathcal{D}|}\sum_{a\in\mathcal{D}}\mathfrak{S}^{(2)}_{b}(a)=\sum_{d\mid b}\frac{\mu(d)^{2}}{\phi(d)^{2}}\frac{1}{|\mathcal{D}|}\sum_{a\in\mathcal{D}}c_{d}(a).$
+Thus $\overline{\mathfrak{S}}^{(2)}_{b,\mathcal{D}}$ is the averaged arithmetic factor over the final digit. We also write
+$S_{\mathcal{D}}:=\sum_{a\in\mathcal{D}}a.$     Proposition 3.7 (Weighted average of the local factor).
+One has
+$\sum_{0\leq n<X}\mathbf{1}_{\mathcal{C}_{k}}(n)(X-n)\mathfrak{S}^{(2)}_{b}(n)=\left(1-\frac{S_{\mathcal{D}}}{(b-1)|\mathcal{D}|}\right)\overline{\mathfrak{S}}^{(2)}_{b,\mathcal{D}}\,X|\mathcal{C}_{k}|+O_{b,\mathcal{D}}(|\mathcal{C}_{k}|).$
+Moreover, the leading coefficient
+$\left(1-\frac{S_{\mathcal{D}}}{(b-1)|\mathcal{D}|}\right)\overline{\mathfrak{S}}^{(2)}_{b,\mathcal{D}}$
+is positive if and only if either $b$ is odd or $\mathcal{D}$ contains an even digit.    Proof.
+Write
+$n=a+bm,\qquad a\in\mathcal{D},\qquad m\in\mathcal{C}_{k-1}.$
+Since $d\mid b$, the value of $c_{d}(n)$, and hence of $\mathfrak{S}_{b}^{(2)}(n)$, depends only on the final digit $a$. Thus
+$\mathfrak{S}_{b}^{(2)}(n)=\mathfrak{S}_{b}^{(2)}(a).$
+It follows that
+$\displaystyle\sum_{0\leq n<X}\mathbf{1}_{\mathcal{C}_{k}}(n)(X-n)\mathfrak{S}^{(2)}_{b}(n)$
+$\displaystyle=\sum_{a\in\mathcal{D}}\mathfrak{S}_{b}^{(2)}(a)\sum_{m\in\mathcal{C}_{k-1}}(X-a-bm)$
+$\displaystyle=|\mathcal{C}_{k-1}|\sum_{a\in\mathcal{D}}(X-a)\mathfrak{S}^{(2)}_{b}(a)-b\left(\sum_{a\in\mathcal{D}}\mathfrak{S}^{(2)}_{b}(a)\right)\left(\sum_{m\in\mathcal{C}_{k-1}}m\right).$
+The average digit is $S_{\mathcal{D}}/|\mathcal{D}|$, and hence
+$\sum_{m\in\mathcal{C}_{k-1}}m=|\mathcal{C}_{k-1}|\frac{S_{\mathcal{D}}}{|\mathcal{D}|}\frac{b^{k-1}-1}{b-1}.$
+Using
+$b(b^{k-1}-1)=X-b,$
+we obtain the exact identity
+$\displaystyle\sum_{0\leq n<X}\mathbf{1}_{\mathcal{C}_{k}}(n)(X-n)\mathfrak{S}^{(2)}_{b}(n)$
+$\displaystyle\qquad=|\mathcal{C}_{k-1}|\sum_{a\in\mathcal{D}}\left(X-a-\frac{S_{\mathcal{D}}}{|\mathcal{D}|}\frac{X-b}{b-1}\right)\mathfrak{S}_{b}^{(2)}(a).$  (3.6)
+Since
+$\sum_{a\in\mathcal{D}}\mathfrak{S}^{(2)}_{b}(a)=|\mathcal{D}|\,\overline{\mathfrak{S}}^{(2)}_{b,\mathcal{D}},\qquad|\mathcal{C}_{k}|=|\mathcal{D}|\,|\mathcal{C}_{k-1}|,$
+the leading term in (3.6) is
+$\left(1-\frac{S_{\mathcal{D}}}{(b-1)|\mathcal{D}|}\right)\overline{\mathfrak{S}}^{(2)}_{b,\mathcal{D}}\,X|\mathcal{C}_{k}|.$
+All remaining terms depend only on $b$ and $\mathcal{D}$, and hence contribute
+$O_{b,\mathcal{D}}(|\mathcal{C}_{k}|).$
+This proves the asymptotic formula.
+It remains to determine when the leading coefficient is positive. Since every digit lies in $\{0,1,\dots,b-1\}$,
+$1-\frac{S_{\mathcal{D}}}{(b-1)|\mathcal{D}|}\geq 0.$
+Equality could hold only if every digit in $\mathcal{D}$ were equal to $b-1$. This is excluded by the standing assumption $|\mathcal{D}|\geq 2$. Hence the normalized archimedean factor is strictly positive, and it remains only to determine when $\overline{\mathfrak{S}}^{(2)}_{b,\mathcal{D}}$ is positive.
+By multiplicativity,
+$\mathfrak{S}^{(2)}_{b}(n)=\prod_{p\mid b}\left(1+\frac{c_{p}(n)}{(p-1)^{2}}\right).$
+For $p\mid b$,
+$c_{p}(n)=\begin{cases}p-1,&p\mid n,\\
+-1,&p\nmid n.\end{cases}$
+Therefore
+$1+\frac{c_{p}(n)}{(p-1)^{2}}=\begin{cases}\dfrac{p}{p-1},&p\mid n,\\[8.61108pt]
+\dfrac{p(p-2)}{(p-1)^{2}},&p\nmid n.\end{cases}$
+For $p>2$, both values are strictly positive. For $p=2$, the corresponding factor is
+$\begin{cases}2,&2\mid n,\\
+0,&2\nmid n.\end{cases}$
+Consequently,
+$\mathfrak{S}^{(2)}_{b}(n)\geq 0\qquad(n\in\mathbb{Z}),$
+and it can vanish only when $2\mid b$ and $n$ is odd. Hence
+$\overline{\mathfrak{S}}^{(2)}_{b,\mathcal{D}}=\frac{1}{|\mathcal{D}|}\sum_{a\in\mathcal{D}}\mathfrak{S}^{(2)}_{b}(a)\geq 0.$
+Moreover,
+$\overline{\mathfrak{S}}^{(2)}_{b,\mathcal{D}}>0$
+if and only if at least one digit $a\in\mathcal{D}$ satisfies
+$\mathfrak{S}^{(2)}_{b}(a)>0.$
+By the preceding discussion, this is equivalent to saying that either $b$ is odd, or $b$ is even and $\mathcal{D}$ contains an even digit. Thus
+$\overline{\mathfrak{S}}^{(2)}_{b,\mathcal{D}}>0\qquad\Longleftrightarrow\qquad b\text{ is odd or }\mathcal{D}\text{ contains an even digit}.$
+This proves the proposition. ∎
+We are now in a position to complete the proof of Theorem 1.4.   Proof of Theorem 1.4.
+By Theorem 3.6,
+$T_{k}^{(2)}=\sum_{0\leq n<X}\mathbf{1}_{\mathcal{C}_{k}}(n)(X-n)\mathfrak{S}_{b}^{(2)}(n)+O_{b,\mathcal{D},A}\!\left(|\mathcal{C}_{k}|X(\log X)^{-A}\right).$
+Applying Proposition 3.7 to the main term gives
+$\displaystyle T_{k}^{(2)}$ $\displaystyle=\left(1-\frac{S_{\mathcal{D}}}{(b-1)|\mathcal{D}|}\right)\overline{\mathfrak{S}}^{(2)}_{b,\mathcal{D}}\,X|\mathcal{C}_{k}|+O_{b,\mathcal{D},A}\!\left(|\mathcal{C}_{k}|X(\log X)^{-A}\right),$
+where the error $O_{b,\mathcal{D}}(|\mathcal{C}_{k}|)$ from Proposition 3.7 has been absorbed into the displayed error term.
+The positivity criterion follows from Proposition 3.7. Under this criterion the leading coefficient is a fixed positive constant depending only on $b$ and $\mathcal{D}$, while the error is $o_{b,\mathcal{D}}(X|\mathcal{C}_{k}|)$. Therefore
+$T_{k}^{(2)}\asymp_{b,\mathcal{D}}X|\mathcal{C}_{k}|$
+for all sufficiently large $k$. ∎    Remark 3.8 (The missing last digit case).
+Suppose that
+$\mathcal{D}=\{0,1,\dots,b-2\},$
+so that the only missing digit is $a_{0}=b-1$. Then $|\mathcal{D}|=b-1$, and the averaged local factor is
+$\overline{\mathfrak{S}}^{(2)}_{b,\mathcal{D}}=1-\frac{1}{b-1}\sum_{\begin{subarray}{c}d\mid b\\
+d>1\end{subarray}}\frac{\mu(d)}{\phi(d)^{2}}.$
+Indeed, for $d>1$ with $d\mid b$, the complete average of $c_{d}(a)$ over $a\in\{0,1,\dots,b-1\}$ vanishes. Removing the digit $b-1$ therefore leaves
+$\sum_{a=0}^{b-2}c_{d}(a)=-c_{d}(b-1)=-c_{d}(-1)=-\mu(d),$
+and hence
+$\frac{1}{b-1}\sum_{a=0}^{b-2}c_{d}(a)=-\frac{\mu(d)}{b-1}.$
+The normalized archimedean factor is
+$\displaystyle 1-\frac{S_{\mathcal{D}}}{(b-1)|\mathcal{D}|}$ $\displaystyle=1-\frac{0+1+\cdots+(b-2)}{(b-1)^{2}}$
+$\displaystyle=1-\frac{b-2}{2(b-1)}=\frac{b}{2(b-1)}.$
+Therefore the leading coefficient in the weighted pair count is
+$\left(1-\frac{S_{\mathcal{D}}}{(b-1)|\mathcal{D}|}\right)\overline{\mathfrak{S}}^{(2)}_{b,\mathcal{D}}=\frac{b}{2(b-1)}\left(1-\frac{1}{b-1}\sum_{\begin{subarray}{c}d\mid b\\
+d>1\end{subarray}}\frac{\mu(d)}{\phi(d)^{2}}\right).$
+For example, when $b=10$ and $\mathcal{D}=\{0,1,\dots,8\}$, the divisors $d>1$ of $10$ are $2,5,10$, and
+$\sum_{\begin{subarray}{c}d\mid 10\\
+d>1\end{subarray}}\frac{\mu(d)}{\phi(d)^{2}}=-1-\frac{1}{16}+\frac{1}{16}=-1.$
+Thus the leading coefficient is
+$\frac{10}{18}\left(1+\frac{1}{9}\right)=\frac{50}{81}\approx 0.62.$
+4 Three-term progressions in primes with restricted-digit common difference
+4.1 Minor arcs for the three-term problem
+We use the same major/minor arcs as in (2.6) and (2.7). Take
+$D_{0}:=X^{1/2}.$
+For every $\alpha\in\mathcal{G}_{N}$, fix one Dirichlet approximation
+$\alpha=\frac{\ell}{d}+\frac{\eta}{N},\qquad(\ell,d)=1,\qquad 1\leq d\leq D_{0},\qquad|\eta|\leq\frac{N}{dD_{0}}.$
+The major arcs $\mathfrak{M}_{A}^{(N)}$ are defined by the existence of such a representation with
+$d\leq L,\qquad|\eta|\leq L,\qquad L:=(\log X)^{A},$
+and the minor arcs are
+$\mathfrak{m}_{A}^{(N)}:=\mathcal{G}_{N}\setminus\mathfrak{M}_{A}^{(N)}.$
+For dyadic analysis, we use the fixed approximations above and decompose $\mathfrak{m}_{A}^{(N)}$ into packets $\mathfrak{m}_{A}^{(N)}(D,B)$, where
+$d\sim D,\qquad\max(1,|\eta|)\sim B.$
+On every nonempty packet,
+$1\leq D\leq D_{0},\qquad B\geq 1,\qquad\max(D,B)\gg L.$
+Moreover,
+$DB\ll X^{1/2},\qquad D^{2}(2B)\leq 8X.$  (4.1)
+Indeed, if $|\eta|\sim 0$, then $B=1$, and hence
+$DB\leq D_{0}=X^{1/2},\qquad D^{2}(2B)\leq 2D_{0}^{2}=2X.$
+If $|\eta|\geq 1$, then
+$B\leq|\eta|\leq\frac{N}{dD_{0}},$
+so
+$\displaystyle DB\leq\frac{N}{D_{0}}\ll X^{1/2},\qquad D^{2}(2B)\leq\frac{2D^{2}N}{dD_{0}}\leq 2N=8X.$  (4.2)
+For $\Omega\subset\mathcal{G}_{N}$, write
+$\displaystyle T_{k}^{(3)}(\Omega):=\frac{1}{N}\sum_{\alpha\in\Omega}\widehat{H}_{\Lambda}(\alpha)\widehat{C}_{k}(\alpha),$  (4.3)
+where $\widehat{H}_{\Lambda}(\alpha)$ is defined by (2.3). Then
+$T_{k}^{(3)}=T_{k}^{(3)}(\mathfrak{M}_{A}^{(N)})+T_{k}^{(3)}(\mathfrak{m}_{A}^{(N)}).$
+4.1.1 A three-point minor-arc lemma
+The key new ingredient is a pointwise estimate for the prime-side kernel $\widehat{H}_{\Lambda}$. Fix
+$\alpha\in\mathfrak{m}_{A}^{(N)}(D,B),\qquad\alpha=\frac{\ell}{d}+\frac{\eta}{N},\qquad(\ell,d)=1,\qquad d\sim D,\qquad\max(1,|\eta|)\sim B.$     Lemma 4.1 (Three-point minor-arc lemma).
+For every $\epsilon>0$, uniformly for $\alpha\in\mathfrak{m}_{A}^{(N)}(D,B)$ and $\beta\in\mathcal{G}_{N}$, one has
+$\min\!\Bigl(|\widehat{\Lambda}_{X}(\beta)|,|\widehat{\Lambda}_{X}(\alpha-2\beta)|,|\widehat{\Lambda}_{X}(\beta-\alpha)|\Bigr)\ll_{\epsilon}\Bigl(X^{-1/5}+(DB)^{-1/3+\epsilon}\Bigr)X(\log X)^{4}.$  (4.4)     Proof.
+It is enough to consider $0<\epsilon<1/3$, since for $\epsilon\geq 1/3$ the claim follows from the trivial estimate. If $DB$ is bounded, the claim also follows from the trivial estimate. We may therefore assume that $DB$ is sufficiently large.
+Consider the Dirichlet approximations
+$\beta=\frac{\ell_{1}}{d_{1}}+\frac{\eta_{1}}{N},\qquad\alpha-2\beta=\frac{\ell_{2}}{d_{2}}+\frac{\eta_{2}}{N},\qquad\beta-\alpha=\frac{\ell_{3}}{d_{3}}+\frac{\eta_{3}}{N},$
+with
+$(\ell_{i},d_{i})=1,\qquad 1\leq d_{i}\leq D_{0},\qquad\frac{|\eta_{i}|}{N}\leq\frac{1}{d_{i}D_{0}}\leq\frac{1}{d_{i}^{2}}.$
+The boundary case $|\eta_{i}|/N=1/d_{i}^{2}$ follows by continuity. Let $D_{i},B_{i}$ be the dyadic parameters such that
+$d_{i}\sim D_{i},\qquad\max(1,|\eta_{i}|)\sim B_{i}.$
+Applying Lemma 2.4, we have, for $j=1,2,3$,
+$\displaystyle\left|\widehat{\Lambda}_{X}\!\left(\frac{\ell_{j}}{d_{j}}+\frac{\eta_{j}}{N}\right)\right|\ll\left(X^{-1/5}+(D_{j}B_{j})^{-1/2}+\left(\frac{D_{j}B_{j}}{N}\right)^{1/2}\right)X(\log X)^{4}.$  (4.5)
+Using $B_{j}\ll N/(D_{j}D_{0})$ and $D_{0}=X^{1/2}$, we have
+$D_{j}B_{j}\ll X^{1/2},\qquad\left(\frac{D_{j}B_{j}}{N}\right)^{1/2}\ll X^{-1/4}.$
+Thus the last term in (4.5) is absorbed by $X^{-1/5}$. Therefore
+$\displaystyle\left|\widehat{\Lambda}_{X}\!\left(\frac{\ell_{j}}{d_{j}}+\frac{\eta_{j}}{N}\right)\right|\ll\left(X^{-1/5}+(D_{j}B_{j})^{-1/2}\right)X(\log X)^{4}.$  (4.6)
+Suppose, for contradiction, that all three quantities in (4.6) are larger than the asserted right-hand side of (4.4). Then, for each $j=1,2,3$,
+$D_{j}B_{j}\ll(DB)^{2/3-2\epsilon}.$  (4.7)
+We will show that this leads to a contradiction.
+4.1.2 The identity involving three inner frequencies: $\{\beta,\alpha-2\beta,\beta-\alpha\}$.
+We first use the identity
+$\displaystyle\beta+(\alpha-2\beta)+(\beta-\alpha)=0\qquad\text{in }\mathbb{R}/\mathbb{Z}.$  (4.8)
+We will show that this implies:   Proposition 4.2.
+$\displaystyle\begin{cases}\frac{\ell_{1}}{d_{1}}+\frac{\ell_{2}}{d_{2}}+\frac{\ell_{3}}{d_{3}}\in\mathbb{Z}\\
+\eta_{1}+\eta_{2}+\eta_{3}=0\\
+\mathrm{lcm}(d_{1},d_{2},d_{3})^{2}\mid d_{1}d_{2}d_{3}.\end{cases}$  (4.9)     Proof.
+Note that (4.8) is the same as:
+$\displaystyle\frac{\ell_{1}}{d_{1}}+\frac{\ell_{2}}{d_{2}}+\frac{\ell_{3}}{d_{3}}=-\frac{\eta_{1}+\eta_{2}+\eta_{3}}{N}\qquad\text{in }\mathbb{R}/\mathbb{Z}.$  (4.10)
+By (4.7) and (4.1),
+$\displaystyle B_{i}\leq D_{i}B_{i}\ll(DB)^{2/3-2\epsilon}\ll N^{1/3-\epsilon},\qquad 1\leq i\leq 3.$  (4.11)
+Thus $B_{1}+B_{2}+B_{3}=o(N)$. If
+$\frac{\ell_{1}}{d_{1}}+\frac{\ell_{2}}{d_{2}}+\frac{\ell_{3}}{d_{3}}\notin\mathbb{Z},$
+then rational separation gives
+$\displaystyle\frac{1}{d_{1}d_{2}d_{3}}\leq\frac{|\eta_{1}|+|\eta_{2}|+|\eta_{3}|}{N},$  (4.12)
+which yields
+$\displaystyle 1$ $\displaystyle\ll\frac{(D_{1}B_{1})D_{2}D_{3}+D_{1}(D_{2}B_{2})D_{3}+D_{1}D_{2}(D_{3}B_{3})}{N}$
+$\displaystyle\ll\frac{(DB)^{2-6\epsilon}}{N}=o(1),$
+where we used $D_{i}\leq D_{i}B_{i}\ll(DB)^{2/3-2\epsilon}$ as in (4.7), and $DB\ll N^{1/2}$ as in (4.1). This is impossible. Therefore
+$\displaystyle\frac{\ell_{1}}{d_{1}}+\frac{\ell_{2}}{d_{2}}+\frac{\ell_{3}}{d_{3}}\in\mathbb{Z}.$  (4.13)
+The same identity gives
+$\eta_{1}+\eta_{2}+\eta_{3}\in N\mathbb{Z}.$
+By (4.11),
+$|\eta_{1}+\eta_{2}+\eta_{3}|\ll B_{1}+B_{2}+B_{3}=o(N),$
+and hence
+$\displaystyle\eta_{1}+\eta_{2}+\eta_{3}=0.$  (4.14)
+Fix a prime $p$ dividing $\operatorname{lcm}(d_{1},d_{2},d_{3})$, and let $p^{v}$ be the largest power of $p$ dividing one of $d_{1},d_{2},d_{3}$. We claim that $p^{v}$ divides at least two of the three denominators. Otherwise, suppose for example that the full power $p^{v}$ occurs only in $d_{1}$. After multiplying (4.13) by $\operatorname{lcm}(d_{1},d_{2},d_{3})$ and reducing modulo $p$, the term involving $\ell_{1}/d_{1}$ is nonzero, since $(\ell_{1},d_{1})=1$, while the other two terms and the right-hand side vanish modulo $p$. This is impossible. Thus $p^{v}$ divides at least two of $d_{1},d_{2},d_{3}$, and hence
+${p^{2v}}\mid d_{1}d_{2}d_{3}.$
+Applying this for every prime $p$ gives
+$\displaystyle\operatorname{lcm}(d_{1},d_{2},d_{3})^{2}\mid d_{1}d_{2}d_{3}.$  (4.15)
+Combining (4.13), (4.14), (4.15) gives (4.9). ∎
+4.1.3 The identity involving two inner frequencies and the outer frequency $\alpha$.
+We now use one of the three identities
+$\alpha=\beta-(\beta-\alpha),\qquad\alpha=(\alpha-2\beta)+2\beta,\qquad\alpha=-(\alpha-2\beta)-2(\beta-\alpha)$
+that involves the two largest of $d_{1},d_{2},d_{3}$. Suppose, for definiteness and for the purpose of the following Proposition 4.3, that $d_{1}\leq d_{2}\leq d_{3}$. We use the last identity, which is:
+$\displaystyle\frac{\ell}{d}+\frac{\ell_{2}}{d_{2}}+2\frac{\ell_{3}}{d_{3}}=-\frac{\eta+\eta_{2}+2\eta_{3}}{N},\qquad\text{in }\mathbb{R}/\mathbb{Z}.$  (4.16)
+We will show:   Proposition 4.3.
+$\displaystyle\begin{cases}\frac{\ell}{d}+\frac{\ell_{2}}{d_{2}}+2\frac{\ell_{3}}{d_{3}}\in\mathbb{Z}\\
+\eta+\eta_{2}+2\eta_{3}=0.\end{cases}$  (4.17)     Proof.
+Suppose otherwise that:
+$\frac{\ell}{d}+\frac{\ell_{2}}{d_{2}}+2\frac{\ell_{3}}{d_{3}}\notin\mathbb{Z},$
+then rational separation gives
+$\displaystyle 1\ll\frac{d\,\operatorname{lcm}(d_{2},d_{3})\bigl(|\eta|+|\eta_{2}|+|\eta_{3}|\bigr)}{N}.$  (4.18)
+We estimate the three terms on the right-hand side of (4.18) separately.
+First, note that by (4.9),
+$\operatorname{lcm}(d_{2},d_{3})\leq\operatorname{lcm}(d_{1},d_{2},d_{3})\ll(D_{1}D_{2}D_{3})^{1/2}\ll(DB)^{1-3\epsilon}.$
+Hence, the term involving $\eta$ is bounded by
+$\displaystyle\frac{d\,\operatorname{lcm}(d_{2},d_{3})|\eta|}{N}\ll\frac{DB\operatorname{lcm}(d_{2},d_{3})}{N}\ll\frac{(DB)^{2-3\epsilon}}{N}\ll N^{-\epsilon},$  (4.19)
+where we used $DB\ll N^{1/2}$ as in (4.1).
+Next, we consider for $j=2,3$ that,
+$\displaystyle\frac{d\,\operatorname{lcm}(d_{2},d_{3})|\eta_{j}|}{N}\ll D\frac{\operatorname{lcm}(d_{2},d_{3})}{d_{j}}\frac{D_{j}B_{j}}{N}\ll\frac{\operatorname{lcm}(d_{2},d_{3})}{d_{j}}\frac{(DB)^{5/3-2\epsilon}}{N}.$  (4.20)
+We have
+$\displaystyle\frac{\operatorname{lcm}(d_{2},d_{3})}{d_{j}}\leq\frac{\operatorname{lcm}(d_{1},d_{2},d_{3})}{d_{2}}\leq\frac{(d_{1}d_{2}d_{3})^{1/2}}{d_{2}}\leq d_{3}^{1/2}\leq(D_{3}B_{3})^{1/2}\ll(DB)^{1/3-\epsilon}.$  (4.21)
+Plugging this into (4.20), we obtain
+$\displaystyle\frac{d\,\operatorname{lcm}(d_{2},d_{3})|\eta_{j}|}{N}\ll\frac{(DB)^{2-3\epsilon}}{N}\ll N^{-\epsilon},$  (4.22)
+where we used $DB\ll N^{1/2}$ again.
+Plugging (4.19) and (4.22) back into (4.18), we get a contradiction. Thus
+$\displaystyle\frac{\ell}{d}+\frac{\ell_{2}}{d_{2}}+2\frac{\ell_{3}}{d_{3}}\in\mathbb{Z}.$  (4.23)
+Clearly this also implies
+$\displaystyle\eta+\eta_{2}+2\eta_{3}\in N\mathbb{Z}.$  (4.24)
+Note that
+$\displaystyle|\eta|+|\eta_{2}|+2|\eta_{3}|\ll B+B_{2}+B_{3}\ll DB+D_{2}B_{2}+D_{3}B_{3}\ll DB\ll N^{1/2}=o(N),$  (4.25)
+where we used $D_{j}B_{j}\ll(DB)^{2/3-2\epsilon}$ as in (4.7) and $DB\ll N^{1/2}$ as in (4.1). This forces
+$\eta+\eta_{2}+2\eta_{3}=0$
+as claimed. ∎
+Now we combine Proposition 4.2 with Proposition 4.3, this gives
+$\displaystyle\frac{\ell}{d}\equiv\frac{\ell_{1}}{d_{1}}-\frac{\ell_{3}}{d_{3}}\equiv\frac{\ell_{2}}{d_{2}}+2\frac{\ell_{1}}{d_{1}}\equiv-\frac{\ell_{2}}{d_{2}}-2\frac{\ell_{3}}{d_{3}}\pmod{1},$  (4.26)
+and
+$\displaystyle\eta=\eta_{1}-\eta_{3},\qquad\eta=\eta_{2}+2\eta_{1},\qquad\eta=-\eta_{2}-2\eta_{3}.$  (4.27)
+The rational identities (4.26) imply
+$d\mid\operatorname{lcm}(d_{1},d_{3}),\qquad d\mid\operatorname{lcm}(d_{1},d_{2}),\qquad d\mid\operatorname{lcm}(d_{2},d_{3}).$
+By (4.9), we have
+$\displaystyle D\leq d\leq\operatorname{lcm}(d_{1},d_{2},d_{3})\leq(d_{1}d_{2}d_{3})^{1/2}\ll(D_{1}D_{2}D_{3})^{1/2}.$  (4.28)
+Among the three identities involving $\eta$’s in (4.27). Suppose, without loss of generality, that $D_{1}\leq D_{2}\leq D_{3}$. Then the corresponding identity $\eta=-\eta_{2}-2\eta_{3}$ gives
+$\displaystyle B\ll B_{2}+B_{3}.$  (4.29)
+Combining (4.28) and (4.29), we have
+$\displaystyle DB\ll(D_{1}D_{2}D_{3})^{1/2}B_{2}+(D_{1}D_{2}D_{3})^{1/2}B_{3}.$  (4.30)
+Using $D_{1}\leq D_{2}$ and (4.7), the first term on the right-hand side of (4.30) satisfies
+$(D_{1}D_{2}D_{3})^{1/2}B_{2}\leq(D_{2}B_{2})D_{3}^{1/2}\ll(DB)^{1-3\epsilon}.$
+For the second term on the right-hand side of (4.30), similarly, we have
+$\displaystyle(D_{1}D_{2}D_{3})^{1/2}B_{3}=(D_{3}B_{3})\left(\frac{D_{1}D_{2}}{D_{3}}\right)^{1/2}\leq(D_{3}B_{3})D_{2}^{1/2}\ll(DB)^{1-3\epsilon}.$
+Therefore (4.30) implies
+$DB\ll(DB)^{1-3\epsilon}.$
+For $DB$ sufficiently large this is impossible. This contradiction proves the lemma. ∎   Corollary 4.4 (Pointwise minor-arc bound for $\widehat{H}_{\Lambda}$).
+For every $\epsilon>0$, uniformly for $\alpha\in\mathfrak{m}_{A}^{(N)}(D,B)$, one has
+$|\widehat{H}_{\Lambda}(\alpha)|\ll_{\epsilon}\Bigl(X^{-1/5}+(DB)^{-1/3+\epsilon}\Bigr)X^{2}(\log X)^{5}.$      Proof.
+For simplicity, let
+$\Delta_{0}:=\Bigl(X^{-1/5}+(DB)^{-1/3+\epsilon}\Bigr)X(\log X)^{4}.$
+By Lemma 4.1, we can bound
+$\displaystyle|\widehat{H}_{\Lambda}(\alpha)|$ $\displaystyle\ll\frac{\Delta_{0}}{N}\sum_{\beta\in\mathcal{G}_{N}}\Bigl(|\widehat{\Lambda}_{X}(\beta)\widehat{\Lambda}_{X}(\alpha-2\beta)|+|\widehat{\Lambda}_{X}(\beta)\widehat{\Lambda}_{X}(\beta-\alpha)|$
+$\displaystyle\qquad\qquad\qquad+|\widehat{\Lambda}_{X}(\alpha-2\beta)\widehat{\Lambda}_{X}(\beta-\alpha)|\Bigr).$
+Each bilinear average is bounded by $O(X\log X)$ by Cauchy–Schwarz and Parseval. For instance,
+$\frac{1}{N}\sum_{\beta\in\mathcal{G}_{N}}|\widehat{\Lambda}_{X}(\beta)\widehat{\Lambda}_{X}(\alpha-2\beta)|\ll X\log X.$
+Here the map $\beta\mapsto\alpha-2\beta$ has fibers of cardinality $2$, since $N=4X$, and this contributes only an absolute constant. Thus
+$|\widehat{H}_{\Lambda}(\alpha)|\ll\Delta_{0}\cdot X\log X,$
+which is the claimed bound. ∎
+4.1.4 Minor arc contributions for the three-term problem
+Define the dyadic minor-arc contribution
+$\mathcal{E}^{(3)}_{\mathrm{minor}}(D,B):=\frac{1}{N}\sum_{\alpha\in\mathfrak{m}_{A}^{(N)}(D,B)}|\widehat{C}_{k}(\alpha)\widehat{H}_{\Lambda}(\alpha)|.$
+Inserting the pointwise estimate for $\widehat{H}_{\Lambda}$ in Corollary 4.4 into the outer sum against the $\alpha_{b,\mathcal{D}}$-admissible $\widehat{C}_{k}$ yields the following.   Proposition 4.5 (Dyadic three-term minor-arc contribution).
+Assume that $\widehat{C}_{k}$ is $\alpha_{b,\mathcal{D}}$-admissible. For every $\epsilon>0$,
+$\mathcal{E}^{(3)}_{\mathrm{minor}}(D,B)\ll_{\epsilon}|\mathcal{C}_{k}|X(\log X)^{5}\left(X^{-1/5}(D^{2}B)^{\alpha_{b,\mathcal{D}}}+(DB)^{-1/3+\epsilon}(D^{2}B)^{\alpha_{b,\mathcal{D}}}\right).$      Proof.
+The packet is contained in the cumulative range $|\eta|<2B$. By (4.1), one has
+$D^{2}(2B)\leq 8X,$
+so admissibility with cumulative parameter $2B$ gives
+$\sum_{\alpha\in\mathfrak{m}_{A}^{(N)}(D,B)}|\widehat{C}_{k}(\alpha)|\ll_{b,\mathcal{D}}|\mathcal{C}_{k}|(D^{2}B)^{\alpha_{b,\mathcal{D}}}.$
+Multiplying by Corollary 4.4 and using $N\asymp X$ proves the proposition. ∎    Theorem 4.6 (Three-term minor-arc bound).
+Assume that $\widehat{C}_{k}$ is $\alpha_{b,\mathcal{D}}$-admissible and that
+$\alpha_{b,\mathcal{D}}<\frac{1}{6}.$
+Then, for every $\epsilon>0$,
+$T_{k}^{(3)}(\mathfrak{m}_{A}^{(N)})\ll_{\epsilon}|\mathcal{C}_{k}|X(\log X)^{7-A\left(\frac{1}{6}-\alpha_{b,\mathcal{D}}-\epsilon\right)}.$
+In particular, after choosing $\epsilon>0$ sufficiently small and then taking $A$ sufficiently large, the minor-arc contribution is smaller than $|\mathcal{C}_{k}|X$ by an arbitrarily large power of $\log X$.    Proof.
+It is enough to consider $0<\epsilon<1/6-\alpha_{b,\mathcal{D}}$; the estimate for larger $\epsilon$ follows from any smaller choice. We sum Proposition 4.5 over all dyadic packets $\mathfrak{m}_{A}^{(N)}(D,B)$. There are $O((\log X)^{2})$ such packets. On the minor arcs,
+$\max(D,B)\gg L.$
+Therefore
+$D^{2}B\gg L,\qquad DB\gg L.$
+Also $D^{2}B\ll X$. Hence
+$X^{-1/5}(D^{2}B)^{\alpha_{b,\mathcal{D}}}\ll(D^{2}B)^{\alpha_{b,\mathcal{D}}-1/5}\ll L^{-(1/5-\alpha_{b,\mathcal{D}})}\leq L^{-(1/6-\alpha_{b,\mathcal{D}}-\epsilon)}.$
+For the second term, since the admissible exponent is nonnegative and $D^{2}B\leq(DB)^{2}$,
+$\displaystyle(DB)^{-1/3+\epsilon}(D^{2}B)^{\alpha_{b,\mathcal{D}}}$ $\displaystyle\leq(DB)^{2\alpha_{b,\mathcal{D}}-1/3+\epsilon}$
+$\displaystyle\ll L^{-(1/3-2\alpha_{b,\mathcal{D}}-\epsilon)}$
+$\displaystyle\leq L^{-(1/6-\alpha_{b,\mathcal{D}}-\epsilon)}.$
+Thus
+$T_{k}^{(3)}(\mathfrak{m}_{A}^{(N)})\ll_{\epsilon}|\mathcal{C}_{k}|X(\log X)^{7}L^{-(1/6-\alpha_{b,\mathcal{D}}-\epsilon)}.$
+Using $L=(\log X)^{A}$ proves the theorem. ∎
+4.2 Major arcs for the three-term problem
+We now evaluate the major-arc contribution. Recall that the major arcs are
+$\alpha=\frac{\ell}{d}+\frac{\eta}{N},\qquad(\ell,d)=1,\qquad d\leq L,\qquad|\eta|\leq L,\qquad L=(\log X)^{A},$
+with $N\ell/d+\eta\in\mathbb{Z}$. As before, we separate the major arcs according to the arithmetic of the denominator. Let
+$\mathfrak{M}_{A,\mathrm{good}}^{(N)}:=\left\{\alpha=\frac{\ell}{d}+\frac{\eta}{N}\in\mathfrak{M}_{A}^{(N)}:p\mid d\Longrightarrow p\mid b\right\},$
+and
+$\mathfrak{M}_{A,\mathrm{bad}}^{(N)}:=\mathfrak{M}_{A}^{(N)}\setminus\mathfrak{M}_{A,\mathrm{good}}^{(N)}.$
+First, we show the bad major arcs are negligible because $\widehat{C}_{k}$ is exponentially small there. On the bad major arcs, we simply invoke the trivial upper bound for $\widehat{H}_{\Lambda}$, see Proposition 2.3, that
+$\displaystyle|\widehat{H}_{\Lambda}(\alpha)|\leq\widehat{H}_{\Lambda}(0)\ll X^{2}(\log X)^{3},$  (4.31)
+where one uses trivial estimate $\Lambda(m)\ll\log X$.   Lemma 4.7 (Bad major arcs).
+There exists $c_{b,\mathcal{D},A}>0$ such that
+$T_{k}^{(3)}(\mathfrak{M}_{A,\mathrm{bad}}^{(N)})\ll_{b,\mathcal{D},A}|\mathcal{C}_{k}|X\exp\!\left(-c_{b,\mathcal{D},A}\frac{\log X}{\log\log X}\right).$      Proof.
+If the reduced denominator of $\alpha$ has a prime factor not dividing $b$, then by Lemma 2.7 the restricted-digit product structure gives
+$|\widehat{C}_{k}(\alpha)|\ll_{b,\mathcal{D},A}|\mathcal{C}_{k}|\exp\!\left(-c_{b,\mathcal{D},A}\frac{\log X}{\log\log X}\right),$
+uniformly for $d\leq L$ and $|\eta|\leq L$. Therefore, by (4.31),
+$\left|T_{k}^{(3)}(\mathfrak{M}_{A,\mathrm{bad}}^{(N)})\right|\ll\frac{1}{N}\#\mathfrak{M}_{A}^{(N)}\cdot X^{2}(\log X)^{3}|\mathcal{C}_{k}|\exp\!\left(-c_{b,\mathcal{D},A}\frac{\log X}{\log\log X}\right).$
+Since $\#\mathfrak{M}_{A}^{(N)}\ll L^{3}$ and $N\asymp X$, the powers of $\log X$ are absorbed into the exponential saving. ∎
+4.2.1 Reduction on the good major arcs
+Set
+$A^{\prime}:=10(A+1),\qquad L^{\prime}:=(\log X)^{A^{\prime}}.$
+Fix $\alpha\in\mathfrak{M}_{A,\mathrm{good}}^{(N)}$. We carry out another major/minor arc decomposition in the $\beta$ variable, by splitting the $\beta$-sum defining $\widehat{H}_{\Lambda}(\alpha)$, see (2.3), according to
+$\beta\in\mathfrak{M}_{A^{\prime}}^{(N)}\qquad\text{and}\qquad\beta\in\mathfrak{m}_{A^{\prime}}^{(N)}.$
+If $\beta\in\mathfrak{m}_{A^{\prime}}^{(N)}$, its selected Dirichlet approximation has $d^{\prime}\max(1,|\eta^{\prime}|)\gg L^{\prime}$. Hence Lemma 2.4, including the rational endpoint, gives
+$|\widehat{\Lambda}_{X}(\beta)|\ll_{A}X(\log X)^{-A^{\prime}/2+4}.$
+By Cauchy–Schwarz and Parseval, allowing for the multiplicity-two map $\beta\mapsto\alpha-2\beta$,
+$\frac{1}{N}\sum_{\beta\in\mathcal{G}_{N}}|\widehat{\Lambda}_{X}(\alpha-2\beta)\widehat{\Lambda}_{X}(\beta-\alpha)|\ll X\log X.$
+Thus the contribution of the terms with $\beta\in\mathfrak{m}_{A^{\prime}}^{(N)}$ is
+$\displaystyle\ll_{A}X^{2}(\log X)^{-A^{\prime}/2+5}\ll_{A}X^{2}(\log X)^{-5A}.$  (4.32)
+It remains to consider $\beta\in\mathfrak{M}_{A^{\prime}}^{(N)}$. Write
+$\beta=\frac{\ell^{\prime}}{d^{\prime}}+\frac{\eta^{\prime}}{N},\qquad(\ell^{\prime},d^{\prime})=1,\qquad d^{\prime}\leq L^{\prime},\qquad|\eta^{\prime}|\leq L^{\prime}.$
+Then
+$\alpha-2\beta=\frac{\ell d^{\prime}-2\ell^{\prime}d}{dd^{\prime}}+\frac{\eta-2\eta^{\prime}}{N},$
+and
+$\beta-\alpha=\frac{\ell^{\prime}d-\ell d^{\prime}}{dd^{\prime}}+\frac{\eta^{\prime}-\eta}{N}.$
+After reducing rational parts, write
+$\displaystyle\frac{\ell d^{\prime}-2\ell^{\prime}d}{dd^{\prime}}=\frac{\ell_{1}}{d_{1}},\qquad(\ell_{1},d_{1})=1,\text{ and, }\frac{\ell^{\prime}d-\ell d^{\prime}}{dd^{\prime}}=\frac{\ell_{2}}{d_{2}},\qquad(\ell_{2},d_{2})=1.$  (4.33)
+Clearly,
+$d_{1}\mid dd^{\prime},\qquad d_{2}\mid dd^{\prime}.$
+Hence
+$d_{1},d_{2}\leq LL^{\prime},$
+and the major-arc approximation Lemma 2.5 applies to the three frequencies
+$\beta,\qquad\alpha-2\beta,\qquad\beta-\alpha,$
+with a logarithmic parameter depending only on $A^{\prime}$. This yields the following main term in major arc:
+$\displaystyle\widehat{H}_{\mathrm{good}}(\alpha):=\frac{1}{N}\sum_{\begin{subarray}{c}\beta\in\mathfrak{M}_{A^{\prime}}^{(N)}\\
+\beta=\frac{\ell^{\prime}}{d^{\prime}}+\frac{\eta^{\prime}}{N}\end{subarray}}$ $\displaystyle\frac{\mu(d^{\prime})}{\phi(d^{\prime})}\frac{\mu(d_{1})}{\phi(d_{1})}\frac{\mu(d_{2})}{\phi(d_{2})}U_{X}\!\left(\frac{\eta^{\prime}}{N}\right)U_{X}\!\left(\frac{\eta-2\eta^{\prime}}{N}\right)U_{X}\!\left(\frac{\eta^{\prime}-\eta}{N}\right),$  (4.34)
+where $d_{1},d_{2}$ are the reduced denominators, see (4.33).   Proposition 4.8 (Reduction to the good-major model).
+For every $A>0$,
+$\sup_{\alpha\in\mathfrak{M}_{A,\mathrm{good}}^{(N)}}\left|\widehat{H}_{\Lambda}(\alpha)-\widehat{H}_{\mathrm{good}}(\alpha)\right|\ll_{A}X^{2}(\log X)^{-A^{\prime}/2+5}.$      Proof.
+The contribution of $\beta\in\mathfrak{m}_{A^{\prime}}^{(N)}$ was estimated above. We therefore restrict to $\beta\in\mathfrak{M}_{A^{\prime}}^{(N)}$, and write
+$\theta_{0}:=\beta,\qquad\theta_{1}:=\alpha-2\beta,\qquad\theta_{2}:=\beta-\alpha.$
+For such a $\beta$, define the corresponding major-arc main terms by
+$\displaystyle\mathcal{M}_{0}$ $\displaystyle:=\frac{\mu(d^{\prime})}{\phi(d^{\prime})}U_{X}\!\left(\frac{\eta^{\prime}}{N}\right),$
+$\displaystyle\mathcal{M}_{1}$ $\displaystyle:=\frac{\mu(d_{1})}{\phi(d_{1})}U_{X}\!\left(\frac{\eta-2\eta^{\prime}}{N}\right),$
+$\displaystyle\mathcal{M}_{2}$ $\displaystyle:=\frac{\mu(d_{2})}{\phi(d_{2})}U_{X}\!\left(\frac{\eta^{\prime}-\eta}{N}\right).$
+We first verify the uniformity needed to apply Lemma 2.5 with the logarithmic parameter $A^{\prime}$. Since $A^{\prime}\geq A$, one has $L\leq L^{\prime}$, and hence
+$d^{\prime}\leq L^{\prime}\leq(L^{\prime})^{2},\qquad d_{1},d_{2}\leq LL^{\prime}\leq(L^{\prime})^{2}.$
+Moreover,
+$|\eta^{\prime}|\leq L^{\prime},\qquad|\eta-2\eta^{\prime}|\leq L+2L^{\prime}\leq 3L^{\prime},\qquad|\eta^{\prime}-\eta|\leq L^{\prime}+L\leq 2L^{\prime}.$
+Thus, uniformly in $\alpha\in\mathfrak{M}_{A,\mathrm{good}}^{(N)}$ and $\beta\in\mathfrak{M}_{A^{\prime}}^{(N)}$,
+$\widehat{\Lambda}_{X}(\theta_{j})=\mathcal{M}_{j}+\mathcal{R}_{j},\qquad\mathcal{R}_{j}\ll_{A^{\prime}}X(\log X)^{-4A^{\prime}}\qquad(j=0,1,2).$
+Since
+$\left|\frac{\mu(q)}{\phi(q)}\right|\leq 1\qquad\text{and}\qquad|U_{X}(t)|\leq X,$
+we also have
+$|\mathcal{M}_{j}|\leq X,\qquad|\widehat{\Lambda}_{X}(\theta_{j})|\ll_{A^{\prime}}X\qquad(j=0,1,2).$
+We now compare the two triple products using the exact telescoping identity
+$\displaystyle\widehat{\Lambda}_{X}(\theta_{0})\widehat{\Lambda}_{X}(\theta_{1})\widehat{\Lambda}_{X}(\theta_{2})-\mathcal{M}_{0}\mathcal{M}_{1}\mathcal{M}_{2}$
+$\displaystyle=\bigl(\widehat{\Lambda}_{X}(\theta_{0})-\mathcal{M}_{0}\bigr)\widehat{\Lambda}_{X}(\theta_{1})\widehat{\Lambda}_{X}(\theta_{2})$
+$\displaystyle+\mathcal{M}_{0}\bigl(\widehat{\Lambda}_{X}(\theta_{1})-\mathcal{M}_{1}\bigr)\widehat{\Lambda}_{X}(\theta_{2})$
+$\displaystyle+\mathcal{M}_{0}\mathcal{M}_{1}\bigl(\widehat{\Lambda}_{X}(\theta_{2})-\mathcal{M}_{2}\bigr).$
+Consequently, for every $\beta\in\mathfrak{M}_{A^{\prime}}^{(N)}$,
+$\displaystyle\left|\widehat{\Lambda}_{X}(\beta)\widehat{\Lambda}_{X}(\alpha-2\beta)\widehat{\Lambda}_{X}(\beta-\alpha)-\mathcal{M}_{0}\mathcal{M}_{1}\mathcal{M}_{2}\right|$
+$\displaystyle\ll_{A^{\prime}}X^{3}(\log X)^{-4A^{\prime}}.$
+The point is that this is a telescoping expansion: each displayed summand contains one major-arc remainder, while the two remaining factors are $O_{A^{\prime}}(X)$. In particular, no product of the three remainders is being used.
+It follows that the total error from the $\beta$-major arcs is
+$\displaystyle\frac{1}{N}\sum_{\beta\in\mathfrak{M}_{A^{\prime}}^{(N)}}\left|\widehat{\Lambda}_{X}(\beta)\widehat{\Lambda}_{X}(\alpha-2\beta)\widehat{\Lambda}_{X}(\beta-\alpha)-\mathcal{M}_{0}\mathcal{M}_{1}\mathcal{M}_{2}\right|$
+$\displaystyle\ll_{A^{\prime}}\frac{\#\mathfrak{M}_{A^{\prime}}^{(N)}}{N}X^{3}(\log X)^{-4A^{\prime}}$
+$\displaystyle\ll_{A}X^{2}(\log X)^{-A^{\prime}},$
+because
+$\#\mathfrak{M}_{A^{\prime}}^{(N)}\ll(L^{\prime})^{3}=(\log X)^{3A^{\prime}},\qquad N\asymp X.$
+Since $A^{\prime}=10(A+1)$, the $\beta$-major-arc error is smaller than $X^{2}(\log X)^{-A^{\prime}/2+5}$. Combining it with the previously established contribution (4.32) of $\beta\in\mathfrak{m}_{A^{\prime}}^{(N)}$ gives
+$\sup_{\alpha\in\mathfrak{M}_{A,\mathrm{good}}^{(N)}}\left|\widehat{H}_{\Lambda}(\alpha)-\widehat{H}_{\mathrm{good}}(\alpha)\right|\ll_{A}X^{2}(\log X)^{-A^{\prime}/2+5},$
+which proves the proposition. ∎
+Since $\#\mathfrak{M}_{A}^{(N)}\ll L^{3}$, $|\widehat{C}_{k}(\alpha)|\leq|\mathcal{C}_{k}|$, and $N\asymp X$, the error in Proposition 4.8 contributes at most
+$\frac{L^{3}}{N}|\mathcal{C}_{k}|X^{2}(\log X)^{-A^{\prime}/2+5}\ll_{A}|\mathcal{C}_{k}|X(\log X)^{-2A}.$
+Consequently,
+$T_{k}^{(3)}(\mathfrak{M}_{A,\mathrm{good}}^{(N)})=\frac{1}{N}\sum_{\alpha\in\mathfrak{M}_{A,\mathrm{good}}^{(N)}}\widehat{H}_{\mathrm{good}}(\alpha)\widehat{C}_{k}(\alpha)+O_{b,\mathcal{D},A}\!\left(|\mathcal{C}_{k}|X(\log X)^{-A}\right).$  (4.35)
+4.2.2 Reduction to smooth $\alpha$
+We can actually reduce from all $\alpha=\frac{\ell}{d}+\frac{\eta}{N}\in\mathfrak{M}_{A,\text{good}}^{(N)}$ to a smaller collection of $\alpha$ where $d$ is squarefree and $d\mid b$.
+Due to the appearance of $\mu(d^{\prime}),\mu(d_{1}),\mu(d_{2})$, every nonzero summand has $d^{\prime},d_{1},d_{2}$ squarefree. Also, every prime factor of the outer denominator $d$ divides $b$.
+We claim that $d$ is squarefree. Suppose that $v:=v_{p}(d)\geq 2$ for some prime $p$, where $v_{p}(n)$ denotes the exponent of $p$ in the prime factorization of $n$. If $p\nmid d^{\prime}$, then
+$\frac{\ell^{\prime}}{d^{\prime}}-\frac{\ell}{d}=\frac{\ell^{\prime}d-\ell d^{\prime}}{dd^{\prime}},\qquad\ell^{\prime}d-\ell d^{\prime}\equiv-\ell d^{\prime}\not\equiv 0\pmod{p}.$
+Thus the reduced denominator $d_{2}$ contains $p^{v}$, contradicting $\mu(d_{2})\neq 0$. If $p\mid d^{\prime}$, write $d^{\prime}=pr^{\prime}$, with $p\nmid r^{\prime}$. After cancelling the evident common factor $p$, one has
+$\frac{\ell^{\prime}}{pr^{\prime}}-\frac{\ell}{p^{v}r}=\frac{p^{v-1}\ell^{\prime}r-\ell r^{\prime}}{p^{v}rr^{\prime}},\qquad p^{v-1}\ell^{\prime}r-\ell r^{\prime}\equiv-\ell r^{\prime}\not\equiv 0\pmod{p}.$
+Again $p^{v}\mid d_{2}$, a contradiction. Thus $d$ is squarefree. Since all its prime factors divide $b$, it follows that $d\mid b$. Hence (4.35) yields the following.   Proposition 4.9 (Reduction to squarefree $b$-smooth denominators).
+$\displaystyle T_{k}^{(3)}(\mathfrak{M}_{A,\mathrm{good}}^{(N)})=\frac{1}{N}\sum_{d\mid b}\sum_{\begin{subarray}{c}1\leq\ell\leq d\\
+(\ell,d)=1\end{subarray}}\sum_{\begin{subarray}{c}|\eta|\leq L\\
+N\frac{\ell}{d}+\eta\in\mathbb{Z}\end{subarray}}\widehat{H}_{\mathrm{good}}(\frac{\ell}{d}+\frac{\eta}{N})\widehat{C}_{k}(\frac{\ell}{d}+\frac{\eta}{N})+O_{b,\mathcal{D},A}\!\left(|\mathcal{C}_{k}|X(\log X)^{-A}\right)$  (4.36)
+We next introduce the projected three-prime local factor that will arise from the good major arcs. Throughout the decoupling argument below, we write
+$L^{\prime}:=(\log X)^{A^{\prime}}$
+for the auxiliary $\beta$-major arc cutoff. For $d\geq 1$ and $(\ell,d)=1$, set
+$S_{1,\mathrm{full}}\!\left(\frac{\ell}{d}\right):=\sum_{d^{\prime}=1}^{\infty}\sum_{\begin{subarray}{c}1\leq\ell^{\prime}\leq d^{\prime}\\
+(\ell^{\prime},d^{\prime})=1\end{subarray}}\frac{\mu(d^{\prime})}{\phi(d^{\prime})}\frac{\mu(d_{1})}{\phi(d_{1})}\frac{\mu(d_{2})}{\phi(d_{2})},$  (4.37)
+where $d_{1},d_{2}$ are the reduced denominators determined by (4.33). We then define
+$\mathfrak{S}_{b}^{(3)}(n):=\sum_{d\mid b}\sum_{\begin{subarray}{c}1\leq\ell\leq d\\
+(\ell,d)=1\end{subarray}}S_{1,\mathrm{full}}\!\left(\frac{\ell}{d}\right)e\!\left(\frac{n\ell}{d}\right).$  (4.38)
+The goal of this subsection is to prove the following:   Proposition 4.10 (Three-term major-arc formula).
+For every sufficiently large $A>0$, one has
+$T_{k}^{(3)}\!\left(\mathfrak{M}_{A}^{(N)}\right)=\sum_{0\leq n<X/2}\mathbf{1}_{\mathcal{C}_{k}}(n)(X-2n)\mathfrak{S}_{b}^{(3)}(n)+O_{b,\mathcal{D},A}\!\left(|\mathcal{C}_{k}|X(\log X)^{-A}\right).$  (4.39)
+For the proof of this proposition, we first need a decoupling lemma as follows.   Lemma 4.11 (Approximate decoupling of the good-major kernel).
+Let
+$\alpha=\frac{\ell}{d}+\frac{\eta}{N}\in\mathfrak{M}_{A,\mathrm{good}}^{(N)},\qquad d\mid b,\qquad|\eta|\leq L.$
+Then we can almost decouple the contributions from $\ell/d$ and $\eta$:
+$\widehat{H}_{\mathrm{good}}\!\left(\frac{\ell}{d}+\frac{\eta}{N}\right)=S_{1,\mathrm{full}}\!\left(\frac{\ell}{d}\right)S_{2,\mathrm{full}}(\eta)+O_{b}(X^{2}(L^{\prime})^{-1}).$  (4.40)
+where
+$S_{2,\mathrm{full}}(\eta):=\sum_{|h|<X/2}(X-2|h|)e\!\left(-\frac{h\eta}{N}\right).$  (4.41)
+Thus $S_{2,\mathrm{full}}$ is the archimedean kernel: it is built from the physical weight $X-2|h|$ imposed by the interval restrictions. Moreover,
+$|S_{2,\mathrm{full}}(\eta)|\ll\frac{X^{2}}{(1+|\eta|)^{2}}.$  (4.42)     Proof.
+We first rewrite the good-major model in a form that separates the arithmetic coefficient from the archimedean kernel. For $d^{\prime}\geq 1$ and $(\ell^{\prime},d^{\prime})=1$, define
+$\mathcal{A}_{\ell,d}(\ell^{\prime},d^{\prime}):=\frac{\mu(d^{\prime})}{\phi(d^{\prime})}\frac{\mu(d_{1})}{\phi(d_{1})}\frac{\mu(d_{2})}{\phi(d_{2})},$
+where $d_{1},d_{2}$ are the reduced denominators appearing in (4.37). Then the definition of $\widehat{H}_{\mathrm{good}}$ gives
+$\displaystyle\widehat{H}_{\mathrm{good}}\!\left(\frac{\ell}{d}+\frac{\eta}{N}\right)$ $\displaystyle=\sum_{d^{\prime}\leq L^{\prime}}\sum_{\begin{subarray}{c}1\leq\ell^{\prime}\leq d^{\prime}\\
+(\ell^{\prime},d^{\prime})=1\end{subarray}}\mathcal{A}_{\ell,d}(\ell^{\prime},d^{\prime})\,S_{2,L^{\prime}}\!\left(\frac{\ell^{\prime}}{d^{\prime}},\eta\right),$  (4.43)
+where
+$S_{2,L^{\prime}}\!\left(\frac{\ell^{\prime}}{d^{\prime}},\eta\right):=\frac{1}{N}\sum_{\begin{subarray}{c}|\eta^{\prime}|\leq L^{\prime}\\
+N\ell^{\prime}/d^{\prime}+\eta^{\prime}\in\mathbb{Z}\end{subarray}}U_{X}\!\left(\frac{\eta^{\prime}}{N}\right)U_{X}\!\left(\frac{\eta-2\eta^{\prime}}{N}\right)U_{X}\!\left(\frac{\eta^{\prime}-\eta}{N}\right).$
+Step 1: Completion of the inner $\eta^{\prime}$-sum. We claim that, uniformly for $d^{\prime}\leq L^{\prime}$, $(\ell^{\prime},d^{\prime})=1$, and $|\eta|\leq L$,
+$S_{2,L^{\prime}}\!\left(\frac{\ell^{\prime}}{d^{\prime}},\eta\right)=S_{2,\mathrm{full}}(\eta)+O(X^{2}(L^{\prime})^{-1}).$  (4.44)
+To prove this, complete the $\eta^{\prime}$-sum to the full residue class
+$\eta^{\prime}\in\mathbb{Z}/N\mathbb{Z}-N\ell^{\prime}/d^{\prime}.$
+Expanding the three $U_{X}$-factors gives
+$\displaystyle\frac{1}{N}\sum_{\eta^{\prime}\in\mathbb{Z}/N\mathbb{Z}-N\ell^{\prime}/d^{\prime}}U_{X}\!\left(\frac{\eta^{\prime}}{N}\right)U_{X}\!\left(\frac{\eta-2\eta^{\prime}}{N}\right)U_{X}\!\left(\frac{\eta^{\prime}-\eta}{N}\right)$  (4.45)
+$\displaystyle\qquad=\sum_{0\leq m_{1},m_{2},m_{3}<X}e\!\left(\frac{(m_{2}-m_{3})\eta}{N}\right)\frac{1}{N}\sum_{\eta^{\prime}\in\mathbb{Z}/N\mathbb{Z}-N\ell^{\prime}/d^{\prime}}e\!\left(\frac{(m_{1}-2m_{2}+m_{3})\eta^{\prime}}{N}\right).$
+Writing $\eta^{\prime}=t-N\ell^{\prime}/d^{\prime}$, with $t\in\mathbb{Z}/N\mathbb{Z}$, gives
+$\displaystyle\frac{1}{N}\sum_{\eta^{\prime}\in\mathbb{Z}/N\mathbb{Z}-N\ell^{\prime}/d^{\prime}}e\!\left(\frac{(m_{1}-2m_{2}+m_{3})\eta^{\prime}}{N}\right)$
+$\displaystyle=e\!\left(-\frac{(m_{1}-2m_{2}+m_{3})\ell^{\prime}}{d^{\prime}}\right)\frac{1}{N}\sum_{t\in\mathbb{Z}/N\mathbb{Z}}e\!\left(\frac{(m_{1}-2m_{2}+m_{3})t}{N}\right).$
+This equals zero unless $m_{1}-2m_{2}+m_{3}\equiv 0\pmod{N}$, and equals one when that congruence holds. Since $0\leq m_{i}<X$ and $N=4X$, one has $|m_{1}-2m_{2}+m_{3}|<2X<N$; hence the congruence is equivalent to the ordinary equality $m_{1}-2m_{2}+m_{3}=0$. Writing the resulting three-term progression as
+$m_{1}=m,\qquad m_{2}=m+h,\qquad m_{3}=m+2h,$
+the common difference $h$ may be positive or negative. The constraints $0\leq m_{i}<X$ imply
+$|h|<\frac{X}{2},$
+and for each such $h$ there are exactly $X-2|h|$ admissible choices of $m$. Since $m_{2}-m_{3}=-h$, the completed sum in (4.45) becomes
+$\sum_{|h|<X/2}(X-2|h|)e\!\left(-\frac{h\eta}{N}\right)=S_{2,\mathrm{full}}(\eta).$
+It remains to bound the omitted tail $|\eta^{\prime}|>L^{\prime}$. Choose representatives of the shifted residue class in $(-N/2,N/2]$. Since $|\eta|\leq L$ and $L^{\prime}\gg L$, for $L^{\prime}<|\eta^{\prime}|\leq N/4$ one has
+$\left|U_{X}\!\left(\frac{\eta^{\prime}}{N}\right)U_{X}\!\left(\frac{\eta-2\eta^{\prime}}{N}\right)U_{X}\!\left(\frac{\eta^{\prime}-\eta}{N}\right)\right|\ll\frac{X^{3}}{|\eta^{\prime}|^{3}}.$
+The shifted lattice has unit spacing, so this portion is
+$\ll\frac{X^{3}}{N}\sum_{r>L^{\prime}}r^{-3}\ll X^{2}(L^{\prime})^{-2}.$
+If $N/4<|\eta^{\prime}|\leq N/2$, the first and third factors are $O(1)$, while
+$\left|U_{X}\!\left(\frac{\eta-2\eta^{\prime}}{N}\right)\right|\ll\frac{X}{1+\operatorname{dist}(2\eta^{\prime}-\eta,N\mathbb{Z})}.$
+The doubling map has bounded multiplicity on the unit-spaced shifted lattice; after division by $N\asymp X$, this range contributes $O(\log X)$. Consequently the omitted tail is
+$O\!\left(X^{2}(L^{\prime})^{-2}+\log X\right)=O\!\left(X^{2}(L^{\prime})^{-1}\right),$
+uniformly in $d^{\prime},\ell^{\prime}$, and $|\eta|\leq L$. This proves (4.44).
+The factor $S_{2,\mathrm{full}}(\eta)$, arising from the interval constraints, can be expressed in terms of Fejér kernels. If $X$ is even, write $X=2M$, then
+$S_{2,\mathrm{full}}(\eta)=2\left|U_{M}\!\left(\frac{\eta}{N}\right)\right|^{2},$
+whereas if $X$ is odd, write $X=2M+1$, then
+$S_{2,\mathrm{full}}(\eta)=\left|U_{M}\!\left(\frac{\eta}{N}\right)\right|^{2}+\left|U_{M+1}\!\left(\frac{\eta}{N}\right)\right|^{2}.$
+The usual geometric-sum estimate now proves (4.42).
+Step 2: Completion of the $d^{\prime}$ sum.
+Define the truncated arithmetic coefficient
+$S_{1,L^{\prime}}\!\left(\frac{\ell}{d}\right):=\sum_{d^{\prime}\leq L^{\prime}}\sum_{\begin{subarray}{c}1\leq\ell^{\prime}\leq d^{\prime}\\
+(\ell^{\prime},d^{\prime})=1\end{subarray}}\mathcal{A}_{\ell,d}(\ell^{\prime},d^{\prime}).$
+We claim that
+$S_{1,L^{\prime}}\!\left(\frac{\ell}{d}\right)=S_{1,\mathrm{full}}\!\left(\frac{\ell}{d}\right)+O_{b}((L^{\prime})^{-1}),$  (4.46)
+where $S_{1,\mathrm{full}}$ is defined in (4.37), and the following upper bound
+$\left|S_{1,\mathrm{full}}\!\left(\frac{\ell}{d}\right)\right|\ll_{b}1.$  (4.47)
+We first note that any prime divisor $p$ of $d^{\prime}$ that is coprime to $2d$ must divide both $d_{1}$ and $d_{2}$. In fact, let $p$ be such a prime divisor. Since $(\ell^{\prime},d^{\prime})=1$, we have $p\nmid\ell^{\prime}$, and since $p\nmid d$,
+$\ell^{\prime}d-\ell d^{\prime}\equiv\ell^{\prime}d\not\equiv 0\pmod{p},$
+while
+$\ell d^{\prime}-2\ell^{\prime}d\equiv-2\ell^{\prime}d\not\equiv 0\pmod{p}.$
+Hence $p$ does not cancel from the denominator $dd^{\prime}$ in either reduced fraction defining $d_{1}$ and $d_{2}$, see (4.33). Thus every prime $p\nmid 2d$ dividing $d^{\prime}$ also divides both $d_{1}$ and $d_{2}$.
+Set
+$r(d^{\prime}):=\prod_{\begin{subarray}{c}p\mid d^{\prime}\\
+p\nmid 2d\end{subarray}}p.$
+If $\mu(d^{\prime})\neq 0$, then $d^{\prime}$ is squarefree, and the preceding paragraph implies
+$r(d^{\prime})\mid d_{1},\qquad r(d^{\prime})\mid d_{2}.$
+Therefore
+$\displaystyle\sum_{\begin{subarray}{c}1\leq\ell^{\prime}\leq d^{\prime}\\
+(\ell^{\prime},d^{\prime})=1\end{subarray}}\left|\mathcal{A}_{\ell,d}(\ell^{\prime},d^{\prime})\right|$ $\displaystyle\leq\sum_{\begin{subarray}{c}1\leq\ell^{\prime}\leq d^{\prime}\\
+(\ell^{\prime},d^{\prime})=1\end{subarray}}\frac{\mu^{2}(d^{\prime})}{\phi(d^{\prime})\phi(r(d^{\prime}))^{2}}$
+$\displaystyle=\frac{\mu^{2}(d^{\prime})}{\phi(r(d^{\prime}))^{2}}.$
+Write $d^{\prime}=qr$, where every prime factor of $q$ divides $2d$, and $(r,2d)=1$. If $\mu^{2}(d^{\prime})\neq 0$, then $q$ is a squarefree divisor of
+$P_{2d}:=\prod_{p\mid 2d}p,$
+and $r(d^{\prime})=r$. Hence
+$\sum_{d^{\prime}\geq 1}\sum_{\begin{subarray}{c}1\leq\ell^{\prime}\leq d^{\prime}\\
+(\ell^{\prime},d^{\prime})=1\end{subarray}}\left|\mathcal{A}_{\ell,d}(\ell^{\prime},d^{\prime})\right|\ll\sum_{q\mid P_{2d}}\sum_{\begin{subarray}{c}r\geq 1\\
+(r,2d)=1\end{subarray}}\frac{\mu^{2}(r)}{\phi(r)^{2}}\ll_{b}1,$
+because $d\mid b$ and $b$ is fixed. This proves (4.47).
+The tail is estimated in the same way:
+$\displaystyle\left|S_{1,\mathrm{full}}\!\left(\frac{\ell}{d}\right)-S_{1,L^{\prime}}\!\left(\frac{\ell}{d}\right)\right|\leq\sum_{d^{\prime}>L^{\prime}}\frac{\mu^{2}(d^{\prime})}{\phi(r(d^{\prime}))^{2}}.$  (4.48)
+Writing again $d^{\prime}=qr$, with $q\mid P_{2d}$, gives
+$\displaystyle\sum_{d^{\prime}>L^{\prime}}\frac{\mu^{2}(d^{\prime})}{\phi(r(d^{\prime}))^{2}}\leq\sum_{q\mid P_{2d}}\sum_{r>L^{\prime}/q}\frac{\mu^{2}(r)}{\phi(r)^{2}}\ll\sum_{q\mid P_{2d}}\frac{q}{L^{\prime}}\ll_{b}(L^{\prime})^{-1},$  (4.49)
+Here we used a standard estimate:
+$\sum_{r>Y}\frac{\mu^{2}(r)}{\phi(r)^{2}}\ll\frac{1}{Y}\qquad(Y\geq 1).$
+Combining (4.48) with (4.49) proves (4.46).
+Finally, we conclude the decoupling. Substituting (4.44) into (4.43) gives
+$\widehat{H}_{\mathrm{good}}\!\left(\frac{\ell}{d}+\frac{\eta}{N}\right)=S_{2,\mathrm{full}}(\eta)S_{1,L^{\prime}}\!\left(\frac{\ell}{d}\right)+O(X^{2}(L^{\prime})^{-1})\sum_{d^{\prime}\leq L^{\prime}}\sum_{\begin{subarray}{c}1\leq\ell^{\prime}\leq d^{\prime}\\
+(\ell^{\prime},d^{\prime})=1\end{subarray}}\left|\mathcal{A}_{\ell,d}(\ell^{\prime},d^{\prime})\right|.$
+The absolute-convergence estimate preceding (4.46) applies equally to its partial sums, so the last double sum is $O_{b}(1)$. Hence
+$\widehat{H}_{\mathrm{good}}\!\left(\frac{\ell}{d}+\frac{\eta}{N}\right)=S_{2,\mathrm{full}}(\eta)S_{1,L^{\prime}}\!\left(\frac{\ell}{d}\right)+O_{b}(X^{2}(L^{\prime})^{-1}).$
+Using (4.46) and the trivial bound
+$|S_{2,\mathrm{full}}(\eta)|\ll X^{2}$
+from (4.42), we obtain
+$S_{2,\mathrm{full}}(\eta)\left(S_{1,L^{\prime}}\!\left(\frac{\ell}{d}\right)-S_{1,\mathrm{full}}\!\left(\frac{\ell}{d}\right)\right)\ll_{b}X^{2}(L^{\prime})^{-1}.$
+Therefore
+$\widehat{H}_{\mathrm{good}}\!\left(\frac{\ell}{d}+\frac{\eta}{N}\right)=S_{1,\mathrm{full}}\!\left(\frac{\ell}{d}\right)S_{2,\mathrm{full}}(\eta)+O_{b}(X^{2}(L^{\prime})^{-1}),$
+as claimed. ∎
+We now use the approximate decoupling to evaluate the good-major contribution.   Proof of Proposition 4.10.
+By the previous reduction to good squarefree $b$-smooth denominators and by Lemma 4.11, we have
+$\displaystyle T_{k}^{(3)}\!\left(\mathfrak{M}_{A,\mathrm{good}}^{(N)}\right)$ $\displaystyle=\frac{1}{N}\sum_{d\mid b}\sum_{\begin{subarray}{c}1\leq\ell\leq d\\
+(\ell,d)=1\end{subarray}}\sum_{\begin{subarray}{c}|\eta|\leq L\\
+N\ell/d+\eta\in\mathbb{Z}\end{subarray}}\widehat{C}_{k}\!\left(\frac{\ell}{d}+\frac{\eta}{N}\right)S_{1,\mathrm{full}}\!\left(\frac{\ell}{d}\right)S_{2,\mathrm{full}}(\eta)$
+$\displaystyle\qquad+O_{b,\mathcal{D}}\!\left(|\mathcal{C}_{k}|XL^{-(1-\alpha_{b,\mathcal{D}})}\right).$  (4.50)
+Indeed, the error term in (4.40) contributes
+$\ll_{b}\frac{X^{2}(L^{\prime})^{-1}}{N}\sum_{d\mid b}\sum_{\begin{subarray}{c}1\leq\ell\leq d\\
+(\ell,d)=1\end{subarray}}\sum_{\begin{subarray}{c}|\eta|\leq L\\
+N\ell/d+\eta\in\mathbb{Z}\end{subarray}}\left|\widehat{C}_{k}\!\left(\frac{\ell}{d}+\frac{\eta}{N}\right)\right|.$
+Since $d\mid b$, the localized hybrid estimate gives
+$\sum_{d\mid b}\sum_{\begin{subarray}{c}1\leq\ell\leq d\\
+(\ell,d)=1\end{subarray}}\sum_{\begin{subarray}{c}|\eta|\leq L\\
+N\ell/d+\eta\in\mathbb{Z}\end{subarray}}\left|\widehat{C}_{k}\!\left(\frac{\ell}{d}+\frac{\eta}{N}\right)\right|\ll_{b,\mathcal{D}}|\mathcal{C}_{k}|L^{\alpha_{b,\mathcal{D}}}.$
+Since $N\asymp X$, this contribution is
+$\ll_{b,\mathcal{D}}|\mathcal{C}_{k}|X(L^{\prime})^{-1}L^{\alpha_{b,\mathcal{D}}}\ll_{b,\mathcal{D}}|\mathcal{C}_{k}|XL^{-(1-\alpha_{b,\mathcal{D}})},$
+because $A^{\prime}\geq A$. This proves the error term in (4.50).
+Step 3: Completion of the remaining $\eta$ sum.
+We now complete the remaining $\eta$ sum in the main term of (4.50). Fix $d\mid b$ and $(\ell,d)=1$. By (4.41), the completed $\eta$ sum is
+$\displaystyle\sum_{\begin{subarray}{c}\eta\;(\mathrm{mod}\,N)\\
+N\ell/d+\eta\in\mathbb{Z}\end{subarray}}S_{2,\mathrm{full}}(\eta)\widehat{C}_{k}\!\left(\frac{\ell}{d}+\frac{\eta}{N}\right)$
+$\displaystyle=\sum_{|h|<X/2}(X-2|h|)\sum_{0\leq n<X}\mathbf{1}_{\mathcal{C}_{k}}(n)e\!\left(\frac{n\ell}{d}\right)\sum_{\begin{subarray}{c}\eta\;(\mathrm{mod}\,N)\\
+N\ell/d+\eta\in\mathbb{Z}\end{subarray}}e\!\left(\frac{(n-h)\eta}{N}\right).$
+To evaluate the inner sum, write
+$\eta=t-\frac{N\ell}{d},\qquad t\in\mathbb{Z}/N\mathbb{Z}.$
+Then
+$\displaystyle\sum_{\begin{subarray}{c}\eta\;(\mathrm{mod}\,N)\\
+N\ell/d+\eta\in\mathbb{Z}\end{subarray}}e\!\left(\frac{(n-h)\eta}{N}\right)$ $\displaystyle=e\!\left(-\frac{(n-h)\ell}{d}\right)\sum_{t\in\mathbb{Z}/N\mathbb{Z}}e\!\left(\frac{(n-h)t}{N}\right).$
+Thus the inner sum vanishes unless
+$n-h\equiv 0\pmod{N}.$
+Since $0\leq n<X$, $|h|<X/2$, and $N>3X$, there is no wraparound, so the congruence is equivalent to $n=h$. In that case the additional phase is $1$, and the inner sum is $N$. Hence only the terms with $h=n\geq 0$ survive, and the completed sum equals
+$N\sum_{0\leq n<X/2}\mathbf{1}_{\mathcal{C}_{k}}(n)(X-2n)e\!\left(\frac{n\ell}{d}\right).$  (4.51)
+It remains to estimate the tail introduced by replacing the truncated sum $|\eta|\leq L$ with the completed $\eta$-sum. By (4.47) and the quadratic decay (4.42) of $|S_{2,\mathrm{full}}(\eta)|$, its contribution to (4.50) is at most
+$\frac{X^{2}}{N}\sum_{d\mid b}\sum_{\begin{subarray}{c}1\leq\ell\leq d\\
+(\ell,d)=1\end{subarray}}\sum_{\begin{subarray}{c}|\eta|>L\\
+N\ell/d+\eta\in\mathbb{Z}\end{subarray}}\frac{\left|\widehat{C}_{k}\!\left(\frac{\ell}{d}+\frac{\eta}{N}\right)\right|}{(1+|\eta|)^{2}}.$
+A dyadic decomposition and admissibility give
+$\displaystyle\sum_{d\mid b}\sum_{\begin{subarray}{c}1\leq\ell\leq d\\
+(\ell,d)=1\end{subarray}}\sum_{\begin{subarray}{c}|\eta|>L\\
+N\ell/d+\eta\in\mathbb{Z}\end{subarray}}\frac{\left|\widehat{C}_{k}\!\left(\frac{\ell}{d}+\frac{\eta}{N}\right)\right|}{(1+|\eta|)^{2}}$
+$\displaystyle\ll_{b,\mathcal{D}}\sum_{\begin{subarray}{c}B>L\\
+B\ \mathrm{dyadic}\end{subarray}}B^{-2}|\mathcal{C}_{k}|B^{\alpha_{b,\mathcal{D}}}\ll_{b,\mathcal{D}}|\mathcal{C}_{k}|L^{-(2-\alpha_{b,\mathcal{D}})}.$
+Since $N\asymp X$, this is $O_{b,\mathcal{D}}(|\mathcal{C}_{k}|XL^{-(2-\alpha_{b,\mathcal{D}})})$, which is smaller than the error already present in (4.50).
+Substituting (4.51) into (4.50), and using the preceding tail estimate, gives
+$\displaystyle T_{k}^{(3)}\!\left(\mathfrak{M}_{A,\mathrm{good}}^{(N)}\right)$ $\displaystyle=\sum_{0\leq n<X/2}\mathbf{1}_{\mathcal{C}_{k}}(n)(X-2n)\sum_{d\mid b}\sum_{\begin{subarray}{c}1\leq\ell\leq d\\
+(\ell,d)=1\end{subarray}}S_{1,\mathrm{full}}\!\left(\frac{\ell}{d}\right)e\!\left(\frac{n\ell}{d}\right)$
+$\displaystyle+O_{b,\mathcal{D}}\!\left(|\mathcal{C}_{k}|XL^{-(1-\alpha_{b,\mathcal{D}})}\right).$
+By the definition of $\mathfrak{S}_{b}^{(3)}(n)$, the inner double sum is precisely
+$\mathfrak{S}_{b}^{(3)}(n).$
+Since every modulus $d$ in its definition divides $b$, $\mathfrak{S}_{b}^{(3)}(n)$ depends only on $n\bmod b$, and hence only on the least significant base-$b$ digit of $n$.
+Therefore
+$T_{k}^{(3)}\!\left(\mathfrak{M}_{A,\mathrm{good}}^{(N)}\right)=\sum_{0\leq n<X/2}\mathbf{1}_{\mathcal{C}_{k}}(n)(X-2n)\mathfrak{S}_{b}^{(3)}(n)+O_{b,\mathcal{D}}\!\left(|\mathcal{C}_{k}|XL^{-(1-\alpha_{b,\mathcal{D}})}\right).$  (4.52)
+The bad-major-arc estimate gives
+$T_{k}^{(3)}\!\left(\mathfrak{M}_{A,\mathrm{bad}}^{(N)}\right)\ll_{b,\mathcal{D},A}|\mathcal{C}_{k}|X(\log X)^{-A}.$
+Combining this with (4.52), and choosing the logarithmic parameter sufficiently large in terms of the prescribed saving $A$, proves (4.39). ∎
+4.2.3 Averaging the three-term local factor
+It remains to average the arithmetic local factor against the archimedean weight arising from the requirement $m,m+n,m+2n\in[0,X)$:
+$\sum_{0\leq n<X/2}\mathbf{1}_{\mathcal{C}_{k}}(n)(X-2n)\mathfrak{S}_{b}^{(3)}(n).$
+As in the prime-pair case, the arithmetic local factor depends only on the final base-$b$ digit. The new feature in the three-term problem is that the cutoff $n<X/2$ is governed by the leading base-$b$ digits. Define
+$\overline{\mathfrak{S}}^{(3)}_{b,\mathcal{D}}:=\frac{1}{|\mathcal{D}|}\sum_{a\in\mathcal{D}}\mathfrak{S}_{b}^{(3)}(a).$  (4.53)
+This is the averaged arithmetic factor over the final digit. We also define the finite-scale averages
+$\kappa_{j}:=\frac{1}{b^{j}|\mathcal{C}_{j}|}\sum_{\begin{subarray}{c}m\in\mathcal{C}_{j}\\
+0\leq m<b^{j}/2\end{subarray}}(b^{j}-2m).$
+The limit
+$\kappa_{b,\mathcal{D}}:=\lim_{j\to\infty}\kappa_{j}$  (4.54)
+exists, as proved below. We call $\kappa_{b,\mathcal{D}}$ the archimedean factor, since it is the limiting normalized average of the physical weight $(1-2m/b^{j})_{+}$ over $\mathcal{C}_{j}$.   Proposition 4.12.
+One has
+$\sum_{0\leq n<X/2}\mathbf{1}_{\mathcal{C}_{k}}(n)(X-2n)\mathfrak{S}_{b}^{(3)}(n)=\kappa_{b,\mathcal{D}}\,\overline{\mathfrak{S}}^{(3)}_{b,\mathcal{D}}\,X|\mathcal{C}_{k}|+O_{b,\mathcal{D}}(|\mathcal{C}_{k}|).$  (4.55)
+Moreover, the leading coefficient
+$\kappa_{b,\mathcal{D}}\,\overline{\mathfrak{S}}^{(3)}_{b,\mathcal{D}}>0$
+if and only if
+$\min\mathcal{D}<\frac{b-1}{2}\qquad\text{and}\qquad\mathcal{D}\cap\gcd(b,6)\mathbb{Z}\neq\emptyset.$      Proof.
+Existence of the archimedean factor. Let
+$f(x):=\begin{cases}1-2x,&0\leq x<1/2,\\
+0,&1/2\leq x\leq 1.\end{cases}$
+Then
+$\kappa_{j}=\frac{1}{|\mathcal{C}_{j}|}\sum_{m\in\mathcal{C}_{j}}f\!\left(\frac{m}{b^{j}}\right).$
+Every element of $\mathcal{C}_{j+1}$ has a unique representation
+$n=a+bm,\qquad a\in\mathcal{D},\qquad m\in\mathcal{C}_{j}.$
+Hence
+$\kappa_{j+1}=\frac{1}{|\mathcal{D}|\,|\mathcal{C}_{j}|}\sum_{a\in\mathcal{D}}\sum_{m\in\mathcal{C}_{j}}f\!\left(\frac{m}{b^{j}}+\frac{a}{b^{j+1}}\right).$
+Since $f$ is Lipschitz and $0\leq a\leq b-1$, it follows that
+$|\kappa_{j+1}-\kappa_{j}|\ll_{b}b^{-j}.$
+Thus $(\kappa_{j})_{j\geq 1}$ is Cauchy, and its limit $\kappa_{b,\mathcal{D}}$ exists.
+Clearly, we also have
+$|\kappa_{j}-\kappa_{b,\mathcal{D}}|\ll_{b}b^{-j}.$
+Define
+$H_{j}:=\sum_{\begin{subarray}{c}m\in\mathcal{C}_{j}\\
+0\leq m<b^{j}/2\end{subarray}}(b^{j}-2m).$
+By the definition of $\kappa_{j}$,
+$H_{j}=b^{j}|\mathcal{C}_{j}|\kappa_{j}.$
+Therefore
+$H_{j}=\kappa_{b,\mathcal{D}}\,b^{j}|\mathcal{C}_{j}|+O_{b,\mathcal{D}}(|\mathcal{C}_{j}|).$  (4.56)
+Weighted average. Write
+$n=a+bm,\qquad a\in\mathcal{D},\qquad m\in\mathcal{C}_{k-1}.$
+Since every modulus $d$ appearing in the definition of $\mathfrak{S}_{b}^{(3)}$ divides $b$, $\mathfrak{S}_{b}^{(3)}(n)$ depends only on the least significant base-$b$ digit $a$. Thus
+$\mathfrak{S}_{b}^{(3)}(n)=\mathfrak{S}_{b}^{(3)}(a).$
+Consequently,
+$\displaystyle\sum_{0\leq n<X/2}\mathbf{1}_{\mathcal{C}_{k}}(n)(X-2n)\mathfrak{S}_{b}^{(3)}(n)$
+$\displaystyle=\sum_{a\in\mathcal{D}}\mathfrak{S}_{b}^{(3)}(a)\sum_{\begin{subarray}{c}m\in\mathcal{C}_{k-1}\\
+a+bm<X/2\end{subarray}}(X-2a-2bm).$
+For fixed $a\in\mathcal{D}$,
+$a+bm<\frac{X}{2}\quad\Longleftrightarrow\quad m<\frac{b^{k-1}}{2}-\frac{a}{b}.$
+Since $0\leq a/b<1$, this range differs from $m<b^{k-1}/2$ by at most one integer. Moreover,
+$X-2a-2bm=b(b^{k-1}-2m)-2a.$
+The possible boundary term is $O_{b}(1)$, while the contribution of $-2a$ is $O_{b}(|\mathcal{C}_{k-1}|)$. Hence, uniformly in $a\in\mathcal{D}$,
+$\sum_{\begin{subarray}{c}m\in\mathcal{C}_{k-1}\\
+a+bm<X/2\end{subarray}}(X-2a-2bm)=bH_{k-1}+O_{b}(|\mathcal{C}_{k-1}|).$
+It follows that
+$\displaystyle\sum_{0\leq n<X/2}\mathbf{1}_{\mathcal{C}_{k}}(n)(X-2n)\mathfrak{S}_{b}^{(3)}(n)$
+$\displaystyle=bH_{k-1}\sum_{a\in\mathcal{D}}\mathfrak{S}_{b}^{(3)}(a)+O_{b,\mathcal{D}}(|\mathcal{C}_{k}|).$
+By (4.56),
+$bH_{k-1}=\kappa_{b,\mathcal{D}}X|\mathcal{C}_{k-1}|+O_{b,\mathcal{D}}(|\mathcal{C}_{k-1}|).$
+Also, by the definition of $\overline{\mathfrak{S}}^{(3)}_{b,\mathcal{D}}$,
+$\sum_{a\in\mathcal{D}}\mathfrak{S}_{b}^{(3)}(a)=|\mathcal{D}|\,\overline{\mathfrak{S}}^{(3)}_{b,\mathcal{D}},$
+while
+$|\mathcal{C}_{k}|=|\mathcal{D}|\,|\mathcal{C}_{k-1}|.$
+Combining these identities gives
+$\displaystyle\sum_{0\leq n<X/2}\mathbf{1}_{\mathcal{C}_{k}}(n)(X-2n)\mathfrak{S}_{b}^{(3)}(n)$
+$\displaystyle=\kappa_{b,\mathcal{D}}\,\overline{\mathfrak{S}}^{(3)}_{b,\mathcal{D}}\,X|\mathcal{C}_{k}|+O_{b,\mathcal{D}}(|\mathcal{C}_{k}|).$
+This proves (4.55).
+Positivity of the leading coefficient. It remains to determine when the product of the arithmetic factor $\overline{\mathfrak{S}}^{(3)}_{b,\mathcal{D}}$ and the archimedean factor $\kappa_{b,\mathcal{D}}$ is positive. We treat the two factors separately.
+Arithmetic factor. Concerning this factor, we have:   Lemma 4.13 (Evaluation of the three-prime local factor).
+Let
+$S_{0}:=S_{1,\mathrm{full}}(1).$
+Then
+$S_{0}=2\prod_{p>2}\left(1-\frac{1}{(p-1)^{2}}\right)>0.$  (4.57)
+Moreover,
+$S_{1,\mathrm{full}}\!\left(\frac{\ell}{d}\right)=0$
+unless $d$ is squarefree, while for squarefree $d$,
+$S_{1,\mathrm{full}}\!\left(\frac{\ell}{d}\right)=S_{0}\prod_{\begin{subarray}{c}p\mid d\\
+p>2\end{subarray}}\frac{2}{(p-1)(p-2)}.$  (4.58)
+Consequently,
+$\mathfrak{S}_{b}^{(3)}(n)=S_{0}\prod_{p\mid b}\left(1+\beta_{p}c_{p}(n)\right),$  (4.59)
+where
+$\beta_{2}:=1,\qquad\beta_{p}:=\frac{2}{(p-1)(p-2)}\quad(p>2).$
+In particular,
+$\mathfrak{S}_{b}^{(3)}(n)\geq 0\qquad(n\in\mathbb{Z}),$
+and
+$\mathfrak{S}_{b}^{(3)}(n)>0\quad\Longleftrightarrow\quad\gcd(b,6)\mid n.$  (4.60)
+Hence the average
+$\overline{\mathfrak{S}}_{b,\mathcal{D}}^{(3)}>0\quad\Longleftrightarrow\quad\mathcal{D}\cap\gcd(b,6)\mathbb{Z}\neq\emptyset.$
+The proof is deferred to appendix B.
+Archimedean factor. Let
+$a_{*}:=\min\mathcal{D}.$
+Suppose first that
+$a_{*}\geq\frac{b-1}{2}.$
+Every $m\in\mathcal{C}_{j}$ satisfies
+$m\geq a_{*}\frac{b^{j}-1}{b-1}.$
+Thus, if $m<b^{j}/2$, then $m$ can only lie within $O_{b}(1)$ of the boundary $b^{j}/2$, and hence
+$b^{j}-2m\ll_{b}1.$
+Consequently,
+$H_{j}\ll_{b}|\mathcal{C}_{j}|,\qquad\kappa_{j}\ll_{b}b^{-j},$
+and therefore
+$\kappa_{b,\mathcal{D}}=0.$
+Conversely, suppose
+$a_{*}<\frac{b-1}{2}.$
+Choose $J$ sufficiently large that
+$\frac{a_{*}}{b-1}(1-b^{-J})+b^{-J}<\frac{1}{2}.$
+For $j\geq J$, consider those elements of $\mathcal{C}_{j}$ whose $J$ most significant base-$b$ digits are all equal to $a_{*}$. There are $r^{j-J}$ such elements. For every such $m$,
+$\frac{m}{b^{j}}\leq\frac{a_{*}}{b-1}(1-b^{-J})+b^{-J}<\frac{1}{2}.$
+Hence there exists $\sigma=\sigma_{b,\mathcal{D}}>0$ such that
+$b^{j}-2m\geq 2\sigma b^{j}$
+for all these $m$. It follows that
+$\kappa_{j}=\frac{H_{j}}{b^{j}|\mathcal{C}_{j}|}\geq 2\sigma\,r^{-J}>0$
+uniformly for $j\geq J$. Passing to the limit gives
+$\kappa_{b,\mathcal{D}}>0.$
+Thus
+$\kappa_{b,\mathcal{D}}>0\quad\Longleftrightarrow\quad\min\mathcal{D}<\frac{b-1}{2}.$
+Combining the arithmetic and archimedean criteria gives
+$\kappa_{b,\mathcal{D}}\,\overline{\mathfrak{S}}^{(3)}_{b,\mathcal{D}}>0$
+if and only if
+$\min\mathcal{D}<\frac{b-1}{2}\qquad\text{and}\qquad\mathcal{D}\cap\gcd(b,6)\mathbb{Z}\neq\emptyset,$
+as claimed. ∎
+We are now in a position to complete the proof of Theorem 1.5.   Proof of Theorem 1.5.
+Recall the following decomposition:
+$T_{k}^{(3)}=T_{k}^{(3)}(\mathfrak{M}_{A}^{(N)})+T_{k}^{(3)}(\mathfrak{m}_{A}^{(N)}).$
+Strictly speaking, for a prescribed logarithmic saving $A>0$, the major/minor arc parameter is chosen sufficiently large in terms of this $A$.
+By the three-term minor-arc estimate, Theorem 4.6,
+$T_{k}^{(3)}(\mathfrak{m}_{A}^{(N)})\ll_{b,\mathcal{D},A}|\mathcal{C}_{k}|X(\log X)^{-A}.$
+On the major arcs, Proposition 4.10 gives
+$T_{k}^{(3)}(\mathfrak{M}_{A}^{(N)})=\sum_{0\leq n<X/2}\mathbf{1}_{\mathcal{C}_{k}}(n)(X-2n)\mathfrak{S}_{b}^{(3)}(n)+O_{b,\mathcal{D},A}\!\left(|\mathcal{C}_{k}|X(\log X)^{-A}\right).$
+Finally, Proposition 4.12 evaluates the arithmetic local factor against the archimedean weight:
+$\sum_{0\leq n<X/2}\mathbf{1}_{\mathcal{C}_{k}}(n)(X-2n)\mathfrak{S}_{b}^{(3)}(n)=\kappa_{b,\mathcal{D}}\,\overline{\mathfrak{S}}^{(3)}_{b,\mathcal{D}}\,X|\mathcal{C}_{k}|+O_{b,\mathcal{D}}(|\mathcal{C}_{k}|).$
+The final error term $O_{b,\mathcal{D}}(|\mathcal{C}_{k}|)$ is absorbed into
+$O_{b,\mathcal{D},A}\!\left(|\mathcal{C}_{k}|X(\log X)^{-A}\right)$
+for $X$ sufficiently large. Combining the preceding three estimates gives the stated asymptotic formula. The non-vanishing criterion for $\kappa_{b,\mathcal{D}}\,\overline{\mathfrak{S}}^{(3)}_{b,\mathcal{D}}$ is exactly the one proved in Proposition 4.12. ∎
+5 Alternative-range variants
+For $j\in\{1,2,3\}$, put
+$\Lambda_{jX}(m):=\Lambda(m)\mathbf{1}_{[0,jX)}(m),\qquad\widehat{\Lambda}_{jX}(\theta):=\sum_{0\leq m<jX}\Lambda(m)e(m\theta).$
+All prime exponential-sum estimates used above remain valid uniformly for $j\in\{1,2,3\}$. In particular, if $N\asymp X$, $d\sim D$, $|\eta|\sim B$, and $D^{2}B\ll N$, then
+$\left|\widehat{\Lambda}_{jX}\left(\frac{\ell}{d}+\frac{\eta}{N}\right)\right|\ll\left(X^{4/5}+\frac{X}{(DB)^{1/2}}+X^{1/2}(DB)^{1/2}\right)(\log X)^{4}.$  (5.1)
+The corresponding rational-endpoint estimate, major-arc approximation, and Parseval bound also hold uniformly in $j$. Thus all minor-arc estimates and all arithmetic major-arc reductions from the preceding sections carry over without change.   Proofs of Theorems 1.6 and 1.7.
+For the two-term problem, take $N=3X$. Fourier inversion gives
+$T_{k,\mathrm{alt}}^{(2)}=\frac{1}{N}\sum_{\alpha\in\mathcal{G}_{N}}\widehat{\Lambda}_{X}(-\alpha)\widehat{\Lambda}_{2X}(\alpha)\widehat{C}_{k}(-\alpha).$
+There is no wraparound since $m,n<X$ implies $m+n<2X<N$. By the fixed-dilation observation above, the proof of the two-term major- and minor-arc estimates applies verbatim. The arithmetic local factor is therefore still $\mathfrak{S}_{b}^{(2)}(n)$. The only change is that the completed archimedean weight is
+$\#\{0\leq m<X:m+n<2X\}=X\qquad(0\leq n<X).$
+Thus the normalized archimedean factor is $1$. Consequently,
+$\displaystyle T_{k,\mathrm{alt}}^{(2)}$ $\displaystyle=X\sum_{0\leq n<X}\mathbf{1}_{\mathcal{C}_{k}}(n)\mathfrak{S}_{b}^{(2)}(n)+O_{b,\mathcal{D},A}\!\left(|\mathcal{C}_{k}|X(\log X)^{-A}\right)$
+$\displaystyle=\overline{\mathfrak{S}}^{(2)}_{b,\mathcal{D}}X|\mathcal{C}_{k}|+O_{b,\mathcal{D},A}\!\left(|\mathcal{C}_{k}|X(\log X)^{-A}\right).$
+For the three-term problem, take $N=4X$ and define
+$\widehat{H}_{\Lambda,\mathrm{alt}}(\alpha):=\frac{1}{N}\sum_{\beta\in\mathcal{G}_{N}}\widehat{\Lambda}_{X}(\beta)\widehat{\Lambda}_{2X}(\alpha-2\beta)\widehat{\Lambda}_{3X}(\beta-\alpha).$
+Then
+$T_{k,\mathrm{alt}}^{(3)}=\frac{1}{N}\sum_{\alpha\in\mathcal{G}_{N}}\widehat{H}_{\Lambda,\mathrm{alt}}(\alpha)\widehat{C}_{k}(\alpha).$
+The proof of the three-point minor-arc lemma depends only on the three frequencies and the corresponding prime-sum estimates, so it applies unchanged. The rational major-arc coefficients are also unchanged, and hence the arithmetic local factor is again $\mathfrak{S}_{b}^{(3)}(n)$.
+The completed archimedean weight is
+$W_{X}(h):=\#\left\{0\leq m<X:0\leq m+h<2X,\;0\leq m+2h<3X\right\}.$
+This is a compactly supported piecewise-affine function with
+$W_{X}(n)=X\qquad(0\leq n<X).$
+Thus the normalized archimedean factor is again $1$. Its second discrete difference has bounded $\ell^{1}$-norm, giving the same quadratic decay needed to complete the major-arc sums. Therefore
+$\displaystyle T_{k,\mathrm{alt}}^{(3)}$ $\displaystyle=X\sum_{0\leq n<X}\mathbf{1}_{\mathcal{C}_{k}}(n)\mathfrak{S}_{b}^{(3)}(n)+O_{b,\mathcal{D},A}\!\left(|\mathcal{C}_{k}|X(\log X)^{-A}\right)$
+$\displaystyle=\overline{\mathfrak{S}}^{(3)}_{b,\mathcal{D}}X|\mathcal{C}_{k}|+O_{b,\mathcal{D},A}\!\left(|\mathcal{C}_{k}|X(\log X)^{-A}\right),$
+as claimed. ∎
+6 From von Mangoldt weights to genuine prime configurations
+The four asymptotic formulae established above are stated with von Mangoldt weights. Since $\Lambda$ is supported on prime powers, we must remove the terms in which at least one prime variable is a proper prime power. To obtain nontrivial configurations, we must also exclude the diagonal $n=0$, but only when it is present. If $0\notin\mathcal{C}_{k}$, then $n=0$ does not occur in any of the four counting functions, and every restricted-digit difference is already positive.   Lemma 6.1 (Removing proper prime powers and the diagonal).
+In either the original or the alternative pair range, the total contribution from configurations in which at least one of $m$ and $m+n$ is a proper prime power is
+$O\!\left(|\mathcal{C}_{k}|X^{1/2}(\log X)^{2}\right).$
+In either the original or the alternative three-term range, the total contribution from configurations in which at least one of
+$m,\qquad m+n,\qquad m+2n$
+is a proper prime power is
+$O\!\left(|\mathcal{C}_{k}|X^{1/2}(\log X)^{3}\right).$
+If $0\in\mathcal{C}_{k}$, then the diagonal $n=0$ contributes
+$O\!\left(X(\log X)^{2}\right)$
+to either pair count and
+$O\!\left(X(\log X)^{3}\right)$
+to either three-term count. If $0\notin\mathcal{C}_{k}$, no diagonal term occurs. All of these quantities are $o(X|\mathcal{C}_{k}|)$.    Proof.
+All von Mangoldt arguments occurring in the four counting functions are less than $3X$. Let
+$\mathcal{Q}_{X}:=\left\{p^{\nu}\leq 3X:p\ \text{prime},\ \nu\geq 2\right\}$
+be the set of proper prime powers in this range. We have
+$\displaystyle|\mathcal{Q}_{X}|\leq\sum_{2\leq\nu\leq\log_{2}(3X)}(3X)^{1/\nu}\ll X^{1/2}+X^{1/3}\log X\ll X^{1/2}.$
+Consider first either of the pair counts. After choosing $n\in\mathcal{C}_{k}$, a proper prime power $q\in\mathcal{Q}_{X}$, and which one of the two linear forms
+$m,\qquad m+n$
+is equal to $q$, the starting point $m$ is determined. Ignoring the range restrictions can only enlarge the count. Since each von Mangoldt factor is $O(\log X)$, the total contribution of such configurations is
+$\ll|\mathcal{C}_{k}|\,|\mathcal{Q}_{X}|\,(\log X)^{2}\ll|\mathcal{C}_{k}|X^{1/2}(\log X)^{2}.$
+The three-term case is identical. After choosing $n$, a proper prime power, and which one of
+$m,\qquad m+n,\qquad m+2n$
+takes that value, $m$ is determined. Since there are now three von Mangoldt factors, the total contribution is
+$\ll|\mathcal{C}_{k}|\,|\mathcal{Q}_{X}|\,(\log X)^{3}\ll|\mathcal{C}_{k}|X^{1/2}(\log X)^{3}.$
+It remains to consider the diagonal. If $0\notin\mathcal{C}_{k}$, then the factor $\mathbf{1}_{\mathcal{C}_{k}}(n)$ excludes $n=0$, so there is nothing to remove. If $0\in\mathcal{C}_{k}$, then the diagonal contributions to the pair and three-term counts are respectively
+$\sum_{0\leq m<X}\Lambda(m)^{2}\ll X(\log X)^{2}$
+and
+$\sum_{0\leq m<X}\Lambda(m)^{3}\ll X(\log X)^{3}.$
+Finally,
+$|\mathcal{C}_{k}|=r^{k}=X^{\log_{b}r},\qquad r\geq 2.$
+Hence
+$X^{1/2}(\log X)^{3}=o(X)$
+and
+$X(\log X)^{3}=o\!\left(X|\mathcal{C}_{k}|\right).$
+The same conclusions hold with the smaller logarithmic powers appearing above, and the proof is complete. ∎    Corollary 6.2 (Nontrivial genuine-prime configurations).
+Consider either the original or the alternative pair range. If the leading constant in the corresponding asymptotic formula is positive, then, for all sufficiently large $k$, the number of choices of $(m,n)$ in that range such that
+$n\in\mathcal{C}_{k}\setminus\{0\},\qquad m,\ m+n\ \text{are prime},$
+is
+$\gg_{b,\mathcal{D}}\frac{X|\mathcal{C}_{k}|}{(\log X)^{2}}.$
+Similarly, consider either the original or the alternative three-term range. If the leading constant in the corresponding asymptotic formula is positive, then the number of choices of $(m,n)$ in that range such that
+$n\in\mathcal{C}_{k}\setminus\{0\},\qquad m,\ m+n,\ m+2n\ \text{are prime},$
+is
+$\gg_{b,\mathcal{D}}\frac{X|\mathcal{C}_{k}|}{(\log X)^{3}}.$
+In particular, the three-term results produce nontrivial arithmetic progressions of primes with positive restricted-digit common difference.    Proof.
+Suppose first that the relevant pair constant is positive. The corresponding asymptotic formula, together with Lemma 6.1, shows that the von Mangoldt-weighted contribution from configurations with $n>0$ and both prime variables genuine primes is
+$\gg_{b,\mathcal{D}}X|\mathcal{C}_{k}|.$
+Each such configuration has weight at most
+$(\log(2X))^{2}\ll(\log X)^{2}.$
+Dividing by this upper bound gives the asserted unweighted pair count.
+The same argument applies to the three-term counts. After removing proper prime powers and the diagonal, the remaining weighted contribution is
+$\gg_{b,\mathcal{D}}X|\mathcal{C}_{k}|,$
+and each genuine-prime progression has weight at most
+$(\log(3X))^{3}\ll(\log X)^{3}.$
+This proves the three-term lower bound. ∎
+7 A transfer-operator bound for the Fourier exponent
+The main results of the paper are stated in terms of the admissibility exponent $\alpha_{b,\mathcal{D}}$ appearing in the localized hybrid Fourier estimate (1.1). The purpose of this section is to explain one standard way of understanding and estimating such exponents. The material here should be viewed as a useful supplement to the main argument: it gives intuition for the size of $\alpha_{b,\mathcal{D}}$ and provides a practical way to approximate admissible exponents in concrete digit examples.
+The point of view is to encode the product structure of $\widehat{C}_{k}$ by a positive transfer operator. The spectral radius of this operator gives an upper bound for the growth of the relevant localized $\ell^{1}$-norms. This is closely related to the Riesz-product and Fourier analysis of restricted-digit sets in the work of Maynard [33, 34].
+Transfer-operator methods are also standard in the study of dynamically defined Cantor-type sets and fractal dimension estimates [1, 26]. We include the details here because they give a convenient way to test the admissibility hypothesis for explicit digit sets.
+Let
+$\mathcal{D}\subset\{0,1,\dots,b-1\},\qquad r:=|\mathcal{D}|.$
+Define the one-step digit polynomial
+$P_{\mathcal{D}}(x):=\sum_{a\in\mathcal{D}}e(ax).$
+Then the Fourier transform of the fixed-length restricted-digit set satisfies
+$|\widehat{C}_{k}(\theta)|=\prod_{j=0}^{k-1}|P_{\mathcal{D}}(b^{j}\theta)|.$
+We associate to $(b,\mathcal{D})$ the normalized positive transfer operator $\mathcal{L}_{b,\mathcal{D}}$:
+$(\mathcal{L}_{b,\mathcal{D}}F)(x):=\frac{1}{r}\sum_{m=0}^{b-1}\left|P_{\mathcal{D}}\!\left(\frac{x+m}{b}\right)\right|F\!\left(\frac{x+m}{b}\right),\qquad x\in\mathbb{T}.$
+Let $\rho(\mathcal{L}_{b,\mathcal{D}})$ denote its spectral radius on $C(\mathbb{T})$.
+The goal of this section is to show that, for every $\varepsilon>0$, the exponent
+$\log_{b}\!\bigl(\rho(\mathcal{L}_{b,\mathcal{D}})\bigr)+\varepsilon$
+is admissible in the sense of (1.1). We first record a standard sampling consequence of a uniform grid bound.   Lemma 7.1 (A sampling consequence of a uniform grid bound).
+Let $M\geq 1$ be an integer and let $0<c\leq 1$. Let $F$ be a trigonometric polynomial whose frequencies have modulus $<M$. Suppose that a finite multiset $\Xi\subset\mathbb{T}$ has at most $K$ points, counted with multiplicity, in every interval of length $c/M$. Then
+$\sum_{\xi\in\Xi}|F(\xi)|\ll_{c}KM\int_{\mathbb{T}}|F(u)|\,du\ll_{c}K\sup_{x\in\mathbb{T}}\sum_{a=0}^{M-1}\left|F\!\left(\frac{x+a}{M}\right)\right|.$      Proof.
+Let $V_{M}$ be a de la Vallée Poussin kernel which reproduces all frequencies of modulus $<M$ and satisfies
+$|V_{M}(u)|\ll\frac{M}{1+M^{2}\|u\|^{2}}.$
+Then $F=F*V_{M}$. For fixed $u\in\mathbb{T}$, decompose $\mathbb{T}$ into the sets
+$\left\{v\in\mathbb{T}:\frac{jc}{M}\leq\|v-u\|<\frac{(j+1)c}{M}\right\},\qquad j\geq 0.$
+Each such set is the union of at most two intervals of length $c/M$, and hence contains at most $2K$ points of $\Xi$, counted with multiplicity. Therefore
+$\displaystyle\sum_{\xi\in\Xi}|V_{M}(\xi-u)|$ $\displaystyle\ll KM\sum_{j\geq 0}\frac{1}{1+c^{2}j^{2}}$
+$\displaystyle\ll_{c}KM.$
+Using the convolution representation and interchanging the finite sum with the integral, we obtain
+$\displaystyle\sum_{\xi\in\Xi}|F(\xi)|$ $\displaystyle\leq\int_{\mathbb{T}}|F(u)|\sum_{\xi\in\Xi}|V_{M}(\xi-u)|\,du$
+$\displaystyle\ll_{c}KM\int_{\mathbb{T}}|F(u)|\,du.$
+Finally, by the change of variables $u=(x+a)/M$,
+$\displaystyle\int_{0}^{1}\sum_{a=0}^{M-1}\left|F\!\left(\frac{x+a}{M}\right)\right|\,dx$ $\displaystyle=\sum_{a=0}^{M-1}M\int_{a/M}^{(a+1)/M}|F(u)|\,du$
+$\displaystyle=M\int_{\mathbb{T}}|F(u)|\,du.$
+The integral on the left is bounded above by the corresponding supremum over $x$, which proves the second estimate. ∎    Proposition 7.2 (A transfer-operator sufficient condition for admissibility).
+Let $\rho(\mathcal{L}_{b,\mathcal{D}})$ be the spectral radius. Then, for every $\varepsilon>0$, the localized hybrid estimate
+$\sum_{\begin{subarray}{c}d\sim D\end{subarray}}\sum_{\begin{subarray}{c}1\leq\ell\leq d\\
+(\ell,d)=1\end{subarray}}\sum_{\begin{subarray}{c}|\eta|<B\\
+N\ell/d+\eta\in\mathbb{Z}\end{subarray}}\left|\widehat{C}_{k}\!\left(\frac{\ell}{d}+\frac{\eta}{N}\right)\right|\ll_{\varepsilon,b,\mathcal{D}}|\mathcal{C}_{k}|\,(D^{2}B)^{\log_{b}(\rho(\mathcal{L}_{b,\mathcal{D}}))+\varepsilon}$  (7.1)
+holds uniformly for $D,B\geq 1$ in the range
+$3X\leq N\leq 4X,\qquad D^{2}B\leq 8X.$
+Consequently, in the notation of (1.1), one may take
+$\alpha_{b,\mathcal{D}}=\log_{b}(\rho(\mathcal{L}_{b,\mathcal{D}}))+\varepsilon$
+for any fixed $\varepsilon>0$.    Proof.
+The product formula
+$\widehat{C}_{k_{0}}(\theta)=\prod_{j=0}^{k_{0}-1}P_{\mathcal{D}}(b^{j}\theta)$
+implies that the normalized $b$-adic $\ell^{1}$-sums of $\widehat{C}_{k_{0}}$ are generated by the iterates of $\mathcal{L}_{b,\mathcal{D}}$. More precisely, for every $k_{0}\geq 1$ and every $x\in\mathbb{T}$, one has
+$\frac{1}{r^{k_{0}}}\sum_{a=0}^{b^{k_{0}}-1}\left|\widehat{C}_{k_{0}}\!\left(\frac{x+a}{b^{k_{0}}}\right)\right|=((\mathcal{L}_{b,\mathcal{D}})^{k_{0}}\mathbf{1})(x).$  (7.2)
+Taking $x=0$ in (7.2) and retaining the term $a=0$ shows that $\|(\mathcal{L}_{b,\mathcal{D}})^{k_{0}}\|_{L^{\infty}\to L^{\infty}}\geq 1$ for every $k_{0}$, and hence $\rho(\mathcal{L}_{b,\mathcal{D}})\geq 1$. By the spectral-radius formula, for every $\varepsilon>0$ there is a constant $C_{\varepsilon,b,\mathcal{D}}$ such that
+$\|(\mathcal{L}_{b,\mathcal{D}})^{k_{0}}\|_{L^{\infty}\to L^{\infty}}\leq C_{\varepsilon,b,\mathcal{D}}b^{{k_{0}}(\log_{b}(\rho(\mathcal{L}_{b,\mathcal{D}}))+\varepsilon)}\qquad({k_{0}}\geq 1).$
+Indeed, Gelfand’s formula gives
+$\lim_{k_{0}\to\infty}\|(\mathcal{L}_{b,\mathcal{D}})^{k_{0}}\|_{L^{\infty}\to L^{\infty}}^{1/k_{0}}=\rho(\mathcal{L}_{b,\mathcal{D}});$
+the finitely many remaining values of $k_{0}$ are absorbed into $C_{\varepsilon,b,\mathcal{D}}$. Combining this with (7.2) yields
+$\sup_{x\in\mathbb{T}}\sum_{a=0}^{b^{k_{0}}-1}\left|\widehat{C}_{k_{0}}\!\left(\frac{x+a}{b^{k_{0}}}\right)\right|\ll_{\varepsilon,b,\mathcal{D}}r^{k_{0}}b^{{k_{0}}(\log_{b}(\rho(\mathcal{L}_{b,\mathcal{D}}))+\varepsilon)}.$  (7.3)
+At this point we follow Maynard’s argument [34, Lemmas 5.1–5.3]. More precisely, the passage from the $b$-adic $\ell^{1}$-estimate (7.3) to the hybrid estimate is precisely the two-block argument used in Maynard’s proof of his hybrid lemma. The only difference is that here the $b$-adic estimate has been obtained from the transfer operator. The sampling lemma above gives the same argument uniformly for the shifted grids $3X\leq N\leq 4X$.
+Since $D^{2}B\leq 8X=8b^{k}$, we may choose integers $k_{1},k_{2}\geq 0$, after changing either of them by at most $O_{b}(1)$, such that
+$b^{k_{1}}\asymp_{b}D^{2},\qquad b^{k_{2}}\asymp_{b}B,\qquad k_{1}+k_{2}\leq k.$
+We use the convention $\widehat{C}_{0}\equiv 1$. Splitting off the first $k_{1}$ and last $k_{2}$ digit blocks gives
+$|\widehat{C}_{k}(\theta)|\leq r^{k-k_{1}-k_{2}}|\widehat{C}_{k_{1}}(\theta)||\widehat{C}_{k_{2}}(b^{k-k_{2}}\theta)|.$
+For fixed $d,\ell$, the frequencies
+$b^{k-k_{2}}\left(\frac{\ell}{d}+\frac{\eta}{N}\right),\qquad|\eta|<B,\quad\frac{N\ell}{d}+\eta\in\mathbb{Z},$
+have spacing
+$\frac{b^{k-k_{2}}}{N}=\frac{X}{Nb^{k_{2}}}\asymp b^{-k_{2}}$
+and consist of $O(B)=O_{b}(b^{k_{2}})$ points. Their total unwrapped span is therefore $O_{b}(1)$, so reduction modulo one preserves bounded local multiplicity at scale $b^{-k_{2}}$. Hence Lemma 7.1 and (7.3) give
+$\sup_{\begin{subarray}{c}d\sim D\\
+1\leq\ell\leq d\\
+(\ell,d)=1\end{subarray}}\sum_{\begin{subarray}{c}|\eta|<B\\
+N\ell/d+\eta\in\mathbb{Z}\end{subarray}}\left|\widehat{C}_{k_{2}}\!\left(b^{k-k_{2}}\left(\frac{\ell}{d}+\frac{\eta}{N}\right)\right)\right|\ll_{\varepsilon,b,\mathcal{D}}r^{k_{2}}b^{k_{2}(\log_{b}(\rho(\mathcal{L}_{b,\mathcal{D}}))+\varepsilon)}.$
+For the first block, for each reduced fraction $\ell/d$, $d\sim D$, choose a point in the closed interval
+$\left[\frac{\ell}{d}-\frac{B}{N},\frac{\ell}{d}+\frac{B}{N}\right]$
+at which $|\widehat{C}_{k_{1}}|$ is maximal. Distinct such fractions are $\gg D^{-2}$-separated, while
+$\frac{B}{N}\ll D^{-2}.$
+Thus the selected points have bounded local multiplicity at scale $D^{-2}\asymp_{b}b^{-k_{1}}$. A second application of Lemma 7.1 and (7.3) yields
+$\sum_{d\sim D}\sum_{\begin{subarray}{c}1\leq\ell\leq d\\
+(\ell,d)=1\end{subarray}}\sup_{|\eta|<B}\left|\widehat{C}_{k_{1}}\!\left(\frac{\ell}{d}+\frac{\eta}{N}\right)\right|\ll_{\varepsilon,b,\mathcal{D}}r^{k_{1}}b^{k_{1}(\log_{b}(\rho(\mathcal{L}_{b,\mathcal{D}}))+\varepsilon)}.$
+Combining the two block estimates with the trivial bound on the middle digit factors, we obtain
+$\displaystyle\sum_{d\sim D}\sum_{\begin{subarray}{c}1\leq\ell\leq d\\
+(\ell,d)=1\end{subarray}}\sum_{\begin{subarray}{c}|\eta|<B\\
+N\ell/d+\eta\in\mathbb{Z}\end{subarray}}\left|\widehat{C}_{k}\!\left(\frac{\ell}{d}+\frac{\eta}{N}\right)\right|$ $\displaystyle{\displaystyle\ll_{\varepsilon,b,\mathcal{D}}r^{k}b^{(k_{1}+k_{2})(\log_{b}(\rho(\mathcal{L}_{b,\mathcal{D}}))+\varepsilon)}}$
+$\displaystyle{\displaystyle\ll_{\varepsilon,b,\mathcal{D}}|\mathcal{C}_{k}|(D^{2}B)^{\log_{b}(\rho(\mathcal{L}_{b,\mathcal{D}}))+\varepsilon}.}$
+This proves (7.1). ∎
+Thus the transfer-operator model gives a sufficient condition for admissibility. To obtain explicit consequences, we do not attempt to compute $\rho(\mathcal{L}_{b,\mathcal{D}})$ exactly. Instead, we bound it by the one-step $L^{\infty}$-operator norm, which positivity turns into an explicit row sum.   Lemma 7.3 (Row-sum bound for the transfer operator).
+Let $\mathcal{D}\subset\{0,\dots,b-1\}$, with $r=|\mathcal{D}|$. Then
+$\rho(\mathcal{L}_{b,\mathcal{D}})\leq\frac{1}{r}\sup_{x\in\mathbb{T}}\sum_{m=0}^{b-1}\left|P_{\mathcal{D}}\!\left(\frac{x+m}{b}\right)\right|.$      Proof.
+For every bounded operator,
+$\rho(\mathcal{L}_{b,\mathcal{D}})\leq\|\mathcal{L}_{b,\mathcal{D}}\|_{L^{\infty}\to L^{\infty}}.$
+Since $\mathcal{L}_{b,\mathcal{D}}$ is positive,
+$|\mathcal{L}_{b,\mathcal{D}}F|\leq\mathcal{L}_{b,\mathcal{D}}|F|\leq\|F\|_{\infty}\,\mathcal{L}_{b,\mathcal{D}}\mathbf{1}.$
+Testing the operator on $\mathbf{1}$ gives the reverse inequality, and therefore
+$\|\mathcal{L}_{b,\mathcal{D}}\|_{L^{\infty}\to L^{\infty}}=\|\mathcal{L}_{b,\mathcal{D}}\mathbf{1}\|_{\infty}.$
+By definition,
+$(\mathcal{L}_{b,\mathcal{D}}\mathbf{1})(x)=\frac{1}{r}\sum_{m=0}^{b-1}\left|P_{\mathcal{D}}\!\left(\frac{x+m}{b}\right)\right|,$
+which proves the claim. ∎
+The remaining subsections apply this lemma to several natural families of digit sets. The resulting estimates are intended as transparent, easily checkable sufficient bounds rather than sharp evaluations of the spectral radius.
+7.1 Consecutive digit intervals
+Let
+$\mathcal{D}=\{a,a+1,\dots,a+r-1\}\subset\{0,1,\dots,b-1\},\qquad 1\leq r\leq b.$
+Then
+$P_{\mathcal{D}}(x)=e(ax)\sum_{u=0}^{r-1}e(ux),$
+so the corresponding row-sum bound depends only on the length $r$, not on the translate $a$. The geometric-sum formula and $|\sin(\pi x)|\geq 2\|x\|$ give
+$|P_{\mathcal{D}}(x)|\leq\min\!\left(r,\frac{1}{2\|x\|}\right).$     Proposition 7.4 (Row-sum bound for consecutive digit intervals).
+For every $b\geq 2$ and $1\leq r\leq b$,
+$\rho(\mathcal{L}_{b,\mathcal{D}})\leq\frac{b}{r}\bigl(\log(2r)+2\bigr).$      Proof.
+By Lemma 7.3, it suffices to bound the row sum. Fix $x\in\mathbb{T}$ and put $y_{m}=(x+m)/b$. The points $y_{m}$ are $1/b$-separated modulo one, so for $1\leq\tau\leq r$,
+$\#\left\{m:\|y_{m}\|<\frac{1}{2\tau}\right\}\leq\frac{b}{\tau}+1.$
+The layer-cake representation therefore gives
+$\displaystyle\sum_{m=0}^{b-1}|P_{\mathcal{D}}(y_{m})|$ $\displaystyle\leq\int_{0}^{r}\#\left\{m:\min\!\left(r,\frac{1}{2\|y_{m}\|}\right)>\tau\right\}\,d\tau$
+$\displaystyle\leq b+\int_{1}^{r}\left(\frac{b}{\tau}+1\right)d\tau$
+$\displaystyle=b+b\log r+r-1\leq b\bigl(\log(2r)+2\bigr).$
+Dividing by $r$ proves the claim. ∎    Corollary 7.5 (Consecutive intervals in the required exponent ranges).
+Let
+$\mathcal{D}=\{a,a+1,\dots,a+r-1\}.$
+If
+$r>b^{3/5}\bigl(\log(2r)+2\bigr),$
+then one may choose an admissible exponent $\alpha_{b,\mathcal{D}}<\frac{2}{5}$. If
+$r>b^{5/6}\bigl(\log(2r)+2\bigr),$
+then one may choose an admissible exponent $\alpha_{b,\mathcal{D}}<\frac{1}{6}$.
+7.2 One missing digit
+Let
+$\mathcal{D}_{a_{0}}:=\{0,1,\dots,b-1\}\setminus\{a_{0}\},\qquad P_{\mathrm{full}}(y):=\sum_{a=0}^{b-1}e(ay).$
+The preceding layer-cake argument, applied with $r=b$, gives the elementary full-grid estimate
+$\sup_{x\in\mathbb{T}}\sum_{m=0}^{b-1}\left|P_{\mathrm{full}}\!\left(\frac{x+m}{b}\right)\right|\leq b(\log b+2).$  (7.4)    Proposition 7.6 (One-step estimate for one missing digit).
+For every $b\geq 2$ and every $a_{0}\in\{0,1,\dots,b-1\}$,
+$\rho(\mathcal{L}_{b,\mathcal{D}_{a_{0}}})\leq\frac{b}{b-1}(\log b+3).$
+Consequently,
+$\log_{b}\!\bigl(\rho(\mathcal{L}_{b,\mathcal{D}_{a_{0}}})\bigr)\leq\log_{b}\!\left[\frac{b}{b-1}(\log b+3)\right].$      Proof.
+Since $P_{\mathcal{D}_{a_{0}}}(y)=P_{\mathrm{full}}(y)-e(a_{0}y)$, (7.4) and the triangle inequality give
+$\sup_{x}\sum_{m=0}^{b-1}\left|P_{\mathcal{D}_{a_{0}}}\!\left(\frac{x+m}{b}\right)\right|\leq b(\log b+3).$
+The claim follows from Lemma 7.3. ∎    Corollary 7.7 (One missing digit in the required exponent ranges).
+Let
+$\mathcal{D}_{a_{0}}=\{0,1,\dots,b-1\}\setminus\{a_{0}\}.$
+If $b\geq 202$, then one may choose an admissible exponent satisfying
+$\alpha_{b,\mathcal{D}_{a_{0}}}<\frac{2}{5}.$
+If $b\geq 95{,}313{,}426$, then one may choose an admissible exponent satisfying
+$\alpha_{b,\mathcal{D}_{a_{0}}}<\frac{1}{6}.$      Proof.
+By Propositions 7.6 and 7.2, it suffices to verify
+$\frac{b}{b-1}(\log b+3)<b^{2/5}$
+and
+$\frac{b}{b-1}(\log b+3)<b^{1/6},$
+respectively. The ratio
+$\frac{b^{\gamma}}{(b/(b-1))(\log b+3)}$
+is increasing in $b$ for $\gamma\geq 1/6$, and direct evaluation at the two stated endpoints proves the claims. ∎    Remark 7.8.
+If $a_{0}=0$ or $a_{0}=b-1$, then $\mathcal{D}_{a_{0}}$ is a consecutive interval of length $b-1$, so Proposition 7.4 may give a sharper bound.
+7.3 Several missing digits
+Let
+$\mathcal{S}\subset\{0,1,\dots,b-1\},\qquad|\mathcal{S}|=s,\qquad 1\leq s\leq b-2,$
+and set
+$\mathcal{D}:=\{0,1,\dots,b-1\}\setminus\mathcal{S}.$     Proposition 7.9 (One-step estimate for $s$ missing digits).
+One has
+$\rho(\mathcal{L}_{b,\mathcal{D}})\leq\frac{b}{b-s}\left(\log b+2+\sqrt{s}\right).$
+Consequently,
+$\log_{b}\!\bigl(\rho(\mathcal{L}_{b,\mathcal{D}})\bigr)\leq\log_{b}\!\left[\frac{b}{b-s}\left(\log b+2+\sqrt{s}\right)\right].$      Proof.
+Write
+$P_{\mathcal{S}}(y):=\sum_{a\in\mathcal{S}}e(ay),\qquad P_{\mathcal{D}}=P_{\mathrm{full}}-P_{\mathcal{S}}.$
+By (7.4), Cauchy’s inequality, and orthogonality on the $b$-point grid,
+$\displaystyle\sum_{m=0}^{b-1}\left|P_{\mathcal{D}}\!\left(\frac{x+m}{b}\right)\right|$ $\displaystyle\leq b(\log b+2)+b^{1/2}\left(\sum_{m=0}^{b-1}\left|P_{\mathcal{S}}\!\left(\frac{x+m}{b}\right)\right|^{2}\right)^{1/2}$
+$\displaystyle=b\left(\log b+2+\sqrt{s}\right).$
+Dividing by $|\mathcal{D}|=b-s$ and applying Lemma 7.3 proves the claim. ∎    Corollary 7.10 ($s$ missing digits in the required exponent ranges).
+Let
+$\mathcal{D}=\{0,1,\dots,b-1\}\setminus\mathcal{S},\qquad|\mathcal{S}|=s,\qquad 1\leq s\leq b-2.$
+If
+$\frac{b}{b-s}\left(\log b+2+\sqrt{s}\right)<b^{2/5},$
+then one may choose an admissible exponent satisfying
+$\alpha_{b,\mathcal{D}}<\frac{2}{5}.$
+If
+$\frac{b}{b-s}\left(\log b+2+\sqrt{s}\right)<b^{1/6},$
+then one may choose an admissible exponent satisfying
+$\alpha_{b,\mathcal{D}}<\frac{1}{6}.$
+In particular, for every fixed $0<\delta<1$ and all sufficiently large $b$, it is sufficient to assume, respectively,
+$s\leq(1-\delta)b^{4/5},\qquad s\leq(1-\delta)b^{1/3}.$      Proof.
+This follows from Propositions 7.9 and 7.2. The final assertions use
+$\frac{b}{b-s}=1+o(1)$
+and the fact that $\log b=o(b^{\gamma})$. ∎    Remark 7.11.
+Application to the main theorems still requires the standing digit non-resonance condition and the corresponding positivity criterion for the projected local factor. The estimate above is uniform in the locations of the missing digits; for structured complements, the consecutive-interval bound may be sharper.
+Acknowledgments
+Rui Han and Yaghoub Rahimi were supported in part by NSF DMS-2143369. OpenAI’s ChatGPT was used as an auxiliary tool for editorial assistance and figure preparation.
+Appendix A Bad-denominator decay for the restricted-digit Fourier transform  Proof of Lemma 2.7.
+Let
+$P_{\mathcal{D}}(t):=\sum_{a\in\mathcal{D}}e(at),\qquad g_{\mathcal{D}}:=\gcd\{a-a^{\prime}:a,a^{\prime}\in\mathcal{D}\}.$
+The product structure of the restricted-digit Fourier transform gives
+$\widehat{C}_{k}(\theta)=\prod_{j=0}^{k-1}P_{\mathcal{D}}(b^{j}\theta).$
+By Remark 2.6, the resonance set of the one-digit polynomial is
+$\mathcal{R}_{\mathcal{D}}:=\{t\in\mathbb{T}:|P_{\mathcal{D}}(t)|=r\}=\{t\in\mathbb{T}:g_{\mathcal{D}}t\in\mathbb{Z}\}.$
+Hence, away from this finite resonance set, the modulus of $P_{\mathcal{D}}$ is strictly smaller than $r$. More precisely, for any fixed
+$0<{\nu}<\frac{1}{2},$
+compactness gives a constant
+${\vartheta=\vartheta_{b,\mathcal{D},\nu}>0}$
+such that
+$\|g_{\mathcal{D}}t\|\geq{\nu}\qquad\Longrightarrow\qquad|P_{\mathcal{D}}(t)|\leq r(1-{\vartheta}).$  (A.1)
+We now show that many of the points $b^{j}\theta$ are bounded away from the resonance set. Since resonance is characterized by $g_{\mathcal{D}}t\in\mathbb{Z}$, the relevant quantity is
+$\|g_{\mathcal{D}}b^{j}\theta\|=\left\|g_{\mathcal{D}}\frac{b^{j}\ell}{d}+g_{\mathcal{D}}\frac{b^{j}\eta}{N}\right\|.$
+We first control its rational part. Put
+$x_{j}:=\frac{b^{j}\ell}{d}.$
+We claim that
+$g_{\mathcal{D}}x_{j}\notin\mathbb{Z}\qquad(j\geq 0).$
+Indeed, if $g_{\mathcal{D}}x_{j}\in\mathbb{Z}$, then
+$d\mid g_{\mathcal{D}}b^{j}\ell.$
+Since $(\ell,d)=1$, this implies
+$d\mid g_{\mathcal{D}}b^{j}.$
+By the digit non-resonance assumption in Definition 1.1, every prime divisor of $g_{\mathcal{D}}$ divides $b$. On the other hand, by hypothesis there exists a prime $p\mid d$ with $p\nmid b$. It follows that $p\nmid g_{\mathcal{D}}$ and $p\nmid b^{j}$, and hence
+$p\nmid g_{\mathcal{D}}b^{j}.$
+Therefore $d\nmid g_{\mathcal{D}}b^{j}$, a contradiction. Thus $g_{\mathcal{D}}x_{j}$ is never an integer. Since it is a rational number with denominator dividing $d$, we have
+$\|g_{\mathcal{D}}x_{j}\|\geq\frac{1}{d}\qquad(j\geq 0).$
+We claim that every block of
+$R:=\left\lceil\log_{b}(10bd)\right\rceil+2$
+consecutive indices contains some $j$ such that
+$\displaystyle\|g_{\mathcal{D}}x_{j}\|\geq{\frac{1}{10b}}.$  (A.2)
+Indeed, suppose otherwise that for some $J$,
+$\|g_{\mathcal{D}}x_{J+i}\|<\frac{1}{10b}\qquad(0\leq i<R).$
+For $0\leq i<R-1$, the assumption gives
+$b\|g_{\mathcal{D}}x_{J+i}\|<\frac{1}{10}<\frac{1}{2}.$
+Recall that
+$\|by\|=b\|y\|\qquad\text{whenever}\qquad b\|y\|<\frac{1}{2}.$
+Since $x_{J+i+1}=bx_{J+i}$, we therefore have
+$\|g_{\mathcal{D}}x_{J+i+1}\|=b\|g_{\mathcal{D}}x_{J+i}\|\qquad(0\leq i<R-1).$
+Iterating this one-step identity gives
+$\|g_{\mathcal{D}}x_{J+i}\|=b^{i}\|g_{\mathcal{D}}x_{J}\|\qquad(0\leq i<R).$
+Since $g_{\mathcal{D}}x_{J}$ is a nonintegral rational with denominator dividing $d$, we have
+$\|g_{\mathcal{D}}x_{J}\|\geq\frac{1}{d}.$
+Therefore
+$\displaystyle\|g_{\mathcal{D}}x_{J+R-1}\|=b^{R-1}\|g_{\mathcal{D}}x_{J}\|\geq\frac{b^{R-1}}{d}\geq\frac{1}{10b},$
+where the last inequality follows from the definition of $R$. This contradicts the assumption and proves the claim.
+We next pass from the rational part $x_{j}$ to the full frequency $\theta$. Since $N\asymp X=b^{k}$ and $|\eta|\leq L$, we have
+$\left|\frac{g_{\mathcal{D}}b^{j}\eta}{N}\right|\ll_{b,\mathcal{D}}\frac{Lb^{j}}{b^{k}}.$
+Choose an integer $J_{0}$ with
+$J_{0}\asymp_{b,\mathcal{D},A}\log\log X$
+large enough so that
+$\frac{g_{\mathcal{D}}Lb^{j}}{N}\leq{\frac{1}{20b}}\qquad\text{for all }0\leq j\leq k-J_{0}.$
+Then, whenever $0\leq j\leq k-J_{0}$ and
+$\|g_{\mathcal{D}}x_{j}\|\geq{\frac{1}{10b}},$
+we have
+$\displaystyle\|g_{\mathcal{D}}b^{j}\theta\|$ $\displaystyle=\left\|g_{\mathcal{D}}\frac{b^{j}\ell}{d}+g_{\mathcal{D}}\frac{b^{j}\eta}{N}\right\|\geq{\frac{1}{20b}}.$
+Applying (A.1) with ${\nu=1/(20b)}$, we obtain
+$\displaystyle|P_{\mathcal{D}}(b^{j}\theta)|\leq r(1-{\vartheta})$  (A.3)
+for some $\vartheta>0$, for all such indices $j$.
+By the block argument in (A.2), among the indices $0\leq j\leq k-J_{0}$, there are at least
+$\gg_{b}\frac{k}{\log(2d)}$
+indices for which
+$\|g_{\mathcal{D}}b^{j}\theta\|\geq{\frac{1}{20b}}.$
+On these indices we gain a factor $1-{\vartheta}$, see (A.3), while on all remaining indices we use the trivial bound
+$|P_{\mathcal{D}}(b^{j}\theta)|\leq r.$
+Consequently,
+$\displaystyle|\widehat{C}_{k}(\theta)|$ $\displaystyle\leq r^{k}(1-{\vartheta})^{c_{b}k/\log(2d)}\leq|\mathcal{C}_{k}|\exp\!\left(-c_{b,\mathcal{D}}\frac{k}{\log(2d)}\right).$
+Since $d\leq L=(\log X)^{A}$, we have
+$\log(2d)\ll_{A}\log\log X.$
+Also $k=\log_{b}X$. Therefore
+$\frac{k}{\log(2d)}\gg_{b,A}\frac{\log X}{\log\log X}.$
+Hence
+$|\widehat{C}_{k}(\theta)|\ll_{b,\mathcal{D},A}|\mathcal{C}_{k}|\exp\!\left(-c_{b,\mathcal{D},A}\frac{\log X}{\log\log X}\right).$
+This proves the lemma. ∎
+Appendix B Evaluation of the projected three-prime local factor  Proof of Lemma 4.13.
+The absolute convergence established earlier permits rearrangement of $S_{1,\mathrm{full}}$ into an Euler product. The summand is multiplicative in the squarefree $p$-parts of $d^{\prime}$, and the sum over $\ell^{\prime}$ factors by the Chinese remainder theorem.
+We first compute the local factor when $p\nmid d$. If $p\nmid d^{\prime}$, the local contribution is $1$. Suppose $p\mid d^{\prime}$ and $p>2$. Since $(\ell^{\prime},d^{\prime})=1$, we have $p\nmid\ell^{\prime}$, and
+$\ell d^{\prime}-2\ell^{\prime}d\equiv-2\ell^{\prime}d\not\equiv 0\pmod{p},\qquad\ell^{\prime}d-\ell d^{\prime}\equiv\ell^{\prime}d\not\equiv 0\pmod{p}.$
+Thus $p$ survives in both reduced denominators $d_{1},d_{2}$. Summing over the $p-1$ possible nonzero residue classes of $\ell^{\prime}$ modulo $p$, the contribution from $p\mid d^{\prime}$ is
+$(p-1)\frac{\mu(p)^{3}}{\phi(p)^{3}}=-\frac{1}{(p-1)^{2}}.$
+Hence, for $p>2$ with $p\nmid d$, the local factor is
+$1-\frac{1}{(p-1)^{2}}.$
+For $p=2$ with $2\nmid d$, the contribution from $2\mid d^{\prime}$ is $+1$, so the local factor at $2$ is $2$. Taking $d=1$ gives (4.57).
+We next show that no non-squarefree $d$ contributes. Suppose that $p^{e}\|d$ with $e\geq 2$. If $p\nmid d^{\prime}$, then $p^{e}$ survives in both reduced denominators $d_{1},d_{2}$. If $p\mid d^{\prime}$, then $\mu(d^{\prime})\neq 0$ forces $d^{\prime}$ to be squarefree. Writing $d=p^{e}d_{0}$ and $d^{\prime}=pm$, with $p\nmid d_{0}m$, gives
+$\frac{\ell d^{\prime}-2\ell^{\prime}d}{dd^{\prime}}=\frac{\ell m-2p^{e-1}\ell^{\prime}d_{0}}{p^{e}d_{0}m},$
+and
+$\frac{\ell^{\prime}d-\ell d^{\prime}}{dd^{\prime}}=\frac{p^{e-1}\ell^{\prime}d_{0}-\ell m}{p^{e}d_{0}m}.$
+Both numerators are nonzero modulo $p$, so again $p^{e}$ survives in both $d_{1}$ and $d_{2}$. Thus
+$\mu(d_{1})\mu(d_{2})=0,$
+and therefore
+$S_{1,\mathrm{full}}\!\left(\frac{\ell}{d}\right)=0.$
+It remains to compute the local factor when $p\mid d$ and $d$ is squarefree at $p$. Write
+$d=pd_{0},\qquad p\nmid d_{0}.$
+First suppose $p>2$. If $p\nmid d^{\prime}$, then $p$ survives in both $d_{1},d_{2}$, giving the local contribution
+$\frac{1}{(p-1)^{2}}.$
+If $p\mid d^{\prime}$, write
+$d^{\prime}=pm,\qquad p\nmid m.$
+After cancelling one common factor $p$, the remaining $p$-divisibility is determined by
+$\ell m-2\ell^{\prime}d_{0},\qquad\ell^{\prime}d_{0}-\ell m.$
+As $\ell^{\prime}$ ranges over the reduced residue classes modulo $p$, the quantity
+$t:=\frac{\ell^{\prime}d_{0}}{\ell m}\pmod{p}$
+ranges over $\mathbb{F}_{p}^{\times}$. The first reduced denominator loses its remaining factor $p$ exactly when $t=1/2$, while the second loses its remaining factor $p$ exactly when $t=1$. These two residue classes contribute
+$\frac{1}{(p-1)^{2}}$
+each, while the remaining $p-3$ residue classes contribute
+$-\frac{1}{(p-1)^{3}}$
+each. Thus the contribution from $p\mid d^{\prime}$ is
+$\frac{2}{(p-1)^{2}}-\frac{p-3}{(p-1)^{3}}=\frac{p+1}{(p-1)^{3}}.$
+Adding the contribution from $p\nmid d^{\prime}$, the local factor at a prime $p>2$ dividing $d$ is
+$\frac{1}{(p-1)^{2}}+\frac{p+1}{(p-1)^{3}}=\frac{2p}{(p-1)^{3}}.$
+The corresponding local factor in $S_{0}$ is
+$1-\frac{1}{(p-1)^{2}}=\frac{p(p-2)}{(p-1)^{2}}.$
+Hence the ratio is
+$\frac{2p}{(p-1)^{3}}\cdot\frac{(p-1)^{2}}{p(p-2)}=\frac{2}{(p-1)(p-2)}.$
+For $p=2\mid d$, both the cases $2\nmid d^{\prime}$ and $2\mid d^{\prime}$ give local contribution $1$. Hence the local factor at $2\mid d$ is $2$, the same as the local factor at $2$ in $S_{0}$. This proves (4.58).
+Since only squarefree divisors $d\mid b$ contribute, the definition of $\mathfrak{S}_{b}^{(3)}(n)$ and the Ramanujan identity
+$c_{d}(n)=\sum_{\begin{subarray}{c}1\leq\ell\leq d\\
+(\ell,d)=1\end{subarray}}e\!\left(\frac{n\ell}{d}\right)$
+give
+$\mathfrak{S}_{b}^{(3)}(n)=S_{0}\sum_{d\mid b}\mu^{2}(d)\left(\prod_{p\mid d}\beta_{p}\right)c_{d}(n).$
+By multiplicativity of the Ramanujan sums on squarefree moduli, this is equivalent to (4.59).
+For a prime $p$,
+$c_{p}(n)=\begin{cases}p-1,&p\mid n,\\
+-1,&p\nmid n.\end{cases}$
+Therefore
+$1+\beta_{p}c_{p}(n)=\begin{cases}2,&p=2,\ p\mid n,\\
+0,&p=2,\ p\nmid n,\\[2.0pt]
+3,&p=3,\ p\mid n,\\
+0,&p=3,\ p\nmid n,\\[2.0pt]
+\dfrac{p}{p-2},&p>3,\ p\mid n,\\[6.0pt]
+1-\dfrac{2}{(p-1)(p-2)},&p>3,\ p\nmid n.\end{cases}$
+All these factors are nonnegative, and for $p>3$ both possibilities are strictly positive. Hence
+$\mathfrak{S}_{b}^{(3)}(n)>0$
+if and only if every prime among $2,3$ that divides $b$ also divides $n$, which is equivalent to
+$\gcd(b,6)\mid n.$
+This proves (4.60). Averaging over $a\in\mathcal{D}$ gives
+$\overline{\mathfrak{S}}_{b,\mathcal{D}}^{(3)}>0\quad\Longleftrightarrow\quad\mathcal{D}\cap\gcd(b,6)\mathbb{Z}\neq\emptyset.$
+∎
+References
+[1]  V. Baladi, Positive Transfer Operators and Decay of Correlations, Advanced Series in Nonlinear Dynamics 16, World Scientific, Singapore, 2000.
+[2]  W. D. Banks, A. Conflitti, and I. E. Shparlinski, Character sums over integers with restricted $g$-ary digits, Illinois J. Math. 46 (2002), no. 3, 819–836.
+[3]  W. D. Banks and I. E. Shparlinski, Arithmetic properties of numbers with restricted digits, Acta Arith. 112 (2004), no. 4, 313–332.
+[4]  J. Bourgain, Prescribing the binary digits of primes, II, Israel J. Math. 206 (2015), no. 1, 165–182.
+[5]  A. Burgin, Sárközy’s theorem for shifted primes with restricted digits, preprint, arXiv:2510.13076, 2025.
+[6]  A. Burgin, A. Fragkos, M. T. Lacey, D. Mena, and M. C. Reguera, Integer Cantor sets: arithmetic combinatorial properties, preprint, arXiv:2602.15292, 2026.
+[7]  A. Burgin, A. Fragkos, M. T. Lacey, D. Mena, and M. C. Reguera, Szemerédi’s theorem along Cantor sets of integers, preprint, arXiv:2602.15299, 2026.
+[8]  J. Cumberbatch, Digitally restricted sets and the Goldbach conjecture, Bull. Aust. Math. Soc. 111 (2025), no. 3, 469–477.
+[9]  C. Dartyge and C. Mauduit, Nombres presque premiers dont l’écriture en base $r$ ne comporte pas certains chiffres, J. Number Theory 81 (2000), no. 2, 270–291.
+[10]  C. Dartyge and C. Mauduit, Ensembles de densité nulle contenant des entiers possédant au plus deux facteurs premiers, J. Number Theory 91 (2001), no. 2, 230–255.
+[11]  H. Davenport, Multiplicative Number Theory, third edition, revised by H. L. Montgomery, Graduate Texts in Mathematics 74, Springer, New York, 2000.
+[12]  M. Drmota and C. Mauduit, Weyl sums over integers with affine digit restrictions, J. Number Theory 130 (2010), no. 11, 2404–2427.
+[13]  P. Erdős, C. Mauduit, and A. Sárközy, On arithmetic properties of integers with missing digits. I. Distribution in residue classes, J. Number Theory 70 (1998), no. 2, 99–120.
+[14]  P. Erdős, C. Mauduit, and A. Sárközy, On arithmetic properties of integers with missing digits. II. Prime factors, Discrete Math. 200 (1999), no. 1–3, 149–164.
+[15]  D. Glasscock, J. Moreira, and F. K. Richter, Additive and geometric transversality of fractal sets in the integers, J. Lond. Math. Soc. (2) 109 (2024), no. 5, Paper No. e12902.
+[16]  B. Green, Roth’s theorem in the primes, Ann. of Math. (2) 161 (2005), no. 3, 1609–1636.
+[17]  B. Green, On Sárközy’s theorem for shifted primes, J. Amer. Math. Soc. 37 (2024), no. 4, 1121–1201.
+[18]  B. Green and T. Tao, The primes contain arbitrarily long arithmetic progressions, Ann. of Math. (2) 167 (2008), no. 2, 481–547.
+[19]  B. Green and T. Tao, Linear equations in primes, Ann. of Math. (2) 171 (2010), no. 3, 1753–1850.
+[20]  B. Green, Waring’s problem with restricted digits, Compos. Math. 161 (2025), no. 2, 341–364.
+[21]  H. Yu, Additive properties of numbers with restricted digits, Algebra Number Theory 15 (2021), no. 5, 1283–1301.
+[22]  G. H. Hardy and J. E. Littlewood, Some problems of “Partitio Numerorum”; III: On the expression of a number as a sum of primes, Acta Math. 44 (1923), 1–70.
+[23]  G. Harman, Primes with preassigned digits, Acta Arith. 125 (2006), no. 2, 179–185.
+[24]  G. Harman and I. Kátai, Primes with preassigned digits. II, Acta Arith. 133 (2008), no. 2, 171–184.
+[25]  H. Iwaniec and E. Kowalski, Analytic Number Theory, American Mathematical Society Colloquium Publications 53, American Mathematical Society, Providence, RI, 2004.
+[26]  O. Jenkinson and M. Pollicott, Computing the dimension of dynamically defined sets: $E_{2}$ and bounded continued fractions, Ergodic Theory Dynam. Systems 21 (2001), no. 5, 1429–1445.
+[27]  J. Kim, Goldbach’s problem in short intervals for numbers with a missing digit, preprint, arXiv:2412.19975, 2024.
+[28]  S. Konyagin, Arithmetic properties of integers with missing digits: distribution in residue classes, Period. Math. Hungar. 42 (2001), no. 1–2, 145–162.
+[29]  J. Leng and M. Sawhney, Vinogradov’s theorem for primes with restricted digits, preprint, arXiv:2409.06894, 2024.
+[30]  J. Lucier, Difference sets and shifted primes, Acta Math. Hungar. 120 (2008), no. 1–2, 79–102.
+[31]  B. Martin, C. Mauduit, and J. Rivat, Nombres premiers avec contraintes digitales multiples, Bull. Soc. Math. France 147 (2019), no. 2, 259–287.
+[32]  C. Mauduit and J. Rivat, Sur un problème de Gelfond: la somme des chiffres des nombres premiers, Ann. of Math. (2) 171 (2010), no. 3, 1591–1646.
+[33]  J. Maynard, Primes with restricted digits, Invent. Math. 217 (2019), no. 1, 127–218.
+[34]  J. Maynard, Primes and polynomials with restricted digits, Int. Math. Res. Not. IMRN 2022, no. 14, 10626–10648.
+[35]  H. L. Montgomery and R. C. Vaughan, Multiplicative Number Theory I: Classical Theory, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, Cambridge, 2007.
+[36]  K. Nath, Primes with a missing digit: distribution in arithmetic progressions and an application in sieve theory, J. Lond. Math. Soc. (2) 109 (2024), no. 1, Paper No. e12837.
+[37]  K. Pratt, Primes from sums of two squares and missing digits, Proc. Lond. Math. Soc. (3) 120 (2020), no. 6, 770–830.
+[38]  I. Z. Ruzsa and T. Sanders, Difference sets and the primes, Acta Arith. 131 (2008), no. 3, 281–301.
+[39]  V. Saavedra-Araya, Distribution of integers with digit restrictions via Markov chains, Ergodic Theory Dynam. Systems 46 (2026), no. 3, 757–804.
+[40]  A. Sárközy, On difference sets of sequences of integers. III, Acta Math. Acad. Sci. Hungar. 31 (1978), no. 3–4, 355–386.
+[41]  C. Swaenepoel, Prime numbers with a positive proportion of preassigned digits, Proc. Lond. Math. Soc. (3) 121 (2020), no. 1, 83–151.
+[42]  J. G. van der Corput, Über Summen von Primzahlen und Primzahlquadraten, Math. Ann. 116 (1939), 1–50.
+[43]  R. C. Vaughan, The Hardy–Littlewood Method, second edition, Cambridge Tracts in Mathematics 125, Cambridge University Press, Cambridge, 1997.
+[44]  A. Walker and A. Walker, Arithmetic progressions with restricted digits, Amer. Math. Monthly 127 (2020), no. 2, 140–150.
+[45]  R. Wang, On a theorem of Sárközy for difference sets and shifted primes, J. Number Theory 211 (2020), 220–234.
+[46]  D. Wolke, Primes with preassigned digits, Acta Arith. 119 (2005), no. 2, 201–209.
+[47]  A. Zygmund, Trigonometric Series, second edition, Vols. I–II, Cambridge University Press, Cambridge, 1959.          Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

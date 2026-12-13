@@ -1,0 +1,598 @@
+An inverse theorem on sets with rich additive structure modulo primes               Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+1.1 Main results
+1.2 Other extensions
+1.3 Future Directions and Questions
+1.4 Some odds and ends
+2 Preliminaries
+3 Six remarks and results concerning Theorem
+3.1 The length $(2y)^{1/2-\varepsilon}+1$ on $A$ is best-possible
+3.2 The lower bound $y\gg(\log N)^{1/2\varepsilon}$ is a necessary condition
+3.3 The upper-bound on $|R_{p}|$ of size $p^{1/2-\varepsilon}$ is essentially necessary
+3.4 Theorem  is false if we restrict to certain thinner subsets of the primes
+3.5 A construction showing that $S$ can be an arithmetic progression stretching nearly to $N$
+3.6 Theorem  does not extend to polynomial progressions
+4 Proof of Theorems  and
+5 Longer progressions: Proof of Theorems  and
+5.1 Proof of Theorem
+5.2 Proof of Theorem
+6 Applications of the inverse theorems
+6.1 Union of several arithmetic progressions: proof of Theorem
+6.2 Improved larger sieve
+7 Inverse results concerning Generalized Arithmetic Progressions
+7.1 Proof of Theorems
+7.2 Proof of Theorem
+7.3 Proof of Theorems  and
+References      License: arXiv.org perpetual non-exclusive license   arXiv:2510.08862v2 [math.NT] 04 Dec 2025
+An inverse theorem on sets with rich additive structure modulo primes   Ernie Croot  Address: School of Mathematics Georgia Institute of Technology Atlanta, GA 30332 United States  Email address: ernest.croot@math.gatech.edu  ,  Junzhe Mao  Address: School of Mathematics Georgia Institute of Technology Atlanta, GA 30332 United States  Email address: jmao87@gatech.edu   and  Chi Hoi Yip  Address: School of Mathematics Georgia Institute of Technology Atlanta, GA 30332 United States  Email address: cyip30@gatech.edu  Abstract.
+In this paper, we prove several results on the structure of maximal sets $S\subseteq[N]$ such that $S$ mod $p$ is contained in a short arithmetic progression, or the union of short progressions, where $p$ ranges over a subset of primes in an interval $[y,2y]$ with $(\log N)^{O(1)}<y\leq N$. We also provide several constructions demonstrating the sharpness of our results. Furthermore, as an application, we provide several improvements on the larger sieve bound for $|S|$ when $S$ mod $p$ has strong additive structure, parallel to the work of Green–Harper and Shao for improvements on the large sieve.   Key words and phrases: inverse problem, larger sieve, arithmetic progression, generalized arithmetic progression  2020 Mathematics Subject ClassificationPrimary 11N35, 11N69; Secondary 11B30, 11P70
+1. Introduction
+Many problems in analytic number theory boil down to bounding the size of a set (both from above and from below) contained in a certain set of residue classes mod $p$ for various sets of primes $p$; and then sieve methods are the primary tools for doing so. However, there are also many questions that require solving an inverse problem. That is, if we let $S\subseteq[N]$ be a maximal set of integers in this interval where the residue classes mod $p$ occupied by $S$ have some particular pattern for many primes $p$, what can one say about the structure of the set $S$ beyond just its size? Rather than fully addressing this question, many results in the literature [8, 11, 20, 21, 23, 24] attempt to establish the following dichotomy:
+Either $|S|$ is much smaller than the upper bound given by various sieve methods such as the large/larger sieve, or else $S$ has some non-trivial structure, in particular algebraic structure.
+While some progress has been made, in most cases, such a dichotomy has not been confirmed; see, for example, the conjectures stated in [20, Conjecture 1.3] and [8, Conjecture 1.7].
+Before we can discuss results from the literature, as well as state our main theorems, we need to introduce the following notation: if $A$ is a set of integers, then for an integer $m$, we let $A_{m}$ denote the image of $A$ under the canonical homomorphism $\varphi:{\mathbb{Z}}\to{\mathbb{Z}}_{m}$, where ${\mathbb{Z}}_{m}$ is shorthand for ${\mathbb{Z}}/m{\mathbb{Z}}$. Throughout the paper, $p$ denotes a prime. Given an integer $n$, a prime $p$, and a subset $R\subseteq\mathbb{Z}_{p}$, we write $n\in R\pmod{p}$ to mean $n\equiv x\pmod{p}$ for some $x\in R$.
+Green and Harper [8] developed some fairly general results about what one can say about $S\subseteq[N]$ when it occupies less than about $\alpha p$ residue classes mod $p$ for certain sets of primes $p$ and for $0<\alpha<1$. For example, they [8, Theorem 1.3] showed that if $S_{p}$ is contained in a mod $p$ arithmetic progression $R_{p}$ of length $(1-\varepsilon)p$ for all $p\leq N^{1/2}$, then the classical large sieve bound $|S|\ll N^{1/2}$ can be improved to $|S|\ll_{\varepsilon}N^{1/2-\varepsilon^{\prime}}$, where $\varepsilon^{\prime}>0$ depends on $\varepsilon$. Shao [21, Theorem 1.5] also established a result of the same flavor. Furthermore, they [8, Theorem 1.2] demonstrated that the bound on $|S|$ can be further significantly improved when $S_{p}$ is contained in some interval of $\mathbb{Z}_{p}$ with length $(1-\varepsilon)p$, for each prime $p\geq 2$.
+The Inverse Goldbach Problem [4, 5, 8, 18, 21] can also be understood to be a kind of inverse sieve problem, though it takes a bit of work to see how. Elsholtz [4], for instance, managed to reduce the problem to understanding the possible sets $A,B\subseteq[N]$ where $A_{p}$ and $B_{p}$ are about size $p/2$ for many of the primes $p<N^{1/2-o(1)}$. Currently, we still have a limited understanding of the structure of such sets $A$ and $B$, and thus the inverse Goldbach Problem remains unsolved. We refer to some partial progress in Green–Harper [8, Theorem 1.4].
+Another class of problems where the theorems we prove in this paper are relevant is understanding sets $S\subset[N]$, where, for an integer $0\leq x\leq p-1$, $p$ prime, the counting function
+$C_{p}(x)\ :=\ \#\bigg\{S^{\prime}\subseteq S\ :\ \sum_{s\in S^{\prime}}s\equiv x\pmod{p}\bigg\}$
+is non-uniform; that is, there exists $x$ such that $C_{p}(x)$ deviates substantially from $2^{|S|}/p$. Now, if this is to hold for all primes $p\in[y,2y]$ simultaneously, and $|S|>y^{1/2-\delta}$ for some $\delta>0$, then what kind of structural properties does it force $S$ to have? In Section 1.4, we will discuss how this essentially implies $S_{p}$ is “mostly contained” in an arithmetic progression of length $p^{3/4+\delta}$ (also see [3, 16] for some similar results) for all primes $p\in[y,2y]$; and, furthermore, in the case of sets $S$ where $C_{p}(0)=0$ for all primes $p\in[y,2y]$ and $y>(\log N)^{2}$, we have the stronger conclusion that $S_{p}$ is “mostly contained” in an arithmetic progression of size $p^{1/2+\delta+o(1)}$ for most primes $p\in[y,2y]$. Perhaps, one could deduce from the information on $S_{p}$ that the set $S$ is a long arithmetic progression, or at the very least contains a long arithmetic progression. Our results in Section 1.1 are not quite able to determine the structure of $S$ in this case, due to the “mostly contained” instead of “completely contained” part; but it indicates a direction that one could go in, using a more general version of our results. In fact, this is one of the motivations behind Theorem 1.6, which is indeed a generalization of the type we thought might help.
+A specific example in the above setting would be to suppose $S$ is a maximum subset of $\{1,...,N\}$ whose subset sums are not divisible by any prime $p\in[y,2y]$. This would be the case $C_{p}(0)=0$ for each prime $p\in[y,2y]$. If one takes $S$ to be all integers in $\{d,2d,...,\lfloor(2y)^{1/2}-1\rfloor d\}$, where $d$ is not divisible by any of the primes in $[y,2y]$, then $S$ is certainly an arithmetic progression, like our theorems predict; and, furthermore, none of the subset sums of elements of $S$ are divisible by any prime in $[y,2y]$. Perhaps these are, in fact, the largest sets $S$ for this problem. Note that this example also shows why the above assumption $|S|>y^{1/2-\delta}$ is reasonable.
+There are also inverse sieve problems in higher dimensions where, instead of having $S\subseteq[N]$, one has $S\subseteq[N]^{d}$ for some $d\geq 2$. For example, see the work of Helfgott–Venkatesh [11] and Walsh [23, 24]. In particular, Walsh [24] studied sets $S\subseteq[N]^{d}$ such that $S$ occupies $\ll p^{\kappa}$ residues classes for each prime $p$, where $\kappa$ is a real number with $0\leq\kappa<d$. He showed that a positive density subset of $S$ lies in the zero set of a polynomial with low complexity.
+In this paper, we focus on the same setting as Walsh [24] for $d=1$ under the additional assumption that $S_{p}$’s have rich additive structure. In Section 1.1, we prove some inverse theorems when $S_{p}$’s are contained in short arithmetic progressions, and then prove results parallel to those of Green–Harper and Shao mentioned above. In Section 1.2, we consider more general settings.
+1.1. Main results
+In general, unless the sets $S_{p}$ have a fairly restricted pattern, we might not expect to be able to say much about the structure of the set $S$. However, in the case where the sets $S_{p}$ are short arithmetic progressions, we can prove a fairly strong structural result. Our first result is the following theorem, which one can think of as a kind of inverse sieve result:   Theorem 1.1.
+There is an absolute constant $C>0$ such that the following holds. Let $\varepsilon\in(0,1/2)$. Suppose $N$ is a positive integer with $N>N_{0}(\varepsilon)$, and $y$ satisfies
+$(4C\log N)^{1/2\varepsilon}\ \leq\ y\ \leq\ N.$
+Let ${\mathcal{P}}$ be a subset of primes in $[y,2y]$ satisfying
+$|{\mathcal{P}}|\ \geq\ \frac{Cy^{1-2\varepsilon}\log N}{\log y},$
+For each prime $p\in{\mathcal{P}}$, choose a prescribed arithmetic progression $R_{p}\subseteq{\mathbb{Z}}_{p}$ with $|R_{p}|\leq p^{1/2-\varepsilon}+1$. Let $A$ be the set of all integers $n\in\{0,1,\ldots,N\}$ such that $n$ mod $p$ is in $R_{p}$ for every prime $p\in{\mathcal{P}}$. Then, we must have that $A$ is an arithmetic progression of length at most $(2y)^{1/2-\varepsilon}+1$.
+We note that there is not much lost here in restricting to primes in a dyadic interval $[y,2y]$, as opposed to an interval like $[y,10y]$ or even $[y,y^{1+\varepsilon}]$ (adjusting the lower bound on $|{\mathcal{P}}|$ as needed), since among such primes, once one has a subinterval of the type $[y^{\prime},2y^{\prime}]$ where enough primes satisfy the assumptions in this theorem, then we have that the corresponding set $A$ is already an arithmetic progression; Lemma 4.2 then shows that including the remaining primes in the sieve, we would still have that the corresponding set $A$ is an arithmetic progression.
+We have a series of remarks (together with proofs) concerning different ways in which this theorem is near best possible and cannot be improved. These are discussed in Section 3. Roughly, these will show that the length $(2y)^{1/2-\varepsilon}+1$ on $A$ is essentially the best possible bound; the lower bound of $y\gg(\log N)^{1/2\varepsilon}$ is a necessary assumption; the upper bound on $|R_{p}|$ is essentially necessary, in order to get the conclusion in the theorem; the lower bound on $|{\mathcal{P}}|$ is essentially necessary; and then we also give constructions of sets $R_{p}$ where $A$ is an arithmetic progression with endpoints nearly flush with the endpoints of $\{0,...,N\}$ (the endpoints being $0$ and $N$); finally, we show that it does not extend to polynomial progressions, in the sense that if the $R_{p}$ are the image of a short interval under a polynomial of degree $2$ and higher (different polynomials allowed for different choices of $p$), it does not follow that $S$ need have polynomial-like structure.
+Using results on the distribution of primes in short intervals, we have the following strengthening of Theorem 1.1 when $\mathcal{P}$ is the set of all primes in $[y,2y]$. In this case, the upper bound on $|A|$ is also asymptotically sharp; see Section 3.1.   Corollary 1.2.
+There is an absolute constant $C_{0}$, such that under the assumptions of Theorem 1.1, if moreover $\mathcal{P}$ is the set of all primes in $[y,2y]$ and $N>N_{0}(\varepsilon)+C_{0}$, then $A$ is an arithmetic progression of length at most $(1+o(1))y^{1/2-\varepsilon}$.
+We also have the following strengthening of Theorem 1.1 when each $R_{p}$ is a short interval, though the proof is much simpler.   Theorem 1.3.
+Let $\varepsilon\in(0,1)$. Suppose $N$ is a positive integer with $N>N_{0}(\varepsilon)$, and $y$ satisfies
+$(16\log N)^{1/\varepsilon}\leq y\leq N.$
+Let $\mathcal{P}$ be a subset of primes in $[y,2y]$ satisfying
+$|\mathcal{P}|\geq\frac{4(2y)^{1-\varepsilon}\log N}{\log y}.$
+For each prime $p\in\mathcal{P}$, choose a prescribed interval $I_{p}\subseteq\mathbb{Z}_{p}$ with $|I_{p}|\leq p^{1-\varepsilon}+1$. Let $A$ be the set of all integers $n\in\{0,1,\ldots,N\}$ such that $n$ mod $p$ is in $I_{p}$ for every prime $p\in\mathcal{P}$. Then $A$ is an interval of length at most $p_{0}^{1-\varepsilon}+1$, where $p_{0}=\min\{p:p\in\mathcal{P}\}$.
+The theorem is clearly optimal by considering the example $A=\{0,1,\ldots,\lfloor p_{0}^{1-\varepsilon}\rfloor\}$ so that $A_{p}=\{0,1,\ldots,\lfloor p_{0}^{1-\varepsilon}\rfloor\}$ for all $p\geq p_{0}$. Our motivation for this theorem was mainly to understand how better bounds than in Theorem 1.1 are possible if the arithmetic progressions are replaced by intervals. However, in Section 1.3 item (5), we relate Theorem 1.3 to certain extensions of Kronecker’s theorem; so there are other potential motivations for it.
+Next, we discuss several generalizations and variants of Theorems 1.1 and 1.3.
+The first generalization concerns what happens when $R_{p}$’s are progressions with length $|R_{p}|\gg p^{\theta}$ for some $\theta\in[1/2,1)$. In this case, we will see in Section 3.3 that there are examples for which $|A|\gg y^{2\theta-1}$ while $A$ fails to be an arithmetic progression (more generally, we show that $A$ can fail to be a convex progression of bounded rank). This shows that Theorem 1.1 does not extend to longer progressions and Theorem 1.3 does not extend to general progressions, indicating a potentially more complicated structure for the set $A$. Nevertheless, the following theorem establishes that if locally $A$ “correlates” with some “possibly very short” arithmetic progression, then globally $A$ must be an arithmetic progression.   Theorem 1.4.
+Let $\theta\in[1/2,1)$, $c\in[2\theta-1,\theta]$, and $\varepsilon>0$. Suppose $N$ is a positive integer with $N>N_{0}(\varepsilon)$, and $y$ satisfies
+$(16\log N)^{1/2\varepsilon}\ \leq\ y\ \leq\ N.$
+For each prime $p\in[y,2y]$, choose a prescribed arithmetic progression $R_{p}\subseteq{\mathbb{Z}}_{p}$ with $|R_{p}|\leq p^{\theta}$. Let $A$ be the set of all integers $n\in\{0,1,\ldots,N\}$ such that $n$ mod $p$ is in $R_{p}$ for every prime $p\in[y,2y]$. If there exists an arithmetic progression $Q\subseteq\mathbb{Z}$ with $|Q|\geq y^{c}$ such that
+$|A\cap Q|\geq 8y^{\frac{2\theta-1-c}{2}+\varepsilon}|Q|,$
+then $A$ is an arithmetic progression.
+Let $A$ be the set from the above theorem. Since $|A_{p}|\leq p^{\theta}+1$ for all primes $p\in[y,2y]$, Gallagher’s larger sieve (Lemma 2.1) readily implies that $|A|\ll_{\theta}y^{\theta}$ (as mentioned in the remark after Theorem 1.3, such a bound is sharp up to the implied constant). Building on Theorem 1.4, our next theorem shows that either we get an improved power-saving upper bound on $|A|$, or $A$ has to be an arithmetic progression.   Theorem 1.5.
+Let $\theta\in[1/2,1)$ and $\varepsilon>0$. Suppose $N$ is a positive integer with $N>N_{0}(\theta,\varepsilon)$, and $y$ satisfies
+$(16\log N)^{1/\varepsilon}\leq y\leq N.$
+For each prime $p\in[y,2y]$, choose a prescribed arithmetic progression $R_{p}\subseteq{\mathbb{Z}}_{p}$ with $|R_{p}|\leq p^{\theta}$. Let $A$ be the set of all integers $n\in\{0,1,\ldots,N\}$ such that $n$ mod $p$ is in $R_{p}$ for every prime $p\in[y,2y]$. Then the following statements hold:
+(1)
+If $|A|\geq 64\sqrt{2}y^{\theta-\frac{1-\theta}{2}+\varepsilon},$ then $A$ is an arithmetic progression.
+(2)
+If $|A|\geq 80y^{2\theta-1+\varepsilon}$, then $A$ is contained in an arithmetic progression of length at most $64y^{\theta}$.
+In particular, in this setting, part (1) of the above theorem confirms the dichotomy “either a set is significantly smaller compared to the sieve bound, or it possesses some strong algebraic structure” mentioned at the beginning of the paper. On the other hand, there are constructions such that $|A|\gg y^{2\theta-1}$ while $A$ is not contained in an arithmetic progression of length $y^{O(1)}$; see Section 3.3. Thus, part (2) of the above theorem is essentially sharp.
+The second generalization concerns what happens if $R_{p}$ is the union of several arithmetic progressions of length at most $p^{1/2-\varepsilon}$, rather than just a single progression. One of the motivations and hopes for this theorem was that it could help solve the problem alluded to before, where if $C_{p}(x)$ deviates substantially from $2^{|S|}/p$, then it means $S_{p}$ is mostly contained in a short arithmetic progression mod $p$. The thought was that those extra pieces of $S$ that are not neatly contained in that short arithmetic progression could still, themselves be contained in the union of a small number of other short arithmetic progressions. That may be the case, but we have not yet proved it.
+Another perhaps stronger motivation of Theorem 1.6 below is that it can maybe be used to prove that if $R_{p}$ is contained in a generalized arithmetic progression of low rank, then $S$ is a dense subset of a generalized arithmetic progression of low rank. It might be used to prove this in the special case where $R_{p}$ is a generalized progression that is “skinny” along all but one direction, but is “long” in the remaining direction. Basically, $R_{p}$ would be a short union of translates of arithmetic progressions on the “long” directions.
+Proving structural results when the $R_{p}$ is a union of several arithmetic progressions is significantly more challenging than the case where $R_{p}$ is just a single arithmetic progression; and to make it work, we need to make use of a kind of arithmetic regularity lemma, in addition to Theorem 1.1. This new theorem is as follows.   Theorem 1.6.
+Let $\varepsilon\in(0,1/2)$ and $k$ be a positive integer. Suppose $N$ is a positive integer with $N>N_{0}(\varepsilon)$, and $y$ satisfies
+$(\log N)^{1/\varepsilon}\ \leq\ y\ \leq\ N.$
+For each prime $p\in[y,2y]$, choose $k$ prescribed arithmetic progressions $R_{p}^{(1)},R_{p}^{(2)},\ldots,R_{p}^{(k)}$ in $\mathbb{Z}_{p}$ each with length at most $p^{1/2-\varepsilon}$, and let $R_{p}=\cup_{i=1}^{k}R_{p}^{(i)}$. Let $A$ be the set of all integers $n\in\{0,1,\ldots,N\}$ such that $n\in R_{p}\pmod{p}$ for every prime $p\in[y,2y]$. Then, $A$ is contained in the union of the $k$ arithmetic progressions, each of length at most $\exp(\exp(O(k\log k/\varepsilon)))y^{1/2-\varepsilon}$.
+In this case, it is impossible to obtain a strong inverse result like Theorem 1.1. Indeed, $R_{p}$ may be a union of $k$ short arithmetic progressions for each prime $p\in[y,2y]$, while $A$ itself fails to be a union of $k$ arithmetic progressions, see Remark 6.3.
+The third variant concerns bounding the size of one-dimensional ill-distributed sets. Following [11, 24], we call a set $A\subseteq[N]$ to be ill-distributed if for some $\theta\in(0,1)$, $|A_{p}|\leq p^{\theta}$ holds for every prime $p$. As explained by Walsh [24, Example 2.1], it follows from Gallagher’s larger sieve (Lemma 2.1) or [24, Theorem 1.2] that $|A|\ll(\log N)^{\frac{\theta}{1-\theta}}$; however, it seems that the largest such $A$ one can possibly construct has size about $(\log N)^{\theta}$. We are not aware of any previous results improving the bound $|A|\ll(\log N)^{\frac{\theta}{1-\theta}}$, even when additional structural assumptions are made about $A_{p}$. Recall that in Theorems 1.1 and 1.3, we only considered primes $p$ in a dyadic interval $[y,2y]$ and obtained asymptotically sharp upper bounds. With the help of Theorems 1.1 and 1.3, we present two improved upper bounds on $|A|$ under the assumption that $A_{p}$ is contained in an interval (with $\theta<1$) or union of $k$ arithmetic progressions (with $\theta<1/2$) for a larger range of primes $p$. In particular, the next two theorems are parallel to the results of Green–Harper and Shao mentioned earlier.   Theorem 1.7.
+Let $\varepsilon\in(0,1)$. Suppose $N$ is a positive integer with $N>N_{0}(\varepsilon)$ and $p_{0}=p_{0}(N)$ is a prime depending on $N$ with $p_{0}\leq(16\log N)^{1/\varepsilon}$. For each prime $p_{0}\leq p\leq 2(16\log N)^{1/\varepsilon}$, choose a prescribed interval $I_{p}\subseteq\mathbb{Z}_{p}$ with $|I_{p}|\leq p^{1-\varepsilon}+1$. Let $A$ be the set of all integers $n\in\{0,1,\ldots,N\}$ such that $n\in I_{p}\pmod{p}$ holds for each $p_{0}\leq p\leq 2(16\log N)^{1/\varepsilon}$. Then $A$ is contained in an interval of length at most $\max(p_{0}^{1-\varepsilon}+1,N_{0}(\varepsilon))$.    Theorem 1.8.
+Let $\varepsilon\in(0,1/2)$, $k$ be a positive integer. Suppose $N$ is a positive integer with $N>N_{0}(\varepsilon)$ and $p_{0}=p_{0}(N)$ is a function of $N$ with $p_{0}\leq(\log N)^{1/\varepsilon}/2$. For each prime $p_{0}\leq p\leq(\log N)^{1/\varepsilon}$, choose $k$ prescribed arithmetic progressions $R_{p}^{(1)},R_{p}^{(2)},\ldots,R_{p}^{(k)}$ in $\mathbb{Z}_{p}$ each with length at most $p^{1/2-\varepsilon}$, and let $R_{p}=\cup_{i=1}^{k}R_{p}^{(i)}$. Let $A$ be the set of all integers $n\in\{0,1,\ldots,N\}$ such that $n\in R_{p}\pmod{p}$ holds for every prime $p_{0}\leq p\leq(\log N)^{1/\varepsilon}$. Then $|A|\ll_{k,\varepsilon}(\log N)^{1/2-\varepsilon}+p_{0}^{1/2-\varepsilon}$.
+It is easy to show that Theorem 1.7 is sharp and Theorem 1.8 is optimal up to the implied constant; see Remark 6.4.
+1.2. Other extensions
+Besides just extending the length of the progression $R_{p}$ as in Theorems 1.4 and 1.5 or replacing it with a union of arithmetic progressions as in Theorem 1.6, one could also even forego working with arithmetic progressions at all, and instead work with sets of high additive energy (generalized arithmetic progressions have this property). In this setting, we prove some inverse theorems of a similar flavor, although they are weaker than the ones discussed in Section 1.1.
+The theorem below shows that if the additive energy of $S_{p}$ is large for all primes $p\in[y,2y]$, then the additive energy of $S$ has to be large. Recall that for a subset $S$ of an abelian group, its additive energy is defined to be
+$E(S)=\#\{(a,b,c,d)\in S^{4}:a+b=c+d\}.$     Theorem 1.9.
+Let $\theta\in(0,1)$ and $\delta>0$. Suppose $y$ satisfies
+$(\log N)^{2/(1-\theta)}<y\leq N,$
+and $S\subseteq[N]$ is a set such that $|S_{p}|\leq p^{\theta}$ and $E(S_{p})\geq\delta|S_{p}|^{3}$ hold for each prime $p\in[y,2y]$. Then $E(S)\gg_{\theta}\delta|S|^{3}$.
+One can compare this with several results of Green and Harper [8, Section 3]. In particular, [8, Lemma 3.2] implies that if $\delta>0$, and $S\subseteq[N]$ is a set such that $|S_{p}|\leq(p+1)/2$ and $E(S_{p})\geq(\frac{1}{16}+\delta)p^{3}$ for each prime $p\leq N^{1/2}$, then $E(S)\gg\frac{\delta|S|^{4}}{N^{1/2}\log N}$.
+Next, we prove some inverse theorems for generalized arithmetic progressions, roughly speaking, if $S_{p}$ is a GAP with bounded rank for each prime $p\in[y,2y]$, then a positive proportion of $S$ must be contained in a GAP with bounded rank and volume. To state these theorems formally, we first recall some basic terminology on generalized arithmetic progressions. For an abelian group $G$, a generalized arithmetic progression (GAP) over $G$ of rank $r$ is of the form
+$\bigg\{a+\sum_{i=1}^{r}n_{i}v_{i}:0\leq n_{i}\leq N_{i}\text{ for all }1\leq i\leq r\bigg\},$
+where $a,v_{1},\ldots,v_{r}\in G$, and $N_{1},\ldots,N_{r}$ are integers. More generally, a set $P\subset G$ is called a convex progression of rank $r$ if there is a symmetric convex body $Q\subset\mathbb{R}^{r}$, a homomorphism $\psi:\mathbb{Z}^{r}\to G$, and some element $a\in G$ such that $a+\psi(\mathbb{Z}^{r}\cap Q)=P$. Note that GAPs are special convex progressions. Our proof techniques for the next three results extend to the setting where $R_{p}$’s are convex progressions with bounded rank. For simplicity, we only state and prove the version for GAPs.   Theorem 1.10.
+Let $r$ be a positive integer, $\theta\in(0,1)$, and $\varepsilon\in(0,1-\theta)$. Suppose $N$ is a positive integer with $N>N_{0}(r,\varepsilon)$, and the two parameters $\delta$ and $y$ satisfy
+$\delta\geq y^{\theta-1+\varepsilon},\quad(\log N)^{2/\varepsilon}<y\leq N.$
+Suppose that $S\subseteq[N]$ is a set such that for each $p\in[y,2y],$ there is a GAP $R_{p}\subset\mathbb{Z}_{p}$ of rank at most $r$ with $|R_{p}|\leq p^{\theta}$, $S_{p}\subseteq R_{p}$, and $|S_{p}|\geq\delta|R_{p}|$. Then there exists a GAP $Q$ of rank $O((r+\log\delta^{-1})^{1+o(1)})$ such that $S\subseteq Q$ and $|Q|\leq\exp(O((r+\log\delta^{-1})^{1+o(1)}))|S|$.
+Note that the rank of $Q$ in Theorem 1.10 is potentially much larger than $r$. However, intuitively, $S$ should be efficiently contained in a GAP $Q$ of rank at most $r$. The following theorem partially justifies this, showing that we can cover $S$ using translates of a GAP $Q$ with rank at most $r$ rather than a single GAP. However, the number of translations here is approximately double-exponential in $r$, leading to a poorer bound on the density of $S$ in a single GAP compared to Theorem 1.10.   Theorem 1.11.
+Let $r$ be a positive integer, $\theta\in(0,1)$, $\eta\in(0,1/2)$, and $\varepsilon\in(0,(1-\theta)/r)$. Suppose $N$ is a positive integer with $N>N_{0}(r,\varepsilon)$, and the two parameters $\delta$ and $y$ satisfy
+$\delta\geq y^{\frac{(\theta-1)(1-\eta)}{r+1-\eta}+\varepsilon},\quad\quad\left(8^{r+3}\log N\right)^{1/(r\varepsilon)}<y\leq N.$
+Let $\mathcal{P}$ be a subset of primes in $[y,2y]$ such that $|\mathcal{P}|\geq y/(4\log y)$. Suppose that $S\subseteq[N]$ is a set such that for each prime $p\in\mathcal{P},$ there is a GAP $R_{p}\subset\mathbb{Z}_{p}$ of rank at most $r$ such that
+$|R_{p}|\leq p^{\theta},\quad S_{p}\subseteq R_{p},\quad|S_{p}|\geq\delta|R_{p}|.$
+Then there exists a GAP $Q$ of rank at most $r$ and size at most $2^{3r+1}\delta^{-(1+\frac{r}{1-\eta})}|S|$, such that $S$ is covered by at most $\exp(C\exp(Cr)\cdot\log\eta^{-1})$ translates of $Q$, where $C$ is an absolute constant.
+As an application of Theorem 1.11, we prove the following theorem, which can be viewed as a partial extension of Theorem 1.5.   Theorem 1.12.
+Let $r$ be a positive integer, $\theta\in(0,1)$, and $\varepsilon\in(0,(1-\theta)/(r+1))$. Suppose $N$ is a positive integer with $N>N_{0}(r,\varepsilon)$, and the two parameters $\delta$ and $y$ satisfy
+$\left(8^{r+3}\log N\right)^{2/(r\varepsilon)}<y\leq N.$
+Suppose that $S\subseteq[N]$ is a set such that for each prime $p\in[y,2y],$ there is a GAP $R_{p}\subset\mathbb{Z}_{p}$ of rank at most $r$ with $S_{p}\subseteq R_{p}$ and $|R_{p}|\leq p^{\theta}$. If $|S|\geq y^{\theta-\frac{1-\theta}{r+1}+\varepsilon}$, then there exists a GAP $Q$ of rank $\leq r$ and size at most $2^{3r+5}y$, such that $S$ is covered by at most $\exp(C\exp(Cr)\cdot\log\varepsilon^{-1})$ translates of $Q$, where $C$ is an absolute constant.
+Observe that when $\theta<\frac{1-\theta}{r+1}$ (that is, $\theta<\frac{1}{r+2}$) and $\varepsilon$ is sufficiently small, the condition $|S|\geq y^{\theta-\frac{1-\theta}{r+1}+\varepsilon}$ holds trivially, unless $S$ is empty. Thus, in this setting, Theorem 1.12 implies that if $y\geq(\log N)^{O_{r,\theta}(1)}$, then $S$ is always covered by $\ll_{r,\theta}1$ many translates of a GAP $Q$ of rank $\leq r$ and size $\ll_{r}y$; this can be viewed as a partial extension of Theorem 1.1.
+1.3. Future Directions and Questions
+Here, we discuss a few problems worth considering as potential future directions.
+(1)
+The first thing worth asking is whether the conclusion in Theorems 1.10 and 1.11 can be simultaneously enhanced so that $S$ is efficiently contained in a GAP of rank at most $r$. Perhaps there are constructions showing that this is not always possible.
+(2)
+Suppose the answer to the above question is positive. This is somewhat counterintuitive, since one would expect the rank of the GAP containing $S$ should expand as one adds more and more primes to the sieving process. Could there perhaps be interesting uses of this phenomenon? For example, perhaps certain search algorithms can be improved. Imagine, for example, a search process where at each step we pass to a subset of previous numbers that mod $p$ are in a given arithmetic progression, then eventually search over some residual set. If the arithmetic complexity of that residual set is low (e.g., the GAP has low rank), then it should make it easier to search through it.
+(3)
+We have a strong result for sets $S$ when $R_{p}$ has length at most $p^{1/2-\varepsilon}$, showing that $S$ is an arithmetic progression; and then we know that this does not continue to hold once $R_{p}$ is about $p^{1/2}$ (though, if we assume a little extra structure, as is done in Theorem 1.4, we can deduce that $S$ is an arithmetic progression even when the $|R_{p}|>p^{1/2}$). However, it may still be true that $S$ has some very precise structure. Perhaps it turns out to be the case that $S$ is approximately a convex progression of rank at most $r-1$ when $|R_{p}|<p^{1-1/r-o(1)}$; see Section 3.3 for further discussions. What is the true structure in these cases?
+(4)
+We have seen that it is not possible to prove that if the $R_{p}$ are polynomial images of intervals for $p\in[y,2y]$, then $S$, itself, is the polynomial image of intervals. But perhaps this is still true when the $R_{p}$ are special types of polynomial images, or perhaps there is a yet more general structural result that covers this case. It would be worth investigating this.
+(5)
+Theorem 1.3 implies that for each $p\in{\mathcal{P}}$, if $\alpha_{p}\in{\mathbb{R}}$ and if we define $\lambda_{p}:=1/p$, then the set of integers $t\leq N$ satisfying $\|\lambda_{p}t-\alpha_{p}\|\ll p^{-\varepsilon}$, if they exist at all, form a short interval of width at most $O(y^{1-\varepsilon})$. This formulation is related to what Gonek and Montgomery [7] call a “localized” and “quantitative” version of Kronecker’s Theorem, except that in our case the $\lambda_{p}$’s are specific numbers (reciprocals of primes), and the size of the error $O(p^{-\varepsilon})$ is significantly smaller. Our choosing the $\lambda_{p}$ to be reciprocals of primes from $[y,2y]$ ensures that linear forms $\mu\cdot\lambda\neq 0$ for $\lambda=(\lambda_{p})_{p\in{\mathcal{P}}}$ and $\mu=(\mu_{p})_{p\in{\mathcal{P}}}$ a non-zero vector of integers with $|\mu_{p}|<y$. In fact, this is one of the simplest choices for the $\lambda_{p}$’s with this property. Our conclusion does not claim that such $t$’s always exist, but merely points to what they could possibly be, which is an interval of width at most $O(y^{1-\varepsilon})$, which is related to what Gonek and Montgomery call ‘‘localized”.11 1 Gonek and Montgomery refer to a variant of Kronecker as “localized” if for any interval $T$ such that $|T|$ satisfies certain constraints, there exists $t\in T$ so that $t$ so that $\|\lambda_{i}t-\alpha_{i}\|<\varepsilon$ for all $i$ in the index set for the $\lambda_{i}$’s and $\alpha_{i}$’s. What we are saying is related, but ultimately different. We are saying that if there exists an interval containing such $t$, then in fact there is a whole interval $T$ where this is true. The main question that all this motivates is: can one generalize Theorem 1.3 to make it more closely resemble – while being much stronger than – these generalizations of Kronecker’s Theorem from the literature? In particular, can one get a result where the $\lambda_{p}$’s are not required to be reciprocals of primes, but can include a broad range of sets of numbers with prime-like behavior (e.g., satisfy something close to the Fundamental Theorem of Arithmetic)?
+1.4. Some odds and ends
+Let $S$ be a set of integers with $|S|>y^{1/2-\delta}$ and let $p\in[y,2y]$. To understand the relation with inverse-sieves, define the Riesz product
+$R(t)\ :=\ \prod_{s\in S}\left(1+e^{2\pi ist}\right),$
+and then note that
+$C_{p}(x)\ =\ \frac{1}{p}\sum_{a=0}^{p-1}e^{-2\pi iax/p}R(a/p).$
+Using the identity
+$1+e^{2\pi iu}\ =\ 2\cdot e^{\pi iu}\cdot\bigg(\frac{e^{-\pi iu}+e^{\pi iu}}{2}\bigg)=\ 2e^{\pi iu}\cos(\pi u),$
+and using the fact that $|\cos(\pi u)|\ =\ \cos(\pi\|u\|)$, we have that
+$|R(t)|\ =\ 2^{|S|}\prod_{s\in S}\cos(\pi\|st\|).$
+If for all $a\in\{1,\ldots,p-1\}$, the value of $|R(a/p)|$ were much smaller than $2^{|S|}/p$, then all the $C_{p}(x)$ would have size about $2^{|S|}/p$. So if this is badly wrong for some $x$, it means there exists some $a\in\{1,\ldots,p-1\}$ where $|R(a/p)|\gg 2^{|S|}/p$, say. Let $T^{(p)}\subseteq S$ be all those $s\in S$ where $\|sa/p\|>|S|^{-1/2+\delta}$. Then, since $\cos(x)\leq 1-x^{2}/4$ for $x$ near to $0$, from the above we would have
+$|R(a/p)|\ \leq\ 2^{|S|}\prod_{s\in T^{(p)}}\cos(2\pi\|sa/p\|)\ \leq\ 2^{|S|}\left(1-{\pi^{2}\over|S|^{1-2\delta}}\right)^{|T^{(p)}|}\ \leq\ 2^{|S|}\exp\left(-{\pi^{2}|T^{(p)}|\over|S|^{1-2\delta}}\right).$
+Since $|R(a/p)|\gg\frac{2^{|S|}}{p}$, we have $|T^{(p)}|\ \ll\ |S|^{1-2\delta}\log p$ and in particular $|T^{(p)}|=o(|S|)$ since $|S|\geq y^{1/2-\delta}$. It follows that almost all $s\in S$ such that $\|sa/p\|<|S|^{-1/2+\delta}<y^{-1/4+\delta}$. Equivalently, $S_{p}$ is contained in the union of an arithmetic progression of length $\ll p^{3/4+\delta}$ and an exceptional set of size $o(|S|)$.
+Next, assume additionally that $C_{p}(0)=0$ for all primes $p\in[y,2y]$ and $y>(\log N)^{2}$. We show that for most primes $p\in[y,2y]$, all but $o(|S_{p}|)$ of the elements of $S_{p}$ lie in an arithmetic progression of length at most $O(p^{1/2+\delta+o(1)})$. By [16, Corollary 2.3], for each prime $p\in[y,2y]$, there is $b\in\{1,2,...,p-1\}$ and a subset $S^{\prime}_{p}$ of $S_{p}$ with $|S^{\prime}_{p}|=|S_{p}|-O(p^{6/13}\log^{2}p)$, such that
+(1)  $\sum_{a\in b\cdot S^{\prime}_{p}}a\ <\ p$
+(here, $b\cdot S^{\prime}_{p}$ is viewed as a subset of $\{0,1,2...,p-1\}$). If we knew that $|S_{p}|>p^{1/2-\delta-o(1)}$, say, then it would follow from inequality (1) that the number of $s\in S$ so that $b\cdot s$ mod $p$ is $>p^{1/2+\varepsilon+\delta}$ is at most $p^{1/2-\varepsilon-\delta}$. So, for $0<\varepsilon+\delta<1/26$, we have that all but $|S_{p}|p^{-\varepsilon+o(1)}$ of the elements of $S_{p}$ lie in a progression of length at most $O(p^{1/2+\varepsilon+\delta})$. To finish up, a standard application of Gallagher’s sieve (Lemma 2.1) shows that $|S_{p}|>p^{1/2-\varepsilon-o(1)}$ for most primes $p\in[y,2y]$, as required.
+Notation. We follow standard notations in analytic number theory. In this paper, $p$ always denotes a prime, and $\sum_{p}$ and $\prod_{p}$ represent sums and products over all primes. We also use the Vinogradov notation $\ll$; we write $X\ll Y$ if there is an absolute constant $C>0$ so that $|X|\leq CY$.
+Organization of the paper. In Section 2, we list some useful tools from arithmetic combinatorics. In Section 3, we give a few remarks related to the sharpness of Theorem 1.1. We then present the proof of Theorem 1.1, and use similar ideas to prove Corollary 1.2 and Theorem 1.3 in Section 4. In Section 5, we prove Theorems 1.4 and 1.5 when $R_{p}$’s are longer progressions. In Section 6, we discuss the proof of Theorem 1.6 when $R_{p}$’s are the union of several arithmetic progressions. We also present the proof of Theorems 1.7 and 1.8 that improve the larger sieve. Finally, in Section 7, we prove Theorems 1.9, 1.10, 1.11, and 1.12 related to inverse theorems on additive energy and GAPs.
+2. Preliminaries
+In this section, we recall a few useful tools from arithmetic combinatorics.
+We begin with Gallagher’s larger sieve [6] that has been mentioned several times in the introduction. We will use this repeatedly throughout the paper.   Lemma 2.1 (Gallagher’s larger sieve).
+Let $N$ be a positive integer and $A\subseteq\{1,2,\ldots,N\}$. Let ${\mathcal{P}}$ be a set of primes. For each prime $p\in{\mathcal{P}}$, let $A_{p}=A\pmod{p}$. For any $1<Q\leq N$, we have
+$|A|\leq\frac{\underset{p\leq Q,\ p\in\mathcal{P}}{\sum}\log p-\log N}{\underset{p\leq Q,\ p\in\mathcal{P}}{\sum}\frac{\log p}{|A_{p}|}-\log N},$
+provided that the denominator is positive.
+Given an abelian group $G$, a positive integer $h$, and some $A\subseteq G$, the $h$-fold sumset of $A$ is defined as
+$hA=\{a_{1}+\cdots+a_{h}:a_{i}\in A\ \text{for all}\ 1\leq i\leq h\}.$
+Next, we list the following two well-known results of Lev on $h$-fold sumsets.   Lemma 2.2 (Lev [15, Theorem 2’]).
+Let $B\subset\{1,2,\ldots,M\}$ be an arbitrary set of $n$ integers, and assume that a positive integer $\kappa$ satisfies that $M\leq(\kappa+1)(n-2)+1$. Then there exist positive integers $d,h$ such that $d\leq\kappa$, $h\leq 2\kappa+1$, and $hA$ contains $M$ consecutive multiples of $d$.    Lemma 2.3 (Lev [14, Corollary 1]).
+Let $B\subset\{0,1,2,\ldots,M\}$ be a set of $n\geq 2$ integers such that $0,M\in B$ and $\gcd(B)=1$. Let $k$ be a positive integer such that $k(n-2)+1\leq M\leq(k+1)(n-2)+1$. Then for each positive integer $h\leq k$, we have $|hB|\geq\frac{h(h+1)}{2}(n-2)+h-1$.
+The following theorem is a version of the Freiman–Bilu theorem [2], due to Green and Tao [9].   Theorem 2.4.
+Let $A$ be a finite subset of a torsion-free abelian group with $|A+A|\leq K|A|$ and $|A|>2$. Then for any $\varepsilon\in(0,1]$, one can cover $A$ by at most $\exp(CK^{3}\log^{3}K)/\varepsilon^{CK}$ translates of a GAP $Q$ with rank at most $\lfloor\log_{2}K+\varepsilon\rfloor$ and size at most $|A|$, where $C$ is an absolute constant.
+Lastly, we recall a useful structural result for sets with relative polynomial growth, due to Sanders [19]. Here we say that a set $A\subseteq\mathbb{Z}$ has relative polynomial growth of order $d$ if
+$|nA|\leq n^{d}|A|\quad\text{for all integer }n\geq 1.$     Theorem 2.5 ([19, Theorem 2.7]).
+Suppose that $A\subseteq\mathbb{Z}$ has relative polynomial growth of order $d$. Then there is a centered convex progression $Q$ of rank at most $O(d\log^{2}d)$, such that
+$A-A\subseteq Q\quad\text{and}\quad|Q|\leq\exp(O(d\log^{2}d))|A|.$
+It is known that a centered convex progression can be efficiently contained in some GAP of the same rank. In particular, combining Theorem 2.5 with the discrete John’s theorem [22, Lemma 3.36], we have the following corollary.   Corollary 2.6.
+Suppose that $A\subseteq\mathbb{Z}$ has relative polynomial growth of order $d$. Then there is a GAP $Q$ of rank at most $O(d\log^{2}d)$, such that
+$A-A\subseteq Q\quad\text{and}\quad|Q|\leq\exp(O(d\log^{2}d))|A|.$
+The following lemma is helpful for showing that a set has relative polynomial growth of small order.   Lemma 2.7 ([19, Corollary 5.3]).
+Suppose that $X\subseteq\mathbb{Z}$ is a symmetric neighborhood (that is, $0\in X$, and $-X=X$). If $h$ is a positive integer such that $|(3h+1)X|<2^{h}|X|$, then $X$ has relative polynomial growth of order $O(h)$.
+3. Six remarks and results concerning Theorem 1.1
+In this section, we discuss the sharpness of Theorem 1.1 from several different perspectives.
+3.1. The length $(2y)^{1/2-\varepsilon}+1$ on $A$ is best-possible
+In Theorem 1.1, $\mathcal{P}$ could be a set of primes with zero relative density; in particular, $\mathcal{P}$ could consist of primes that are very close to $2y$. Thus, to show that the bound $(2y)^{1/2-\varepsilon}+1$ on $|A|$ is asymptotically sharp for Theorem 1.1, it suffices to do so for Corollary 1.2.
+Consider the following example. Let $N$ be sufficiently large, $\mathcal{P}$ consisting of all primes in $[y,2y]$, and taking $R_{p}=[0,\lfloor p^{1/2-\varepsilon}\rfloor]\cap\mathbb{Z}_{p}$ for all the primes $p\in[y,2y]$. In this case, it is easy to verify directly that $A=\mathbb{Z}\cap[0,q^{1/2-\varepsilon}]$, where $q$ is the smallest prime in $[y,2y]$. Alternatively, this follows from Theorem 1.3. By a theorem on the distribution of primes in short intervals due to Baker, Harman, and Pintz [1], we have $q=y+O(y^{0.525})$ and thus $q^{1/2-\varepsilon}=(1+o(1))y^{1/2-\varepsilon}$. This shows that Corollary 1.2 is asymptotically sharp.
+3.2. The lower bound $y\gg(\log N)^{1/2\varepsilon}$ is a necessary condition
+By the prime number theorem, we have $\frac{y}{\log y}\gg|\mathcal{P}|\gg\frac{y^{1-2\varepsilon}\log N}{\log y}$. Thus, in Theorem 1.1, it is necessary to assume that $y\gg(\log N)^{1/2\varepsilon}$ so that the theorem is non-trivial.
+We remark that even if $\mathcal{P}$ consists of all primes in $[y,2y]$, it is still necessary to impose some lower bound on $y$ for Theorem 1.1 to hold. For example, if $c<1$ and $N$ is sufficiently large, then the theorem fails when $y<c\log N$ (and $y$ is sufficiently large). Indeed, if we take $R_{p}=[0,\lfloor p^{1/2-\varepsilon}\rfloor]\cap\mathbb{Z}_{p}$ for all the primes $p\in[y,2y]$, then $A$ contains all integers in $[0,N]$ that are in the interval $[0,\lfloor q^{1/2-\varepsilon}\rfloor]$ modulo $\prod_{y\leq p\leq 2p}p\asymp e^{y}<N^{c}$, where $q$ is the smallest prime in $[y,2y]$; in particular, $|A|\gg N^{1-c}y^{1/2-\varepsilon}$ and $A$ is not an arithmetic progression.
+3.3. The upper-bound on $|R_{p}|$ of size $p^{1/2-\varepsilon}$ is essentially necessary
+Suppose in Theorem 1.1, we replaced the upper bound $p^{1/2-\varepsilon}+1$ on $|R_{p}|$ with $p^{\theta}$ for some fixed $\theta\in(0,1)$. Theorem 1.1 shows that $A$ is an arithmetic progression when $\theta<\frac{1}{2}$. In the example below, we show that for any fixed positive integer $r$, if $\theta>\frac{r}{r+1}$, then it is possible that $|A|\gg y^{(r+1)\theta-r}$ while $A$ is not a convex progression of rank at most $r$. In particular, when $\theta>\frac{1}{2}$, it is possible that $|A|\gg y^{2\theta-1}$ while $A$ is not an arithmetic progression; moreover, $A$ is not contained in an arithmetic progression of length $\ll y^{\theta}$.
+Let $y=(\log N)^{C_{r}}$ for some sufficiently large constant $C_{r}$. For each $1\leq i\leq r+1$, choose a prime $q_{i}\in[y^{ir},2y^{ir}]$. Let $\mathcal{P}$ be the set of all primes in $[y,2y]$. By the pigeonhole principle, for each prime $p\in\mathcal{P}$, we can can find an integer $1\leq d_{p}\leq p-1$ so that we have
+$\left\|{q_{i}d_{p}\over p}\right\|<\ {1\over p^{1/(r+1)}}$
+for all $1\leq i\leq r+1$. Choose such a $d_{p}$ and let $e_{p}\in\{1,2,\ldots,p-1\}$ such that $d_{p}e_{p}\equiv 1\pmod{d}$, and define $R_{p}=\{je_{p}:|j|\leq p^{\theta}/2r\}$. In this case, by construction, $A$ must contain a proper GAP $Q$ of rank $r+1$, where
+$Q=\left\{\sum_{i=1}^{r+1}k_{i}q_{i}:0\leq k_{i}\leq\frac{1}{r!}y^{\theta-\frac{r}{r+1}}\right\}.$
+In particular, we must have $|A|\geq|Q|\gg y^{(r+1)\theta-r}$.
+Next, we show that $A$ is not a convex progression of rank $r$. Suppose otherwise that $A$ is a convex progression of rank $r$. Then we have $Q\subseteq A\subseteq A-A$ since $0\in A$. Since $|(A-A)_{p}|\leq|R_{p}-R_{p}|\leq 2|R_{p}|$, it follows that $|A-A|\ll y^{\theta}$ by Lemma 2.1. By the discrete John’s theorem [22, Lemma 3.36], there is a symmetric GAP $T$ of rank at most $r$ such that $A-A\subseteq T$ and $|T|\ll|A-A|\ll y^{\theta}$. Assume that $T=\{\sum_{i=1}^{r}m_{i}t_{i}:-M_{i}\leq m_{i}\leq M_{i}\}$ for some positive integers $M_{1},\ldots,M_{r}$. From $|T|\ll y^{\theta}$, we must have $M_{i}\ll y^{\theta}$ for all $1\leq i\leq r$. Now for each $1\leq j\leq r+1$, we can write $q_{j}$ as an integral linear combination of $t_{i}$’s:
+$q_{j}=\sum_{i=1}^{r}\alpha_{ji}t_{i},$
+where $|\alpha_{ji}|\leq M_{i}\ll y^{\theta}$. By Siegel’s lemma (see for example [12, Lemma D.4.1]), the system of $r$ linear equations
+$\sum_{j=1}^{r+1}\alpha_{ji}x_{j}=0\quad\text{for }1\leq i\leq r$
+in $r+1$ unknowns $(x_{1},\ldots,x_{r+1})$ has a nontrivial integer solution $(x_{1},\ldots,x_{r+1})$ with $|x_{j}|\ll y^{\theta r}$ for all $1\leq j\leq r+1$. It follows that
+$\sum_{j=1}^{r+1}x_{j}q_{j}=0.$
+However, if $x_{r+1}\neq 0$, then $y^{r+r^{2}}\leq|q_{r+1}|\leq\sum_{j=1}^{r}|x_{j}q_{j}|\ll y^{\theta r+r^{2}}$, which is a contradiction when $y$ is large. Hence $x_{r+1}=0$. By induction, one can easily deduce that $x_{j}=0$ for all $1\leq j\leq r+1$. This contradicts the fact that $(x_{1},\ldots,x_{r+1})$ is nontrivial. Therefore, $A$ cannot be a convex progression of rank $r$.
+Finally, observe that, when $r=1$, $A$ is not contained in any arithmetic progression of length $y^{O(1)}$. To see this, suppose there is some arithmetic progression $P\supseteq A$ with $|P|\leq y^{O(1)}$. Then $0,q_{1},q_{2}\in P$ and thus $P$ has to be an interval. Thus, $|P|\geq q_{2}$. However, we can slightly modify the above construction by choosing $q_{2}$ to be close to $y^{C}$ for arbitrarily large $C$.
+3.4. Theorem 1.1 is false if we restrict to certain thinner subsets of the primes
+Note that when $y=N$, Theorem 1.1 requires that $|\mathcal{P}|\gg N^{1-2\varepsilon}$. If we were to replace $\mathcal{P}$ with a thinner subset of primes with size $cN^{1-2\varepsilon}/\log N$, where $c>0$ is sufficiently small, then the conclusion is false by considering the following construction.
+First, we show that there exists some $x\in[N^{-1/2-\varepsilon}/20,N^{-1/2-\varepsilon}/10]$, such that the interval $I:=[x,x+N^{-1-2\varepsilon}/100]$ contains $\gg N^{1-2\varepsilon}/\log N$ rational numbers of the form $c_{p}/p$, where $c_{p}\in\{1,2,\ldots,p-1\}$ and where $p$ is a prime in $[N,2N]$. To see this, note that for each prime $p\in[N,2N]$ there are $\sim pN^{-1/2-\varepsilon}/20$ rationals $a/p\in[N^{-1/2-\varepsilon}/20,N^{-1/2-\varepsilon}/10]$. So, there are on the order of $N^{-1/2-\varepsilon}\sum_{y\leq p\leq 2y}p\gg N^{3/2-\varepsilon}/\log N$ rationals $a/p$ in that interval; and then if we partition the interval $[N^{-1/2-\varepsilon}/20,N^{-1/2-\varepsilon}/10]$ into disjoint subintervals of width $N^{-1-2\varepsilon}/100$ (except for the last sub-interval, which might be shorter), since there are about $N^{1/2+\varepsilon}$ such intervals, the average one will contain $\gg N^{1-2\varepsilon}/\log N$ of those rationals $a/p$, as claimed.
+Note that if $d_{p}/p\in I$ then no other rational with denominator $p$ is contained in $I$; so, given $p$ the $d_{p}$ is uniquely determined. Let ${\mathcal{P}}$ denote the set of primes $p\in[N,2N]$ such that there is $d_{p}\in\{1,2,\ldots,p-1\}$ such that $d_{p}/p\in I$; moreover, for each such $p$, let $e_{p}\in\{1,2,\ldots,p-1\}$ such that $d_{p}e_{p}\equiv 1\pmod{d}$, and define $R_{p}=\{je_{p}:0\leq j\leq\lfloor p^{1/2-\varepsilon}\rfloor\}$.
+Next, we note that if $n\in\{0,1,2,3,4\}$ and $p\in{\mathcal{P}}$, then $d_{p}/p\in I$ and thus
+$0\leq nd_{p}\leq 4\bigg(\frac{N^{-1/2-\varepsilon}}{10}+\frac{N^{-1-2\varepsilon}}{100}\bigg)p\leq\frac{4}{5}p^{1/2-\varepsilon}+\frac{1}{5p^{2\varepsilon}}.$
+It follows that $\{0,1,2,3,4\}\subseteq A$. However, if $20\leq n\leq 30$, then a similar computation shows that for each $p\in{\mathcal{P}}$, we have $p^{1/2-\varepsilon}<nd_{p}<p$. It follows that $A\cap[20,30]=\emptyset$.
+But now consider an integer $m$ such that $x^{-1}\leq m<x^{-1}+1$. Write this $m$ as $m=x^{-1}+\delta$, where $\delta\in[0,1)$. For each $p\in\mathcal{P}$, we can write $d_{p}/p=x+\gamma$ with $0\leq\gamma\leq N^{-1-2\varepsilon}/100$, and thus we have
+$0\leq-1+md_{p}/p=\ -1+(x^{-1}+\delta)(x+\gamma)=x^{-1}\gamma+\delta x+\delta\gamma\ <\ N^{-1/2-\varepsilon}/2.$
+Thus $m\in A$. So, the set $A$ is clearly not an arithmetic progression – looking at the smaller values of $n$ (say, $0\leq n\leq 4$), if $A$ were an arithmetic progression, then it would have to be an interval (step size of the progression is $1$); but then there is that gap $[20,30]$ containing no elements of $S$; and finally, the elements in the set $A$ resume when $m$ is a little bigger than $x^{-1}$.
+3.5. A construction showing that $S$ can be an arithmetic progression stretching nearly to $N$
+As we have seen in Section 3.1, choosing $R_{p}=[0,\lfloor p^{1/2-\varepsilon}\rfloor]\cap\mathbb{Z}_{p}$ for each prime $p\in[N,2N]$ results in a set $A$ that is an interval $\{0,1,2,\ldots,M\}$, where $M\sim N^{1/2-\varepsilon}$. Could we perhaps choose the $R_{p}$ so that $A$ is an arithmetic progression ending at $N$ or near $N$? If it turned out to be the case that all the sets $A$ we could construct were contained in a short interval like $[0,N^{1/2-\varepsilon}]$, then that would suggest Theorem 1.1 could be strengthened. This is not the case, however.
+Let $D$ to be the smallest prime $>2N^{1/2+\varepsilon}$, and consider the union of intervals
+$I\ :=\ \bigcup_{a=0}^{D-1}\left[{a\over D},\ {a\over D}+{1\over DN}\right].$
+For every prime $p\in[N,2N]$ we claim that for some choice of $d_{p}$ we will have that $d_{p}/p$ that is congruent to an element of $I$ mod $1$. To see this, we begin by noting that since $\gcd(p,D)=1$, there exist $a_{p}$ and $d_{p}$, where $0\leq a_{p}\leq D-1$ and $0\leq d_{p}\leq p-1$, such that
+$d_{p}D-a_{p}p\ =\ 1.$
+Thus,
+$0<{d_{p}\over p}-{a_{p}\over D}\ =\ {1\over Dp}\ \leq\ {1\over DN}.$
+It follows from this that $d_{p}/p$ is congruent to an element of $I$ mod $1$; and given $p$ we will choose $d_{p}$ so that this holds. Moreover, for prime $p\in[N,2N]$, let $e_{p}\in\{1,2,\ldots,p-1\}$ such that $d_{p}e_{p}\equiv 1\pmod{d}$, and define $R_{p}=\{je_{p}:0\leq j\leq\lfloor p^{1/2-\varepsilon}\rfloor\}$.
+Now, if $1\leq n\leq N$ is a multiple of $D$, then we can write it as $n=Dm$, where $0\leq m\leq N/D$. For a given prime $p\in[N,2N]$ we note $d_{p}/p=a_{p}/D+\delta$, where $0<\delta\leq 1/DN$; and we have
+$0<{nd_{p}\over p}-ma_{p}=\frac{nd_{p}}{p}-\frac{na_{p}}{D}=n\delta=Dm\delta\leq\frac{m}{N}\leq\ {1\over D}\ <\ {1\over 2N^{1/2+\varepsilon}}<\frac{1}{p^{1/2+\varepsilon}}.$
+It follows that $n\in A$.
+On the other hand, if $n=Dm+r$, $1\leq r\leq D-1$, then upon choosing $p\in[N,2N]$ to be any prime where $ra_{p}\not\equiv\pm 1,\pm 2,\pm 3\pmod{D}$, we would have that
+$\displaystyle\left\|{nd_{p}\over p}\right\|\ =\ \left\|(Dm+r)\delta+{ra_{p}\over D}\right\|\ $ $\displaystyle\geq$ $\displaystyle\ \left\|{ra_{p}\over D}\right\|-{1\over D}-{1\over N}$
+$\displaystyle\geq$ $\displaystyle\ {4\over D}-{1\over D}-{1\over N}\ =\ {3\over D}-{1\over N}>\ {1\over N^{1/2+\varepsilon}}.$
+Thus, $n\not\in A$ in this case.
+One loose end to clear up in this proof is that there even exist primes where $ra_{p}\not\equiv\pm 1,\pm 2,\pm 3\pmod{D}$. This is not a problem, since we can easily bound from above the number of primes $p$ where $ra_{p}\in\{\pm 1,\pm 2,\pm 3\}\pmod{D}$. Recall that $a_{p}p\equiv-1\pmod{D}$, it follows that if $ra_{p}\in\{\pm 1,\pm 2,\pm 3\}\pmod{D}$, then $r\in\{\pm p,\pm 2p,\pm 3p\}\pmod{D}$, that is, such $p$ necessarily lies in the union of $6$ fixed progressions with step size $D$. Thus, there are at most $6N/D$ primes $p\in[N,2N]$ where $ra_{p}\equiv\pm 1,\pm 2,\pm 3\pmod{D}$, meaning there are at least $\pi([N,2N])-6N/D\sim\pi([N,2N])$ primes we could choose from.
+3.6. Theorem 1.1 does not extend to polynomial progressions
+Another possible direction to generalize Theorem 1.1 is to consider sets $R_{p}$ defined by polynomials. Specifically, one might take $R_{p}=f_{p}(I_{p})$ for some $f_{p}\in\mathbb{Z}_{p}[x]$ and $I_{p}=\{0,1,2,\ldots,\lfloor p^{c}\rfloor\}$. The aim would then be to conclude that the set $A$ must be of the form $F(\{0,1,2,\ldots,K\})$, where $F\in\mathbb{Z}[x]$ has degree $\mathrm{deg}(F)\leq\max\{\mathrm{deg}(f_{p}):p\in[y,2y]\}$ and $K=O(y^{c})$. Note that Theorem 1.1 corresponds to the case when all the $f_{p}$’s are linear.
+Here we provide a construction demonstrating that when $f_{p}$’s have degree $d=2$, the resulting set $A$ may not even be a dense subset of $F(\{0,1,\ldots,K\})$ for any quadratic polynomial $F\in\mathbb{Z}[x]$. Let $y=N/2$. Let $p_{0}$ be the largest prime in $[y,2y]$ and $R_{p_{0}}=\{2m^{2}+1:0\leq m\leq p_{0}^{1/2-\varepsilon}\}\subseteq\mathbb{Z}_{p_{0}}$; for all other primes $p\in[y,2y]$, let $R_{p}=\{n^{2}:0\leq n\leq p^{1/2-\varepsilon}\}\subseteq\mathbb{Z}_{p}$. Then $A\subseteq\{n^{2}:0\leq n\leq q^{1/2-\varepsilon}\},$ where $q$ is the smallest prime in $[y,2y]$. For any $n^{2}\in A$, there exists some $0\leq m\leq p_{0}^{1/2-\varepsilon}$ such that $n^{2}\equiv 2m^{2}+1\pmod{p_{0}}$. Since $0\leq n^{2},2m^{2}+1<p_{0}$, this congruence must be an equality in $\mathbb{Z}$: $n^{2}=2m^{2}+1$. It is well-known that the solutions to this Pell equation grow exponentially and $|A|\asymp\log N$, thus $A$ cannot be a dense subset of $F(\{0,1,\ldots,K\})$ for any quadratic polynomial $F\in\mathbb{Z}[x]$ and $K\leq y^{1/2-\varepsilon}$.
+4. Proof of Theorems 1.1 and 1.3
+In this section, we first prove Theorem 1.1 and Corollary 1.2, and then discuss how to use a similar method to prove Theorem 1.3.
+We first reduce Theorem 1.1 to the following symmetric version.   Proposition 4.1.
+There is an absolute constant $C>0$ such that the following holds. Let $\varepsilon\in(0,1/2)$. Suppose $N$ is a positive integer with $N>N_{0}(\varepsilon)$, and $y$ satisfies
+$(4C\log N)^{1/2\varepsilon}\ \leq\ y\ \leq\ N.$
+Let ${\mathcal{P}}$ be a subset of primes in $[y,2y]$ satisfying
+$|{\mathcal{P}}|\ \geq{Cy^{1-2\varepsilon}\log N\over\log y}.$
+For each prime $p\in\mathcal{P}$, choose $d_{p}$ be some integer in $\{1,2,\ldots,p-1\}$. Consider the set $S$ of all integers $0\leq n\leq N$ with the property that for all primes $p\in\mathcal{P}$, $nd_{p}\ \in\ [\ell_{p},r_{p}]\pmod{p},$ where $-p^{1/2-\varepsilon}\leq\ell_{p}\ \leq\ 0\ \leq\ r_{p}\ \leq\ p^{1/2-\varepsilon}.$ Then, $S$ is an arithmetic progression of length at most $(2y)^{1/2-\varepsilon}+1$.
+Next, we show that Proposition 4.1 implies Theorem 1.1.   Proof of Theorem 1.1 assuming Proposition 4.1.
+Assume that $A$ precisely consists of elements $n\in[0,N]$ with the property that
+$n\in\{\delta_{p}+je_{p}:\ell_{p}\leq j\leq r_{p}\}\pmod{p}$
+for all primes $p\in\mathcal{P}$, where $\delta_{p},\ell_{p},r_{p}$ are integers with $0\leq r_{p}-\ell_{p}\leq p^{1/2-\varepsilon}$.
+If $A$ is empty, then we are done. Assume otherwise that $A$ is non-empty and pick the smallest element $a$ in $A$. Then for each prime $p\in\mathcal{P}$, we can find an integer $b_{p}\in[\ell_{p},r_{p}]$ such that $a\equiv\delta_{p}+b_{p}e_{p}\pmod{p}$. For each prime $p\in\mathcal{P}$, let $d_{p}\in\{1,2,\ldots,p-1\}$ such that $e_{p}d_{p}\equiv 1\pmod{p}$. It follows that $A-a$ precisely consists of elements $n\in[0,N-a]$ with the property that
+$nd_{p}\in[\ell_{p}-b_{p},r_{p}-b_{p}]\pmod{p},\quad\forall p\in\mathcal{P}.$
+Note that we have $-p^{1/2-\varepsilon}\leq\ell_{p}-b_{p}\leq 0\leq r_{p}-b_{p}\leq p^{1/2-\varepsilon}$ for each prime $p\in\mathcal{P}$. Thus, the theorem follows from Proposition 4.1. ∎
+Assume that we are in the setting of Proposition 4.1. We need two lemmas. The first lemma is as follows.   Lemma 4.2.
+Let $M$ be a positive integer. Suppose we have an arithmetic progression $P$ of length at most $M^{1/2}/10$, and a prime $p\in[M,2M]$. Let $Q$ be the set of integers that mod $p$ belong to a progression $\{a,a+d,a+2d,\ldots,a+kd\}$, where $k<p^{1/2}/10$. Then $P\cap Q$ is either empty or is an arithmetic progression.    Proof.
+Suppose
+$P=\{b,b+e,b+2e,\ldots,b+ne\},\quad n<M^{1/2}/10.$
+If $p\mid e$, then the lemma follows trivially. Next, assume that $p\nmid e$. Then, our intersection $P\cap Q$ will include exactly those $b+je$ with $0\leq j\leq n$ such that there is $0\leq m\leq k$ such that
+(2)  $b+je\equiv a+md\pmod{p}.$
+Now, by the pigeonhole principle, there exists an integer $1\leq x\leq p-1$ such that
+$\left\|\frac{xe}{p}\right\|<\frac{1}{\sqrt{p}},\quad\left\|\frac{xd}{p}\right\|<\frac{1}{\sqrt{p}}.$
+Let $e^{\prime}\equiv xe\pmod{p},d^{\prime}\equiv xd\pmod{p}$, where $e^{\prime}$ and $d^{\prime}$ are the smallest residues in absolute value. By the above assumption, we have $|d^{\prime}|,|e^{\prime}|<\sqrt{p}$.
+Then, multiplying both sides of equation (2) by $x$ and rearranging, we get the following equivalent equation
+$je^{\prime}-md^{\prime}\equiv x(a-b)\pmod{p}.$
+Note that
+$|je^{\prime}-md^{\prime}|\leq n|e^{\prime}|+k|d^{\prime}|\leq p/5<p/2.$
+Thus, if we let $z$ denote the smallest residue in absolute value that is $\equiv x(a-b)\pmod{p}$, then we have
+$je^{\prime}-md^{\prime}=z.$
+It is well-known that solutions $(j,m)$ to this equation form an arithmetic progression. This proves the claim. ∎    Corollary 4.3.
+Let $y$ and $S$ be as in the statement of Proposition 4.1. Suppose $P\subseteq\{0,1,\ldots,N\}$ is an arithmetic progression with length at most $y^{1/2}/10$. Then $P\cap S$ is an arithmetic progression.    Proof.
+List the primes in $\mathcal{P}$ by $p_{1},p_{2},\ldots,p_{m}$. For each $1\leq j\leq m$, let
+$Q_{j}=\{0\leq n\leq N:nd_{p_{j}}\in[\ell_{p_{j}},r_{p_{j}}]\pmod{p_{j}}\}.$
+Let $P_{0}=P$. For each $1\leq j\leq m$, let $P_{j}=P_{j-1}\cap Q_{j}$. Note that $S=\bigcap_{j=1}^{m}Q_{j}$ and thus $P_{m}=P\cap S$. Using Lemma 4.2, it is easy to prove by induction that $P_{j}$ is an arithmetic progression with length at most $y^{1/2}/10$ for each $0\leq j\leq m$. In particular, $P\cap S=P_{m}$ is an arithmetic progression. ∎
+We also need the following lemma:   Lemma 4.4.
+Let $y$ and $S$ be as in the statement of Proposition 4.1. Let
+$a_{1},a_{2},\ldots,a_{m},b_{1},b_{2},\ldots,b_{m}\in S$
+and let $\delta_{1},\delta_{2},\ldots,\delta_{m},\eta_{1},\eta_{2},\ldots,\eta_{m}$ be integers with
+$\sum_{i=1}^{m}|\delta_{i}|+\sum_{i=1}^{m}|\eta_{i}|\ \leq 10.$
+Write $a=\sum_{i=1}^{m}\delta_{i}a_{i}\ {\rm and\ }b=\sum_{i=1}^{m}\eta_{i}b_{i}.$ Then
+$\frac{a}{\gcd(a,b)}\leq\sum_{i=1}^{m}|\delta_{i}|\cdot(2y)^{1/2-\varepsilon}.$      Proof.
+Let $p\in\mathcal{P}$ be a fixed prime. Let $e_{p}\in\{1,2,\ldots,p-1\}$ such that $e_{p}d_{p}\equiv 1\pmod{p}$. Then for each $1\leq i\leq m$, there are integers $s_{i},t_{i}\in[-p^{1/2-\varepsilon},p^{1/2-\varepsilon}]\subseteq[-(2y)^{1/2-\varepsilon},(2y)^{1/2-\varepsilon}]$ such that $a_{i}\equiv s_{i}e_{p}\pmod{p}$ and $b_{i}\equiv t_{i}e_{p}\pmod{p}$. Let $s=\sum_{i=1}^{m}\delta_{i}s_{i}$ and $t=\sum_{i=1}^{m}\eta_{i}t_{i}$. We note that $|s|+|t|<40y^{1/2-\varepsilon}$ and that
+$e_{p}s\ \equiv\ \sum_{i=1}^{m}\delta_{i}a_{i}\ \equiv\ a\pmod{p},$
+and
+$e_{p}t\ \equiv\ \sum_{i=1}^{m}\eta_{i}b_{i}\ \equiv\ b\pmod{p}.$
+It follows that $p\mid(ta-sb)$.
+The above argument shows that for each prime $p\in\mathcal{P}$, there are integers $s_{p},t_{p}$ such that $|s_{p}|+|t_{p}|<40y^{1/2-\varepsilon}$ and $p\mid(t_{p}a-s_{p}b)$. Note that there is an absolute constant $C^{\prime}$ such that the number of possible integer pairs $(s_{p},t_{p})$ with $|s_{p}|+|t_{p}|<40y^{1/2-\varepsilon}$ is at most $C^{\prime}y^{1-2\varepsilon}$. Let $C=2C^{\prime}$. Then, by the pigeonhole principle, we can find some integers $s$ and $t$ with $|s|+|t|<40y^{1/2-\varepsilon}$ such that $ta-sb$ is divisible by at least $|\mathcal{P}|/C^{\prime}y^{1-2\varepsilon}$ different primes in $\mathcal{P}$. Thus, if $ta\neq sb$, then
+$|ta-sb|\geq y^{\frac{|\mathcal{P}|}{C^{\prime}y^{1-2\varepsilon}}}\geq y^{\frac{2\log N}{\log y}}=N^{2}.$
+However, we have $|ta-sb|<N^{2}$, which forces $ta=sb$. It follows that
+$\frac{a}{\gcd(a,b)}\leq|s|\leq\sum_{i=1}^{m}|\delta_{i}|\cdot(2y)^{1/2-\varepsilon}.\qed$
+Now we are ready to complete the proof of Theorem 1.1 by proving Proposition 4.1.   Proof of Proposition 4.1.
+Observe that $0\in S$. If $S=\{0\}$, then we are done. Assume that $S$ has a nonzero element, say $a_{0}$. Then for each $b\in S$, by Lemma 4.4 (using the case $m=1$ and setting $\delta_{m}=\delta_{1}=\eta_{m}=\eta_{1}=1$ and $a=a_{0}$), $b\in d\{0,1,\ldots,(2y)^{1/2-\varepsilon}\}$, where $d=\gcd(a_{0},b)$. In particular,
+$S\subseteq\bigcup_{d\mid a_{0}}d\{0,1,\ldots,(2y)^{1/2-\varepsilon}\}:=\bigcup_{i=1}^{k}P_{i}.$
+For each $1\leq i\leq k$, since $P_{i}$ is an arithmetic progression starting from 0 with length at most $(2y)^{1/2-\varepsilon}$, Corollary 4.3 implies that $Q_{i}:=P_{i}\cap S$ is an arithmetic progression starting from $0$ with length at most $(2y)^{1/2-\varepsilon}$. Note that we have $S=\bigcup_{i=1}^{k}Q_{i}$.
+Next, we show that $S$ is an arithmetic progression. If $k=1$, then we are done. Next, assume that $k\geq 2$. We claim that $Q_{1}\cup Q_{2}=Q$ for some arithmetic progression $Q$ starting from $0$ with length at most $4y^{1/2-\varepsilon}$. If $Q_{1}=\{0\}$ or $Q_{2}=\{0\}$, this is obvious. Next assume that $|Q_{1}|,|Q_{2}|\geq 2$. Say $Q_{1}=\{0,s_{1},2s_{1},\ldots,L_{1}s_{1}\}$ and $Q_{2}=\{0,s_{2},2s_{2},\ldots,L_{2}s_{2}\}$. It follows that $Q_{1}\cup Q_{2}\subseteq Q^{\prime}:=\{0,s,2s,\ldots,\ell s\}$, where $s=\gcd(s_{1},s_{2})$ and $\ell s\leq\max\{L_{1}s_{1},L_{2}s_{2}\}$. Pick
+$a_{1}=L_{1}s_{1},a_{2}=s_{2},b_{1}=(L_{1}-1)s_{1},b_{2}=s_{2},\delta_{1}=\delta_{2}=\eta_{1}=\eta_{2}=1$
+in Lemma 4.4, we obtain that
+$4y^{1/2-\varepsilon}\geq\frac{L_{1}s_{1}+s_{2}}{\gcd(L_{1}s_{1}+s_{2},(L_{1}-1)s_{1}+s_{2})}\geq\frac{L_{1}s_{1}}{s},$
+that is, $L_{1}s_{1}/s\leq 4y^{1/2-\varepsilon}$. Similarly, $L_{2}s_{2}/s\leq 4y^{1/2-\varepsilon}$. This shows that $\ell\leq 4y^{1/2-\varepsilon}$. Since $Q^{\prime}$ is an arithmetic progression starting from $0$, with length at most $4y^{1/2-\varepsilon}$, Corollary 4.3 implies that $Q:=Q^{\prime}\cap S=Q_{1}\cup Q_{2}$ satisfies the claim. Thus, we have shown that when $m=2$, $S$ is an arithmetic progression. If $k\geq 3$, we can apply the above argument inductively to conclude that $S$ is an arithmetic progression.
+Finally, since $S$ is an arithmetic progression starting from $0$, we can write $S=\{jd:0\leq j\leq\ell\}$. If $S\neq\{0\}$, that is, $\ell\geq 1$, then by Lemma 4.4, we have
+$\ell=\frac{\ell d}{\gcd(\ell d,(\ell-1)d)}\leq(2y)^{1/2-\varepsilon}.$
+Thus, $S$ has length at most $(2y)^{1/2-\varepsilon}+1$, as required. ∎
+Next, we use results on the distribution of primes in short intervals to prove Corollary 1.2.   Proof of Corollary 1.2.
+Let $C$ be the absolute constant from Theorem 1.1. Note that we have $y^{2\varepsilon}\geq 4C\log N$.
+By Theorem 1.1, $A$ is an arithmetic progression of length at most $(2y)^{1/2-\varepsilon}$. Assume that $|A|\geq 2$, for otherwise we are done. Let $d$ be the step size of the arithmetic progression $A$ and let $z$ be the smallest prime in $[y,2y]$ such that $z\nmid d$. Then $A_{z}$ is an arithmetic progression in $\mathbb{Z}_{p}$ of length $|A|$ and it follows that $|A|\leq z^{1/2-\varepsilon}+1$.
+On the other hand, since
+$N\geq d\geq\prod_{y\leq p<z}p\geq y^{\pi(z-1)-\pi(y)},$
+it follows that $\pi(z-1)-\pi(y)\leq\log N/\log y$. To establish an upper bound on $z$, we use results of Huxley [13] (see also the recent breakthrough of Guth and Maynard [10]) on counting the number of primes in short intervals. We consider two cases based on the value of $\varepsilon$.
+(1)
+$\varepsilon\geq 0.3$. In this case, by [13] or [10, Corollary 1.3], for sufficiently large $y$,
+$\pi(y+y^{2\varepsilon}/C)-\pi(y)\geq y^{2\varepsilon}/2C\log y\geq 2\log N/\log y.$
+Since $\varepsilon<1/2$, it follows that $z=(1+o(1))y$ for sufficiently large $N$.
+(2)
+$\varepsilon<0.3$. In this case, by [10, Corollary 1.4], when $y$ is sufficiently large, we have
+$\pi(y+y/\exp((\log y)^{1/5})+y^{0.8})-\pi(y)\geq\frac{y^{0.8}}{2\log y}>\frac{2\log N}{\log y}.$
+This again implies that $z=(1+o(1))y$ for sufficiently large $N$.
+To conclude, we can find an absolute constant $C_{0}$, such that if $N\geq N_{0}(\varepsilon)+C_{0}$, then $z=(1+o(1))y$ and thus $|A|\leq z^{1/2-\varepsilon}+1=(1+o(1))y^{1/2-\varepsilon}$. ∎
+We end the section with a short proof of Theorem 1.3.   Proof of Theorem 1.3.
+Assume that $A$ precisely consists of elements $n\in[0,N]$ with the property that
+$n\in\{\delta_{p}+j:0\leq j\leq r_{p}\}\pmod{p}$
+for all primes $p\in\mathcal{P}$, where $\delta_{p},r_{p}$ are integers with $0\leq r_{p}\leq p^{1-\varepsilon}$.
+If $A$ is empty, then we are done. Assume otherwise that $A$ is non-empty and pick the smallest element $a_{1}$ in $A$. Then for each prime $p\in\mathcal{P}$, we can find an integer $b_{p}\in[0,r_{p}]$ such that $a_{1}\equiv\delta_{p}+b_{p}\pmod{p}$. It follows that $A-a_{1}$ precisely consists of elements $n\in[0,N-a_{1}]$ with the property that
+$n\in[-b_{p},r_{p}-b_{p}]\pmod{p},\quad\forall p\in[y,2y].$
+Note that we have $-p^{1-\varepsilon}\leq-b_{p}\leq 0\leq r_{p}-b_{p}\leq p^{1-\varepsilon}$. Let $a_{2}$ be the largest element of $A$. Then for each prime $p\in\mathcal{P}$, there exists some integer $\alpha_{p}$ such that $|\alpha_{p}|\leq(2y)^{1-\varepsilon}$ and $a_{2}-a_{1}\equiv\alpha_{p}\pmod{p}$. By the pigeonhole principle, we can find some integer $\alpha$ with $|\alpha|\leq(2y)^{1-\varepsilon}$ such that $a_{2}-a_{1}\equiv\alpha\pmod{p}$ for at least $|\mathcal{P}|/(2\cdot(2y)^{1-\varepsilon}+1)$ different primes in $\mathcal{P}$. Thus, if $a_{2}-a_{1}\neq\alpha,$ then
+$|a_{2}-a_{1}-\alpha|\geq y^{\frac{|\mathcal{P}|}{2(2y)^{1-\varepsilon}+1}}\geq y^{\frac{3\log N}{2\log y}}=N^{3/2}.$
+However, we know $|a_{2}-a_{1}-\alpha|<N^{3/2}$, which forces $a_{2}-a_{1}=\alpha$. Now for any $p\in\mathcal{P}$, $a_{2}-a_{1}\leq(2y)^{1-\varepsilon}<p/4$, which guarantees that $[a_{1},a_{2}]$ is the shortest interval containing $\{a_{1},a_{2}\}$ and hence $I_{p}\supseteq[a_{1},a_{2}]\cap\mathbb{Z}_{p}$. It follows that $A=[a_{1},a_{2}]\cap\mathbb{Z}$. In particular, $|A|=a_{2}-a_{1}\leq|R_{p_{0}}|\leq p_{0}^{1-\varepsilon}+1$, as required. ∎
+5. Longer progressions: Proof of Theorems 1.4 and 1.5
+In this section, we prove theorems 1.4 and 1.5. While the proof of these two theorems shares some similarity with that of Theorem 1.1, we need several extra ingredients and observations.
+5.1. Proof of Theorem 1.4
+By translating $A$ and $A\cap Q$ we may assume that
+$Q=\{0,a_{1},2a_{1},\ldots,(M-1)a_{1}\}$
+for some integer $M\geq y^{c}$, and $0\in A\subseteq[-N,N]$. Let $a_{2}$ be an arbitrary nonzero element of $A$. Let
+$\delta=8y^{\frac{2\theta-1-c}{2}+\varepsilon}.$
+From the assumption that $|A\cap Q|\geq\delta|Q|>y^{\frac{2\theta-1+c}{2}}\geq 1$, there exist $s,s^{\prime}\in A\cap Q$ such that $s-s^{\prime}=ta_{1}$ for some integer $1\leq t\leq\delta^{-1}$ by pigeonhole.
+Let $B=(A\cap Q)/a_{1}$, which is a subset of $\{0,1,\ldots,M\}$. Since $|B|\geq\delta M$, it follows from Lemma 2.2 that for some positive integer $h\leq\lceil 4\delta^{-1}\rceil$, the $h$-fold sumset $hB$ contains an arithmetic progression
+$Q^{\prime}=\{mb_{1},(m+1)b_{1},\ldots,(m+M)b_{1}\},$
+where $0<b_{1}\leq 4\delta^{-1}$. In particular, $p\nmid b_{1}$ for all primes $p\in[y,2y]$.
+Fix a prime $p\in[y,2y]$. Suppose $R_{p}=\{\alpha_{p},\alpha_{p}+u_{p},\ldots,\alpha_{p}+\ell_{p}u_{p}\}$ for some $\ell_{p}\leq p^{\theta}$. Since $0\in A$, we have $\alpha_{p}\equiv m_{p}u_{p}\pmod{p}$ for some $-\ell_{p}\leq m_{p}\leq 0$. In particular, $R_{p}\subseteq\{ju_{p}:-\ell_{p}\leq j\leq\ell_{p}\}$. It follows that there exist two integers $k_{1}^{(p)},k_{2}^{(p)}$ with $|k_{i}^{(p)}|\leq\ell_{p}$ so that
+(3)  $ta_{1}\equiv k_{1}^{(p)}u_{p}\pmod{p}\quad\text{and}\quad a_{2}\equiv k_{2}^{(p)}u_{p}\pmod{p}.$
+Next, we use the progression $Q^{\prime}$ to deduce a better bound on $|k_{1}^{(p)}|$. For any $0\leq j\leq M$, since $(m+j)b_{1}\in hB$, we have $(m+j)b_{1}a_{1}\in h(A\cap Q)$ and thus there is an integer $n_{j}$ with $|n_{j}|\leq h\ell_{p}$ such that
+$(m+j)b_{1}a_{1}\equiv n_{j}u_{p}\pmod{p}\quad\Rightarrow\quad(m+j)b_{1}k_{1}^{(p)}\equiv n_{j}t\pmod{p}.$
+From size consideration, we get $|n_{j}t|\leq h\ell_{p}\delta^{-1}\leq 8\ell_{p}\delta^{-2}<p/4$. Thus,
+$j(n_{1}-n_{0})t\equiv jb_{1}k_{1}^{(p)}\equiv(n_{j}-n_{0})t\pmod{p},$
+which implies $|(n_{1}-n_{0})t|\leq\frac{16\ell_{p}}{\delta^{2}M}$. We also know that $|b_{1}k_{1}^{(p)}|\leq 4\delta^{-1}\ell_{p}<p/2,$ hence
+$b_{1}k_{1}^{(p)}=(n_{1}-n_{0})t\quad\text{and}\quad|k_{1}^{(p)}|\leq\frac{16\ell_{p}}{\delta^{2}|b_{1}|M}\leq\frac{16(2y)^{\theta}}{\delta^{2}M}.$
+The above argument shows that for each prime $p\in[y,2y]$, there are integers $k_{1}^{(p)},k_{2}^{(p)}$ such that
+(4)  $|k_{1}^{(p)}|\leq\frac{16(2y)^{\theta}}{\delta^{2}M}\quad\text{and}\quad|k_{2}^{(p)}|\leq(2y)^{\theta},$
+with $p\mid k_{2}^{(p)}ta_{1}-k_{1}^{(p)}a_{2}$ by relations (3). Note that the number of such integer pairs $(k_{1}^{(p)},k_{2}^{(p)})$ is at most $\frac{64(2y)^{2\theta}}{\delta^{2}M}$. It follows from the prime number theorem and the pigeonhole principle that we can find some integers $k_{1}$ and $k_{2}$ satisfying the estimates (4), such that $k_{2}ta_{1}-k_{1}a_{2}$ is divisible by all the primes in a subset of primes $\mathcal{P}\subseteq[y,2y]$ with
+$|\mathcal{P}|\geq\frac{y}{2\log y}\cdot\frac{\delta^{2}M}{64(2y)^{2\theta}}>\frac{\delta^{2}My^{1-2\theta}}{512\log y}\geq\frac{y^{2\varepsilon}}{8\log y}.$
+If $k_{2}ta_{1}\neq k_{1}a_{2}$, then the assumption $y\geq(16\log N)^{1/2\varepsilon}$ implies that
+$|k_{2}ta_{1}-k_{1}a_{2}|\geq y^{|\mathcal{P}|}\geq\exp(y^{2\varepsilon}/8)\geq\exp(2\log N)=N^{2}.$
+However, we have $|k_{2}ta_{1}-k_{1}a_{2}|<N^{2}$, which forces $k_{2}ta_{1}=k_{1}a_{2}$. If $k_{2}=0$, then from relations (3) we have $p\mid a_{2}$ for all $p\in\mathcal{P}$, which implies $a_{2}=0$, a contradiction. Let $d=\gcd(a_{1},a_{2})$, $a_{i}^{\prime}=a_{i}/d$ for $i=1,2$. Then we must have
+(5)  $tk_{2}=\lambda a_{2}^{\prime}\quad\text{and}\quad k_{1}=\lambda a_{1}^{\prime}$
+for some nonzero integer $\lambda$. It follows from our choice of $d$ that $(A\cap Q)\cup\{a_{2}\}$ is contained in a longer arithmetic progression $\{-Ld,\ldots,-d,0,d,\ldots,Ld\}$, where $L\leq\max(M|a_{1}^{\prime}|,|a_{2}^{\prime}|)$.
+Next, we fix a prime $p\in[y,2y]$ and bring these back to the congruence relations (3). One can deduce that
+(6)  $ta_{1}^{\prime}d\equiv k_{1}^{(p)}u_{p}\pmod{p}\quad\text{and}\quad a_{2}^{\prime}d\equiv k_{2}^{(p)}u_{p}\pmod{p},$
+which implies
+$k_{2}^{(p)}ta_{1}^{\prime}d\equiv k_{1}^{(p)}a_{2}^{\prime}d\pmod{p}.$
+Next, we consider two cases.
+Case 1: $p\nmid d$. Then equation (5) implies that
+$\lambda tk_{2}^{(p)}a_{1}^{\prime}\equiv\lambda k_{1}^{(p)}a_{2}^{\prime}\pmod{p}\quad\Rightarrow\quad tk_{2}^{(p)}k_{1}\equiv tk_{1}^{(p)}k_{2}\pmod{p}.$
+From estimates (4), it follows that $k_{2}^{(p)}k_{1}=k_{1}^{(p)}k_{2}$. Therefore, equation (5) implies that $ta_{1}^{\prime}k_{2}^{(p)}=a_{2}^{\prime}k_{1}^{(p)}$. Since $a_{1}^{\prime}$ and $a_{2}^{\prime}$ are coprime, there is some nonzero integer $v_{p}$ such that
+(7)  $tk_{2}^{(p)}=v_{p}a_{2}^{\prime}\quad\text{and}\quad k_{1}^{(p)}=v_{p}a_{1}^{\prime}.$
+For simplicity, we may assume $v_{p}>0$; the other case is similar. Combined with relations (6), we get
+$ta_{1}^{\prime}d\equiv v_{p}a_{1}^{\prime}u_{p}\pmod{p}\quad\text{and}\quad ta_{2}^{\prime}d\equiv v_{p}a_{2}^{\prime}u_{p}\pmod{p}.$
+Since $\gcd(a_{1}^{\prime},a_{2}^{\prime})=1$, we must have $td\equiv v_{p}u_{p}\pmod{p}$.
+Suppose now $jd\in(A\cap Q)\cup\{a_{2}\}$. Then there is an integer $0\leq i\leq\ell_{p}$ so that $jd\equiv(m_{p}+i)u_{p}\pmod{p}$. Therefore,
+(8)  $(m_{p}+i)\frac{t}{\gcd(t,v_{p})}u_{p}\equiv j\frac{t}{\gcd(t,v_{p})}d\equiv j\frac{v_{p}}{\gcd(t,v_{p})}u_{p}\pmod{p}.$
+Since $|j|\leq L\leq\max(M|a_{1}^{\prime}|,|a_{2}^{\prime}|)$, by estimates (4) and (7), we have either
+$|jv_{p}|\leq L|v_{p}|\leq M|a_{1}^{\prime}||v_{p}|=M|k_{1}^{(p)}|\leq 16(2y)^{\theta}\delta^{-2}$
+or
+$|jv_{p}|\leq L|v_{p}|\leq|a_{2}^{\prime}||v_{p}|=t|k_{2}^{(p)}|\leq(2y)^{\theta}\delta^{-1}.$
+In both cases, we have
+$|jv_{p}|\leq 16(2y)^{\theta}\delta^{-2}\leq\frac{1}{2}y^{1+c-\theta-2\varepsilon}<\frac{y}{2}.$
+Observe that for the left-hand side of equation (8), we have $|(m_{p}+i)t|\leq\ell_{p}\delta^{-1}<p/2$. It follows that $j\frac{v_{p}}{\gcd(t,v_{p})}=(m_{p}+i)\frac{t}{\gcd(t,v_{p})}$ and hence $j\in I_{p}\cdot\frac{t}{\gcd(t,v_{p})}$, where
+$I_{p}=\bigg[\frac{m_{p}}{v_{p}/\gcd(t,v_{p})},\frac{m_{p}+\ell_{p}}{v_{p}/\gcd(t,v_{p})}\bigg]\bigcap\mathbb{Z}.$
+On the other hand, for any $j\in I_{p}\cdot\frac{t}{\gcd(t,v_{p})}$,
+$jd\equiv\frac{wtd}{\gcd(t,v_{p})}\equiv w\frac{v_{p}}{\gcd(t,v_{p})}u_{p}\pmod{p}$
+for some $w\in I_{p}$, which immediately implies $jd\pmod{p}\in R_{p}$.
+Case 2: $p\mid d$. In this case, we have $(A\cap Q)\cup\{a_{2}\}\subseteq\{-Ld,\ldots,-d,0,d,\ldots,Ld\}$ and $\{-Ld,\ldots,Ld\}\pmod{p}=\{0\}\subseteq R_{p}$ trivially.
+To conclude, we have obtained a set
+$Q_{0}=\{-Ld,\ldots,-d,0,d,\ldots,Ld\}\cap\bigcap_{p\in[y,2y],\ p\nmid d}\bigg(I_{p}\cdot\frac{t}{\gcd(t,v_{p})}\bigg)$
+that satisfies $(A\cap Q)\cup\{a_{2}\}\subseteq Q_{0}$ and $Q_{0}\pmod{p}\subseteq R_{p}$ for each $p\in[y,2y]$. In particular, this means $Q_{0}\subseteq A$. Note that $Q_{0}$ is given by the intersection of several truncations of homogeneous arithmetic progressions, which forces itself to be an arithmetic progression. If $Q_{0}\neq A$, then we can replace $A\cap Q$ by $Q_{0}$ and iterate. This iteration must terminate, from which we conclude that $A$ must be an arithmetic progression.
+5.2. Proof of Theorem 1.5
+(1). Let
+$C=\frac{2^{1-\theta}-1}{1-\theta},\quad\delta=64\sqrt{2}y^{\frac{\theta-1}{2}+\varepsilon}\geq 64C^{-1/2}y^{\frac{\theta-1}{2}+\varepsilon}.$
+Since $N$ is large compared to $\theta$ and $\varepsilon$, by the given lower bound on $y$, we can assume that $y$ is large enough. For any positive integer $h$ and any prime $p\in[y,2y]$, we have $(hA)_{p}\subseteq hR_{p}$. Since $R_{p}$ is an arithmetic progression, it follows that $|hR_{p}|\leq h|R_{p}|\leq hp^{\theta}$. Now by Lemma 2.1 and the prime number theorem,
+$\displaystyle|hA|$ $\displaystyle\leq\frac{\sum_{p\in[y,2y]}\log p-\log(hN)}{\sum_{p\in[y,2y]}\frac{\log p}{|(hA)_{p}|}-\log(hN)}\leq\frac{2y}{\sum_{p\in[y,2y]}\frac{\log p}{hp^{\theta}}-\log(hN)}$
+(9)   $\displaystyle\leq\frac{2y}{\frac{2^{1-\theta}-1}{2h(1-\theta)}y^{1-\theta}-\log(hN)}\leq\frac{8h}{C}y^{\theta},$
+provided that
+$\frac{C}{h}y^{1-\theta}>4\log(hN).$
+Set $h=\lceil 32/(C\delta)\rceil$. Since $y\geq(\log N)^{1/\varepsilon}$, we have
+$\frac{C}{h}y^{1-\theta}\gg\delta y^{1-\theta}\gg y^{\frac{1-\theta}{2}+\varepsilon}\gg y^{\frac{1-\theta}{2}}\log N.$
+Thus, when $N$ is sufficiently large compared to $\theta$ and $\varepsilon$, inequality (9) holds. It follows that
+$|hA|\leq\frac{8h}{C}y^{\theta}\leq\frac{h(h+1)}{3}\delta y^{\theta}\leq\frac{h(h+1)}{2}(|A|-2),$
+and Lemma 2.3 implies that there exists an arithmetic progression $Q$ such that $A\subseteq Q$ and $h|A|\geq|Q|$. In particular, since $\theta-\frac{1-\theta}{2}>2\theta-1$, when $N$ is sufficiently large compared to $\theta$ and $\varepsilon$, we have $|Q|\geq|A|\geq y^{2\theta-1}$. Let $c=\min\left(\frac{\log|Q|}{\log y},\theta\right)$, $\eta=|A|/|Q|\geq 1/h$.
+If $|Q|\leq y^{\theta}$, then from our choice of $c$, $\delta$ and $h$, we have
+$8y^{\frac{2\theta-1-c}{2}+\varepsilon}=\frac{8y^{\frac{2\theta-1}{2}+\varepsilon}}{|Q|^{1/2}}=8\eta^{1/2}\frac{y^{\frac{2\theta-1}{2}+\varepsilon}}{|A|^{1/2}}\leq 8\eta^{1/2}\frac{y^{\frac{\theta-1}{2}+\varepsilon}}{\delta^{1/2}}\leq\frac{1}{8}(C\eta\delta)^{1/2}\leq\eta.$
+It then follows from Theorem 1.4 that $A$ must be an arithmetic progression.
+If $|Q|>y^{\theta}$, then $c=\theta$ and
+$8y^{\frac{2\theta-1-c}{2}+\frac{\varepsilon}{2}}=8y^{\frac{\theta-1}{2}+\frac{\varepsilon}{2}}\leq\frac{1}{h}\leq\eta$
+when $N$ is sufficiently large depending on $\theta$ and $\varepsilon$. Again, we conclude from Theorem 1.4 that $A$ must be an arithmetic progression.
+(2). Let
+$C=\frac{2^{1-\theta}-1}{1-\theta},\quad\delta=|A|/y^{\theta}\geq 80y^{\theta-1+\varepsilon},\quad h=\lceil 32/(C\delta)\rceil.$
+Following the proof above, we have
+$\displaystyle|hA|$ $\displaystyle\leq\frac{\sum_{p\in[y,2y]}\log p-\log(hN)}{\sum_{p\in[y,2y]}\frac{\log p}{|(hA)_{p}|}-\log(hN)}\leq\frac{2y}{\sum_{p\in[y,2y]}\frac{\log p}{hp^{\theta}}-\log(hN)}$
+(10)   $\displaystyle\leq\frac{2y}{\frac{2^{1-\theta}-1}{2h(1-\theta)}y^{1-\theta}-\log(hN)}\leq\frac{8h}{C}y^{\theta},$
+provided that
+$\frac{C}{h}y^{1-\theta}>4\log(hN).$
+Since $y>(16\log N)^{1/\varepsilon}$, $C\geq 1/2$, we have
+$\frac{C}{h}y^{1-\theta}\geq\frac{C^{2}}{40}\delta y^{1-\theta}\geq 2C^{2}y^{\varepsilon}\geq 8\log N.$
+Thus, when $N$ is sufficiently large compared to $\theta$ and $\varepsilon$, inequality (10) holds. It follows that
+$|hA|\leq\frac{8h}{C}y^{\theta}\leq\frac{h(h+1)}{3}\delta y^{\theta}\leq\frac{h(h+1)}{2}(|A|-2),$
+and Lemma 2.3 implies that there exists an arithmetic progression $Q$ such that $A\subseteq Q$ and
+$|Q|\leq h|A|\leq\frac{32}{C\delta}|A|\leq 64y^{\theta}.$
+6. Applications of the inverse theorems
+In this section, we discuss some applications of the inverse theorems we proved.
+6.1. Union of several arithmetic progressions: proof of Theorem 1.6  Proof of Theorem 1.6.
+Define
+(11)  $\Delta=\Delta(k,\varepsilon)=\exp(3k\log k/\varepsilon).$
+Let $C$ be the absolute constant from Theorem 1.1. For each subset of primes $\mathcal{P}\subseteq[y,2y]$, and each $1\leq i\leq k$, define
+$S^{(i)}(\mathcal{P})=\{0\leq n\leq N:n\in R_{p}^{(i)}\pmod{p}\text{ for all }p\in\mathcal{P}\}.$
+By Theorem 1.1, if $|\mathcal{P}|\geq Cy^{1-2\varepsilon}\log N/\log y$, then $S^{(i)}(\mathcal{P})$ is an arithmetic progression of length at most $(2y)^{1/2-\varepsilon}+1$; thus, if $|S^{(i)}(\mathcal{P})|\geq 2$, we can define $D(S^{(i)}(\mathcal{P}))$ to be the step size of the arithmetic progression $S^{(i)}(\mathcal{P})$. Also observe that if $\mathcal{P}\supset\mathcal{P}^{\prime}$ with $|\mathcal{P}^{\prime}|\geq Cy^{1-2\varepsilon}\log N/\log y$, $|S^{(i)}(\mathcal{P})|\geq 2$, and $D(S^{(i)}(\mathcal{P}))>D(S^{(i)}(\mathcal{P}^{\prime}))$, then
+$|S^{(i)}(\mathcal{P}^{\prime})|\geq\frac{D(S^{(i)}(\mathcal{P}))}{D(S^{(i)}(\mathcal{P}^{\prime}))}(|S^{(i)}(\mathcal{P})|-1)+1>\frac{D(S^{(i)}(\mathcal{P}))}{2D(S^{(i)}(\mathcal{P}^{\prime}))}|S^{(i)}(\mathcal{P})|.$
+The key ingredient of our proof is the following arithmetic regularity lemma.   Claim 6.1 (Regularity lemma).
+There is a subset of primes $\mathcal{P}\subseteq[y,2y]$ with
+$|\mathcal{P}|\geq\frac{Cky^{1-2\varepsilon}\log N}{\log y}$
+such that for each $\mathcal{P}^{\prime}\subseteq\mathcal{P}$ with $|\mathcal{P}^{\prime}|\geq|\mathcal{P}|/k$ and each $1\leq i\leq k$, one of the following holds:
+(1)
+If $|S^{(i)}(\mathcal{P})|\geq 2$, then $D(S^{(i)}(\mathcal{P}^{\prime}))\geq D(S^{(i)}(\mathcal{P}))/\Delta$.
+(2)
+If $|S^{(i)}(\mathcal{P})|\leq 1$, then $S^{(i)}(\mathcal{P}^{\prime})=S^{(i)}(\mathcal{P})$.      Proof of claim.
+We proceed with proof by contradiction. Suppose otherwise that such a subset $\mathcal{P}$ does not exist. Then we can find a chain of subsets of primes:
+$\mathcal{P}_{0}\supset\mathcal{P}_{1}\supset\cdots\mathcal{P}_{m}$
+satisfying the following properties:
+•
+$\mathcal{P}_{0}$ is the set of all primes in $[y,2y]$,
+•
+$|\mathcal{P}_{j+1}|\geq|\mathcal{P}_{j}|/k$ for each $0\leq j\leq m-1$,
+•
+$Cy^{1-2\varepsilon}\log N/\log y\leq|\mathcal{P}_{m}|<Cky^{1-2\varepsilon}\log N/\log y$,
+•
+For each $0\leq j\leq m-1$, there is some $1\leq i_{j}\leq k$, such that one of the following holds:
+(1)
+(Case 1) $|S^{(i_{j})}(\mathcal{P}_{j})|\geq 2$ and $D(S^{(i)}(\mathcal{P}_{j+1}))\leq D(S^{(i_{j})}(\mathcal{P}_{j}))/\Delta$. In this case, we have $|S^{(i_{j})}(\mathcal{P}_{j+1})|\geq\Delta|S^{(i_{j})}(\mathcal{P}_{j})|/2.$
+(2)
+(Case 2) $|S^{(i_{j})}(\mathcal{P}_{j})|<2$ and $|S^{(i_{j})}(\mathcal{P}_{j+1})|>|S^{(i_{j})}(\mathcal{P}_{j})|$.
+Note that the number of $j$ such that Case 2 occurs is at most $2k$. Thus, by the pigeonhole principle, we can find some $1\leq i^{*}\leq k$ such that Case 1 occurs for at least $(m-2k)/k$ many different $j$’s with $0\leq j\leq m-1$ and $i_{j}=i^{*}$. In particular, we have
+$|S^{(i^{*})}(\mathcal{P}_{m})|\geq(\Delta/2)^{(m-2k)/k}.$
+On the other hand, since $|\mathcal{P}_{m}|\geq Cy^{1-2\varepsilon}\log N/\log y$, we know that $S^{(i^{*})}(\mathcal{P}_{m})$ is an arithmetic progression of length $(2y)^{1/2-\varepsilon}+1$. Thus,
+$(\Delta/2)^{(m-2k)/k}\leq|S^{(i^{*})}(\mathcal{P}_{m})|\leq(2y)^{1/2-\varepsilon}+1.$
+It follows that
+(12)  $\frac{m\log\Delta}{k}\leq(1+o(1))\log y.$
+Also, by the assumption on the sizes of $\mathcal{P}_{j}^{\prime}s$, we have
+$\frac{y}{\log y}\ll|\mathcal{P}_{0}|\leq k^{m}|\mathcal{P}_{m}|\ll\frac{k^{m+1}y^{1-2\varepsilon}\log N}{\log y},$
+and thus
+$y^{2\varepsilon}\ll k^{m+1}\log N.$
+Since $y\geq(\log N)^{1/\varepsilon}$, it follows that $\log N\leq y^{\varepsilon}$. Thus,
+(13)  $\varepsilon\log y\leq(1+o(1))(m+1)\log k\leq(2+o(1))m\log k.$
+Comparing inequalities (12) and (13), we obtain that
+$\log\Delta\leq\frac{(2+o(1))k\log k}{\varepsilon},$
+contradicting the choice of $\Delta$ in equation (11). This completes the proof of the claim. ∎
+Let $\mathcal{P}$ be from Claim 6.1. By the pigeonhole principle, for each $n\in A$, we can find some $1\leq i\leq k$ such that $n\in R_{p}^{(i)}\pmod{p}$ for at least $|\mathcal{P}|/k$ many primes $p\in\mathcal{P}$. It follows that
+$A\subseteq\bigcup_{i=1}^{k}\bigcup_{\begin{subarray}{c}\mathcal{P}^{\prime}\subseteq\mathcal{P}\\
+|\mathcal{P}^{\prime}|\geq|\mathcal{P}|/k\end{subarray}}S^{(i)}(\mathcal{P}^{\prime}):=\bigcup_{i=1}^{k}T_{i}.$
+Thus, it remains to show that $T_{i}$ is contained in an arithmetic progression of length $\ll y^{1/2-\varepsilon}$ for each $1\leq i\leq k$.
+Let $\Delta^{\prime}=\operatorname{lcm}\{1,2,\ldots,\Delta\}$. By the prime number theorem, $\Delta^{\prime}=\exp(O(\Delta))$.
+Fix $1\leq i\leq k$. If $|S^{(i)}(\mathcal{P})|\leq 1$, then $S^{(i)}(\mathcal{P}^{\prime})=S^{(i)}(\mathcal{P})$ for all $\mathcal{P}^{\prime}\subseteq\mathcal{P}$ with $|\mathcal{P}^{\prime}|\geq|\mathcal{P}|/k$, and it follows that $|T_{i}|\leq 1$ and we are done. Next assume that $|S^{(i)}(\mathcal{P})|\geq 2$. Let $d=D(S^{(i)}(\mathcal{P}))$ and pick $a\in S^{(i)}(\mathcal{P})$. For each $\mathcal{P}^{\prime}\subseteq\mathcal{P}$ with $|\mathcal{P}^{\prime}|\geq|\mathcal{P}|/k$, we have $|\mathcal{P}^{\prime}|\geq Cy^{1-2\varepsilon}\log N/\log y$, $a\in S^{(i)}(\mathcal{P}^{\prime})$, $D(S^{(i)}(\mathcal{P}^{\prime}))\mid d$ with $D(S^{(i)}(\mathcal{P}^{\prime}))\geq d/\Delta$, and thus
+$S^{(i)}(\mathcal{P}^{\prime})\subseteq\{a+jD(S^{(i)}(\mathcal{P}^{\prime})):-(2y)^{1/2-\varepsilon}\leq j\leq(2y)^{1/2-\varepsilon}\}.$
+Let $d^{\prime}$ be the greatest common divisor of $D(S^{(i)}(\mathcal{P}^{\prime}))$ among all subsets $\mathcal{P}^{\prime}\subseteq\mathcal{P}$ with $|\mathcal{P}^{\prime}|\geq|\mathcal{P}|/k$. Then $d^{\prime}\mid d$ and $\frac{d}{d^{\prime}}\leq\Delta^{\prime}$. It follows that
+$T_{i}\subseteq\{a+jd^{\prime}:-(2y)^{1/2-\varepsilon}\Delta^{\prime}\leq j\leq(2y)^{1/2-\varepsilon}\Delta^{\prime}\},$
+that is, $T_{i}$ is contained in an arithmetic progression of length at most
+$2(2y)^{1/2-\varepsilon}\cdot\exp(O(\Delta))+1=\exp(\exp(O(k\log k/\varepsilon)))y^{1/2-\varepsilon},$
+as required. ∎    Remark 6.2.
+In the statement of Theorem 1.6, we required $n\in R_{p}\pmod{p}$ for each prime $p\in[y,2y]$. By slightly modifying the above proof, we can show that if $\delta\in(0,\varepsilon)$ and $n\in R_{p}\pmod{p}$ holds for at least $y^{1-\varepsilon+\delta}$ primes $p\in[y,2y]$, then $A$ is contained in the union of the $k$ arithmetic progressions, each of length $\ll_{k,\varepsilon,\delta}y^{1/2-\varepsilon}$. This observation will be needed in the proof of Theorem 1.8.
+The next remark shows that Theorem 1.1 cannot be extended to the setting where $R_{p}$ is a union of $k$ short arithmetic progressions for each prime $p\in[y,2y]$.   Remark 6.3.
+Let $y=N/2$ and $k\geq 2$. Choose $k$ positive integers $L_{1},\ldots,L_{k}$ such that $L_{i+1}\geq 4L_{i}$ for all $1\leq i\leq k-1$, $\gcd(L_{i},L_{j})=1$ for all $1\leq i<j\leq k$, and $L_{k}<y^{1/k-\varepsilon}$. For any $1\leq i\leq k$ and all the primes $p\in[(1+\frac{i-1}{k})y,(1+\frac{i}{k})y],$ let
+$R_{p}=\bigg\{L_{i},2L_{i},\ldots,\bigg(\prod_{r\neq i}L_{r}\bigg)L_{i}\bigg\}\cup\bigcup_{\begin{subarray}{c}1\leq j\leq k\end{subarray}}\{0,L_{j},2L_{j}\}\subseteq\mathbb{Z}_{p}.$
+Let $A$ be the set of all integers $n\in[0,N]$ such that $n$ mod $p$ is in $R_{p}$ for every prime $p\in[y,2y]$. It is easy to verify that $A=\cup_{j=1}^{k}\{0,L_{j},2L_{j}\}\cup\{\prod_{i=1}^{k}L_{i}\}$. Consequently, $A$ cannot be written as a union of $k$ arithmetic progressions because $L_{i}$’s grow exponentially.
+6.2. Improved larger sieve  Proof of Theorem 1.7.
+Let $y=(16\log N)^{1/\varepsilon}$ and $\mathcal{P}$ be the set of all primes in $[y,2y]$. It follows from Theorem 1.3 that there is an interval $Q=\{a,a+1,\ldots,a+\ell\}$ with $\ell\leq(2y)^{1-\varepsilon}$, such that $A\subseteq Q$ and $Q\pmod{p}\subseteq I_{p}$ for every $p\in[y,2y]$.
+Next we replace $N$ by $\ell$, $A$ by $A-a$, $y$ by $(16\log\ell)^{1/\varepsilon}$ and repeat the above argument. This procedure terminates when we have either $\ell\leq N_{0}(\varepsilon)$ or $(16\log\ell)^{1/\varepsilon}\leq p_{0}$. If $\ell\leq N_{0}(\varepsilon)$, then $A$ is contained in an interval of length at most $N_{0}(\varepsilon)$; if $(16\log\ell)^{1/\varepsilon}\leq p_{0}$, then we replace $y$ by $p_{0}$, $A$ by $A-a$, and $N$ by $\lceil\exp(p_{0}^{\varepsilon}/16)\rceil$, and then apply Theorem 1.3 once again. It follows that $A$ is contained in an interval of length at most $p_{0}^{1-\varepsilon}+1$. In conclusion, $A$ must be contained in an interval of length at most $\max(p_{0}^{1-\varepsilon}+1,N_{0}(\varepsilon))$ as required. ∎
+Next, we use a similar idea to prove Theorem 1.8.   Proof of Theorem 1.8.
+Let $y=(\log N)^{1/\varepsilon}/2$. It follows from Theorem 1.6 that there exists $k$ arithmetic progressions $Q_{1},\ldots,Q_{k}$ with $|Q_{i}|\ll_{k,\varepsilon}y^{1/2-\varepsilon}$ for all $1\leq i\leq k$, such that $A\subseteq\cup_{i=1}^{k}Q_{i}$. To prove the theorem, it suffices to show $|A\cap Q_{i}|\ll_{k,\varepsilon}(\log N)^{1/2-\varepsilon}+p_{0}^{1/2-\varepsilon}$ for each $1\leq i\leq k$.
+Now fix some $1\leq i\leq k$. If $|Q_{i}|\leq 1$, we are done. Next assume that $|Q_{i}|\geq 2$, say $Q_{i}=\{a_{i},a_{i}+d_{i},\ldots,a_{i}+\ell_{i}d_{i}\}$. Let
+$A_{i}=\frac{1}{d_{i}}((A\cap Q_{i})-a_{i}),\quad\mathcal{P}_{i}=\{p\in[C^{\prime}\log N,2C^{\prime}\log N]:p\nmid d_{i}\},$
+where $C^{\prime}$ is a constant to be determined later. Then $A_{i}\subseteq[0,\ell_{i}]$ and for each prime $p\in\mathcal{P}_{i}$, $A_{i}\pmod{p}$ is contained in the union of $k$ arithmetic progressions $\bigcup_{j=1}^{k}\overline{d_{i}}(R_{p}^{(j)}-a_{i})\subset\mathbb{Z}_{p}$, where $\overline{d_{i}}$ is the multiplicative inverse of $d_{i}$ modulo $p$. Since $d_{i}\leq N$, it has at most $\log N/\log(C^{\prime}\log N)$ distinct prime factors in the interval $[C^{\prime}\log N,2C^{\prime}\log N]$. By the prime number theorem, we have
+$|\mathcal{P}_{i}|\geq\frac{C^{\prime}\log N}{2\log(C^{\prime}\log N)}-\frac{\log N}{\log(C^{\prime}\log N)}.$
+Note that $\log\ell_{i}\ll_{k,\varepsilon}\log\log N$, thus we may choose $C^{\prime}=C^{\prime}(k,\varepsilon)$ to be large enough so that $C^{\prime}\log N\geq(\log\ell_{i})^{1/\varepsilon}$ and $|\mathcal{P}_{i}|\geq(C^{\prime}\log N)^{1-\varepsilon/2}$.
+If $p_{0}\leq C^{\prime}\log N$, then it follows from Theorem 1.6 that $A_{i}$ is contained in the union of $k$ arithmetic progressions, each of length $\ll_{k,\varepsilon}(\log N)^{1/2-\varepsilon}$; if $p_{0}>C^{\prime}\log N$, then we instead replace $\mathcal{P}_{i}$ by $\mathcal{P}_{i}^{\prime}=\{p\in[p_{0},2p_{0}]:p\nmid d_{i}\}$ and then apply Theorem 1.6 to deduce that $A_{i}$ is contained in the union of $k$ arithmetic progressions, each of length $\ll_{k,\varepsilon}p_{0}^{1/2-\varepsilon}$. Thus, we have $|A_{i}|\ll_{k,\varepsilon}(\log N)^{1/2-\varepsilon}+p_{0}^{1/2-\varepsilon}$, as required. ∎
+We end the section by illustrating the sharpness of these two theorems.   Remark 6.4.
+Take $A=\{0,1,2,\ldots,\lfloor p_{0}^{1-\varepsilon}\rfloor\}$. Then obviously $A_{p}\subseteq\{0,1,2,\ldots,\lfloor p^{1-\varepsilon}\rfloor\}$ for each $p\geq p_{0}$. Thus, Theorem 1.7 is sharp when $p_{0}^{1-\varepsilon}+1>N_{0}(\varepsilon)$.
+Our bound on $|A|$ in Theorem 1.8 is optimal up to the implied constant. When $p_{0}\geq\log N$, we can take $A=\{0,1,2,\ldots,\lfloor p_{0}^{1/2-\varepsilon}\rfloor\}$ so that $A_{p}$ is contained in an arithmetic progression of length at most $p^{1/2-\varepsilon}$ for each $p\geq p_{0}$. When $p_{0}$ is small (for example $p_{0}=1$), let
+$A=\bigg\{j\prod_{p\leq 0.5\log N}p:0\leq j\leq(0.5\log N)^{1/2-\varepsilon}\bigg\}\subset[0,N].$
+Then $A_{p}=\{0\}$ for $p\leq 0.5\log N$ and $A_{p}$ is an arithmetic progression of length at most $p^{1/2-\varepsilon}$ for $p>0.5\log N$.
+7. Inverse results concerning Generalized Arithmetic Progressions
+In this section, we prove Theorems 1.9, 1.10, 1.11, and 1.12.
+7.1. Proof of Theorems 1.9
+Recall that $E(S)=\#\{(a,b,c,d)\in S^{4}:a+b=c+d\}$. Since $S\subseteq[N]$, it follows that
+$\prod_{\begin{subarray}{c}a,b,c,d\in S\\
+a+b\neq c+d\end{subarray}}|a+b-c-d|\leq(2N)^{|S|^{4}-E(S)}.$
+Taking the logarithm on both sides, we obtain that
+(14)  $\sum_{\begin{subarray}{c}a,b,c,d\in S\\
+a+b\neq c+d\end{subarray}}\log|a+b-c-d|\ll|S|^{4}\log N.$
+Next, we lower bound the left-hand side of inequality (14) as follows:
+$\sum_{\begin{subarray}{c}a,b,c,d\in S\\
+a+b\neq c+d\end{subarray}}\log|a+b-c-d|\geq\sum_{p\in[y,2y]}\sum_{\begin{subarray}{c}a,b,c,d\in S\\
+a+b\neq c+d\end{subarray}}1_{p\mid a+b-c-d}\log p\geq\sum_{p\in[y,2y]}(E_{p}(S)-E(S))\log p,$
+where $E_{p}(S)=\#\{(a,b,c,d)\in S^{4}:a+b\equiv c+d\pmod{p}\}.$ Since $E_{p}(S)\geq E(S_{p})\geq\delta|S_{p}|^{3}$ holds for each $p\in[y,2y]$, it follows from the prime number theorem that
+$\sum_{p\in[y,2y]}(E_{p}(S)-E(S))\log p\gg\delta\sum_{p\in[y,2y]}|S_{p}|^{3}\log p\ -E(S)y.$
+Therefore, inequality (14) implies that
+(15)  $|S|^{4}\log N\gg\delta\sum_{p\in[y,2y]}|S_{p}|^{3}\log p\ -E(S)y.$
+On the other hand, from Lemma 2.1 and the prime number theorem, we have
+(16)  $|S|\ll\frac{\underset{p\in[y,2y]}{\sum}\log p-\log N}{\underset{p\in[y,2y]}{\sum}\frac{\log p}{|S_{p}|}-\log N}\ll_{\theta}\frac{y}{\underset{p\in[y,2y]}{\sum}\frac{\log p}{|S_{p}|}-\log N}.$
+By Hölder’s inequality and the prime number theorem,
+$\bigg(\sum_{p\in[y,2y]}|S_{p}|^{3}\log p\bigg)\bigg(\underset{p\in[y,2y]}{\sum}\frac{\log p}{|S_{p}|}\bigg)^{3}\geq\bigg(\sum_{p\in[y,2y]}\log p\bigg)^{4}\gg y^{4}.$
+Hence
+(17)  $\sum_{p\in[y,2y]}|S_{p}|^{3}\log p\gg y^{4}\bigg(\sum_{p\in[y,2y]}\frac{\log p}{|S_{p}|}\bigg)^{-3}.$
+Since $y\geq(\log N)^{2/(1-\theta)}$ and $|S_{p}|\leq p^{\theta}$ for each prime $p\in[y,2y]$, it follows that
+$\sum_{p\in[y,2y]}\frac{\log p}{|S_{p}|}\geq\sum_{p\in[y,2y]}\frac{\log p}{p^{\theta}}\gg_{\theta}y^{1-\theta}\gg(\log N)^{2}.$
+Thus inequalities (16) and (17) imply that
+$\displaystyle|S|^{4}\log N\ll_{\theta}\frac{y^{4}\log N}{(\sum_{p\in[y,2y]}\frac{\log p}{|S_{p}|})^{4}}\ll\frac{\log N\cdot\sum_{p\in[y,2y]}|S_{p}|^{3}\log p}{\sum_{p\in[y,2y]}\frac{\log p}{|S_{p}|}}\ll_{\theta}\frac{\sum_{p\in[y,2y]}|S_{p}|^{3}\log p}{\log N}.$
+Now inequalities (15), (16), and (17) together imply that
+$E(S)\gg_{\theta}\frac{\delta}{y}\sum_{p\in[y,2y]}|S_{p}|^{3}\log p\gg_{\theta}\delta\bigg(\frac{y}{\sum_{p\in[y,2y]}\frac{\log p}{|S_{p}|}}\bigg)^{3}\gg_{\theta}\delta|S|^{3},$
+as required.
+7.2. Proof of Theorem 1.10
+By translating $S$ and $R_{p}$ we may assume that $0\in S\subseteq[0,N-1]$ and $0\in R_{p}$ for all primes $p\in[y,2y]$. Since $N$ is large compared to $r$ and $\varepsilon$, by the given lower bound on $y$, we can assume that $y$ is large enough. Since $y\geq(\log N)^{2/\varepsilon}\geq(\log N)^{2/(1-\theta)}$, the prime number theorem and Lemma 2.1 imply that
+(18)  $|S|\leq\frac{\sum_{p\in[y,2y]}\log p-\log N}{\sum_{p\in[y,2y]}\frac{\log p}{|S_{p}|}-\log N}\leq\frac{\sum_{p\in[y,2y]}\log p-\log N}{\sum_{p\in[y,2y]}\frac{\log p}{p^{\theta}}-\log N}\leq\frac{2(1-\theta)}{2^{1-\theta}-1}y^{\theta}.$
+Let $n$ be the minimal positive integer such that
+(19)  $2^{n}>2^{r+1}(3n+1)^{r}\delta^{-1}.$
+Then we have $n\asymp r\log r+\log\delta^{-1}$. Let $h=3n+1$. By inequality (18), we have
+(20)  $\frac{\delta y}{(2h)^{r}|S|}\geq\frac{(2^{1-\theta}-1)\delta y^{1-\theta}}{2(1-\theta)(6n+2)^{r}}\gg\frac{\delta y^{1-\theta}}{(r\log r+\log\delta^{-1})^{r}}\gg\frac{y^{\varepsilon}}{(r\log r+\log y)^{r}}.$
+Since $y\geq(\log N)^{2/\varepsilon}$, when $N$ is sufficiently large depending on $r$ and $\varepsilon$, we can guarantee that
+(21)  $\frac{\delta y}{(2h)^{r}|S|}\geq 8\log(2hN).$
+For each prime $p\in[y,2y]$, we have $h(S\cup-S)_{p}\subseteq h(R_{p}\cup-R_{p})\subseteq h(R_{p}-R_{p})$; since $R_{p}$ is a GAP of rank at most $r$, it follows that
+$|h(R_{p}\cup-R_{p})|\leq|h(R_{p}-R_{p})|\leq(2h)^{r}|R_{p}|\leq(2h)^{r}\delta^{-1}|S_{p}|\leq(2h)^{r}\delta^{-1}|S|.$
+Thus, by the prime number theorem and Lemma 2.1, we have
+$\displaystyle|h(S\cup-S)|$ $\displaystyle\leq\frac{\sum_{p\in[y,2y]}\log p-\log(2hN)}{\sum_{p\in[y,2y]}\frac{\log p}{|h(S\cup-S)_{p}|}-\log(2hN)}$
+$\displaystyle\leq\frac{\sum_{p\in[y,2y]}\log p-\log(2hN)}{\sum_{p\in[y,2y]}\frac{\log p}{(2h)^{r}\delta^{-1}|S|}-\log(2hN)}\leq 2\cdot(2h)^{r}\delta^{-1}|S|,$
+where we used inequality (21) in the last step. From inequality (19), we know
+$|(3n+1)(S\cup-S)|\leq 2^{r+1}\cdot(3n+1)^{r}\delta^{-1}|S\cup-S|<2^{n}|S\cup-S|.$
+It follows from Lemma 2.7 that $S\cup-S$ has relative polynomial growth of order $O(n)=O(r\log r+\log\delta^{-1})$. Now we can apply Corollary 2.6 to the set $S\cup-S$ to conclude that there is a GAP $Q$ of rank at most $O((r+\log\delta^{-1})^{1+o(1)})$, such that $S\subseteq(S\cup-S)-(S\cup-S)\subseteq Q$ and
+$|Q|\leq\exp(O((r+\log\delta^{-1})^{1+o(1)}))|S\cup-S|\leq\exp(O((r+\log\delta^{-1})^{1+o(1)}))|S|.$
+7.3. Proof of Theorems 1.11 and 1.12
+We conclude the paper with a proof of Theorems 1.11 and 1.12.   Proof of Theorem 1.11.
+Since $N$ is large compared to $r$ and $\varepsilon$, by the given lower bound on $y$, we can assume that $y$ is large enough. Since $y>(8^{r+3}\log N)^{1/(r\varepsilon)}\geq(64\log N)^{1/(1-\theta)}$, the prime number theorem and Lemma 2.1 imply that
+(22)  $|S|\leq\frac{\sum_{p\in\mathcal{P}}\log p-\log N}{\sum_{p\in\mathcal{P}}\frac{\log p}{|S_{p}|}-\log N}\leq\frac{\sum_{p\in\mathcal{P}}\log p-\log N}{\sum_{p\in\mathcal{P}}\frac{\log p}{p^{\theta}}-\log N}\leq 16y^{\theta}.$
+Let $k$ be the unique positive integer such that
+(23)  $(2\delta^{-1})^{\frac{1}{1-\eta}}<2^{k}\leq 2(2\delta^{-1})^{\frac{1}{1-\eta}}.$
+By inequalities (22) and (23), and the given lower bound on $\delta$ and $y$, we have
+(24)  $\frac{\delta y}{2^{kr}|S|}\geq\frac{\delta^{1+\frac{r}{1-\eta}}y}{2^{r+\frac{r}{1-\eta}}|S|}\geq\frac{\delta^{1+\frac{r}{1-\eta}}y^{1-\theta}}{2^{r+\frac{r}{1-\eta}+4}}\geq\frac{y^{r\varepsilon/(1-\eta)}}{2^{3r+4}}\geq 32\log N.$
+By inequality (23) and the given lower bound on $\eta,\delta$, and $y$, we have
+(25)  $\log(2^{k})<1+\frac{\log(2\delta^{-1})}{1-\eta}<1+2\log(2y)<3\log N.$
+For each prime $p\in\mathcal{P}$, we have $(2^{k}S)_{p}\subseteq 2^{k}R_{p}$; since $R_{p}$ is a GAP of rank at most $r$, it follows that
+$|2^{k}R_{p}|\leq 2^{kr}|R_{p}|\leq 2^{kr}\delta^{-1}|S_{p}|\leq 2^{kr}\delta^{-1}|S|.$
+Thus, by the prime number theorem and Lemma 2.1, we have
+(26)  $\displaystyle|2^{k}S|$ $\displaystyle\leq\frac{\sum_{p\in\mathcal{P}}\log p-\log(2^{k}N)}{\sum_{p\in\mathcal{P}}\frac{\log p}{|(2^{k}S)_{p}|}-\log(2^{k}N)}\leq\frac{\sum_{p\in\mathcal{P}}\log p-\log(2^{k}N)}{\sum_{p\in\mathcal{P}}\frac{\log p}{2^{kr}\delta^{-1}|S|}-\log(2^{k}N)}\leq 2^{kr+1}\delta^{-1}|S|,$
+where we used $|\mathcal{P}|\geq y/(4\log y)$ and inequalities (24) and (25) in the last step.
+Now it follows from inequality (26) that
+$\prod_{j=1}^{k}\frac{|2^{j}S|}{|2^{j-1}S|}=\frac{|2^{k}S|}{|S|}\leq 2^{kr+1}\delta^{-1}.$
+By inequality (23) and the pigeonhole principle, there exists some integer $1\leq j_{0}\leq k$ such that
+$\frac{|2^{j_{0}}S|}{|2^{j_{0}-1}S|}\leq(2^{kr+1}\delta^{-1})^{1/k}<(2^{kr+1}\cdot 2^{k(1-\eta)}/2)^{1/k}=2^{r+1-\eta}.$
+By Theorem 2.4, there is an absolute constant $C>0$ so that we can cover $2^{j_{0}-1}S$ by at most
+$\exp(\exp(Cr))/(\eta/2)^{C2^{r}}\leq\exp(C\exp(Cr)\cdot\log\eta^{-1})$
+translates of a GAP $Q$ with rank at most $r$ and
+$|Q|\leq|2^{j_{0}-1}S|\leq|2^{k}S|\leq 2^{kr+1}\delta^{-1}|S|\leq 2^{3r+1}\delta^{-(1+\frac{r}{1-\eta})}|S|$
+by inequalities (26) and (23). In particular, we can cover $S$ by at most $\exp(C\exp(Cr)\cdot\log\eta^{-1})$ translates of $Q$. ∎
+Finally, we use Theorem 1.11 to deduce Theorem 1.12.   Proof of Theorem 1.12.
+First, we choose $\eta\in(0,1/2)$ such that
+$\frac{(\theta-1)(1-\eta)}{r+1-\eta}+\frac{2\varepsilon}{3}=\frac{\theta-1}{r+1}+\varepsilon.$
+Note that
+$\frac{\varepsilon}{3}=\frac{(\theta-1)(1-\eta)}{r+1-\eta}-\frac{\theta-1}{r+1}=\frac{(1-\theta)\eta r}{(r+1)(r+1-\eta)}\asymp\frac{(1-\theta)\eta}{r},$
+thus $\log\eta^{-1}\ll\log\varepsilon^{-1}$. We shall apply Theorem 1.11 with
+$\delta=y^{-\frac{1-\theta}{r+1}+\varepsilon}=y^{\frac{(\theta-1)(1-\eta)}{r+1-\eta}+\frac{2\varepsilon}{3}}.$
+Let $\mathcal{P}=\{p\in[y,2y]:|S_{p}|\geq\frac{\delta}{16}p^{\theta}\}$. We claim that $|\mathcal{P}|\geq y/(4\log y)$. Since $N$ is large enough, it follows from the lower bound on $y$ that $y$ is large enough. In particular, by the prime number theorem,
+(27)  $\underset{p\in[y,2y]}{\sum}\frac{\log p}{|S_{p}|}\geq\underset{p\in[y,2y]}{\sum}\frac{\log p}{p^{\theta}}\geq\frac{2^{1-\theta}-1}{2(1-\theta)}y^{1-\theta}\geq 2\log N.$
+By Lemma 2.1, the prime number theorem, and inequality (27), we have
+$\delta y^{\theta}\leq|S|\leq\frac{\underset{p\in[y,2y]}{\sum}\log p-\log N}{\underset{p\in[y,2y]}{\sum}\frac{\log p}{|S_{p}|}-\log N}\leq\frac{4y}{\underset{p\in[y,2y]}{\sum}\frac{\log p}{|S_{p}|}},$
+It follows that
+(28)  $\underset{p\in[y,2y]}{\sum}\frac{\log p}{|S_{p}|}\leq 4\delta^{-1}y^{1-\theta}.$
+On the other hand, we have
+(29)  $\underset{p\in[y,2y]}{\sum}\frac{\log p}{|S_{p}|}\geq\underset{p\in[y,2y]\setminus\mathcal{P}}{\sum}\frac{\log p}{|S_{p}|}\geq\underset{p\in[y,2y]\setminus\mathcal{P}}{\sum}\frac{8\log y}{\delta y^{\theta}}=8\frac{\#\{p:p\in[y,2y]\setminus\mathcal{P}\}\cdot\log y}{\delta y^{\theta}}.$
+Since $y$ is large enough, we have $\#\{p:p\in[y,2y]\}\geq 3y/4\log y$. Thus, comparing inequalities (28) and (29), it follows that $|\mathcal{P}|\geq y/(4\log y)$, as required.
+It then follows from Theorem 1.11 that there exists a GAP $Q$ of rank at most $r$ and size at most
+$2^{3r+1}\delta^{-(1+\frac{r}{1-\eta})}|S|=2^{3r+1}y^{1-\theta-\frac{2\varepsilon(1-\eta+r)}{3(1-\eta)}}|S|\leq 2^{3r+5}y,$
+where we used inequality (22) in the least step; moreover, $S$ is covered by at most $\exp(C\exp(Cr)\cdot\log\varepsilon^{-1})$ translates of $Q$, where $C$ is an absolute constant. ∎
+Acknowledgments
+The third author was supported in part by an NSERC fellowship.
+References
+[1]  R. C. Baker, G. Harman, and J. Pintz, The difference between consecutive primes. II. Proc. London Math. Soc. (3), 83 (2001), 532-562.
+[2]  Y. F. Bilu, Addition of sets of integers of positive density, J. Number Theory 64 (1997), no. 2, 233–275.
+[3]  J-M Deshouillers and G. Freiman, When subset-sums do not cover all the residues modulo p, J. Number Theory, 104 (2004), 255-262.
+[4]  C. Elsholtz, The inverse Goldbach problem. Mathematika, 48 (2001), 151-158.
+[5]  C. Elsholtz and A. J. Harper, Additive decompositions of sets with restricted prime factors, Trans. Amer. Math. Soc. 367 (2015), no. 10, 7403–7427.
+[6]  P. X. Gallagher, A larger sieve, Acta Arith. 18 (1971), 77-81.
+[7]  S. Gonek and H. L. Montgomery, Kronecker’s approximation theorem, Indag. Math. (N.S.) 27 (2016), 506-523.
+[8]  B. Green and A. Harper, Inverse questions for the Large Sieve, Geom. Funct. Anal. 24 (2014), 1167-1203.
+[9]  B. J. Green and T. C. Tao, Compressions, convex geometry and the Freiman-Bilu theorem, Q. J. Math. 57 (2006), no. 4, 495–504.
+[10]  L. Guth and J. Maynard, New large value estimates for Dirichlet polynomials. Ann. of Math., to appear. arXiv:2405.20552.
+[11]  H. A. Helfgott and A. Venkatesh, How small can ill-distributed sets be?, Analytic Number Theory. Essays in honour of Klaus Roth. Cambridge University Press, 2009, 224-234.
+[12]  M. Hindry and J. H. Silverman, Diophantine geometry, Graduate Texts in Mathematics, 201, Springer, New York, 2000.
+[13]  M. N. Huxley, On the difference between consecutive primes, Invent. Math. 15 (1972), 164–170.
+[14]  V. F. Lev, Structure theorem for multiple addition and the Frobenius problem, J. Number Theory 58 (1996), no. 1, 79–88.
+[15]  V. F. Lev, Optimal representations by sumsets and subset sums, J. Number Theory, 62 (1997), no. 1, 127–143.
+[16]  H. H. Nguyen and V. H. Vu, Classification theorems for sumsets modulo a prime, J. Combin. Theory Ser. A 116 (2009), no. 4, 936–959.
+[17]  J. E. Olson, An addition theorem mod p, J. Combin. Theory 5 (1968), 45-52.
+[18]  H. H. Ostmann, Additive Zahlentheorie. 1. Teil: Allgemeine Untersuchungen, Springer-Verlag, Berlin-Heidelberg-New York, 1968.
+[19]  T. Sanders, The structure theory of set addition revisited, Bull. Amer. Math. Soc. (N.S.) 50 (2013), no. 1, 93–127.
+[20]  X. Shao, Polynomial values modulo primes on average and sharpness of the larger sieve, Algebra Number Theory 9 (2015), no. 10, 2325–2346.
+[21]  X. Shao, On an inverse ternary Goldbach problem, Amer. J. Math 138 (2016), 1167-1191.
+[22]  T. C. Tao and V. H. Vu, Additive combinatorics, Cambridge Studies in Advanced Mathematics, 105, Cambridge Univ. Press, Cambridge, 2006.
+[23]  M. Walsh, The inverse sieve problem in high dimensions, Duke Math J. 161 (2012), 2001-2022.
+[24]  M. Walsh, The algebraicity of ill-distributed sets, Geom. Funct. Anal. 24 (2014), no. 3, 959–967.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

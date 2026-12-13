@@ -1,0 +1,998 @@
+Discorrelation of the Möbius function with linear phases in short intervals              Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+1.1 Background and sketch outline
+2 Preliminaries
+2.1 Mean values and large values of Dirichlet polynomials
+2.2 Single Dirichlet polynomial
+3 Major-arc analysis
+4 Extracting a small prime factor and reduction
+5 van der Corput integral estimate
+5.1 When $|\beta|$ is small
+5.2 When $|\beta|$ is large
+6 Type I and type II estimates
+7 Type I2 estimates
+8 Type III estimates
+9 Proof of Theorem
+10 Proof of Theorem
+11 Proof of Theorem
+References      License: arXiv.org perpetual non-exclusive license   arXiv:2610.11487v2 [math.NT] 22 Oct 2026
+Discorrelation of the Möbius function with linear phases in short intervals   Javier Pliego  Address: Departamento de Matemáticas, Universidad Autónoma de Madrid, 28049 Madrid, Spain  Email address: javier.pliego@uam.es   and  Mengdi Wang  Address: École Polytechnique Fédérale de Lausanne (EPFL), Lausanne, Switzerland  Email address: mengdi.wang@epfl.ch  Abstract. \backrefsetup
+disable
+We introduce a new approach to studying correlations between arithmetic functions and linear phases with respect to highly irrational frequencies over short intervals. As an application, we prove that
+$\Big|\sum_{x<n\leqslant x+H}\mu(n)e(n\alpha)\Big|\ll H(\log x)^{-1/3+\varepsilon}$
+whenever $x^{0.58+\varepsilon}\leqslant H\leqslant x$. In the same range of $H$ we also show that
+$\Big|\sum_{x<n\leqslant x+H}\Lambda(n)e(n\alpha)\Big|\ll H(\log x)^{-A}$
+for arbitrarily large $A>0$ unless there exists an integer $1\leqslant q\ll(\log x)^{O_{A}(1)}$ such that $\left\|q\alpha\right\|\ll x(\log x)^{O_{A}(1)}/H^{2}$. This breaks the $3/5$ barrier in previous work of Matomäki–Teräväinen [13, Theorem 1.5] and of Zhan [23, Theorem 2].
+Moreover, by our method, any improvement in large value estimates for character-twisted Dirichlet polynomials on the critical range would lead to a corresponding improvement in the lower bound for $H$. \backrefsetup
+enable
+1. Introduction
+In this paper, we study correlations of arithmetic functions with the linear phases $e(n\alpha)$ over short intervals, uniformly for $\alpha\in[0,1)$, with the aim of extending existing estimates to shorter intervals. We focus on the von Mangoldt function $\Lambda$ and the Möbius function $\mu$, although our methods should also apply to divisor functions and possibly other arithmetic functions of interest. Our first result is as follows.   Theorem 1.1.
+Suppose that $x^{0.58+\varepsilon}\leqslant H\leqslant x$. Then, uniformly for all $\alpha\in\mathbb{R}$, one has
+$\Bigl|\sum_{x<n\leqslant x+H}\mu(n)e(n\alpha)\Bigr|\ll H(\log x)^{-1/3+\varepsilon}.$
+Previously, Zhan [23, Theorem 5] showed that this exponential sum exhibits arbitrarily large logarithmic decay when $H\geqslant x^{5/8+\varepsilon}$. Matomäki and Teräväinen [13, Theorem 1.5] subsequently extended the range to $H\geqslant x^{3/5+\varepsilon}$, at the cost of weakening the error term to $O(H(\log x)^{-1/3+\varepsilon})$, as in our Theorem 1.1. Their argument exploits the multiplicativity of the Möbius function but still follows Zhan’s approach for highly irrational frequencies. Very recently, in joint work with Matomäki, Pandey, and Teräväinen [10, Corollary 1.3], we obtained arbitrarily large power of $\log x$ savings throughout the range $H\geqslant x^{3/5+\varepsilon}$, using Guth and Maynard’s new large value estimates in [3].
+The main new idea of this paper concerns highly irrational frequencies, and also applies in the context of the von Mangoldt function.   Theorem 1.2.
+Suppose that $x^{0.58+\varepsilon}\leqslant H\leqslant x$ and that $A\geqslant 1$ is a large constant. Then one has
+$\Bigl|\sum_{x<n\leqslant x+H}\Lambda(n)e(n\alpha)\Bigr|\leqslant H(\log x)^{-A}$
+and
+(1.1)  $\Bigl|\sum_{x<n\leqslant x+H}\mu(n)e(n\alpha)\Bigr|\leqslant H(\log x)^{-A},$
+unless there exists an integer $1\leqslant q\ll(\log x)^{O_{A}(1)}$ such that
+$\left\|q\alpha\right\|\ll\frac{x(\log x)^{O_{A}(1)}}{H^{2}}.$
+This improves on [23, Theorem 2] from 1991, wherein similar consequences were derived for intervals of length $H\geqslant x^{3/5}(\log x)^{O_{A}(1)}$. An inspection of the statements of both Theorem 1.2 and [10, Corollary 1.3] reveals that the main barrier to reducing $H$ in the study of $\sum_{x<n\leqslant x+H}\Lambda(n)e(n\alpha)$ occurs when $\left\|q\alpha\right\|\approx x/H^{2}$ with $q\leqslant(\log x)^{O_{A}(1)}$. This observation motivates the following conditional result, which improves [23, Theorem 4].   Theorem 1.3.
+Let $T\geqslant 1$ and $q^{\prime}\leqslant(\log T)^{O(1)}$. Assume that
+(1.2)  $\sum_{\chi\,(\mathrm{mod}\,q^{\prime})}\int_{T}^{T+T^{25/42}}\Bigl|L\Big(\frac{1}{2}+it,\chi\Big)\Bigr|^{4}\,\mathrm{d}t\ll T^{25/42+\varepsilon}.$
+Suppose that $x^{0.58+\varepsilon}\leqslant H\leqslant x$. Then, for any arbitrarily large constant $A>1$ one has
+$\Bigl|\sum_{x<n\leqslant x+H}\Lambda(n)e(n\alpha)\Bigr|\leqslant H(\log x)^{-A},$
+unless there exists an integer $1\leqslant q\ll(\log x)^{O_{A}(1)}$ such that
+$\left\|q\alpha\right\|\ll(\log x)^{O_{A}(1)}/H.$
+Indeed, [23, Theorem 4] obtained an analogous estimate for intervals of length $H\geqslant x^{3/5}(\log x)^{O_{A}(1)}$, with $T^{9/16}$ in place of $T^{25/42}$ in the assumption (1.2). This theorem allows one to deduce the following consequence concerning the validity of the asymptotic formula for the number of representations of odd numbers as sums of three primes lying in short intervals. To such an end we introduce, for odd $N\in\mathbb{N}$, the singular series
+$\mathfrak{S}(N)=\prod_{p|N}\Big(1-\frac{1}{(p-1)^{2}}\Big)\prod_{p\nmid N}\Big(1-\frac{1}{(p-1)^{3}}\Big).$
+We also denote by $\mathcal{R}(N,H)$ to the number of solutions of
+$N=p_{1}+p_{2}+p_{3},\ \ \ \ \ \ \ N/3-H\leqslant p_{i}\leqslant N/3+H,\ \ \ \ 1\leqslant i\leqslant 3,$
+where $p_{i}$ are prime numbers.   Corollary 1.4.
+Let $N$ be a large odd integer and suppose that (1.2) holds. Then, whenever $N^{0.58+\varepsilon}\leqslant H\leqslant N^{1-\varepsilon}$ one has
+$\mathcal{R}(N,H)=3\mathfrak{S}(N)H^{2}(\log N)^{-3}+O(H^{2}(\log N)^{-4}).$
+Assuming Theorem 1.3, Corollary 1.4 follows directly via an application of the circle method. We therefore omit the proof and refer the interested reader to the proof of Theorem 1.1 in [23] for details.
+1.1. Background and sketch outline
+In this subsection, we explain why the $3/5$ barrier arises in previous approaches, with the aim of clarifying how we arrived at our approach to breaking it. We then conclude by outlining the general strategy for proving the theorems.
+By Taylor expansion, if $|\beta|\leqslant x/(H^{2}\log x)$, one has
+$\displaystyle e(-x\beta)e(n\beta)$ $\displaystyle=e\bigl(x\beta(\log n-\log x)\bigr)+O\Bigl(\frac{|n-x|^{2}|\beta|}{x}\Bigr)$
+$\displaystyle=x^{-2\pi ix\beta}n^{2\pi ix\beta}+O((\log x)^{-1})$
+whenever $|n-x|\leqslant H$. Thus, writing $\alpha=a/q+\beta$, when $|q\beta|\leqslant x/(H^{2}\log x)$ and $q\leqslant(\log x)^{O(1)}$, we morally have
+$e(n\beta)\approx c\,n^{2\pi ix\beta},$
+where $c=e(x\beta)x^{-2\pi ix\beta}$ has modulus one. Consequently,
+(1.3)  $\displaystyle\Big|\sum_{x<n\leqslant x+H}\mu(n)e(n\alpha)\bigg|\leqslant\Big|\sum_{x<n\leqslant x+H}\mu(n)e(an/q)n^{2\pi ix\beta}\bigg|+O\bigl(H(\log x)^{-1}\bigr).$
+Since $q$ is small and $n^{2\pi ix\beta}$ is multiplicative, methods for studying the Möbius function in short arithmetic progressions with small moduli should also apply in this setting.
+Therefore, in what follows, we assume that $\alpha$ is highly irrational, in the sense that $\left\|q\alpha\right\|\gg x(\log x)^{O(1)}/H^{2}$ for every $1\leqslant q\leqslant(\log x)^{O(1)}$.
+The classical approach to handling highly irrational frequencies goes back to Vinogradov and relies on what are now known as the Type I and Type II estimates for exponential sums. To illustrate this approach, we apply Heath-Brown’s identity [5] to the Möbius function, followed by a suitable dyadic decomposition. This reduces the problem to estimating sums of the form
+(1.4)  $\sum_{\begin{subarray}{c}x<m_{1}\cdots m_{l}\leqslant x+H\\
+M_{i}<m_{i}\leqslant 2M_{i}\end{subarray}}a_{1}(m_{1})\cdots a_{l}(m_{l})e(m_{1}\cdots m_{l}\alpha),$
+where $l\geqslant 1$, $M_{1}\cdots M_{l}\asymp x$, $a_{i}\in\left\{1,\mu\right\}$, and $M_{i}\leqslant x^{1/l}$ for each $a_{i}=\mu$. Depending on the sizes of the $M_{i}$, one seeks either a Type I estimate (if there exists some $a_{i}=1$ such that $M_{i}\geqslant x/H$) or a Type II estimate (obtained by grouping the variables into two suitable blocks). The work in [12] also introduced Type I2 estimates by exploring two-dimensional arithmetic progressions.
+To describe the resulting combinatorial alternatives which arise in their argument, write $M_{i}=x^{\gamma_{i}}$ and $H=x^{\theta}$. For $\theta>3/5$, the methods developed in [12, Section 4] (see also [10, Proposition 6.6]) can be used to control the following alternatives:
+(1)
+There exists some $\gamma_{i}>1-\theta$;
+(2)
+There exist two distinct $\gamma_{i}\neq\gamma_{j}$ such that $\gamma_{i}+\gamma_{j}>c(1-\theta)$ with $c=\frac{3}{2}$;
+(3)
+There exists a disjoint partition $I\sqcup J=\left\{1,\dots,l\right\}$ such that
+$1-\theta\leqslant\sum_{i\in I}\gamma_{i},\sum_{j\in J}\gamma_{j}\leqslant\theta.$
+We emphasize that the approach of Matomäki, Shao, Tao, and Teräväinen [12] applies more generally to nilsequences of finite complexity. For linear phases, similar alternatives, with $c=4/3$ replacing $3/2$ in (2), had already been introduced and analysed by Zhan [23]. In the spirt of (1.3), one can approximate $\alpha\in\mathbb{T}$ by a rational number $a/q$ with denominator $q\leqslant H^{2}/(x(\log x)^{O(1)})$ and tail $\lvert\beta\rvert\leqslant x(\log x)^{O(1)}/H^{2}$, and then use Dirichlet characters to represent the periodic factor $e(an/q)$. After reducing the target function to a product $a_{1}(m_{1})\cdots a_{l}(m_{l})$ as in (1.4), a standard application of Perron’s formula reduces the problem to estimating
+(1.5)  $\displaystyle\sum_{\chi\,(\mathrm{mod}\,q)}\sup_{|T|\leqslant|\beta|x}\int_{T}^{T+\frac{x}{H}}\Bigl|\sum_{\begin{subarray}{c}x<m_{1}\cdots m_{l}\leqslant 2x\\
+M_{i}<m_{i}\leqslant 2M_{i}\end{subarray}}\frac{a_{1}(m_{1})\chi(m_{1})\cdots a_{l}(m_{l})\chi(m_{l})}{(m_{1}\cdots m_{l})^{\frac{1}{2}+it}}\Bigr|\,\mathrm{d}t.$
+Zhan obtained the Type I2 estimates (case 2) using the fourth-moment bound for Dirichlet $L$-functions in short intervals
+(1.6)  $\displaystyle\int_{T}^{T+T_{0}}\Bigl|L\Big(\frac{1}{2}+it,\chi\Big)\Bigr|^{4}\,\mathrm{d}t\ll(qT)^{\varepsilon}(qT_{0}+qT^{\frac{2}{3}})\qquad\text{ when }T^{1/2}\leqslant T_{0}\leqslant T^{2/3}.$
+Since the exponents $0\leqslant\gamma_{j}\leqslant 1$ with $\sum_{i}\gamma_{i}=1$ are arbitrary, one could in particular take the values $(\gamma_{1},\cdots,\gamma_{l})=(\frac{1}{5},\frac{1}{5},\frac{1}{5},\frac{1}{5},\frac{1}{5},0,\cdots,0)$. However, this configuration satisfies none of these alternatives when $\theta<3/5$ and therefore presents a barrier to applying either approach to intervals shorter than $x^{3/5}$.
+Our idea is to introduce a new alternative, which we call the Type III case, by partitioning $\left\{1,\dots,l\right\}$ into three disjoint sets and applying large value estimates for Dirichlet polynomials twisted by characters, allowing us to handle the configuration $(\gamma_{1},\cdots,\gamma_{l})=(\frac{1}{5},\frac{1}{5},\frac{1}{5},\frac{1}{5},\frac{1}{5},0,\cdots,0)$. However, several obstacles arise. First, the term $qT^{2/3+\varepsilon}$ in (1.6) is too large when $T_{0}$ is close to $T^{1/2+\varepsilon}$ in the Type I2 analysis (case 2) if one ought to sharpen the exponent $\theta=3/5$. This can be circumvented by sharpening the dependence on $q$ combining the spectral theoretic approach employed in [7, Theorem 4] with an admissible exponent towards the Ramanujan–Petersson conjecture.
+Moreover, the range $q\leqslant H^{2}/(x(\log x)^{O(1)})$ in (1.5) turns out to be too large for the treatment of Type III sums, since applying existing large-value estimates for Dirichlet characters in this range of $q$ also prevents us from handling intervals of length shorter than $x^{3/5}$. This motivates us to develop a flexible stationary-phase argument that accommodates a wider range of $|\beta|$. We achieve this by observing that when $|\beta|\leqslant x/H^{2}$ the stationary points lie in an interval of length $x/H$; while when $x/H^{2}\leqslant|\beta|\leqslant 1$ the stationary points occur over a longer interval of length $O(|\beta|H)$.
+We should also remark that, in our analysis of each of the four alternatives, different Dirichlet approximations are required in order to obtain a smaller admissible value of $H$. This, in turn, requires an initial application of Heath-Brown’s identity to decompose the exponential sums into sums of the shape (1.4), and then an application of Dirichlet approximation with a parameter $Q$ depending on the sizes of the $M_{i}$ in (1.4). This introduces additional technical complications into the proof. As far as we are aware, this approach has not previously been pursued in the literature for problems of this flavour.
+It is worth noting an important distinction between our approach and Vinogradov’s method. The latter reduces the problem to equidistribution estimates for exponential sums, thereby discarding some of the arithmetic structure of the functions $\mu$ and $\Lambda$. By contrast, our approach to (1.5), uniformly in $\alpha$, is closer to methods for studying primes in short intervals without using zero-density estimates. Large value estimates (twisted by characters) therefore play a crucial role, and improvements to these estimates should allow us to treat shorter intervals.
+To conclude this section, we also point out that, very recently, Maynard, Pandey, and Radziwiłł [14] have also used products of three Dirichlet polynomials to sharpen the upper bound for the exponential sum
+$\sum_{n\leqslant x}\Lambda(n)e(n\alpha).$
+They observed that zero-density arguments yield weaker bounds. This prompted us to examine what the corresponding zero-density estimates would give in our setting, where the same phenomenon occurs. Indeed, this direction had already been taken by [18], wherein they obtained the desired result for intervals of length $H\geqslant x^{2/3}(\log x)^{O_{A}(1)}$. Following this approach and inserting the zero density estimates in short intervals which would be derived from the large value estimates in [1, Theorem 1.1] would lead to non-trivial cancelation for intervals of length at least $H\geqslant x^{0.65+\varepsilon}$, such a conclusion being far worse than what is obtained in Theorem 1.1.
+Limiting cases
+In the proofs of the above theorems, there are some limiting cases for the lengths of the Dirichlet polynomials arising from Heath-Brown’s identity which force one to impose the restriction $H\geqslant x^{0.58+\varepsilon}$, thereby preventing any substantial improvement without new arithmetic information. The particular case in which there are five Dirichlet polynomials of length $x^{1/5+o(1)}$ entails bounding the large value set of the polynomials “corresponding to the $7/10$-line”, and this does not seem to be tractable whenever $H\leqslant x^{0.58}$ with the current technology available.
+Organization of the paper
+We organise the paper as follows: Section 2 includes a collection of preliminary lemmata involving mean value estimates, large value estimates and pointwise estimates for Dirichlet polynomials. In Section 3 we briefly present the major arc analysis. We then apply Ramare’s identity to extract a small prime factor from $\mu$, and subsequently use Heath-Brown’s identity in Section 4 to reduce the estimate to that of $\mu_{N}$ in (4.2), where $\mu_{N}$ depends on the sizes of $(N_{1},\dots,N_{2k})$. In Section 5 we use stationary phase to reduce the problem to that of estimating mean values of Dirichlet polynomials. We analyse Type I and II sums, Type I2 sums and Type III sums in Sections 6, 7 and 8 respectively. We then conclude the proof of Theorem 1.1 in Section 9, and include those of Theorems 1.2 and 1.3 in Sections 10 and 11 respectively.
+Notation
+For $\alpha\in\mathbb{R}$ then $\|\alpha\|$ denotes the distance to the nearest integer. We write $f=\Omega(g)$ if $f\gg g$ and $f=\Theta(g)$ whenever $f\asymp g$. Throughout the paper, $\varepsilon>0$ denotes a sufficiently small constant that may vary from occurrence to occurrence. Taking the $\varepsilon$ in the lower bound for $H$ in Theorem 1.1 as a reference, other occurrences may denote fixed positive multiples of it, such as $100\varepsilon$ or $\varepsilon/100$.
+Acknowledgement
+The authors are grateful to Kaisa Matomäki and James Maynard for their helpful suggestions and discussions. JP was partially supported by the project PID2024-156180NB-I00 funded by MICINN-Spain. MW was supported by the Swiss National Science Foundation grant TMSGI2-211214.
+AI declaration
+The authors used ChatGPT Pro to improve the language in parts of the manuscript.
+2. Preliminaries
+In this section, we collect several technical lemmas that will be used throughout the paper. Most of them concern Dirichlet polynomials, including pointwise bounds, mean values estimates, and large value estimates.
+2.1. Mean values and large values of Dirichlet polynomials  Lemma 2.1 (Mean value estimate).
+Suppose that $T,T^{\prime}\geqslant 0$ with $T,T^{\prime}\in\mathbb{R}$ and $q\in\mathbb{N}$. If $f$ is a $k$-divisor bounded function, then
+$\sum_{\chi\,(\mathrm{mod}\,q)}\int_{T}^{T+T^{\prime}}\Bigl|\sum_{N<n\leqslant 2N}\frac{f(n)\chi(n)}{n^{1/2+it}}\Bigr|^{2}\,\mathrm{d}t\ll_{k}(\log q(T+T^{\prime}+2)N)^{O_{k}(1)}(qT^{\prime}+N).$      Proof.
+See [6, Theorem 9.12]. ∎    Lemma 2.2 (Second moment in short intervals).
+Suppose that $q\geqslant 1$, $T^{\prime}\geqslant T^{1/3}$ and $N\leqslant(T+T^{\prime})^{4}$ with $T\geqslant 0$. Then,
+$\sum_{\begin{subarray}{c}\chi\,(\mathrm{mod}\,q)\end{subarray}}\int_{T}^{T+T^{\prime}}\Bigl|\sum_{N<n\leqslant 2N}\frac{\chi(n)}{n^{1/2+it}}\Bigr|^{2}\,\mathrm{d}t\ll qT^{\prime}(\log q(T+T^{\prime}+2))^{3}+\frac{N}{1+T}.$
+Likewise,
+$\sum_{\begin{subarray}{c}\chi\,(\mathrm{mod}\,q)\end{subarray}}\int_{T}^{T+T^{\prime}}\Bigl|\sum_{N<n\leqslant 2N}\frac{\chi(n)\,\log n}{n^{1/2+it}}\Bigr|^{2}\,\mathrm{d}t\ll qT^{\prime}(\log q(T+T^{\prime}+2))^{5}+\frac{N(\log q(T+T^{\prime}+2))^{2}}{1+T}.$      Proof.
+This follows from a truncated version of [23, Lemma 2], which concerns the second moment of Dirichlet $L$-functions in short intervals. We briefly discuss the argument below, which essentially follows [11, Corollary 2.14].
+We first focus on the first estimate. Set $\mathcal{D}{\bf 1}_{I}(s,\chi)=\sum_{n\in I}\chi(n)n^{-s}$ for a finite interval $I\subseteq\mathbb{Z}$. The Fundamental theorem of calculus gives
+(2.1)  $\displaystyle\mathcal{D}{\bf 1}_{(N,2N]}\Big(\frac{1}{2}+it,\chi\Big)=\frac{1}{(2N)^{1/2}}\mathcal{D}{\bf 1}_{(N,2N]}(it,\chi)+\int_{N}^{2N}\mathcal{D}{\bf 1}_{(N,x]}(it,\chi)\frac{\,\mathrm{d}x}{2x^{3/2}}.$
+By the triangle inequality, it therefore suffices to prove that
+(2.2)  $\displaystyle\sum_{\chi\,(\mathrm{mod}\,q)}\int_{T}^{T+T^{\prime}}\bigl|\mathcal{D}{\bf 1}_{[1,N]}(it,\chi)\bigr|^{2}\,\mathrm{d}t\ll qT^{\prime}N(\log q(T^{\prime}+T+2))^{3}+\frac{N^{2}}{(1+T)}.$
+Employing the truncated Perron’s formula (cf. [11, Lemma 2.4]) for the choice $U=(q(T^{\prime}+T))^{5}+1$ one has
+$\bigl|\mathcal{D}{\bf 1}_{[1,N]}(it,\chi)\bigr|\ll\biggl|\int_{-U}^{U}L\Bigl(1+\frac{1}{\log N}+i(t+u),\chi\Bigr)\frac{N^{1+\frac{1}{\log N}+iu}}{1+\frac{1}{\log N}+iu}\,\mathrm{d}u\biggr|+\frac{N(\log 2U)}{U}+1.$
+We shall shift the contour to the line with real part $1/2$. To such an end, it is useful recalling the convexity bound [20, Theorem 3], which asserts that
+$L(\sigma+it,\chi)\ll(q(1+|t|))^{\varepsilon+\max\left\{0,\frac{1-\sigma}{2}\right\}}$
+uniformly for $1/2\leqslant\sigma\leqslant 2$ and $|t|\geqslant 1$, where $\varepsilon>0$ is arbitrary but fixed. Observing that the only possible pole arises from the principal character $\chi_{0}$, its contribution being $O(\frac{N}{1+|t|})$, we obtain that
+$\displaystyle\bigl|\mathcal{D}{\bf 1}_{[1,N]}(it,\chi)\bigr|\ll$ $\displaystyle\biggl|\int_{-U}^{U}L\Bigl(\frac{1}{2}+i(t+u),\chi\Bigr)\frac{N^{\frac{1}{2}+iu}}{\frac{1}{2}+iu}\,\mathrm{d}u\biggr|+1+\frac{N(qU)^{\varepsilon}}{U}$
+(2.3)   $\displaystyle+\frac{(qU)^{1/4}N^{1/2}}{U}(qU)^{\varepsilon}+{\bf 1}_{\chi=\chi_{0}}\frac{N}{1+|t|}.$
+It is worth noting that the assumption $N\ll U^{4/5}$ entails that the terms $N(qU)^{\varepsilon}U^{-1}$ and $(qU)^{1/4}N^{1/2}(qU)^{\varepsilon}U^{-1}$ are $O(1)$. Applying Hölder’s inequality with respect to the variable $u$ and then splitting the range of integration for the $u$-integral into $|u|\leqslant T^{\prime}+T$ and the complementary set, and making a dyadic dissection, we obtain
+$\displaystyle\sum_{\chi\,(\mathrm{mod}\,q)}\int_{T}^{T+T^{\prime}}\bigl|\mathcal{D}{\bf 1}_{[1,N]}(it,\chi)\bigr|^{2}\,\mathrm{d}t$
+$\displaystyle\ll$ $\displaystyle N(\log 2U)\sum_{\begin{subarray}{c}\chi\,(\mathrm{mod}\,q)\\
+\end{subarray}}\int_{T}^{T+T^{\prime}}\int_{-U}^{U}\frac{\bigl|L\bigl(\frac{1}{2}+i(t+u),\chi\bigr)\bigr|^{2}}{1+|u|}\,\mathrm{d}u\,\mathrm{d}t+qT^{\prime}+\frac{N^{2}}{1+T}$
+(2.4)  $\displaystyle\ll$ $\displaystyle N(\log 2U)^{2}\sup_{|u|\leqslant(T^{\prime}+T)}\sum_{\begin{subarray}{c}\chi\,(\mathrm{mod}\,q)\\
+\end{subarray}}\int_{T}^{T+T^{\prime}}\Bigl|L\Big(\frac{1}{2}+i(t+u),\chi\Big)\Bigr|^{2}\,\mathrm{d}t+qT^{\prime}+\frac{N^{2}}{1+T}$
+$\displaystyle+N(\log 2U)^{2}\sup_{(T^{\prime}+T)\leqslant V\leqslant U}\int_{T}^{T+T^{\prime}}\sum_{\begin{subarray}{c}\chi\,(\mathrm{mod}\,q)\\
+\end{subarray}}\int_{V}^{2V}\frac{\bigl|L(\frac{1}{2}+i(t+u),\chi)\bigr|^{2}}{1+|u|}\,\mathrm{d}u\,\mathrm{d}t.$
+By the second-moment estimate for Dirichlet $L$-functions over long intervals (cf. [17, Theorem 10.1]), the last term is $O(qNT^{\prime}(\log qU)^{3})$, as desired. For the first integral when $T^{\prime}\leqslant T$ we apply [23, Lemma 2], while otherwise we use [17, Theorem 10.1]. In either case, we again infer that it is $O(qNT^{\prime}(\log q(T+T^{\prime}+2))^{3})$, whence the estimate (2.2) follows accordingly.
+As for the second estimate, employing summation by parts we deduce that
+$\Bigl|\sum_{N<n\leqslant 2N}\frac{\chi(n)\,\log n}{n^{s}}\Bigr|\ll(\log N)\Bigl|\sum_{N<n\leqslant 2N}\frac{\chi(n)}{n^{s}}\Bigr|+\frac{1}{N}\sum_{N<N^{\prime}\leqslant 2N}\Bigl|\sum_{N<n\leqslant N^{\prime}}\frac{\chi(n)}{n^{s}}\Bigr|.$
+Therefore, we may remove the logarithmic weight at a cost of $O(\log 2N)$, and hence $O((\log 2N)^{2})$ in the second moment. Since $\log 2N\ll\log 2q(T+T^{\prime}+2)$, this proves the second estimate and completes the proof. ∎    Lemma 2.3 (Fourth moment in short intervals).
+Let $q\in\mathbb{N}$ with $\log q\ll\log T$ and $T,T^{\prime}\geqslant 0$, and $\varepsilon>0$ be sufficiently small. Suppose that $T^{\prime}\gg T^{\varepsilon}$ and $N\leqslant(T+T^{\prime})^{4}$. Then one has
+$\sum_{\chi\,(\mathrm{mod}\,q)}\int_{T}^{T+T^{\prime}}\Bigl|\sum_{N<n\leqslant 2N}\frac{\chi(n)}{n^{1/2+it}}\Bigr|^{4}\,\mathrm{d}t\ll T^{\varepsilon}(qT^{\prime}+q^{71/96}T^{2/3})+\frac{N^{2}}{1+T^{3}}.$
+If in addition $T^{\prime}=T$, the same bound holds with $(\log T)^{O(1)}$ replacing the $T^{\varepsilon}$ factor. The same estimates hold with $\chi(n)$ replaced by $\chi(n)\log n$ and the last summand having an extra $(\log T)^{O(1)}$ factor.    Proof.
+As in Lemma 2.2, the second term in the above line arises from the contribution of the principal character. We may evaluate this separately. Indeed, from (2.3), its contribution to the mean value of $|\mathcal{D}{\bf 1}_{(N,2N]}(it,\chi)|^{4}$ can be bounded by
+$\sum_{\chi\,(\mathrm{mod}\,q)}\int_{T}^{T+T^{\prime}}\Bigl({\bf 1}_{\chi=\chi_{0}}\frac{N}{1+t}\Bigr)^{4}\,\mathrm{d}t\ll\frac{N^{4}}{1+T^{3}}.$
+This is acceptable, since (2.1) gives a weight of size $\Omega(N^{2})$ to the fourth moment of $|\mathcal{D}{\bf 1}_{(N,2N]}(\frac{1}{2}+it,\chi)|$. Therefore, in what follows, we may ignore the contribution of the principal character.
+An argument similar to that in the proof of Lemma 2.2 together with [8, Theorem 3] yields the desired estimate with the term $q^{71/96}T^{2/3}$ replaced by $qT^{2/3}$ whenever $T^{1/2+\varepsilon}\leqslant T^{\prime}\leqslant T^{2/3}$. To obtain the sharper dependence on $q$ and extend the validity range of $T^{\prime}$, we use a more precise fourth-moment bound for Dirichlet $L$-functions in short intervals.
+We first notice that [7, Theorem 4] yields
+$\sum_{\chi\,(\mathrm{mod}\,q)}\int_{T}^{T+T^{\prime}}\Bigl|L\Big(\frac{1}{2}+it,\chi\Big)\Bigr|^{4}\,\mathrm{d}t\ll T^{\varepsilon}(qT^{\prime}+q^{\frac{2(1+\eta)}{3}}T^{2/3}),$
+whenever $T^{\varepsilon}\ll T^{\prime}\ll T^{2/3}$ and $\log q\ll\log T$, where $\eta\geqslant 0$ is an admissible exponent towards the Ramanujan–Petersson conjecture. The Kim–Sarnak bound in [9, Appendix 2] allows one to take $\eta=7/64$, giving $2(1+\eta)/3\leqslant 71/96$. Hence, when $T^{\varepsilon}\ll T^{\prime}\ll T^{2/3}$, the truncated argument in the proof of Lemma 2.2 combined with the fourth moment (cf. [4, Lemma 10.9]) in place of [17, Theorem 10.1], and the above fourth moment bound in place of [23, Lemma 2] then gives the claimed bound.
+Now assume that $T^{2/3}\leqslant T^{\prime}\leqslant T$. Partition $[T,T+T^{\prime}]$ into intervals of length $\Theta(T^{2/3})$. Applying the estimate
+$\sum_{\chi\,(\mathrm{mod}\,q)}\int_{U}^{U+\Theta(T^{2/3})}\Bigl|L\Big(\frac{1}{2}+it,\chi\Big)\Bigr|^{4}\,\mathrm{d}t\ll qT^{2/3+\varepsilon}$
+uniformly over the left endpoints $T\leqslant U\leqslant T+T^{\prime}$ of these intervals, summing over the intervals and combining the resulting estimate with the truncated argument in the proof of Lemma 2.2 yields the desired bound.
+Finally, the case $T^{\prime}\geqslant T$ is handled by the argument used in the proof of Lemma 2.2 but employing instead the fourth-moment estimate for Dirichlet $L$-functions over long intervals (cf. [4, Lemma 10.9]) to bound the analogue of the first integral in (2.4). This completes the proof. ∎    Theorem 2.4 (Large value estimates with characters).
+Let $(a_{n})$ be a sequence of complex numbers with $\lvert a_{n}\rvert\leqslant 1$. Suppose that $W$ is a finite set of pairs $(t,\chi)$, where $t\in[T,T+U]$ and $\chi$ is a character modulo $q$, such that whenever $(t,\chi)\neq(t^{\prime},\chi^{\prime})$ then either $\chi\neq\chi^{\prime}$ or $\lvert t-t^{\prime}\rvert\geqslant 1$. Assume that
+$\Big\lvert\sum_{N<n\leqslant 2N}a_{n}\chi(n)n^{it}\Big\rvert\geqslant V$
+for all $(t,\chi)\in W$. Then,
+(2.5)  $\lvert W\rvert\ll(\log 2qU)^{2}\big(N^{2}V^{-2}+qU\min(NV^{-2},N^{4}V^{-6})\big).$
+Moreover, suppose that $q\leqslant N^{6/5}$. If $(qU)^{2/3}\leqslant N\leqslant(qU)^{5/6}$ one has
+(2.6)  $\lvert W\rvert\ll(\log 2qU)^{2}N^{2}V^{-2}+(qU)^{\varepsilon}qUN^{12/5}V^{-4},$
+and if $N>(qU)^{5/6}$ then
+(2.7)  $\lvert W\rvert\ll(\log 2qU)^{2}N^{2}V^{-2}+(qU)^{\varepsilon}(qU)^{1/2}N^{3}V^{-4}.$      Proof.
+We consider the set
+$W_{U}=\bigl\{(t-T,\chi):\ \ (t,\chi)\in W\bigr\},$
+and define the sequence of complex numbers $b_{n}=a_{n}n^{iT}$. By the above assumptions, $W_{U}$ is a finite set of pairs $(t,\chi)$, where $t\in[0,U]$ and $\chi$ is a character modulo $q$, with the property that whenever $(t,\chi)\neq(t^{\prime},\chi^{\prime})$ then either $\chi\neq\chi^{\prime}$ or $\lvert t-t^{\prime}\rvert\geqslant 1$. Moreover, $\lvert b_{n}\rvert=\lvert a_{n}\rvert\leqslant 1$ and whenever $(t,\chi)\in W_{U}$ then
+$\Big\lvert\sum_{N<n\leqslant 2N}b_{n}\chi(n)n^{it}\Big\rvert=\Big\lvert\sum_{N<n\leqslant 2N}a_{n}\chi(n)n^{i(t+T)}\Big\rvert\geqslant V.$
+The estimate (2.5) now follows from [4, Lemma 10.2].
+In order to obtain (2.6) and (2.7) we observe that a direct consequence of [1, Theorem 1.1] entails whenever $N\geqslant(qU)^{2/3}$ that
+(2.8)  $\lvert W\rvert\ll(qU)^{\varepsilon}(N^{2}V^{-2}+(qU)^{1/2}N^{3}V^{-4}+q^{4/3}UN^{2}V^{-4}+qUN^{12/5}V^{-4}).$
+We first prove a stronger, loss-separated version of this bound, namely
+(2.9)  $\displaystyle|W|\ll(\log 2qU)^{2}N^{2}V^{-2}+(qU)^{\varepsilon}\big((qU)^{1/2}N^{3}V^{-4}+q^{4/3}UN^{2}V^{-4}+qUN^{12/5}V^{-4}\big).$
+We split the analysis into two cases according to whether $N^{2}V^{-2}\leqslant(qU)^{1/2}N^{3}V^{-4}$ or not. If the latter holds, the second term dominates the first one in (2.8). Therefore, one has
+$\lvert W\rvert\ll(qU)^{\varepsilon}((qU)^{1/2}N^{3}V^{-4}+q^{4/3}UN^{2}V^{-4}+qUN^{12/5}V^{-4}).$
+This gives the desired bound (2.9). If instead $N^{2}V^{-2}>(qU)^{1/2}N^{3}V^{-4}$, we have from (2.5) that
+$\lvert W\rvert\ll(\log 2qU)^{2}(N^{2}V^{-2}+qUN^{4}V^{-6}).$
+We then note that under the assumption $N^{2}V^{-2}>(qU)^{1/2}N^{3}V^{-4}$ it transpires that
+$qUN^{4}V^{-6}=\frac{\big((qU)^{1/2}N^{3}V^{-4}\big)^{2}}{N^{2}V^{-2}}\leqslant(qU)^{1/2}N^{3}V^{-4}.$
+It then follows that
+$\lvert W\rvert\ll(\log 2qU)^{2}(N^{2}V^{-2}+(qU)^{1/2}N^{3}V^{-4})\ll(\log 2qU)^{2}N^{2}V^{-2}+(qU)^{\varepsilon}(qU)^{1/2}N^{3}V^{-4}.$
+This also yields the estimate (2.9).
+We now return to the proof of (2.6) and (2.7). If $q\leqslant N^{6/5}$ it is apparent that the third term in (2.9) is always smaller than the fourth one, namely
+$q^{4/3}UN^{2}V^{-4}\leqslant qUN^{12/5}V^{-4},$
+and therefore
+$|W|\ll(\log 2qU)^{2}N^{2}V^{-2}+(qU)^{\varepsilon}\big((qU)^{1/2}N^{3}V^{-4}+qUN^{12/5}V^{-4}\big).$
+Assume first that $N\leqslant(qU)^{5/6}$. Then one further has
+$(qU)^{1/2}N^{3}V^{-4}\leqslant qUN^{12/5}V^{-4}.$
+Combining the above two estimates thereby delivers the conclusion (2.6). If instead $q\leqslant N^{6/5}$ but $N>(qU)^{5/6}$ then
+$q^{4/3}UN^{2}V^{-4}\leqslant qUN^{12/5}V^{-4}\leqslant(qU)^{1/2}N^{3}V^{-4},$
+whence (2.7) holds as well. ∎
+2.2. Single Dirichlet polynomial
+We take for convenience the parameters
+(2.10)  $P=\exp((\log x)^{2/3+\varepsilon_{0}/2}),\ \ \ \widetilde{P}=x^{1/(\log\log x)^{2}},$
+where $\varepsilon_{0}>0$ is sufficiently small. For any $P\leqslant P_{1}\leqslant\widetilde{P}$ and a Dirichlet character $\chi\,(\mathrm{mod}\,q)$, we introduce the Dirichlet polynomial
+$P(s,\chi)=\sum_{P_{1}<p\leqslant\min\{2P_{1},\widetilde{P}\}}\chi(p)p^{-s}.$     Lemma 2.5.
+Let $t\in\mathbb{R}$ and $|t|\leqslant x$. Let $\chi$ be a Dirichlet character with conductor $q\leqslant(\log x)^{A}$. Then, there exists some constant $c>0$ such that
+$\Big|P(1+it,\chi)\Big|\ll\frac{\log x}{1+|t|}+\exp\big(-c(\log x)^{\varepsilon_{0}/3}\big).$      Proof.
+See [19, Lemma 3.1]. ∎    Lemma 2.6.
+Fix $\gamma\in(0,1]$. Then, for any $A>0$, any $1\leqslant r\leqslant x$ and any character $\chi$ of modulus $q\leqslant(\log x)^{A}$, one has
+$\sup_{\lvert t\rvert\leqslant x}\sup_{I\subset[x^{\gamma},2x^{\gamma}]}\Big\lvert\sum_{l\in I}\frac{\mu(rl)\chi(l)}{l^{1/2+it}}\Big\rvert\ll\frac{x^{\gamma/2}}{(\log x)^{A}}.$
+Likewise, for every $0\leqslant T_{0}\leqslant x$, there exists some $\delta=\delta(\gamma)>0$ such that
+$\sup_{T_{0}\leqslant\lvert t\rvert\leqslant x}\sup_{I\subset[x^{\gamma},2x^{\gamma}]}\Big\lvert\sum_{l\in I}\frac{\chi(l)}{l^{1/2+it}}\Big\rvert\ll x^{\gamma/2-\delta}+\frac{x^{\gamma/2}\log x}{(1+T_{0})^{1/2}}.$      Proof.
+See [12, Lemma 3.9]. ∎
+3. Major-arc analysis
+We shall start our discussion by making a routinary major and minor arc dissection. To such an end, we define the set of major arcs $\mathfrak{M}$ to be the union of the intervals
+$\mathfrak{M}(q,a)=\Big\{\alpha\in[0,1):\ \lvert\alpha-a/q\rvert\leqslant\frac{(\log x)^{5A}}{H}\Big\},$
+where $q\in\mathbb{N}$ and $a\in\mathbb{Z}$ with $(a,q)=1$ and such that $1\leqslant q\leqslant(\log x)^{3A}$ and $0\leqslant a\leqslant q$. We also introduce the minor arcs $\mathfrak{m}=[0,1)\setminus\mathfrak{M}$.   Proposition 3.1 (Major-arc analysis).
+Suppose that $H\geqslant x^{17/30+\varepsilon}$. Then one has
+$\sup_{\alpha\in\mathfrak{M}}\Bigl|\sum_{x\leqslant n\leqslant x+H}\mu(n)e(\alpha n)\Bigr|\ll He^{-(\log x)^{1/8}}.$      Proof.
+Write $\alpha=\frac{a}{q}+\beta$, where $a\in\mathbb{Z}$ and $q\in\mathbb{N}$ with $(a,q)=1$ such that $0\leqslant a\leqslant q\leqslant(\log x)^{3A}$ and $\lvert\beta\rvert\leqslant\frac{(\log x)^{5A}}{H}$. Splitting the sums according to $q_{0}=\gcd(q,n)$, and employing orthogonality of characters it follows that
+$\displaystyle\sum_{x<n\leqslant x+H}$ $\displaystyle\mu(n)e(\alpha n)=\sum_{x<n\leqslant x+H}\mu(n)e(\beta n)e(an/q)$
+$\displaystyle=\sum_{q_{0}q_{1}=q}\sum_{\begin{subarray}{c}r\,(\mathrm{mod}\,q_{1})\\
+(r,q_{1})=1\end{subarray}}\sum_{\begin{subarray}{c}\frac{x}{q_{0}}<n\leqslant\frac{x}{q_{0}}+\frac{H}{q_{0}}\\
+n\equiv r\,(\mathrm{mod}\,q_{1})\end{subarray}}\mu(q_{0}n)e(\beta q_{0}n)e(an/q_{1})$
+$\displaystyle=\sum_{q_{0}q_{1}=q}\sum_{\begin{subarray}{c}r\,(\mathrm{mod}\,q_{1})\\
+(r,q_{1})=1\end{subarray}}e\Big(\frac{ar}{q_{1}}\Big)\phi(q_{1})^{-1}\sum_{\chi\,(\mathrm{mod}\,q_{1})}\overline{\chi(r)}\sum_{\frac{x}{q_{0}}<n\leqslant\frac{x}{q_{0}}+\frac{H}{q_{0}}}\mu(q_{0}n)e(\beta q_{0}n)\chi(n).$
+Therefore, writing
+(3.1)  $C(a,\chi)=\sum_{\begin{subarray}{c}r\,(\mathrm{mod}\,q_{1})\\
+(r,q_{1})=1\end{subarray}}e\Big(\frac{ar}{q_{1}}\Big)\overline{\chi(r)},$
+it follows that
+$\sum_{x<n\leqslant x+H}\mu(n)e(\alpha n)=\sum_{q_{0}q_{1}=q}\phi(q_{1})^{-1}\sum_{\chi\,(\mathrm{mod}\,q_{1})}C(a,\chi)\sum_{\begin{subarray}{c}\frac{x}{q_{0}}<n\leqslant\frac{x}{q_{0}}+\frac{H}{q_{0}}\end{subarray}}\mu(q_{0}n)e(\beta q_{0}n)\chi(n).$
+We shall next focus on the inner sum. To such an end it is worth considering the $L$-function
+$L_{q_{0}}(s,\chi)=\sum_{n=1}^{\infty}\frac{\mu(q_{0}n)\chi(n)}{n^{s}}.$
+By employing multiplicativity and the fact that any $n\in\mathbb{N}$ with $(n,q_{0})>1$ satisfies $\mu(q_{0}n)=0$ it transpires that
+$\displaystyle L_{q_{0}}(s,\chi)=\mu(q_{0})\sum_{\begin{subarray}{c}n=1\\
+(n,q_{0})=1\end{subarray}}^{\infty}\frac{\mu(n)\chi(n)}{n^{s}}$ $\displaystyle=\mu(q_{0})\prod_{p}\Big(1-\frac{\chi(p)}{p^{s}}\Big).\prod_{p|q_{0}}\Big(1-\frac{\chi(p)}{p^{s}}\Big)^{-1}$
+$\displaystyle=\frac{\mu(q_{0})}{L(s,\chi)}\prod_{p|q_{0}}\Big(1-\frac{\chi(p)}{p^{s}}\Big)^{-1}.$
+Consequently, an application of the Main Theorem in [21] with $F(s)=L_{q_{0}}(s,\chi)$ and $B=\frac{30}{13}$ in view of [3, Theorem 1.2] permits one to deduce that whenever $u\gg x^{17/30+\varepsilon/3}$ then
+(3.2)  $\sum_{\begin{subarray}{c}\frac{x}{q_{0}}<n\leqslant\frac{x}{q_{0}}+u\end{subarray}}\mu(q_{0}n)\chi(n)=\mu(q_{0})\sum_{\begin{subarray}{c}\frac{x}{q_{0}}<n\leqslant\frac{x}{q_{0}}+u\\
+(n,q_{0})=1\end{subarray}}\mu(n)\chi(n)\ll ue^{-(\log x)^{1/6}}.$
+Consequently, summation by parts in conjunction with the above estimate and the bound $\lvert\beta\rvert H\leqslant(\log x)^{5A}$ yields
+$\displaystyle\sum_{\begin{subarray}{c}\frac{x}{q_{0}}<n\leqslant\frac{x}{q_{0}}+\frac{H}{q_{0}}\end{subarray}}\mu(q_{0}n)e(\beta q_{0}n)\chi(n)$
+$\displaystyle\ll\Big\lvert\sum_{\begin{subarray}{c}\frac{x}{q_{0}}<n\leqslant\frac{x}{q_{0}}+\frac{H}{q_{0}}\\
+(n,q_{0})=1\end{subarray}}\mu(q_{0}n)\chi(n)\Big\rvert+q_{0}\lvert\beta\rvert\int_{0}^{\frac{H}{q_{0}}}\Big\lvert\sum_{\begin{subarray}{c}\frac{x}{q_{0}}<n\leqslant\frac{x}{q_{0}}+u\\
+(n,q_{0})=1\end{subarray}}\mu(q_{0}n)\chi(n)\Big\rvert\,\mathrm{d}u$
+$\displaystyle\ll He^{-(\log x)^{1/6}}+x^{17/30+\varepsilon/3}\lvert\beta\rvert H+q_{0}\lvert\beta\rvert\int_{x^{17/30+\varepsilon/3}}^{\frac{H}{q_{0}}}\Big\lvert\sum_{\begin{subarray}{c}\frac{x}{q_{0}}<n\leqslant\frac{x}{q_{0}}+u\\
+(n,q_{0})=1\end{subarray}}\mu(q_{0}n)\chi(n)\Big\rvert\,\mathrm{d}u.$
+Therefore, inserting (3.2) and the bound $\lvert\beta\rvert H\leqslant(\log x)^{5A}$ in the above lines delivers
+$\displaystyle\sum_{\begin{subarray}{c}\frac{x}{q_{0}}<n\leqslant\frac{x}{q_{0}}+\frac{H}{q_{0}}\end{subarray}}\mu(q_{0}n)e(\beta q_{0}n)\chi(n)\ll He^{-(\log x)^{1/7}}.$
+Combining the preceding equations thereby gives
+$\displaystyle\sum_{x<n\leqslant x+H}\mu(n)e(\alpha n)$ $\displaystyle\ll He^{-(\log x)^{1/7}}\sum_{q_{0}q_{1}=q}\phi(q_{1})^{-1}\sum_{\chi\,(\mathrm{mod}\,q_{1})}\lvert C(a,\chi)\rvert$
+$\displaystyle\ll He^{-(\log x)^{1/7}}q^{1/2+\varepsilon}\ll He^{-(\log x)^{1/8}},$
+as desired.
+∎
+4. Extracting a small prime factor and reduction
+Due to the multiplicative property of the Möbius function, we may apply Ramaré’s identity to extract a small prime factor from the Möbius function. To such an end we recall the parameters $P$ and $\tilde{P}$ in (2.10) and employ [13, Lemma 3.1] to deduce that
+$\sum_{x<n\leqslant x+H}\mu(n)e(\alpha n)=-\sum_{\begin{subarray}{c}x<prn\leqslant x+H\\
+P<p\leqslant\tilde{P}\\
+r\leqslant x^{\varepsilon/2}\end{subarray}}a_{r}\mu(n)e(\alpha prn)+O\big(H(\log x)^{-\frac{1}{3}+\varepsilon}\big),$
+where $a_{r}$ is an explicit sequence satisfying $\lvert a_{r}\rvert\leqslant d(r)$.
+The application of Heath-Brown’s identity to $\mu$ with $k=20$ as in [13] and a dyadic dissection of the corresponding intervals permits one to express the above sum as a linear combination of $O((\log x)^{2k+1})$ sums of the form
+$\sum_{\begin{subarray}{c}x<prn_{1}\cdots n_{2k-1}\leqslant x+H\\
+p\in(P_{1},2P_{1}]\ r\in(R,2R],n_{i}\in(N_{i},2N_{i}]\end{subarray}}a_{r}a_{1}(n_{1})\cdots a_{2k-1}(n_{2k-1})e(\alpha prn_{1}\cdots n_{2k-1}),$
+where
+$P_{1}\in[P,\widetilde{P}],\ \ \ R\in[1/2,x^{\varepsilon/2}],\ \ \ N_{1},\ldots,N_{k-1}\in[1/2,x],$
+(4.1)  $N_{k},\ldots,N_{2k-1}\in[1/2,(2x)^{1/k}],\ \ \ P_{1}RN_{1}\ldots N_{2k-1}\asymp x,$
+and for each $i$ one has $a_{i}(n)=1$ if $1\leqslant i\leqslant k-1$ and $a_{i}(n)=\mu(n)1_{(N_{i},2N_{i}]}(n)$ if $k\leqslant i\leqslant 2k-1$. We also present for further use the function
+$\mu_{\bm{N}}(n)=\sum_{\begin{subarray}{c}n=prn_{1}\cdots n_{2k-1}\\
+p\in(P_{1},2P_{1}]\ r\in(R,2R],n_{i}\in(N_{i},2N_{i}]\end{subarray}}a_{r}a_{1}(n_{1})\cdots a_{2k-1}(n_{2k-1}),$
+where $\bm{N}=(P_{1},R,N_{1},\ldots,N_{2k-1})$, and observe that with this notation
+(4.2)  $\sum_{\begin{subarray}{c}x<prn_{1}\cdots n_{2k-1}\leqslant x+H\\
+p\in(P_{1},2P_{1}]\ r\in(R,2R]\\
+n_{i}\in(N_{i},2N_{i}]\end{subarray}}a_{r}a_{1}(n_{1})\cdots a_{2k-1}(n_{2k-1})e(\alpha prn_{1}\cdots n_{2k-1})=\sum_{x<n\leqslant x+H}\mu_{\bm{N}}(n)e(\alpha n).$
+We summarise the above argument in the statement below.   Lemma 4.1.
+Let $\alpha\in\mathbb{T}$ and $k=20$. Then, one has
+$\Big|\sum_{x<n\leqslant x+H}\mu(n)e(\alpha n)\Big|\ll(\log x)^{2k+1}\sup_{\bm{N}}\Big|\sum_{x<n\leqslant x+H}\mu_{\bm{N}}(n)e(n\alpha)\Big|+H(\log x)^{-1/3+\varepsilon},$
+where $\mu_{\bm{N}}$ is defined in (4.2) and $\bm{N}$ runs over the tuples satisfying (4.1).
+As was anticipated in Section 1, we shall use different Dirichlet approximations to $\alpha$ for different choices of $N_{1},\dots,N_{2k-1}$. To this end, let $Q$ be a parameter satisfying $(\log x)^{A}\leqslant Q\leqslant x$ which will depend on $N_{1},\dots,N_{2k-1}$. The Dirichlet’s approximation theorem implies that for any $\alpha\in\mathbb{T}$ there exist integers $0\leqslant a\leqslant q\leqslant Q$ with $(a,q)=1$ such that
+(4.3)  $\displaystyle\bigl|\alpha-a/q\bigr|\leqslant\frac{1}{qQ}.$
+Setting $\beta=\alpha-a/q$, the procedure in the proof of Proposition 3.1 enables one to derive
+(4.4)  $\displaystyle\sum_{x<n\leqslant x+H}\mu_{\bm{N}}(n)e(n\alpha)=\sum_{q_{0}q_{1}=q}\sum_{\chi\,(\mathrm{mod}\,q_{1})}\frac{C(a,\chi)}{\phi(q_{1})}\sum_{\frac{x}{q_{0}}<n\leqslant\frac{x+H}{q_{0}}}\chi(n)\mu_{\bm{N}}(q_{0}n)e(\beta q_{0}n).$
+We next restrict the summation over $q_{0}$ to $q_{0}\leqslant\exp((\log x)^{1/2})$, the threshold being smaller than the parameter $P$ in (2.10). This will allow us to discard the possibility that primes $p$ appearing in the expression for $\mu_{\bm{N}}$ divide $q_{0}$ (see Lemma 5.5). For a broader applicability, we establish this property for general divisor-bounded functions.   Lemma 4.2.
+Let $f:\mathbb{Z}\to\mathbb{R}$ be a divisor-bounded function. Suppose that $\alpha=a/q+\beta$ and $q\leqslant H^{1-\varepsilon}$. Then one has
+$\sum_{x<n\leqslant x+H}f(n)e(n\alpha)=O\bigl(H\exp(-(\log x)^{1/3})\bigr)\\
++\sum_{q_{0}q_{1}=q\atop q_{0}\leqslant\exp((\log x)^{1/2})}\frac{1}{\phi(q_{1})}\sum_{\chi\,(\mathrm{mod}\,q_{1})}C(a,\chi)\sum_{\frac{x}{q_{0}}<n\leqslant\frac{x+H}{q_{0}}}\chi(n)f(q_{0}n)e(\beta q_{0}n).$      Proof.
+Observing that the formula (4.4) also holds for $f$, we shall therefore focus on proving the equation by showing that the contribution from $q_{0}>\exp((\log x)^{1/2})$ is negligible. To such an end we shall use orthogonality of Dirichlet characters. Recalling that the function $f$ is divisor-bounded, we can estimate the contribution from $q_{0}>\exp((\log x)^{1/2})$ as follows:
+$\displaystyle\sum_{\begin{subarray}{c}q=q_{0}q_{1}\\
+q_{0}>\exp((\log x)^{1/2})\end{subarray}}\phi(q_{1})^{-1}\sum_{\chi\,(\mathrm{mod}\,q_{1})}C(a,\chi)\sum_{\begin{subarray}{c}\frac{x}{q_{0}}<n\leqslant\frac{x}{q_{0}}+\frac{H}{q_{0}}\end{subarray}}f(q_{0}n)e(\beta q_{0}n)\chi(n)$
+$\displaystyle=$ $\displaystyle\sum_{\begin{subarray}{c}q=q_{0}q_{1}\\
+q_{0}>\exp((\log x)^{1/2})\end{subarray}}\sum_{\begin{subarray}{c}r\,(\mathrm{mod}\,q_{1})\\
+(r,q_{1})=1\end{subarray}}e\Big(\frac{ar}{q_{1}}\Big)\sum_{\begin{subarray}{c}\frac{x}{q_{0}}<n\leqslant\frac{x}{q_{0}}+\frac{H}{q_{0}}\\
+n\equiv r\,(\mathrm{mod}\,q_{1})\end{subarray}}f(q_{0}n)e(\beta q_{0}n)$
+$\displaystyle\ll$ $\displaystyle H(\log x)^{O(1)}\sum_{\begin{subarray}{c}q=q_{0}q_{1}\\
+q_{0}>\exp((\log x)^{1/2})\end{subarray}}q_{0}^{-1+\varepsilon},$
+where in the last step we applied Shiu’s bound [22] to the inner sum. We now employ Rankin’s trick, namely, ${\bf 1}_{q_{0}>\exp((\log x)^{1/2})}\leqslant\bigl(\frac{q_{0}}{\exp((\log x)^{1/2})}\bigr)^{1/3}$, to see that
+$\sum_{\begin{subarray}{c}q=q_{0}q_{1}\\
+q_{0}>\exp((\log x)^{1/2})\end{subarray}}q_{0}^{-1+\varepsilon}\ll\exp(-(\log x)^{1/2}/3)\sum_{d\mid q}d^{-1/2}\ll\exp(-(\log x)^{1/3}),$
+where we have used Euler products to get the estimate
+$\sum_{d\mid q}d^{-1/2}\leqslant\prod_{p\mid q}(1-p^{-1/2})^{-1}\ll\exp\Bigl(\frac{c(\log q)^{1/2}}{\log\log q}\Bigr)$
+for some constant $c>0$. Thus the lemma follows. ∎
+5. van der Corput integral estimate
+In this section, we shall reduce the estimation of exponential sums to mean value estimates for Dirichlet polynomials. This forms the foundation of our minor-arc analysis. To such an end, for an arithmetic function $f:\mathbb{Z}\to\mathbb{R}$ we introduce the corresponding Dirichlet polynomial and exponential sum
+(5.1)  $\displaystyle D_{f}(s,\chi)=\sum_{n\sim x/{q_{0}}}\frac{f(q_{0}n)\chi(n)}{n^{s}}\qquad\text{and}\qquad M_{f}(\alpha)=\sum_{x<n\leqslant x+H}f(n)e(n\alpha),$
+where $n\sim x/{q_{0}}$ denotes the condition $P_{1}RN_{1}\ldots N_{2k-1}/q_{0}\leqslant n\leqslant 2^{2k+1}P_{1}RN_{1}\ldots N_{2k-1}/q_{0}$.
+5.1. When $|\beta|$ is small  Proposition 5.1.
+Let $f:\mathbb{Z}\to\mathbb{R}$ such that $|f|\leqslant d_{l}$ for some constant $l\in\mathbb{Z}$ and $x^{\varepsilon}\leqslant H\leqslant x^{1-2\varepsilon}$. Let $\alpha=\frac{a}{q}+\beta\in\mathfrak{m}$ with $|\beta|\leqslant\frac{x(\log x)^{A/3}}{H^{2}}$. Then the following bounds hold:
+(1)
+If $q\leqslant(\log x)^{A}$ or $\lvert\beta\rvert>x/H^{2}$, one has
+$\displaystyle M_{f}(\alpha)\ll$ $\displaystyle\frac{H(\log x)^{A/2}}{\sqrt{qx}}\sum_{\begin{subarray}{c}q=q_{0}q_{1}\\
+q_{0}\leqslant\exp((\log x)^{\frac{1}{2}})\end{subarray}}\sum_{\chi\,(\mathrm{mod}\,q_{1})}\int_{2\pi\beta x-\frac{x(\log x)^{A}}{H}}^{2\pi\beta x+\frac{x(\log x)^{A}}{H}}\Big\lvert D_{f}\Big(\frac{1}{2}+it,\chi\Big)\Big\rvert dt+H(\log x)^{-A/2}.$
+(2)
+If instead $q>(\log x)^{A}$ and $\lvert\beta\rvert\leqslant x/H^{2}$, then one has
+(5.2)  $\displaystyle M_{f}(\alpha)\ll$ $\displaystyle\frac{H(\log x)}{\sqrt{qx}}\sum_{\begin{subarray}{c}q=q_{0}q_{1}\\
+q_{0}\leqslant\exp((\log x)^{\frac{1}{2}})\end{subarray}}\sum_{\chi\,(\mathrm{mod}\,q_{1})}\int_{2\pi\beta x-\frac{x(\log x)^{A/50}}{H}}^{2\pi\beta x+\frac{x(\log x)^{A/50}}{H}}\Big\lvert D_{f}\Big(\frac{1}{2}+it,\chi\Big)\Big\rvert dt+H(\log x)^{-A/52}.$        Proof.
+In light of Lemma 4.2, it suffices to bound the sum
+$\sum_{q_{0}q_{1}=q\atop q_{0}\leqslant\exp((\log x)^{1/2})}\frac{1}{\phi(q_{1})}\sum_{\chi\,(\mathrm{mod}\,q_{1})}C(a,\chi)\sum_{\frac{x}{q_{0}}<n\leqslant\frac{x+H}{q_{0}}}f(q_{0}n)\chi(n)e(\beta q_{0}n).$
+For each fixed factorisation $q=q_{0}q_{1}$, we set
+(5.3)  $\displaystyle F_{q_{1}}(n)=f(q_{0}n)\frac{1}{\phi(q_{1})}\sum_{\chi\,(\mathrm{mod}\,q_{1})}C(a,\chi)\chi(n).$
+To obtain the bounds required above, it therefore suffices to estimate
+$\sum_{x/q_{0}<n\leqslant(x+H)/q_{0}}F_{q_{1}}(n)e(q_{0}\beta n)$
+for each factorisation $q=q_{0}q_{1}$.
+We first rewrite the phase function in the above sum as
+$e(q_{0}\beta n)=e(\beta x)\Bigl(\frac{q_{0}n}{x}\Bigr)^{2\pi i\beta x}W(q_{0}n),$
+where $W(y)=e(\beta(y-x-x\log(y/x)))$, the above manoeuvre being motivated by the Taylor expansion. Therefore, the employment of summation by parts gives
+$\displaystyle\Bigl|\sum_{x/q_{0}<n\leqslant(x+H)/q_{0}}F_{q_{1}}(n)e(q_{0}\beta n)\Bigr|$
+$\displaystyle\leqslant$ $\displaystyle\Bigl|\sum_{x/q_{0}<n\leqslant(x+H)/q_{0}}F_{q_{1}}(n)n^{2\pi i\beta x}\Bigr|+\biggl|\int_{\frac{x}{q_{0}}}^{\frac{x+H}{q_{0}}}q_{0}W^{\prime}(q_{0}u)\sum_{\frac{x}{q_{0}}<n\leqslant u}F_{q_{1}}(n)n^{2\pi i\beta x}\biggr|\,\mathrm{d}u$
+$\displaystyle\ll$ $\displaystyle\Bigl(1+\frac{|\beta|H^{2}}{x}\Bigr)\sup_{0<u\leqslant H/q_{0}}\Bigl|\sum_{\frac{x}{q_{0}}<n\leqslant\frac{x}{q_{0}}+u}F_{q_{1}}(n)n^{2\pi i\beta x}\Bigr|,$
+where in the last line we have used the bound
+$W^{\prime}(q_{0}u)\leqslant 2\pi|\beta|\Bigl|1-\frac{x}{q_{0}u}\Bigr|\ll|\beta|H/x$
+uniformly for all $x/q_{0}\leqslant u\leqslant(x+H)/q_{0}$.
+We now claim that the following estimate holds uniformly for $u\leqslant H/q_{0}$, namely,
+$\displaystyle\Big\lvert\sum_{\frac{x}{q_{0}}<n\leqslant\frac{x}{q_{0}}+u}F_{q_{1}}(n)n^{2\pi i\beta x}\Big\rvert$
+(5.4)  $\displaystyle\ll$ $\displaystyle\frac{q_{0}^{1/2}u(\log x)}{(q_{1}x)^{1/2}}\sum_{\chi\,(\mathrm{mod}\,q_{1})}\int_{2\pi\beta x-T_{q}(\beta)}^{2\pi\beta x+T_{q}(\beta)}\Bigl|D_{f}\Big(\frac{1}{2}+it,\chi\Big)\Bigr|\,\mathrm{d}t+Hd_{l}(q_{0})q_{0}^{-1}(\log x)^{-B_{q}},$
+where $T_{q}(\beta)=\frac{x(\log x)^{A}}{H}$ and $B_{q}=11A/12$ if we are in case (1), while $T_{q}(\beta)=\frac{x(\log x)^{A/50}}{H}$ and $B_{q}=A/51$ when we are in case (2).
+It is therefore easy to deduce the proposition from the claim (5.4). Indeed, when $x/H^{2}\leqslant|\beta|\leqslant x(\log x)^{A/3}/H^{2}$, summing over the factorisations $q_{0}q_{1}=q$ and applying this claim gives
+$\displaystyle\sum_{q_{0}q_{1}=q\atop q_{0}\leqslant\exp((\log x)^{1/2})}$ $\displaystyle\Bigl|\sum_{x/q_{0}<n\leqslant(x+H)/q_{0}}F_{q_{1}}(n)e(q_{0}\beta n)\Bigr|\ll\frac{H}{(\log x)^{B_{q}-\frac{A}{3}}}\sum_{q_{0}\mid q}\frac{d_{l}(q_{0})}{q_{0}}$
+$\displaystyle+\sum_{q_{0}q_{1}=q\atop q_{0}\leqslant\exp((\log x)^{1/2})}\frac{H(\log x)^{1+\frac{A}{3}}}{(q_{0}q_{1}x)^{1/2}}\sum_{\chi\,(\mathrm{mod}\,q_{1})}\int_{2\pi\beta x-T_{q}(\beta)}^{2\pi\beta x+T_{q}(\beta)}\Bigl|D_{f}\Big(\frac{1}{2}+it,\chi\Big)\Bigr|\,\mathrm{d}t,$
+which is acceptable since $B_{q}-A/3+O(1)\geqslant A/2$; while when $|\beta|\leqslant x/H^{2}$ we have $1+|\beta|H^{2}/x\ll 1$, and a similar argument also delivers the estimate (5.2).
+It remains to prove (5.4). We now apply Perron’s formula to the above sum (cf. [16, Theorem 5.2 and Corollary 5.3]) with truncation height $T_{q}(\beta)$. This entails, for any $0<u\leqslant\frac{H}{q_{0}}$, that
+$\displaystyle\sum_{\frac{x}{q_{0}}<n\leqslant\frac{x}{q_{0}}+u}F_{q_{1}}(n)n^{2\pi i\beta x}=\frac{1}{2\pi i}\int_{1/2-iT_{q}(\beta)}^{1/2+iT_{q}(\beta)}\Bigl(\sum_{n\sim\frac{x}{q_{0}}}\frac{F_{q_{1}}(n)n^{2\pi ix\beta}}{n^{s}}\Bigr)\frac{(\frac{x}{q_{0}}+u)^{s}-\big(\frac{x}{q_{0}}\big)^{s}}{s}\,\mathrm{d}s$
+$\displaystyle+O\Bigl(\sum_{\begin{subarray}{c}n\sim\frac{x}{q_{0}}\\
+\end{subarray}}|F_{q_{1}}(n)|\Bigl(\min\left\{1,\frac{x}{q_{0}T_{q}(\beta)|\frac{x}{q_{0}}-n|}\right\}+\min\left\{1,\frac{x}{q_{0}T_{q}(\beta)|n-(\frac{x}{q_{0}}+u)|}\right\}\Bigr)\Bigr).$
+By the assumption $|f|\leqslant d_{l}$ for some constant $l\in\mathbb{Z}$ and the orthogonality of characters, we observe that
+$\bigl|F_{q_{1}}(n)\bigr|\leqslant|f(q_{0}n)|\cdot\Bigl|\sum_{r\,(\mathrm{mod}\,q_{1})\atop(r,q_{1})=1}e\bigl(\frac{ar}{q_{1}}\bigr){\bf 1}_{n\equiv r\,(\mathrm{mod}\,q_{1})}\Bigr|\ll d_{l}(q_{0}n).$
+Splitting the range $[\frac{x}{2q_{0}},\frac{2x}{q_{0}}]$ into two parts, namely $0<|n-(x/q_{0})|\leqslant x/(q_{0}T_{q}(\beta))$ and $|n-(x/q_{0})|>x/(q_{0}T_{q}(\beta))$, one may deduce from the above estimate and Shiu’s bound that the error term is $O(x(\log x)^{O(1)}d_{l}(q_{0})/(q_{0}T_{q}(\beta)))$. Consequently,
+$\displaystyle\sum_{\frac{x}{q_{0}}<n\leqslant\frac{x}{q_{0}}+u}F_{q_{1}}(n)n^{2\pi i\beta x}=$ $\displaystyle\frac{1}{2\pi}\int_{-T_{q}(\beta)}^{T_{q}(\beta)}\Bigl(\sum_{n\sim\frac{x}{q_{0}}}\frac{F_{q_{1}}(n)n^{2\pi ix\beta}}{n^{1/2+it}}\Bigr)\frac{(\frac{x}{q_{0}}+u)^{1/2+it}-\big(\frac{x}{q_{0}}\big)^{1/2+it}}{1/2+it}\,\mathrm{d}t$
+$\displaystyle+O(Hd_{l}(q_{0})q_{0}^{-1}(\log x)^{-B_{q}}).$
+Recalling (5.1) and (5.3), the main term in the above equation equals
+$\displaystyle\frac{1}{\phi(q_{1})}\sum_{\chi\,(\mathrm{mod}\,q_{1})}C(a,\chi)\frac{1}{2\pi}\int_{-T_{q}(\beta)}^{T_{q}(\beta)}D_{f}\Big(\frac{1}{2}+i(t-2\pi\beta x),\chi\Big)\frac{(\frac{x}{q_{0}}+u)^{1/2+it}-\big(\frac{x}{q_{0}}\big)^{1/2+it}}{1/2+it}\,\mathrm{d}t.$
+We next observe that whenever $\text{Re}(s)=1/2$ then
+$\displaystyle\Bigl|\frac{(\frac{x}{q_{0}}+u)^{s}-\big(\frac{x}{q_{0}}\big)^{s}}{s}\Bigr|\ll\frac{q_{0}^{1/2}u}{x^{1/2}}.$
+Therefore, making the change of variables $\Im s-2\pi x\beta\to\Im s$, and combining the bound $|C(a,\chi)|\leqslant q_{1}^{1/2}$ with the previous estimate yields
+$\displaystyle\biggl|\sum_{\frac{x}{q_{0}}<n\leqslant\frac{x}{q_{0}}+u}F_{q_{1}}(n)n^{2\pi i\beta x}\biggr|\ll$ $\displaystyle\frac{q_{0}^{1/2}u(\log x)}{(q_{1}x)^{1/2}}\sum_{\chi\,(\mathrm{mod}\,q_{1})}\frac{1}{2\pi i}\int_{2\pi x\beta-T_{q}(\beta)}^{2\pi x\beta+T_{q}(\beta)}\Bigl|D_{f}\Big(\frac{1}{2}+it,\chi\Big)\Bigr|\,\mathrm{d}t$
+$\displaystyle+Hd_{l}(q_{0})q_{0}^{-1}(\log x)^{-B_{q}}.$
+This completes the proof of the proposition. ∎
+5.2. When $|\beta|$ is large
+In order to proceed with the proof for large $\beta$, we first present a lemma concerning the application of the stationary phase method.   Lemma 5.2 (van der Corput).
+Let $g\in\mathcal{C}^{4}[a,b]$ be a real-valued function. Suppose that there exists a number $x_{0}\in[a,b]$ such that $g^{\prime}(x_{0})=0$. Assume that there exist positive quantities $\lambda_{2},\lambda_{3},\lambda_{4}>0$ such that
+$g^{\prime\prime}(x)\leqslant-\lambda_{2}\qquad|g^{(3)}(x)|\leqslant\lambda_{3}\qquad|g^{(4)}(x)|\leqslant\lambda_{4}$
+hold uniformly for all $x\in[a,b]$. Then
+$\int_{a}^{b}e(g(x))dx=\frac{e(-\frac{1}{8}+g(x_{0}))}{|g^{\prime\prime}(x_{0})|^{1/2}}+O(R_{1}+R_{2}),$
+where
+$R_{1}=\min\Big\{\frac{1}{\lambda_{2}(x_{0}-a)},\lambda_{2}^{-1/2}\Big\}+\min\Big\{\frac{1}{\lambda_{2}(b-x_{0})},\lambda_{2}^{-1/2}\Big\}$
+and
+$R_{2}=\frac{(b-a)\lambda_{4}}{\lambda_{2}^{2}}+\frac{(b-a)\lambda_{3}^{2}}{\lambda_{2}^{3}}.$      Proof.
+See [2, Lemma 3.4]. ∎
+We shall employ the above lemma to approximate generic exponential sums by oscillatory integrals.   Lemma 5.3.
+Let $1\leqslant H\leqslant x$ and $x/H^{2}\leqslant\beta\leqslant x^{\varepsilon}$. Suppose that $f:\mathbb{Z}\to\mathbb{R}$ is a function such that $|f(n)|\leqslant d_{l}(q)d_{l}(n)$ for some bounded $l\in\mathbb{Z}$ and $q\leqslant H$. Then one has
+$\displaystyle\sum_{x<n\leqslant x+H}f(n)e(n\beta)=$ $\displaystyle\frac{e^{i\pi/4}}{2\pi\sqrt{\beta x}}\int_{2\pi\beta x}^{2\pi\beta(x+H)}\Bigl(\sum_{x<n\leqslant x+H}f(n)n^{it}\Bigr)e^{it-it\log\frac{t}{2\pi\beta}}\,\mathrm{d}t$
+$\displaystyle+O\Bigl((\log x)^{O_{l}(1)}d_{l}(q)\Bigl(\sqrt{x/\beta}+H^{2}/x\Bigr)\Bigr).$      Proof.
+Taking $2\pi g(t)=t-t\log(t/2\pi\beta n)$, it is apparent that
+$2\pi g^{\prime}(t)=-\log(t/2\pi\beta n),\quad g^{\prime\prime}(t)=-\frac{1}{2\pi t},\quad g^{(3)}(t)=\frac{1}{2\pi t^{2}},\quad g^{(4)}(t)=-\frac{1}{\pi t^{3}}.$
+Clearly, the stationary point is $2\pi\beta n$ and it always lies on the interval $[2\pi\beta x,2\pi\beta(x+H)]$ whenever $x\leqslant n\leqslant x+H$. Thus, applying Lemma 5.2, and noting $H\leqslant x$, it transpires that
+$\displaystyle\int_{2\pi\beta x}^{2\pi\beta(x+H)}e^{it-it\log\frac{t}{2\pi\beta n}}\,\mathrm{d}t=$ $\displaystyle\frac{2\pi e(\beta n)\sqrt{\beta n}}{e^{i\pi/4}}+O\Bigl(\min\left\{\frac{x}{|n-x|},\sqrt{\beta x}\right\}\Bigr)$
+$\displaystyle+O\Bigl(\min\left\{\frac{x+H}{|n-(x+H)|},\sqrt{\beta x}\right\}+1\Bigr).$
+We deal with the first term on the right-hand side first. Taylor expansion gives $\sqrt{\beta n}=\sqrt{\beta x}(1+O(H/x))$ whenever $x\leqslant n\leqslant x+H$, and hence
+$\sum_{x<n\leqslant x+H}f(n)e(\beta n)\sqrt{\beta n}=\sqrt{\beta x}\sum_{x<n\leqslant x+H}f(n)e(\beta n)+O(H^{2}d_{l}(q)\sqrt{\beta/x}(\log x)^{O_{l}(1)}),$
+where we have used the assumption $|f(n)|\leqslant d_{l}(q)d_{l}(n)$ and Shiu’s bound to estimate the error term. Dividing by $\sqrt{\beta x}$ shows that this error is acceptable. Moreover, interchanging the sum and integral gives
+$\sum_{x<n\leqslant x+H}f(n)\int_{2\pi\beta x}^{2\pi\beta(x+H)}e^{it-it\log\frac{t}{2\pi\beta n}}\,\mathrm{d}t=\int_{2\pi\beta x}^{2\pi\beta(x+H)}\Bigl(\sum_{x<n\leqslant x+H}f(n)n^{it}\Bigr)e^{it-it\log\frac{t}{2\pi\beta}}\,\mathrm{d}t.$
+Multiplying this expression by $\frac{e^{i\pi/4}}{2\pi\sqrt{\beta x}}$ then gives the main term. Therefore, to conclude the lemma, it suffices to show that
+$(\beta x)^{-1/2}\sum_{x<n\leqslant x+H}|f(n)|\min\left\{\frac{x}{|n-x|},\sqrt{\beta x}\right\}\ll d_{l}(q)(\log x)^{O_{l}(1)}\sqrt{\frac{x}{\beta}},$
+and similarly for the analogous bound with $|n-(x+H)|$ in place of $|n-x|$. Actually, when $|n-x|\leqslant(x/\beta)^{1/2}$, the desired bound follows from Shiu’s bound, while when $|n-x|\geqslant(x/\beta)^{1/2}$, a dyadic decomposition and Shiu’s bound give
+$\sum_{x+\sqrt{\frac{x}{\beta}}<n\leqslant x+H}\frac{|d_{l}(q)d_{l}(n)|}{n-x}\ll d_{l}(q)\log x\sup_{\sqrt{\frac{x}{\beta}}\leqslant U\leqslant H}U^{-1}\sum_{x+U<n\leqslant x+2U}|d_{l}(n)|\ll d_{l}(q)(\log x)^{O_{l}(1)}.$
+Here the assumption $x/H^{2}\leqslant\beta$ ensures that $\sqrt{x/\beta}\leqslant H$. Therefore, the lemma follows. ∎
+Equipped with the above lemma, we are now prepared to present our argument for the case of large $\beta$.   Proposition 5.4.
+Let $1\leqslant H\leqslant x^{1-\varepsilon}$. Let $f:\mathbb{Z}\to\mathbb{R}$ be a divisor-bounded function and let $M_{f}(\alpha)$ be defined as in (5.1). Let $\alpha=\frac{a}{q}+\beta\in\mathfrak{m}$ with $x(\log x)^{A/3}/H^{2}\leqslant\beta\leqslant(\log x)^{-2A}$. Then one has
+$M_{f}(\alpha)\ll\frac{(\log x)^{O(1)}}{\sqrt{q\beta}}\sum_{q=q_{0}q_{1}\atop q_{0}\leqslant\exp((\log x)^{1/2})}\sum_{\chi\,(\mathrm{mod}\,q_{1})}\int_{2\pi\beta(x-2H)}^{2\pi\beta(x+2H)}|D_{f}(1/2+it,\chi)|\,\mathrm{d}t+H(\log x)^{-A/7}.$      Proof.
+As in the proof of Proposition 5.1, it suffices to estimate (5.3). Applying Lemma 5.3 to $F_{q_{1}}$ with $\beta^{\prime}=q_{0}\beta$, as well as $x^{\prime}=x/q_{0}$ and $H^{\prime}=H/q_{0}$ entails, when $\beta\geqslant x/H^{2}$, that
+$\displaystyle\sum_{\frac{x}{q_{0}}<n\leqslant\frac{x+H}{q_{0}}}F_{q_{1}}(n)e(nq_{0}\beta)\ll$ $\displaystyle\frac{1}{\sqrt{\beta x}}\int_{2\pi\beta x}^{2\pi\beta(x+H)}\Bigl|\sum_{\frac{x}{q_{0}}<n\leqslant\frac{x+H}{q_{0}}}\frac{F_{q_{1}}(n)}{n^{-it}}\Bigr|\,\mathrm{d}t$
+$\displaystyle+(\log x)^{O(1)}\frac{d_{l}(q_{0})}{q_{0}}\Bigl(\sqrt{x/\beta}+\frac{H^{2}}{x}\Bigr).$
+We then sum the second term in the above line over the relevant factorisations. Since $H\leqslant x^{1-\varepsilon}$ and $\beta\geqslant x(\log x)^{A/3}/H^{2}$, it follows that $\sqrt{x/\beta}\ll H(\log x)^{-A/6}$. Therefore, using the bound $\sum_{q_{0}\mid q}d_{l}(q_{0})/q_{0}\ll(\log q)^{O(1)}$ we obtain that the contribution to $M_{f}(\alpha)$ of the above error term is of size $O(H(\log x)^{-A/7})$, which is acceptable. It thereby remains to bound the first term.
+Similarly to the proof of Proposition 5.1, set $W=\beta H$. It then follows from the truncated Perron’s formula that
+$\Bigl|\sum_{\frac{x}{q_{0}}<n\leqslant\frac{x+H}{q_{0}}}\frac{F_{q_{1}}(n)}{n^{-it}}\Bigr|\ll\int_{\frac{1}{2}-iW}^{\frac{1}{2}+iW}\Bigl|\sum_{n\sim x/{q_{0}}}\frac{F_{q_{1}}(n)}{n^{s-it}}\Bigr|\Bigl|\frac{(\frac{x+H}{q_{0}})^{s}-(\frac{x}{q_{0}})^{s}}{s}\Bigr||\,\mathrm{d}s|+\frac{x(\log x)^{O(1)}d_{l}(q_{0})}{q_{0}\beta H}.$
+It transpires that the contribution to $M_{f}(\alpha)$ from the second term is at most
+$\sum_{q=q_{0}q_{1}}\frac{\beta H}{\sqrt{\beta x}}\frac{x(\log x)^{O(1)}d_{l}(q_{0})}{q_{0}\beta H}\ll\frac{x^{1/2}(\log x)^{O(1)}}{\beta^{1/2}}\ll H(\log x)^{-A/7},$
+where the last inequality follows from the assumption on $\beta$. Moreover, recalling (5.1), the integral term is bounded by
+$\ll q^{-1/2}(\log x)^{O(1)}\sum_{\chi\,(\mathrm{mod}\,q_{1})}\int_{-W}^{W}\Big|D_{f}\Big(\frac{1}{2}+i(w-t),\chi\Big)\Big|\min\left\{\frac{H}{\sqrt{x}},\frac{x^{1/2}}{1+|w|}\right\}\,\mathrm{d}w.$
+Therefore, it is sufficient to prove that
+(5.5)  $\frac{1}{\sqrt{\beta x}}\int_{2\pi\beta x}^{2\pi\beta(x+H)}\int_{-W}^{W}\Big|D_{f}\Big(\frac{1}{2}+i(w-t),\chi\Big)\Big|\min\left\{\frac{H}{\sqrt{x}},\frac{x^{1/2}}{1+|w|}\right\}\,\mathrm{d}w\,\mathrm{d}t\\
+\ll\frac{\log x}{\sqrt{\beta}}\int_{2\pi\beta(x-2H)}^{2\pi\beta(x+2H)}|D_{f}(1/2+it,\overline{\chi})|\,\mathrm{d}t.$
+Actually, since $\beta H\geqslant x/H$ the contribution from $|w|\leqslant x/H$ is bounded by
+$\frac{H}{x\sqrt{\beta}}\int_{2\pi\beta x}^{2\pi\beta(x+H)}\int_{-x/H}^{x/H}\Big|D_{f}\Big(\frac{1}{2}+i(w-t),\chi\Big)\Big|\,\mathrm{d}w\,\mathrm{d}t\ll\frac{1}{\sqrt{\beta}}\int_{2\pi\beta(x-2H)}^{2\pi\beta(x+2H)}|D_{f}(1/2+it,\overline{\chi})|\,\mathrm{d}t;$
+whilst, since $W=\beta H$, the contribution from $x/H\leqslant|w|\leqslant W$ can be bounded by
+$\frac{\log x}{\sqrt{\beta}}\sup_{x/H\leqslant U\leqslant\beta H}\int_{2\pi\beta x}^{2\pi\beta(x+H)}\int_{U}^{2U}\frac{|D_{f}(\frac{1}{2}+i(w-t),\chi)|}{U}\,\mathrm{d}w\,\mathrm{d}t\\
+\ll\frac{\log x}{\sqrt{\beta}}\int_{2\pi\beta(x-2H)}^{2\pi\beta(x+2H)}|D_{f}(1/2+it,\overline{\chi})|\,\mathrm{d}t.$
+Combining the previous estimates yields (5.5), as desired. ∎
+When $f=\mu_{\bm{N}}$, we shall rewrite $D_{f}(s,\chi)$ as the product of distinct simpler Dirichlet polynomials, the details of which are presented in the following lemma.   Lemma 5.5 (Products of Dirichlet polynomials).
+Let $\mu_{\bm{N}}$ be as in (4.2). Let $\chi$ be a Dirichlet character of conductor $q_{1}$. If $q_{0}\leqslant\exp((\log x)^{1/2})$, then
+(5.6)  $\displaystyle D_{\mu_{\bm{N}}}(s,\chi)=\sum_{q_{R}q_{1}^{\prime}q_{2}\cdots q_{2k-1}=q_{0}}F_{\mathbf{q},\mu_{\bm{N}}}(s,\chi);$
+where
+$F_{\mathbf{q},\mu_{\bm{N}}}(s,\chi)=P(s,\chi)R_{\mathbf{q}}(s,\chi)N_{1,\mathbf{q}}(s,\chi)\cdots N_{2k-1,\mathbf{q}}(s,\chi),$
+and
+$P(s,\chi)=\sum_{p\in(P_{1},2P_{1}]}\chi(p)p^{-s},$
+$R_{\mathbf{q}}(s,\chi)=\sum_{r\in\big(\frac{R}{q_{R}},2\frac{R}{q_{R}}\big]\atop(r,q_{0}/q_{R})=1}\frac{a_{rq_{R}}\chi(r)}{r^{s}},\qquad N_{i,\mathbf{q}}(s,\chi)=\sum_{n_{i}\in\big(\frac{N_{i}}{q_{i}},2\frac{N_{i}}{q_{i}}\big]\atop\big(n_{i},\frac{q_{0}}{q_{R}q_{1}^{\prime}\cdots q_{i}}\big)=1}\frac{a_{i}(q_{i}n_{i})\chi(n_{i})}{n_{i}^{s}}.$      Proof.
+For convenience, set $g(n)=\chi(n)n^{-s}$. Obviously, it is completely multiplicative. Switching the order of summation yields
+$\displaystyle D_{\mu_{\bm{N}}}(s,\chi)$ $\displaystyle=\sum_{n}g(n)\sum_{\begin{subarray}{c}q_{0}n=prm_{1}\cdots m_{2k-1}\\
+p\in(P_{1},2P_{1}]\ r\in(R,2R],m_{i}\in(N_{i},2N_{i}]\end{subarray}}a_{r}a_{1}(m_{1})\cdots a_{2k-1}(m_{2k-1})$
+$\displaystyle=\sum_{\begin{subarray}{c}p\in(P_{1},2P_{1}]\ r\in(R,2R],m_{i}\in(N_{i},2N_{i}]\\
+q_{0}\mid prm_{1}\cdots m_{2k-1}\end{subarray}}a_{r}a_{1}(m_{1})\cdots a_{2k-1}(m_{2k-1})g\Big(\frac{prm_{1}\cdots m_{2k-1}}{q_{0}}\Big)$
+$\displaystyle=\sum_{p\sim P_{1}}g(p)\sum_{\begin{subarray}{c}r\in(R,2R],m_{i}\in(N_{i},2N_{i}]\\
+q_{0}\mid rm_{1}\cdots m_{2k-1}\end{subarray}}a_{r}a_{1}(m_{1})\cdots a_{2k-1}(m_{2k-1})g\Big(\frac{rm_{1}\cdots m_{2k-1}}{q_{0}}\Big),$
+the last equation holding since $g$ is completely multiplicative, and since in view of the assumption that $q_{0}\leqslant\exp((\log x)^{1/2})$ then for any $p\in[P_{1},2P_{1}]$, we always have $p>\exp((\log x)^{1/2})$, and hence $p\nmid q_{0}$. Therefore, we can replace the condition $q_{0}\mid prm_{1}\cdots m_{2k-1}$ by $q_{0}\mid rm_{1}\cdots m_{2k-1}$.
+Set $q_{R}=(r,q_{0})$, $q_{1}^{\prime}=(m_{1},q_{0}/q_{R}),$ and $q_{i}=(m_{i},q_{0}/q_{R}q_{1}^{\prime}\cdots q_{i})$ whenever $2\leqslant i\leqslant 2k-1$. It then transpires that $q_{0}\mid rm_{1}\cdots m_{2k-1}$ if and only if $q_{R}q_{1}^{\prime}q_{2}\cdots q_{2k-1}=q_{0}$, and that there is a unique choice of the tuple $(q_{R},q_{1}^{\prime}\dots,q_{2k-1})$. After replacing $r/q_{R}$ by $r$ and $m_{i}/q_{i}$ by $n_{i}$, and using the completely multiplicativity of $g$, the preceding expression may be rewritten as
+$\displaystyle D_{\mu_{\bm{N}}}(s,\chi)$ $\displaystyle=\sum_{q_{0}=q_{R}q_{1}^{\prime}\cdots q_{2k-1}}\sum_{p\in(P_{1},2P_{1}]}g(p)\sum_{r\in\big(\frac{R}{q_{R}},2\frac{R}{q_{R}}\big]\atop(r,q_{0}/q_{R})=1}a_{rq_{R}}g(r)\prod_{i\leqslant 2k-1}\sum_{\begin{subarray}{c}n_{i}\in\big(\frac{N_{i}}{q_{i}},2\frac{N_{i}}{q_{i}}\big]\\
+(n_{i},\frac{q_{0}}{q_{R}q_{1}^{\prime}\cdots q_{i}})=1\end{subarray}}a_{i}(q_{i}n_{i})g(n_{i}).$
+This gives (5.6) and completes the proof of the lemma. ∎
+6. Type I and type II estimates
+For convenience, set $N_{2k}=P_{1}$ and $N_{2k+1}=R$ throughout the rest of the memoir. In this section, we take $Q=\frac{H^{2}}{x(\log x)^{A/3}}$ in (4.3). By Dirichlet approximation, for every $\alpha\in\mathbb{T}$ there exist $a\in\mathbb{Z}$ and $q\in\mathbb{N}$ with $(a,q)=1$ and $0\leqslant a\leqslant q\leqslant\frac{H^{2}}{x(\log x)^{A/3}}$ such that
+(6.1)  $|\beta|=\bigl|\alpha-a/q\bigr|\leqslant\frac{x(\log x)^{A/3}}{qH^{2}}.$     Lemma 6.1 (Type II estimates).
+Let $x^{1/2+\varepsilon}\leqslant H\leqslant x^{1-\varepsilon}$. Let $\mu_{\bm{N}}$ be defined as in (4.2). If there exists a disjoint partition $J_{1}\sqcup J_{2}=\left\{1,\dots,2k+1\right\}$ such that
+$M_{1}:=\prod_{j\in J_{1}}N_{j}\ll Hx^{-\varepsilon^{2}}\ \ \ \ \text{and}\ \ \ \ \ M_{2}:=\prod_{j\in J_{2}}N_{j}\ll Hx^{-\varepsilon^{2}},$
+then one has
+$\sup_{\alpha\in\mathfrak{m}}\bigl|\sum_{x<n\leqslant x+H}\mu_{\bm{N}}e(n\alpha)\bigr|\ll H(\log x)^{-A/100}.$      Proof.
+We assume first that $q>(\log x)^{A}$, which in view of (6.1) entails that $\lvert\beta\rvert\leqslant x/H^{2}$. By conjugating, and hence replacing $\beta$ with $-\beta$ if necessary, we may assume that $\beta$ is non-negative. The application of Proposition 5.1 (2) with $f=\mu_{\bm{N}}$ shows that it suffices to prove
+(6.2)  $\displaystyle\sum_{\begin{subarray}{c}q=q_{0}q_{1}\\
+q_{0}\leqslant\exp\bigl((\log x)^{1/2}\bigr)\end{subarray}}\sum_{\chi\,(\mathrm{mod}\,q_{1})}\int_{2\pi\beta x-T_{q}(\beta)}^{2\pi\beta x+T_{q}(\beta)}\bigl|D_{\mu_{\bm{N}}}(1/2+it,\chi)\bigr|\,\mathrm{d}t\ll(qx)^{1/2}(\log x)^{-A/10}.$
+For each factorization of $q_{0}$ as in the sums in (5.6) given by the components of $\mathbf{q}=(q_{R},q_{1}^{\prime},q_{2},\cdots q_{2k-1})$ we also write for the sake of concision
+$N_{2k,\mathbf{q}}(s,\chi)=P(s,\chi),\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ N_{2k+1,\mathbf{q}}(s,\chi)=R(s,\chi),$
+and introduce
+$M_{1}(s,\chi)=\prod_{j\in J_{1}}N_{j,\mathbf{q}}(1/2+it,\chi),\ \ \ \ \ \ \ \ \ M_{2}(s,\chi)=\prod_{j\in J_{2}}N_{j,\mathbf{q}}(1/2+it,\chi).$
+It then follows from Lemma 2.1, Lemma 5.5 and Cauchy-Schwarz inequality that
+$\displaystyle\sum_{\begin{subarray}{c}q=q_{0}q_{1}\\
+q_{0}\leqslant\exp\bigl((\log x)^{1/2}\bigr)\end{subarray}}\sum_{\chi\,(\mathrm{mod}\,q_{1})}\int_{2\pi\beta x-T_{q}(\beta)}^{2\pi\beta x+T_{q}(\beta)}\bigl|D_{\mu_{\bm{N}}}(1/2+it,\chi)\bigr|\,\mathrm{d}t$
+$\displaystyle\ll\sum_{q=q_{0}q_{1}}\sum_{q_{R}q_{1}^{\prime}q_{2}\cdots q_{2k-1}=q_{0}}\sum_{\chi\,(\mathrm{mod}\,q_{1})}\int_{2\pi\beta x-T_{q}(\beta)}^{2\pi\beta x+T_{q}(\beta)}\bigl|M_{1}(1/2+it,\chi)\bigr|\bigl|M_{2}(1/2+it,\chi)\bigr|\,\mathrm{d}t$
+$\displaystyle\ll(\log x)^{A/49}\sum_{\begin{subarray}{c}q_{0}q_{1}=q\\
+r_{1}r_{2}=q_{0}\end{subarray}}d_{2k+1}(r_{1})d_{2k+1}(r_{2})\Bigl(\frac{q_{1}x}{H}+\frac{M_{1}}{r_{1}}\Bigr)^{1/2}\Bigl(\frac{q_{1}x}{H}+\frac{M_{2}}{r_{2}}\Bigr)^{1/2}.$
+Using the assumptions $M_{1},M_{2}\ll Hx^{-\varepsilon^{2}}$, $M_{1}M_{2}\asymp x$ and $H\geqslant x^{1/2+\varepsilon}$, it transpires that
+$\displaystyle\sum_{\begin{subarray}{c}q=q_{0}q_{1}\\
+q_{0}\leqslant\exp\bigl((\log x)^{1/2}\bigr)\end{subarray}}\sum_{\chi\,(\mathrm{mod}\,q_{1})}\int_{2\pi\beta x-T_{q}(\beta)}^{2\pi\beta x+T_{q}(\beta)}\bigl|D_{\mu_{\bm{N}}}(1/2+it,\chi)\bigr|\,\mathrm{d}t$
+$\displaystyle\ll$ $\displaystyle\sqrt{qx}(\log x)^{A/49}\Bigl(\frac{\sqrt{qx}}{H}\sum_{q_{0}\mid q}\frac{d_{4k+2}(q_{0})}{q_{0}}+\frac{1}{\sqrt{H}}\sum_{q_{0}\mid q}\frac{d_{4k+2}(q_{0})}{q_{0}^{1/2}}\Bigl(\max\left\{M_{1}^{1/2},M_{2}^{1/2}\right\}\Bigr)\Bigr)$
+$\displaystyle+x^{1/2}(\log x)^{A/49}\sum_{q_{0}\mid q}\frac{d_{4k+2}(q_{0})}{q_{0}}\ll(qx)^{1/2}(\log x)^{-A/10},$
+where in the last inequality we employed the conditions $q\leqslant H^{2}/x(\log x)^{A/3}$ and the estimate $\sum_{q_{0}|q}d_{4k+2}(q_{0})q_{0}^{-1/2}\ll\exp((\log x)^{1/2})$. This gives the desired estimate (6.2) whenever $q>(\log x)^{A}$.
+We shall assume next that $q\leqslant(\log x)^{A}$. For the sake of concission, we shall omit writing for each integer $q_{0}\mid q$ the condition $q_{0}\leqslant\exp((\log x)^{1/2})$ in the corresponding summation. We introduce for further use
+$G_{\mathbf{q}}(s,\chi)=\prod_{j\in J_{1}\setminus\{2k\}}N_{j,\mathbf{q}}\Big(\frac{1}{2}+it,\chi\Big)\prod_{j\in J_{2}\setminus\{2k\}}N_{j,\mathbf{q}}\Big(\frac{1}{2}+it,\chi\Big).$
+We observe first that since $\alpha\in\mathfrak{m}$ and $q\leqslant(\log x)^{A}$ then $\beta\geqslant\frac{(\log x)^{5A}}{H}$. Consequently,
+(6.3)  $2\pi\beta x+T_{q}(\beta)\geqslant 2\pi\beta x-T_{q}(\beta)\geqslant\frac{x(\log x)^{5A}}{H}\geqslant(\log x)^{4A}.$
+One then deduces from Lemmas 2.5 and 5.5 that
+$\displaystyle D_{\mu_{\bm{N}}}\Big(\frac{1}{2}+it,\chi\Big)$ $\displaystyle\ll\sum_{q_{R}q_{1}^{\prime}q_{1}\cdots q_{2k-1}=q_{0}}\Bigl|P\Big(\frac{1}{2}+it,\chi\Big)\Bigr|\Bigl|G_{\mathbf{q}}\Big(\frac{1}{2}+it,\chi\Big)\Bigr|$
+$\displaystyle\ll P_{1}^{1/2}\Bigl(\frac{\log x}{1+|t|}+\exp\bigl(-(\log x)^{\varepsilon_{0}/3}\bigr)\Bigr)\sum_{q_{R}q_{1}^{\prime}q_{1}\cdots q_{2k-1}=q_{0}}\Bigl|G_{\mathbf{q}}\Big(\frac{1}{2}+it,\chi\Big)\Bigr|$
+$\displaystyle\ll P_{1}^{1/2}(\log x)^{-3A}\sum_{q_{R}q_{1}^{\prime}q_{1}\cdots q_{2k-1}=q_{0}}\Bigl|G_{\mathbf{q}}\Big(\frac{1}{2}+it,\chi\Big)\Bigr|$
+provided that $t\geqslant(\log x)^{4A}$, which is indeed the case in view of (6.3). Therefore, due to the above logrithmic-saving, one may deduce from Proposition 5.1 (1) that it suffices to prove the estimate
+(6.4)  $\displaystyle\sum_{\begin{subarray}{c}q=q_{0}q_{1}\\
+q_{R}q_{1}^{\prime}q_{1}\cdots q_{2k-1}=q_{0}\end{subarray}}\sum_{\chi\,(\mathrm{mod}\,q_{1})}\int_{2\pi\beta x-T_{q}(\beta)}^{2\pi\beta x+T_{q}(\beta)}\Bigl|G_{\mathbf{q}}\Big(\frac{1}{2}+it,\chi\Big)\Bigr|\,\mathrm{d}t\ll\Bigl(\frac{qx}{P_{1}}\Bigr)^{1/2}(\log x)^{2A}.$
+We assume without loss of generality that $2k\in J_{1}$. The application of Cauchy-Schwarz inequality and Lemma 2.1 gives
+$\displaystyle\sum_{\begin{subarray}{c}q=q_{0}q_{1}\\
+q_{R}q_{1}^{\prime}q_{1}\cdots q_{2k-1}=q_{0}\end{subarray}}\sum_{\chi\,(\mathrm{mod}\,q_{1})}\int_{2\pi\beta x-T_{q}(\beta)}^{2\pi\beta x+T_{q}(\beta)}\Bigl|G_{\mathbf{q}}\Big(\frac{1}{2}+it,\chi\Big)\Bigr|\,\mathrm{d}t$
+$\displaystyle\ll(\log x)^{A}\sum_{\begin{subarray}{c}q_{0}q_{1}=q\\
+r_{1}r_{2}=q_{0}\end{subarray}}d_{2k+1}(r_{1})d_{2k+1}(r_{2})\Bigl(\frac{q_{1}x}{H}+\frac{M_{1}}{P_{1}r_{1}}\Bigr)^{1/2}\Bigl(\frac{q_{1}x}{H}+\frac{M_{2}}{r_{2}}\Bigr)^{1/2}$
+$\displaystyle\ll(qx)^{1/2}q^{\varepsilon}(\log x)^{A}\Bigl(\frac{(qx)^{1/2}}{H}+\frac{\max\left\{(M_{1}/P_{1})^{1/2},M_{2}^{1/2}\right\}}{H^{1/2}}+P_{1}^{-1/2}\Bigr)\ll\bigl(\frac{qx}{P_{1}}\bigr)^{1/2}(\log x)^{2A},$
+where in the last line we used the fact that $P_{1}\leqslant\exp(\frac{\log x}{(\log\log x)^{2}})$ in conjunction with $M_{1}M_{2}\asymp x$, the condition $q\leqslant(\log x)^{A}$ and the assumptions $M_{1},M_{2}\ll Hx^{-\varepsilon^{2}}$ and $H\geqslant x^{1/2+\varepsilon}$. This gives (6.4) and concludes the proof. ∎    Lemma 6.2 (Type I estimate).
+Let $x^{1/2+\varepsilon}\leqslant H\leqslant x^{19/20}$. Let $\mu_{\bm{N}}$ be defined as in (4.2). If there exists some index $j$ such that $N_{j}\geqslant x^{1+\varepsilon}/H$, then
+$\sup_{\alpha\in\mathfrak{m}}\bigl|\sum_{x<n\leqslant x+H}\mu_{\bm{N}}e(n\alpha)\bigr|\ll H(\log x)^{-A/100}.$      Proof.
+We may write
+$F_{\mathbf{q},\mu_{\bm{N}}}\Big(\frac{1}{2}+it,\chi\Big)=N_{j,\mathbf{q}}\Big(\frac{1}{2}+it,\chi\Big)\prod_{l\in\{1,\ldots,2k+1\}\setminus\{j\}}N_{l,\mathbf{q}}\Big(\frac{1}{2}+it,\chi\Big),$
+where the assumption $N_{j}\geqslant x^{1+\varepsilon}/H\geqslant x^{1/20+\varepsilon}$ entails that the corresponding coefficient is $a_{j}={\bf 1}_{(N_{j},2N_{j}]}$, and therefore
+$N_{j,\mathbf{q}}\Big(\frac{1}{2}+it,\chi\Big)=\sum_{\begin{subarray}{c}\frac{N_{j}}{q_{j}}<n\leqslant\frac{2N_{j}}{q_{j}}\\
+(n,\frac{q_{0}}{q_{R}\cdots q_{j}})=1\end{subarray}}\frac{\chi(n)}{n^{1/2+it}}.$
+Using the identity ${\bf 1}_{(a,b)=1}=\sum_{l\mid(a,b)}\mu(l)$, it transpires that
+$N_{j,\mathbf{q}}\Big(\frac{1}{2}+it,\chi\Big)=\sum_{l\mid\frac{q_{0}}{q_{R}\cdots q_{j}}}\mu(l)\sum_{\begin{subarray}{c}\frac{N_{j}}{q_{j}}<n\leqslant\frac{2N_{j}}{q_{j}}\\
+l\mid n\end{subarray}}\frac{\chi(n)}{n^{1/2+it}}=\sum_{l\mid\frac{q_{0}}{q_{R}\cdots q_{j}}}\frac{\mu(l)\chi(l)}{l^{1/2+it}}\sum_{\frac{N_{j}}{lq_{j}}<n\leqslant\frac{2N_{j}}{lq_{j}}}\frac{\chi(n)}{n^{1/2+it}}.$
+In light of Proposition 5.1, it then suffices to bound the expression
+(6.5)  $\displaystyle\sum_{\begin{subarray}{c}q=q_{0}q_{1}\\
+q_{0}=q_{R}\cdots q_{2k-1}\end{subarray}}\sum_{l\mid\frac{q_{0}}{q_{R}\cdots q_{j}}}\frac{1}{\sqrt{l}}\sum_{\chi\,(\mathrm{mod}\,q_{1})}\int_{2\pi\beta x-T_{q}(\beta)}^{2\pi\beta x+T_{q}(\beta)}\Bigl|\sum_{\frac{N_{j}}{lq_{j}}<n\leqslant\frac{2N_{j}}{lq_{j}}}\frac{\chi(n)}{n^{1/2+it}}\prod_{j^{\prime}\in[2k+1]\backslash\left\{j\right\}}N_{j^{\prime},\mathbf{q}}\Big(\frac{1}{2}+it,\chi\Big)\Bigr|\,\mathrm{d}t,$
+where as above we may assume that $\beta$ is non-negative. Since $(2\pi\beta x)^{1/3}\leqslant(x/H)^{2/3+\varepsilon}\leqslant x/H\leqslant T_{q}(\beta)$, Lemma 2.2 is applicable.
+We first suppose that $2\pi\beta x\geqslant 4T_{q}(\beta)$. Indeed, by writing $C_{q}=(\log x)^{A/49}$ if $q>(\log x)^{A}$ (and hence $\lvert\beta\rvert\leqslant x/H^{2}$) and $C_{q}=(\log x)^{A+3}$ when $q\leqslant(\log x)^{A}$ it follows that
+$\sum_{\begin{subarray}{c}\chi\,(\mathrm{mod}\,q_{1})\end{subarray}}\int_{2\pi\beta x-T_{q}(\beta)}^{2\pi\beta x+T_{q}(\beta)}\Bigl|\sum_{\frac{N_{j}}{lq_{j}}<n\leqslant\frac{2N_{j}}{lq_{j}}}\frac{\chi(n)}{n^{1/2+it}}\Bigr|^{2}\,\mathrm{d}t\ll(\log x)^{C_{q}}\Bigl(\frac{q_{1}x}{H}+\frac{N_{j}H}{lq_{j}x}\Bigr),$
+where we used the fact that $T_{q}(\beta)\gg x/H$. Thus, by the Cauchy–Schwarz inequality, the preceding estimate and Lemma 2.1, the inner sum in (6.5) is bounded above by
+$\displaystyle\Bigl(\sum_{\begin{subarray}{c}\chi\end{subarray}}\int_{2\pi\beta x-T_{q}(\beta)}^{2\pi\beta x+T_{q}(\beta)}\Bigl|\sum_{\frac{N_{j}}{lq_{j}}<n\leqslant\frac{2N_{j}}{lq_{j}}}\frac{\chi(n)}{n^{1/2+it}}\Bigr|^{2}\,\mathrm{d}t\Bigr)^{1/2}\Bigl(\sum_{\begin{subarray}{c}\chi\end{subarray}}\int_{2\pi\beta x-T_{q}(\beta)}^{2\pi\beta x+T_{q}(\beta)}\Bigl|\prod_{j^{\prime}\in[2k+1]\backslash\left\{j\right\}}N_{j^{\prime},\mathbf{q}}\Big(\frac{1}{2}+it,\chi\Big)\Bigr|^{2}\,\mathrm{d}t\Bigr)^{1/2}$
+$\displaystyle\ll(\log x)^{C_{q}}\Bigl(\frac{q_{1}x}{H}+\frac{N_{j}H}{lq_{j}x}\Bigr)^{1/2}\Bigl(\frac{q_{1}x}{H}+\frac{x}{N_{j}}\Bigr)^{1/2}.$
+Consequently, the expression in (6.5) is bounded by
+$\displaystyle(\log x)^{C_{q}}\sum_{q=q_{0}q_{1}}d(q_{0})d_{4k+2}(q_{0})\Bigl(\frac{q_{1}x}{H}+\frac{N_{j}H}{lx}\Bigr)^{1/2}\Bigl(\frac{q_{1}x}{H}+\frac{x}{N_{j}}\Bigr)^{1/2}$
+$\displaystyle\ll$ $\displaystyle\frac{qx(\log x)^{C_{q}}}{H}\sum_{q_{0}q_{1}=q}\frac{d(q_{0})d_{4k+2}(q_{0})}{q_{0}}+(qx)^{1/2}\Big(\frac{x}{HN_{j}}\Big)^{1/2}(\log x)^{C_{q}}\sum_{q_{0}q_{1}=q}\frac{d(q_{0})d_{4k+2}(q_{0})}{q_{0}^{1/2}}$
+$\displaystyle+(qx)^{1/2}(\log x)^{C_{q}}\Big(\frac{N_{j}}{x}\Big)^{1/2}\sum_{q_{0}q_{1}=q}\frac{d(q_{0})d_{4k+2}(q_{0})}{q_{0}^{1/2}}+H^{1/2}(\log x)^{C_{q}}\sum_{q_{0}q_{1}=q}d(q_{0})d_{4k+2}(q_{0})$
+$\displaystyle\ll$ $\displaystyle(qx)^{1/2}(\log x)^{C_{q}+O(1)}\Big((qx)^{1/2}/H+x^{-\varepsilon/4}+\exp\big((\log x)^{1/2}\big)\Big(\frac{N_{j}}{x}\Big)^{1/2}+\frac{H^{1/2}}{x^{1/2}}\Big)$
+$\displaystyle\ll$ $\displaystyle(qx)^{1/2}(\log x)^{C_{q}+O(1)}\Big((qx)^{1/2}/H+\exp\Big(-\frac{1}{4}(\log x)^{2/3}\Big)\Big).$
+It is worth noting that here we have used the assumptions $N_{j}\geqslant x^{1+\varepsilon}/H$ and the restriction $H\leqslant x^{19/20}$. We have also employed the fact that by equation (4.1), one has $N_{j}\leqslant x/P_{1}\ll x\exp(-(\log x)^{2/3})$, and that $q_{0}\leqslant\exp\big((\log x)^{1/2}\big).$ If $q>(\log x)^{A}$ then $C_{q}=A/49$, whence the bound $q\leqslant H^{2}/x(\log x)^{A/3}$ entails that the above is $O((qx)^{1/2}(\log x)^{-A/10})$, which yields the desired estimate. If instead $q\leqslant(\log x)^{A}$, the last line is $O((qx)^{1/2}\exp(-\frac{1}{4}(\log x)^{2/3}))$, as required.
+If instead $2\pi\beta x<4T_{q}(\beta)$ we note first that $q>(\log x)^{A}$, since if $q\leqslant(\log x)^{A}$ and $\alpha\in\mathfrak{m}$ one would have $\beta\geqslant(\log x)^{5A}/H$, and hence the above would not occur. Then, by making a dyadic dissection of $[2\pi\beta x-T_{q}(\beta),2\pi\beta x+T_{q}(\beta)]$, it suffices to consider the integral over intervals $[T_{1},2T_{1}]$ with $0\leqslant T_{1}\ll T_{q}(\beta)$. Therefore, Lemma 2.2 delivers
+$\int_{T_{1}}^{2T_{1}}\Bigl|\sum_{\frac{N_{j}}{lq_{j}}<n\leqslant\frac{2N_{j}}{lq_{j}}}\frac{\chi(n)}{n^{1/2+it}}\Bigr|^{2}\,\mathrm{d}t\ll(\log x)^{O(1)}\Bigl(q_{1}T_{1}+\frac{N_{j}}{lq_{j}(1+T_{1})}\Bigr).$
+Consequently, combining Lemma 2.1 with Cauchy-Schwarz and the above estimate yields
+$\displaystyle\sum_{\chi\,(\mathrm{mod}\,q_{1})}\int_{T_{1}}^{2T_{1}}\Bigl|\sum_{\frac{N_{j}}{lq_{j}}<n\leqslant\frac{2N_{j}}{lq_{j}}}\frac{\chi(n)}{n^{1/2+it}}\prod_{j^{\prime}\in[2k+1]\backslash\left\{j\right\}}N_{j^{\prime},\mathbf{q}}\Big(\frac{1}{2}+it,\chi\Big)\Bigr|\,\mathrm{d}t\ll$
+$\displaystyle\Bigl(\sum_{\chi\,(\mathrm{mod}\,q_{1})}\int_{T_{1}}^{2T_{1}}\Bigl|\sum_{\frac{N_{j}}{lq_{j}}<n\leqslant\frac{2N_{j}}{lq_{j}}}\frac{\chi(n)}{n^{1/2+it}}\Bigr|^{2}\,\mathrm{d}t\Bigr)^{1/2}\Bigl(\sum_{\chi\,(\mathrm{mod}\,q_{1})}\int_{T_{1}}^{2T_{1}}\Bigl|\prod_{j^{\prime}\in[2k+1]\backslash\left\{j\right\}}N_{j^{\prime},\mathbf{q}}\Big(\frac{1}{2}+it,\chi\Big)\Bigr|^{2}\,\mathrm{d}t\Bigr)^{1/2}$
+$\displaystyle\ll(\log x)^{O(1)}\Bigl(q_{1}T_{1}+\frac{N_{j}}{lq_{j}(1+T_{1})}\Bigr)^{1/2}\Bigl(q_{1}T_{1}+\frac{x}{N_{j}}\Bigr)^{1/2}.$
+Therefore, an analogous argument as before in conjunction with the fact that $T_{1}\ll T_{q}(\beta)$ permits one to conclude that (6.5) is bounded by a constant times
+$\displaystyle\ll$ $\displaystyle(\log x)^{O(1)}(qx)^{1/2}\Big((qx)^{1/2}/H+x^{-\varepsilon/4}+\exp\big(-\frac{1}{4}(\log x)^{2/3}\big)\Big)$
+$\displaystyle+(\log x)^{O(1)}\frac{q^{\varepsilon}x^{1/2}}{(1+T_{1})^{1/2}}.$
+By the same argument as above, the first summand is $O((qx)^{1/2}(\log x)^{-A/10})$. Moreover, since $q>(\log x)^{A}$ one has $(\log x)^{O(1)}q^{\varepsilon}x^{1/2}(1+T_{1})^{-1/2}\ll q^{1/2}x^{1/2}(\log x)^{-A/3}$, as desired.
+∎
+7. Type I2 estimates  Lemma 7.1 (Type I2 estimates).
+Let $x^{121/210+\varepsilon}\leqslant H\leqslant x^{17/20-4\varepsilon}$. Let $\mu_{\bm{N}}$ be defined as in (4.2). If there exist two distinct indexes $j_{1},j_{2}\in\left\{1,\dots,2k+1\right\}$ such that $N_{j_{1}},N_{j_{2}}\leqslant x^{1+\varepsilon}/H$ and $N_{j_{1}}N_{j_{2}}\geqslant(x/H)^{4/3+\varepsilon}$, then one has
+$\sup_{\alpha\in\mathfrak{m}}\bigl|\sum_{x<n\leqslant x+H}\mu_{\bm{N}}e(n\alpha)\bigr|\ll H(\log x)^{-A/4}.$      Proof.
+We first remark that the $x^{\varepsilon}$ loss in Lemma 2.3 prevents one from using the same Dirichlet approximation as in Section 6. We therefore take $Q=H^{2}/x^{1+\varepsilon}$ in (4.3), so that $1\leqslant q\leqslant H^{2}/x^{1+\varepsilon}$ and
+(7.1)  $q|\beta|=\left\|q\alpha\right\|\leqslant x^{1+\varepsilon}/H^{2}.$
+As above, we may suppose that $\beta$ is non-negative. We start by observing that the assumptions imply $N_{j_{1}},N_{j_{2}}\geqslant x^{1/20+\varepsilon}$, since otherwise, $(x/H)^{4/3+\varepsilon}\leqslant N_{j_{1}}N_{j_{2}}\leqslant x^{1/20+\varepsilon}(x/H)^{1+\varepsilon}$, which contradicts the proviso $H\leqslant x^{17/20-4\varepsilon}$. Thus the corresponding Dirichlet polynomial coefficients satisfy $a_{j_{1}}=a_{j_{2}}=1$. As in the proof of Lemma 6.2, we may therefore assume that for $l=1,2$ then
+$\Big|N_{j_{l},\mathbf{q}}\Big(\frac{1}{2}+it,\chi\Big)\Big|\ll\sum_{d_{l}\mid\frac{q_{0}}{q_{R}\cdots q_{j_{l}}}}d_{l}^{-1/2}\bigg|\sum_{n_{j_{l}}\sim\frac{N_{j_{l}}}{q_{j_{l}}d_{l}}}\frac{\chi(n_{j_{l}})}{n_{j_{l}}^{1/2+it}}\bigg|.$
+Since the integration ranges in Propositions 5.1 and 5.4 depend on the size of $\beta$, we set for convenience
+$F(\beta)=\begin{cases}T_{q}(\beta)\qquad&\text{ if }\beta\leqslant x(\log x)^{A/3}/H^{2};\\
+2\beta H,&\text{ if }x(\log x)^{A/3}/H^{2}<\beta\leqslant x^{1+\varepsilon}/(qH^{2}).\end{cases}$
+By these propositions, it now suffices to prove
+$\displaystyle\sum_{q_{1},\chi}\int_{2\pi\beta x-F(\beta)}^{2\pi\beta x+F(\beta)}\Bigl|N_{j_{1},\mathbf{q}}\Big(\frac{1}{2}+it,\chi\Big)N_{j_{2},\mathbf{q}}\Big(\frac{1}{2}+it,\chi\Big)\prod_{j^{\prime}\in[2k+1]\backslash\left\{j_{1},j_{2}\right\}}N_{j^{\prime},\mathbf{q}}\Big(\frac{1}{2}+it,\chi\Big)\Bigr|\,\mathrm{d}t$
+$\displaystyle\ll$ $\displaystyle\sum_{q_{1},\chi}\sum_{\begin{subarray}{c}d_{1}\mid\frac{q_{0}}{q_{R}\cdots q_{j_{1}}}\\
+d_{2}\mid\frac{q_{0}}{q_{R}\cdots q_{j_{2}}}\end{subarray}}(d_{1}d_{2})^{-1/2}\int_{2\pi\beta x-F(\beta)}^{2\pi\beta x+F(\beta)}\prod_{l=1,2}\bigg|\sum_{n_{j_{l}}\sim\frac{N_{j_{l}}}{q_{j_{l}}d_{l}}}\frac{\chi(n_{j_{l}})}{n_{j_{l}}^{1/2+it}}\bigg|\biggl|\prod_{j^{\prime}\in[2k+1]\backslash\left\{j_{1},j_{2}\right\}}N_{j^{\prime},\mathbf{q}}\Big(\frac{1}{2}+it,\chi\Big)\biggr|\,\mathrm{d}t$
+$\displaystyle\ll$ $\displaystyle\begin{cases}\sqrt{qx}(\log x)^{-A},\qquad&\text{ if $\beta\leqslant x(\log x)^{A/3}/H^{2}$ and either $q\leqslant(\log x)^{A}$ or $\beta>x/H^{2}$},\\
+\sqrt{qx}(\log x)^{-A/10},&\text{ if $q>(\log x)^{A}$ and $\beta\leqslant x/H^{2}$},\\
+\sqrt{q\beta}H(\log x)^{-A},&\text{ if }x(\log x)^{A/3}/H^{2}<\beta\leqslant x^{1+\varepsilon}/(qH^{2}),\end{cases}$
+where we used the symbol $\sum_{q_{1},\chi}$ to denote the sum $\sum_{q_{0}q_{1}=q}\sum_{q_{R}q_{1}^{\prime}q_{2}\cdots q_{2k-1}=q_{0}}\sum_{\chi\,(\mathrm{mod}\,q_{1})}$.
+We first assume that $2\pi\beta x\geqslant 4F(\beta)$. Since $N_{j_{l}}\leqslant x^{1+\varepsilon}/H$, it therefore transpires that $N_{j_{l}}^{2}(\beta x)^{-3}\ll 1\leqslant q_{1}F(\beta)$. Consequently, applying Lemma 2.3 we obtain for $l=1,2$ the estimate
+(7.2)  $\displaystyle\sum_{\chi\,(\mathrm{mod}\,q_{1})}\int_{2\pi\beta x-F(\beta)}^{2\pi\beta x+F(\beta)}\bigg|\sum_{n_{j_{l}}\sim\frac{N_{j_{l}}}{q_{j_{l}}d_{l}}}\frac{\chi(n_{j_{l}})}{n_{j_{l}}^{1/2+it}}\bigg|^{4}\,\mathrm{d}t$ $\displaystyle\ll x^{\varepsilon/100}\bigl(q_{1}F(\beta)+q_{1}^{\frac{71}{96}}(\beta x)^{2/3}\bigr)+\frac{N_{j_{l}}^{2}}{(\beta x)^{3}}$
+$\displaystyle\ll x^{\varepsilon/100}\bigl(q_{1}F(\beta)+q_{1}^{\frac{71}{96}}(\beta x)^{2/3}\bigr).$
+We then deduce from Hölder’s inequality, the above estimate and Lemma 2.1 that
+(7.3)   $\displaystyle\sum_{q_{1},\chi}\sum_{\begin{subarray}{c}d_{1}\mid\frac{q_{0}}{q_{R}\cdots q_{j_{1}}}\\
+d_{2}\mid\frac{q_{0}}{q_{R}\cdots q_{j_{2}}}\end{subarray}}(d_{1}d_{2})^{-1/2}\int_{2\pi\beta x-F(\beta)}^{2\pi\beta x+F(\beta)}\prod_{l=1,2}\bigg|\sum_{n_{j_{l}}\sim\frac{N_{j_{l}}}{q_{j_{l}}d_{l}}}\frac{\chi(n_{j_{l}})}{n_{j_{l}}^{1/2+it}}\bigg|\biggl|\prod_{j^{\prime}\in[2k+1]\backslash\left\{j_{1},j_{2}\right\}}N_{j^{\prime},\mathbf{q}}\Big(\frac{1}{2}+it,\chi\Big)\biggr|\,\mathrm{d}t$
+$\displaystyle\ll$ $\displaystyle x^{\varepsilon/100}\sum_{q=q_{0}q_{1}}d(q_{0})^{2}d_{6k+3}(q_{0})\bigl(q_{1}F(\beta)+q_{1}^{\frac{71}{96}}(\beta x)^{2/3}\bigr)^{1/2}\Bigl(q_{1}F(\beta)+\frac{x}{N_{j_{1}}N_{j_{2}}}\Bigr)^{1/2}.$
+Suppose first that $\beta\leqslant x(\log x)^{A/3}/H^{2}$, and hence $F(\beta)=T_{q}(\beta)$. Since $N_{j_{1}}N_{j_{2}}\gg(x/H)^{4/3+\varepsilon}$ and since (7.1) holds, the preceding expression is bounded by
+$\displaystyle\ll$ $\displaystyle x^{\varepsilon/90}(qx)^{1/2}\Bigl(\frac{(qx)^{1/2}}{H}+\frac{x^{1/2}}{(HN_{j_{1}}N_{j_{2}})^{1/2}}+\frac{q^{\frac{7}{192}}(q\beta x)^{1/3}}{H^{1/2}}+\frac{q^{-\frac{89}{192}}(q\beta x)^{1/3}}{(N_{j_{1}}N_{j_{2}})^{1/2}}\Bigr)$
+$\displaystyle\ll$ $\displaystyle x^{\varepsilon/90}(qx)^{1/2}\Bigl(\frac{(qx)^{1/2}}{H}+\frac{(x/H)^{1/2}}{(x/H)^{2/3}}+\frac{q^{7/192}x^{2/3+\varepsilon}}{H^{7/6}}+\frac{x^{2/3}}{H^{2/3}(x/H)^{2/3+\varepsilon/2}}\Bigr)$
+(7.4)  $\displaystyle\ll$ $\displaystyle x^{-\varepsilon/90}(qx)^{1/2},$
+the last inequality following from the assumptions $q\leqslant H^{2}/x^{1+\varepsilon}$ and $H\geqslant x^{121/210+\varepsilon}$. This gives the desired bound.
+Suppose instead that $x(\log x)^{A/3}/H^{2}<\beta\leqslant x^{1+\varepsilon}/qH^{2}$, and hence $F(\beta)=2\beta H$. Using this upper bound on $\beta$, it follows that (7.3) is bounded above by
+$\displaystyle\ll x^{\varepsilon/90}(q\beta)^{1/2}H\Bigl((q\beta)^{1/2}+\sqrt{\frac{x}{HN_{j_{1}}N_{j_{2}}}}+\frac{q^{7/192}(q\beta x)^{1/3}}{H^{1/2}}+\frac{q^{-\frac{89}{192}}(q\beta x)^{1/3}}{(N_{j_{1}}N_{j_{2}})^{1/2}}\Bigr)$
+$\displaystyle\ll x^{-\varepsilon/90}(q\beta)^{1/2}H,$
+where we used the estimate (7.4) to bound the last three summands and the condition $H\geqslant x^{1/2+\varepsilon}$.
+We next assume that $2\pi\beta x<4F(\beta)$. Note that then $q>(\log x)^{A}$, since $\alpha\in\mathfrak{m}$ and hence if $q\leqslant(\log x)^{A}$ one would have $\beta\geqslant(\log x)^{5A}/H$ and the above bound would not occur. Moreover, it is apparent that $\beta\leqslant x/H^{2}$, since otherwise $2\pi\beta x>F(\beta)$. By making a dyadic dissection of $[2\pi\beta x-F(\beta),2\pi\beta x+F(\beta)]$, in order to estimate (7.2) it suffices to consider the integral over intervals $[T_{1},2T_{1}]$ with $0\leqslant T_{1}\ll F(\beta)$. Indeed, an application of Lemma 2.3 enables one to obtain for $l=1,2$ the estimate
+$\displaystyle\sum_{\chi\,(\mathrm{mod}\,q_{1})}\int_{T_{1}}^{2T_{1}}\bigg|\sum_{n_{j_{l}}\sim\frac{N_{j_{l}}}{q_{j_{l}}d_{l}}}\frac{\chi(n_{j_{l}})}{n_{j_{l}}^{1/2+it}}\bigg|^{4}\,\mathrm{d}t$ $\displaystyle\ll(\log x)^{O(1)}q_{1}T_{1}+\frac{N_{j_{l}}^{2}}{(1+T_{1}^{3})}.$
+We then deduce from Hölder’s inequality, the above estimate and Lemma 2.1 that
+$\displaystyle\sum_{q_{1},\chi}\sum_{\begin{subarray}{c}d_{1}\mid\frac{q_{0}}{q_{R}\cdots q_{j_{1}}}\\
+d_{2}\mid\frac{q_{0}}{q_{R}\cdots q_{j_{2}}}\end{subarray}}(d_{1}d_{2})^{-1/2}\int_{T_{1}}^{2T_{1}}\prod_{l=1,2}\bigg|\sum_{n_{j_{l}}\sim\frac{N_{j_{l}}}{q_{j_{l}}d_{l}}}\frac{\chi(n_{j_{l}})}{n_{j_{l}}^{1/2+it}}\bigg|\biggl|\prod_{j^{\prime}\in[2k+1]\backslash\left\{j_{1},j_{2}\right\}}N_{j^{\prime},\mathbf{q}}\Big(\frac{1}{2}+it,\chi\Big)\biggr|\,\mathrm{d}t$
+$\displaystyle\ll$ $\displaystyle q^{\varepsilon/10}(\log x)^{O(1)}\Bigl(q_{1}T_{1}+\frac{N_{j_{1}}^{2}}{(1+T_{1}^{3})}\Bigr)^{1/4}\Bigl(q_{1}T_{1}+\frac{N_{j_{2}}^{2}}{(1+T_{1}^{3})}\Bigr)^{1/4}\Bigl(q_{1}T_{1}+\frac{x}{N_{j_{1}}N_{j_{2}}}\Bigr)^{1/2}$
+$\displaystyle\ll$ $\displaystyle q^{\varepsilon/10}(\log x)^{O(1)}\Big(qT_{1}+\frac{(qN_{j_{1}}N_{j_{2}})^{1/2}}{(1+T_{1})}+q^{3/4}\max(N_{j_{1}}^{1/2},N_{j_{2}}^{1/2})+(qT_{1})^{1/2}\Big(\frac{x}{N_{j_{1}}N_{j_{2}}}\Big)^{1/2}$
+$\displaystyle+\frac{x^{1/2}}{1+T_{1}^{3/2}}+q^{1/4}\max(N_{j_{1}}^{1/2},N_{j_{2}}^{1/2})\Big(\frac{x}{(1+T_{1})N_{j_{1}}N_{j_{2}}}\Big)^{1/2}\Big)$
+$\displaystyle\ll$ $\displaystyle q^{\varepsilon/10}(\log x)^{O(1)}\Bigg(qT_{q}(\beta)+(qN_{j_{1}}N_{j_{2}})^{1/2}+q^{3/4}\Big(\frac{x}{H}\Big)^{1/2+\varepsilon}$
+$\displaystyle+\Big((qT_{1})^{1/2}+q^{1/4}\Big(\frac{x}{H}\Big)^{1/2+\varepsilon}\Big)\Big(\frac{x}{N_{j_{1}}N_{j_{2}}}\Big)^{1/2}+\frac{x^{1/2}}{1+T_{1}^{3/2}}\Bigg),$
+where we used that $N_{j_{1}},N_{j_{2}}\ll(x/H)^{1+\varepsilon}$. We then note that by assumption, $N_{j_{1}}N_{j_{2}}\ll(x/H)^{2}x^{2\varepsilon}\ll x^{1-4\varepsilon}.$ Moreover, $N_{j_{1}}N_{j_{2}}\gg(x/H)^{4/3}\gg T_{q}(\beta)x^{4\varepsilon}\gg T_{1}x^{4\varepsilon}$ and $q^{1/4}\ll H^{1/2}x^{-1/4}$. Therefore, the preceding term is bounded above by
+$\displaystyle(\log x)^{O(1)}\Big(q^{1+\varepsilon/10}T_{q}(\beta)+(qx)^{1/2}x^{-\varepsilon}+(qx)^{1/2+\varepsilon}\frac{H^{1/6}}{x^{1/6}}+\frac{q^{\varepsilon}x^{1/2}}{1+T_{1}^{3/2}}\Big).$
+Since $H\leqslant x^{17/20}$ then the third term is $O((qx)^{1/2}x^{-\varepsilon})$. Moreover, recalling that $q>(\log x)^{A}$ one has $(\log x)^{O(1)}q^{\varepsilon}x^{1/2}(1+T_{1}^{3/2})^{-1}\ll q^{1/2}x^{1/2}(\log x)^{-A/3}$, which would suffice since $\beta\leqslant x/H^{2}$. It is also worth noting that $qT_{q}(\beta)\ll(qx)^{1/2}x^{-\varepsilon/4}$. Consequently,
+$q^{1+\varepsilon/10}T_{q}(\beta)+(qx)^{1/2}x^{-\varepsilon}+\frac{q^{\varepsilon}x^{1/2}}{1+T_{1}^{3/2}}\ll(qx)^{1/2}(\log x)^{-A/3}.$
+This completes the proof.
+∎
+8. Type III estimates
+In this section, we study mean values of products of three Dirichlet polynomials, leading to what we call the Type III estimates. We use the large-value estimates in Theorem 2.4. The proof is somewhat lengthy because it requires splitting the analysis into several cases depending on the sizes of the variables and the corresponding estimate which applies in each case. The guiding principle is to use (2.6) or (2.7) when the parameter $\sigma$ (in the proof) lies in $[7/10,8/10]$, and the classical bound (2.5) otherwise.   Lemma 8.1 (Type III estimate).
+Let $\mu_{\bm{N}}$ be as in (4.2). Suppose that there exists a disjoint partition $J_{1}\sqcup J_{2}\sqcup J_{3}=\{1,\ldots,2k+1\}$ and parameters
+$M_{1}=\prod_{j\in J_{1}}N_{j},\ \ \ \ \ \ \ \ \ \ \ \ M_{2}=\prod_{j\in J_{2}}N_{j},\ \ \ \ \ \ \ \ \ \ \ \ M_{3}=\prod_{j\in J_{3}}N_{j},$
+such that $M_{1}M_{2}M_{3}\asymp x$, with $M_{2}\leqslant M_{1}$ and
+(8.1)  $M_{2}\gg(x/H)^{4/5+2\varepsilon},\ \ \ \ \ x^{4/25}\ll M_{3}\ll x^{1/5},\ \ \ \ \ \ M_{1}\ll H^{10}x^{-16/3-\varepsilon}$
+and
+(8.2)  $M_{2}^{1/2}M_{3}\ll x^{2/5}.$
+Then, whenever $x^{29/50+\varepsilon}\leqslant H\leqslant x^{32/55}$ one has
+$\sup_{\alpha\in\mathfrak{m}}\Big|\sum_{x<n\leqslant x+H}\mu_{\bm{N}}(n)e(\alpha n)\Big|\ll H(\log x)^{-A}.$      Proof.
+Set $Q=x^{2/25+\varepsilon}$ in (4.3). As above, we may assume that $\beta$ is non-negative. Thus by Dirichlet approximation there exist $a\in\mathbb{Z}$ and $q\in\mathbb{N}$ with $(a,q)=1$ and such that
+(8.3)  $q\leqslant x^{2/25+\varepsilon},\ \ \ \ \ \ \ \ \ \ \ \ 0\leqslant\beta=\alpha-a/q\leqslant\frac{1}{qx^{2/25+\varepsilon}}.$
+As in the proof of Lemma 7.1, we introduce for further convenience the function $F(\beta)=T_{q}(\beta)$ if $\beta\leqslant x(\log x)^{A/3}/H^{2}$ and $F(\beta)=2\beta H$ if $\beta>x(\log x)^{A/3}/H^{2}$. Then, by a similar argument as in previous sections,
+$\displaystyle\sum_{q_{0}q_{1}=q\atop q_{0}\leqslant\exp((\log x)^{1/2})}\sum_{\chi\,(\mathrm{mod}\,q_{1})}\int_{2\pi\beta x-F(\beta)}^{2\pi\beta x+F(\beta)}\lvert D_{\mu_{\bm{N}}}(1/2+it,\chi)\rvert dt$
+$\displaystyle\ll\sum_{q_{1},\chi}\int_{2\pi\beta x-F(\beta)}^{2\pi\beta x+F(\beta)}\prod_{j\in J_{1}}\lvert N_{j,\mathbf{q}}(1/2+it,\chi)\rvert\prod_{j\in J_{2}}\lvert N_{j,\mathbf{q}}(1/2+it,\chi)\rvert\prod_{j\in J_{3}}\lvert N_{j,\mathbf{q}}(1/2+it,\chi)\rvert dt,$
+where $\sum_{q_{1},\chi}$ denotes the sum $\sum_{q_{0}q_{1}=q}\sum_{q_{R}q_{1}^{\prime}q_{2}\cdots q_{2k-1}=q_{0}}\sum_{\chi\,(\mathrm{mod}\,q_{1})}$ with the restriction $q_{0}\leqslant\exp((\log x)^{1/2})$. We then write
+$\prod_{j\in J_{1}}N_{j,\mathbf{q}}(s,\chi)=\sum_{m\sim M}a_{m}\chi(m)m^{-s},\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \prod_{j\in J_{2}}N_{j,\mathbf{q}}(s,\chi)=\sum_{n\sim N}b_{n}\chi(n)n^{-s}$
+and
+$\prod_{j\in J_{3}}N_{j,\mathbf{q}}(s,\chi)=\sum_{r\sim R}c_{r}\chi(r)r^{-s},$
+where
+$M=M_{1}/r_{1},\ \ \ \ \ \ \ \ \ \ N=M_{2}/r_{2},\ \ \ \ \ \ \ \ \ \ R=M_{3}/r_{3}$
+and $r_{1}r_{2}r_{3}=q_{0}$, with $a_{m},b_{n},c_{r}$ being divisor-bounded functions. Meanwhile, since $q_{0}=r_{1}r_{2}r_{3}\leqslant\exp((\log x)^{1/2})$ and $M_{2}\leqslant M_{1}$, we may assume, without loss of generality, that $N\leqslant M$.
+In order to prove the lemma, Propositions 5.1 and 5.4 reduce matters to showing that
+$\sum_{q_{0}q_{1}=q\atop q_{0}\leqslant\exp((\log x)^{1/2})}\sum_{q_{R}q_{1}^{\prime}q_{2}\cdots q_{2k-1}=q_{0}}\sum_{\chi\,(\mathrm{mod}\,q_{1})}\int_{2\pi\beta x-F(\beta)}^{2\pi\beta x+F(\beta)}\prod_{1\leqslant l\leqslant 3}\prod_{j\in J_{l}}\lvert N_{j,\mathbf{q}}(1/2+it,\chi)\rvert\,dt$
+is $O((qx)^{1/2}(\log x)^{-A})$ when $\beta\leqslant x(\log x)^{A/3}/H^{2}$, and $O((q\beta)^{1/2}H(\log x)^{-A})$ when $\beta>x(\log x)^{A/3}/H^{2}$. We now pass to a discretized formulation. We say that a set $\mathcal{S}_{q_{1}}$ of pairs $(t,\chi)$, where $t\in[2\pi\beta x-F(\beta),2\pi\beta x+F(\beta)]$ and $\chi$ is a character $\,(\mathrm{mod}\,q_{1})$, is well-spaced if, whenever $(t_{1},\chi),(t_{2},\chi)\in\mathcal{S}_{q_{1}}$ with $t_{1}\neq t_{2}$, one has
+$2\pi\beta x-F(\beta)<t_{1},t_{2}<2\pi\beta x+F(\beta),\qquad|t_{1}-t_{2}|\geqslant 1.$
+Let $s\in\mathbb{C}$ with $\Re s=1/2$ and $\Im s=t$. It therefore suffices to prove that, for any fixed $1/2\leqslant\sigma_{1},\sigma_{2},\sigma_{3}\leqslant 1$ and any well-spaced set $\mathcal{S}_{q_{1}}$ such that every $(t,\chi)\in\mathcal{S}_{q_{1}}$ satisfies
+$\Big\lvert\sum_{m\sim M}a_{m}\chi(m)m^{-s}\Big\rvert\asymp M^{\sigma_{1}-\frac{1}{2}},\ \ \ \Big\lvert\sum_{n\sim N}a_{n}\chi(n)n^{-s}\Big\rvert\asymp N^{\sigma_{2}-\frac{1}{2}},\ \ \\
+\Big\lvert\sum_{r\sim R}a_{r}\chi(r)r^{-s}\Big\rvert\asymp R^{\sigma_{3}-\frac{1}{2}},$
+one then has
+(8.4)  $\displaystyle\sum_{q_{0}q_{1}=q}d_{6k+3}(q_{0})\lvert\mathcal{S}_{q_{1}}\rvert M^{\sigma_{1}}N^{\sigma_{2}}R^{\sigma_{3}}\ll q^{1/2}x(\log x)^{-A}\quad\text{ if }0\leqslant\beta\leqslant x(\log x)^{A/3}/H^{2}$
+and
+(8.5)  $\displaystyle\sum_{q_{0}q_{1}=q}d_{6k+3}(q_{0})\lvert\mathcal{S}_{q_{1}}\rvert M^{\sigma_{1}}N^{\sigma_{2}}R^{\sigma_{3}}\ll\frac{(q\beta)^{1/2}Hx^{1/2}}{(\log x)^{A}}\quad\text{ if }\beta>x(\log x)^{A/3}/H^{2}.$
+We shall divide the analysis into several cases according to the sizes of $\beta$ and $q$. In most of the occasions it will suffice to bound the sums over the divisor factors crudely by $d(q)d_{6k+3}(q)\ll q^{\varepsilon}$. We shall also write $\mathcal{S}$ in lieu of $\mathcal{S}_{q_{1}}$ for simplicity.
+Case 1. $\beta\leqslant x(\log x)^{A/3}/H^{2}$
+In this context, we recall that (8.4) is the desired estimate. Applying (2.5) to the Dirichlet polynomial running over $m$, we obtain
+$|\mathcal{S}|\ll(\log x)^{O(1)}M^{2-2\sigma_{1}}+\frac{qx^{1+\frac{\varepsilon}{100}}}{H}M^{\min\{1-2\sigma_{1},\,4-6\sigma_{1}\}}.$
+Moreover, when $M\leqslant(qx/H)^{5/6}$, the assumptions
+$q\leqslant x^{2/25+\varepsilon},\qquad M\geqslant(x/H)^{4/5+2\varepsilon},\qquad H\leqslant x^{3/5}$
+imply that
+$(qx/H)^{2/3}\leqslant\frac{x^{18/25+2\varepsilon/3}}{H^{2/3}}\leqslant(x/H)^{4/5+2\varepsilon}\leqslant M,$
+and similarly for $N$. Thus, in this regime, (2.6) gives
+$|\mathcal{S}|\ll(\log x)^{O(1)}M^{2-2\sigma_{1}}+\frac{qx^{1+\frac{\varepsilon}{100}}}{H}M^{12/5-4\sigma_{1}}.$
+Combining the preceding two estimates, we obtain
+(8.6)  $|\mathcal{S}|\ll(\log x)^{O(1)}M^{2-2\sigma_{1}}+\frac{qx^{1+\frac{\varepsilon}{100}}}{H}M^{\min\{1-2\sigma_{1},\,12/5-4\sigma_{1},\,4-6\sigma_{1}\}}$
+provided that $M\leqslant(qx/H)^{5/6}$. On the other hand, if $M>(qx/H)^{5/6}$ it transpires from (2.7) that
+(8.7)  $\displaystyle|\mathcal{S}|\ll(\log x)^{O(1)}M^{2-2\sigma_{1}}+x^{\frac{\varepsilon}{100}}\Big(\frac{qx}{H}\Big)^{1/2}M^{3-4\sigma_{1}}.$
+We now define some auxiliary functions $f_{M}$ and $h_{M}$ as follows. If $M\leqslant(qx/H)^{5/6}$, set
+(8.8)  $\displaystyle f_{M}(\sigma)=\begin{cases}1-2\sigma,&1/2\leqslant\sigma\leqslant 7/10,\\
+12/5-4\sigma,&7/10\leqslant\sigma\leqslant 8/10,\\
+4-6\sigma,&8/10\leqslant\sigma\leqslant 1,\end{cases}\qquad\text{and}\qquad h_{M}(\sigma)=1.$
+If instead $M\geqslant(qx/H)^{5/6}$, we set
+$f_{M}(\sigma)=\begin{cases}1-2\sigma,&\text{if $qx/H\leqslant M^{4-4\sigma}$},\\
+3-4\sigma,&\text{otherwise},\end{cases}\qquad h_{M}(\sigma)=\begin{cases}1,&\text{if $qx/H\leqslant M^{4-4\sigma}$},\\
+1/2,&\text{otherwise}.\end{cases}$
+For simplicity, we write $f$ and $h$ in place of $f_{M}$ and $h_{M}$ when no confusion can arise. Therefore, applying (8.6) if $M\leqslant(qx/H)^{5/6}$, and (8.7) and (2.5) when $M>(qx/H)^{5/6}$ one always has
+(8.9)  $\displaystyle|\mathcal{S}|\ll(\log x)^{O(1)}M^{2-2\sigma_{1}}+x^{\frac{\varepsilon}{100}}\left(\frac{qx}{H}\right)^{h_{M}(\sigma_{1})}M^{f_{M}(\sigma_{1})}.$
+Similarly, it transpires that
+(8.10)  $\lvert\mathcal{S}\rvert\ll(\log x)^{O(1)}N^{2-2\sigma_{2}}+x^{\frac{\varepsilon}{100}}\Big(\frac{qx}{H}\Big)^{h_{N}(\sigma_{2})}N^{f_{N}(\sigma_{2})}.$
+For the $R$-polynomial, we notice first that for any positive integer $g$ one has from Montgomery–Halász–Huxley’s large value estimates (equation (2.5)) that
+(8.11)  $\displaystyle|\mathcal{S}|\ll x^{\frac{\varepsilon}{100}}\Big(R^{2g(1-\sigma_{3})}+\frac{qx}{H}R^{g(4-6\sigma_{3})}\Big).$
+Moreover, if one further has
+$\Big(\frac{qx}{H}\Big)^{2/3}\leqslant R^{g}\leqslant\Big(\frac{qx}{H}\Big)^{5/6}$
+then one may apply the bound (2.6) to deduce that
+(8.12)  $\lvert\mathcal{S}\rvert\ll x^{\frac{\varepsilon}{100}}\Big(R^{2g(1-\sigma_{3})}+\frac{qx}{H}R^{gf(\sigma_{3})}\Big),$
+where $f(\sigma_{3})$ is as in (8.8).
+In what follows, we write $V=\sum_{q_{0}q_{1}=q}d_{6k+3}(q_{0})\lvert\mathcal{S}\rvert M^{\sigma_{1}}N^{\sigma_{2}}R^{\sigma_{3}}$. By (8.4) it suffices to prove that, for all $1/2\leqslant\sigma_{1},\sigma_{2},\sigma_{3}\leqslant 1$, then
+$V=\sum_{q_{0}q_{1}=q}d_{6k+3}(q_{0})\lvert\mathcal{S}\rvert M^{\sigma_{1}}N^{\sigma_{2}}R^{\sigma_{3}}\ll q^{1/2}x(\log x)^{-A}.$
+We shall divide the analysis into four cases according to whether the diagonal terms dominate in (8.9) and in (8.10).
+Case 1.1
+If both the condition $(\log x)^{O(1)}M^{2-2\sigma_{1}}\geqslant x^{\frac{\varepsilon}{100}}\big(\frac{qx}{H}\big)^{h(\sigma_{1})}M^{f(\sigma_{1})}$ and its counterpart $(\log x)^{O(1)}N^{2-2\sigma_{2}}\geqslant x^{\frac{\varepsilon}{100}}\big(\frac{qx}{H}\big)^{h(\sigma_{2})}N^{f(\sigma_{2})}$ hold. We first assume that $q\geqslant(\log x)^{3A}$ and note from Cauchy-Schwarz inequality, (8.9) and (8.10) that
+$\displaystyle V$ $\displaystyle\ll(\log x)^{O(1)}\sum_{q_{0}q_{1}=q}d_{6k+3}(q_{0})\big(M^{2-2\sigma_{1}}N^{2-2\sigma_{2}}\big)^{1/2}M^{\sigma_{1}}N^{\sigma_{2}}R$
+$\displaystyle\ll(\log x)^{O(1)}x\sum_{q_{0}q_{1}=q}\frac{d_{6k+3}(q_{0})}{q_{0}}\ll q^{1/2}x(\log x)^{-A}.$
+If instead $q\leqslant(\log x)^{3A}$, observing that $a_{r}$ may be expressed as the Dirichlet convolution of $\mu,\log\cdot$ and $1_{[N_{i},2N_{i}]}$ and deducing that $|t|>(\log x)^{4A}$ by employing a similar argument to that in (6.3), we have from Lemma 2.6 that
+(8.13)  $\displaystyle\Big|\sum_{r\sim R}\frac{a_{r}\chi(r)}{r^{1/2+it}}\Big|\ll R^{1/2}(\log x)^{-3A/2},$
+and therefore,
+$\displaystyle V$ $\displaystyle\ll(\log x)^{O(1)}\sum_{q_{0}q_{1}=q}d_{6k+3}(q_{0})(M^{2-2\sigma_{1}}N^{2-2\sigma_{2}})^{1/2}M^{\sigma_{1}}N^{\sigma_{2}}R(\log x)^{-3A/2}$
+$\displaystyle\ll(\log x)^{O(1)-3A/2}x\sum_{q_{0}q_{1}=q}\frac{d_{6k+3}(q_{0})}{q_{0}}\ll q^{1/2}x(\log x)^{-A}.$
+Case 1.2
+If both the condition $(\log x)^{O(1)}M^{2-2\sigma_{1}}\leqslant x^{\frac{\varepsilon}{100}}\big(\frac{qx}{H}\big)^{h(\sigma_{1})}M^{f(\sigma_{1})}$ and its counterpart $(\log x)^{O(1)}N^{2-2\sigma_{2}}\leqslant x^{\frac{\varepsilon}{100}}\big(\frac{qx}{H}\big)^{h(\sigma_{2})}N^{f(\sigma_{2})}$ hold. As suggested by the definitions of $f(\sigma)$ and $h(\sigma)$, we must further organise the analysis according to the size of $q$.
+Case 1.2 (i)
+Suppose that $M,N\leqslant(qx/H)^{5/6}$. Then (8.9) yields
+$|\mathcal{S}|\ll\frac{qx^{1+\frac{\varepsilon}{100}}}{H}M^{f_{M}(\sigma_{1})},$
+where $f_{M}(\sigma_{1})$ is as in (8.8); the analogous estimate holding with $N$ and $\sigma_{2}$ in lieu of $M$ and $\sigma_{1}$. Therefore, given any real number $1/4\leqslant a\leqslant 1/2$, one has
+(8.14)  $\displaystyle|\mathcal{S}|^{a}M^{\sigma_{1}}\ll x^{\frac{a\varepsilon}{100}}(qx/H)^{a}M^{af(\sigma_{1})+\sigma_{1}}\ll x^{\frac{a\varepsilon}{100}}(qx/H)^{a}M^{\frac{7-4a}{10}}.$
+Here, the second bound follows by noticing from the definition of $f(\sigma)$ in (8.8) that for every $1/4\leqslant a<1/2$, the inequality
+(8.15)  $af(\sigma)+\sigma\leqslant af(7/10)+7/10=\frac{7-4a}{10}$
+holds, where we essentially used the fact that the maximum of the left side of the above line is attained when $\sigma=7/10$.
+We first consider the range $\Big(\frac{qx}{H}\Big)^{2/3}\leqslant R^{2}\leqslant\Big(\frac{qx}{H}\Big)^{5/6}$ so that (8.12) is applicable. We may take $c_{1}=\frac{1}{4}$, $a_{1}=b_{1}=3/8$, and $c_{2}=1/8$, $a_{2}=b_{2}=7/16$. Then, using the bound (8.14) for both the $M$-polynomial and $N$-polynomial in conjunction with (8.12) for the choice $g=2$ for the $R$-polynomial gives
+$\displaystyle x^{-\varepsilon/10}V\ll$ $\displaystyle\left(\frac{qx}{H}M^{f(\sigma_{1})}\right)^{a_{1}}\left(\frac{qx}{H}N^{f(\sigma_{2})}\right)^{b_{1}}\left(R^{4(1-\sigma_{3})}\right)^{c_{1}}M^{\sigma_{1}}N^{\sigma_{2}}R^{\sigma_{3}}$
+$\displaystyle+\left(\frac{qx}{H}M^{f(\sigma_{1})}\right)^{a_{2}}\left(\frac{qx}{H}N^{f(\sigma_{2})}\right)^{b_{2}}\left(\frac{qx}{H}R^{24/5-8\sigma_{3}}\right)^{c_{2}}M^{\sigma_{1}}N^{\sigma_{2}}R^{\sigma_{3}}$
+$\displaystyle=$ $\displaystyle\left(\frac{qx}{H}\right)^{a_{1}+b_{1}}M^{a_{1}f(\sigma_{1})+\sigma_{1}}N^{b_{1}f(\sigma_{2})+\sigma_{2}}R+\frac{qx}{H}M^{a_{2}f(\sigma_{1})+\sigma_{1}}N^{b_{2}f(\sigma_{2})+\sigma_{2}}R^{3/5}.$
+Consequently, it follows from the second estimate in (8.14) that
+$\displaystyle V\ll$ $\displaystyle x^{\varepsilon/10}\Big(\Big(\frac{qx}{H}\Big)^{a_{1}+b_{1}}(MN)^{\frac{7-4a_{1}}{10}}R+\frac{qx}{H}(MN)^{\frac{7-4a_{2}}{10}}R^{3/5}\Big)$
+$\displaystyle\ll$ $\displaystyle x^{\varepsilon/10}\Big(\Big(\frac{qx}{H}\Big)^{3/4}(MN)^{11/20}R+\frac{qx}{H}(MN)^{21/40}R^{3/5}\Big)$
+$\displaystyle\ll$ $\displaystyle q^{1/2}x^{1+\varepsilon/10}\Big(\frac{q^{1/4}x^{3/10}R^{9/20}}{H^{3/4}}+q^{1/2}x^{21/40}R^{3/40}H^{-1}\Big),$
+where in the last inequality we have employed the fact that $MNR\ll x$. Using the assumptions $q\ll x^{2/25+\varepsilon}$, $R\ll x^{1/5}$ (from (8.1)), and $H\geqslant x^{29/50+\varepsilon}$, and rescaling $\varepsilon$ if necessary, we obtain
+$V\ll q^{1/2}x^{1+\varepsilon/10}\big(x^{\frac{1}{50}+\frac{3}{10}+\frac{9}{100}-\frac{87}{200}+\varepsilon}+x^{\frac{1}{25}+\frac{21}{40}+\frac{3}{200}-\frac{29}{50}-\varepsilon/2}\big)\ll q^{1/2}x^{1-\varepsilon/10},$
+as desired.
+We next assume that either $R<\Big(\frac{qx}{H}\Big)^{1/3}$ or $R>(qx/H)^{5/12}$. Let $g\geqslant 1$ be an integer to be specified later. We now take $c_{1}=(2g)^{-1}$, $a_{1}=b_{1}=\frac{1}{2}(1-c_{1})$, and $c_{2}=(6g)^{-1}$, $a_{2}=b_{2}=\frac{1}{2}(1-c_{2})$ and apply the estimates in (8.9) and (8.11), to obtain
+$\displaystyle x^{-\varepsilon}V\ll$ $\displaystyle\Big(\Big(\frac{qx}{H}\Big)M^{f(\sigma_{1})}\Big)^{a_{1}}\Big(\Big(\frac{qx}{H}\Big)N^{f(\sigma_{2})}\Big)^{b_{1}}(R^{g(2-2\sigma_{3})})^{c_{1}}M^{\sigma_{1}}N^{\sigma_{2}}R^{\sigma_{3}}$
+$\displaystyle+\Big(\Big(\frac{qx}{H}\Big)M^{f(\sigma_{1})}\Big)^{a_{2}}\Big(\Big(\frac{qx}{H}\Big)N^{f(\sigma_{2})}\Big)^{b_{2}}\Big(\frac{qx}{H}R^{g(4-6\sigma_{3})}\Big)^{c_{2}}M^{\sigma_{1}}N^{\sigma_{2}}R^{\sigma_{3}}$
+(8.16)  $\displaystyle=$ $\displaystyle\Big(\frac{qx}{H}\Big)^{a_{1}+b_{1}}M^{a_{1}f(\sigma_{1})+\sigma_{1}}N^{b_{1}f(\sigma_{2})+\sigma_{2}}R+\frac{qx}{H}M^{a_{2}f(\sigma_{1})+\sigma_{1}}N^{b_{2}f(\sigma_{2})+\sigma_{2}}R^{2/3}.$
+Consequently, it follows from (8.14) and the fact that $MNR\ll x$ that
+$\displaystyle V$ $\displaystyle\ll\Big(\frac{qx}{H}\Big)^{2a_{1}}(MN)^{\frac{7-4a_{1}}{10}}R+\Big(\frac{qx}{H}\Big)(MN)^{\frac{7-4a_{2}}{10}}R^{2/3}$
+$\displaystyle\ll\Big(\frac{qx}{H}\Big)^{1-\frac{1}{2g}}(MN)^{\frac{1}{2}+\frac{1}{10g}}R+\Big(\frac{qx}{H}\Big)(MN)^{\frac{1}{2}+\frac{1}{30g}}R^{2/3}$
+$\displaystyle\ll q^{1/2}x^{1+\varepsilon}\Big(\frac{q^{1/2-1/2g}x^{1/2-2/5g}R^{1/2-1/10g}}{H^{1-1/2g}}+\frac{q^{1/2}x^{1/2+1/30g}R^{1/6-1/30g}}{H}\Big),$
+whence taking $g=3$ yields
+(8.17)  $\displaystyle V$ $\displaystyle\ll q^{1/2}x^{1+\varepsilon}\Big(\frac{q^{1/3}x^{11/30}R^{7/15}}{H^{5/6}}+q^{1/2}x^{23/45}R^{7/45}H^{-1}\Big).$
+We shall then assume first that $R^{3}<qx/H$ and insert the above bound into the previous estimate to obtain
+$V\ll q^{1/2}x^{1+\varepsilon}\Big(\frac{q^{22/45}x^{47/90}}{H^{89/90}}+q^{149/270}x^{76/135}H^{-142/135}\Big).$
+Consequently, by the assumption $q\leqslant x^{2/25+\varepsilon}$, it transpires that
+$V\ll q^{1/2}x^{1+\varepsilon}\Big(\frac{x^{421/750+\varepsilon}}{H^{89/90}}+x^{683/1125+\varepsilon}H^{-142/135}\Big).$
+The preceding bound is acceptable whenever $H\geqslant\max(x^{1263/2225+3\varepsilon},x^{2049/3550+3\varepsilon}),$ as desired. Note that both of the above exponents are $<29/50$.
+We then assume instead that $q\leqslant R^{12/5}Hx^{-1}$. It follows from (8.17) and the restriction $R\ll x^{1/5}$ at the statement of the proposition that
+$V\ll q^{1/2}x^{1+\varepsilon}\Big(\frac{x^{1/30}R^{19/15}}{H^{1/2}}+\frac{x^{1/90}R^{61/45}}{H^{1/2}}\Big)\ll q^{1/2}x^{1+\varepsilon}(x^{43/150}H^{-1/2}+x^{127/450}H^{-1/2}),$
+which delivers the desired result once $H\geqslant x^{43/75+3\varepsilon}$ and $H\geqslant x^{127/225+3\varepsilon}$.
+Case 1.2 (ii)
+We suppose next that $N\leqslant(qx/H)^{5/6}\leqslant M$. Under the latter assumption, equation (8.9) shows that for any real number $1/4\leqslant a\leqslant 1/2$ one has
+$|\mathcal{S}|^{a}M^{\sigma_{1}}\ll\begin{cases}\big(qx^{1+\frac{\varepsilon}{100}}/H\big)^{a}M^{a(1-2\sigma_{1})+\sigma_{1}}\qquad&\text{ if }\frac{qx}{H}\leqslant M^{4-4\sigma_{1}};\\
+\big(qx^{1+\frac{\varepsilon}{100}}/H\big)^{a/2}M^{a(3-4\sigma_{1})+\sigma_{1}}&\text{ otherwise}.\end{cases}$
+We thus conclude that
+(8.18)  $\displaystyle|\mathcal{S}|^{a}M^{\sigma_{1}}\ll x^{\frac{a\varepsilon}{100}}M^{1-a}(qx/H)^{3a/2-1/4}$
+uniformly for $1/2\leqslant\sigma_{1}\leqslant 1$ and $1/4\leqslant a\leqslant 1/2$, where we essentially used the fact that the maximum is attained when $qx/H\asymp M^{4-4\sigma_{1}}$. Since $N\leqslant(qx/H)^{5/6}$, the inequality (8.14) also holds with $M$ and $\sigma_{1}$ replaced by $N$ and $\sigma_{2}$, respectively.
+We still assume first that $(qx/H)^{2/3}\leqslant R^{2}\leqslant(qx/H)^{5/6}$. A similar procedure as the one in Case 1.2 (i) would ultimately lead to a worse exponent for $H$, and hence one is forced to deploy a finer argument. Indeed, we note that whenever $f(\sigma)$ is defined as in (8.8), one has for any real $c\in[1/8,1/4]$ the inequality
+$2cf(\sigma)+\sigma\leqslant 2cf(7/10)+7/10=\frac{7-8c}{10}.$
+Therefore, we conclude from the bound (8.12) corresponding to the $R$-polynomial, the estimate (8.18) for the $M$-polynomial, the estimate (8.14) for the $N$-polynomial, and the choice of parameters $(a_{1},b_{1},c_{1})=(1/2,1/4,1/4)$ whenever the first term in (8.12) dominates, and $(a_{2},b_{2},c_{2})=(1/2,3/8,1/8)$ whenever the second one dominates, that
+$\displaystyle x^{-\varepsilon/10}V\ll$ $\displaystyle\Big(\big(\frac{qx}{H}\big)^{h(\sigma_{1})}M^{f(\sigma_{1})}\Big)^{a_{1}}\Big(\frac{qx}{H}N^{f(\sigma_{2})}\Big)^{b_{1}}\Big(R^{4-4\sigma_{3}}\Big)^{c_{1}}M^{\sigma_{1}}N^{\sigma_{2}}R^{\sigma_{3}}$
+$\displaystyle+\Big(\big(\frac{qx}{H}\big)^{h(\sigma_{1})}M^{f(\sigma_{1})}\Big)^{a_{2}}\Big(\frac{qx}{H}N^{f(\sigma_{2})}\Big)^{b_{2}}\Big(\frac{qx}{H}R^{2f(\sigma_{3})}\Big)^{c_{2}}M^{\sigma_{1}}N^{\sigma_{2}}R^{\sigma_{3}}$
+$\displaystyle\ll$ $\displaystyle\Big(\frac{qx}{H}\Big)^{\frac{3a_{1}}{2}-\frac{1}{4}+b_{1}}M^{1-a_{1}}N^{\frac{7-4b_{1}}{10}}R+\Big(\frac{qx}{H}\Big)^{\frac{3a_{2}}{2}-\frac{1}{4}+b_{2}+c_{2}}M^{1-a_{2}}N^{\frac{7-4b_{2}}{10}}R^{\frac{7-8c_{2}}{10}}$
+$\displaystyle\ll$ $\displaystyle\Big(\frac{qx}{H}\Big)^{3/4}M^{1/2}N^{3/5}R+\Big(\frac{qx}{H}\Big)M^{1/2}N^{11/20}R^{3/5}.$
+Since $MNR\ll x$, we now bound the first term employing the assumptions $q\leqslant x^{2/25+\varepsilon},R\ll x^{1/5}$ and $N\leqslant(qx/H)^{5/6}$. This then yields
+$\displaystyle V\ll$ $\displaystyle q^{1/2}x^{1+\varepsilon/10}\Big(\big(\frac{qx}{H^{3}}\big)^{1/4}N^{1/10}R^{1/2}+q^{1/2}H^{-1}x^{1/2}N^{1/20}R^{1/10}\Big)$
+$\displaystyle\ll$ $\displaystyle q^{1/2}x^{1+\varepsilon/10}\Big(x^{23/50}H^{-5/6}+x^{\frac{27}{50}}H^{-1}N^{1/20}R^{1/10}\Big).$
+The first term is acceptable provided that $H\gg x^{0.58+\varepsilon}$. For the second one, one gets the desired bound whenever $N^{1/2}R\ll x^{2/5}$ and $H\gg x^{0.58+\varepsilon}$. This completes the analysis of the present case, since the latter condition follows from (8.2).
+We now assume that either $R<\big(\frac{qx}{H}\big)^{1/3}$ or $R>\big(\frac{qx}{H}\big)^{5/12}$. In this case, we apply the estimate (8.11) to the $R$-polynomial. Arguing as in (8.16) but using (8.18) to estimate the $M$-polynomial and taking $c_{1}=(2g)^{-1}$, $a_{1}=b_{1}=\frac{1}{2}(1-c_{1})$, and $c_{2}=(6g)^{-1}$, $a_{2}=b_{2}=\frac{1}{2}(1-c_{2})$ gives
+$V\ll x^{\varepsilon/50}\Big(\Big(\frac{qx}{H}\Big)^{\frac{3a_{1}}{2}-\frac{1}{4}+b_{1}}M^{1-a_{1}}N^{\frac{7-4b_{1}}{10}}R+\Big(\frac{qx}{H}\Big)^{\frac{3a_{2}}{2}-\frac{1}{4}+b_{2}+c_{2}}M^{1-a_{2}}N^{\frac{7-4b_{2}}{10}}R^{2/3}\Big).$
+Consequently,
+$V\ll x^{\varepsilon/50}\left(\Big(\frac{qx}{H}\Big)^{1-\frac{5}{8g}}M^{\frac{1}{2}+\frac{1}{4g}}N^{\frac{1}{2}+\frac{1}{10g}}R+\Big(\frac{qx}{H}\Big)^{1-\frac{1}{24g}}M^{\frac{1}{2}+\frac{1}{12g}}N^{\frac{1}{2}+\frac{1}{30g}}R^{2/3}\right).$
+Taking $g=3$ and recalling $MNR\ll x$, we then have
+$\displaystyle V$ $\displaystyle\ll x^{\varepsilon/50}\left(\Big(\frac{qx}{H}\Big)^{19/24}M^{7/12}N^{8/15}R+\Big(\frac{qx}{H}\Big)^{71/72}M^{19/36}N^{23/45}R^{2/3}\right)$
+(8.19)   $\displaystyle\ll q^{\frac{1}{2}}x^{1+\varepsilon/50}\left(q^{\frac{7}{24}}x^{\frac{13}{40}}M^{\frac{1}{20}}R^{\frac{7}{15}}H^{-\frac{19}{24}}+q^{\frac{35}{72}}x^{\frac{179}{360}}M^{\frac{1}{60}}R^{\frac{7}{45}}H^{-\frac{71}{72}}\right).$
+If $q\leqslant R^{12/5}Hx^{-1}$, we have from the condition $M\ll H^{10}x^{-16/3-\varepsilon}$ in (8.1) and $R\ll x^{1/5}$ that
+$\displaystyle V$ $\displaystyle\ll q^{\frac{1}{2}}x^{1+\varepsilon/50}\bigl(R^{\frac{7}{6}}x^{\frac{1}{30}}M^{\frac{1}{20}}H^{-\frac{1}{2}}+R^{\frac{119}{90}}x^{\frac{1}{90}}M^{\frac{1}{60}}H^{-\frac{1}{2}}\bigr)$
+$\displaystyle\ll q^{\frac{1}{2}}x^{1+\varepsilon/50}(x^{4/15}M^{1/20}H^{-1/2}+x^{62/225}M^{1/60}H^{-1/2})\ll q^{\frac{1}{2}}x^{1+\varepsilon/50}\bigl(x^{-\varepsilon/20}+x^{\frac{14}{75}}H^{-\frac{1}{3}}\bigr),$
+which is acceptable provided that $H\gg x^{14/25+\varepsilon}$.
+It only remains to handle the case when $R^{3}<qx/H$. Inserting the preceding condition into (8.19) and employing the restriction $q\ll x^{2/25+\varepsilon},$ we note that
+$\displaystyle V\ll$ $\displaystyle q^{1/2}x^{1+\varepsilon}\Big(q^{161/360}x^{173/360}M^{1/20}H^{-341/360}+q^{581/1080}x^{593/1080}M^{1/60}H^{-1121/1080}\Big)$
+$\displaystyle\ll$ $\displaystyle q^{1/2}x^{1+2\varepsilon}\Big(x^{1549/3000}M^{1/20}H^{-341/360}+x^{5329/9000}M^{1/60}H^{-1121/1080}\Big)$
+$\displaystyle\ll$ $\displaystyle q^{1/2}x^{1+2\varepsilon}\Big(x^{749/3000}H^{-161/360}+x^{4529/9000}H^{-941/1080}\Big)\ll q^{1/2}x^{1-\varepsilon},$
+where in the last inequalities we used the provisos $M\ll H^{10}x^{-16/3-\varepsilon}$ and $H\gg x^{0.58}$.
+As we assumed that $N\leqslant M$, the case $M<(qx/H)^{5/6}\leqslant N$ would not occur, whence it only remains to examine the instance in which $(qx/H)^{5/6}\leqslant\min(M,N)$.
+Case 1.2 (iii)
+Suppose that $(qx/H)^{5/6}\leqslant M,N$. In such a situation, we merely apply Montgomery–Halász–Huxley’s bound to the $R$-polynomial (equation (8.11)). We shall instead employ the estimate (8.18) for both the $N$ and the $M$-polynomial, and deduce by making the choices $c_{1}=(2g)^{-1}$, $a_{1}=b_{1}=\frac{1}{2}(1-c_{1})$, and $c_{2}=(6g)^{-1}$, $a_{2}=b_{2}=\frac{1}{2}(1-c_{2})$ that
+$\displaystyle x^{-\varepsilon}V\ll$ $\displaystyle\Big(\Big(\frac{qx}{H}\Big)^{h(\sigma_{1})}M^{f(\sigma_{1})}\Big)^{a_{1}}\Big(\Big(\frac{qx}{H}\Big)^{h(\sigma_{2})}N^{f(\sigma_{2})}\Big)^{a_{1}}\Big(R^{2g(1-\sigma_{3})}\Big)^{c_{1}}M^{\sigma_{1}}N^{\sigma_{2}}R^{\sigma_{3}}$
+$\displaystyle+\Big(\Big(\frac{qx}{H}\Big)^{h(\sigma_{1})}M^{f(\sigma_{1})}\Big)^{a_{2}}\Big(\Big(\frac{qx}{H}\Big)^{h(\sigma_{2})}N^{f(\sigma_{2})}\Big)^{a_{2}}\Big(\frac{qx}{H}R^{g(4-6\sigma_{3})}\Big)^{c_{2}}M^{\sigma_{1}}N^{\sigma_{2}}R^{\sigma_{3}}$
+$\displaystyle\ll$ $\displaystyle\Big(\frac{qx}{H}\Big)^{3a_{1}-1/2}(MN)^{1-a_{1}}R+\Big(\frac{qx}{H}\Big)^{3a_{2}-1/2+c_{2}}(MN)^{1-a_{2}}R^{2/3}.$
+We next note that $q\leqslant N^{6/5}H/x\ll(MN)^{3/5}H/x$ since $N\leqslant M$ by assumption. Therefore, the preceding bound combined with the condition $MN\ll x/R$, the proviso $x^{4/25}\ll R\ll x^{1/5}$ and the choice $g=3$ yields
+$\displaystyle V$ $\displaystyle\ll q^{1/2}x^{\varepsilon}\Big(q^{1/4}(x/H)^{3/4}(MN)^{7/12}R+q^{17/36}(x/H)^{35/36}(MN)^{19/36}R^{2/3}\Big)$
+$\displaystyle\ll q^{1/2}x^{1+\varepsilon}\Big(x^{-1/2}(NM)^{11/15}RH^{-1/2}+x^{-1/2}H^{-1/2}(NM)^{73/90}R^{2/3}\Big)$
+$\displaystyle\ll q^{1/2}x^{1+\varepsilon}\Big(x^{7/30}R^{4/15}H^{-1/2}+x^{14/45}R^{-13/90}H^{-1/2}\Big)$
+$\displaystyle\ll q^{1/2}x^{1+\varepsilon}\Big(x^{43/150}H^{-1/2}+x^{36/125}H^{-1/2}\Big)\ll q^{1/2}x^{1-\varepsilon}$
+provided that $H\geqslant x^{0.58}$. This gives the desired bound.
+Case 1.3
+If both the condition $(\log x)^{O(1)}M^{2-2\sigma_{1}}\geqslant x^{\frac{\varepsilon}{100}}\big(\frac{qx}{H}\big)^{h(\sigma_{1})}M^{f(\sigma_{1})}$ and its counterpart $(\log x)^{O(1)}N^{2-2\sigma_{2}}\leqslant x^{\frac{\varepsilon}{100}}\big(\frac{qx}{H}\big)^{h(\sigma_{2})}N^{f(\sigma_{2})}$ hold. Under these circumstances, we notice that the first term in (8.9) dominates. Therefore, we have
+$|\mathcal{S}|\ll(\log x)^{O(1)}M^{2-2\sigma_{1}};$
+while for the $N$-polynomial, the classical bound (2.5) suffices, namely
+$|\mathcal{S}|\ll\frac{qx^{1+\frac{\varepsilon}{100}}}{H}N^{g(\sigma_{2})},$
+where $g(\sigma_{2})=\min\left\{1-2\sigma_{2},4-6\sigma_{2}\right\}$. It then follows from [4, (7.2.17)] that for any real $1/6\leqslant b\leqslant 1/2$ we have
+$bg(\sigma)+\sigma\leqslant bg(3/4)+3/4=\frac{3-2b}{4}.$
+In an analogous manner as above, we employ (8.11) for the $R$-polynomial. Therefore, as in the proof of case 3 (ii) of [4, Lemma 7.3], we apply Hölder’s inequality for the choices $a_{1}=\frac{1}{2}$, $b_{1}=\frac{1}{2}-\frac{1}{2g}$, $c_{1}=\frac{1}{2g}$ and $a_{2}=\frac{1}{2}$, $b_{2}=\frac{1}{2}-\frac{1}{6g}$, $c_{2}=\frac{1}{6g}$. This gives
+$\displaystyle V\ll$ $\displaystyle x^{\varepsilon/10}\Big(MR(qx/H)^{\frac{1}{2}-\frac{1}{2g}}N^{\frac{1}{2}+\frac{1}{4g}}+MR^{2/3}(qx/H)^{\frac{1}{2}}N^{\frac{1}{2}+\frac{1}{12g}}\Big)$
+$\displaystyle\ll$ $\displaystyle q^{1/2}x^{1+\varepsilon/10}\Big((x/H)^{\frac{1}{2}-\frac{1}{2g}}N^{-\frac{1}{2}+\frac{1}{4g}}+x^{1/6}H^{-\frac{1}{2}}M^{1/3}N^{-\frac{1}{6}+\frac{1}{12g}}\Big),$
+where we employed the proviso $MNR\ll x$ in the second line and used the trivial bound $q^{-1/(2g)}\leqslant 1$ in the first one. Now taking $g=3$ delivers
+$V\ll q^{1/2}x^{1+\varepsilon/10}\Big((x/H)^{1/3}N^{-5/12}+x^{1/6}M^{1/3}N^{-5/36}H^{-1/2}\Big).$
+The first term is acceptable since, by (8.1), we have $N\gg(x/H)^{4/5+2\varepsilon}$. For the second term, since $M\ll x/(NR)$, it transpires that
+$M^{1/3}N^{-5/36}\ll x^{1/3}N^{-17/36}R^{-1/3}\ll x^{-22/225}H^{17/45}\ll H^{1/2}x^{-1/6-2\varepsilon},$
+where in the penultimate inequality we used that $N\gg(x/H)^{4/5+2\varepsilon}$ and $R\gg x^{4/25}$ by (8.1), the last inequality in the above line holding provided that $H\gg x^{31/55+100\varepsilon}$. Therefore, we are done in this case.
+Case 1.4
+If both the condition $(\log x)^{O(1)}M^{2-2\sigma_{1}}\leqslant x^{\frac{\varepsilon}{100}}\big(\frac{qx}{H}\big)^{h(\sigma_{1})}M^{f(\sigma_{1})}$ and its counterpart $(\log x)^{O(1)}N^{2-2\sigma_{2}}\geqslant x^{\frac{\varepsilon}{100}}\big(\frac{qx}{H}\big)^{h(\sigma_{2})}N^{f(\sigma_{2})}$ hold. This case is symmetrical to Case 1.3, whence no further details are thereby required.
+This completes the estimation of (8.4) for all $1/2\leqslant\sigma_{1},\sigma_{2},\sigma_{3}\leqslant 1$. We now turn to the complementary range $\beta\geqslant x(\log x)^{A/3}/H^{2}$.
+Case 2. $x(\log x)^{A/3}/H^{2}\leqslant\beta$
+In this context one has $F(\beta)=2\beta H$, and the goal becomes to prove (8.5) in this range. We first note that the Diophantine approximation conditions in (8.3) entail that $q\beta\leqslant x^{-2/25-\varepsilon}$. Consequently, whenever $H\ll x^{32/55}$, one has
+$(q\beta H)^{2/3}\leqslant H^{2/3}x^{-4/75}\ll(x/H)^{4/5}\ll N\leqslant M.$
+Thus, the lower-bound hypotheses on $M$ and $N$ required to apply (2.6) are satisfied. Arguing as in the preceding range, we apply Theorem 2.4 to the Dirichlet polynomials running over $m$, $n$ and $r$, the only change being that the assumption underlying (2.7) regarding the sizes of $N$ and $M$ is now $N,M>(q\beta H)^{5/6}$. More precisely, one gets analogous estimates to those in (8.9)-(8.12), namely
+(8.20)  $\displaystyle|\mathcal{S}|\ll(\log x)^{O(1)}M^{2-2\sigma_{1}}+x^{\frac{\varepsilon}{100}}(q\beta H)^{h(\sigma_{1})}M^{f(\sigma_{1})},$
+where if $M\leqslant(q\beta H)^{5/6}$ then $f(\sigma_{1})$ and $h(\sigma_{1})$ are defined as in (8.8); and otherwise
+$f(\sigma_{1})=\begin{cases}1-2\sigma_{1},&q\beta H\leqslant M^{4-4\sigma_{1}},\\
+3-4\sigma_{1},&\text{else},\end{cases}\qquad h(\sigma_{1})=\begin{cases}1,&q\beta H\leqslant M^{4-4\sigma_{1}},\\
+1/2,&\text{else}.\end{cases}$
+The same argument applied to the $N$-polynomial gives
+(8.21)  $\displaystyle|\mathcal{S}|\ll(\log x)^{O(1)}N^{2-2\sigma_{2}}+x^{\frac{\varepsilon}{100}}(q\beta H)^{h(\sigma_{2})}N^{f(\sigma_{2})}.$
+For the $R$-polynomial, the Montgomery–Halász–Huxley’s large value estimate (2.5) delivers, for every positive integer $g$, the bound
+(8.22)  $\displaystyle|\mathcal{S}|\ll x^{\frac{\varepsilon}{100}}(R^{2g(1-\sigma_{3})}+q\beta HR^{g(4-6\sigma_{3})}).$
+Moreover, if
+$(q\beta H)^{2/3}\leqslant R^{g}\leqslant(q\beta H)^{5/6}$
+then one may apply Theorem 2.4 to deduce that
+(8.23)  $\lvert\mathcal{S}\rvert\ll x^{\frac{\varepsilon}{100}}\Big(R^{2g(1-\sigma_{3})}+q\beta HR^{gf(\sigma_{3})}\Big),$
+where $f(\sigma_{3})$ is the piecewise-linear function defined in (8.8).
+As before, set $V=\sum_{q_{0}q_{1}=q}d_{6k+3}(q_{0})\lvert\mathcal{S}\rvert M^{\sigma_{1}}N^{\sigma_{2}}R^{\sigma_{3}}$. To prove (8.5), it is enough to show that, uniformly for $1/2\leqslant\sigma_{1},\sigma_{2},\sigma_{3}\leqslant 1$, one has
+$V=\sum_{q_{0}q_{1}=q}d_{6k+3}(q_{0})\lvert\mathcal{S}\rvert M^{\sigma_{1}}N^{\sigma_{2}}R^{\sigma_{3}}\ll(q\beta x)^{1/2}H(\log x)^{-A}.$
+In an analogous manner, we divide the proof into four cases, according to whether the diagonal term dominates in each of (8.20) and (8.21).
+Case 2.1
+If both the bound $(\log x)^{O(1)}M^{2-2\sigma_{1}}\geqslant x^{\frac{\varepsilon}{100}}(q\beta H)^{h(\sigma_{1})}M^{f(\sigma_{1})}$ and its counterpart $(\log x)^{O(1)}N^{2-2\sigma_{2}}\geqslant x^{\frac{\varepsilon}{100}}(q\beta H)^{h(\sigma_{2})}N^{f(\sigma_{2})}$ hold. Suppose first that $q\geqslant(\log x)^{3A}$. Then, combining (8.20) and (8.21) with the Cauchy-Schwarz inequality, we obtain
+$\displaystyle V$ $\displaystyle\ll(\log x)^{O(1)}\sum_{q_{0}q_{1}=q}d_{6k+3}(q_{0})\big(M^{2-2\sigma_{1}}N^{2-2\sigma_{2}}\big)^{1/2}M^{\sigma_{1}}N^{\sigma_{2}}R$
+$\displaystyle\ll(\log x)^{O(1)}x\sum_{q_{0}q_{1}=q}\frac{d_{6k+3}(q_{0})}{q_{0}}\ll q^{1/2}x(\log x)^{-A}\ll\frac{(q\beta x)^{\frac{1}{2}}H}{(\log x)^{A}},$
+where in the last step we used the assumption $\beta\geqslant x(\log x)^{A/3}/H^{2}$. This proves the desired estimate in this case.
+It remains to consider $1\leqslant q\leqslant(\log x)^{3A}$. In this range, the pointwise estimate (8.13) provides an arbitrarily large logarithmic saving for the $R$-polynomial. Therefore, arguing as in Case 1.1 we obtain
+$V\ll q^{1/2}x(\log x)^{-3A/2+O(1)}\ll(q\beta x)^{1/2}H(\log x)^{-A},$
+where we used the condition $\beta\geqslant x(\log x)^{A/3}/H^{2}$.
+Case 2.2
+If both the bound $(\log x)^{O(1)}M^{2-2\sigma_{1}}\leqslant x^{\frac{\varepsilon}{100}}(q\beta H)^{h(\sigma_{1})}M^{f(\sigma_{1})}$ and its counterpart $(\log x)^{O(1)}N^{2-2\sigma_{2}}\leqslant x^{\frac{\varepsilon}{100}}(q\beta H)^{h(\sigma_{2})}N^{f(\sigma_{2})}$ hold.
+Case 2.2 (i)
+Suppose that $M,N\leqslant(q\beta H)^{5/6}$. In this case the functions $f(\sigma)$ and $h(\sigma)$ in estimates (8.20) and (8.21) are as in (8.8). Therefore, in a similar manner as in (8.14), one has for any real number $1/4\leqslant a\leqslant 1/2$ the bound
+(8.24)  $\displaystyle|\mathcal{S}|^{a}M^{\sigma_{1}}\ll x^{\frac{a\varepsilon}{100}}(q\beta H)^{a}M^{af(\sigma_{1})+\sigma_{1}}\ll x^{\frac{a\varepsilon}{100}}(q\beta H)^{a}M^{\frac{7-4a}{10}}$
+for arbitrary $1/2\leqslant\sigma_{1},\sigma_{2}\leqslant 1$. An analogous estimate holds as well for $N$.
+As in the proof of Case 1.2 (i) we first assume that $(q\beta H)^{2/3}\leqslant R^{2}\leqslant(q\beta H)^{5/6}$. It then follows from (8.23) that
+$|\mathcal{S}|\ll x^{\frac{\varepsilon}{100}}\big(R^{4-4\sigma_{3}}+q\beta HR^{24/5-8\sigma_{3}}\big).$
+Similarly as therein, we take $a_{1}=b_{1}=3/8,c_{1}=1/4$, and $a_{2}=b_{2}=7/16$, $c_{2}=1/8$ and deduce from the above estimates and $MNR\ll x$ that
+$\displaystyle V\ll$ $\displaystyle x^{\varepsilon/10}\Big((q\beta H)^{2a_{1}}M^{a_{1}f(\sigma_{1})+\sigma_{1}}N^{a_{1}f(\sigma_{2})+\sigma_{2}}R+q\beta HM^{a_{2}f(\sigma_{1})+\sigma_{1}}N^{a_{2}f(\sigma_{2})+\sigma_{2}}R^{3/5}\Big)$
+$\displaystyle\ll$ $\displaystyle x^{\varepsilon/10}\big((q\beta H)^{3/4}(MN)^{11/20}R+q\beta H(MN)^{21/40}R^{3/5}\big)$
+$\displaystyle\ll$ $\displaystyle x^{\varepsilon/10}(q\beta x)^{1/2}H\big((q\beta)^{1/4}x^{1/20}R^{9/20}H^{-1/4}+(q\beta)^{1/2}x^{1/40}R^{3/40}\big).$
+We now use the assumptions $q\beta\ll x^{-2/25-\varepsilon}$ and $R\ll x^{1/5}$ in conjunction with the condition $H\gg x^{0.58+\varepsilon}$ to obtain
+$V\ll x^{\varepsilon/10}(q\beta x)^{1/2}H\big(x^{3/25-\varepsilon/4}H^{-1/4}+x^{-\varepsilon/2}\big)\ll x^{-\varepsilon/10}(q\beta x)^{1/2}H,$
+as desired.
+We shall next consider the case in which either $R<(q\beta H)^{1/3}$ or $R>(q\beta H)^{5/12}$. Taking $c_{1}=1/6$, $a_{1}=5/12$ and $c_{2}=1/18$, $a_{2}=17/36$, we have by (8.23) for the choice $g=3$ and $MNR\ll x$ that
+$\displaystyle V$ $\displaystyle\ll x^{\varepsilon}\Big((q\beta H)^{2a_{1}}M^{a_{1}f(\sigma_{1})+\sigma_{1}}N^{a_{1}f(\sigma_{2})+\sigma_{2}}R+q\beta HM^{a_{2}f(\sigma_{1})+\sigma_{1}}N^{a_{2}f(\sigma_{2})+\sigma_{2}}R^{2/3}\Big)$
+$\displaystyle\ll x^{\varepsilon}\Big((q\beta H)^{2a_{1}}(MN)^{\frac{7-4a_{1}}{10}}R+(q\beta H)(MN)^{\frac{7-4a_{2}}{10}}R^{2/3}\Big)$
+$\displaystyle\ll x^{\varepsilon}\big((q\beta H)^{5/6}(MN)^{8/15}R+q\beta H(MN)^{23/45}R^{2/3}\big)$
+(8.25)   $\displaystyle\ll x^{\varepsilon}(q\beta x)^{1/2}H\big((q\beta)^{1/3}x^{1/30}R^{7/15}H^{-1/6}+(q\beta)^{1/2}x^{1/90}R^{7/45}\big).$
+Suppose first that $R^{3}\leqslant q\beta H$. One deduces by this assumption and $q\beta\ll x^{-2/25-\varepsilon}$ that
+$\displaystyle V\ll$ $\displaystyle x^{\varepsilon}(q\beta x)^{1/2}H\big((q\beta)^{22/45}x^{1/30}H^{-1/90}+(q\beta)^{149/270}x^{1/90}H^{7/135}\big)$
+$\displaystyle\ll x^{\varepsilon}(q\beta x)^{1/2}H\big(x^{-2\varepsilon}+x^{-223/6750}H^{7/135}\big)\ll x^{-\varepsilon/2}(q\beta x)^{1/2}H$
+provided that $H\ll x^{223/350-100\varepsilon}$, which holds in view of the restriction $H\ll x^{32/55}$.
+On the other hand, suppose that $R>(q\beta H)^{5/12}$. Then $q\beta<R^{12/5}/H$, whence inserting this inequality and the assumption $R\ll x^{1/5}$ in (8.25) we find that
+$\displaystyle V$ $\displaystyle\ll x^{\varepsilon}(q\beta x)^{1/2}H(x^{1/30}R^{19/15}H^{-1/2}+x^{1/90}R^{61/45}H^{-1/2})$
+$\displaystyle\ll x^{\varepsilon}(q\beta x)^{1/2}H(x^{43/150}H^{-1/2}+x^{127/450}H^{-1/2}).$
+The preceding bound is acceptable whenever $H\gg x^{43/75+3\varepsilon}$, as desired.
+Case 2.2 (ii)
+Suppose that $N\leqslant(q\beta H)^{5/6}\leqslant M$. Since $M\geqslant(q\beta H)^{5/6}$, one may apply (8.20) to the $M$-polynomial. Arguing as in (8.18), we thus obtain
+(8.26)  $\displaystyle|\mathcal{S}|^{a}M^{\sigma_{1}}\ll x^{\frac{a\varepsilon}{100}}M^{1-a}(q\beta H)^{\frac{3a}{2}-\frac{1}{4}}$
+uniformly for $1/2\leqslant\sigma_{1}\leqslant 1$ and $1/4\leqslant a\leqslant 1/2$.
+When $(q\beta H)^{2/3}\leqslant R^{2}\leqslant(q\beta H)^{5/6}$, we make the choices $b_{1}=c_{1}=1/4,a_{1}=1/2$, and $a_{2}=1/2,b_{2}=3/8$ and $c_{2}=1/8$. Employing (8.26) for the $M$-polynomial, the analogue of (8.24) for the $N$-polynomial, and (8.23) with $g=2$ for the $R$-polynomial, and using the inequality (8.15) and $MNR\ll x$, we obtain
+$\displaystyle V\ll$ $\displaystyle x^{\varepsilon/4}\big((q\beta H)^{\frac{3a_{1}}{2}-\frac{1}{4}+b_{1}}M^{1-a_{1}}N^{\frac{7-4b_{1}}{10}}R+(q\beta H)^{\frac{3a_{2}}{2}-\frac{1}{4}+b_{2}+c_{2}}M^{1-a_{2}}N^{\frac{7-4b_{2}}{10}}R^{\frac{7-8c_{2}}{10}}\big)$
+$\displaystyle\ll$ $\displaystyle x^{\varepsilon/4}\big((q\beta H)^{3/4}M^{1/2}N^{3/5}R+q\beta HM^{1/2}N^{11/20}R^{3/5}\big)$
+$\displaystyle\ll$ $\displaystyle x^{\varepsilon/4}(q\beta x)^{1/2}H\big((q\beta)^{1/4}H^{-1/4}N^{1/10}R^{1/2}+(q\beta)^{1/2}N^{1/20}R^{1/10}\big).$
+We then bound the first term using the assumptions $N\ll(q\beta H)^{5/6}$, $q\beta\ll x^{-2/25-\varepsilon}$ and $R\ll x^{1/5}$; and the second one employing $q\beta\ll x^{-2/25-\varepsilon}$. This leads to
+$\displaystyle V$ $\displaystyle\ll x^{\varepsilon/4}(q\beta x)^{1/2}H\big((q\beta)^{1/3}H^{-1/6}x^{1/10}+(q\beta)^{1/2}N^{1/20}R^{1/10}\big)$
+$\displaystyle\ll x^{\varepsilon/4}(q\beta x)^{1/2}H\big(x^{11/150}H^{-1/6}+x^{-1/25-\varepsilon/2}N^{1/20}R^{1/10}\big),$
+the first term being acceptable if $H\gg x^{1/2}$, and the second one being of the required size whenever $N^{1/2}R\ll x^{2/5}$, which was assumed in (8.2).
+If instead either $R<(q\beta H)^{1/3}$ or $R>(q\beta H)^{5/12}$, arguing as in Case 2.2 (i), we shall apply (8.23) with $g=3$ to the $R$-polynomial. Therefore, the choices $(a_{1},b_{1},c_{1})=(5/12,5/12,1/6)$ and $(a_{2},b_{2},c_{2})=(17/36,17/36,1/18)$ combined with the condition $MNR\ll x$ deliver
+$\displaystyle V\ll$ $\displaystyle x^{\varepsilon/50}\big((q\beta H)^{\frac{3a_{1}}{2}-\frac{1}{4}+b_{1}}M^{1-a_{1}}N^{\frac{7-4b_{1}}{10}}R+(q\beta H)^{\frac{3a_{2}}{2}-\frac{1}{4}+b_{2}+c_{2}}M^{1-a_{2}}N^{\frac{7-4b_{2}}{10}}R^{2/3}\big)$
+$\displaystyle\ll$ $\displaystyle x^{\varepsilon/50}\big((q\beta H)^{19/24}M^{7/12}N^{8/15}R+(q\beta H)^{71/72}M^{19/36}N^{23/45}R^{2/3}\big)$
+(8.27)  $\displaystyle\ll$ $\displaystyle x^{\varepsilon/50}(q\beta x)^{\frac{1}{2}}H\big((q\beta)^{\frac{7}{24}}H^{-\frac{5}{24}}x^{\frac{1}{30}}M^{\frac{1}{20}}R^{\frac{7}{15}}+(q\beta)^{\frac{35}{72}}H^{-\frac{1}{72}}x^{\frac{1}{90}}M^{\frac{1}{60}}R^{\frac{7}{45}}\big).$
+We suppose that $q\beta H<R^{12/5}$ first. It then transpires by the above equation and the assumption $R\ll x^{1/5}$ that
+$\displaystyle V\ll$ $\displaystyle x^{\varepsilon/50}(q\beta x)^{1/2}H\big(x^{1/30}M^{1/20}R^{7/6}H^{-1/2}+x^{1/90}M^{1/60}R^{119/90}H^{-1/2}\big)$
+$\displaystyle\ll$ $\displaystyle x^{\varepsilon/50}(q\beta x)^{1/2}H\big(x^{4/15}M^{1/20}H^{-1/2}+x^{62/225}M^{1/60}H^{-1/2}\big)$
+$\displaystyle\ll$ $\displaystyle x^{\varepsilon/50}(q\beta x)^{1/2}H\big(x^{-\varepsilon/20}+x^{14/75}H^{-1/3}\big)\ll x^{-\varepsilon/50}(q\beta x)^{1/2}H,$
+the last inequalities following provided that $M\ll H^{10}x^{-16/3-\varepsilon}$, which is assumed in (8.1), and $H\gg x^{0.58+\varepsilon}$.
+If instead $R<(q\beta H)^{1/3}$, we insert the condition $q\beta\ll x^{-2/25-\varepsilon}$ into (8.27) to derive
+$\displaystyle V$ $\displaystyle\ll x^{\varepsilon}(q\beta x)^{1/2}H\big((q\beta)^{161/360}H^{-19/360}x^{1/30}M^{1/20}+(q\beta)^{581/1080}H^{41/1080}x^{1/90}M^{1/60}\big)$
+$\displaystyle\ll x^{\varepsilon}(q\beta x)^{1/2}H\big(x^{-11/4500}M^{\frac{1}{20}}H^{-19/360}+x^{-\frac{431}{13500}}M^{1/60}H^{41/1080}\big).$
+This is acceptable when $M\ll H^{10}x^{-16/3-\varepsilon}$ and $x^{0.58+\varepsilon}\leqslant H\leqslant x^{0.59}$, since then
+$\displaystyle V$ $\displaystyle\ll x^{\varepsilon}(q\beta x)^{1/2}H\big(x^{-1211/4500}H^{161/360}+x^{-\frac{1631}{13500}}H^{221/1080}\big)\ll x^{-\varepsilon}(q\beta x)^{1/2}H,$
+as desired.
+Case 2.2 (iii)
+Suppose that $M,N\geqslant(q\beta H)^{5/6}$. We shall apply the inequality (8.26) to both the M-polynomial and the $N$-polynomial. Arguing as in Case 1.2 (iii), we also apply (8.22) with $g=3$ to the $R$-polynomial. It then follows by making the choices $(a_{1},b_{1},c_{1})=(5/12,5/12,1/6)$ and $(a_{2},b_{2},c_{2})=(17/36,17/36,1/18)$ that
+$\displaystyle V\ll$ $\displaystyle x^{\varepsilon}\big((q\beta H)^{3a_{1}-1/2}(MN)^{1-a_{1}}R+(q\beta H)^{3a_{2}-1/2+c_{2}}(MN)^{1-a_{2}}R^{2/3}\big)$
+$\displaystyle\ll$ $\displaystyle x^{\varepsilon}(q\beta H)^{1/2}\big((q\beta H)^{1/4}(MN)^{7/12}R+(q\beta H)^{17/36}(MN)^{19/36}R^{2/3}\big).$
+We now remind the reader that $N\leqslant M$ and deduce from the bound $q\beta H\ll N^{6/5}\ll(MN)^{3/5}$ and $MNR\ll x$ that
+$\displaystyle V$ $\displaystyle\ll x^{\varepsilon}(q\beta x)^{1/2}H\Big(x^{-1/2}H^{-1/2}(NM)^{11/15}R+x^{-1/2}H^{-1/2}(NM)^{73/90}R^{2/3}\Big)$
+$\displaystyle\ll x^{\varepsilon}(q\beta x)^{1/2}H\big(x^{7/30}R^{4/15}H^{-1/2}+x^{14/45}R^{-13/90}H^{-1/2}\big).$
+Recalling that $x^{4/25}\leqslant R\ll x^{1/5}$, one gets
+$x^{7/30}R^{4/15}+x^{14/45}R^{-13/90}\ll x^{43/150}+x^{36/125}\ll H^{1/2}x^{-2\varepsilon}$
+provided that $H\gg x^{72/125+8\varepsilon}$. This gives the desired bound as well.
+Case 2.3
+If both the bound $(\log x)^{O(1)}M^{2-2\sigma_{1}}\geqslant x^{\frac{\varepsilon}{100}}(q\beta H)^{h(\sigma_{1})}M^{f(\sigma_{1})}$ and its counterpart $(\log x)^{O(1)}N^{2-2\sigma_{2}}\leqslant x^{\frac{\varepsilon}{100}}(q\beta H)^{h(\sigma_{2})}N^{f(\sigma_{2})}$ hold. For the $M$-polynomial, we have from (8.20) that
+$|\mathcal{S}|\ll x^{\frac{\varepsilon}{100}}M^{2-2\sigma_{1}},$
+and for the $N$-polynomial we shall merely utilise (2.5), which entails that
+$|\mathcal{S}|\ll x^{\frac{\varepsilon}{100}}q\beta HN^{\min\left\{1-2\sigma_{2},4-6\sigma_{2}\right\}}.$
+The reader may note from Case 1.3 that for any real $1/6\leqslant b\leqslant 1/2$ and $1/2\leqslant\sigma_{2}\leqslant 1$ the following inequality
+$|\mathcal{S}|^{b}N^{\sigma_{2}}\ll x^{\frac{b\varepsilon}{100}}(q\beta H)^{b}N^{b\min\left\{1-2\sigma_{2},4-6\sigma_{2}\right\}+\sigma_{2}}\ll x^{\frac{b\varepsilon}{100}}(q\beta H)^{b}N^{\frac{3-2b}{4}}$
+holds. We shall also apply (8.22) with $g=3$ to the $R$-polynomial. The choices $(a_{1},b_{1},c_{1})=(1/2,1/3,1/6)$ and $(a_{2},b_{2},c_{2})=(1/2,4/9,1/18)$ in conjunction with the fact that $MNR\ll x$ then yield
+$\displaystyle V$ $\displaystyle\ll x^{\varepsilon/10}\big((q\beta H)^{b_{1}}MN^{\frac{3-2b_{1}}{4}}R+(q\beta H)^{b_{1}+c_{1}}MN^{\frac{3-2b_{2}}{4}}R^{2/3}\big)$
+$\displaystyle\ll x^{\varepsilon/10}(q\beta x)^{1/2}H\big(x^{1/2}(q\beta)^{-1/6}H^{-2/3}N^{-5/12}+x^{1/2}H^{-1/2}N^{-17/36}R^{-1/3}\big).$
+Using the proviso $\beta\geqslant x/H^{2}$ (as we are in Case 2) and $N\gg(x/H)^{4/5+2\varepsilon}$ combined with $H\leqslant x^{3/5}$, one deduces that
+$x^{1/2}(q\beta)^{-1/6}H^{-2/3}N^{-5/12}\ll x^{1/2}x^{-1/6}H^{1/3}H^{-2/3}(x/H)^{-1/3-5\varepsilon/6}\ll x^{-\varepsilon/3}$
+which is acceptable. For the second term, using the aditional restraint $R\gg x^{4/25}$, one has
+$x^{1/2}H^{-1/2}N^{-17/36}R^{-1/3}\ll(x/H)^{1/2-17/45}x^{-4/75}\ll x^{31/450}H^{-11/90}\ll x^{-2\varepsilon}$
+provided that $H\gg x^{31/55+90\varepsilon}$. Therefore, the desired bound also follows in this case.
+Case 2.4
+If both the condition $(\log x)^{O(1)}M^{2-2\sigma_{1}}\leqslant x^{\frac{\varepsilon}{100}}(q\beta H)^{h(\sigma_{1})}M^{f(\sigma_{1})}$ and its counterpart $(\log x)^{O(1)}N^{2-2\sigma_{2}}\geqslant x^{\frac{\varepsilon}{100}}(q\beta H)^{h(\sigma_{2})}N^{f(\sigma_{2})}$ hold, the situation is symmetrical to the preceding Case 2.3, whence no further details are required.
+∎
+9. Proof of Theorem 1.1
+With these preparations in place, we now complete the proof of Theorem 1.1.   Proof of Theorem 1.1.
+We first claim that it suffices to prove the estimate for the range $x^{0.58+\varepsilon}\leqslant H\leqslant x^{32/55}$. Indeed, when $H\geqslant x^{32/55}$, we may decompose $(x,x+H]$ into intervals of length $\Theta(x^{0.58+\varepsilon})$ and apply the preceding claim to each of the former intervals. Moreover, Proposition 3.1 provides quasipolynomial cancellation for the exponential sum on the major arcs. We may therefore restrict our attention to the minor arcs, where it suffices to prove that
+$\sup_{\alpha\in\mathfrak{m}}\Big|\sum_{x<n\leqslant x+H}\mu(n)e(n\alpha)\Big|\ll H(\log x)^{-1/3+\varepsilon}.$
+In light of Lemma 4.1, it further suffices to show that
+(9.1)  $\displaystyle\sup_{\alpha\in\mathfrak{m}}\Big|\sum_{x<n\leqslant x+H}\mu_{\bm{N}}(n)e(n\alpha)\Big|\ll H(\log x)^{-A/100},$
+where $\mu_{\bm{N}}$ is defined in (4.2).
+Let $k=20$ in (4.2) and write $N_{i}=x^{\gamma_{i}}$ for $1\leqslant i\leqslant 39$, $R=x^{\gamma_{40}}$ and $P_{1}=x^{\gamma_{41}}$. Whenever $(N_{i},2N_{i}]$ is the supporting range of a Möbius factor, the construction in (4.2) gives $\gamma_{i}\leqslant 1/20$. Thus,
+(9.2)  $\displaystyle\gamma_{i}\geqslant 0,\qquad\sum_{1\leqslant i\leqslant 41}\gamma_{i}=1+O\Big(\frac{1}{\log x}\Big),\qquad\text{and }\gamma_{i}\leqslant 1/20\quad\text{ when }20\leqslant i\leqslant 41.$
+Set $H=x^{\theta}$. Lemmas 6.1–8.1 show that (9.1) holds uniformly for $x^{0.58+\varepsilon}\leqslant H\leqslant x^{32/55}$ whenever at least one of the following four conditions is satisfied:
+Case 1
+(Type I sum). There exists some $\gamma_{i}$ such that $\gamma_{i}>1-\theta$.
+Case 2
+(Type I2 sum). There exist $\gamma_{i}\neq\gamma_{j}$ such that $\gamma_{i}+\gamma_{j}\geqslant 4(1-\theta)/3$.
+Case 3
+(Type II sum). There exists a partition $\left\{1,\dots,41\right\}=I\sqcup J$ such that
+$1-\theta<\sum_{i\in I}\gamma_{i},\sum_{j\in J}\gamma_{j}<\theta.$
+Case 4
+(Type III sum). There exists a partition $\left\{1,\dots,41\right\}=I\sqcup J\sqcup K$ such that
+(9.3)  $\displaystyle 4(1-\theta)/5<\sum_{j\in J}\gamma_{j}\leqslant\sum_{i\in I}\gamma_{i}$ $\displaystyle<10\theta-16/3;$
+(9.4)  $\displaystyle 4/25\leqslant\sum_{k\in K}\gamma_{k}$ $\displaystyle\leqslant 1/5;$
+(9.5)  $\displaystyle\text{and}\quad\frac{1}{2}\sum_{j\in J}\gamma_{j}+\sum_{k\in K}\gamma_{k}$ $\displaystyle\leqslant 2/5.$
+It therefore remains to prove that every sequence $\left\{\gamma_{1},\dots,\gamma_{41}\right\}$ satisfying (9.2) falls into one of these four cases. We may assume that Cases 1, 2, and 3 do not occur. We shall prove that Case 4 must then hold. For the sake of simpliciy we also assume that the sum in (9.2) is $1$, since the extra error term $O(1/\log x)$ would only add bounded constants when raising $x$ to such terms.
+For any partition of the index set $\left\{\gamma_{1},\dots,\gamma_{41}\right\}$ into two disjoint subsets $\mathcal{I}$ and $\mathcal{J}$, write $\gamma_{I}$ and $\gamma_{J}$ as the summation over the elements in $\mathcal{I}$ and $\mathcal{J}$ respectively, and label the two subsets so that $\gamma_{I}\leqslant\gamma_{J}$. Since Case 3 does not occur, we have
+$\gamma_{I}=\min\left\{\gamma_{I},\gamma_{J}\right\}<1-\theta.$
+Choose a partition $(\mathcal{I},\mathcal{J})$ for which the discrepancy $\gamma_{J}-\gamma_{I}$ is minimal, and set $d=\gamma_{J}-\gamma_{I}$. Clearly,
+(9.6)  $\displaystyle d=1-2\gamma_{I}>2\theta-1.$
+Since neither Case 1 nor Case 2 occur and by our assumption $\gamma_{J}>\theta>4(1-\theta)/3$ provided that $\theta>4/7$, we thereby have $|\mathcal{J}|\geqslant 3$. We claim that, in fact, $|\mathcal{J}|=3$. Let $\gamma^{\prime}$ be the smallest element in $\mathcal{J}$. Indeed, if we transfer $\gamma^{\prime}$ from $\mathcal{J}$ to $\mathcal{I}$, the minimality of the discrepancy gives
+$|(\gamma_{J}-\gamma^{\prime})-(\gamma_{I}+\gamma^{\prime})|=|d-2\gamma^{\prime}|\geqslant d.$
+Since $\gamma^{\prime}>0$, this forces
+(9.7)  $\displaystyle\gamma^{\prime}\geqslant d.$
+Meanwhile, as $(\mathcal{I},\mathcal{J})$ is the partition so that the discrepancy $\gamma_{J}-\gamma_{I}$ is minimal and $\gamma_{I}<1-\theta$, we must have
+(9.8)  $\gamma_{J}-\gamma^{\prime}\leqslant\gamma_{I}<1-\theta.$
+Now if $|\mathcal{J}|\geqslant 4$ it is then apparent from the above inequality, the assumption on $\gamma^{\prime}$, and (9.6)-(9.7) that
+$6\theta-3<3\gamma^{\prime}<\gamma_{J}-\gamma^{\prime}<1-\theta.$
+This leads to $\theta\leqslant 4/7$, which contradicts the proviso $\theta>0.58$. Consequently, $|\mathcal{J}|=3$.
+Moreover, we also have from (9.6) and (9.7) that
+$1-\gamma_{I}=\gamma_{J}\geqslant 3\gamma^{\prime}\geqslant 3(1-2\gamma_{I}).$
+This gives
+(9.9)  $\displaystyle\gamma_{I}\geqslant 2/5\qquad\text{and }\qquad\gamma^{\prime}\leqslant 1/5.$
+Let $K=\{\gamma^{\prime}\}$, and write $I$ for the set of elements in $\mathcal{I}$ and $J$ for the set of elements in $\mathcal{J}/\left\{\gamma^{\prime}\right\}$. It remains to verify that $(I,J,K)$ satisfies the conditions of Case 4. Firstly,
+$\sum_{i\in I}\gamma_{i}=\gamma_{I}<1-\theta<10\theta-16/3,$
+where the last inequality holds provided that $\theta>19/33$. Next, it follows from (9.8) that
+$\displaystyle\sum_{i\in J}\gamma_{j}=\gamma_{J}-\gamma^{\prime}\leqslant\gamma_{I}=\sum_{i\in I}\gamma_{i}.$
+Furthermore, using both (9.9) and the bound $\gamma_{J}\geqslant\theta$ we also have
+$\sum_{j\in J}\gamma_{j}=\gamma_{J}-\gamma^{\prime}\geqslant\theta-1/5>\frac{4(1-\theta)}{5}$
+provided that $\theta>5/9$. The above three inequalities give (9.3). Moreover, it transpires from (9.6) and (9.7) that
+$\gamma^{\prime}\geqslant 1-2\gamma_{I}\geqslant 1-2(1-\theta)=2\theta-1>4/25$
+whenever $\theta>0.58$. Combining this with the upper bound given in (9.9) delivers the condition (9.4), it only remaining to verify (9.5). Indeed, employing (9.9) enables one to deduce that
+$\frac{\sum_{j\in J}\gamma_{j}}{2}+\gamma^{\prime}=\frac{1-\gamma_{I}+\gamma^{\prime}}{2}\leqslant\frac{1-2/5+1/5}{2}=2/5.$
+Consequently, all the conditions of Case 4 are satisfied, thereby completing the proof. ∎
+The reader may observe that in the above argument, whenever we wrote $<$ in equation (9.3) and each of the other cases, we could have added an extra $\varepsilon>0$ summand on the left side, this having been deliberately avoided for the sake of concission. Therefore, the assumptions in either Lemma 6.1, 6.2, 7.1 or 8.1 are met.
+10. Proof of Theorem 1.2
+The proof of Theorem 1.2 follows essentially the same strategy as that of Theorem 1.1. We therefore give only a brief outline, highlighting the differences. Applying Heath-Brown’s identity [6, (13.37)] with $K=20$ and following the argument leading to Lemma 4.1, we obtain
+$\bigl|\sum_{x<n\leqslant x+H}\Lambda(n)e(n\alpha)\bigr|\ll(\log x)^{40}\sup_{\bm{N}}\bigl|\sum_{x<n\leqslant x+H}\Lambda_{\bm{N}}(n)e(n\alpha)\bigr|,$
+where
+$\Lambda_{\bm{N}}(n)=\sum_{\begin{subarray}{c}n=n_{1}\cdots n_{40}\\
+n_{i}\in(N_{i},2N_{i}]\end{subarray}}a_{1}(n_{1})\cdots a_{40}(n_{40}),$
+with $N_{1}\cdots N_{40}\asymp x$, $a_{i}\in\left\{1,\mu,\log\cdot\right\}$, and $N_{i}\ll x^{1/20}$ for each $a_{i}=\mu$. Therefore, an analogous argument to that in Lemma 5.5 would assert that
+$D_{\Lambda_{\bm{N}}}(s,\chi)=\sum_{q_{1}^{\prime}q_{2}\cdots q_{2k}=q_{0}}F_{\mathbf{q},\Lambda_{\bm{N}}}(s,\chi),$
+where $D_{\Lambda_{\bm{N}}}(s,\chi)$ is defined as in (5.1) and
+$F_{\mathbf{q},\Lambda_{\bm{N}}}(s,\chi)=N_{1,\mathbf{q}}(s,\chi)\cdots N_{2k,\mathbf{q}}(s,\chi).$
+The only substantial difference from the corresponding decomposition for the Möbius function is that the coefficients $a_{i}$ for which $N_{i}\gg x^{1/20}$ may now be both $\log$ and $1$.
+Since Lemmas 2.2 and 2.3 apply to both types of coefficient sequences, the Type I, Type I2, and Type III arguments hold for $\Lambda_{\bm{N}}$ as well. The Type II argument requires more care: when $q\leqslant(\log x)^{A}$, the proof of Lemma 6.1 obtains a saving from the Dirichlet polynomial over small primes, denoted by $P(1/2+it,\chi)$. This part of the argument does not apply to $\Lambda_{\bm{N}}$. However, by the statement of Theorem 1.2, we may assume that
+$(\log x)^{A}\leqslant q\leqslant\frac{H^{2}}{x(\log x)^{A/3}}\quad\text{and}\quad\left\|q\alpha\right\|\leqslant\frac{x(\log x)^{A/3}}{H^{2}},$
+which excludes the previous case. In contrast, the large $q$ case of Lemma 6.1 still applies. The proof is then completed by the same argument as in Section 9. Likewise, the proof of (1.1) for $\mu$ follows by an identical manner save that $a_{i}(n)$ can no longer be $\log n$.
+11. Proof of Theorem 1.3
+We shall now prove Theorem 1.3 by combining Theorem 1.2 with the application of zero density estimates in short intervals. To such an end we shall derive these by incorporating Guth and Maynard’s new large value estimates [3].   Theorem 11.1.
+Suppose that $(b_{n})$ is a sequence of complex numbers with $\lvert b_{n}\rvert\leqslant 1$ and $(t_{r})_{r\leqslant R}$ is a sequence of $1$-separated points in $[T,T+U]$ such that
+$\Big\lvert\sum_{n=N}^{2N}b_{n}n^{it_{r}}\Big\rvert\geqslant V$
+for all $r\leqslant R$. Then one has
+(11.1)  $R\ll U^{\varepsilon}\big(N^{2}V^{-2}+U\min(NV^{-2},N^{4}V^{-6})\big).$
+Moreover,
+(11.2)  $R\ll U^{\varepsilon}(N^{2}V^{-2}+N^{18/5}V^{-4}+UN^{12/5}V^{-4}).$      Proof.
+The theorem holds by the same argument as in 2.4 but employing [3, Theorem 1.1] instead of [1, Theorem 1.1]. ∎
+In what follows we shall fix some $q\leqslant(\log x)^{A}$. We introduce for $U>0$ and $0\leqslant\sigma\leqslant 1$ the number $N(\sigma,T,U,q)$ of zeros of
+$\prod_{\chi\,(\mathrm{mod}\,q)}L(s,\chi)$
+in the rectangle $\text{Re}(s)\geqslant\sigma$ and $T-U\leqslant\text{Im}(s)\leqslant T+U$. In order to provide estimates for the above object we essentially follow the classical zero-detecting methodology (see [15]). We first present some notation for further use. Let $\delta>0$ be a small constant, let
+$a(n)=\sum_{\begin{subarray}{c}m|n\\
+m\leqslant U^{\delta}\end{subarray}}\mu(m)$
+and
+$M(s)=\sum_{m\leqslant U^{\delta}}\frac{\chi(m)\mu(m)}{m^{s}},\ \ \ \ \ \ \ \ \ \ Y=U^{\frac{25}{42}}.$     Lemma 11.2.
+Let $\chi$ be a character $\,(\mathrm{mod}\,q)$ and $\rho=\beta+i\gamma$ be a non-trivial zero of $L(s,\chi)$. Then either
+(11.3)  $\Big\lvert\sum_{N\leqslant n\leqslant 2N}\frac{a(n)\chi(n)}{n^{\rho}}\exp\Big(-\frac{n}{Y}\Big)\Big\rvert\geqslant\frac{1}{3\log T}\ \ \ \ \ \ \ \ \ \text{for some $N=2^{j}\in[U^{\delta},Y(\log T)^{2}]$}$
+or
+(11.4)  $\Big\lvert\frac{1}{2\pi i}\int_{\text{Re$(s)$}=-\beta+1/2}Y^{s}\Gamma(s)M(\rho+s)L(\rho+s,\chi)ds\Big\rvert\geqslant\frac{1}{3}.$      Proof.
+The result follows by the argument in the proof of [15, Lemma 23]. ∎    Theorem 11.3.
+Let $q\leqslant(\log x)^{A}$. Suppose that $T\leqslant U^{2+\varepsilon}$ and that (1.2) holds. Then, if $1/2\leqslant\sigma\leqslant 1$ one has
+$N(\sigma,T,U,q)\ll U^{50(1-\sigma)/21+\varepsilon}.$      Proof.
+By the above lemma, we may write $N(\sigma,T,U,q)=R_{I}(\sigma,T,U,q)+R_{II}(\sigma,T,U,q)$, where $R_{I}(\sigma,T,U,q)$ denotes the number of Type I zeros, that is, zeros satisfying (11.3), and $R_{II}(\sigma,T,U,q)$, that denotes the number of Type II zeros, that is, zeros satisfying (11.4).
+Following the proof of Lemma 24 in [15], we deduce that
+$\displaystyle R_{II}(\sigma,T,U,q)$ $\displaystyle\ll\frac{(\log T)^{O(1)}}{Y^{4\sigma-2}}\sum_{\chi\,(\mathrm{mod}\,q)}\int_{T-2U}^{T+2U}\Big\lvert M\Big(\frac{1}{2}+it\Big)L\Big(\frac{1}{2}+it,\chi\Big)\Big\rvert^{4}dt$
+$\displaystyle\ll U^{\frac{25}{21}(1-2\sigma)+9\delta/2}(U+T^{\frac{25}{42}+\varepsilon})\ll U^{\frac{50}{21}(1-\sigma)+5\delta},$
+where in the second step we employed the assumption (1.2) and in the last one we used the proviso $T\leqslant U^{2+\varepsilon}$.
+In order to bound the type I zeros, we introduce
+$\widetilde{b_{n}}=\Big(\frac{N}{n}\Big)^{\sigma}a(n)\chi(n)\exp\Big(-\frac{n}{Y}\Big),\ \ \ \ \widetilde{D}_{N}(t)=\sum_{n\in[N,2N]}\widetilde{b_{n}}n^{it}.$
+By the classical zero-detecting methodology, it suffices to show (see the proof of Theorem 1.2 in [3]) that if $U^{\delta}\leqslant N<Y(\log T)^{2}$ and $W_{\chi}$ is a $1$-separated set in $[T-U,T+U]$ such that $\lvert\widetilde{D}_{N}(t)\rvert\gg N^{\sigma}$ then one has $\lvert W_{\chi}\rvert\leqslant U^{50(1-\sigma)/21+\varepsilon}$. We begin by showing first that whenever $U^{5/7}\ll N\ll U^{25/21+\varepsilon}$ then
+(11.5)  $\lvert W_{\chi}\rvert\leqslant U^{50(1-\sigma)/21+\varepsilon}.$
+Indeed, if $\sigma\leqslant 7/10$ it follows by (11.1) that
+$\lvert W_{\chi}\rvert\ll U^{\varepsilon}\big(N^{2-2\sigma}+UN^{1-2\sigma}\big).$
+We then claim that the right side of the above equation is $O(U^{50(1-\sigma)/21+\varepsilon}).$ This may be seen by observing that when $U^{5/7}\ll N\ll U^{25/21+\varepsilon}$ and $\sigma=7/10$ it transpires that
+$N^{2-2\sigma}+UN^{1-2\sigma}=N^{3/5}+UN^{-2/5}\ll U^{5/7+\varepsilon}=U^{50(1-\sigma)/21+\varepsilon}.$
+If instead $\sigma<7/10$ then $N^{2-2\sigma}\ll U^{50(1-\sigma)/21+\varepsilon}$, whence it suffices to show that
+(11.6)  $N\Big(\frac{U^{50/21}}{N^{2}}\Big)^{\sigma}\ll U^{29/21+\varepsilon}.$
+We may deduce that the above holds since it is satisfied when $\sigma=7/10$ and since $N^{2}\ll U^{50/21+2\varepsilon}$.
+We shall now focus on the instance $\sigma>7/10$, and suppose first that $U^{5/7}\ll N\ll U^{5/6}$. Note that under such circumstances, the third term in the right side of (11.2) dominates over the second one. Therefore, an application of such a bound yields
+$\lvert W_{\chi}\rvert\ll U^{\varepsilon}\big(N^{2-2\sigma}+UN^{12/5-4\sigma}\big).$
+As above, the term $N^{2-2\sigma}$ is $O(U^{50(1-\sigma)/21+3\varepsilon}).$ Therefore, it is enough showing that
+$N^{12/5}\Big(\frac{U^{50/21}}{N^{4}}\Big)^{\sigma}\ll U^{29/21}.$
+We infer that the preceding estimate is satisfied when $\sigma>7/10$ since it holds for $\sigma=7/10$ and since $U^{25/42}\ll U^{5/7}\ll N$, and hence $U^{50/21}\ll N^{4}$.
+It therefore remains to discuss the case in which $\sigma>7/10$ and $U^{5/6}\ll N\ll U^{25/21+\varepsilon}.$ We thus apply (11.1) and obtain
+$\lvert W_{\chi}\rvert\ll U^{\varepsilon}\big(N^{2-2\sigma}+\min(UN^{1-2\sigma},UN^{4-6\sigma})\big).$
+As above, the term $N^{2-2\sigma}$ is negligible. Moreover, if $\sigma=3/4$ it transpires that
+$\min(UN^{1-2\sigma},UN^{4-6\sigma})\ll U^{50(1-\sigma)/21}$
+whenever $UN^{-1/2}\ll U^{25/42}$, which holds since by assumption, $U^{17/21}\ll U^{5/6}\ll N$. Consequently, it suffices to show that whenever $7/10<\sigma\leqslant 3/4$ then (11.6) holds, and whenever $3/4<\sigma\leqslant 1$ then
+(11.7)  $N^{4}\Big(\frac{U^{50/21}}{N^{6}}\Big)^{\sigma}\ll U^{29/21}.$
+Indeed, the bound in (11.6) in this context is satisfied as well by a similar argument, the estimate (11.7) following since it is valid for $\sigma=3/4$ and since $U^{50/21}\ll N^{6}$ in view of the fact that $U^{25/63}\ll U^{5/6}\ll N$. This concludes the proof of (11.5).
+We next claim that if $U^{\delta}\leqslant N<Y(\log T)^{2}$ then there exists some $k\in\mathbb{N}$ with $k\ll\delta^{-1}$ such that $U^{5/7}\ll N^{k}\ll U^{25/21+\varepsilon}$. Assuming the preceding statement, one would then apply (11.5) to $\widetilde{D}_{N}(t)^{k}$ to deliver the desired result. It thus remains to verify the previous claim. Indeed, whenever $U^{5/14}\ll N\ll Y(\log T)^{2}=U^{25/42}(\log T)^{2}$ then $U^{5/7}\ll N^{2}\ll U^{25/21+\varepsilon}$. Moreover, $U^{5/(7k)}<U^{25/21(k+1)}$ whenever $k\geqslant 2$. This in turn entails that
+$[U^{\delta},Y(\log T)^{2}]\subset\bigcup_{k=1}^{K_{\delta}}[U^{5/(7k)},U^{25/(21k)+\varepsilon/k}]$
+for some $K_{\delta}\in\mathbb{N}$ satisfying $K_{\delta}\ll\delta^{-1}$, as desired. ∎
+Proof of Theorem 1.3. We are now prepared to deliver the proof of the aforementioned theorem. Let $\alpha\in\mathfrak{m}$. By Dirichlet approximation, there exists $a\in\mathbb{Z}$ and $q\in\mathbb{N}$ with $0\leqslant a\leqslant q$ such that $(a,q)=1$ and satisfying
+$q\leqslant\frac{H^{2}}{x(\log x)^{A/3}}\quad\text{and}\quad\lvert\alpha-a/q\rvert\leqslant\frac{x(\log x)^{A/3}}{H^{2}}.$
+The proof of Theorem 1.2 enables one to deduce that if $q>(\log x)^{A}$ then
+$\Bigl|\sum_{x<n\leqslant x+H}\Lambda(n)e(n\alpha)\Bigr|\leqslant H(\log x)^{-A/100}.$
+If instead $q\leqslant(\log x)^{A}$ then by the definition of $\mathfrak{m}$ it follows that $\lvert\alpha-a/q\rvert\geqslant\frac{(\log x)^{5A}}{H}$. We combine the preceding assumptions with Lemma 6 and equation (10) of [18] to obtain
+$\displaystyle\sum_{x<n\leqslant x+H}\Lambda(n)e(n\alpha)\ll$ $\displaystyle H(\log x)^{-A}+q^{-1/2}(\log x)\lvert\beta\rvert^{-1}$
+$\displaystyle+q^{-1/2}(\log x)^{O(1)}H\max_{\begin{subarray}{c}1/2\leqslant\sigma\leqslant 1\\
+1\leqslant T_{1}\leqslant\lvert\beta\rvert x(\log x)^{B}\end{subarray}}x^{\sigma-1}N(\sigma,T_{1},F_{1}(\beta),q),$
+where the function $F_{1}(\beta)$ is defined as $F_{1}(\beta)=x/H$ if $\lvert\beta\rvert\leqslant x/10H^{2}$ and $F_{1}(\beta)=10\lvert\beta\rvert H$ if $\lvert\beta\rvert>x/10H^{2}$, and $B>0$ is some large but fixed constant. Consequently, inserting the above lower bound on $\lvert\beta\rvert$ in the previous equation, observing that $\lvert\beta\rvert x(\log x)^{B}\leqslant(x/H)^{2}(\log x)^{A+B}\leqslant F_{1}(\beta)^{2+\varepsilon}$ and applying Theorem 11.3 yields
+$\displaystyle\sum_{x<n\leqslant x+H}\Lambda(n)e(n\alpha)$ $\displaystyle\ll H(\log x)^{-A}+H(\log x)^{2}\max_{\begin{subarray}{c}1/2\leqslant\sigma\leqslant 1-c(\log x)^{-4/5}\end{subarray}}\Big((x/H)^{50/21+\varepsilon}x^{-1}\Big)^{1-\sigma}$
+$\displaystyle\ll H(\log x)^{-A}.$
+The reader may observe that in the above lines we implicitly employed the classical known zero-free region for $L(s,\chi)$ and the assumption $H\geqslant x^{0.58+\varepsilon}.$ This concludes the proof.
+References
+[1] B. Chen, V. Gupta, and Y.C. Li (2026)  Large value estimates for dirichlet polynomials with characters and zero density of dirichlet L-functions.  arXiv:2507.08296.  Cited by: §1.1, §11, §2.1.
+[2] S. W. Graham and G. Kolesnik (1991)  Van der corput’s method of exponential sums.  Vol. 126, Cambridge University Press.  Cited by: §5.2.
+[3] L. Guth and J. Maynard (2026)  New large value estimates for Dirichlet polynomials.  Ann. of Math. (2) 203 (2), pp. 623–675.  External Links: ISSN 0003-486X,1939-8980, Document, Link, MathReview (Timothy S. Trudgian)  Cited by: §1, §11, §11, §11, §3.
+[4] G. Harman (2012)  Prime-detecting sieves.(lms-33).   Princeton university press.  Cited by: §2.1, §2.1, §2.1, §8, §8.
+[5] D. R. Heath-Brown (1982)  Prime numbers in short intervals and a generalized Vaughan identity.  Canadian J. Math. 34 (6), pp. 1365–1377.  External Links: ISSN 0008-414x,1496-4279, Document, Link, MathReview (Kenneth A. Jukes)  Cited by: §1.1.
+[6] H. Iwaniec and E. Kowalski (2021)  Analytic number theory.  Vol. 53, American Mathematical Soc..  Cited by: §10, §2.1.
+[7] M. Jutila and Y. Motohashi (1995)  Mean value estimates for exponential sums and $L$-functions: a spectral-theoretic approach.  J. Reine Angew. Math. 459, pp. 61–87.  External Links: ISSN 0075-4102,1435-5345, Document, Link, MathReview (D. R. Heath-Brown)  Cited by: §1.1, §2.1.
+[8] M. Jutila (1991)  Mean value estimates for exponential sums with applications to $L$-functions.  Acta Arith. 57 (2), pp. 93–114.  External Links: ISSN 0065-1036, Document, Link, MathReview (D. R. Heath-Brown)  Cited by: §2.1.
+[9] H. Kim (2003)  Functoriality for the exterior square of ${\rm GL}_{4}$ and the symmetric fourth of ${\rm GL}_{2}$.  J. Amer. Math. Soc. 16 (1), pp. 139–183.  External Links: ISSN 0894-0347,1088-6834, Document, Link, MathReview (Mahdi Asgari)  Cited by: §2.1.
+[10] K. Matomäki, M. Pandey, J. Pliego, J. Teräväinen, and M. Wang (2026)  Higher order uniformity of the primes and cancelation of the Möbius function in shorter intervals.  arXiv:2610.09567.  Cited by: §1.1, §1, §1.
+[11] K. Matomäki, M. Radziwiłł, and T. Tao (2019)  Correlations of the von Mangoldt and higher divisor functions I. Long shift ranges.  Proc. Lond. Math. Soc. (3) 118 (2), pp. 284–350.  External Links: ISSN 0024-6115,1460-244x, Document, Link, MathReview (Olivier Bordellès)  Cited by: §2.1, §2.1.
+[12] K. Matomäki, X. Shao, T. Tao, and J. Teräväinen (2023)  Higher uniformity of arithmetic functions in short intervals I. All intervals.  Forum Math. Pi 11, pp. Paper No. e29, 97.  External Links: ISSN 2050-5086, Document, Link, MathReview (Peter Shiu)  Cited by: §1.1, §1.1, §1.1, §2.2.
+[13] K. Matomäki and J. Teräväinen (2023)  On the Möbius function in all short intervals.  J. Eur. Math. Soc. 25 (4), pp. 1207–1225.  External Links: ISSN 1435-9855,1435-9863, MathReview (Peter Shiu)  Cited by: §1, §4, §4, Abstract..
+[14] J. Maynard, M. Pandey, and M. Radziwiłł (2026)  Exponential sums over primes.  arXiv:2608.14777.  Cited by: §1.1.
+[15] J. Maynard and K. Pratt (2024)  Half-isolated zeros and zero-density estimates.  Int. Math. Res. Not. IMRN (19), pp. 12978–13014.  External Links: ISSN 1073-7928,1687-0247, Document, Link, MathReview (Timothy S. Trudgian)  Cited by: §11, §11, §11.
+[16] H. Montgomery and R. Vaughan (2007)  Multiplicative number theory I: Classical theory.   Cambridge university press.  Cited by: §5.1.
+[17] H. Montgomery (2006)  Topics in multiplicative number theory.   Springer.  Cited by: §2.1, §2.1.
+[18] C. Pan and C. Pan (1990)  On estimations of trigonometric sums over primes in short intervals. III.  Chinese Ann. Math. Ser. B 11 (2), pp. 138–147.  External Links: ISSN 0252-9599, MathReview (Matti Jutila)  Cited by: §1.1, §11.
+[19] J. Pliego, Y. Sun, and M. Wang (2025)  Local divisor correlations in almost all short intervals.  arXiv:2503.02962.  Cited by: §2.2.
+[20] K. Ramachandra (1959)  On the phragmén-lindelöf theorem and some applications.  Math. Z. 72 (1), pp. 192–204.  External Links: Document, Link  Cited by: §2.1.
+[21] K. Ramachandra (1976)  Some problems of analytic number theory.  Acta Arith. 31 (4), pp. 313–324.  External Links: ISSN 0065-1036, Document, Link, MathReview (W. Schwarz)  Cited by: §3.
+[22] P. Shiu (1980)  A Brun-Titchmarsh theorem for multiplicative functions.  J. Reine Angew. Math. 313, pp. 161–170.  External Links: ISSN 0075-4102,1435-5345, Document, Link, MathReview (A. I. Vinogradov)  Cited by: §4.
+[23] T. Zhan (1991)  On the representation of large odd integer as a sum of three almost equal primes.  Acta Math. Sinica (N.S.) 7 (3), pp. 259–272.  External Links: ISSN 1000-9574, Document, Link, MathReview (D. R. Heath-Brown)  Cited by: §1.1, §1, §1, §1, §1, §2.1, §2.1, §2.1, Abstract..         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

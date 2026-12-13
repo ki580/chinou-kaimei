@@ -1,0 +1,280 @@
+Multiplicity constants for rough numbers in prime gaps               Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+1.1 The anchored local model
+1.2 Main results
+1.3 Notation
+2 The quantitative transition
+2.1 Arithmetic inputs
+2.2 Removing the endpoint conditioning
+2.3 Monotonicity and spacing of the arithmetic centre
+2.4 Proof of Theorem (a)
+2.5 Proof of Theorem (b) and (c)
+3 Prime gaps with fewer than $r$ rough numbers
+3.1 Long gaps
+3.2 Short gaps
+3.3 Proof of Theorem (a)
+3.4 The conditional asymptotic
+3.5 Proof of Theorem (b)
+4 Numerical illustration
+4.1 The case $r=1$
+4.2 Larger $r$
+References      License: arXiv.org perpetual non-exclusive license   arXiv:2610.10582v1 [math.NT] 06 Oct 2026
+Multiplicity constants for rough numbers in prime gapsThanks: The author received her Ph.D. in Electrical and Electronics Engineering from Yeditepe University, Istanbul, Türkiye.   Bahar Uğurdoğan  Address: Independent Researcher, Istanbul, Türkiye  Abstract.
+Let $p_{n}$ be the $n$th prime and $g_{n}=p_{n+1}-p_{n}$. Following Gafni and Tao, an integer $m$ with $p_{n}<m<p_{n+1}$ is rough for the gap if its least prime factor is at least $g_{n}$; let $M_{n}$ be the number of such integers. Gafni and Tao proved that the number of $n$ with $X\leq p_{n}\leq 2X$ and $M_{n}=0$ is $O(X/\log^{2}X)$, and that it is asymptotic to $cX/\log^{2}X$ under a form of the Dickson–Hardy–Littlewood prime tuples conjecture. We study $N_{r}(X)$, the number of $n$ with $X\leq p_{n}\leq 2X$ and $M_{n}<r$. For every $r\geq 1$ we define a constant $c_{r}$ by an endpoint-conditioned local sieve model, with $c_{1}=c$, and we prove unconditionally that
+$c_{r}=h_{r}^{*}+O_{\varepsilon}\bigl(r^{1/2}(\log r)^{1+\varepsilon}\bigr)\qquad(r\geq 3),$
+where $h_{r}^{*}$ is the least even $h\geq 2$ with $h\prod_{p<h}(1-1/p)\geq r$. Consequently $c_{r}=H_{r}\bigl(1+O(e^{-\kappa\sqrt{\log r}})\bigr)$ for an absolute constant $\kappa>0$, where $H_{r}>e$ solves $e^{-\gamma}H_{r}/\log H_{r}=r$ ($\gamma$ is Euler’s constant), and $c_{r}=e^{\gamma}r\bigl(\log r+\log\log r+\gamma+\frac{\log\log r+\gamma}{\log r}+O\bigl(\frac{(\log\log r)^{2}}{(\log r)^{2}}\bigr)\bigr)$. The proof combines the Montgomery–Vaughan moment bounds for reduced residues in short intervals with an exact removal of the endpoint conditioning. For each fixed $r$, the argument of Gafni and Tao extends to give $N_{r}(X)\ll_{r}X/\log^{2}X$ unconditionally, and $N_{r}(X)\sim c_{r}X/\log^{2}X$ under their conjecture. Exact enumeration of the local model gives $c\geq 2.7413$.   Key words and phrases: Prime gaps, rough numbers, reduced residues in short intervals, singular series, Hardy–Littlewood conjecture  2020 Mathematics Subject ClassificationPrimary 11N05; Secondary 11N25, 11N35
+1. Introduction
+Let $p_{n}$ denote the $n$th prime, let $g_{n}:=p_{n+1}-p_{n}$, and for an integer $m>1$ let $P^{-}(m)$ denote its least prime factor. Following Gafni and Tao [6], an integer $m$ with $p_{n}<m<p_{n+1}$ is called rough for the gap $(p_{n},p_{n+1})$ if
+$P^{-}(m)\geq g_{n}.$
+Erdős [4, p. 74] expected that almost every prime gap contains such an integer (see also [1]). Gafni and Tao [6, Theorem 1.1] proved that, if $N(X)$ denotes the number of $n$ with $p_{n}\in[X,2X]$ for which $(p_{n},p_{n+1})$ contains no rough number, then
+$N(X)\ll\frac{X}{\log^{2}X},$
+and that, assuming the Dickson–Hardy–Littlewood prime tuples conjecture in the form [6, Conjecture 4.1],
+$N(X)\sim c\,\frac{X}{\log^{2}X}$
+for an explicitly describable constant $c>0$, which they expect to lie between $2.7$ and $2.8$.
+In this paper we consider the number of rough integers in a prime gap. Put
+$M_{n}:=\#\{m:\ p_{n}<m<p_{n+1},\ P^{-}(m)\geq g_{n}\},$
+and, for integers $r\geq 1$,
+$\displaystyle N_{r}(X):=\#\{n:\ X\leq p_{n}\leq 2X,\ M_{n}<r\},$
+$\displaystyle N_{h,r}(X):=\#\{n:\ X\leq p_{n}\leq 2X,\ g_{n}=h,\ M_{n}<r\}.$
+Thus $N_{1}(X)=N(X)$.
+1.1. The anchored local model
+Throughout, unless stated otherwise, $p$ denotes a prime, $r$ a positive integer, and $h\geq 2$ an even integer. Put
+$P_{h}:=\prod_{p<h}p,\qquad V_{h}:=\prod_{p<h}\Bigl(1-\frac{1}{p}\Bigr)=\frac{\varphi(P_{h})}{P_{h}}$
+(so $P_{2}=1$ and $V_{2}=1$), and
+$A_{h}:=\{\,b\bmod P_{h}:\ (b(b+h),P_{h})=1\,\}.$
+For $b\in\mathbb{Z}$ let
+$\rho_{h}(b):=\#\{\,1\leq i\leq h-1:\ (b+i,P_{h})=1\,\},$
+which depends only on $b\bmod P_{h}$. We write $\mathbb{P}_{A_{h}}$ for the uniform probability measure on $A_{h}$ and put
+$q_{h,r}:=\mathbb{P}_{A_{h}}(\rho_{h}<r).$
+For a finite set $\mathcal{H}\subset\mathbb{Z}$ let $\nu_{p}(\mathcal{H})$ be the number of residue classes modulo $p$ occupied by $\mathcal{H}$, and let
+$\mathfrak{S}(\mathcal{H}):=\prod_{p}\Bigl(1-\frac{\nu_{p}(\mathcal{H})}{p}\Bigr)\Bigl(1-\frac{1}{p}\Bigr)^{-|\mathcal{H}|}$
+be the Hardy–Littlewood singular series [7]. For even $h$ we put
+$\Sigma(h):=\mathfrak{S}(\{0,h\})=\mathfrak{S}_{2}\prod_{\begin{subarray}{c}p\mid h\\
+p>2\end{subarray}}\frac{p-1}{p-2},\qquad\mathfrak{S}_{2}:=2\prod_{p>2}\Bigl(1-\frac{1}{(p-1)^{2}}\Bigr)=1.3203236\ldots,$
+so that $\mathfrak{S}_{2}$ is the twin prime constant (denoted $\mathfrak{S}$ in [6]).   Definition 1.1.
+For even $h\geq 2$ and $r\geq 1$ let
+$c_{h,r}:=\Sigma(h)\,q_{h,r},\qquad c_{r}:=\sum_{\begin{subarray}{c}h\geq 2\\
+h\ \mathrm{even}\end{subarray}}c_{h,r}.$
+The terms are nonnegative, and $c_{r}<\infty$ by Lemma 2.4 below. Moreover $c_{r}>0$: since $P_{4}=6$, one has $A_{4}=\{1\bmod 6\}$ and $\rho_{4}(1)=0$ (each of $2,3,4$ is divisible by $2$ or $3$), so $q_{4,r}=1$ and $c_{r}\geq c_{4,r}=\Sigma(4)=\mathfrak{S}_{2}$ for every $r\geq 1$. Note also that $\rho_{2}\equiv 1$ (as $P_{2}=1$), so $c_{2,1}=0$ and $c_{2,r}=\mathfrak{S}_{2}$ for $r\geq 2$; this reflects the fact that $p_{n}+1$ is rough for every twin prime gap.
+The model has the following exact prime-gap interpretation.   Lemma 1.2.
+If $g_{n}=h$ and $p_{n}>h$, then $p_{n}\bmod P_{h}\in A_{h}$ and $M_{n}=\rho_{h}(p_{n})$.    Proof.
+The primes $p_{n}$ and $p_{n+1}=p_{n}+h$ exceed $h$, hence are coprime to $P_{h}$. For $1\leq i\leq h-1$ one has $P^{-}(p_{n}+i)\geq h$ if and only if no prime $p<h$ divides $p_{n}+i$, that is, if and only if $(p_{n}+i,P_{h})=1$. ∎    Remark 1.3 (Comparison with [6]).
+Let $h\geq 4$ be even. By the Chinese remainder theorem,
+$|A_{h}|=\prod_{p<h}\bigl(p-\nu_{p}(\{0,h\})\bigr)=\prod_{\begin{subarray}{c}2<p<h\\
+p\nmid h\end{subarray}}(p-2)\prod_{\begin{subarray}{c}2<p<h\\
+p\mid h\end{subarray}}(p-1),$
+and every odd prime divisor of $h$ is smaller than $h$. Comparing with the formula for $\Sigma(h)$ we obtain
+(1.1)  $\frac{\Sigma(h)}{|A_{h}|}=\frac{\mathfrak{S}_{2}}{\prod_{2<p<h}(p-2)},\qquad\text{hence}\qquad c_{h,1}=\frac{\mathfrak{S}_{2}\,|\Omega_{h}|}{\prod_{2<p<h}(p-2)},$
+where $\Omega_{h}:=\{b\in A_{h}:\ \rho_{h}(b)=0\}$. This is exactly the constant $c_{h}$ of [6, Section 4], and $c_{2,1}=0$ corresponds to the vanishing of the gap-$2$ term there. Consequently $c_{1}=c$. More generally, $c_{h,r}$ is the constant predicted for $N_{h,r}(X)$; see Proposition 3.4.
+1.2. Main results
+For $r\geq 3$ let
+$h_{r}^{*}:=\min\{\,h\geq 2\ \text{even}:\ hV_{h}\geq r\,\}.$
+Since $2V_{2}=2<3$, the minimum is attained at some $h\geq 4$ (in fact $h_{3}^{*}=16$). For $r\geq 2$ let $H_{r}>e$ denote the unique solution of
+$e^{-\gamma}\,\frac{H_{r}}{\log H_{r}}=r;$
+it exists and is unique because $x\mapsto x/\log x$ increases from $e$ to $\infty$ on $(e,\infty)$ and $e^{1-\gamma}<2$. Here $\gamma$ is Euler’s constant.   Theorem 1.4.
+(a)
+For every fixed $\varepsilon>0$ and all integers $r\geq 3$,
+(1.2)  $c_{r}=h_{r}^{*}+O_{\varepsilon}\bigl(r^{1/2}(\log r)^{1+\varepsilon}\bigr).$
+(b)
+There is an absolute constant $\kappa>0$ such that, for all integers $r\geq 3$,
+(1.3)  $c_{r}=H_{r}\bigl(1+O(e^{-\kappa\sqrt{\log r}})\bigr).$
+(c)
+As $r\to\infty$,
+(1.4)  $c_{r}=e^{\gamma}r\Bigl(\log r+\log\log r+\gamma+\frac{\log\log r+\gamma}{\log r}+O\Bigl(\frac{(\log\log r)^{2}}{(\log r)^{2}}\Bigr)\Bigr).$
+In particular $c_{r}\sim e^{\gamma}r\log r$.      Theorem 1.5.
+Let $r\geq 1$ be fixed.
+(a)
+For $X\geq 3$ one has $N_{r}(X)\ll_{r}X/\log^{2}X$.
+(b)
+Assume Hypothesis 3.3 below (which is the form of [6, Conjecture 4.1] used in [6, Section 4]). Then
+$N_{r}(X)\sim c_{r}\,\frac{X}{\log^{2}X}\qquad(X\to\infty).$
+For $r=1$, Theorem 1.5 is [6, Theorem 1.1], and the argument below is a direct extension of the one in [6]; the modifications needed for $r\geq 2$ are the threshold $R^{\prime}\geq 2r$ in the moment arguments and the removal of prime triples in the conditional part (in Lemma 3.2 we also use the local bound (2.2) in place of the sixth-moment estimate of [6, proof of Lemma 4.1]). Our main concern is the quantitative dependence of the local constants on $r$ in Theorem 1.4.   Remark 1.6.
+Theorem 1.4 concerns the deterministic constants $c_{r}$ as $r\to\infty$, whereas Theorem 1.5 concerns $N_{r}(X)$ for each fixed $r$. No asymptotic formula for $N_{r(X)}(X)$ with a growing threshold $r=r(X)$ is claimed here; this would require prime-pair input that is uniform in the modulus $P_{h}$ and in $h$.    Remark 1.7.
+A different generalisation is studied in [2]: there the roughness condition is replaced by $P^{-}(m)\geq k\,g_{n}$, while the number of rough integers permitted in a gap is not varied.    Remark 1.8.
+Section 4 records numerical values of the local constants. In particular, exact enumeration gives $c=c_{1}\geq\sum_{h\leq 36}c_{h,1}=2.74136\ldots$, and for every $3\leq r\leq 50$ the truncated Monte Carlo estimates $\widehat{c}_{r}^{(\leq 900)}$ of $\sum_{h\leq 900}c_{h,r}$ given there satisfy ${|\widehat{c}_{r}^{(\leq 900)}-h_{r}^{*}|<3}$; this suggests that the error term in (1.2) is far from optimal.
+1.3. Notation
+The symbols $\ll$, $\gg$, $\asymp$ and $O(\cdot)$ have their usual meaning; dependence of implied constants on parameters is indicated by subscripts. The letters $\kappa,\kappa_{1},\kappa_{2},\dots$ denote positive absolute constants (they are unrelated to the constants $c_{r}$). For even $h$ we write $\mathbb{P}$ and $\mathbb{E}$ for probability and expectation with respect to the uniform measure on $\mathbb{Z}/P_{h}\mathbb{Z}$, and regard $A_{h}$ as an event; thus $\mathbb{P}_{A_{h}}=\mathbb{P}(\,\cdot\mid A_{h})$.
+2. The quantitative transition
+2.1. Arithmetic inputs
+We use two classical estimates. The first is the average of the pair singular series:
+(2.1)  $\sum_{\begin{subarray}{c}2\leq h\leq Y\\
+h\ \mathrm{even}\end{subarray}}\Sigma(h)=Y+O(\log Y)\qquad(Y\geq 2).$
+Indeed, for $h=2m$ one has $\Sigma(2m)=\mathfrak{S}_{2}\prod_{p>2,\,p\mid m}\frac{p-1}{p-2}$, and (2.1) follows from the estimate $\sum_{m\leq w}\prod_{p>2,\,p\mid m}\frac{p-1}{p-2}=2w/\mathfrak{S}_{2}+O(\log w)$ $(w>2)$ of Montgomery [8], in the form recorded in [6, (2.12)], applied with $w=Y/2$.
+The second is Mertens’ product formula with the classical error term.   Lemma 2.1.
+There is an absolute constant $\kappa_{1}>0$ such that, for even $h\geq 4$,
+$V_{h}=\frac{e^{-\gamma}}{\log h}\Bigl(1+O\bigl(e^{-\kappa_{1}\sqrt{\log h}}\bigr)\Bigr).$
+In particular $V_{h}\asymp 1/\log h$, and $V_{x}/V_{y}=1+O(1/\log x)$ for even $4\leq x\leq y\leq 3x$.    Proof.
+Since $h$ is even and $h\geq 4$, $h$ is not prime and $V_{h}=\prod_{p\leq h}(1-1/p)$. The estimate $\prod_{p<z}(1-1/p)=e^{-\gamma}(\log z)^{-1}(1+O(\exp(-\kappa_{1}\sqrt{\log z})))$ follows from the prime number theorem with the classical error term; it is stated in [6, Lemma 3.1] (in the form $R^{\prime}=R(1+O(\exp(-\kappa_{1}\sqrt{\log z})))$), cf. [6, (2.10)]. The last assertion follows since $\log y/\log x=1+O(1/\log x)$ for $x\leq y\leq 3x$. ∎
+The key probabilistic input is the Montgomery–Vaughan bound for the moments of reduced residues in short intervals.   Lemma 2.2.
+For a modulus $q\geq 1$ and an integer $L\geq 1$ let
+$m_{K}(q;L):=\sum_{a=1}^{q}\Bigl(\sum_{\begin{subarray}{c}1\leq m\leq L\\
+(a+m,q)=1\end{subarray}}1-L\frac{\varphi(q)}{q}\Bigr)^{K}.$
+For every fixed positive integer $K$,
+(2.2)  $\frac{1}{q}\,m_{K}(q;L)\ll_{K}\Bigl(L\frac{\varphi(q)}{q}\Bigr)^{K/2}\Bigl(1+L^{-1/(7K)}\Bigl(\frac{q}{\varphi(q)}\Bigr)^{2^{K}+K/2}\Bigr).$
+Consequently, if $K\geq 2$ is a fixed even integer, $S_{h}(b):=\#\{0\leq i\leq h:(b+i,P_{h})=1\}$ and $\lambda_{h}:=(h+1)V_{h}$, then there is $h_{0}(K)$ such that
+(2.3)  $\mathbb{E}|S_{h}-\lambda_{h}|^{K}\leq C_{K}\,\lambda_{h}^{K/2}\qquad(h\geq h_{0}(K)\ \text{even}),$
+where $C_{K}$ depends only on $K$.    Proof.
+By Lemma 2 of [10], as recorded in [9, (10), (11)], $m_{K}(q;L)=q(\varphi(q)/q)^{K}V_{K}(q;L)$ for a certain exponential sum $V_{K}(q;L)$, and Montgomery and Vaughan showed (see the display preceding [9, Theorem 1]) that
+$V_{K}(q;L)\ll_{K}\Bigl(\frac{Lq}{\varphi(q)}\Bigr)^{K/2}\Bigl(1+O_{K}\Bigl(L^{-1/(7K)}\Bigl(\frac{q}{\varphi(q)}\Bigr)^{2^{K}+K/2}\Bigr)\Bigr).$
+Multiplying by $(\varphi(q)/q)^{K}$ gives (2.2). For (2.3) take $q=P_{h}$ and $L=h+1$. Then $L\varphi(q)/q=\lambda_{h}$ and $q/\varphi(q)=V_{h}^{-1}\ll\log h$ by Lemma 2.1, so the second factor in (2.2) is $O_{K}(1)$ for $h\geq h_{0}(K)$. Finally, with $a=b-1$ the inner count in $m_{K}(q;L)$ equals $S_{h}(b)$, and $K$ is even, so $\mathbb{E}|S_{h}-\lambda_{h}|^{K}=q^{-1}m_{K}(q;L)$. ∎
+2.2. Removing the endpoint conditioning  Lemma 2.3.
+Let $h\geq 4$ be even. Then
+(2.4)  $\frac{\Sigma(h)}{\mathbb{P}(A_{h})}=V_{h}^{-2}\prod_{p>h}\Bigl(1-\frac{1}{(p-1)^{2}}\Bigr)\leq V_{h}^{-2},$
+and on $A_{h}$ one has $S_{h}=\rho_{h}+2$. Consequently, for every $r\geq 1$,
+(2.5)  $\displaystyle\Sigma(h)\,q_{h,r}$ $\displaystyle\leq V_{h}^{-2}\,\mathbb{P}(S_{h}\leq r+1),$
+(2.6)  $\displaystyle\Sigma(h)\,(1-q_{h,r})$ $\displaystyle\leq V_{h}^{-2}\,\mathbb{P}(S_{h}\geq r+2).$      Proof.
+By the Chinese remainder theorem, $\mathbb{P}(A_{h})=\prod_{p<h}(1-\nu_{p}(\{0,h\})/p)$. Comparing with the Euler product of $\Sigma(h)$, the factors with $p<h$ leave $\prod_{p<h}(1-1/p)^{-2}=V_{h}^{-2}$. For $p\geq h$ we have $p\nmid h$ (as $h$ is even, $h\geq 4$, so $h$ is not prime), hence $\nu_{p}(\{0,h\})=2$ and the corresponding factor is $(1-2/p)(1-1/p)^{-2}=1-(p-1)^{-2}<1$; this proves (2.4). If $b\in A_{h}$ then $b$ and $b+h$ are coprime to $P_{h}$, so $S_{h}(b)=\rho_{h}(b)+2$. Hence $q_{h,r}=\mathbb{P}(A_{h}\cap\{S_{h}\leq r+1\})/\mathbb{P}(A_{h})\leq\mathbb{P}(S_{h}\leq r+1)/\mathbb{P}(A_{h})$, and (2.5) follows from (2.4); (2.6) is proved in the same way. ∎    Lemma 2.4.
+Fix $r\geq 1$. There is $h_{1}(r)$ such that $c_{h,r}\ll(\log h)^{5}/h^{3}$ for all even $h\geq h_{1}(r)$, with an absolute implied constant. In particular $c_{r}<\infty$.    Proof.
+By Lemma 2.1, $\lambda_{h}\gg h/\log h$, so there is $h_{1}(r)$ such that $\lambda_{h}\geq 2(r+1)$ and $h\geq h_{0}(6)$ for $h\geq h_{1}(r)$. Then $\{S_{h}\leq r+1\}\subseteq\{|S_{h}-\lambda_{h}|\geq\lambda_{h}/2\}$, and Markov’s inequality with (2.3) for $K=6$ gives $\mathbb{P}(S_{h}\leq r+1)\leq 2^{6}C_{6}\lambda_{h}^{-3}$. By (2.5), $c_{h,r}\ll V_{h}^{-2}\lambda_{h}^{-3}\ll(\log h)^{5}/h^{3}$. ∎
+2.3. Monotonicity and spacing of the arithmetic centre  Lemma 2.5.
+Put $\mu_{h}:=hV_{h}$. For even $h\geq 4$,
+$\mu_{h+2}-\mu_{h}=\begin{cases}2V_{h},&h+1\ \text{composite},\\[2.0pt]
+\dfrac{h}{h+1}V_{h},&h+1\ \text{prime}.\end{cases}$
+In particular $\frac{4}{5}V_{h}\leq\mu_{h+2}-\mu_{h}\leq 2V_{h}$, so $(\mu_{h})$ is strictly increasing along even $h\geq 4$, and for even $4\leq h\leq h^{\prime}$,
+(2.7)  $\tfrac{2}{5}\,(h^{\prime}-h)\,V_{h^{\prime}}\leq\mu_{h^{\prime}}-\mu_{h}\leq(h^{\prime}-h)\,V_{h}.$      Proof.
+The primes $p$ with $h\leq p<h+2$ are among $h,h+1$, and $h$ is not prime. If $h+1$ is composite then $V_{h+2}=V_{h}$; if $h+1$ is prime then $V_{h+2}=V_{h}(1-\frac{1}{h+1})$. The formula follows, and $h/(h+1)\geq 4/5$. Summing the $(h^{\prime}-h)/2$ increments and using that $V$ is non-increasing gives (2.7). ∎
+Note that $\mu_{2}=2>\mu_{4}=4/3$, which is why $h_{r}^{*}$ is only considered for $r\geq 3$.
+2.4. Proof of Theorem 1.4(a)
+It suffices to treat $0<\varepsilon\leq 1$. Fix such $\varepsilon$ and an even integer $K\geq\max(6,2/\varepsilon)$; implied constants may depend on $\varepsilon$ and $K$, hence only on $\varepsilon$. Let $r\geq 3$, and put
+$H:=h_{r}^{*},\qquad W:=r^{1/2}(\log r)^{1+\varepsilon}.$
+It suffices to prove (1.2) for $r\geq r_{0}(\varepsilon)$, a sufficiently large constant: for $3\leq r<r_{0}(\varepsilon)$ both $c_{r}$ and $h_{r}^{*}$ are finite, and the claim holds after enlarging the implied constant.
+Step 0: the size of $H$. Since $\mu_{h}<3$ for even $h\leq 14$, we have $H\geq 16$, and by minimality $\mu_{H-2}<r\leq\mu_{H}$. By Lemma 2.5, $\mu_{H}-\mu_{H-2}\leq 2V_{H-2}<1$, so $r\leq\mu_{H}<r+1$. Lemma 2.1 then gives $H/\log H\asymp r$, hence $H\asymp r\log r$ and $\log H\asymp\log r$. We assume $r\geq r_{0}(\varepsilon)$ so large that $r<H/2$, $4\leq W<H/4$, $H/2\geq h_{0}(K)$ and $r\geq h_{0}(K)$.
+Step 1: reduction. Applying (2.1) with $Y=H-2$ gives $\sum_{2\leq h<H,\ h\ \mathrm{even}}\Sigma(h)=H+O(\log H)$. Since the series defining $c_{r}$ converges (Lemma 2.4),
+(2.8)  $c_{r}-H=\sum_{\begin{subarray}{c}h\geq 2\\
+h\ \mathrm{even}\end{subarray}}\Sigma(h)\bigl(q_{h,r}-\mathbf{1}_{h<H}\bigr)+O(\log H).$
+We split the even $h\geq 2$ into the ranges
+$\displaystyle I_{0}:\ h\leq r,\qquad I_{1}:\ r<h<H/2,\qquad I_{2}:\ H/2\leq h\leq 2H,\ |h-H|>W,$
+$\displaystyle I_{3}:\ |h-H|\leq W,\qquad I_{4}:\ h>2H.$
+These ranges are disjoint and cover all even $h\geq 2$, since $r<H/2$ and $W<H/2$.
+Range $I_{0}$. Here $\rho_{h}\leq h-1<r$, so $q_{h,r}=1=\mathbf{1}_{h<H}$, and the contribution vanishes.
+Range $I_{3}$. By (2.1), the contribution is at most $\sum_{|h-H|\leq W}\Sigma(h)=2W+O(\log H)$.
+Range $I_{2}$. By Lemma 2.1 there is an absolute $\kappa_{2}>0$ with $V_{2H}\geq\kappa_{2}/\log H$. Let $\kappa_{3}:=\kappa_{2}/5$. If $h\in I_{2}$ and $h>H$, then by (2.7),
+$\mu_{h}-r\geq\mu_{h}-\mu_{H}\geq\tfrac{2}{5}(h-H)V_{2H}\geq\kappa_{3}\,\frac{h-H}{\log H}.$
+If $h\in I_{2}$ and $h<H$, then $H-2-h\geq(H-h)/2$ (as $H-h>W\geq 4$), and
+$r-\mu_{h}>\mu_{H-2}-\mu_{h}\geq\tfrac{2}{5}(H-2-h)V_{2H}\geq\kappa_{3}\,\frac{H-h}{\log H}.$
+Since $\lambda_{h}=\mu_{h}+V_{h}$ with $0<V_{h}\leq 1$, it follows that
+$\lambda_{h}-(r+1)\geq\kappa_{3}\frac{h-H}{\log H}-1\geq\frac{\kappa_{3}}{2}\,\frac{h-H}{\log H}\quad(h>H),\qquad(r+2)-\lambda_{h}\geq\kappa_{3}\,\frac{H-h}{\log H}\quad(h<H),$
+where in the first case we used $(h-H)/\log H>W/\log H\geq 2/\kappa_{3}$ for $r\geq r_{0}(\varepsilon)$. By (2.5) (for $h>H$) or (2.6) (for $h<H$), Markov’s inequality and (2.3),
+$\Sigma(h)\bigl|q_{h,r}-\mathbf{1}_{h<H}\bigr|\leq V_{h}^{-2}\,C_{K}\lambda_{h}^{K/2}\Bigl(\frac{2\log H}{\kappa_{3}|h-H|}\Bigr)^{K}.$
+For $h\in I_{2}$ we have $V_{h}^{-1}\leq V_{2H}^{-1}\ll\log r$ and, by monotonicity, $\lambda_{h}\leq\mu_{2H}+1=2HV_{2H}+1\leq 2\mu_{H}+1<2r+3$. Hence
+$\Sigma(h)\bigl|q_{h,r}-\mathbf{1}_{h<H}\bigr|\ll\frac{r^{K/2}(\log r)^{K+2}}{|h-H|^{K}},$
+and summing over the even $h$ with $|h-H|>W$,
+$\sum_{h\in I_{2}}\Sigma(h)\bigl|q_{h,r}-\mathbf{1}_{h<H}\bigr|\ll\frac{r^{K/2}(\log r)^{K+2}}{W^{K-1}}=r^{1/2}(\log r)^{3-(K-1)\varepsilon}\leq W,$
+because $K\varepsilon\geq 2$.
+Range $I_{1}$. Let $h_{1}^{\prime}$ be the largest even integer $<H/2$; then $h_{1}^{\prime}\geq 4$ and $h_{1}^{\prime}\geq H/2-2$. For $h\in I_{1}$, monotonicity and Lemma 2.1 (note $H-2\leq 3h_{1}^{\prime}$) give
+$\mu_{h}\leq\mu_{h_{1}^{\prime}}=h_{1}^{\prime}V_{h_{1}^{\prime}}\leq\frac{H}{2}\,V_{H-2}\,\frac{V_{h_{1}^{\prime}}}{V_{H-2}}=\frac{H}{2(H-2)}\,\mu_{H-2}\Bigl(1+O\Bigl(\frac{1}{\log H}\Bigr)\Bigr)\leq\Bigl(\frac{1}{2}+O\Bigl(\frac{1}{\log r}\Bigr)\Bigr)r.$
+Hence $\lambda_{h}\leq\mu_{h}+1\leq 0.6\,r$ and $(r+2)-\lambda_{h}\geq 0.4\,r$ for $r\geq r_{0}(\varepsilon)$. As $h>r\geq h_{0}(K)$, (2.6), Markov’s inequality and (2.3) give
+$\Sigma(h)(1-q_{h,r})\leq V_{h}^{-2}C_{K}\lambda_{h}^{K/2}(0.4\,r)^{-K}\ll(\log r)^{2}r^{-K/2}.$
+Summing over fewer than $H\ll r\log r$ values of $h$, the contribution of $I_{1}$ is $\ll r^{1-K/2}(\log r)^{3}\ll 1$.
+Range $I_{4}$. Let $h_{2}^{\prime}$ be the least even integer $>2H$, so $h_{2}^{\prime}\leq 2H+2\leq 3H$. For $h\in I_{4}$, monotonicity and Lemma 2.1 give
+$\mu_{h}\geq\mu_{h_{2}^{\prime}}=h_{2}^{\prime}V_{h_{2}^{\prime}}\geq 2H\,V_{H}\,\frac{V_{h_{2}^{\prime}}}{V_{H}}=2\mu_{H}\Bigl(1+O\Bigl(\frac{1}{\log H}\Bigr)\Bigr)\geq\Bigl(2-O\Bigl(\frac{1}{\log r}\Bigr)\Bigr)r.$
+Hence $r+1\leq 0.55\,\mu_{h}\leq 0.55\,\lambda_{h}$ for $r\geq r_{0}(\varepsilon)$, i.e. $\lambda_{h}-(r+1)\geq 0.45\,\lambda_{h}$. By (2.5), Markov’s inequality and (2.3),
+$\Sigma(h)\,q_{h,r}\leq V_{h}^{-2}C_{K}\lambda_{h}^{K/2}(0.45\lambda_{h})^{-K}\ll V_{h}^{-2}\lambda_{h}^{-K/2}\ll\frac{(\log h)^{2+K/2}}{h^{K/2}},$
+and the contribution of $I_{4}$ is $\ll H^{1-K/2}(\log H)^{2+K/2}\ll 1$.
+Conclusion. Inserting these bounds into (2.8) gives $c_{r}-H=O(\log H)+O(W)\ll_{\varepsilon}W$, which is (1.2). ∎
+2.5. Proof of Theorem 1.4(b) and (c)
+Write $H:=h_{r}^{*}$ and $f(x):=e^{-\gamma}x/\log x$, so that $f(H_{r})=r$. As in the previous proof we may assume $r\geq r_{0}$ large. By minimality of $H$ and Lemma 2.5,
+$0\leq\mu_{H}-r<\mu_{H}-\mu_{H-2}\leq 2V_{H-2}\ll\frac{1}{\log H}.$
+By Lemma 2.1, $\mu_{H}=f(H)\bigl(1+O(e^{-\kappa_{1}\sqrt{\log H}})\bigr)$, hence (as $1/\log H\leq r\,e^{-\kappa_{1}\sqrt{\log H}}$ for large $r$)
+$f(H)=r+O\bigl(r\,e^{-\kappa_{1}\sqrt{\log H}}\bigr).$
+The function $f$ is increasing on $(e,\infty)$ with $f^{\prime}(x)=e^{-\gamma}(\log x-1)/(\log x)^{2}$. Both $H$ and $H_{r}$ are $\asymp r\log r$ (for $H_{r}$ this follows from $H_{r}=e^{\gamma}r\log H_{r}$), so $f^{\prime}\asymp 1/\log r$ between them, and the mean value theorem gives
+$|H-H_{r}|\ll(\log r)\,r\,e^{-\kappa_{1}\sqrt{\log H}}\ll H_{r}\,e^{-\kappa_{4}\sqrt{\log r}},\qquad\kappa_{4}:=\kappa_{1}/\sqrt{2},$
+since $\log H\geq\frac{1}{2}\log r$ for large $r$. Combining this with (1.2) for $\varepsilon=1$ yields
+$c_{r}=H_{r}\bigl(1+O(e^{-\kappa_{4}\sqrt{\log r}})\bigr)+O\bigl(r^{1/2}(\log r)^{2}\bigr),$
+and $r^{1/2}(\log r)^{2}/H_{r}\ll r^{-1/2}\log r\ll e^{-\kappa_{4}\sqrt{\log r}}$. This proves (1.3) with $\kappa=\kappa_{4}$ for $r\geq r_{0}$; for $3\leq r<r_{0}$ it holds after enlarging the implied constant.
+For (1.4), put $\ell:=\log r$, $a:=\log\ell+\gamma$ and $t:=H_{r}/(e^{\gamma}r)$. The defining equation gives $t=\log H_{r}>1$ and
+$t=\ell+\gamma+\log t.$
+The function $g(t):=t-\ell-\gamma-\log t$ is increasing on $(1,\infty)$, so $t$ is its unique zero there. For $t_{0}:=\ell+a+a/\ell$, using $\log(1+u)=u+O(u^{2})$ with $u=a/\ell+a/\ell^{2}$ and $a\geq 1$,
+$g(t_{0})=\frac{a}{\ell}-\log\Bigl(1+\frac{a}{\ell}+\frac{a}{\ell^{2}}\Bigr)=O\Bigl(\frac{a^{2}}{\ell^{2}}\Bigr).$
+Since $g^{\prime}(t)=1-1/t\geq\frac{1}{2}$ on $[t_{0}-1,t_{0}+1]$ and $g(t_{0})\to 0$, the zero $t$ lies in this interval and $|t-t_{0}|\leq 2|g(t_{0})|\ll a^{2}/\ell^{2}$. Thus
+$H_{r}=e^{\gamma}r\Bigl(\ell+\log\ell+\gamma+\frac{\log\ell+\gamma}{\ell}+O\Bigl(\frac{(\log\ell)^{2}}{\ell^{2}}\Bigr)\Bigr).$
+By (1.3), $c_{r}-H_{r}\ll H_{r}e^{-\kappa\sqrt{\ell}}\ll r\,\ell\,e^{-\kappa\sqrt{\ell}}\ll r(\log\ell)^{2}/\ell^{2}$, which gives (1.4). ∎   Remark 2.6.
+Part (a) is more precise than (b): the passage from $h_{r}^{*}$ to $H_{r}$ costs only the error term in Mertens’ product formula, and any improvement of Lemma 2.1 (for instance via the Vinogradov–Korobov zero-free region) improves (1.3) accordingly.
+3. Prime gaps with fewer than $r$ rough numbers
+Throughout this section $r\geq 1$ is fixed and $X$ is large. For $X\geq 3$ every $g_{n}$ with $p_{n}\geq X$ is even.
+3.1. Long gaps  Lemma 3.1.
+Let $0<\eta\leq 1$ and $B>0$ be fixed. Then
+$\#\{n:\ X\leq p_{n}\leq 2X,\ g_{n}\geq(\log X)^{\eta},\ M_{n}<r\}\ll_{r,\eta,B}\frac{X}{(\log X)^{B}}.$      Proof.
+Fix $\alpha,\beta$ with $0<\alpha<\eta$ and $0<\beta<\alpha/2$, and a fixed even integer $K$ with $K(\alpha/2-\beta)+\alpha>B$. Put
+$L:=\lfloor(\log X)^{\alpha}\rfloor,\qquad z:=\exp((\log X)^{\beta}),\qquad R^{\prime}:=L\prod_{p<z}\Bigl(1-\frac{1}{p}\Bigr),$
+and $T(x):=\#\{x<m\leq x+L:\ P^{-}(m)\geq z\}$ for real $x$. Since $0<\beta<\alpha<1$, [6, Lemma 3.1] (with $H=L$) gives, for even $K$,
+(3.1)  $\int_{X}^{2X}|T(x)-R^{\prime}|^{K}\,dx\ll_{K}X\,L^{K/2+o(1)}.$
+By Mertens’ theorem $R^{\prime}\asymp(\log X)^{\alpha-\beta}$, so $R^{\prime}\geq 2r$ for large $X$, and the set $\mathcal{E}:=\{x\in[X,2X]:\ T(x)<r\}$ satisfies, by (3.1),
+$|\mathcal{E}|\leq\Bigl(\frac{R^{\prime}}{2}\Bigr)^{-K}\int_{X}^{2X}|T(x)-R^{\prime}|^{K}\,dx\ll X(\log X)^{-K(\alpha/2-\beta)+o(1)}.$
+Let $n$ be counted in the lemma. At most one such $n$ has $p_{n+1}>2X$. If $p_{n+1}\leq 2X$ and $g_{n}\geq z$, then $(p_{n},p_{n+1})$ is one of at most $X/z$ disjoint subintervals of $[X,2X]$ of length $\geq z$, and $X/z\ll X(\log X)^{-B}$. Finally suppose $p_{n+1}\leq 2X$ and $(\log X)^{\eta}\leq g_{n}<z$. For every real $x\in[p_{n},p_{n+1}-L)$ all integers $m\in(x,x+L]$ satisfy $p_{n}<m<p_{n+1}$, and every such $m$ with $P^{-}(m)\geq z$ has $P^{-}(m)>g_{n}$, i.e. is rough for the gap. Hence $T(x)\leq M_{n}<r$, so $[p_{n},p_{n+1}-L)\subseteq\mathcal{E}$. These intervals are pairwise disjoint and have length $g_{n}-L\geq L$ (as $(\log X)^{\eta}\geq 2L$ for large $X$). Therefore the number of such $n$ is at most $|\mathcal{E}|/L\ll X(\log X)^{-K(\alpha/2-\beta)-\alpha+o(1)}\ll X(\log X)^{-B}$. ∎
+3.2. Short gaps  Lemma 3.2.
+There is $h_{2}(r)$ such that for all sufficiently large $X$ and all even $h$ with $h_{2}(r)\leq h\leq(\log X)^{1/100}$,
+$N_{h,r}(X)\ll\frac{X}{h^{2}\log^{2}X},$
+with an absolute implied constant.    Proof.
+Put $L:=h-1$, $z:=L^{10}$, $Q:=\prod_{p<z}p$,
+$U(b):=\#\{1\leq i\leq L:\ (b+i,Q)=1\},\qquad R^{\prime}:=L\,\frac{\varphi(Q)}{Q}.$
+As $h<z$, $(m,Q)=1$ implies $P^{-}(m)\geq z>h$. Let $n$ be counted by $N_{h,r}(X)$ and $b\equiv p_{n}\pmod{Q}$. Each $i$ counted by $U(b)$ gives a rough integer $p_{n}+i$ of the gap, so $U(b)\leq M_{n}<r$; moreover $(b(b+h),Q)=1$, since $p_{n}$ and $p_{n}+h$ are primes exceeding $z$.
+By (2.2) with $q=Q$ and $K=6$, and since $Q/\varphi(Q)=\prod_{p<z}(1-1/p)^{-1}\ll\log L$,
+$\frac{1}{Q}\sum_{b\bmod Q}\bigl(U(b)-R^{\prime}\bigr)^{6}\ll R^{\prime 3}\bigl(1+L^{-1/42}(\log L)^{67}\bigr)\ll R^{\prime 3}.$
+Since $R^{\prime}\asymp L/\log L$, we may choose $h_{2}(r)$ so that $R^{\prime}\geq 2r$; then $U(b)<r$ implies $|U(b)-R^{\prime}|\geq R^{\prime}/2$, and
+$\#\{b\bmod Q:\ U(b)<r\}\ll Q\,R^{\prime-3}.$
+For each $b\bmod Q$ with $(b(b+h),Q)=1$, the upper-bound sieve estimate used in [6, proof of Lemma 4.1] gives
+$\#\{X\leq p\leq 2X:\ p\equiv b\ (\mathrm{mod}\ Q),\ p+h\ \text{prime}\}\ll L^{o(1)}\,\frac{X}{Q\log^{2}X}\qquad(L\to\infty),$
+uniformly in such $b$ and in $h\leq(\log X)^{1/100}$; here $\log Q\ll z\leq(\log X)^{1/10}$, so $Q=X^{o(1)}$. Summing over the admissible classes with $U(b)<r$,
+$N_{h,r}(X)\ll Q\,R^{\prime-3}\,L^{o(1)}\,\frac{X}{Q\log^{2}X}=L^{-3+o(1)}\,\frac{X}{\log^{2}X}\ll\frac{X}{h^{2}\log^{2}X},$
+after enlarging $h_{2}(r)$ if necessary. ∎
+3.3. Proof of Theorem 1.5(a)
+Let $n$ be counted by $N_{r}(X)$ and $h:=g_{n}$. If $h<h_{2}(r)$, we use $N_{h,r}(X)\leq\#\{n:\ X\leq p_{n}\leq 2X,\ g_{n}=h\}\ll\Sigma(h)X/\log^{2}X$ ([6, (2.14)]); there are $O_{r}(1)$ such $h$. The even $h\in[h_{2}(r),(\log X)^{1/100}]$ contribute $\ll\sum_{h}X/(h^{2}\log^{2}X)\ll X/\log^{2}X$ by Lemma 3.2, and the gaps with $g_{n}\geq(\log X)^{1/100}$ contribute $\ll_{r}X/\log^{3}X$ by Lemma 3.1 with $\eta=1/100$ and $B=3$. Hence $N_{r}(X)\ll_{r}X/\log^{2}X$. ∎
+3.4. The conditional asymptotic
+We use the following special case of the Dickson–Hardy–Littlewood prime tuples conjecture [3, 7].   Hypothesis 3.3.
+Let $W\geq 1$ and let $b$ and $h\neq 0$ be integers such that $b$ and $b+h$ are coprime to $W$, all fixed. Then, as $X\to\infty$,
+$\#\{X\leq p\leq 2X:\ p\equiv b\ (\mathrm{mod}\ W),\ p+h\ \text{prime}\}=\bigl(\mathfrak{S}_{W}(b,h)+o(1)\bigr)\frac{X}{W\log^{2}X},$
+where
+$\mathfrak{S}_{W}(b,h):=\prod_{p\mid W}\Bigl(1-\frac{1}{p}\Bigr)^{-2}\prod_{p\nmid W}\Bigl(1-\frac{1}{p}\Bigr)^{-2}\Bigl(1-\frac{\nu_{p}(\{0,h\})}{p}\Bigr).$
+This is [6, Conjecture 4.1] (with $b_{1}=b$, $b_{2}=b+h$) in the normalisation in which it is applied in [6, Section 4]: the progression contains $\sim X/W$ integers of $[X,2X]$, and for $p\nmid W$ the classes $b,b+h$ occupy $\nu_{p}(\{0,h\})$ residues modulo $p$.   Proposition 3.4.
+Assume Hypothesis 3.3. Then for every fixed even $h\geq 2$,
+$N_{h,r}(X)=\bigl(c_{h,r}+o(1)\bigr)\frac{X}{\log^{2}X}\qquad(X\to\infty).$      Proof.
+Let $B_{h,r}:=\{b\in A_{h}:\ \rho_{h}(b)<r\}$, so $|B_{h,r}|=q_{h,r}|A_{h}|$. For $b\in A_{h}$ and $W=P_{h}$, the factors of $\mathfrak{S}_{P_{h}}(b,h)$ with $p<h$ are $(1-1/p)^{-2}$, and those with $p\geq h$ coincide with the corresponding factors of $\Sigma(h)$. Since $|A_{h}|=P_{h}\prod_{p<h}(1-\nu_{p}(\{0,h\})/p)$, this gives $\mathfrak{S}_{P_{h}}(b,h)=\Sigma(h)P_{h}/|A_{h}|$. Hence Hypothesis 3.3 yields, for each $b\in A_{h}$,
+$\#\{X\leq p\leq 2X:\ p\equiv b\ (\mathrm{mod}\ P_{h}),\ p+h\ \text{prime}\}=\Bigl(\frac{\Sigma(h)}{|A_{h}|}+o(1)\Bigr)\frac{X}{\log^{2}X},$
+and summing over $b\in B_{h,r}$,
+$\mathcal{A}_{h,r}(X):=\#\{X\leq p\leq 2X:\ p+h\ \text{prime},\ p\bmod P_{h}\in B_{h,r}\}=\bigl(c_{h,r}+o(1)\bigr)\frac{X}{\log^{2}X}.$
+Let $X>h$. By Lemma 1.2, $n\mapsto p_{n}$ maps the set counted by $N_{h,r}(X)$ injectively into the set counted by $\mathcal{A}_{h,r}(X)$. Conversely, if $p$ is counted by $\mathcal{A}_{h,r}(X)$ and $p+h$ is the prime following $p$, then $p=p_{n}$ with $g_{n}=h$ and $M_{n}=\rho_{h}(p)<r$ (Lemma 1.2). Hence
+$0\leq\mathcal{A}_{h,r}(X)-N_{h,r}(X)\leq\sum_{i=1}^{h-1}\#\{X\leq p\leq 2X:\ p,\ p+i,\ p+h\ \text{all prime}\}.$
+For fixed $h$ and $i$ each term is $O_{h}(X/\log^{3}X)$ by an upper-bound sieve of dimension three (see e.g. [5]), and it is $O_{h}(1)$ if $\{0,i,h\}$ is not admissible. Thus $N_{h,r}(X)=\mathcal{A}_{h,r}(X)+O_{h}(X/\log^{3}X)$, which proves the claim. ∎
+For $r=1$ one has $\rho_{h}(b)=0$ for $b\in B_{h,1}$, so no prime can lie between $p$ and $p+h$ and $\mathcal{A}_{h,1}(X)=N_{h,1}(X)$ for $X>h$; in this case Proposition 3.4 is [6, (4.2)].
+3.5. Proof of Theorem 1.5(b)
+Fix an even $Y\geq h_{2}(r)$. For large $X$, Lemmas 3.1 (with $\eta=1/100$, $B=3$) and 3.2 give
+$N_{r}(X)=\sum_{\begin{subarray}{c}h\leq Y\\
+h\ \mathrm{even}\end{subarray}}N_{h,r}(X)+O\Bigl(\frac{X}{Y\log^{2}X}\Bigr)+O_{r}\Bigl(\frac{X}{\log^{3}X}\Bigr),$
+where the first implied constant is absolute. By Proposition 3.4,
+$\limsup_{X\to\infty}\Bigl|\frac{N_{r}(X)\log^{2}X}{X}-\sum_{\begin{subarray}{c}h\leq Y\\
+h\ \mathrm{even}\end{subarray}}c_{h,r}\Bigr|\ll\frac{1}{Y}.$
+Letting $Y\to\infty$ and using Lemma 2.4, we obtain $N_{r}(X)\log^{2}X/X\to c_{r}$. Since $c_{r}\geq\mathfrak{S}_{2}>0$, this is $N_{r}(X)\sim c_{r}X/\log^{2}X$. ∎
+4. Numerical illustration
+The computations in this section concern only the local model; they are not used in any of the proofs above.
+4.1. The case $r=1$
+By the Chinese remainder theorem, $A_{h}$ corresponds to the set of tuples $(b_{p})_{p<h}$ with $b_{p}\not\equiv 0,-h\pmod{p}$, and $\rho_{h}(b)$ is the number of $1\leq i\leq h-1$ with $b_{p}+i\not\equiv 0\pmod{p}$ for all $p<h$. Enumerating all $|A_{h}|$ tuples, we computed $|\Omega_{h}|$ exactly for even $h\leq 36$; see Table 1, where $c_{h,1}$ is obtained from (1.1). For $h\leq 18$ our values of $|\Omega_{h}|$ agree with [6, Table 1].11 1 Two entries of [6, Table 1] appear to be misprints. For $h=12$ the list given there contains $2310\equiv 0\pmod{2310}$, whereas $\Omega_{12}=\{1,199,467,509,1789,1831,2099,2297\}$ has $8$ elements, in agreement with the value $c_{12}=0.0782$ given there. For $h=14$ the entry $0.0229$ is inconsistent with the cumulative column ($2.6824-2.6308=0.0516$), which agrees with our value. Since all terms of $c_{1}$ are nonnegative and $c_{1}=c$ (Remark 1.3),
+$c\ \geq\ \sum_{\begin{subarray}{c}h\leq 36\\
+h\ \mathrm{even}\end{subarray}}c_{h,1}=\mathfrak{S}_{2}\cdot\frac{12928101827}{6226553025}=2.7413688\ldots.$
+A Monte Carlo estimate of the terms with $38\leq h\leq 900$ (independent uniform residues $b_{p}$; $10^{6}$ samples for each $h\leq 100$ and $2\cdot 10^{4}$ samples for $100<h\leq 900$) adds about $(2.1\pm 0.2)\cdot 10^{-4}$ (one standard deviation). In these samples $\rho_{h}=0$ occurred only for $h\leq 68$, and it did not occur in the supplementary samples for $902\leq h\leq 2000$ described in Section 4.2. This suggests $c\approx 2.7416$; this value is not rigorous.
+4.2. Larger $r$
+Put
+$c_{r}^{(\leq 900)}:=\sum_{\begin{subarray}{c}2\leq h\leq 900\\
+h\ \mathrm{even}\end{subarray}}c_{h,r};\qquad\text{thus}\qquad c_{r}^{(\leq 900)}\leq c_{r},$
+since every $c_{h,r}$ is nonnegative. Table 2 lists Monte Carlo estimates $\widehat{c}_{r}^{(\leq 900)}$ of the truncated sums $c_{r}^{(\leq 900)}$ and compares them with $h_{r}^{*}$ and $H_{r}$. Here the exact distributions of $\rho_{h}$ were used for $h\leq 36$ and the Monte Carlo samples described above for $38\leq h\leq 900$; the column $\sigma$ is one standard deviation of the Monte Carlo error. The terms with $h>900$ are not included, and $\sigma$ does not account for them. To gauge their size we drew $10^{5}$ further samples of $\rho_{h}$ for each even $h$ with $902\leq h\leq 2000$. The smallest value observed was $\rho_{h}=50$, so these $h$ contribute nothing to the estimates for $r\leq 50$ (for comparison, the Monte Carlo estimates of $\sum_{902\leq h\leq 2000}c_{h,r}$ from the same samples are about $1.5\cdot 10^{-3}$ for $r=55$ and $6\cdot 10^{-2}$ for $r=60$). We therefore expect $c_{r}-c_{r}^{(\leq 900)}$ to be negligible at the precision of Table 2 for $r\leq 50$, but we have not proved this.
+For every $3\leq r\leq 50$ (not only for the values listed) the truncated estimates satisfy ${|\widehat{c}_{r}^{(\leq 900)}-h_{r}^{*}|<3}$, with $\sigma<0.06$; the extreme values are $-1.66$ at $r=21$ and $+2.75$ at $r=48$. These deviations show no tendency to grow, whereas $r^{1/2}\log r$ increases from about $1.9$ to about $27.7$ over this range; this suggests that Theorem 1.4(a) is far from optimal. Part of the fluctuation reflects the fact that $h_{r}^{*}$ runs through even integers only. A sharper estimate would require a local limit theorem for $\rho_{h}$ under $\mathbb{P}_{A_{h}}$, uniformly in $h$ near $h_{r}^{*}$, which we do not pursue here.
+References
+[1]  T. F. Bloom, Erdős Problem #682, https://www.erdosproblems.com/682.
+[2]  A. Catral Sanabria, Generalized rough numbers in prime gaps, preprint (September 2025), Zenodo record 17050335, https://zenodo.org/records/17050335.
+[3]  L. E. Dickson, A new extension of Dirichlet’s theorem on prime numbers, Messenger of Math. 33 (1904), 155–161.
+[4]  P. Erdős, Some unconventional problems in number theory, Acta Math. Acad. Sci. Hungar. 33 (1979), 71–80.
+[5]  J. Friedlander and H. Iwaniec, Opera de Cribro, American Mathematical Society Colloquium Publications 57, American Mathematical Society, Providence, RI, 2010.
+[6]  A. Gafni and T. Tao, Rough numbers between consecutive primes, preprint, arXiv:2508.06463 (2025). Equation, lemma and table numbers refer to version 1.
+[7]  G. H. Hardy and J. E. Littlewood, Some problems of ‘Partitio numerorum’; III: On the expression of a number as a sum of primes, Acta Math. 44 (1923), 1–70.
+[8]  H. L. Montgomery, Primes in arithmetic progressions, Michigan Math. J. 17 (1970), 33–39.
+[9]  H. L. Montgomery and K. Soundararajan, Primes in short intervals, Comm. Math. Phys. 252 (2004), 589–617.
+[10]  H. L. Montgomery and R. C. Vaughan, On the distribution of reduced residues, Ann. of Math. (2) 123 (1986), 311–333.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

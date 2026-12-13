@@ -1,0 +1,927 @@
+Biases in the distribution of primes in short intervals                Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+1.1 Beyond the Poisson approximation
+1.2 Organization of the paper
+2 Notation
+3 Back of the envelope
+4 Bookkeeping
+4.1 Prime tuples and the Hardy–Littlewood residual
+4.2 The singular-series approximation
+4.3 The corrected Poisson expression and averaging
+4.4 Truncation residuals
+4.5 Combining the residuals
+5 A Bonferroni sandwich
+6 The singular series through a finite sieve
+6.1 A finite probability space
+6.2 An upper bound uniform in the number of shifts
+6.3 The second and fourth moments
+6.4 Thinning the survivors
+6.5 The signed residuals
+6.6 Integration over the starting points
+7 Averaging the logarithmic density
+7.1 Uniform bounds for the corrected Poisson expression
+7.2 The averaging residual
+7.3 The effective mean
+8 From prime tuples to prime counts
+8.1 A quantitative transfer statement
+8.2 Sufficient Hardy–Littlewood hypotheses
+8.3 The corrected Poisson asymptotic
+9 A random model for the arithmetic correction
+9.1 Sieve first, then toss coins
+9.2 The variance from pairs of survivors
+9.3 Where the logarithm comes from
+9.4 From the variance deficit to the correction
+9.5 What the model explains
+9.6 Further corrections
+References
+A Numerical comparisons
+B From Gauss to Cramér
+B.1 Gauss’s counts
+B.2 From a density to coin flips
+B.3 Arithmetic correlations on average
+C AI assistance, provenance and verification      License: arXiv.org perpetual non-exclusive license   arXiv:2609.33692v1 [math.NT] 27 Sep 2026   \setmathfont
+latinmodern-math.otf[range=cal,bfcal]
+Biases in the distribution of primes in short intervalsThanks: The use of AI in developing the proof and preparing the exposition is described in Appendix C   Tristan Freiberg  Address: Montréal, Canada  Date: September 27, 2026 Abstract.
+Assuming a suitably uniform Hardy–Littlewood prime tuples hypothesis, we obtain a second-order asymptotic for the proportion of short intervals containing a prescribed number of primes, when the interval length is comparable to the average prime spacing. The leading term is Poisson, but the arithmetic correction differs from the binomial correction in Cramér’s independent model and predicts a stronger bias toward counts near the mean. The proof combines inclusion–exclusion with singular-series estimates of Montgomery and Soundararajan and a finite-sieve argument that controls the required alternating sums as the truncation order grows. We also give a refined random model that reproduces the correction and numerical comparisons that support the prediction.   Key words and phrases: primes in short intervals, Hardy–Littlewood prime tuples conjecture, singular series, Poisson distribution, Selberg sieve  2020 Mathematics Subject ClassificationPrimary 11N05; Secondary 11N35, 11N36  Contents
+1 Introduction
+1.1 Beyond the Poisson approximation
+1.2 Organization of the paper
+2 Notation
+3 Back of the envelope
+4 Bookkeeping
+4.1 Prime tuples and the Hardy–Littlewood residual
+4.2 The singular-series approximation
+4.3 The corrected Poisson expression and averaging
+4.4 Truncation residuals
+4.5 Combining the residuals
+5 A Bonferroni sandwich
+6 The singular series through a finite sieve
+6.1 A finite probability space
+6.2 An upper bound uniform in the number of shifts
+6.3 The second and fourth moments
+6.4 Thinning the survivors
+6.5 The signed residuals
+6.6 Integration over the starting points
+7 Averaging the logarithmic density
+7.1 Uniform bounds for the corrected Poisson expression
+7.2 The averaging residual
+7.3 The effective mean
+8 From prime tuples to prime counts
+8.1 A quantitative transfer statement
+8.2 Sufficient Hardy–Littlewood hypotheses
+8.3 The corrected Poisson asymptotic
+9 A random model for the arithmetic correction
+9.1 Sieve first, then toss coins
+9.2 The variance from pairs of survivors
+9.3 Where the logarithm comes from
+9.4 From the variance deficit to the correction
+9.5 What the model explains
+9.6 Further corrections
+References
+A Numerical comparisons
+B From Gauss to Cramér
+B.1 Gauss’s counts
+B.2 From a density to coin flips
+B.3 Arithmetic correlations on average
+C AI assistance, provenance and verification
+1. Introduction
+Let $\pi(x)$ denote the number of primes less than or equal to $x$. One way to formulate the prime number theorem is as follows: for fixed $\lambda>0$,
+$\frac{1}{N}\sum_{n=1}^{N}\left(\pi(n+\lambda\log n)-\pi(n)\right)\sim\lambda\qquad(N\to\infty).$
+Thus, on average over $n\leqslant N$, the short interval $(n,n+\lambda\log n]$ contains $\lambda$ primes.
+Cramér’s random model [2, 3] predicts a Poisson distribution for the number of primes in short intervals; see [13, equation (15)] and [29, Exercise 1]. Specifically, for each fixed real $\lambda>0$ and integer $m\geqslant 0$,
+$\frac{1}{N}\left|\{1\leqslant n\leqslant N:\pi(n+\lambda\log n)-\pi(n)=m\}\right|\sim\frac{e^{-\lambda}\lambda^{m}}{m!}\qquad(N\to\infty).$
+Gallagher [9] showed that this follows from a sufficiently uniform version of the Hardy–Littlewood prime $k$-tuples conjecture. Earlier, Hooley [17, p. 137, Problem (iii)] had remarked that a suitable form of those conjectures implies an exponential distribution for the normalized gaps $(p_{n+1}-p_{n})/\log p_{n}$, where $p_{n}$ denotes the $n$th prime. He described this as a gamma distribution with parameter $1$.
+Gallagher’s proof used the method of moments, with the key input that the singular series in the Hardy–Littlewood prime $k$-tuples conjecture [16] is of average order $1$. The author [7, Theorem 4.1] gave an alternative proof by direct inclusion-exclusion, also treating the joint distribution of prime counts in several disjoint short intervals. This approach allows error terms in the prime-tuple estimates to be tracked explicitly. It was suggested in [7, Section 5] that combining it with the more precise singular-series average of Montgomery and Soundararajan [25, equation (17)] could yield lower-order terms in the conditional asymptotic for the distribution of primes in short intervals. We carry out this program here.
+The general results require some preparation, so we state here a representative theorem for intervals with left endpoint between $1$ and $N$. The more general statements, with substantially weaker hypotheses, appear in Section 8.
+Write $\mathfrak{S}(\mathcal{H})$ for the singular series associated with a finite set $\mathcal{H}$ of integer shifts; its definition is recalled in Subsection 4.1. We use the following strong form of the Hardy–Littlewood prime $k$-tuples conjecture.   Hypothesis 1.1 (Uniform Hardy–Littlewood).
+For every fixed $U>0$ and $\epsilon>0$,
+$\left|\{1\leqslant n\leqslant N:n+h\text{ is prime for every }h\in\mathcal{H}\}\right|=\mathfrak{S}(\mathcal{H})\int_{2}^{N}\frac{dt}{(\log t)^{k}}+O_{U,\epsilon}\left(N^{1/2+\epsilon}\right),$
+uniformly for integers
+$2\leqslant H\leqslant U\log N,\qquad 2\leqslant k\leqslant\log H,$
+and all $k$-element subsets $\mathcal{H}$ of $\{1,\ldots,H\}$. In particular, the implied constant is independent of $k$ and $\mathcal{H}$.    Theorem 1.2.
+Assume Hypothesis 1.1. Fix an integer $m\geqslant 0$ and real numbers $0<V\leqslant U$. For integers $H$ satisfying $V\log N\leqslant H\leqslant U\log N$, put
+$\lambda:=\frac{H}{\log N-1}.$
+Then, as $N\to\infty$, uniformly over this range of $H$,
+$\frac{1}{N}\left|\{1\leqslant n\leqslant N:\pi(n+H)-\pi(n)=m\}\right|\\
+=\frac{e^{-\lambda}\lambda^{m}}{m!}\left\{1-\frac{\log H+\log(2\pi)+\gamma-1}{2H}\left((m-\lambda)^{2}-m\right)\right\}+o\left(\frac{1}{H}\right),$
+where $\gamma$ is the Euler–Mascheroni constant.
+The hypothesis above is chosen for simplicity. Section 8 replaces it by weaker hypotheses on averages of prime-tuple counts and allows the left endpoints to range over $(M,M+N]$.
+Related biases occur in the residue classes of consecutive terms of arithmetic sequences. Lemke Oliver and Soundararajan [20] used the Hardy–Littlewood prime $k$-tuples conjecture to predict lower-order terms favoring certain residue patterns among consecutive primes. David, Devin, Nam and Schlitt [4] developed an analogous explanation for consecutive sums of two squares, using conjectures for correlations of that sequence and estimates for averages of the associated singular series. Our use of the term “bias” is in the same spirit: the leading Poisson law is accompanied by an arithmetic correction favoring certain prime counts over others. Here the statistic is the number of primes in a short interval, rather than the residue pattern of consecutive terms.
+1.1. Beyond the Poisson approximation
+The correction in Theorem 1.2 differs even from the correction obtained by retaining the binomial distribution in the independent model. To see this, consider $H$ independent coin flips, each with success probability $\lambda/H$, so that the expected number of successes is $\lambda$. The probability of exactly $m$ successes is
+$b_{m}:=\binom{H}{m}\left(\frac{\lambda}{H}\right)^{m}\left(1-\frac{\lambda}{H}\right)^{H-m}.$
+For fixed $m$ and $\lambda$ in a compact subset of $(0,\infty)$, expanding the finite product in the binomial coefficient and the logarithm of the last factor gives
+$\log\left(\frac{b_{m}}{e^{-\lambda}\lambda^{m}/m!}\right)=-\frac{m(m-1)}{2H}+\frac{m\lambda}{H}-\frac{\lambda^{2}}{2H}+O(H^{-2}).$
+Thus, writing
+$C_{2}(m;\lambda):=(m-\lambda)^{2}-m,$
+the second Charlier polynomial in this normalization, we obtain
+$b_{m}=\frac{e^{-\lambda}\lambda^{m}}{m!}\left\{1-\frac{C_{2}(m;\lambda)}{2H}+O(H^{-2})\right\}.$
+The theorem has the same polynomial, but replaces its coefficient $1/(2H)$ by
+$\frac{\log H+\log(2\pi)+\gamma-1}{2H}.$
+The arithmetic correction is therefore larger by a factor asymptotic to $\log H$, wherever $C_{2}(m;\lambda)$ stays away from zero.
+Here $\lambda=H/(\log N-1)$ matches the averaged density to the precision required. It is not the local mean at every starting point: Cramér’s model assigns probability $1/\log n$ to the integer $n$. Averaging over this varying density changes the comparison only by $O(H^{-2})$ when $H\asymp\log N$, as the estimates in Section 7 explain. It does not account for the correction of order $(\log H)/H$.
+The distinction comes from arithmetic dependence. Independent trials assign the same probability to every set of $k$ successes, whereas the Hardy–Littlewood conjecture weights each set of shifts by its singular series. Gallagher’s result that these weights have average order $1$ explains why independence gives the correct first-order prediction. The more precise singular-series average retains a lower-order contribution, which inclusion-exclusion turns into the correction above.
+The sign also explains the bias: the correction increases the Poisson mass where $(m-\lambda)^{2}<m$ and decreases it where the reverse inequality holds. Thus counts near the mean are favored, with a stronger correction than the independent binomial model predicts.
+Unconditionally, even the existence of infinitely many such intervals for every fixed $\lambda>0$ and $m\geqslant 0$ required further progress. Building on Maynard’s breakthrough on small gaps between primes [23, 24], the author [6, Theorem 1.1] proved that
+$\left|\{1\leqslant n\leqslant N:\pi(n+\lambda\log n)-\pi(n)=m\}\right|\geqslant N^{1-o(1)}.$
+This establishes the occurrence of every prescribed prime count on this scale, although it falls short of the positive limiting proportion predicted by the Poisson conjecture. For $\lambda$ sufficiently small in terms of $m$, Mastrostefano improved this lower bound to $\gg_{m,\lambda}N/\log N$ [21, Theorem 1.2], and subsequently to $\gg_{m,\lambda}N$ [22, Theorem 1.1]. Thus a positive proportion of these intervals contain exactly $m$ primes in this restricted range of parameters. For sufficiently large $m$, Sono [28, Corollary 1.2] gives an explicit quantitative refinement of the positive-proportion bound, again with $\lambda$ restricted in terms of $m$. Gallagher also obtained an unconditional exponential upper bound for the upper tail: for positive constants $\nu\geqslant\lambda\geqslant 1$,
+$\left|\{n\leqslant N:\pi(n+\lambda\log N)-\pi(n)>\nu\}\right|\leqslant(1+o(1))Ne^{-c\nu/\lambda},$
+where $c>0$ is an absolute constant [9, Theorem 2].
+1.2. Organization of the paper
+Section 2 records our notation and conventions. Section 3 sketches the argument with the errors suppressed, showing how inclusion–exclusion produces the Poisson main term and its arithmetic correction. Section 4 then defines the quantities and residuals needed to make this calculation precise, and Section 5 gives the unconditional Bonferroni sandwich with all residuals retained.
+The technical heart of the proof is Section 6. A finite sieve allows us to control the alternating singular-series sums as the truncation order grows, using precise estimates only for low moments. This also gives the required bounds for the singular-series and truncation residuals. Section 7 uses Taylor expansion about the averaged density to replace the integrated approximation by an expression at a single effective mean. Section 8 identifies sufficient Hardy–Littlewood hypotheses, which supply the sole unproved input, and combines the estimates to prove the general conditional theorem and its introductory special case.
+Section 9 explains the arithmetic correction through a refinement of Cramér’s random model. Appendix A compares the approximations numerically with the Poisson and binomial predictions. Appendix B gives a historical perspective, beginning with Gauss’s prime-count tables, and Appendix C records the provenance of the work, the use of AI and the verification of the arguments.
+Acknowledgments
+I thank Andrew Granville for his encouragement and for a calculation he sent me in June 2023, which clarified the treatment of the logarithmic integral and corrected the coefficient of the secondary term.
+2. Notation
+The set of primes is denoted by $\mathcal{P}$, its indicator by $\mathbf{1}_{\mathcal{P}}$, and the number of primes less than or equal to $x$ by $\pi(x)$. Sums and products indexed by $p$ run over primes. Euler’s totient function is denoted by $\phi$, and we write $\gcd(a,b)$ for the greatest common divisor of integers $a$ and $b$.
+For a finite set $S$, we write $|S|$ for its cardinality, and put $[H]:=\{1,\ldots,H\}$ for a positive integer $H$. The set $\mathcal{H}\bmod p$ consists of the residue classes modulo $p$ represented in $\mathcal{H}$. Empty sums and products have values $0$ and $1$, respectively. Binomial coefficients with nonnegative integer arguments are taken to be zero when the lower argument is larger than the upper argument.
+The Euler–Mascheroni constant is denoted by $\gamma=0.577215\ldots$.
+The interval length $H$, the lower endpoint $M$ of the averaging range, and the length $N$ of that range are integers satisfying $H\geqslant 1$, $M\geqslant 0$ and $N\geqslant 2$. For an integer $n\geqslant 0$, put
+$X(n;H):=\pi(n+H)-\pi(n).$
+The proportion of intervals containing exactly $m$ primes is
+$P(m;H,M,N):=\frac{1}{N}\left|\{M<n\leqslant M+N:X(n;H)=m\}\right|,$
+where $m\geqslant 0$ is an integer and $n$ ranges over integers. Whether $m$ is fixed or allowed to vary is specified in each result.
+The singular series of a finite set $\mathcal{H}$ of integers is
+$\mathfrak{S}(\mathcal{H}):=\prod_{p}\left(1-\frac{|\mathcal{H}\bmod p|}{p}\right)\left(1-\frac{1}{p}\right)^{-|\mathcal{H}|}.$
+The set $\mathcal{H}$ is admissible if $|\mathcal{H}\bmod p|<p$ for every prime $p$, equivalently if $\mathfrak{S}(\mathcal{H})>0$, and inadmissible otherwise. In particular, $\mathfrak{S}(\varnothing)=\mathfrak{S}(\{h\})=1$ for every integer $h$.
+For an integer $k\geqslant 0$, the tuple average $T(k;H,M,N)$ is the average number of ways to choose $k$ primes from $(n,n+H]$, over the integers $M<n\leqslant M+N$. The corresponding singular-series sum $S(k;H)$ is over the $k$-element subsets of $[H]$, each counted once. Thus
+$T(k;H,M,N):=\frac{1}{N}\sum_{n\,=\,1}^{N}\binom{X(M+n;H)}{k},\qquad S(k;H):=\sum_{\begin{subarray}{c}\mathcal{H}\,\subseteq\,[H]\\
+|\mathcal{H}|\,=\,k\end{subarray}}\mathfrak{S}(\mathcal{H}).$
+The logarithmic density factor is
+$J(k;M,N):=\frac{1}{N}\int_{\max\{2,M\}}^{M+N}\frac{dt}{(\log t)^{k}}.$
+We write $G(k;H)$ for the two-term approximation to $S(k;H)$:
+$G(k;H):=\frac{H^{k}}{k!}\left(1-\binom{k}{2}\eta(H)\right),\qquad\eta(H):=\frac{\log H+\log(2\pi)+\gamma-1}{H}.$
+We reserve $\mathbb{P}$ for probability and write $\mathbb{E}Z$ for the expectation of a random variable $Z$. The underlying probability space is specified where it is introduced. The Poisson mass at $m$ with mean $u\geqslant 0$ is $p_{m}(u):=e^{-u}u^{m}/m!$, with values at $u=0$ understood by continuity; we put $p_{m}(u)=0$ for negative integers $m$. The corrected Poisson approximation is
+$Q(m;u,H):=p_{m}(u)\left\{1-\frac{\eta(H)}{2}\left((m-u)^{2}-m\right)\right\}.$
+Its average over the logarithmic density is denoted by $F(m;H,M,N)$, and the averaged density parameter by $\mu=\mu(H,M,N)$:
+$F(m;H,M,N):=\frac{1}{N}\int_{\max\{2,M\}}^{M+N}Q\left(m;\frac{H}{\log t},H\right)dt,\qquad\mu:=HJ(1;M,N).$
+The exact mean prime count is $T(1;H,M,N)$; $\mu$ is its logarithmic-integral approximation.
+We use $\lambda$ for a Poisson parameter, with its precise choice specified in each occurrence. The indexed coefficients $\lambda_{d}$ in the proof of Lemma 6.5 are local sieve weights and are unrelated to this parameter.
+The signed residuals $\Delta_{\mathrm{HL}}$, $\Delta_{\mathrm{MS}}$, $\Delta_{\mathrm{tr}}$ and $\Delta_{\mathrm{av}}$ record, respectively, the Hardy–Littlewood approximation, the singular-series approximation, truncation of the exponential series, and replacement of $F$ by $Q$ evaluated at $\mu$. Their precise definitions are given in Section 4. The corresponding weighted or integrated residuals are denoted by $R_{\mathrm{HL}}$, $R_{\mathrm{MS}}$ and $R_{\mathrm{tr}}$, and their sum by $\mathcal{R}$. Dependence on $H$, $M$ and $N$ is sometimes suppressed, as indicated in the text.
+For functions $f$ and $g$, with $g$ positive, we write $f=O(g)$, or equivalently $f\ll g$, if $|f|\leqslant Cg$ throughout the range under consideration for some constant $C>0$. The notation $g\gg f$ has the same meaning. For positive functions, $f\asymp g$ means that $f\ll g$ and $g\ll f$. Subscripts indicate permitted dependence of the implied constant. Any dependence on additional fixed parameters is stated in the relevant result. Uniformity in a parameter means that the implied constant is independent of that parameter throughout the stated range.
+We write $f=o(g)$ if $f/g\to 0$, and $f\sim g$ if $f/g\to 1$. The limiting parameter, usually $N$ or $H$, and the allowed dependence of the other parameters are specified in the text. A uniform $o(g)$ bound means that the supremum of $|f/g|$ over the stated parameter ranges tends to zero.
+3. Back of the envelope
+We first sketch the argument assuming $M=0$, suppressing some parameters and temporarily ignoring all errors. The notation in this section is provisional and will be superseded by the formal definitions in Section 4. We use $\approx$ to indicate a proposed approximation whose error remains to be considered.
+Let $H\geqslant 1$, $N\geqslant 2$ and $0\leqslant m\leqslant H$ be integers. Write $\pi(x)$ for the number of primes less than or equal to $x$, and put
+$P(r):=\frac{1}{N}\left|\{n\leqslant N:\pi(n+H)-\pi(n)=r\}\right|\qquad(r\geqslant 0).$
+Here $n$ and $r$ are integers, and vertical bars denote cardinality. We wish to estimate $P(m)$.
+Hardy–Littlewood estimates concern prescribed prime tuples, so our first task is to express $P(m)$ in terms of counts of such tuples. Write $[H]=\{1,\ldots,H\}$ and let $\mathbf{1}_{\mathcal{P}}$ be the indicator of the primes $\mathcal{P}$. For $k\geqslant 0$, put
+$T(k):=\frac{1}{N}\sum_{\begin{subarray}{c}\mathcal{H}\,\subseteq\,[H]\\
+|\mathcal{H}|\,=\,k\end{subarray}}\sum_{n\,=\,1}^{N}\prod_{h\,\in\,\mathcal{H}}\mathbf{1}_{\mathcal{P}}(n+h).$
+An interval containing $r$ primes contributes once for each choice of $k$ of them. Interchanging the sums and grouping the intervals by their prime counts therefore gives
+$T(k)=\frac{1}{N}\sum_{n\,=\,1}^{N}\binom{\pi(n+H)-\pi(n)}{k}=\sum_{r\,=\,0}^{H}\binom{r}{k}P(r).$
+We use the usual conventions for empty products and for binomial coefficients with nonnegative integer arguments; in particular, $T(0)=1$ and $T(k)=0$ for $k>H$.
+Taking $k=m$ counts the intervals we want, but also counts intervals with more than $m$ primes:
+$T(m)=P(m)+(m+1)P(m+1)+\sum_{r\,=\,m+2}^{H}\binom{r}{m}P(r)\geqslant P(m).$
+To remove the contribution from intervals with exactly $m+1$ primes, subtract $(m+1)T(m+1)$. This over-corrects the contributions from intervals with still more primes:
+$T(m)-(m+1)T(m+1)=P(m)-\sum_{r\,=\,m+2}^{H}\binom{r}{m}(r-m-1)P(r)\leqslant P(m).$
+Adding the next correction removes the contribution from intervals with exactly $m+2$ primes and gives another overcount:
+$T(m)-(m+1)T(m+1)+\binom{m+2}{m}T(m+2)\geqslant P(m).$
+Continuing in this way gives the exact inclusion–exclusion identity
+$P(m)=\sum_{\ell\,=\,0}^{H-m}(-1)^{\ell}\binom{m+\ell}{m}T(m+\ell).$
+For estimates, we stop earlier. If
+$B(m,j):=\sum_{\ell\,=\,0}^{j}(-1)^{\ell}\binom{m+\ell}{m}T(m+\ell),$
+then the Bonferroni inequalities give
+$B(m,L+1)\leqslant P(m)\leqslant B(m,L)$
+for every even integer $L\geqslant 0$. We shall choose $L$ to grow with $H$, so that both bounds can be approximated by the same expression to the required precision.
+The definition of $T(k)$ shows where the Hardy–Littlewood conjecture enters. For each set of shifts $\mathcal{H}$, it predicts
+$\sum_{n\,=\,1}^{N}\prod_{h\,\in\,\mathcal{H}}\mathbf{1}_{\mathcal{P}}(n+h)\approx\mathfrak{S}(\mathcal{H})\int_{2}^{N}\frac{dt}{(\log t)^{k}},\qquad k=|\mathcal{H}|,$
+where the singular series $\mathfrak{S}(\mathcal{H})$ accounts for congruence restrictions on the shifts. Summing these proposed main terms gives
+$T(k)\approx J(k)S(k),\qquad J(k):=\frac{1}{N}\int_{2}^{N}\frac{dt}{(\log t)^{k}},\qquad S(k):=\sum_{\begin{subarray}{c}\mathcal{H}\,\subseteq\,[H]\\
+|\mathcal{H}|\,=\,k\end{subarray}}\mathfrak{S}(\mathcal{H}).$
+The prime-tuple counts have thus led us to an average of the singular series. Montgomery and Soundararajan’s estimate [25, equation (17)], for fixed $k$ and after division by $k!$ to pass from ordered tuples to subsets, suggests the replacement
+$S(k)\approx G(k),\qquad G(k):=\frac{H^{k}}{k!}\left(1-\binom{k}{2}\eta(H)\right),\qquad\eta(H):=\frac{\log H+\log(2\pi)+\gamma-1}{H},$
+where $\gamma$ is the Euler–Mascheroni constant. The fixed-$k$ estimate alone does not justify this substitution throughout our growing sums. We will need to control the combined contribution of the singular-series residuals.
+Substituting $J(k)G(k)$ for $T(k)$ in $B(m,j)$ and moving the finite sum inside the integral gives
+$B(m,j)\approx\frac{1}{N}\int_{2}^{N}\frac{(H/\log t)^{m}}{m!}\sum_{\ell\,=\,0}^{j}\frac{(-H/\log t)^{\ell}}{\ell!}\left(1-\binom{m+\ell}{2}\eta(H)\right)dt.$
+The factorials simplify because
+$\binom{m+\ell}{m}\frac{H^{m+\ell}}{(m+\ell)!}=\frac{H^{m}}{m!}\frac{H^{\ell}}{\ell!}.$
+We now complete the finite sum inside the integral to an infinite series. With $u=H/\log t$, denote the resulting integrand by
+$Q(m;u):=\frac{u^{m}}{m!}\sum_{\ell\,=\,0}^{\infty}\frac{(-u)^{\ell}}{\ell!}\left(1-\binom{m+\ell}{2}\eta(H)\right).$
+The leading term gives the series for $e^{-u}$. For the correction, expanding $(m+\ell)(m+\ell-1)$ and shifting indices gives
+$\sum_{\ell\,=\,0}^{\infty}\binom{m+\ell}{2}\frac{(-u)^{\ell}}{\ell!}=\frac{e^{-u}}{2}\left(m(m-1)-2mu+u^{2}\right)=\frac{e^{-u}}{2}\left((m-u)^{2}-m\right).$
+Consequently,
+$Q(m;u)=\frac{e^{-u}u^{m}}{m!}\left\{1-\frac{\eta(H)}{2}\left((m-u)^{2}-m\right)\right\}.$
+The factor $e^{-u}u^{m}/m!$ is the probability that a Poisson random variable of mean $u$ takes the value $m$. The correction in braces comes from the second term in the singular-series approximation.
+Both Bonferroni sums therefore lead to the same proposed main term, which we denote by $F(m)$:
+$P(m)\approx F(m),\qquad F(m):=\frac{1}{N}\int_{2}^{N}Q\left(m;\frac{H}{\log t}\right)dt.$
+Finally, to obtain an expression at a single parameter, we compare this integral with $Q$ evaluated at the averaged logarithmic density:
+$F(m)\approx Q(m;\mu),\qquad\mu:=HJ(1)=\frac{1}{N}\int_{2}^{N}\frac{H}{\log t}dt.$
+This last approximation has its own error, since averaging a nonlinear function need not give its value at the averaged argument.
+There are thus four contributions to keep track of: the Hardy–Littlewood residuals, the singular-series residuals, the tails introduced by completing the finite sums, and the difference between $F(m)$ and $Q(m;\mu)$. In the next section we define each residual exactly, retaining its sign. The Bonferroni sandwich proposition of Section 5 then bounds $P(m)-Q(m;\mu)$ in terms of their weighted combinations, without requiring any estimates for them.
+4. Bookkeeping
+For integers $H\geqslant 1$ and $n\geqslant 0$, denote the number of primes in the interval $(n,n+H]$ by
+$X(n;H):=\pi(n+H)-\pi(n).$
+For integers $M\geqslant 0$, $N\geqslant 2$ and $m\geqslant 0$, define
+$P(m;H,M,N):=\frac{1}{N}\left|\{M<n\leqslant M+N,\ X(n;H)=m\}\right|.$
+Here $|S|$ denotes the cardinality of the finite set $S$. Thus $P(m;H,M,N)$ is the proportion of length-$H$ intervals with integer left endpoint in $(M,M+N]$ that contain exactly $m$ primes.
+4.1. Prime tuples and the Hardy–Littlewood residual
+The singular series11 1 Hardy and Littlewood introduced it as a series and then derived its product representation [16, pp. 55–61]. associated with a finite set of integers $\mathcal{H}$ is
+$\mathfrak{S}(\mathcal{H}):=\prod_{p}\left(1-\frac{|\mathcal{H}\bmod p|}{p}\right)\left(1-\frac{1}{p}\right)^{-|\mathcal{H}|},$
+where the product is over all primes and
+$\mathcal{H}\bmod p:=\{h+p\mathbb{Z}:h\in\mathcal{H}\}$
+is the set of residue classes modulo $p$ represented in $\mathcal{H}$. If $|\mathcal{H}|=k$, then $|\mathcal{H}\bmod p|=k$ for all sufficiently large $p$, so the corresponding factor is $1+O_{k}\left(1/p^{2}\right)$ and the product converges absolutely. If $\mathcal{H}$ is empty or a singleton, every factor is $1$; thus $\mathfrak{S}(\varnothing)=\mathfrak{S}(\{h\})=1$ for every integer $h$.
+We call $\mathcal{H}$ admissible if $|\mathcal{H}\bmod p|<p$ for every prime $p$, equivalently if $\mathfrak{S}(\mathcal{H})>0$, and inadmissible otherwise. The empty set and every singleton set are admissible. If $\mathcal{H}$ is inadmissible, choose a prime $p$ for which $|\mathcal{H}\bmod p|=p$. Every translate consisting entirely of primes must contain $p$, so its translation parameter belongs to $\{p-h:h\in\mathcal{H}\}$. There are therefore at most $k$ such translates.
+Write $\mathcal{P}$ for the set of primes and $\mathbf{1}_{\mathcal{P}}$ for its indicator. For a fixed finite set $\mathcal{H}$ of $k$ nonnegative integers, the prime $k$-tuples conjecture of Hardy and Littlewood asserts that
+$\sum_{n\,=\,1}^{N}\prod_{h\,\in\,\mathcal{H}}\mathbf{1}_{\mathcal{P}}(n+h)=\left(\mathfrak{S}(\mathcal{H})+o(1)\right)\int_{2}^{N}\frac{dt}{(\log t)^{k}}\qquad(N\to\infty).$
+For inadmissible $\mathcal{H}$, this assertion is degenerate and holds trivially: the singular series vanishes and the sum is bounded. For admissible $\mathcal{H}$, the case $k=0$ is immediate and the case $k=1$ follows from the prime number theorem; the assertion remains conjectural for $k\geqslant 2$. Hardy and Littlewood deduced the admissible-case asymptotic from their Hypothesis X [16, Theorem X 1].
+Put $[H]:=\{1,\ldots,H\}$. We take binomial coefficients with nonnegative integer arguments to be zero when the lower argument exceeds the upper argument. For every integer $k\geqslant 0$, define
+$T(k;H,M,N):=\frac{1}{N}\sum_{n\,=\,1}^{N}\binom{X(M+n;H)}{k}.$
+We can also express this as an average of prime-tuple counts:
+$T(k;H,M,N)=\frac{1}{N}\sum_{\begin{subarray}{c}\mathcal{H}\,\subseteq\,[H]\\
+|\mathcal{H}|\,=\,k\end{subarray}}\sum_{n\,=\,1}^{N}\prod_{h\,\in\,\mathcal{H}}\mathbf{1}_{\mathcal{P}}(M+n+h).$
+To see this, interchange the two sums on the right. For each fixed $n$, the product is $1$ precisely when every element of $M+n+\mathcal{H}$ is prime, and is $0$ otherwise. Summing over $\mathcal{H}$ therefore counts the ways to choose $k$ primes from the $X(M+n;H)$ primes in $(M+n,M+n+H]$, giving the binomial coefficient in the definition of $T$. This also holds for $k=0$: the only choice is $\mathcal{H}=\varnothing$, and the empty product is $1$.
+The corresponding singular-series sum and logarithmic integral are
+$S(k;H):=\sum_{\begin{subarray}{c}\mathcal{H}\,\subseteq\,[H]\\
+|\mathcal{H}|\,=\,k\end{subarray}}\mathfrak{S}(\mathcal{H}),\qquad J(k;M,N):=\frac{1}{N}\int_{\max\{2,M\}}^{M+N}\frac{dt}{(\log t)^{k}}.$
+We define the signed Hardy–Littlewood residual by
+(4.1)  $\Delta_{\mathrm{HL}}(k;H,M,N):=T(k;H,M,N)-J(k;M,N)S(k;H).$
+Thus $\Delta_{\mathrm{HL}}$ is the sum of the individual prime-tuple residuals, divided by $N$:
+$\Delta_{\mathrm{HL}}(k;H,M,N)=\frac{1}{N}\sum_{\begin{subarray}{c}\mathcal{H}\,\subseteq\,[H]\\
+|\mathcal{H}|\,=\,k\end{subarray}}\left\{\sum_{n\,=\,1}^{N}\prod_{h\,\in\,\mathcal{H}}\mathbf{1}_{\mathcal{P}}(M+n+h)-\mathfrak{S}(\mathcal{H})\int_{\max\{2,M\}}^{M+N}\frac{dt}{(\log t)^{k}}\right\}.$
+No estimate for this residual is assumed in this section; sufficient hypotheses for controlling its weighted sums are given in Subsection 8.2. At $k=0$, the definitions give
+$\Delta_{\mathrm{HL}}(0;H,M,N)=\frac{\max\{2-M,0\}}{N}.$
+4.2. The singular-series approximation
+Let $\gamma$ be the Euler–Mascheroni constant, and put
+$\eta(H):=\frac{\log H+\log(2\pi)+\gamma-1}{H}.$
+Motivated by Montgomery and Soundararajan’s singular-series average, after division by $k!$ to pass from ordered tuples to subsets, define the main term and the signed residual by
+(4.2)  $G(k;H):=\frac{H^{k}}{k!}\left(1-\binom{k}{2}\eta(H)\right),\qquad\Delta_{\mathrm{MS}}(k;H):=S(k;H)-G(k;H).$
+In particular, $\Delta_{\mathrm{MS}}(0;H)=\Delta_{\mathrm{MS}}(1;H)=0$. Gallagher’s earlier estimate [9, equation (3)], translated from ordered tuples to our subset normalization, gives, for every fixed integer $k\geqslant 1$,
+$S(k;H)\sim\frac{H^{k}}{k!}\qquad(H\to\infty).$
+His proof starts from the Euler product for the singular series, expands it into an absolutely convergent series, and averages the resulting congruence conditions by a lattice-point count using the Chinese remainder theorem; see in particular [9, equations (8)–(10)]. Montgomery and Soundararajan’s estimate [25, equation (17)] sharpens this first-order average by identifying the secondary term in (4.2). In our normalization, for every fixed integer $k\geqslant 2$ and every $\epsilon>0$, it gives
+$\Delta_{\mathrm{MS}}(k;H)\ll_{k,\epsilon}H^{k-3/2+\epsilon}.$
+Where Gallagher’s proof is essentially an Euler-product and lattice-point averaging argument, Montgomery and Soundararajan pass to centered singular-series sums and relate them to moments of reduced residues. The case $k=2$ uses Goldston’s sharper pair average, which supplies the constant term in $\eta(H)$ [25, equations (47)–(48)].
+We state this estimate to explain the choice of main terms; the argument below will require control of weighted sums in which $k$ is allowed to grow with $H$. The definition of $\Delta_{\mathrm{MS}}$ applies to every integer $k\geqslant 0$, including $k>H$, when $T(k;H,M,N)=S(k;H)=0$. Proposition 5.1 uses only the definition of this residual. The estimates needed for its weighted sums will be proved unconditionally in Section 6.
+4.3. The corrected Poisson expression and averaging
+For $u\geqslant 0$, put
+(4.3)  $Q(m;u,H):=\frac{e^{-u}u^{m}}{m!}\left\{1-\frac{\eta(H)}{2}\left((m-u)^{2}-m\right)\right\},$
+where the value at $u=0$ is defined by continuity. Thus $Q(0;0,H)=1$ and $Q(m;0,H)=0$ for $m\geqslant 1$. The first factor is the probability that a Poisson random variable of mean $u$ takes the value $m$. As we shall see in Subsection 4.4, the leading term in the singular-series approximation produces this Poisson factor under inclusion–exclusion, while the term involving $\eta(H)$ produces the correction in braces. We average the whole expression over the varying logarithmic density:
+(4.4)  $F(m;H,M,N):=\frac{1}{N}\int_{\max\{2,M\}}^{M+N}Q\left(m;\frac{H}{\log t},H\right)dt.$
+To compare this average with $Q$ evaluated at a single parameter, put
+$\mu=\mu(H,M,N):=HJ(1;M,N)=\frac{1}{N}\int_{\max\{2,M\}}^{M+N}\frac{H}{\log t}dt$
+and define the signed averaging residual by
+(4.5)  $\Delta_{\mathrm{av}}(m;H,M,N):=F(m;H,M,N)-Q(m;\mu,H).$
+The parameter $\mu$ retains the logarithmic integral exactly; no approximation involving $\log N$ has been made. The exact mean count is $T(1;H,M,N)$. Interchanging the sums and shifting the endpoints gives
+$T(1;H,M,N)=\frac{1}{N}\sum_{h\,=\,1}^{H}\left(\pi(M+N+h)-\pi(M+h)\right)=\frac{H}{N}\left(\pi(M+N)-\pi(M)\right)+O\left(\frac{H^{2}}{N}\right).$
+Thus estimates for the prime count in $(M,M+N]$ give corresponding estimates for the difference between the mean count and $\mu$. In particular, when $0\leqslant M\leqslant CN$ for a fixed constant $C>0$ and $H\asymp\log N$, the quantitative prime number theorem gives $T(1;H,M,N)-\mu=o(1/H)$ uniformly in $M$. This provides a natural range for the later asymptotic results, although the definitions and the Bonferroni sandwich require no such restriction.
+4.4. Truncation residuals
+In the proof of the Bonferroni sandwich proposition below, we shall encounter finite alternating sums. The following series representation of $Q$ will allow us to identify their main terms:
+$Q(m;u,H)=\frac{u^{m}}{m!}\sum_{\ell\,=\,0}^{\infty}\frac{(-u)^{\ell}}{\ell!}\left(1-\binom{m+\ell}{2}\eta(H)\right).$
+Indeed, expanding $(m+\ell)(m+\ell-1)$ and shifting indices in the exponential series gives
+$\sum_{\ell\,=\,0}^{\infty}\binom{m+\ell}{2}\frac{(-u)^{\ell}}{\ell!}=\frac{e^{-u}}{2}\left(m(m-1)-2mu+u^{2}\right)=\frac{e^{-u}}{2}\left((m-u)^{2}-m\right).$
+As we shall see, substituting the expression subtracted in the definition of $\Delta_{\mathrm{MS}}$ into those alternating sums produces truncations of the series representing $Q$. To record the difference between the sum through $\ell=j$ and $Q$, define the signed truncation residual
+(4.6)  $\Delta_{\mathrm{tr}}(m,j;u,H):=-\frac{u^{m}}{m!}\sum_{\ell\,>\,j}\frac{(-u)^{\ell}}{\ell!}\left(1-\binom{m+\ell}{2}\eta(H)\right)$
+for integers $m,j\geqslant 0$. Thus
+$\frac{u^{m}}{m!}\sum_{\ell\,=\,0}^{j}\frac{(-u)^{\ell}}{\ell!}\left(1-\binom{m+\ell}{2}\eta(H)\right)=Q(m;u,H)+\Delta_{\mathrm{tr}}(m,j;u,H).$
+The series converges absolutely and locally uniformly for $u\geqslant 0$, and $\Delta_{\mathrm{tr}}(m,j;0,H)=0$, with values at $u=0$ understood by continuity.
+4.5. Combining the residuals
+The Bonferroni sandwich will involve the following weighted sums of the Hardy–Littlewood and Montgomery–Soundararajan residuals, together with the averaged truncation residual:
+Put
+$\displaystyle R_{\mathrm{HL}}(m,j;H,M,N)$ $\displaystyle:=\sum_{\ell\,=\,0}^{j}(-1)^{\ell}\binom{m+\ell}{m}\Delta_{\mathrm{HL}}(m+\ell;H,M,N),$
+$\displaystyle R_{\mathrm{MS}}(m,j;H,M,N)$ $\displaystyle:=\sum_{\ell\,=\,0}^{j}(-1)^{\ell}\binom{m+\ell}{m}J(m+\ell;M,N)\Delta_{\mathrm{MS}}(m+\ell;H),$
+and
+$\displaystyle R_{\mathrm{tr}}(m,j;H,M,N)$ $\displaystyle:=\frac{1}{N}\int_{\max\{2,M\}}^{M+N}\Delta_{\mathrm{tr}}\left(m,j;\frac{H}{\log t},H\right)dt.$
+Their sum is denoted by
+$\mathcal{R}(m,j;H,M,N):=R_{\mathrm{HL}}(m,j;H,M,N)+R_{\mathrm{MS}}(m,j;H,M,N)+R_{\mathrm{tr}}(m,j;H,M,N).$
+5. A Bonferroni sandwich
+We now combine the identities of Section 4 with the Bonferroni inequalities. Recall that $P(m;H,M,N)$ is the proportion of intervals containing exactly $m$ primes, and $F(m;H,M,N)$ is the integrated corrected Poisson expression. The combined residual $\mathcal{R}$ is the sum of the weighted Hardy–Littlewood, singular-series and truncation residuals defined in Subsection 4.5. The bounds below retain their signs and require no estimates for them.   Proposition 5.1 (Bonferroni sandwich).
+Let $H\geqslant 1$, $M\geqslant 0$, $N\geqslant 2$ and $m\geqslant 0$ be integers, and let $L\geqslant 0$ be an even integer. Throughout the statement and proof, we suppress the dependence on $H,M,N$ in the notation and write $\eta=\eta(H)$. Then
+(5.1)  $\mathcal{R}(m,L+1)\leqslant P(m)-F(m)\leqslant\mathcal{R}(m,L).$
+Equivalently,
+(5.2)  $\mathcal{R}(m,L+1)\leqslant P(m)-Q(m;\mu)-\Delta_{\mathrm{av}}(m)\leqslant\mathcal{R}(m,L).$
+In particular, if
+$E(m,L):=\max_{j\,\in\,\{L,L+1\}}\left|\Delta_{\mathrm{av}}(m)+\mathcal{R}(m,j)\right|,$
+then
+(5.3)  $\left|P(m)-Q(m;\mu)\right|\leqslant E(m,L).$
+The separate residuals give the further bound
+$E(m,L)\leqslant|\Delta_{\mathrm{av}}(m)|+\max_{j\,\in\,\{L,L+1\}}\left\{|R_{\mathrm{HL}}(m,j)|+|R_{\mathrm{MS}}(m,j)|+|R_{\mathrm{tr}}(m,j)|\right\}.$
+All these statements are unconditional.    Proof.
+For each integer $j\geqslant 0$, put
+$B(m,j):=\sum_{\ell\,=\,0}^{j}(-1)^{\ell}\binom{m+\ell}{m}T(m+\ell).$
+We first compare this partial sum with $P(m)$. For integers $x>m$,
+$\sum_{\ell\,=\,0}^{j}(-1)^{\ell}\binom{m+\ell}{m}\binom{x}{m+\ell}=\binom{x}{m}\sum_{\ell\,=\,0}^{j}(-1)^{\ell}\binom{x-m}{\ell}=(-1)^{j}\binom{x}{m}\binom{x-m-1}{j}.$
+The last equality follows by telescoping Pascal’s identity. For $x=m$ the sum is $1$, and for $0\leqslant x<m$ it is $0$. Substituting $x=X(M+n)$ and averaging over $1\leqslant n\leqslant N$ gives
+(5.4)  $B(m,j)-P(m)=\frac{(-1)^{j}}{N}\sum_{\begin{subarray}{c}n\,=\,1\\
+X(M+n)\,\geqslant\,m+j+1\end{subarray}}^{N}\binom{X(M+n)}{m}\binom{X(M+n)-m-1}{j}.$
+Every summand is nonnegative. Since $L$ is even, (5.4) implies
+(5.5)  $B(m,L+1)\leqslant P(m)\leqslant B(m,L).$
+We now separate the proposed main terms from the residuals. By (4.1) and (4.2),
+$T(k)=J(k)G(k)+J(k)\Delta_{\mathrm{MS}}(k)+\Delta_{\mathrm{HL}}(k).$
+Consequently,
+(5.6)  $B(m,j)-R_{\mathrm{HL}}(m,j)-R_{\mathrm{MS}}(m,j)=\sum_{\ell\,=\,0}^{j}(-1)^{\ell}\binom{m+\ell}{m}J(m+\ell)G(m+\ell).$
+The series representation of $Q$ in Section 4 and the definition (4.6) give
+(5.7)  $\frac{u^{m}}{m!}\sum_{\ell\,=\,0}^{j}\frac{(-u)^{\ell}}{\ell!}\left(1-\binom{m+\ell}{2}\eta\right)=Q(m;u)+\Delta_{\mathrm{tr}}(m,j;u).$
+By the definition of $G(k)$ in (4.2) and the definition of $J(k)$, the right side of (5.6) is the integral of the left side of (5.7), with $u=H/\log t$, over $\max\{2,M\}\leqslant t\leqslant M+N$, divided by $N$. The sum is finite, so interchanging it with the integral requires no limiting argument. Using (4.4) and the definition of $R_{\mathrm{tr}}$, we obtain
+(5.8)  $B(m,j)=F(m)+\mathcal{R}(m,j).$
+Combining (5.8) with (5.5) proves (5.1). Substitution of (4.5) gives (5.2). Thus $P(m)-Q(m;\mu)$ lies between $\Delta_{\mathrm{av}}(m)+\mathcal{R}(m,L+1)$ and $\Delta_{\mathrm{av}}(m)+\mathcal{R}(m,L)$, proving (5.3). The final bound follows by the triangle inequality. ∎
+6. The singular series through a finite sieve
+We estimate the signed sums of singular series that occur in the Bonferroni sandwich (Proposition 5.1). The argument uses a pair average of Goldston [12] and a fourth-moment estimate of Montgomery and Soundararajan [25]. An elementary upper bound for the number of survivors of a finite sieve supplies the uniformity needed for the remaining terms. In particular, we never apply a fixed-$k$ asymptotic with $k$ tending to infinity.
+Recall from Section 4 that
+$S(k;H)=\sum_{\begin{subarray}{c}\mathcal{H}\,\subseteq\,[H]\\
+|\mathcal{H}|\,=\,k\end{subarray}}\mathfrak{S}(\mathcal{H}).$
+The sum is over subsets, so each set of shifts is counted once, and $S(k;H)=0$ for $k>H$. The corrected Poisson expression is
+$Q(m;u,H)=\frac{e^{-u}u^{m}}{m!}\left\{1-\frac{\eta(H)}{2}\left((m-u)^{2}-m\right)\right\},\qquad\eta(H)=\frac{\log H+\log(2\pi)+\gamma-1}{H}.$
+We shall compare $Q$ with a finite alternating sum of the singular-series averages. For integers $H\geqslant 2$ and $m,j\geqslant 0$, and a real number $u\geqslant 0$, write
+$\mathcal{A}(m,j;u,H):=\sum_{\ell\,=\,0}^{j}(-1)^{\ell}\binom{m+\ell}{m}\left(\frac{u}{H}\right)^{m+\ell}S(m+\ell;H).$
+Values at $u=0$ are understood by continuity. Substituting $u=H/\log t$ and averaging over the starting points will connect this estimate to the Bonferroni sandwich in Subsection 6.6.   Theorem 6.1.
+There is an absolute constant $C\geqslant 1$ such that, for every fixed $U>0$ and $\epsilon>0$, uniformly for $H\geqslant 2$, $0\leqslant u\leqslant U$ and integers $m,j\geqslant 0$,
+(6.1)  $\mathcal{A}(m,j;u,H)=Q(m;u,H)+O_{U,\epsilon}\left(2^{-m}H^{-3/2+\epsilon}+\frac{(Cu)^{m+j+1}}{m!(j+1)!}\right).$
+The implied constant is independent of $m$ and $j$.    Corollary 6.2.
+Fix an integer $m\geqslant 0$ and real numbers $U,\delta>0$. Let $L$ be the least even integer greater than or equal to $(1+\delta)\log H/\log\log H$. As $H\to\infty$, uniformly for $0\leqslant u\leqslant U$ and $j\in\{L,L+1\}$,
+$\mathcal{A}(m,j;u,H)=Q(m;u,H)+O_{m,U,\delta,\epsilon}\left(H^{-3/2+\epsilon}+H^{-1-\delta+o(1)}\right).$
+In particular, the error is $o(1/H)$ if $0<\epsilon<1/2$.    Proof of Corollary 6.2.
+Apply Theorem 6.1, noting that by Stirling’s formula,
+$\log\left(\frac{(CU)^{m+j+1}}{m!(j+1)!}\right)=-(j+1)\log(j+1)+O_{m,U}(j+1)=-(1+\delta)\log H+o(\log H).$
+∎
+6.1. A finite probability space
+Throughout the proof put
+$y:=H^{3},\qquad q:=\prod_{p\,\leqslant\,y}p,\qquad\rho:=\frac{\phi(q)}{q}=\prod_{p\,\leqslant\,y}\left(1-\frac{1}{p}\right),$
+where $\phi$ is Euler’s totient function. Mertens’ product estimate gives $\rho\asymp 1/\log H$, with absolute implied constants. Choose $a$ uniformly from the residue classes modulo $q$, and let
+$Y(a):=\left|\{h\in[H]:\gcd(a+h,q)=1\}\right|.$
+We write $\mathbb{P}$ and $\mathbb{E}$ for probability and expectation on this finite space. Equivalently, for each prime $p\leqslant y$, independently choose one residue class to exclude from $[H]$. The Chinese remainder theorem identifies these choices with $-a\bmod q$. These probabilities express finite averages of explicitly defined sets; they make no assumption about the distribution of primes.
+For a subset $\mathcal{H}$ of $[H]$, define the finite singular series and its sum by
+$\mathfrak{S}_{y}(\mathcal{H}):=\prod_{p\,\leqslant\,y}\left(1-\frac{|\mathcal{H}\bmod p|}{p}\right)\left(1-\frac{1}{p}\right)^{-|\mathcal{H}|},\qquad S_{y}(k;H):=\sum_{\begin{subarray}{c}\mathcal{H}\,\subseteq\,[H]\\
+|\mathcal{H}|\,=\,k\end{subarray}}\mathfrak{S}_{y}(\mathcal{H}).$
+Both empty-set values are $1$, and $S_{y}(k;H)=0$ for $k>H$.   Lemma 6.3.
+For every integer $k\geqslant 0$,
+(6.2)  $\mathbb{E}\binom{Y}{k}=\rho^{k}S_{y}(k;H).$
+In particular, $\mathbb{E}Y=H\rho$.    Proof.
+For a fixed $k$-element set $\mathcal{H}$, the probability that all its elements survive is
+$\mathbb{P}\left(\gcd(a+h,q)=1\text{ for every }h\in\mathcal{H}\right)=\prod_{p\,\leqslant\,y}\left(1-\frac{|\mathcal{H}\bmod p|}{p}\right)=\rho^{k}\mathfrak{S}_{y}(\mathcal{H}).$
+Here and below, ordinary probabilities are averages over the $q$ possible values of $a$. The binomial coefficient counts the $k$-element sets of survivors, so summing these probabilities proves (6.2). ∎    Lemma 6.4.
+Uniformly for $0\leqslant k\leqslant H$,
+(6.3)  $0\leqslant S_{y}(k;H)-S(k;H)\ll\frac{k^{2}}{y}S_{y}(k;H).$
+The implied constant is absolute, and the difference is zero for $k=0,1$.    Proof.
+If $p>y>H$, all elements of a $k$-element subset of $[H]$ represent distinct residue classes modulo $p$. Consequently,
+$\mathfrak{S}(\mathcal{H})=\mathfrak{S}_{y}(\mathcal{H})\,t(k;y),\qquad t(k;y):=\prod_{p\,>\,y}\left(1-\frac{k}{p}\right)\left(1-\frac{1}{p}\right)^{-k}.$
+For $k=0,1$ the last product is $1$. For $2\leqslant k\leqslant H$, expand the logarithms to obtain
+$\log t(k;y)=-\sum_{p\,>\,y}\sum_{r\,=\,2}^{\infty}\frac{k^{r}-k}{rp^{r}},\qquad 0\leqslant-\log t(k;y)\ll k^{2}\sum_{n\,>\,y}\frac{1}{n^{2}}\ll\frac{k^{2}}{y}.$
+The estimates are uniform because $k/p\leqslant H/y\leqslant 1/4$. It follows that
+$0\leqslant 1-t(k;y)\leqslant-\log t(k;y)\ll\frac{k^{2}}{y}.$
+Multiply by the nonnegative finite singular series and sum. The same argument includes inadmissible sets, for which both singular series vanish. ∎
+6.2. An upper bound uniform in the number of shifts
+We need only an upper bound for the high factorial moments. The following elementary form of the Selberg upper-bound sieve is sufficient; see [26, Section 3.2]. We include the proof to make the uniformity in the translate explicit and to record its consequence for all factorial moments.   Lemma 6.5.
+There is an absolute constant $C_{0}\geqslant 1$ such that
+(6.4)  $Y(a)\leqslant C_{0}H\rho$
+for every residue class $a\bmod q$ and every integer $H\geqslant 2$. Consequently, for every integer $k\geqslant 0$,
+(6.5)  $0\leqslant S(k;H)\leqslant S_{y}(k;H)\leqslant\frac{(C_{0}H)^{k}}{k!}.$      Proof.
+It suffices first to take $H$ large. Put $z=H^{1/8}$, and let $\mathcal{D}$ be the set of squarefree positive integers less than or equal to $z$. Every member of $\mathcal{D}$ divides $q$. Write $\omega(d)$ for the number of distinct prime divisors of $d$, and put22 2 The coefficients $\lambda_{d}$ are sieve weights used only in this proof; they are unrelated to the Poisson parameter $\lambda$ used elsewhere.
+$\mathcal{T}:=\sum_{r\,\in\,\mathcal{D}}\frac{1}{\phi(r)},\qquad b_{r}:=\frac{(-1)^{\omega(r)}}{\phi(r)\mathcal{T}},\qquad\lambda_{d}:=d\sum_{\begin{subarray}{c}r\,\in\,\mathcal{D}\\
+d\,\mid\,r\end{subarray}}(-1)^{\omega(r/d)}b_{r}\quad(d\in\mathcal{D}).$
+Then $\lambda_{1}=1$ and $|\lambda_{d}|\leqslant d$. Inversion over the squarefree divisors gives
+$\sum_{\begin{subarray}{c}d\,\in\,\mathcal{D}\\
+r\,\mid\,d\end{subarray}}\frac{\lambda_{d}}{d}=b_{r}\qquad(r\in\mathcal{D}).$
+Indeed, after substituting the definition of $\lambda_{d}$, the coefficient of $b_{s}$ is the sum of $(-1)^{\omega(s/d)}$ over $r\mid d\mid s$, which is $1$ if $s=r$ and $0$ otherwise. Using $\gcd(d,e)=\sum_{r\,\mid\,d,\ r\,\mid\,e}\phi(r)$, we therefore have
+$\sum_{d,e\,\in\,\mathcal{D}}\frac{\lambda_{d}\lambda_{e}}{\operatorname{lcm}(d,e)}=\sum_{r\,\in\,\mathcal{D}}\phi(r)\left(\sum_{\begin{subarray}{c}d\,\in\,\mathcal{D}\\
+r\,\mid\,d\end{subarray}}\frac{\lambda_{d}}{d}\right)^{2}=\frac{1}{\mathcal{T}}.$
+If $h$ survives, the sum of $\lambda_{d}$ over $d\in\mathcal{D}$ dividing $a+h$ is $\lambda_{1}=1$. Its square is nonnegative for all other $h$. Counting multiples of $\operatorname{lcm}(d,e)$ in an interval of $H$ consecutive integers now gives
+$Y(a)\leqslant\sum_{h\,=\,1}^{H}\left(\sum_{\begin{subarray}{c}d\,\in\,\mathcal{D}\\
+d\,\mid\,a+h\end{subarray}}\lambda_{d}\right)^{2}=\frac{H}{\mathcal{T}}+O\left(\left(\sum_{d\,\in\,\mathcal{D}}|\lambda_{d}|\right)^{2}\right)=\frac{H}{\mathcal{T}}+O(z^{4}).$
+All constants here are independent of $a$.
+For completeness, $\mathcal{T}\gg\log z$. The number of nonsquarefree integers less than or equal to $x$ is at most $x\sum_{r\,=\,2}^{\infty}r^{-2}$, and this sum is less than $1$. Thus the number of squarefree integers less than or equal to $x$ is bounded below by a positive constant times $x$, apart from an absolute additive constant. Partial summation gives $\sum_{r\,\in\,\mathcal{D}}1/r\gg\log z$, and $1/\phi(r)\geqslant 1/r$. Since $z^{4}=H^{1/2}$, the preceding estimate proves $Y(a)\ll H/\log H\ll H\rho$. Increasing an absolute constant covers the remaining values of $H$.
+Finally, (6.2) and (6.4) give
+$\rho^{k}S_{y}(k;H)=\mathbb{E}\binom{Y}{k}\leqslant\frac{\mathbb{E}Y^{k}}{k!}\leqslant\frac{(C_{0}H\rho)^{k}}{k!}.$
+Together with Lemma 6.4, this proves (6.5); for $k>H$ both sums are zero. ∎
+6.3. The second and fourth moments
+Let $b:=H\rho$ be the mean of $Y$, and write
+$v:=\mathbb{E}(Y-b)^{2}$
+for its variance. The two moment estimates below use Goldston’s pair average [12, equation (33)], also recorded in [25, equations (47)–(48)], and the fourth-moment case of Montgomery and Soundararajan’s Theorem 1 [25]. All moment orders used in these inputs are fixed.   Lemma 6.6.
+For every $\epsilon>0$,
+(6.6)  $v-b=-\rho^{2}H^{2}\eta(H)+O_{\epsilon}\left(\rho^{2}H^{1/2+\epsilon}\right).$
+Moreover, with absolute implied constants,
+(6.7)  $v\ll H\rho,\qquad\mathbb{E}(Y-b)^{4}\ll H^{2}\rho^{2},\qquad\mathbb{E}|Y-b|^{3}\ll(H\rho)^{3/2}.$      Proof.
+Goldston’s pair average [12, equation (33)] gives
+$2S(2;H)=2\sum_{d\,=\,1}^{H}(H-d)\mathfrak{S}(\{0,d\})=H^{2}\left(1-\eta(H)\right)+O_{\epsilon}(H^{1/2+\epsilon}).$
+The first equality follows by grouping pairs of shifts according to their difference; the same form of the estimate appears in [25, equation (48)]. By (6.3) and (6.5), replacing $S(2;H)$ by $S_{y}(2;H)$ introduces an error $O(H^{2}/y)=O(H^{-1})$. Since $Y^{2}=Y(Y-1)+Y$, the identity (6.2) gives
+$v-b=\mathbb{E}Y(Y-1)-b^{2}=\rho^{2}\left(2S_{y}(2;H)-H^{2}\right).$
+This proves (6.6). Taking, for example, $\epsilon=1/4$ there, and recalling $\rho\asymp 1/\log H$, also proves $v\ll H\rho$.
+In the notation of [25, equations (10)–(11)], the normalized centered moments of $Y$ are $\mathbb{E}(Y-b)^{r}=\rho^{r}V_{r}(q;H)$. In particular, $V_{2}(q;H)=v/\rho^{2}$. Their Theorem 1, used only at $r=4$, reads
+$V_{4}(q;H)=3V_{2}(q;H)^{2}+O\left(H^{2-1/28}\rho^{-18}\right).$
+Multiplying by $\rho^{4}$ gives
+$\mathbb{E}(Y-b)^{4}=3v^{2}+O\left(H^{2-1/28}\rho^{-14}\right)\ll H^{2}\rho^{2}.$
+Indeed, the ratio of the error term to $H^{2}\rho^{2}$ is $O(H^{-1/28}(\log H)^{16})$, which tends to zero. This proves the bound for all sufficiently large $H$; increasing the absolute implied constant covers the remaining integers $H\geqslant 2$. Finally, Hölder’s inequality gives $\mathbb{E}|Y-b|^{3}\leqslant(\mathbb{E}(Y-b)^{4})^{3/4}$. This proves (6.7). ∎
+6.4. Thinning the survivors
+For fixed $U>0$ and sufficiently large $H$, uniformly for $0\leqslant u\leqslant U$, the number
+$\theta:=\frac{u}{H\rho}=\frac{u}{b}$
+lies in $[0,1]$. Independently retain each of the $Y$ survivors with probability $\theta$, and call the number retained $Z$. Conditional on $Y$, the variable $Z$ has the binomial distribution with parameters $Y$ and $\theta$. In particular, $\mathbb{E}Z=u$ and, for every complex number $z$,
+(6.8)  $\mathbb{E}z^{Z}=\mathbb{E}\left(1+\theta(z-1)\right)^{Y}=\sum_{k\,=\,0}^{H}S_{y}(k;H)\left(\frac{u}{H}\right)^{k}(z-1)^{k}.$
+The second equality follows by the binomial theorem and (6.2). This identity converts an entire sum over tuple sizes into one function of $Y$.   Proposition 6.7.
+Define
+$\mathcal{G}(z;u,H):=\sum_{k\,=\,0}^{H}S(k;H)\left(\frac{u}{H}\right)^{k}(z-1)^{k}.$
+For every fixed $U,R,\epsilon>0$, uniformly for $0\leqslant u\leqslant U$ and complex $z$ with $|z|\leqslant R$,
+(6.9)  $\mathcal{G}(z;u,H)=e^{u(z-1)}\left(1-\frac{\eta(H)u^{2}}{2}(z-1)^{2}\right)+O_{U,R,\epsilon}(H^{-3/2+\epsilon}).$
+For sufficiently large $H$, depending on $U$, the random variable $Z$ is defined for every $0\leqslant u\leqslant U$, and the same expansion holds with $\mathcal{G}(z;u,H)$ replaced by $\mathbb{E}z^{Z}$.    Proof.
+Put $w=z-1$, $D=Y-b$, and $s=\log(1+\theta w)$, using the power series for the logarithm near $1$. For $H$ sufficiently large in terms of $U$ and $R$, we have $|\theta w|\leqslant 1/2$. Taylor expansion gives
+$s=\theta w-\frac{\theta^{2}w^{2}}{2}+O_{R}(\theta^{3}),\qquad bs=uw-\frac{b\theta^{2}w^{2}}{2}+O_{U,R}(b^{-2}),\qquad s^{2}=\theta^{2}w^{2}+O_{R}(\theta^{3}).$
+Here $b\theta=u$ and $b\theta^{3}\ll_{U}b^{-2}$. The upper bound (6.4) implies $|D|\leqslant(C_{0}+1)b$, and hence $|sD|\ll_{U,R}1$. The remainder in the expansion of $e^{sD}$ is therefore bounded by a constant times $|sD|^{3}$, uniformly for every outcome. Since $\mathbb{E}D=0$, Lemma 6.6 gives
+$\mathbb{E}e^{sD}=1+\frac{s^{2}v}{2}+O_{U,R}\left(|s|^{3}\mathbb{E}|D|^{3}\right)=1+\frac{\theta^{2}w^{2}v}{2}+O_{U,R}(b^{-3/2}).$
+The replacement of $s^{2}$ by $\theta^{2}w^{2}$ costs $O_{U,R}(\theta^{3}v)=O_{U,R}(b^{-2})$, since $v\ll b$. Similarly,
+$e^{bs}=e^{uw}\left(1-\frac{b\theta^{2}w^{2}}{2}+O_{U,R}(b^{-2})\right).$
+Multiplying these two expansions in $\mathbb{E}z^{Z}=e^{bs}\mathbb{E}e^{sD}$ yields
+(6.10)  $\mathbb{E}z^{Z}=e^{uw}\left(1+\frac{\theta^{2}(v-b)}{2}w^{2}\right)+O_{U,R}(b^{-3/2}).$
+The cross term has size $O_{U,R}(b^{-2})$. This is the cancellation on which the argument depends: the second term from the binomial thinning subtracts the mean $b$ from the variance $v$.
+Now (6.6) gives
+$\theta^{2}(v-b)=-u^{2}\eta(H)+O_{U,\epsilon}(H^{-3/2+\epsilon}).$
+Also, $b^{-3/2}\ll(\log H/H)^{3/2}\ll_{\epsilon}H^{-3/2+\epsilon}$. Substitution in (6.10) proves the assertion for $\mathbb{E}z^{Z}$.
+It remains to restore the omitted Euler factors. By (6.3), (6.5) and (6.8),
+$\left|\mathcal{G}(z;u,H)-\mathbb{E}z^{Z}\right|\ll\frac{1}{y}\sum_{k\,=\,0}^{H}\frac{k^{2}(C_{0}u|z-1|)^{k}}{k!}\ll_{U,R}\frac{1}{y}=H^{-3}.$
+This is smaller than the asserted error and proves (6.9). ∎    Proof of Theorem 6.1.
+Apply Proposition 6.7 on the circle $|z|=2$. Cauchy’s coefficient formula bounds the coefficient of $z^{m}$ in the error by $O_{U,\epsilon}(2^{-m}H^{-3/2+\epsilon})$, uniformly for every $m\geqslant 0$. The coefficient of $z^{m}$ in $\mathcal{G}$ is
+$\sum_{\ell\,=\,0}^{\infty}(-1)^{\ell}\binom{m+\ell}{m}\left(\frac{u}{H}\right)^{m+\ell}S(m+\ell;H),$
+a finite sum because $S(k;H)=0$ for $k>H$. The coefficient in the main expression in (6.9) is $Q(m;u,H)$. To see this without exceptions at $m=0,1$, observe that
+$\sum_{m\,=\,0}^{\infty}Q(m;u,H)z^{m}=e^{u(z-1)}-\frac{\eta(H)u^{2}}{2}\frac{\partial^{2}}{\partial u^{2}}e^{u(z-1)}=e^{u(z-1)}\left(1-\frac{\eta(H)u^{2}}{2}(z-1)^{2}\right).$
+For $u>0$, differentiating $e^{-u}u^{m}/m!$ twice gives the defining factor $((m-u)^{2}-m)/u^{2}$; continuity handles $u=0$.
+Finally, (6.5) bounds the part with $\ell>j$ in absolute value by
+$\frac{(C_{0}u)^{m}}{m!}\sum_{\ell\,>\,j}\frac{(C_{0}u)^{\ell}}{\ell!}\leqslant e^{C_{0}u}\frac{(C_{0}u)^{m+j+1}}{m!(j+1)!}.$
+Here we used $(j+1+r)!\geqslant(j+1)!r!$ for $r\geqslant 0$. Subtracting this tail proves (6.1), with any absolute $C\geqslant C_{0}$. The proof applies for sufficiently large $H$ in terms of $U$; increasing the implied constant covers the remaining $H$. For this last assertion, coefficient bounds on $|z|=2$ still give uniformity in $m$, and the same tail estimate is uniform in $j$. ∎
+6.5. The signed residuals
+We now translate the estimate for $\mathcal{A}-Q$ into bounds for the residuals defined in Section 4. Recall that
+$G(k;H)=\frac{H^{k}}{k!}\left(1-\binom{k}{2}\eta(H)\right),\qquad\Delta_{\mathrm{MS}}(k;H)=S(k;H)-G(k;H),$
+and that the signed truncation residual is
+$\Delta_{\mathrm{tr}}(m,j;u,H)=-\frac{u^{m}}{m!}\sum_{\ell\,>\,j}\frac{(-u)^{\ell}}{\ell!}\left(1-\binom{m+\ell}{2}\eta(H)\right).$
+Replacing $S$ by $G+\Delta_{\mathrm{MS}}$ in $\mathcal{A}$ expresses $\mathcal{A}-Q$ as a weighted sum of $\Delta_{\mathrm{MS}}$ plus $\Delta_{\mathrm{tr}}$. The theorem therefore controls their combination. We first bound $\Delta_{\mathrm{tr}}$ separately by an elementary factorial estimate, then deduce the bound for the weighted singular-series residual.   Lemma 6.8.
+Put $K:=m+j+1$. For $H\geqslant 2$, $u\geqslant 0$ and integers $m,j\geqslant 0$,
+(6.11)  $|\Delta_{\mathrm{tr}}(m,j;u,H)|\leqslant\frac{e^{u}u^{K}}{m!(j+1)!}\left\{1+\frac{\eta(H)}{2}\left((K+u)^{2}+u\right)\right\}.$
+Consequently there is an absolute constant $C_{1}\geqslant 1$ such that, for every fixed $U>0$, uniformly for $0\leqslant u\leqslant U$,
+(6.12)  $|\Delta_{\mathrm{tr}}(m,j;u,H)|\ll_{U}\frac{(C_{1}u)^{m+j+1}}{m!(j+1)!}.$      Proof.
+Take absolute values in the defining series, write $\ell=j+1+r$, and use $\binom{m+\ell}{2}\leqslant(K+r)^{2}/2$ and $(j+1+r)!\geqslant(j+1)!r!$. The remaining sums are
+$\sum_{r\,=\,0}^{\infty}\frac{u^{r}}{r!}=e^{u},\qquad\sum_{r\,=\,0}^{\infty}\frac{u^{r}}{r!}(K+r)^{2}=e^{u}\left((K+u)^{2}+u\right).$
+This proves (6.11), since $\eta(H)>0$. For the last assertion, $\eta(H)$ is bounded for $H\geqslant 2$, and $1+K^{2}\ll 4^{K}$ for $K\geqslant 1$. Absorbing the resulting factor into the base of the power proves (6.12), with $C_{1}=4$, for example. ∎    Corollary 6.9.
+After increasing the absolute constant $C$ in Theorem 6.1 if necessary, uniformly in the same ranges,
+(6.13)  $\sum_{\ell\,=\,0}^{j}(-1)^{\ell}\binom{m+\ell}{m}\left(\frac{u}{H}\right)^{m+\ell}\Delta_{\mathrm{MS}}(m+\ell;H)\ll_{U,\epsilon}2^{-m}H^{-3/2+\epsilon}+\frac{(Cu)^{m+j+1}}{m!(j+1)!}.$      Proof.
+The definitions and the truncated exponential identity from the Bonferroni sandwich give the exact relation
+(6.14)  $\mathcal{A}(m,j;u,H)-Q(m;u,H)=\sum_{\ell\,=\,0}^{j}(-1)^{\ell}\binom{m+\ell}{m}\left(\frac{u}{H}\right)^{m+\ell}\Delta_{\mathrm{MS}}(m+\ell;H)+\Delta_{\mathrm{tr}}(m,j;u,H).$
+Apply (6.1) and (6.12), taking $C\geqslant\max\{C_{0},C_{1}\}$. ∎
+The identity (6.14) is useful because it preserves cancellation. The left side of (6.13) is a signed sum. We have not estimated it by adding the absolute values of fixed-$k$ Montgomery–Soundararajan error bounds. Instead, the finite sieve represents the whole sum, its second and fourth moments control the expansion, and the uniform upper bound controls the tail. This distinction is what permits $j$ to grow.
+6.6. Integration over the starting points
+We finish by connecting the pointwise estimates to the residuals in the sandwich. The result is uniform in the translation $M$ and includes $M=0$. The restriction on $H$ below is only an upper bound; no lower bound on $H/\log N$ is needed here.   Proposition 6.10.
+Fix an integer $m\geqslant 0$ and real numbers $U,\epsilon>0$. There is an absolute constant $C_{2}\geqslant 1$ such that, uniformly for integers $M\geqslant 0$, $N\geqslant 2$, $2\leqslant H\leqslant U\log N$ and $j\geqslant 0$,
+(6.15)  $\displaystyle\begin{split}&|R_{\mathrm{MS}}(m,j;H,M,N)|+|R_{\mathrm{tr}}(m,j;H,M,N)|\\
+&\qquad\qquad\ll_{m,U,\epsilon}H^{-3/2+\epsilon}+\frac{(C_{2}U)^{m+j+1}}{m!(j+1)!}+\frac{1+(j+1)(C_{2}H)^{m+j}}{\sqrt{N}}.\end{split}$
+The implied constant is independent of $M$ and $j$.    Corollary 6.11.
+Fix $m\geqslant 0$ and $U,\delta>0$. Suppose that $H\to\infty$, $H\leqslant U\log N$, and let $L$ be the least even integer greater than or equal to $(1+\delta)\log H/\log\log H$. Uniformly for $M\geqslant 0$ and $j\in\{L,L+1\}$,
+$|R_{\mathrm{MS}}(m,j;H,M,N)|+|R_{\mathrm{tr}}(m,j;H,M,N)|\ll_{m,U,\delta,\epsilon}H^{-3/2+\epsilon}+H^{-1-\delta+o(1)}.$
+In particular, both residuals are $o(1/H)$ if $0<\epsilon<1/2$.    Proof of Corollary 6.11.
+The factorial term in (6.15) is $H^{-1-\delta+o(1)}$, as before. The logarithm of its final numerator is $O_{m,\delta}((\log H)^{2}/\log\log H)=o(H)$. Since $\log N\geqslant H/U$, the final term is bounded by $\exp(-H/(2U)+o(H))$, which is smaller than every fixed negative power of $H$. Apply Proposition 6.10. ∎    Proof of Proposition 6.10.
+Write $a_{0}:=\max\{2,M\}$. By the definition of $J$, the residual $R_{\mathrm{MS}}$ is the integral, divided by $N$, of the left side of (6.13), with $u=H/\log t$, over $a_{0}\leqslant t\leqslant M+N$. The corresponding statement for $R_{\mathrm{tr}}$ is its definition. Split these integrals at $t=\sqrt{N}$, omitting either piece if it is empty.
+For $t\geqslant\sqrt{N}$, we have $u\leqslant 2U$. The interval of integration has length at most $N$, so (6.13) and (6.12) give the first two terms in (6.15), with $C_{2}\geqslant 2C$.
+For $2\leqslant t<\sqrt{N}$, we use finite sums, rather than an absolute bound for an exponential series at the potentially large parameter $u$. There is an absolute constant $C_{3}\geqslant 1$ such that, for every $k\geqslant 0$,
+$S(k;H)+|G(k;H)|\ll\frac{(C_{3}H)^{k}}{k!}.$
+For $S$ this follows from (6.5). For $G$ it follows from its definition, the boundedness of $\eta(H)$, and $1+k^{2}\ll 4^{k}$. Since $u\leqslant H/\log 2$, taking absolute values in the finite weighted sum for $\Delta_{\mathrm{MS}}=S-G$ gives
+$\left|\sum_{\ell\,=\,0}^{j}(-1)^{\ell}\binom{m+\ell}{m}\left(\frac{u}{H}\right)^{m+\ell}\Delta_{\mathrm{MS}}(m+\ell;H)\right|\ll(j+1)(C_{2}H)^{m+j},$
+provided $C_{2}\geqslant C_{3}/\log 2$ and $C_{2}\geqslant 1$.
+The truncated exponential identity also writes $\Delta_{\mathrm{tr}}$ as the finite weighted sum involving $G$, minus $Q(m;u,H)$. The same estimate bounds that finite sum. Moreover, for fixed $m$, the expression $e^{-u}u^{m}(1+(m+u)^{2})$ is bounded on $u\geqslant 0$, so $|Q(m;u,H)|\ll_{m}1$. Thus
+$|\Delta_{\mathrm{tr}}(m,j;u,H)|\ll_{m}1+(j+1)(C_{2}H)^{m+j}.$
+The small-$t$ part has length at most $\sqrt{N}$. Dividing its contribution by $N$ gives the last term in (6.15) and completes the proof. ∎
+Thus the Montgomery–Soundararajan and truncation residuals can both be made $o(1/H)$ unconditionally in the range relevant to the sandwich. The Hardy–Littlewood residual and the replacement of the integrated main term by $Q(m;\mu,H)$ are separate questions.
+7. Averaging the logarithmic density
+The Bonferroni sandwich (Proposition 5.1) compares $P(m;H,M,N)$, the proportion of intervals containing exactly $m$ primes, with the averaged expression $F(m;H,M,N)$. We now replace $F(m;H,M,N)$ by $Q(m;\mu,H)$, evaluating the corrected Poisson expression at the averaged density. The error is smaller than $1/H$ in the range needed below, uniformly in $m$.
+Recall from Section 4 that
+$Q(m;u,H)=\frac{e^{-u}u^{m}}{m!}\left\{1-\frac{\eta(H)}{2}\left((m-u)^{2}-m\right)\right\},\qquad\eta(H)=\frac{\log H+\log(2\pi)+\gamma-1}{H},$
+with values at $u=0$ understood by continuity. Its average over the varying logarithmic density is
+$F(m;H,M,N)=\frac{1}{N}\int_{\max\{2,M\}}^{M+N}Q\left(m;\frac{H}{\log t},H\right)dt.$
+The parameter at which we shall evaluate $Q$ is
+$\mu=\mu(H,M,N)=\frac{1}{N}\int_{\max\{2,M\}}^{M+N}\frac{H}{\log t}dt,$
+and the signed residual to be estimated is
+$\Delta_{\mathrm{av}}(m;H,M,N)=F(m;H,M,N)-Q(m;\mu,H).$
+The exact choice of $\mu$ matters: Taylor expansion of $Q(m;u,H)$ about $u=\mu$ cancels the integrated linear term, apart from a small correction when $M=0$ or $1$. The remaining error is controlled by the mean square variation of $H/\log t$ from $\mu$.   Proposition 7.1 (Density averaging).
+Fix real numbers $C,U>0$. Uniformly for integers $N\geqslant 2$, $0\leqslant M\leqslant CN$, $1\leqslant H\leqslant U\log N$ and $m\geqslant 0$,
+(7.1)  $\left|\Delta_{\mathrm{av}}(m;H,M,N)\right|\ll_{C,U}\frac{H^{2}}{(\log N)^{4}}+\frac{1}{N}.$
+The implied constant is independent of $m$.
+Before proving the proposition, we record its consequence at the precision needed for the Bonferroni sandwich.   Corollary 7.2.
+As $N\to\infty$, uniformly over the ranges in Proposition 7.1,
+$\Delta_{\mathrm{av}}(m;H,M,N)=o(1/H).$
+In particular, when $H\asymp\log N$, the residual is $O_{C,U}((\log N)^{-2})$, uniformly for $m\geqslant 0$.    Proof of Corollary 7.2.
+Multiplying the right side of (7.1) by $H$ gives
+$\frac{H^{3}}{(\log N)^{4}}+\frac{H}{N}\leqslant\frac{U^{3}}{\log N}+\frac{U\log N}{N}\to 0.$
+The second assertion follows from $H\leqslant U\log N$. ∎
+The uniformity in $m$ concerns an absolute error. When $m$ is large, the Poisson main term and the arithmetic correction in $Q(m;\mu,H)$ may both be smaller in magnitude than this error bound. An estimate that distinguishes these terms requires further restrictions on $m$.
+The proof uses Taylor expansion of $Q(m;u,H)$ about $u=\mu$, with the remainder controlled by its second derivative. We give the derivative and integral estimates explicitly; no probabilistic limit theorem is needed.
+7.1. Uniform bounds for the corrected Poisson expression
+For integers $m\geqslant 0$ and real $u\geqslant 0$, write
+$p_{m}(u):=\frac{e^{-u}u^{m}}{m!},$
+again using continuity at $u=0$, and put $p_{m}(u)=0$ for negative integers $m$. These functions are the Poisson probabilities. Their derivatives are finite differences of the same functions, which allows us to avoid bounds involving powers of $m$. All derivatives below are with respect to $u$.   Lemma 7.3.
+For all integers $m,r\geqslant 0$ and real $u\geqslant 0$,
+(7.2)  $p_{m}^{(r)}(u)=\sum_{i\,=\,0}^{r}(-1)^{r-i}\binom{r}{i}p_{m-i}(u),\qquad\left|p_{m}^{(r)}(u)\right|\leqslant 2^{r}.$
+For $H\geqslant 1$, the corrected Poisson approximation satisfies
+(7.3)  $Q(m;u,H)=p_{m}(u)-\frac{\eta(H)}{2}u^{2}p_{m}^{\prime\prime}(u)$
+and
+(7.4)  $\left|\frac{\partial^{r}}{\partial u^{r}}Q(m;u,H)\right|\leqslant 2^{r}\left\{1+\frac{|\eta(H)|}{2}\left(4u^{2}+4ru+r(r-1)\right)\right\}.$
+Consequently, for fixed $V>0$ and integer $r\geqslant 0$, these derivatives are $O_{V,r}(1)$ uniformly for $0\leqslant u\leqslant V$, $H\geqslant 1$ and $m\geqslant 0$.    Proof.
+Differentiation gives $p_{m}^{\prime}=p_{m-1}-p_{m}$, including when $m=0$. Induction on $r$ proves the identity in (7.2). The exponential series gives
+$\sum_{m\,=\,0}^{\infty}p_{m}(u)=1,$
+so $0\leqslant p_{m}(u)\leqslant 1$ for every integer $m$. Taking absolute values in the finite-difference identity proves the derivative bound.
+For $u>0$, direct differentiation also gives
+$u^{2}p_{m}^{\prime\prime}(u)=\left(m(m-1)-2mu+u^{2}\right)p_{m}(u)=\left((m-u)^{2}-m\right)p_{m}(u).$
+Substitution into the definition of $Q$ proves (7.3), and continuity extends it to $u=0$. For $r\geqslant 2$, Leibniz’s rule gives
+$\frac{d^{r}}{du^{r}}\left(u^{2}p_{m}^{\prime\prime}(u)\right)=u^{2}p_{m}^{(r+2)}(u)+2ru\,p_{m}^{(r+1)}(u)+r(r-1)p_{m}^{(r)}(u).$
+For $r=0$ or $1$, the same formula holds with the terms having zero coefficients omitted. Applying (7.2) to each term proves (7.4). Finally, $\eta(H)$ is bounded for $H\geqslant 1$, which proves the assertion on bounded $u$-intervals. ∎
+We shall use the lemma with $r=0,1,2$. In particular, the case $r=0$ gives a bound valid even when $u$ is large:
+(7.5)  $|Q(m;u,H)|\leqslant 1+2|\eta(H)|u^{2}\ll 1+u^{2}.$
+The implied constant is absolute. This crude bound will suffice on the short portion of the integral where $H/\log t$ need not be bounded.
+7.2. The averaging residual
+We first estimate the variation of the logarithmic density. In the rest of this subsection write
+$I:=[\max\{2,M\},M+N],\qquad u(t):=\frac{H}{\log t},\qquad a:=\frac{H}{\log N},\qquad d:=\frac{\max\{2-M,0\}}{N}.$
+Thus the interval $I$ has length $N(1-d)$. We retain the normalization by $N$ used in Section 4 (bookkeeping). In particular,
+(7.6)  $\frac{1}{N}\int_{I}dt=1-d,\qquad\frac{1}{N}\int_{I}u(t)dt=\mu,\qquad\frac{1}{N}\int_{I}(u(t)-\mu)dt=d\mu.$
+The last integral vanishes for $M\geqslant 2$, but not necessarily for $M=0$ or $1$.   Lemma 7.4.
+Fix $C>0$. For integers $N\geqslant 2$, $0\leqslant M\leqslant CN$ and $H\geqslant 1$,
+(7.7)  $\frac{1}{N}\int_{I}(u(t)-a)^{2}dt\ll_{C}\frac{H^{2}}{(\log N)^{4}},$
+and
+(7.8)  $|\mu-a|\ll_{C}\frac{H}{(\log N)^{2}},\qquad 0\leqslant\mu\ll_{C}\frac{H}{\log N}.$
+Consequently,
+(7.9)  $\frac{1}{N}\int_{I}(u(t)-\mu)^{2}dt\ll_{C}\frac{H^{2}}{(\log N)^{4}}.$
+No upper bound on $H$ is needed in this lemma.    Proof.
+We may suppose $N\geqslant 4$. For $N=2,3$, both $u(t)$ and $a$ are $O(H)$ throughout $I$, and the assertions follow by increasing the implied constants.
+Split $I$ into its intersections with $[2,\sqrt{N})$ and $[\sqrt{N},\infty)$. On the first part, $u(t)$ and $a$ are $O(H)$, and its length is at most $\sqrt{N}$. Its contribution to the left side of (7.7) is therefore $O(H^{2}/\sqrt{N})$.
+On the second part,
+$|u(t)-a|=\frac{H|\log(t/N)|}{\log t\,\log N}\leqslant\frac{2H|\log(t/N)|}{(\log N)^{2}}.$
+Since $M+N\leqslant(C+1)N$, the change of variable $s=t/N$ gives
+$\frac{1}{N}\int_{I\,\cap\,[\sqrt{N},\,\infty)}|\log(t/N)|^{2}dt\leqslant\int_{0}^{C+1}|\log s|^{2}ds\ll_{C}1.$
+The integral at zero converges; for example, an antiderivative on $s>0$ is $s((\log s)^{2}-2\log s+2)$, which tends to zero as $s\to 0$. Combining the two parts yields
+$\frac{1}{N}\int_{I}(u(t)-a)^{2}dt\ll_{C}\frac{H^{2}}{\sqrt{N}}+\frac{H^{2}}{(\log N)^{4}}\ll_{C}\frac{H^{2}}{(\log N)^{4}}.$
+Here the last step uses the boundedness of $(\log N)^{4}/\sqrt{N}$ for $N\geqslant 4$.
+To compare $\mu$ with $a$, note that
+$\mu-a=\frac{1}{N}\int_{I}(u(t)-a)dt-da.$
+Cauchy–Schwarz, the fact that the length of $I$ is at most $N$, and (7.7) give
+$|\mu-a|\leqslant\left(\frac{1}{N}\int_{I}(u(t)-a)^{2}dt\right)^{1/2}+da\ll_{C}\frac{H}{(\log N)^{2}}+\frac{H}{N\log N}\ll_{C}\frac{H}{(\log N)^{2}}.$
+This proves (7.8). Finally, the pointwise inequality
+$(u(t)-\mu)^{2}\leqslant 2(u(t)-a)^{2}+2(a-\mu)^{2}$
+proves (7.9) after integration. ∎
+We can now compare the average of $Q$ with its value at $\mu$. For $M\geqslant 2$, the calculation is the familiar cancellation of the linear term in a Taylor expansion about the mean. We keep the small defect in the total mass throughout, so the same proof covers $M=0$ and $1$.   Proof of Proposition 7.1.
+Within this proof write $q(u):=Q(m;u,H)$. By (7.8) and $H\leqslant U\log N$, we have $\mu\ll_{C}U$. Lemma 7.3 therefore gives
+$|q(\mu)|+|q^{\prime}(\mu)|\ll_{C,U}1,$
+uniformly in $m$. We may suppose $N\geqslant 4$: when $N=2,3$, the upper bound on $H$ bounds both $u(t)$ and $\mu$ in terms of $U$, so the proposition follows from the same lemma by increasing the implied constant.
+Put
+$g(u):=q(u)-q(\mu)-(u-\mu)q^{\prime}(\mu).$
+For $t\geqslant\sqrt{N}$, we have $0\leqslant u(t)\leqslant 2U$. The entire segment between $u(t)$ and $\mu$ is therefore contained in a bounded interval depending only on $C$ and $U$. Taylor’s theorem with integral remainder gives
+$g(u)=(u-\mu)^{2}\int_{0}^{1}(1-s)q^{\prime\prime}(\mu+s(u-\mu))ds.$
+The uniform bound for $q^{\prime\prime}$ from Lemma 7.3, followed by (7.9), now gives
+$\frac{1}{N}\int_{I\,\cap\,[\sqrt{N},\,\infty)}|g(u(t))|dt\ll_{C,U}\frac{1}{N}\int_{I}(u(t)-\mu)^{2}dt\ll_{C,U}\frac{H^{2}}{(\log N)^{4}}.$
+For $2\leqslant t<\sqrt{N}$, use (7.5) to bound $q(u(t))$, and (7.4) with $r=0,1$ to bound $q(\mu)$ and $q^{\prime}(\mu)$. Since $u(t)\leqslant H/\log 2$ and $\mu\ll_{C}U$,
+$|g(u(t))|\leqslant|q(u(t))|+|q(\mu)|+|u(t)-\mu|\,|q^{\prime}(\mu)|\ll_{C,U}H^{2}.$
+This part has length at most $\sqrt{N}$, so
+$\frac{1}{N}\int_{I\,\cap\,[2,\,\sqrt{N})}|g(u(t))|dt\ll_{C,U}\frac{H^{2}}{\sqrt{N}}\ll_{C,U}\frac{H^{2}}{(\log N)^{4}}.$
+Both estimates are independent of $m$.
+It remains to integrate the constant and linear terms exactly. The identities (7.6) give
+(7.10)  $\Delta_{\mathrm{av}}(m;H,M,N)=d\left(\mu q^{\prime}(\mu)-q(\mu)\right)+\frac{1}{N}\int_{I}g(u(t))dt.$
+The first term in (7.10) is $O_{C,U}(1/N)$ because $0\leqslant d\leqslant 2/N$. The bounds for the remaining integral prove (7.1). ∎
+To bound $F(m;H,M,N)-Q(m;\mu,H)$, a direct application of the mean value theorem to $Q$ as a function of $u$ would bound the difference by the mean absolute deviation of $H/\log t$ from $\mu$. Our estimates would then give only $O_{C,U}(H/(\log N)^{2}+1/N)$. By retaining the linear term in the Taylor expansion about $u=\mu$ and integrating it before taking absolute values, we exploit its cancellation and obtain $O_{C,U}(H^{2}/(\log N)^{4}+1/N)$ instead. When $H\asymp\log N$, this improves the error bound from $O(1/H)$ to $O(1/H^{2})$.
+7.3. The effective mean
+The preceding proof retained the logarithmic integral in $\mu$ exactly. To relate it to a single logarithm, we now expand that integral to two terms. The second term depends on the position of the averaging interval. This dependence accounts for the different normalizations in $(0,N]$ and $(N,2N]$.
+For $\alpha\geqslant 0$, put
+(7.11)  $c(\alpha):=\int_{\alpha}^{\alpha+1}\log s\,ds=(\alpha+1)\log(\alpha+1)-\alpha\log\alpha-1,$
+where $0\log 0$ is interpreted as zero. The integral at $\alpha=0$ is improper and converges. In particular, $c$ is continuous on $[0,\infty)$ and bounded on each interval $[0,C]$.   Proposition 7.5.
+Fix $C>0$, and put $\alpha=M/N$. As $N\to\infty$, uniformly for integers $0\leqslant M\leqslant CN$ and $H\geqslant 1$,
+(7.12)  $\mu(H,M,N)=\frac{H}{\log N}-c(\alpha)\frac{H}{(\log N)^{2}}+O_{C}\left(\frac{H}{(\log N)^{3}}\right).$
+Equivalently, for all sufficiently large $N$,
+(7.13)  $\mu(H,M,N)=\frac{H}{\log N+c(\alpha)}+O_{C}\left(\frac{H}{(\log N)^{3}}\right).$
+The implied constants are independent of $H$ and $M$; in particular, no upper bound on $H$ is needed for these expansions.    Proof.
+Write $b=\log N$ within this proof. For $t>1$, the identity
+(7.14)  $\frac{1}{\log t}=\frac{1}{b}-\frac{\log(t/N)}{b^{2}}+\frac{(\log(t/N))^{2}}{b^{2}\log t}$
+is exact. On $t\geqslant\sqrt{N}$, the absolute value of the last term is at most $2|\log(t/N)|^{2}/b^{3}$. As in the proof of Lemma 7.4, its integral over the relevant range, divided by $N$, is $O_{C}(b^{-3})$.
+We compare the original integral with the first two terms of (7.14) integrated over the full interval $[M,M+N]$. Only the portion below $\sqrt{N}$ needs separate treatment, including the missing interval below $2$ when $M=0$ or $1$. The original integrand contributes at most
+$\frac{1}{N}\int_{2}^{\sqrt{N}}\frac{dt}{\log t}\leqslant\frac{1}{\sqrt{N}\log 2}.$
+For the two elementary terms we use
+$\frac{1}{N}\int_{0}^{\sqrt{N}}|\log(t/N)|dt=\frac{b/2+1}{\sqrt{N}}.$
+Including the integral of $1/b$, their contribution below $\sqrt{N}$ is $O(N^{-1/2}/b)$ for $N\geqslant 4$. Thus the entire error made on this portion is $O(N^{-1/2})$, which is $O(b^{-3})$.
+We have proved
+$\frac{\mu}{H}=\frac{1}{N}\int_{M}^{M+N}\left(\frac{1}{b}-\frac{\log(t/N)}{b^{2}}\right)dt+O_{C}(b^{-3}).$
+The first term integrates to $1/b$. In the second, the change of variable $s=t/N$ gives $c(\alpha)$ as defined in (7.11). This proves (7.12), including uniformly when $\alpha$ approaches zero.
+Since $c(\alpha)$ is bounded for $0\leqslant\alpha\leqslant C$, the denominator $b+c(\alpha)$ is positive for all sufficiently large $N$, uniformly in $\alpha$. The elementary identity
+$\frac{1}{b+c(\alpha)}=\frac{1}{b}-\frac{c(\alpha)}{b^{2}}+\frac{c(\alpha)^{2}}{b^{2}(b+c(\alpha))}$
+then proves (7.13). ∎
+For the two averaging intervals of particular interest,
+$c(0)=-1,\qquad c(1)=2\log 2-1.$
+Consequently, (7.13) gives
+$\mu(H,0,N)=\frac{H}{\log N-1}+O\left(\frac{H}{(\log N)^{3}}\right)$
+and
+$\mu(H,N,N)=\frac{H}{\log N+2\log 2-1}+O\left(\frac{H}{(\log N)^{3}}\right).$
+These shifted logarithms describe the average of the varying density $1/\log t$ over the chosen interval. They do not replace that density pointwise.   Corollary 7.6.
+Fix $C,U>0$, and write
+$\lambda:=\frac{H}{\log N+c(M/N)},$
+where the function $c$ is defined in (7.11). As $N\to\infty$, uniformly for integers $0\leqslant M\leqslant CN$, $1\leqslant H\leqslant U\log N$ and $m\geqslant 0$,
+$F(m;H,M,N)=Q(m;\lambda,H)+O_{C,U}\left(\frac{H}{(\log N)^{3}}+\frac{1}{N}\right).$
+The error is $o(1/H)$ uniformly in these ranges.    Proof.
+Proposition 7.5 gives $|\mu-\lambda|\ll_{C}H/(\log N)^{3}$. Both $\mu$ and $\lambda$ are nonnegative and bounded in terms of $C$ and $U$ for all sufficiently large $N$. The first-derivative bound in Lemma 7.3 and the mean value theorem therefore give
+$|Q(m;\mu,H)-Q(m;\lambda,H)|\ll_{C,U}\frac{H}{(\log N)^{3}},$
+uniformly in $m$. Combine this with Proposition 7.1, using
+$\frac{H^{2}}{(\log N)^{4}}\leqslant\frac{UH}{(\log N)^{3}}.$
+Finally, multiplying the error bound in the corollary by $H$ gives
+$H\left(\frac{H}{(\log N)^{3}}+\frac{1}{N}\right)=\frac{H^{2}}{(\log N)^{3}}+\frac{H}{N}\leqslant\frac{U^{2}}{\log N}+\frac{U\log N}{N}\to 0.$
+Thus the error is $o(1/H)$ uniformly in the stated ranges. ∎
+The second term of (7.12) explains why replacing $\mu$ by $H/\log N$ would lose the required precision. When $H\asymp\log N$ and $c(M/N)$ stays away from zero, the change in the parameter has order $1/H$. Its first-order effect on $Q$ can therefore affect the part of the singular-series correction proportional to $1/H$. Keeping $\mu$ exactly, or using the shifted logarithm with its stated error, makes the averaging error $o(1/H)$.
+8. From prime tuples to prime counts
+The preceding sections leave one residual to control: the signed Hardy–Littlewood residual in the Bonferroni sandwich (Proposition 5.1). We first give a quantitative transfer statement, keeping this residual explicit. We then derive sufficient conditions on averaged prime-tuple counts and on individual prime-tuple counts. These conditions are hypotheses, not consequences of the usual conjecture for each fixed tuple. The distinction matters because both the set of shifts and its cardinality vary with $N$.
+Except where the full notation is useful, we suppress $H$, $M$ and $N$ as arguments, as in Section 5. The integer $m$ is fixed in the asymptotic conclusions of this section. Some of the intermediate inequalities hold uniformly in $m$, but the integrated singular-series estimate used here was stated for fixed $m$.
+Recall that the averaged prime-tuple residual and its weighted sum are
+$\Delta_{\mathrm{HL}}(k)=T(k)-J(k)S(k)$
+and
+$R_{\mathrm{HL}}(m,j)=\sum_{\ell\,=\,0}^{j}(-1)^{\ell}\binom{m+\ell}{m}\Delta_{\mathrm{HL}}(m+\ell).$
+Here $T(k)$ is the average number of ways to choose $k$ primes from an interval, and $J(k)S(k)$ is its Hardy–Littlewood prediction. It is the signed sum $R_{\mathrm{HL}}$, at the two truncation orders in the Bonferroni sandwich, that the conditional argument needs to control. Bounds for the individual residuals $\Delta_{\mathrm{HL}}(k)$ will provide sufficient conditions.
+8.1. A quantitative transfer statement
+We collect the unconditional singular-series and truncation bounds in an error term $E_{\mathrm{an}}$, where the subscript stands for “analytic”. Keeping the Hardy–Littlewood residual explicit shows what precision is needed and allows any suitable bound for that residual to be inserted directly, without revisiting the preceding proofs.   Proposition 8.1.
+There is an absolute constant $D\geqslant 1$ with the following property. Fix an integer $m\geqslant 0$ and real numbers $U,\epsilon>0$. Let $M\geqslant 0$, $N\geqslant 2$ and $2\leqslant H\leqslant U\log N$ be integers, and let $L\geqslant 0$ be even. Write
+(8.1)  $E_{\mathrm{an}}:=H^{-3/2+\epsilon}+\frac{(DU)^{m+L+1}}{m!(L+1)!}+\frac{1+(L+2)(DH)^{m+L+1}}{\sqrt{N}}.$
+Then, uniformly in $M$ and $L$,
+(8.2)  $P(m)=F(m)+O_{m,U,\epsilon}\left(\max_{j\,\in\,\{L,L+1\}}|R_{\mathrm{HL}}(m,j)|+E_{\mathrm{an}}\right).$
+If also $0\leqslant M\leqslant CN$ for a fixed $C>0$, then
+(8.3)  $P(m)=Q(m;\mu)+O_{m,C,U,\epsilon}\left(\max_{j\,\in\,\{L,L+1\}}|R_{\mathrm{HL}}(m,j)|+E_{\mathrm{an}}+\frac{H^{2}}{(\log N)^{4}}+\frac{1}{N}\right).$
+Both statements are unconditional.    Proof.
+Proposition 5.1 (Bonferroni sandwich) gives
+$|P(m)-F(m)|\leqslant\max_{j\,\in\,\{L,L+1\}}\left\{|R_{\mathrm{HL}}(m,j)|+|R_{\mathrm{MS}}(m,j)|+|R_{\mathrm{tr}}(m,j)|\right\}.$
+Apply Proposition 6.10 at $j=L$ and $j=L+1$. Choose $D$ at least as large as the absolute constant $C_{2}$ in that proposition. The last term there is bounded by the last term in (8.1). For the factorial term, increasing $j$ from $L$ to $L+1$ multiplies the expression with base $DU$ by $DU/(L+2)$, which is bounded in terms of $U$. This proves (8.2). The identity $F(m)=Q(m;\mu)+\Delta_{\mathrm{av}}(m)$ and Proposition 7.1 give (8.3). ∎
+The truncation order can now be chosen once and for all. We record the resulting conditional statement before examining sufficient conditions for its hypothesis.   Corollary 8.2.
+Fix an integer $m\geqslant 0$ and real numbers $U,\delta>0$. Suppose that $H\to\infty$ and $H\leqslant U\log N$, and let $L$ be the least even integer satisfying
+(8.4)  $L\geqslant(1+\delta)\frac{\log H}{\log\log H}.$
+On any family of integers $M\geqslant 0$, $N\geqslant 2$ and $H$ in these ranges for which
+(8.5)  $\max_{j\,\in\,\{L,L+1\}}|R_{\mathrm{HL}}(m,j;H,M,N)|=o(1/H)$
+holds uniformly, we have, with the same uniformity,
+(8.6)  $P(m;H,M,N)=F(m;H,M,N)+o(1/H).$
+If also $0\leqslant M\leqslant CN$ for a fixed $C>0$, then
+(8.7)  $P(m;H,M,N)=Q(m;\mu,H)+o(1/H).$      Proof.
+Fix $0<\epsilon<1/2$ in Proposition 8.1. Stirling’s formula and the choice of $L$ give
+$\log\left(\frac{(DU)^{m+L+1}}{m!(L+1)!}\right)=-(L+1)\log(L+1)+O_{m,U}(L+1)=-(1+\delta)\log H+o(\log H).$
+Thus this term is $H^{-1-\delta+o(1)}$. Moreover,
+$\log\left(1+(L+2)(DH)^{m+L+1}\right)=O_{m,\delta}\left(\frac{(\log H)^{2}}{\log\log H}\right)=o(H).$
+Since $\log N\geqslant H/U$, the last term in (8.1) is at most $\exp(-H/(2U)+o(H))$. All three terms in $E_{\mathrm{an}}$ are therefore $o(1/H)$. This proves (8.6). For the second assertion, the remaining terms in (8.3) satisfy
+$H\left(\frac{H^{2}}{(\log N)^{4}}+\frac{1}{N}\right)\leqslant\frac{U^{3}}{\log N}+\frac{U\log N}{N}\to 0.$
+∎
+Condition (8.5) retains cancellation within each tuple average and between the different tuple sizes. It is a sufficient condition tailored to the argument, rather than a claim of logical necessity. Indeed, the signed sandwich requires only an upper bound for $R_{\mathrm{HL}}(m,L)$ and a lower bound for $R_{\mathrm{HL}}(m,L+1)$. The weaker condition
+$\max\left\{0,R_{\mathrm{HL}}(m,L),-R_{\mathrm{HL}}(m,L+1)\right\}=o(1/H)$
+would suffice as well. We use the symmetric form because it follows conveniently from bounds on prime-tuple residuals.
+8.2. Sufficient Hardy–Littlewood hypotheses
+We first remove the empty tuple and the singleton tuples from the unproved part of the argument. The identity for $k=0$ is exact. For $k=1$, the quantitative prime number theorem supplies more precision than we need.   Lemma 8.3.
+We have
+$\Delta_{\mathrm{HL}}(0;H,M,N)=\frac{\max\{2-M,0\}}{N}.$
+For every fixed $C,B>0$, uniformly for integers $0\leqslant M\leqslant CN$, $N\geqslant 2$ and $H\geqslant 1$,
+(8.8)  $\Delta_{\mathrm{HL}}(1;H,M,N)\ll_{C,B}\frac{H}{(\log N)^{B}}+\frac{H^{2}}{N}.$
+In particular, for fixed $U>0$, both residuals are $o(1/H)$ uniformly when $H\leqslant U\log N$ and $N\to\infty$.    Proof.
+The empty-tuple identity follows from $T(0)=S(0)=1$ and the length of the integral defining $J(0)$. For the singleton residual, the endpoint calculation in Subsection 4.3 gives
+$T(1)=\frac{H}{N}\left(\pi(M+N)-\pi(M)\right)+O\left(\frac{H^{2}}{N}\right).$
+We use the quantitative prime number theorem in the form
+(8.9)  $\pi(x)=\int_{2}^{x}\frac{dt}{\log t}+O_{B}\left(\frac{x}{(\log x)^{B}}\right)\qquad(x\geqslant 2),$
+valid for each fixed $B>0$. This follows from the stronger exponential error bound in [26, Theorem 6.9] and is the only additional analytic input in this section.
+At the upper endpoint, (8.9) has error $O_{C,B}(N/(\log N)^{B})$. The same bound holds at the lower endpoint uniformly in $M$: use (8.9) when $M\geqslant\sqrt{N}$ and the trivial bound $O(\sqrt{N})$ for the prime count and the integral when $2\leqslant M<\sqrt{N}$. For $M=0,1$, the lower prime count and the lower integral are both absent. Consequently,
+$\pi(M+N)-\pi(M)=\int_{\max\{2,M\}}^{M+N}\frac{dt}{\log t}+O_{C,B}\left(\frac{N}{(\log N)^{B}}\right).$
+Since $S(1;H)=H$, substitution proves (8.8). To obtain the final assertion, take $B>2$ and multiply the bound by $H$, using $H\leqslant U\log N$. ∎
+We next make the binomial weights explicit. In the following lemma, the numbers $e_{k}$ are bounds for the already averaged, signed residuals $\Delta_{\mathrm{HL}}(k)$; no absolute values are taken inside the sum over sets of shifts defining those residuals.   Lemma 8.4.
+Let $m,L\geqslant 0$ be integers, and put $K:=m+L+1$. Suppose that $e_{k}\geqslant 0$ and $|\Delta_{\mathrm{HL}}(k)|\leqslant e_{k}$ for $2\leqslant k\leqslant K$. Then
+(8.10)  $\max_{j\,\in\,\{L,L+1\}}|R_{\mathrm{HL}}(m,j)|\leqslant\frac{2}{N}+|\Delta_{\mathrm{HL}}(1)|+\sum_{k\,=\,\max\{2,m\}}^{K}\binom{k}{m}e_{k}.$
+In particular, if $A\geqslant 1$, $\xi\geqslant 0$ and
+(8.11)  $|\Delta_{\mathrm{HL}}(k)|\leqslant\frac{\xi A^{k}}{k!}\left(\frac{H}{\log N}\right)^{k}\qquad(2\leqslant k\leqslant K),$
+then
+(8.12)  $\max_{j\,\in\,\{L,L+1\}}|R_{\mathrm{HL}}(m,j)|\leqslant\frac{2}{N}+|\Delta_{\mathrm{HL}}(1)|+\frac{\xi(AH/\log N)^{m}}{m!}\exp\left(\frac{AH}{\log N}\right).$
+These inequalities do not require $m$ or $L$ to be fixed.    Proof.
+In the definition of $R_{\mathrm{HL}}(m,j)$, put $k=m+\ell$ and take absolute values. The term $k=0$, when present, is at most $2/N$. The coefficient of the term $k=1$, when present, has absolute value $1$. The remaining terms are bounded by the sum in (8.10).
+For the second assertion, put $a:=AH/\log N$. The factorial in (8.11) cancels part of the binomial coefficient:
+$\binom{k}{m}\frac{a^{k}}{k!}=\frac{a^{m}}{m!}\frac{a^{k-m}}{(k-m)!}\qquad(k\geqslant m).$
+Completing the resulting positive exponential series gives
+$\sum_{k\,=\,\max\{2,m\}}^{K}\binom{k}{m}\frac{\xi a^{k}}{k!}\leqslant\frac{\xi a^{m}}{m!}\sum_{\ell\,=\,0}^{\infty}\frac{a^{\ell}}{\ell!}=\frac{\xi a^{m}}{m!}e^{a}.$
+This proves (8.12). ∎
+For fixed $A,U$, the factor multiplying $\xi$ in (8.12) is bounded independently of $L$. It is even bounded independently of $m$, since $a^{m}/m!\leqslant e^{a}$ for $a\geqslant 0$. Thus the growing number of terms does not by itself entail a loss: the factorial decay absorbs the binomial weights.
+More explicitly, retain the ranges of Corollary 8.2, impose $0\leqslant M\leqslant CN$, and put $K=m+L+1$. A sufficient averaged Hardy–Littlewood hypothesis is that, for some fixed $A\geqslant 1$,
+(8.13)  $\max_{2\,\leqslant\,k\,\leqslant\,K}\frac{k!}{A^{k}}\left(\frac{\log N}{H}\right)^{k}|\Delta_{\mathrm{HL}}(k;H,M,N)|=o(1/H),$
+uniformly over the stated ranges. Under this hypothesis, apply (8.12) with $\xi$ equal to the maximum in (8.13), and use Lemma 8.3. Thus (8.13) implies (8.5).
+One can weaken (8.13) by prescribing different bounds for different $k$ and requiring only that the sum in (8.10) be $o(1/H)$. One can weaken it further by estimating $R_{\mathrm{HL}}$ with its signs intact. The bound (8.11) is convenient because its factorial decay absorbs the binomial weights, leaving only the requirement $\xi=o(1/H)$.
+For comparison, we give two sufficient hypotheses on individual tuples. They sacrifice cancellation over sets of shifts but show how much stronger a power saving in $N$ would be than the precision required here.
+For both hypotheses, fix an integer $m\geqslant 0$ and real numbers $C,U,\delta>0$. Consider integers $H$, $M$ and $N$ with $H\to\infty$, $0\leqslant M\leqslant CN$ and $H\leqslant U\log N$. Let $L$ be the least even integer satisfying (8.4), and put $K:=m+L+1$.   Hypothesis 8.5 (Logarithmic saving).
+There are fixed constants $A\geqslant 1$ and $\sigma>0$ such that, uniformly for $2\leqslant k\leqslant K$ and all $k$-element subsets $\mathcal{H}$ of $[H]$,
+(8.14)  $\left|\sum_{n\,=\,1}^{N}\prod_{h\,\in\,\mathcal{H}}\mathbf{1}_{\mathcal{P}}(M+n+h)-\mathfrak{S}(\mathcal{H})\int_{\max\{2,M\}}^{M+N}\frac{dt}{(\log t)^{k}}\right|\ll\frac{A^{k}N}{(\log N)^{k+1+\sigma}}.$
+The implied constant may depend on $m,C,U,\delta,A,\sigma$ but is independent of $k$, $\mathcal{H}$, $H$, $M$ and $N$.    Hypothesis 8.6 (Power saving).
+There are fixed constants $A\geqslant 1$ and $0<\theta<1$ such that the absolute value on the left side of (8.14) is
+(8.15)  $O\left(A^{k}N^{1-\theta}\right)$
+uniformly over the same tuples and parameter ranges. The implied constant may depend on $m,C,U,\delta,A,\theta$ but is independent of $k$, $\mathcal{H}$, $H$, $M$ and $N$.    Proposition 8.7.
+With the parameters and ranges specified above, either Hypothesis 8.5 or Hypothesis 8.6 implies (8.5). Hypothesis 8.5 also implies the averaged condition (8.13).    Proof.
+If $E_{k}$ bounds the absolute residual for every $k$-element tuple, summing over the tuples and dividing by $N$ gives
+(8.16)  $|\Delta_{\mathrm{HL}}(k)|\leqslant\frac{1}{N}\binom{H}{k}E_{k}\leqslant\frac{H^{k}}{Nk!}E_{k}.$
+For $k>H$ the first bound is zero, so there is no exception in that range. Under (8.14), we obtain
+$|\Delta_{\mathrm{HL}}(k)|\ll\frac{1}{(\log N)^{1+\sigma}}\frac{A^{k}}{k!}\left(\frac{H}{\log N}\right)^{k}\qquad(2\leqslant k\leqslant K).$
+Since $H/(\log N)^{1+\sigma}\leqslant U/(\log N)^{\sigma}\to 0$, this proves (8.13). In fact, (8.12) and (8.8), with $B>2+\sigma$, give
+$\max_{j\,\in\,\{L,L+1\}}|R_{\mathrm{HL}}(m,j)|\ll_{m,C,U,A,\sigma}\frac{1}{(\log N)^{1+\sigma}}.$
+The fixed implied constant in the hypothesis is understood to be included in the implied constant here.
+Under (8.15), formula (8.16) instead gives
+$|\Delta_{\mathrm{HL}}(k)|\ll N^{-\theta}\frac{(AH)^{k}}{k!}.$
+This time we keep the sum finite. Taking $H$ large enough that $AH\geqslant 1$, Lemma 8.4 gives
+$\max_{j\,\in\,\{L,L+1\}}|R_{\mathrm{HL}}(m,j)|\ll\frac{2}{N}+|\Delta_{\mathrm{HL}}(1)|+N^{-\theta}\frac{L+2}{m!}(AH)^{K}.$
+Here we used $1/(k-m)!\leqslant 1$ and bounded each of the at most $L+2$ powers by $(AH)^{K}$. For fixed $m$, $A$ and $\delta$,
+$\log\left((L+2)(AH)^{K}\right)=O_{m,A,\delta}\left(\frac{(\log H)^{2}}{\log\log H}\right)=o(\log N).$
+The last equality follows from $H\leqslant U\log N$. The last term in the preceding bound is therefore $N^{-\theta+o(1)}$, hence $o(1/H)$. The empty and singleton contributions are $o(1/H)$ by Lemma 8.3. ∎
+The uniformity in $k$ in these hypotheses is essential. A statement with an unspecified implied constant depending on $k$, valid for each fixed $k$, does not justify substitution of $k\leqslant K(H)$ tending to infinity. In contrast, (8.15) allows a stated exponential dependence $A^{k}$; the proof shows explicitly that its cost is $N^{o(1)}$ in our range. In particular, an error $O(N^{1/2+\epsilon})$ uniform in these tuples, with fixed $0<\epsilon<1/2$, is more than sufficient.
+The hypotheses were written for all sets of shifts to agree with the definition of $S(k;H)$. For inadmissible $\mathcal{H}$, the singular series is zero and the tuple count is at most $k$, as observed in Subsection 4.1. Both proposed individual-tuple error bounds exceed $k$ uniformly for $2\leqslant k\leqslant K$ once $N$ is sufficiently large: indeed, $K\log\log N=o(\log N)$, so the right side of (8.14) without its implied constant is $N^{1-o(1)}$, while $N^{1-\theta}$ also exceeds $K$. Thus the substantive assumptions concern admissible tuples of size at least two.
+8.3. The corrected Poisson asymptotic
+We finish by spelling out the conclusion when the interval length is comparable to the average spacing between primes. In this range the Poisson main term stays on a fixed scale for fixed $m$, while the arithmetic correction contains terms of orders $(\log H)/H$ and $1/H$. The remainder below is smaller than both of these scales.   Theorem 8.8.
+Fix an integer $m\geqslant 0$, real numbers $C,\delta>0$, and $0<V\leqslant U$. As $N\to\infty$, consider integers in the ranges
+$0\leqslant M\leqslant CN,\qquad V\log N\leqslant H\leqslant U\log N.$
+Let $L$ be the least even integer satisfying (8.4), and suppose that (8.5) holds uniformly in these ranges. This hypothesis follows, in particular, from (8.13), or from either individual-tuple hypothesis in Proposition 8.7.
+Put
+$\lambda:=\frac{H}{\log N+c(M/N)},\qquad c(\alpha):=(\alpha+1)\log(\alpha+1)-\alpha\log\alpha-1,$
+with $0\log 0=0$, as in Subsection 7.3. Then, uniformly over the stated ranges,
+(8.17)  $P(m;H,M,N)=\frac{e^{-\lambda}\lambda^{m}}{m!}\left\{1-\frac{\log H+\log(2\pi)+\gamma-1}{2H}\left((m-\lambda)^{2}-m\right)\right\}+o(1/H).$
+The same formula holds with $\lambda$ replaced throughout by $\mu(H,M,N)$.    Proof.
+Corollary 8.2 gives (8.7). Equivalently, its integrated conclusion (8.6), followed by Corollary 7.6, gives
+$P(m;H,M,N)=Q(m;\lambda,H)+o(1/H).$
+Substitute the definitions of $Q$ and $\eta(H)$ to obtain (8.17). Substitution into (8.7) gives the version with $\mu$. ∎
+In particular, the parameter in (8.17) is
+$\lambda=\frac{H}{\log N-1}\quad(M=0),\qquad\lambda=\frac{H}{\log N+2\log 2-1}\quad(M=N).$
+Each specialization requires the stated Hardy–Littlewood hypothesis on the corresponding averaging range; the case $M=N$ is included in the theorem when $C\geqslant 1$.
+For a quantitative version, under (8.14) the error in (8.17) is bounded by
+$O_{m,C,U,V,A,\sigma,\delta,\epsilon}\left(H^{-3/2+\epsilon}+H^{-1-\delta+o(1)}+(\log N)^{-1-\sigma}+(\log N)^{-2}\right)$
+for any fixed $0<\epsilon<1/2$, with the fixed implied constant in the hypothesis also allowed. This follows from (8.2), the estimates in the proof of Corollary 8.2, and Corollary 7.6. The factorial term can instead be retained in the explicit form (8.1) if a bound without $o(1)$ in the exponent is preferred.
+No hypothesis on the Montgomery–Soundararajan residual or on the truncation or density-averaging residuals is required. The sole unproved input is the specified control of prime-tuple counts. When $H/\log N\to\kappa>0$, the theorem in particular recovers the Poisson limit $P(m;H,M,N)\to e^{-\kappa}\kappa^{m}/m!$; the displayed formula retains the arithmetic correction and the dependence of the effective mean on the averaging interval.   Proof of Theorem 1.2.
+The introductory Hardy–Littlewood hypothesis implies (8.5) by Proposition 8.7: choose any fixed $0<\epsilon<1/2$, so that its error is a power saving in $N$, and note that the required tuple orders satisfy $m+L+1\leqslant\log H$ for sufficiently large $H$. Apply Theorem 8.8 with $M=0$, observing that $c(0)=-1$ and hence $\lambda=H/(\log N-1)$. ∎
+9. A random model for the arithmetic correction
+We now explain the arithmetic correction through a random model. Recall that
+$Q(m;u,H)=\frac{e^{-u}u^{m}}{m!}\left\{1-\frac{\eta(H)}{2}\left((m-u)^{2}-m\right)\right\},\qquad\eta(H)=\frac{\log H+\log(2\pi)+\gamma-1}{H},$
+with values at $u=0$ understood by continuity. In the model below, local divisibility conditions reduce the count variance relative to the Poisson value $u$. The polynomial multiplying $\eta(H)$ records the first effect of this variance deficit on the probabilities of individual counts. We use the finite sieve from Section 6: its second moment suggests both the polynomial and its coefficient, while the higher-moment estimates in that section justify the approximation.
+The construction belongs to an established family of refinements of Cramér’s model. Granville and Lumley [14, Sections 5 and 8] first sieve out multiples of small primes and then retain the surviving integers independently with an adjusted probability. Banks, Ford and Tao [1, Section 1.3] instead construct a random set by excluding independently chosen residue classes, with the sieve level depending on the location of the interval. We use random residue classes on a finite interval, followed by independent thinning. This gives a particularly direct explanation of the correction in the range where the expected count remains bounded.
+9.1. Sieve first, then toss coins
+Fix $U>0$, let $H$ tend to infinity through the integers, and prescribe a mean $0\leqslant u\leqslant U$. As in Subsection 6.1, put
+$y:=H^{3},\qquad q:=\prod_{p\,\leqslant\,y}p,\qquad\rho:=\prod_{p\,\leqslant\,y}\left(1-\frac{1}{p}\right),\qquad b:=H\rho.$
+For each prime $p\leqslant y$, choose a residue class $a_{p}\bmod p$ uniformly and independently, and remove all members of $[H]$ in that class. Let $Y$ be the number of survivors. Each position survives with probability $\rho$, so $\mathbb{E}Y=b$. The Chinese remainder theorem identifies these choices with a uniformly chosen translate modulo $q$, exactly as in the earlier construction.
+Independently retain each survivor with probability
+$\theta:=\frac{u}{b},$
+and let $Z$ be the number retained. Mertens’ product estimate gives $b\asymp H/\log H$, so there is a threshold $H_{0}(U)$ such that $0\leqslant\theta\leqslant 1$ whenever $H\geqslant H_{0}(U)$ and $0\leqslant u\leqslant U$. Throughout this section, statements about $Z$ are restricted to these ranges. Conditional on $Y$, the distribution of $Z$ is binomial with parameters $Y$ and $\theta$. Consequently,
+(9.1)  $\mathbb{E}Z=u,\qquad\operatorname{Var}Z=\theta(1-\theta)b+\theta^{2}\operatorname{Var}Y=u+\theta^{2}\left(\operatorname{Var}Y-b\right).$
+The variance identity follows by adding the average conditional variance, $\theta(1-\theta)b$, to the variance of the conditional mean, $\theta^{2}\operatorname{Var}Y$.
+The final coin tosses are independent, but the set on which they act is random and reflects the residue classes removed by the sieve. Thus the indicators of retention at different positions are dependent after averaging over the sieve. If we retained every position independently with probability $u/H$, the result would instead have variance $u-u^{2}/H$. The difference between the two models can therefore be read from the variance of $Y$.
+9.2. The variance from pairs of survivors
+Consider two positions separated by $d$, where $1\leqslant d<H$. If $p\mid d$, they occupy the same residue class modulo $p$, and both survive this stage with probability $1-1/p$. Otherwise they occupy two classes, and the probability is $1-2/p$. Independence between the choices for different primes gives the joint survival probability
+$a_{y}(d):=\prod_{\begin{subarray}{c}p\,\leqslant\,y\\
+p\,\mid\,d\end{subarray}}\left(1-\frac{1}{p}\right)\prod_{\begin{subarray}{c}p\,\leqslant\,y\\
+p\,\nmid\,d\end{subarray}}\left(1-\frac{2}{p}\right).$
+There are $H-d$ unordered pairs with separation $d$. Since $Y(Y-1)$ counts ordered pairs of distinct survivors,
+(9.2)  $\operatorname{Var}Y-b=2\sum_{d\,=\,1}^{H-1}(H-d)a_{y}(d)-H^{2}\rho^{2}.$
+This is an exact calculation in the finite probability space. No conjecture about primes has entered it.
+After division by $\rho^{2}$, the joint survival probability is the finite Euler product for the pair singular series. Write
+$s(d):=\mathfrak{S}(\{0,d\}),\qquad\mathfrak{c}:=\prod_{p\,>\,2}\left(1-\frac{1}{(p-1)^{2}}\right).$
+The local factors give $s(d)=0$ for odd $d$ and
+(9.3)  $s(2r)=2\mathfrak{c}\prod_{\begin{subarray}{c}p\,\mid\,r\\
+p\,>\,2\end{subarray}}\frac{p-1}{p-2}\qquad(r\geqslant 1).$
+Thus the singular series arises here simply by comparing the probability that both positions survive with the product of their individual survival probabilities.
+For $p>y>H$, the two positions are distinct modulo $p$, so
+$s(d)=\frac{a_{y}(d)}{\rho^{2}}\prod_{p\,>\,y}\left(1-\frac{1}{(p-1)^{2}}\right),\qquad\prod_{p\,>\,y}\left(1-\frac{1}{(p-1)^{2}}\right)=1+O(1/y).$
+This includes odd $d$, when both sides of the first identity vanish. It remains to understand one weighted sum over the separations $d$.
+9.3. Where the logarithm comes from
+The main feature of that sum can be seen by the elementary argument in Goldston [11, Lemma 3, pp. 161–162]. We give the calculation because it explains the factor $\log H$ without requiring a general singular-series average.
+Define $f(d)$ to be zero unless $d$ is odd and squarefree, and in the remaining cases put
+$f(d):=\prod_{p\,\mid\,d}\frac{1}{p-2}.$
+In particular, $f(1)=1$. Expanding the product in (9.3) gives
+$s(2r)=2\mathfrak{c}\sum_{d\,\mid\,r}f(d).$
+Put $x=H/2$, allowing $x$ to be a half-integer. On changing the order of summation, we obtain
+(9.4)  $2\sum_{d\,=\,1}^{H-1}(H-d)s(d)=8\mathfrak{c}\sum_{d\,\leqslant\,x}df(d)\sum_{r\,\leqslant\,x/d}\left(\frac{x}{d}-r\right).$
+The endpoint term is zero when $x/d$ is an integer. The useful observation is the elementary identity
+$\sum_{r\,\leqslant\,v}(v-r)=\frac{v^{2}}{2}-\frac{v}{2}+O(1)\qquad(v\geqslant 1).$
+The quadratic term produces the leading term $H^{2}$. The linear term produces the logarithmic deficit. More explicitly, (9.4) becomes
+(9.5)  $2\sum_{d\,=\,1}^{H-1}(H-d)s(d)=4\mathfrak{c}x^{2}\sum_{d\,\leqslant\,x}\frac{f(d)}{d}-4\mathfrak{c}x\sum_{d\,\leqslant\,x}f(d)+O\left(\sum_{d\,\leqslant\,x}df(d)\right).$
+The estimates needed here are
+(9.6)  $\sum_{d\,\leqslant\,x}\frac{f(d)}{d}=\frac{1}{\mathfrak{c}}+O(1/x),\qquad\sum_{d\,\leqslant\,x}f(d)=\frac{\log x}{2\mathfrak{c}}+O(1),\qquad\sum_{d\,\leqslant\,x}df(d)\ll x.$
+For completeness, these estimates have a short verification. Define a multiplicative function $g$ by $g(1)=1$, $g(2)=-1/2$, and, for odd primes $p$, by
+$g(p)=\frac{2}{p(p-2)}\qquad\text{and}\qquad g(p^{2})=-\frac{1}{p(p-2)}.$
+Its values at all other prime powers are zero. Checking prime powers gives
+$f(n)=\sum_{dr\,=\,n}\frac{g(d)}{r},\qquad\sum_{d\,=\,1}^{\infty}|g(d)|(1+\log d)<\infty,\qquad\sum_{d\,=\,1}^{\infty}g(d)=\frac{1}{2\mathfrak{c}}.$
+The absolute convergence follows from $|g(p)|+|g(p^{2})|\ll p^{-2}$ and the convergence of the same prime sum with an additional factor $\log p$. The last identity follows by multiplying the local factors: the factor at $2$ is $1/2$, and the factor at an odd prime is $1+1/(p(p-2))$. Summing the convolution and using the harmonic sum now gives
+$\sum_{n\,\leqslant\,x}f(n)=\sum_{d\,\leqslant\,x}g(d)\left(\log(x/d)+O(1)\right)=\frac{\log x}{2\mathfrak{c}}+O(1).$
+Also, the Euler product gives $\sum_{d\geqslant 1}f(d)/d=1/\mathfrak{c}$. Partial summation applied to the estimate just proved bounds its tail by $O(1/x)$ and gives $\sum_{d\leqslant x}df(d)\ll x$. This proves (9.6).
+Substituting these estimates into (9.5), and recalling $x=H/2$, yields
+(9.7)  $2\sum_{d\,=\,1}^{H-1}(H-d)s(d)=H^{2}-H\log H+O(H).$
+The logarithm has come from the harmonic growth of the divisor weights, multiplied by the linear term in the triangular sum. In particular, its appearance does not require a conjecture about prime tuples or an estimate involving large tuple sizes.
+Keeping the term of order $H$ requires a more precise evaluation. Goldston [12, equation (33), p. 295] records
+(9.8)  $2\sum_{d\,=\,1}^{H-1}(H-d)s(d)=H^{2}-H\left(\log H+\log(2\pi)+\gamma-1\right)+O_{\epsilon}(H^{1/2+\epsilon}).$
+This is also the pair average used by Montgomery and Soundararajan [25, equations (47)–(48)]. The elementary calculation above identifies the leading deficit; (9.8) supplies its constant term.
+Replacing $s(d)$ by $a_{y}(d)/\rho^{2}$ in this sum costs $O(H^{2}/y)$, by the common Euler-product tail and (9.7). Equations (9.1) and (9.2) therefore give
+(9.9)  $\operatorname{Var}Z=u-u^{2}\eta(H)+O_{U,\epsilon}(H^{-3/2+\epsilon}),\qquad\eta(H)=\frac{\log H+\log(2\pi)+\gamma-1}{H}.$
+Here $y=H^{3}$ makes the error from the omitted Euler factors smaller than the displayed error. The coefficient of $u^{2}$ in the variance deficit is thus larger by a factor of order $\log H$ than the coefficient $1/H$ in the independent binomial model.
+9.4. From the variance deficit to the correction
+We next explain why a variance deficit suggests the particular polynomial in $Q$. For a bounded nonnegative integer-valued random variable $W$ of mean $u$, expansion at $w=0$ gives
+(9.10)  $\log\mathbb{E}(1+w)^{W}=uw+\frac{\operatorname{Var}W-u}{2}w^{2}+O_{W}(w^{3}).$
+Indeed, the first two coefficients of $\mathbb{E}(1+w)^{W}$ are $\mathbb{E}W$ and $\mathbb{E}(W(W-1))/2$, and taking the logarithm subtracts $u^{2}/2$ from the second coefficient. These coefficients of the logarithm, multiplied by the corresponding factorials, are called the factorial cumulants. Only the first two are needed for this explanation.
+If the higher terms are negligible at the required precision, substituting (9.9) into (9.10) and exponentiating suggests
+$\mathbb{E}z^{Z}\approx e^{u(z-1)}\left(1-\frac{\eta(H)u^{2}}{2}(z-1)^{2}\right).$
+This step is a prediction from the second moment, not a consequence of the second moment alone. In particular, the Taylor remainder in (9.10) need not be uniform as the distribution changes with $H$. To obtain probabilities of individual counts, one needs control of the generating function beyond a merely formal expansion at $z=1$.
+For the present model that control was proved in Proposition 6.7. Uniformly for $0\leqslant u\leqslant U$ and complex $z$ with $|z|\leqslant 2$,
+(9.11)  $\mathbb{E}z^{Z}=e^{u(z-1)}\left(1-\frac{\eta(H)u^{2}}{2}(z-1)^{2}\right)+O_{U,\epsilon}(H^{-3/2+\epsilon}).$
+The mechanism is visible without repeating that proof. Conditional on $Y$, the generating function is $(1+\theta(z-1))^{Y}$. Writing $Y=b+(Y-b)$, the binomial expansion contributes $-b\theta^{2}(z-1)^{2}/2$, while averaging the centered fluctuation contributes $\theta^{2}\operatorname{Var}Y\,(z-1)^{2}/2$. Their sum is exactly the variance-minus-mean term in (9.1). A uniform upper bound for $Y$ and its fourth centered moment control the remaining terms. This is where the earlier proof makes the second-moment prediction rigorous.
+Put $p_{m}(u):=e^{-u}u^{m}/m!$ for $m\geqslant 0$. Since $e^{u(z-1)}$ is its generating function and differentiation twice with respect to $u$ introduces $(z-1)^{2}$, the coefficient of $z^{m}$ in the main expression in (9.11) is
+$p_{m}(u)-\frac{\eta(H)u^{2}}{2}p_{m}^{\prime\prime}(u)=\frac{e^{-u}u^{m}}{m!}\left\{1-\frac{\eta(H)}{2}\left((m-u)^{2}-m\right)\right\}=Q(m;u,H).$
+Values at $u=0$ are understood by continuity. The polynomial $((m-u)^{2}-m)$ is the second Poisson–Charlier polynomial in the normalization used here. Cauchy’s coefficient formula on $|z|=2$ now gives the unconditional model estimate
+(9.12)  $\mathbb{P}(Z=m)=Q(m;u,H)+O_{U,\epsilon}(2^{-m}H^{-3/2+\epsilon})\qquad(m\geqslant 0).$
+The estimate holds uniformly for $H\geqslant H_{0}(U)$, $0\leqslant u\leqslant U$ and integers $m\geqslant 0$. The implied constant depends only on $U$ and $\epsilon$. For $0<\epsilon<1/2$, the error is $o(1/H)$.
+Thus the local residue conditions predict the variance deficit, and that deficit determines the first correction to the Poisson probabilities once the remaining terms are controlled. Independent Bernoulli trials give the same polynomial, with $1/H$ in place of $\eta(H)$. The polynomial reflects the form of the second-moment correction; its coefficient records the arithmetic.
+9.5. What the model explains
+The correction preserves both the total mass and the mean. Its generating function is
+$\sum_{m\,=\,0}^{\infty}Q(m;u,H)z^{m}=e^{u(z-1)}\left(1-\frac{\eta(H)u^{2}}{2}(z-1)^{2}\right).$
+Evaluating at $z=1$ and differentiating there gives the exact identities
+$\sum_{m\,=\,0}^{\infty}Q(m;u,H)=1,\qquad\sum_{m\,=\,0}^{\infty}mQ(m;u,H)=u$
+and
+$\sum_{m\,=\,0}^{\infty}(m-u)^{2}Q(m;u,H)=u-u^{2}\eta(H).$
+All these sums converge absolutely. For $u>0$, however, $Q(m;u,H)$ becomes negative when $m$ is sufficiently large. It is therefore a signed approximation to a probability mass function. The variable $Z$ supplies a genuine probability distribution approximated by it in (9.12).
+Relative to the Poisson probabilities, the correction is positive when $(m-u)^{2}<m$ and negative when $(m-u)^{2}>m$. This describes precisely the bias toward central counts. It also makes clear why adjusting only the mean cannot account for the effect: the correction leaves the mean unchanged and reduces the second centered moment.
+Granville and Lumley [14, Appendix B] observe that their numerical distributions, grouped by the number of survivors of a small-prime sieve, are narrower than the corresponding binomial predictions. They compare the variances with the prediction of Montgomery and Soundararajan and suggest incorporating further dependence into the model. The calculation above describes such dependence and its effect on individual count probabilities when the mean is bounded. Their questions about extreme counts and tails involve other ranges; the absolute error in (9.12) does not give a relative approximation to very small tail probabilities.
+There is also a methodological connection with Banks, Ford and Tao [1, Section 2.6]: they explain how interpreting singular-series sums probabilistically can avoid restrictions in the available uniformity in the number of shifts. Here the same viewpoint permits the full generating function to be handled through the survivor count, with precise asymptotics needed only for low moments.
+Finally, the parameter $u$ is local. To model intervals starting near $t$, we take $u=H/\log t$ and then average over the starting points. For $H\leqslant U\log N$, this parameter is bounded on $t\geqslant\sqrt{N}$; the initial portion is negligible at our precision, as in the density-averaging argument. Averaging the local approximation leads to $F(m;H,M,N)$, and Section 7 replaces this by $Q$ at the averaged density $\mu$, or at the shifted parameter $\lambda$. In particular, the shift in the denominator of $\lambda$ comes from averaging the varying density. The factor $\eta(H)$ comes from the pair correlations within an interval. These are separate effects.
+All statements about the random variables above are unconditional. Applying the model to primes is a heuristic step: a uniform random translate modulo the very large modulus $q$ is not the same as an integer starting point chosen from $(M,M+N]$. The Hardy–Littlewood hypotheses in Section 8 give the conditional passage to the actual prime-count distribution. The model explains how one can anticipate the correction from local divisibility and a second-moment calculation before carrying out that passage.
+9.6. Further corrections
+Further corrections would require more precise information about higher centered singular-series sums. Kuperberg [18, Theorem 1.2] proves that the sum over ordered triples of distinct shifts is $O(H(\log H)^{5})$ and conjectures the smaller scale $H(\log H)^{2}$ [18, Conjecture 1.1]. Such estimates are relevant to the third factorial cumulant of the sieve model and hence to further Poisson–Charlier terms. They do not yet identify the next correction: this would also require a sharper treatment of the pair-average remainder and control of the remaining higher-order contributions.
+References
+[1]  Banks, W., K. Ford and T. Tao. “Large prime gaps and probabilistic models.” Invent. Math. 233(3):1471–1518, 2023. doi:10.1007/s00222-023-01199-0
+[2]  Cramér, H. “Prime numbers and probability.” Skand. Mat.-Kongr. 8:107–115, 1935. Zbl:0011.40801
+[3]  Cramér, H. “On the order of magnitude of the difference between consecutive prime numbers.” Acta Arith. 2(1):23–46, 1936. doi:10.4064/aa-2-1-23-46
+[4]  David, C., L. Devin, J. Nam and J. Schlitt. “Lemke Oliver and Soundararajan bias for consecutive sums of two squares.” Math. Ann. 384(3):1181–1242, 2022. doi:10.1007/s00208-021-02307-2
+[5]  de la Vallée Poussin, C.-J. “Recherches analytiques sur la théorie des nombres premiers. Première partie. La fonction $\zeta(s)$ de Riemann et les nombres premiers en général.” Ann. Soc. Sci. Bruxelles 20:183–256, 1896. archive.org:recherchesanalyt00lava
+[6]  Freiberg, T. “Short intervals with a given number of primes.” J. Number Theory 163:159–171, 2016. doi:10.1016/j.jnt.2015.11.009
+[7]  Freiberg, T. “A note on the distribution of primes in intervals.” In Irregularities in the Distribution of Prime Numbers: From the Era of Helmut Maier’s Matrix Method and Beyond, J. Pintz and M. Th. Rassias (eds.), pp. 23–44. Springer, Cham, 2018. doi:10.1007/978-3-319-92777-0_2
+[8]  Freiberg, T. “Primes in intervals.” Software, version 1.1.0. Zenodo, 2026. doi:10.5281/zenodo.22982661
+[9]  Gallagher, P. X. “On the distribution of primes in short intervals.” Mathematika 23(1):4–9, 1976. doi:10.1112/S0025579300016442
+[10]  Gauss, C. F. “Tafel der Frequenz der Primzahlen.” In Werke, Band II: Höhere Arithmetik, E. Schering (ed.), pp. 435–448. Königliche Gesellschaft der Wissenschaften, Göttingen, 1863. Reprinted in Cambridge Library Collection—Mathematics, Cambridge University Press, Cambridge, 2011. doi:10.1017/CBO9781139058230.019
+[11]  Goldston, D. A. “The second moment for prime numbers.” Quart. J. Math. Oxford Ser. (2) 35(2):153–163, 1984. doi:10.1093/qmath/35.2.153
+[12]  Goldston, D. A. “Linnik’s theorem on Goldbach numbers in short intervals.” Glasgow Math. J. 32(3):285–297, 1990. doi:10.1017/S001708950000937X
+[13]  Granville, A. “Harald Cramér and the distribution of prime numbers.” Scand. Actuar. J. 1995(1):12–28, 1995. doi:10.1080/03461238.1995.10413946
+[14]  Granville, A. and A. Lumley. “Primes in short intervals: Heuristics and calculations.” Exp. Math. 32(2):378–404, 2023. doi:10.1080/10586458.2021.1927256
+[15]  Hadamard, J. “Sur la distribution des zéros de la fonction $\zeta(s)$ et ses conséquences arithmétiques.” Bull. Soc. Math. France 24:199–220, 1896. doi:10.24033/bsmf.545
+[16]  Hardy, G. H. and J. E. Littlewood. “Some problems of ‘Partitio numerorum’; III: On the expression of a number as a sum of primes.” Acta Math. 44:1–70, 1923. doi:10.1007/BF02403921
+[17]  Hooley, C. “On the intervals between consecutive terms of sequences.” In Analytic Number Theory (St. Louis, MO, 1972), H. G. Diamond (ed.), Proc. Sympos. Pure Math. 24:129–140. American Mathematical Society, Providence, 1973. doi:10.1090/pspum/024
+[18]  Kuperberg, V. “Odd moments in the distribution of primes.” Algebra Number Theory 19(4):617–666, 2025. doi:10.2140/ant.2025.19.617
+[19]  Legendre, A.-M. Théorie des nombres. 3rd ed., vol. 2, Firmin Didot frères, Paris, 1830, pp. 71–79. doi:10.3931/e-rara-59737
+[20]  Lemke Oliver, R. J. and K. Soundararajan. “Unexpected biases in the distribution of consecutive primes.” Proc. Natl. Acad. Sci. USA 113(31):E4446–E4454, 2016. doi:10.1073/pnas.1605366113
+[21]  Mastrostefano, D. “Short intervals containing a prescribed number of primes.” J. Number Theory 197:49–61, 2019. doi:10.1016/j.jnt.2018.06.013
+[22]  Mastrostefano, D. “Positive proportion of short intervals containing a prescribed number of primes.” Bull. Aust. Math. Soc. 100(3):378–387, 2019. doi:10.1017/S0004972719000467
+[23]  Maynard, J. “Small gaps between primes.” Ann. of Math. (2) 181(1):383–413, 2015. doi:10.4007/annals.2015.181.1.7
+[24]  Maynard, J. “Dense clusters of primes in subsets.” Compos. Math. 152(7):1517–1554, 2016. doi:10.1112/S0010437X16007296
+[25]  Montgomery, H. L. and K. Soundararajan. “Primes in short intervals.” Comm. Math. Phys. 252(1–3):589–617, 2004. doi:10.1007/s00220-004-1222-4
+[26]  Montgomery, H. L. and R. C. Vaughan. Multiplicative number theory I: Classical theory. Cambridge Studies in Advanced Mathematics, vol. 97, Cambridge University Press, Cambridge, 2006. doi:10.1017/CBO9780511618314
+[27]  Riemann, B. “Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse.” Monatsber. Königl. Preuss. Akad. Wiss. Berlin pp. 671–680, 1859. claymath.org
+[28]  Sono, K. “Bounded intervals containing a given number of primes.” Preprint, 2026; to appear in Math. Rep. (Bucur.). arXiv:2609.18414
+[29]  Soundararajan, K. “The distribution of prime numbers.” In Equidistribution in Number Theory, An Introduction, A. Granville and Z. Rudnick (eds.), pp. 59–83. Springer, Dordrecht, 2007. doi:10.1007/978-1-4020-5404-4_4
+[30]  Tschinkel, Y. “About the cover: On the distribution of primes—Gauss’ tables.” Bull. Amer. Math. Soc. (N.S.) 43(1):89–91, 2006. doi:10.1090/S0273-0979-05-01096-7
+Appendix A Numerical comparisons
+We compare the empirical distribution with the corrected approximations and with the Poisson and binomial predictions of the independent model. Throughout this section $M=0$, and we suppress $H$ and $N$ where convenient. Thus
+$P(m):=P(m;H,0,N)=\frac{1}{N}\left|\{1\leqslant n\leqslant N:\pi(n+H)-\pi(n)=m\}\right|.$
+We use nine pairs $(N,H)$, chosen by
+$N\in\{10^{7},10^{8},10^{9}\},\qquad\kappa\in\{1,3,6\},\qquad H=\left\lfloor\kappa(\log N-1)+\frac{1}{2}\right\rfloor.$
+Here $\kappa$ is a target mean; all predictions use the actual integer $H$. These choices keep the effective mean close to $\kappa$ as $N$ increases. A sieve generates the primes needed through $N+H$, and a moving-window counter tallies the starting points giving each prime count. All $N$ intervals are counted, including those whose endpoints are prime. The implementation, exact counts, supplementary comparisons and animations are available with the accompanying code and Quarto book [8].
+Write $p_{m}(u):=e^{-u}u^{m}/m!$. The averaged Poisson prediction and its arithmetic correction are
+$F_{0}(m):=\frac{1}{N}\int_{2}^{N}p_{m}\left(\frac{H}{\log t}\right)dt$
+and
+$F(m):=F(m;H,0,N)=\frac{1}{N}\int_{2}^{N}Q\left(m;\frac{H}{\log t},H\right)dt,$
+where $Q$ is defined in (4.3). To distinguish the arithmetic correction from the ordinary binomial correction, we also use
+$B_{\mathrm{av}}(m):=\frac{1}{N}\int_{e}^{N}\binom{H}{m}\left(\frac{1}{\log t}\right)^{m}\left(1-\frac{1}{\log t}\right)^{H-m}dt\qquad(0\leqslant m\leqslant H),$
+with $B_{\mathrm{av}}(m)=0$ for $m>H$. This averages the local binomial approximation to Cramér’s model; the lower limit $e$ ensures that the success probability is at most $1$. Finally, put
+$\lambda:=\frac{H}{\log N-1},\qquad\mu:=\frac{H}{N}\int_{2}^{N}\frac{dt}{\log t},$
+and write $Q_{\lambda}(m):=Q(m;\lambda,H)$ and $Q_{\mu}(m):=Q(m;\mu,H)$. The former is the expression in Theorem 1.2; the latter retains the exact averaged density. None of these parameters is fitted to the observed frequencies.
+For an approximation $A$, we measure the discrepancies by
+$D_{1}(A):=\sum_{m\,=\,0}^{\infty}|P(m)-A(m)|,\qquad D_{2}(A):=\left(\sum_{m\,=\,0}^{\infty}|P(m)-A(m)|^{2}\right)^{1/2}.$
+Both sums include prime counts that never occur in the data. The predictions are neither clipped nor renormalized: $F$ and $F_{0}$ have total mass $1-2/N$, while $B_{\mathrm{av}}$ has total mass $1-e/N$. The corrected expressions may take negative values, which enter the discrepancies with their signs intact. In these experiments the total negative mass $\sum_{m\,\geqslant\,0}\max\{-F(m),0\}$ ranges from $0.00145$ to $0.00367$.
+The integrals are evaluated by adaptive numerical quadrature after the substitution $t=ae^{s}$, where $a$ is the lower integration limit. The sums defining the discrepancies are truncated beyond both $H$ and the largest observed count, with omitted absolute tails less than $10^{-12}$ for every displayed approximation. Quadrature tolerances were tightened and the predictions recalculated separately; the resulting discrepancies agreed well beyond the five decimal places reported below. A further comparison with $30$-digit quadrature for selected bins of the representative case gave differences below $4\times 10^{-16}$ for $F$ and $F_{0}$. These are numerical checks, rather than certified bounds for the quadrature error.
+Table 1 shows that $F$ improves on both $F_{0}$ and $B_{\mathrm{av}}$ in every case and in both norms. Relative to $F_{0}$, the reduction is approximately $71$–$84\%$ in $D_{1}$ and $71$–$85\%$ in $D_{2}$. Both $Q_{\lambda}$ and $Q_{\mu}$ give smaller discrepancies than $F$ in all nine cases; the values for $Q_{\mu}$ are included in the supplementary data. The integral arising naturally in the proof need not be the most accurate approximation at a particular finite scale.
+Figure 1 shows the preselected representative case $N=10^{9}$, $H=59$. The lower panel compares the observed departure from the averaged Poisson prediction with the predicted arithmetic correction. The correction captures the sign and much of the size of the departure, though a visible discrepancy remains near the center. These computations support the predicted correction across the nine prescribed cases; they do not isolate its constant term or establish an asymptotic error rate. The summed discrepancies also assess the whole distribution, whereas the conditional theorem is stated for each fixed $m$.
+Appendix B From Gauss to Cramér
+The distribution of prime counts in short intervals has a rather distinguished numerical precedent. Among the tables preserved in Gauss’s Nachlass are tallies of the number of blocks of one hundred consecutive integers containing exactly $m$ primes. They record the same kind of statistic as the empirical distributions in Appendix A, with the starting points restricted to multiples of one hundred.
+B.1. Gauss’s counts
+In his letter to Johann Franz Encke of December 24, 1849, Gauss recalled counting primes in chiliads, or blocks of one thousand integers, as early as 1792 or 1793 [10, pp. 444–447]. These counts suggested that the frequency of primes near $t$ was approximately $1/\log t$. Integrating this proposed density gives
+$\pi(N)\approx\int_{2}^{N}\frac{dt}{\log t}.$
+The density was the starting point; the estimate for the cumulative count followed by integration. In the same letter, while discussing Legendre’s approximation $N/(\log N-1.08366)$ (see [19, p. 65, §VIII, no. 394]), Gauss suggested that the differential of the counting function should be simpler than the function itself [10, p. 446].
+Gauss described returning to the tables in an “idle quarter of an hour”; an English translation of this passage is reproduced by Tschinkel [30]. Goldschmidt later filled gaps in the first million and extended the count through the first three million, using published factor tables. For the second and third million, Gauss prescribed a scheme that retained more information than the total number of primes. It recorded how many blocks of one hundred integers contained each possible prime count. These blocks are called centades in the manuscript, and Hecatontaden in the letter’s explanation of the scheme [10, p. 447].
+Figure 2 shows the summary for the third million. The ten columns headed $210,220,\ldots,300$ have right endpoints in units of $10^{4}$: the first covers $2{,}000{,}000$ to $2{,}100{,}000$, and the last $2{,}900{,}000$ to $3{,}000{,}000$. Each column accounts for $1{,}000$ centades. The row labeled $m$ records the number containing exactly $m$ primes, and the final column aggregates the $10{,}000$ centades in the whole million. Multiplying each row total by $m$ and summing recovers the reported prime count, $67{,}862$. The correct count is $67{,}883$, a difference of just $21$; the logarithmic integral written beneath the table is approximately $67{,}915.73$. Thus the actual mean is $6.7883$ primes per centade. The rightmost column records the whole distribution around that mean.
+These are non-overlapping intervals of fixed length $100$. Our asymptotic problem averages over every integer starting point and lets $H$ grow on the scale of the logarithm. The connection is the question being asked: how often does an interval contain a prescribed number of primes? The table supplies an empirical distribution, but the letter does not propose a Poisson law for it.
+Riemann’s memoir of 1859 [27] connected the prime count with the zeros of the zeta function. Hadamard [15] and de la Vallée Poussin [5] proved the prime number theorem in 1896, establishing the first-order asymptotic suggested by the logarithmic integral. A prediction for the full distribution of short-interval counts requires a further idea.
+B.2. From a density to coin flips
+The indicator notation makes that idea particularly simple. The prime count in an interval is a sum of zeros and ones:
+$X(n;H)=\sum_{h\,=\,1}^{H}\mathbf{1}_{\mathcal{P}}(n+h).$
+Cramér’s model [2, 3] replaces the indicators $\mathbf{1}_{\mathcal{P}}(j)$, for $j\geqslant 3$, by independent Bernoulli variables $B_{j}$ with
+$\mathbb{P}(B_{j}=1)=\frac{1}{\log j},\qquad\mathbb{P}(B_{j}=0)=1-\frac{1}{\log j}.$
+In other words, an independent coin flip decides whether each integer is declared prime, with a success probability chosen to match the proposed density.
+For a short interval near a large integer $n$, freeze the probabilities at $1/\log n$. This gives a binomial approximation to the original model. Write $Y$ for the sum of these $H$ independent trials, and put $u:=H/\log n$. Choosing the $m$ successful trials gives
+$\mathbb{P}(Y=m)=\binom{H}{m}\left(\frac{u}{H}\right)^{m}\left(1-\frac{u}{H}\right)^{H-m}.$
+For fixed $m$, the passage to a Poisson probability needs only a finite product and the elementary exponential limit. Indeed,
+$\mathbb{P}(Y=m)=\frac{u^{m}}{m!}\left[\prod_{i\,=\,0}^{m-1}\left(1-\frac{i}{H}\right)\right]\left(1-\frac{u}{H}\right)^{H}\left(1-\frac{u}{H}\right)^{-m}.$
+If $H\to\infty$ and $u\to\kappa>0$, the finite product and the last factor tend to $1$, while the middle factor tends to $e^{-\kappa}$. Thus
+$\mathbb{P}(Y=m)\to\frac{e^{-\kappa}\kappa^{m}}{m!}.$
+This permits $H$ to be an integer throughout: for example, take $H=\lfloor\kappa\log n\rfloor$. Freezing the density suffices for this first-order heuristic. At the precision of our secondary term, the varying density must be retained and averaged as in Section 7.
+B.3. Arithmetic correlations on average
+Independence is the vulnerable step. For $a>2$, the indicators $\mathbf{1}_{\mathcal{P}}(a)$ and $\mathbf{1}_{\mathcal{P}}(a+1)$ cannot both be $1$: one of the two integers is even. More generally, divisibility conditions create correlations between shifted prime indicators.
+To give the probabilistic language a precise meaning for the actual primes, choose $a$ uniformly among the integers in $(n,2n]$. For a fixed set $\mathcal{H}$ of $k$ distinct nonnegative shifts, the Hardy–Littlewood conjecture predicts, to first order,
+$\mathbb{E}\prod_{h\,\in\,\mathcal{H}}\mathbf{1}_{\mathcal{P}}(a+h)=\frac{\mathfrak{S}(\mathcal{H})+o(1)}{(\log n)^{k}}\qquad(n\to\infty).$
+The expectation here is over the starting point $a$. The independent model has the same first-order expression with $\mathfrak{S}(\mathcal{H})$ replaced by $1$. The singular series records the arithmetic dependence; for example, $\mathfrak{S}(\{0,1\})=0$.
+The reason the independent model nevertheless gives the expected first-order answer is Gallagher’s singular-series average [9]: for each fixed $k$,
+$\frac{1}{\binom{H}{k}}\sum_{\begin{subarray}{c}\mathcal{H}\,\subseteq\,[H]\\
+|\mathcal{H}|\,=\,k\end{subarray}}\mathfrak{S}(\mathcal{H})\to 1\qquad(H\to\infty).$
+The singular series can be far from $1$ for an individual set of shifts, but its average over those sets tends to $1$. These are precisely the averages that enter inclusion-exclusion for the event $X(a;H)=m$. With sufficient uniformity in the Hardy–Littlewood conjecture, their leading terms therefore give the same Poisson limit as independent coin flips.
+The arithmetic dependence has not disappeared. The more precise average of Montgomery and Soundararajan [25, equation (17)] retains a contribution that the first-order limit discards. Our argument carries that contribution through inclusion-exclusion, producing the correction of order $(\log H)/H$. In this sense the singular-series average explains both why Cramér’s prediction succeeds to first order and why arithmetic reappears in the next term.
+Appendix C AI assistance, provenance and verification
+The question studied in this paper predates the use of generative AI in its preparation. In the concluding remarks of [7, Section 5], the author proposed obtaining lower-order terms in the distribution of prime counts in short intervals by combining inclusion–exclusion with more precise singular-series averages and a sufficiently uniform Hardy–Littlewood hypothesis. The project subsequently appeared in his research statements. Related code, numerical experiments and exposition have been available in his GitHub repository since 2023; version 1.1.0 of that repository is archived in the 2026 release [8].
+Before the present collaboration, the author had developed the formal approximation and the inclusion–exclusion argument and investigated the predicted bias numerically. He had also identified the necessary scale $(\log H)/\log\log H$ for the truncation index. A calculation communicated by Andrew Granville in June 2023 clarified the treatment of the logarithmic integral and corrected the coefficient of the secondary term. The unresolved difficulty was to control the singular-series contribution when the truncation index grows with $H$. This was the main obstacle to completing the project.
+The author used GPT-6 Astra (OpenAI) in an extended dialogue to resume the project, supplying the earlier work and relevant mathematical sources. The principal new proof idea supplied by GPT-6 Astra was the finite-sieve argument in Section 6. It proposed representing the singular-series sums through factorial moments of a finite random sieve, combining a deterministic bound for the number of survivors with low-moment estimates, and using a generating function to control the required alternating sums. This resolved the obstacle without an additional conjecture about singular-series averages or an extension of a fixed-order asymptotic to growing tuple sizes.
+GPT-6 Astra also contributed to the organization of the residuals, the development and drafting of proofs, the density-averaging argument in Section 7, the interpretation through a random model, and the exposition. The author directed the investigation, questioned proposed arguments, checked the proofs and revised the text through repeated exchanges. Claude Fable 5.1 (Anthropic) assisted with revising and checking the numerical code and with preparing the computations and plots reported in Appendix A. The original research program and the earlier heuristic, inclusion–exclusion and numerical work were the author’s; the substantial mathematical and computational contributions of the AI systems are identified above.
+Drafts of the mathematical arguments were submitted to Claude Fable 5.1 for separate audits, with particular attention to the finite-sieve proof and the random-model section. The author examined the reports and checked the issues they raised; these audits informed further revisions. They supplemented the author’s own verification of the proofs.
+The author has checked the arguments, including some determined attempts to break them, and is prepared to defend the proofs presented here. He takes responsibility for the correctness of the mathematical claims, the use of sources and the final text. Any error found will require correction or, if necessary, withdrawal of the affected claims.          Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

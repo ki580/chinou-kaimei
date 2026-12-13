@@ -1,0 +1,354 @@
+A singular series average and the zeros of the Riemann zeta-function                Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+2 The Inverse Mellin Transform of $S_{m}(x)$
+3 Proof of Theorem
+4 Proof of Theorem
+5 Proof of Theorem
+6 Proof of Theorems  and
+References      License: arXiv.org perpetual non-exclusive license   arXiv:2007.16099v1 [math.NT] 31 Jul 2020
+A singular series average and the zeros of the Riemann zeta-functionThanks: ∗ The second author was supported by JSPS KAKENHI Grant Number 18K13400.   D. A. Goldston  Address: Department of Mathematics and Statistics, San Jose State University  Email address: daniel.goldston@sjsu.edu   and  Ade Irma Suriajaya  Address: Faculty of Mathematics, Kyushu University  Email address: adeirmasuriajaya@math.kyushu-u.ac.jp  Date: August 24, 2026 Abstract.
+We show that the Riesz mean of the singular series in the Goldbach and the Hardy-Littlewood prime-pair conjectures has an asymptotic formula with an error term that can be expressed as an explicit formula that depends on the zeros of the Riemann zeta-function. Unconditionally this error term can be shown to oscillate, while conditionally it can be shown to oscillate between sharp bounds.   Key words and phrases: prime numbers, Riemann zeta-function, singular series  2010 Mathematics Subject Classification11N05, 11M26
+1. Introduction
+This paper is concerned with averages of the arithmetic function
+(1.1)  $\mathfrak{S}(k)=\begin{cases}{\displaystyle 2C_{2}\prod_{\begin{subarray}{c}p\mid k\\
+p>2\end{subarray}}\!\left(\frac{p-1}{p-2}\right)}&\mbox{if $k$ is even, $k\neq 0$},\\
+0&\mbox{if $k$ is odd}\end{cases}$
+where
+(1.2)  $C_{2}=\prod_{p>2}\!\left(1-\frac{1}{(p-1)^{2}}\right)=0.66016\ldots.$
+The function $\mathfrak{S}(k)$ occurs as the arithmetic factor in conjectured asymptotic formulas for the Goldbach Conjecture and also the Hardy-Littlewood Prime Pair Conjecture and is referred to as the “singular series” for these problems, see [HL19] and [HL22]. Averages of $\mathfrak{S}(k)$ arise frequently in a variety of problems in analytic number theory. The Cesàro mean of $\mathfrak{S}(k)$
+(1.3)  $S_{1}(x):=\sum_{k\leq x}(x-k)\mathfrak{S}(k)$
+appears naturally in evaluating the variance for the number of primes in a short interval, and originated in Hardy and Littlewood’s unpublished paper Partitio Numerorum VII, see [Ran40, Lemma 8]. This variance for the number of primes in intervals is equivalent to a pair correlation type conjecture for the zeros of the Riemanm zeta-function [GM87], and this connection partly motivated work on obtaining precise asymptotic formulas for $S_{1}(x)$, see [MS02]. The best results currently known are due to Vaughan [Vau01], who proved that
+(1.4)  $S_{1}(x)=\frac{1}{2}x^{2}-\frac{1}{2}x\log x+\frac{1}{2}(1-\gamma-\log 2\pi)x+E(x)$
+with
+$E(x)\ll x^{\frac{1}{2}}\exp\left(-c\frac{(\log 2x)^{\frac{3}{5}}}{(\log\log 3x)^{\frac{1}{5}}}\right),$
+for some positive constant $c$, and assuming the Riemann Hypothesis that
+$E(x)\ll x^{\frac{5}{12}+\varepsilon}.$
+In a recent paper [GS20] we proved that
+(1.5)  $E(x)=\Omega_{\pm}(x^{\frac{1}{4}})$
+so that $E(x)$ cannot be too small and oscillates. Vaughan’s method shows that the size of the error term $E(x)$ depends on a zero-free region of the Riemann zeta-function, and that there is no main term and therefore no barrier at $x^{\frac{1}{2}}$. Our goal in this paper is to make this dependence between the complex zeros $\rho=\beta+i\gamma$ of the Riemann zeta-function and the error in the singular series average more explicit. The problem that is encountered in doing this for $S_{1}(x)$ is that the Cesaro mean is not smooth enough for absolute convergence in the contour integrals one encounters. Inspired by recent work on a related problem [GZHN17], [GL17] concerning the square of the singular series, we can sidestep this problem by using smoother weights. We found while writing this paper that this idea has already been applied to other arithmetic functions, and some results of the same type as ours have been obtained by similar methods for these functions. For $\frac{1}{\phi(k)}$ and $\frac{k}{\phi(k)}$, see [GV96], [SS13], [SS14], and [IK17], for $\frac{k}{\psi(k)}$, where $\psi$ is the Dedekind totient function, see [II17] and [IK17], and for the Möbius function see [Ino19] and [SS19].
+We define, for $m\geq 1$,
+(1.6)  $S_{m}(x):=\sum_{k\leq x}\left(x-k\right)^{m}\mathfrak{S}(k).$
+This is the $m$-th Riesz mean of the singular series, although we chose to not normalize it; when $m=1$ this is the Cesàro mean. We generalize (1.4) by defining $E_{m}(x)$, for $m\geq 1$ by
+(1.7)  $S_{m}(x)=\frac{1}{m+1}x^{m+1}-\frac{1}{2}x^{m}\left(\log x-H_{m}+\gamma+\log{2\pi}\right)+E_{m}(x),$
+where $H_{m}=1+\frac{1}{2}+\frac{1}{3}+\cdots+\frac{1}{m}$ is the $m$-th harmonic number, and we will write $E_{1}(x)=E(x)$ in agreement with (1.4).
+To describe our main result, we note that if $\rho=\beta+i\gamma$ is a complex zero of $\zeta(s)$ then $\overline{\rho}=\beta-i\gamma$ is also a zero, so that the zeros above and below the real axis are reflections of each other. The Riemann Hypothesis is that all these complex zeros lie on the vertical line with $\beta=\frac{1}{2}$, so that $\rho=\frac{1}{2}+i\gamma$. We now define
+(1.8)  $a(\rho)=a(\rho,m):=\frac{2C_{2}m!\zeta(\frac{\rho}{2}-1)\zeta(\frac{\rho}{2})\mathcal{G}(\frac{\rho}{2}-1)}{(2^{\frac{\rho}{2}}+1)\zeta^{\prime}(\rho)(\frac{\rho}{2}-1)(\frac{\rho}{2})(\frac{\rho}{2}+1)\cdots(\frac{\rho}{2}+m-1)},$
+if $\rho$ is a simple zero of the Riemann zeta-function. Here
+(1.9)  $\mathcal{G}(s)=\prod_{p>2}\left(1+\frac{2}{(p-2)(p^{s+1}+1)}\right).$
+If $\rho$ is a multiple zero of multiplicity $m_{\rho}=\ell$, then $a(\rho)$ is a polynomial of degree $\ell-1$ in powers of $\log x$
+$a(\rho)=a(\rho,m,\ell,x)=\sum_{j=0}^{\ell-1}A_{j}(\rho,m)(\log x)^{j},$
+defined in the next section. When $m\geq 2$ we prove the following unconditional result.   Theorem 1.
+For fixed $m\geq 2$, and any $\epsilon>0$ and $x$ sufficiently large, we have that there exists a number $U$, $x^{5}\leq U\leq 2x^{5}$ for which
+(1.10)  $E_{m}(x)=x^{m-1}\sum_{|\gamma|\leq U}a(\rho)x^{\frac{\rho}{2}}+O(x^{m-1+\epsilon}).$
+The sum over zeros in Theorem 1 is difficult to estimate because of our lack of knowledge of how often $\zeta^{\prime}(\rho)$ can be small, and even the Riemann Hypothesis does not directly help estimate this type of sum. However, the method used to prove Theorem 1 comes within an extra factor of $x^{\epsilon}$ of proving the correct upper bound for $E_{m}(x)$.   Theorem 2.
+Assume the Riemann Hypothesis. For fixed $m\geq 2$, and any $\epsilon>0$ and $x$ sufficiently large, we have
+(1.11)  $S_{m}(x)=\frac{1}{m+1}x^{m+1}-\frac{1}{2}x^{m}\left(\log x-H_{m}+\gamma+\log{2\pi}\right)+O(x^{m-\frac{3}{4}+\epsilon}),$
+and therefore
+(1.12)  $E_{m}(x)\ll x^{m-\frac{3}{4}+\epsilon}.$
+We can conjecturally deal with the sum in Theorem 1 using conjectures related to the Mertens Hypothesis. Let
+(1.13)  $M(x)=\sum_{n\leq x}\mu(n).$
+The Mertens Hypothesis is the inequality $|M(n)|<\sqrt{n}$ for integers $n>1$, but this was disproved in 1985 by Odlyzko and te Riele [OtR85]. The conjecture $M(x)\ll\sqrt{x}$ is probably false as well because Ingham [Ing42] proved this is false assuming the reasonable conjecture that the imaginary parts of the zeros of the Riemann zeta-function are linearly independent over the integers. On the other hand, it is generally believed that the following conjecture is true.   Weak Mertens Conjecture.
+We have
+(1.14)  $\int_{1}^{T}\left(\frac{M(x)}{x}\right)^{2}\,dx\ll\log T.$
+It is not hard to prove that the Weak Mertens Conjecture implies the Riemann Hypothesis and that all the zeros are simple zeros, and that
+(1.15)  $\sum_{\rho}\frac{1}{|\rho\zeta^{\prime}(\rho)|^{2}}\ll 1,$
+see [Tit86, 14.29]. Ng [Ng04] found evidence that a stronger form of the Weak Mertens Conjecture is probably true. For this he made use of the following conjecture of Gonek [Gon89] and also Hejhal [Hej89].   Gonek-Hejhal Conjecture.
+We have
+(1.16)  $\sum_{0<\gamma\leq T}\frac{1}{|\zeta^{\prime}(\rho)|^{2}}\ll T.$
+Ng proved that assuming the Riemann Hypothesis, all zeros are simple, and the Gonek-Hejhal Conjecture, which implicitly implies all zeros are simple, then the Weak Mertens Conjecture can be strengthened to the asymptotic formula
+(1.17)  $\int_{1}^{T}\left(\frac{M(x)}{x}\right)^{2}\,dx\sim\sum_{\rho}\frac{2}{|\rho\zeta^{\prime}(\rho)|^{2}}\log T.$
+For more recent results on this topic, see [Ino19] and [SS19].   Theorem 3.
+Assume the Riemann Hypothesis and the simplicity of zeros, so that $\rho=\frac{1}{2}+i\gamma$ is simple. If in addition the Gonek-Hejhal Conjecture is true, then for $m\geq 2$ and any $\epsilon>0$ and $x$ sufficiently large, we have
+(1.18)  $E_{m}(x)=x^{m-\frac{3}{4}}\sum_{\gamma}\frac{2C_{2}m!\zeta(\frac{\rho}{2}-1)\zeta(\frac{\rho}{2})\mathcal{G}(\frac{\rho}{2}-1)}{(2^{\frac{\rho}{2}}+1)\zeta^{\prime}(\rho)(\frac{\rho}{2}-1)(\frac{\rho}{2})(\frac{\rho}{2}+1)\cdots(\frac{\rho}{2}+m-1)}x^{i\frac{\gamma}{2}}+O(x^{m-1+\epsilon}),$
+where the sum over zeros is absolutely convergent. Therefore
+(1.19)  $E_{m}(x)\ll x^{m-\frac{3}{4}},$
+and more precisely, letting $c_{m}:=\sum_{\gamma}|a(\rho)|$, where $a(\rho)$ is as defined in (1.8), we have
+(1.20)  $|E_{m}(x)|\leq(1+o(1))c_{m}x^{m-\frac{3}{4}}.$
+For $m\geq 3$ the same results hold when we assume the Weak Mertens Conjecture.
+Unconditionally we prove that the bounds in Theorem 3 are sharp up to constants.   Theorem 4.
+For $m\geq 1$, we have
+(1.21)  $E_{m}(x)=\Omega_{\pm}(x^{m-\frac{3}{4}}).$
+Conditionally we can strengthen Theorem 4 and show that the bounds in (1.20) are sharp.   Theorem 5.
+If the Riemann zeta-function has a complex zero off the half-line or a zero with multiplicity 2 or higher, then for $m\geq 1$
+(1.22)  $\limsup_{x\to\infty}\frac{E_{m}(x)}{x^{m-\frac{3}{4}}}=\infty\qquad\text{and}\qquad\liminf_{x\to\infty}\frac{E_{m}(x)}{x^{m-\frac{3}{4}}}=-\infty.$
+For the alternative situation, we assume the Riemann Hypothesis is true and all the zeros are simple. Now let $\mathcal{S}$ be the set of distinct positive imaginary parts of the zeros of the Riemann zeta-function, and assume the hypothesis that every finite subset of $\mathcal{S}$ is linearly independent over the integers. If $\sum_{\gamma}|a(\rho)|$ diverges then (1.22) holds. However if $m\geq 2$ and $c_{m}=\sum_{\gamma}|a(\rho)|$ converges, then we have
+(1.23)  $\limsup_{x\to\infty}\frac{E_{m}(x)}{x^{m-\frac{3}{4}}}\geq c_{m}\qquad\text{and}\qquad\liminf_{x\to\infty}\frac{E_{m}(x)}{x^{m-\frac{3}{4}}}\leq-c_{m}.$
+When $m=1$, $\sum_{\gamma}|a(\rho)|$ diverges, and therefore writing $E_{1}(x)=E(x)$, we have, assuming the linear independence hypothesis,
+(1.24)  $\limsup_{x\to\infty}\frac{E(x)}{x^{\frac{1}{4}}}=\infty\qquad\text{and}\qquad\liminf_{x\to\infty}\frac{E(x)}{x^{\frac{1}{4}}}=-\infty.$
+By Theorem 3 the upper bound in (1.20) together with (1.23) implies that for $m\geq 2$
+(1.25)  $\limsup_{x\to\infty}\frac{E_{m}(x)}{x^{m-\frac{3}{4}}}=c_{m}\qquad\text{and}\qquad\liminf_{x\to\infty}\frac{E_{m}(x)}{x^{m-\frac{3}{4}}}=-c_{m}.$
+This is under the assumption of the Riemann Hypothesis, simple zeros, the Gonek-Hejhal Conjecture, and the linear independence hypothesis. This result can be proved more easily by directly applying Kronecker’s Theorem in the explicit formula (1.18) of Theorem 3.
+Theorem 4 was proved in [GS20] in the case $m=1$ and the same proof with minor modifications works for all $m\geq 1$. Here we will prove Theorems 4 and 5 by making use of a theorem of Ingham [Ing42]. In proving Theorem 5 this allows us to avoid the Gonek-Hejhal Conjecture or the Weak Mertens Conjecture by providing a replacement for (1.18).
+The proof of (1.23) requires that the imaginary parts of the zeros are linearly independent over all the integers, but following [BBHKS71] and later authors, we can prove that the linear independence needed to obtain (1.24) can be limited to coefficients $-2,-1,0,1,2$, with at most one coefficient of $2$ or $-2$. The proof uses Ingham’s theorem and a Riesz product that first occurred in a proof of Kronecker’s theorem by Bohr and Jessen,[BJ32], see also [Kat76, 9.3].
+2. The Inverse Mellin Transform of $S_{m}(x)$
+Define the singular series generating function
+(2.1)  $F(s)=\sum_{k=1}^{\infty}\frac{\mathfrak{S}(k)}{k^{s}},$
+where as usual $s=\sigma+it$. This series converges for $\sigma>1$. The first lemma from [GS20] provides the analytic continuation of $F(s)$ to $\sigma>-1$.   Lemma 2.1.
+We have, for $\sigma>-1$,
+(2.2)  $F(s)=\left(\frac{4C_{2}}{2^{s+1}+1}\right)\frac{\zeta(s)\zeta(s+1)}{\zeta(2s+2)}\mathcal{G}(s),$
+where $\mathcal{G}(s)$ is given in (1.9).
+We now evaluate $S_{m}(x)$ as a contour integral. Using the formula in Theorem B of Ingham [Ing32], if $m$ is a positive integer, $c>0$, and $x>0$, then we have
+(2.3)  $\frac{m!}{2\pi i}\int_{c-i\infty}^{c+i\infty}\frac{x^{s+m}}{s(s+1)(s+2)\cdots(s+m)}\,ds=\begin{cases}0&\mbox{if $0<x\leq 1$},\\
+(x-1)^{m}&\mbox{if $x\geq 1$. }\end{cases}$
+Hence, for $c>1$,
+(2.4)  $S_{m}(x)=\frac{1}{2\pi i}\int_{c-i\infty}^{c+i\infty}\mathcal{F}(s)\,ds,$
+where
+(2.5)  $\mathcal{F}(s):=\frac{m!F(s)x^{s+m}}{s(s+1)(s+2)\cdots(s+m)}=\frac{4C_{2}m!\zeta(s)\zeta(s+1)\mathcal{G}(s)x^{s+m}}{(2^{s+1}+1)\zeta(2s+2)s(s+1)(s+2)\cdots(s+m)}.$
+We see by Lemma 2.1 that for $\sigma>-1$ the singularities of $\mathcal{F}(s)$ consist of a simple pole at $s=1$, a double pole at $s=0$, and poles of order $m(\rho)$ at $s=\rho/2-1$, where $\rho$ denotes any complex zero of $\zeta(s)$. We need to compute the residues at these poles. Letting $R_{\mathcal{F}}(a)=\mbox{\text{R}es}(\mathcal{F}(s);s=a)$, we collect our results in the following lemma. The case when $m=1$ was already done in [GS20].   Lemma 2.2.
+The residues of the singularities of $\mathcal{F}(s)$ for $\sigma>-1$ are
+(2.6)  $R_{\mathcal{F}}(1)=\frac{x^{m+1}}{m+1},$
+(2.7)  $R_{\mathcal{F}}(0)=-\frac{1}{2}\left(\log x-H_{m}+\gamma+\log{2\pi}\right)x^{m},$
+where $H_{m}=\sum_{n=1}^{m}\frac{1}{n}$ is the $m$-th Harmonic number,
+(2.8)  $R_{\mathcal{F}}(\frac{\rho}{2}-1)=\frac{2C_{2}m!\zeta(\frac{\rho}{2}-1)\zeta(\frac{\rho}{2})\mathcal{G}(\frac{\rho}{2}-1)}{(2^{\frac{\rho}{2}}+1)\zeta^{\prime}(\rho)(\frac{\rho}{2}-1)(\frac{\rho}{2})(\frac{\rho}{2}+1)\cdots(\frac{\rho}{2}+m-1)}x^{\frac{\rho}{2}+m-1},\qquad\text{if}\ \ m_{\rho}=1,$
+and in general
+(2.9)  $R_{\mathcal{F}}(\frac{\rho}{2}-1)=x^{\frac{\rho}{2}+m-1}\sum_{j=0}^{\ell-1}A_{j}(\rho,m)(\log x)^{j},\qquad\text{if}\ \ m_{\rho}=\ell,$
+for constants $A_{j}(\rho,m)$.    Proof.
+For the simple pole at $s=1$ with residue 1 of $\zeta(s)$, we have
+$R_{\mathcal{F}}(1)=\frac{4C_{2}m!\zeta(2)\mathcal{G}(1)x^{m+1}}{5\zeta(4)(m+1)!}=\frac{x^{m+1}}{m+1}$
+since
+$\begin{split}\frac{4\zeta(2)\mathcal{G}(1)}{5\zeta(4)}&=\prod_{p>2}\left(1-\frac{1}{p^{2}}\right)^{-1}\left(1-\frac{1}{p^{4}}\right)\left(1+\frac{2}{(p-2)(p^{2}+1)}\right)\\
+&=\prod_{p>2}\left(\frac{(p-1)^{2}}{p(p-2)}\right)\\
+&=1/C_{2}.\end{split}$
+Next, for the double pole at $s=0$ of $\zeta(s+1)/s$, we let
+$U(s):=\frac{s}{\zeta(s+1)}\mathcal{F}(s)=\frac{4C_{2}m!\zeta(s)\mathcal{G}(s)x^{s+m}}{(2^{s+1}+1)\zeta(2s+2)(s+1)(s+2)\cdots(s+m)}.$
+Since $U(s)$ is analytic at $s=0$ and $\zeta(s)=\frac{1}{s-1}+\gamma+O(|s-1|)$ for $s$ near $1$, see [Tit86, Eq. (2.1.16)], we obtain the Laurent expansion around $s=0$
+$\begin{split}\mathcal{F}(s)&=\frac{\zeta(s+1)}{s}U(s)\\
+&=\left(\frac{1}{s^{2}}+\frac{\gamma}{s}+O(1)\right)\left(U(0)+sU^{\prime}(0)+O(|s|^{2})\right)\\
+&=\frac{U(0)}{s^{2}}+\frac{\gamma U(0)+U^{\prime}(0)}{s}+O(1),\end{split}$
+and therefore
+$R_{\mathcal{F}}(0)=\left(\frac{U^{\prime}(0)}{U(0)}+\gamma\right)U(0).$
+Here $\gamma\simeq 0.577216$ is the Euler-Mascheroni constant. We will make use below of the special values
+$\frac{\zeta^{\prime}(0)}{\zeta(0)}=\log{2\pi},\qquad\text{and}\qquad\zeta(0)=-\frac{1}{2},$
+see [Tit86, 2.4], and also the harmonic numbers $H_{m}=\sum_{n=1}^{m}\frac{1}{n}$. First,
+$U(0)=\frac{4C_{2}\zeta(0)\mathcal{G}(0)x^{m}}{3\zeta(2)}=-\frac{1}{2}x^{m}$
+since
+$\begin{split}\frac{4\mathcal{G}(0)}{3\zeta(2)}&=\prod_{p>2}\left(1-\frac{1}{p^{2}}\right)\left(1+\frac{2}{(p-2)(p+1)}\right)\\
+&=\prod_{p>2}\left(\frac{(p-1)^{2}}{p(p-2)}\right)\\
+&=1/C_{2}.\end{split}$
+Next, logarithmically differentiating $U(s)$ and evaluating at $s=0$, we obtain
+$\begin{split}\frac{U^{\prime}(0)}{U(0)}&=\frac{\zeta^{\prime}}{\zeta}(0)+\frac{\mathcal{G}^{\prime}}{\mathcal{G}}(0)+\log{x}-\frac{2}{3}\log{2}-2\frac{\zeta^{\prime}}{\zeta}(2)-H_{m}\\
+&=\log x+\log 2\pi-H_{m},\end{split}$
+since
+$\begin{split}\frac{\mathcal{G}^{\prime}}{\mathcal{G}}(0)-\frac{2}{3}\log{2}-2\frac{\zeta^{\prime}}{\zeta}(2)&=\sum_{p>2}\frac{-2p\log{p}}{(p-2)(p+1)^{2}\left(1+\frac{2}{(p-2)(p+1)}\right)}+\sum_{p>2}\frac{2\log{p}}{p^{2}-1}\\
+&=0.\end{split}$
+Therefore we conclude
+$R_{\mathcal{F}}(0)=-\frac{1}{2}\left(\log x-H_{m}+\gamma+\log{2\pi}\right)x^{m}.$
+Finally, we evaluate $R_{\mathcal{F}}(\frac{\rho}{2}-1)$ where the $\rho$’s are the complex zeros of $\zeta(s)$. If $\rho$ is a simple zero of $\zeta(s)$, then $\frac{1}{\zeta(2s+2)}$ will have a corresponding simple pole at $s=\frac{\rho}{2}-1$ with residue $\frac{1}{2\zeta^{\prime}(\rho)}$. Thus
+$R_{\mathcal{F}}(\frac{\rho}{2}-1)=\frac{2C_{2}m!\zeta(\frac{\rho}{2}-1)\zeta(\frac{\rho}{2})\mathcal{G}(\frac{\rho}{2}-1)}{(2^{\frac{\rho}{2}}+1)\zeta^{\prime}(\rho)(\frac{\rho}{2}-1)(\frac{\rho}{2})(\frac{\rho}{2}+1)\cdots(\frac{\rho}{2}+m-1)}x^{\frac{\rho}{2}+m-1}.$
+In the general case of a zero $\rho$ with multiplicity $m_{\rho}=\ell$, we expand around $s=\rho/2-1$ and have
+$x^{s+m}=x^{\frac{\rho}{2}+m-1}x^{s-\frac{\rho}{2}+1}=x^{\frac{\rho}{2}+m-1}\sum_{k=0}^{\infty}\frac{((s-\frac{\rho}{2}+1)\log x)^{k}}{k!},$
+while the remaining part of $\mathcal{F}(s)$ expands into a Laurent expansion
+$\frac{4C_{2}m!\zeta(s)\zeta(s+1)\mathcal{G}(s)}{(2^{s+1}+1)\zeta(2s+2)s(s+1)(s+2)\cdots(s+m)}=\sum_{j=-\ell}^{\infty}\mathfrak{a}_{j}(\rho,m)(s-\frac{\rho}{2}+1)^{j}$
+which does not depend on $x$, and one obtains (2.9) on multiplying out and collecting the coefficients of $(s-\frac{\rho}{2}+1)^{-1}$, that is in (2.9),
+$A_{j}(\rho,m):=\mathfrak{a}_{-j-1}(\rho,m)\frac{\log x)^{j}}{j!}.$
+∎
+3. Proof of Theorem 1
+In this section we prove Theorem 1. We start with the inverse Mellin transform formula (2.4) for $S_{m}(x)$ and move the contour to the left. To justify this we need various bounds for $\mathcal{F}(s)$.
+For the Riemann zeta-function, we have the classical bound
+(3.1)  $\zeta(s)-\frac{1}{s-1}\ll_{\epsilon}|t|^{\mu(\sigma)+\epsilon},\qquad s=\sigma+it,$
+which holds for any $\epsilon>0$ with
+(3.2)  $\mu(\sigma)\leq\begin{cases}0&\text{ if }\sigma>1,\\
+(1-\sigma)/2&\text{ if }0\leq\sigma\leq 1,\\
+1/2-\sigma&\text{ if }\sigma<0,\end{cases}$
+(see [Tit86, 5.1]). Next, we need the zero-free region of $\zeta(s)$ [Tit86, Theorem 3.8])
+(3.3)  $\sigma\geq 1-\frac{A}{\log{(|t|+3)}}$
+for some $A>0$. In this region, the reciprocal of $\zeta(s)$ is analytic and satisfies the bound
+(3.4)  $\frac{1}{\zeta(\sigma+it)}\ll\log{(|t|+3)},$
+see [Tit86, Eq. (3.11.8)], and for values of $A$ and the constant in (3.4), see [Tru15].
+By the functional equation, we have for any fixed $B>0$ that
+(3.5)  $|\zeta(s)|\asymp(|t|+3)^{\frac{1}{2}-\sigma}|\zeta(1-s)|$
+holds uniformly for $|\sigma|\leq B$ and $|t|\geq 1$, see [MV07, Corollary 10.5]. We therefore conclude that $\zeta(s)$ has no zeros in the region
+$-B\leq\sigma\leq\frac{A}{\log{(|t|+3)}},\qquad|t|\geq 1,$
+and in this region
+$\frac{1}{\zeta(\sigma+it)}\ll(|t|+3)^{\epsilon+\sigma-\frac{1}{2}}.$
+Finally, we will make use of a nice result of Ramachandra and Sankaranarayanan [RS91, Theorem 2] which allows us to avoid the need to assume the Riemann Hypothesis. For $T$ sufficiently large and $C>0$ a constant, we have
+(3.6)  $\min_{T\leq t\leq T+T^{1/3}}\max_{\frac{1}{2}\leq\sigma\leq 2}|\zeta(\sigma+it)|^{-1}\leq\exp(C(\log\log T)^{2}).$
+From this result and (3.5) we conclude that for any $\epsilon>0$ and $T$ sufficiently large there exist a $T^{\prime}$, $T\leq T^{\prime}\leq T+T^{\frac{1}{3}}$, such that
+(3.7)  $|\zeta(\sigma+iT^{\prime})|^{-1}\ll(T^{\prime})^{-\max(\frac{1}{2}-\sigma,0)+\epsilon}\ll(T^{\prime})^{\epsilon}$
+for all $-B\leq\sigma\leq B$.   Proof of Theorem 1.
+We now assume $m\geq 2$ is a fixed integer, and do not include the dependence on $m$ in error estimates. Taking $c=2$ in (2.4), we have
+(3.8)  $S_{m}(x)=\frac{1}{2\pi i}\int_{2-i\infty}^{2+i\infty}\mathcal{F}(s)\,ds,$
+where
+(3.9)  $\mathcal{F}(s)=\frac{4C_{2}m!\zeta(s)\zeta(s+1)\mathcal{G}(s)x^{s+m}}{(2^{s+1}+1)\zeta(2s+2)s(s+1)(s+2)\cdots(s+m)}.$
+Since all the zeta-functions in $\mathcal{F}(s)$ are bounded and have no zeros when $s=2+it$, we have
+$\mathcal{F}(2+it)\ll\frac{x^{2+m}}{(|t|+3)^{m+1}},$
+and therefore we can truncate the integral in (3.8) to the range $|t|\leq T$ with an error $\ll x^{2+m}/T^{m}$. We conclude that for $m\geq 2$ and $T\geq x^{2}$
+(3.10)  $S_{m}(x)=\frac{1}{2\pi i}\int_{2-iT}^{2+iT}\mathcal{F}(s)\,ds+O(1).$
+We now consider the rectangle with corners $2\pm iT^{*}$ and $b\pm iT^{*}$, where $b=-1+\frac{a}{\log T}$ and $T^{*}$ is chosen as in (3.7) so that $T\leq T^{*}\leq 2T$, and $a$ is chosen small enough so that all the poles of $1/\zeta(2s+2)$ at $s=\rho/2-1$ with $|\gamma|/2\leq T^{*}$ have $\beta/2>a/\log T^{*}$. Thus all the singularities of $\mathcal{F}(s)$ for $-1<\sigma\leq 2$ and $|t|\leq T^{*}$ are inside the rectangle and not on the boundary. On the horizontal contours $s=\sigma\pm iT^{*}$ and for $-1\leq\sigma\leq 2$ we have
+$\frac{1}{\zeta(2s+2)}\ll(T^{*})^{\epsilon}.$
+On the vertical contour $s=b+it$, $|t|\leq T^{*}$ we have
+$\frac{1}{\zeta(2s+2)}\ll(|t|+3)^{2b+\frac{3}{2}+\epsilon}.$
+We integrate around this contour counterclockwise and obtain by the residue theorem and Lemma 2.2 that
+(3.11)  $S_{m}(x)=R_{\mathcal{F}}(1)+R_{\mathcal{F}}(0)+\sum_{|\gamma|\leq 2T^{*}}R_{\mathcal{F}}(\rho/2-1)+\frac{1}{2\pi i}\left(\int_{2-iT^{*}}^{b-iT^{*}}+\int_{b-iT^{*}}^{b+iT^{*}}+\int_{b+iT^{*}}^{2+iT^{*}}\right)\mathcal{F}(s)\,ds+O(1).$
+We now bound the contribution from the contour integrals along the three sides of the rectangle. To do this we need a bound on $\mathcal{G}(s)$ provided by the following lemma.   Lemma 3.1.
+For any fixed $\delta>0$ and $-1+\delta\leq\sigma\leq 2$, we have
+(3.12)  $\mathcal{G}(s)\asymp_{\delta}1.$
+Further, with $b=-1+\frac{a}{\log T}$, we have uniformly for $b\leq\sigma\leq 2$ and $|t|\ll T$
+(3.13)  $\mathcal{G}(s)\ll\exp\left(B\frac{\log T}{\log\log T}\right),$
+where $B$ is a constant. In particular $\mathcal{G}(s)\ll T^{\epsilon}$ for any $\epsilon>0$ and $T$ sufficiently large.
+We prove this lemma after completing the proof of Theorem 1.
+Consider first the horizontal line segments $\sigma\pm iT^{*}$ with $b\leq\sigma\leq 2$. Applying the estimates above we have
+$\begin{split}\mathcal{F}(\sigma\pm iT^{*})&\ll\frac{{T}^{\mu(\sigma)+\mu(\sigma+1)+4\epsilon}}{{T}^{m+1}}x^{\sigma+m}\\
+&\ll\frac{{T}^{\mu(-1)+\mu(0)+4\epsilon}}{{T}^{m+1}}x^{m+2}\\
+&\ll{T}^{1-m+4\epsilon}x^{m+2}\\
+&\ll 1\end{split}$
+when $T\geq x^{5}$ since $m\geq 2$. Hence the contribution from these horizontal contours is $\ll 1$.
+Next, on the vertical contour with $\sigma=b+it$, $|t|\leq T^{*}$ we have
+(3.14)  $\mathcal{F}(b+it)\ll(|t|+3)^{\frac{1}{2}-m}T^{\epsilon}x^{m+b},$
+since for the range $1\leq|t|\leq T^{*}$ we have
+$\begin{split}\mathcal{F}(b+it)&\ll\frac{(|t|+3)^{\mu(b)+\mu(b+1)+2b+\frac{3}{2}+3\epsilon}}{(|t|+3)^{m+1}}T^{\epsilon}x^{m+b}\\
+&\ll(|t|+3)^{\mu(-1)+\mu(0)-\frac{3}{2}-m+3\epsilon}T^{\epsilon}x^{m+b}\\
+&\ll(|t|+3)^{\frac{1}{2}-m+3\epsilon}T^{\epsilon}x^{m+b},\end{split}$
+while for $|t|\leq 1$ we have
+$\mathcal{F}(b+it)\ll\frac{x^{m+b}}{|b+1+it|}\left|\mathcal{G}(b+it)\right|\ll\frac{x^{m+b}}{|b+1+it|}T^{\epsilon}\ll x^{m+b}T^{\epsilon}\log T\ll x^{m+b}T^{2\epsilon},$
+where we applied Lemma 3.1 in the second inequality.
+Taking $T=x^{5}$ and integrating (3.14) over $|t|\leq T^{*}$ the contribution from this vertical contour is $\ll x^{m-1+\epsilon}$. ∎    Proof of Lemma 3.1.
+For $-1+\delta\leq\sigma\leq 2$ we have
+$\prod_{p>2}\left(1-\frac{2}{p^{1+\delta}}\right)\ll|\mathcal{G}(s)|\ll\prod_{p>2}\left(1+\frac{2}{p^{1+\delta}}\right),$
+and (3.12) follows because the sums here converge for any fixed $\delta>0$. For $b\leq\sigma\leq 2$ we have
+$|\mathcal{G}(s)|\leq\prod_{p>2}\left(1+\frac{2}{(p-2)(p^{b+1}-1)}\right).$
+Now
+$p^{b+1}-1=\int_{0}^{b+1}p^{u}\log p\,du\geq(b+1)\log p=\frac{a\log p}{\log T},$
+and therefore
+$|\mathcal{G}(s)|\leq\prod_{p>2}\left(1+\frac{2\log T}{a(p-2)\log p}\right).$
+The terms in the product with $p\leq Y:=\frac{4}{a}\frac{\log T}{\log\log T}$ make a contribution
+$\ll\prod_{p\leq Y}\frac{2}{a}\log T=(\frac{2}{a}\log T)^{\pi(Y)}\ll\exp(C_{1}\frac{\log T}{\log\log T}).$
+Using the inequality $\log(1+x)\leq x$ for $0\leq x<1$, the terms in the product with $p>Y$ make a contribution
+$\begin{split}&=\exp\left(\sum_{p>Y}\log\left(1+\frac{2\log T}{a(p-2)\log p}\right)\right)\\
+&\leq\exp\left(\sum_{p>Y}\frac{2\log T}{a(p-2)\log p}\right)\\
+&\ll\exp\left(C_{2}\log T\left(\int_{Y}^{\infty}\frac{du}{u\log^{2}u}+\frac{1}{\log^{2}Y}\right)\right)\\
+&\ll\exp\left(\frac{C_{2}\log T}{\log Y}\right)\\
+&\ll\exp\left(\frac{2C_{2}\log T}{\log\log T}\right).\end{split}$
+Multiplying these contributions prove (3.13) with $B=C_{1}+2C_{2}$. ∎
+4. Proof of Theorem 2
+Starting with (3.10), we use the same rectangle as before but now take $b=b_{1}$, a fixed number with $-\frac{3}{4}<b_{1}<-\frac{1}{2}$. By the Riemann Hypothesis $\rho/2-1=-\frac{3}{4}+i\gamma/2$, and therefore none of the singularities of $1/\zeta(2s+2)$ are in this rectangle. Hence (3.11) becomes
+(4.1)  $S_{m}(x)=R_{\mathcal{F}}(1)+R_{\mathcal{F}}(0)+\frac{1}{2\pi i}\left(\int_{2-iT^{*}}^{b_{1}-iT^{*}}+\int_{b_{1}-iT^{*}}^{b_{1}+iT^{*}}+\int_{b_{1}+iT^{*}}^{2+iT^{*}}\right)\mathcal{F}(s)\,ds+O(1).$
+As before when $T\geq x^{5}$ and $m\geq 2$ the integrals along the horizontal contours are $O(1)$. On the Riemann Hypothesis, we have
+$\frac{1}{\zeta(\sigma+it)}\ll(|t|+3)^{\epsilon},\qquad\text{for every}~\sigma>1/2,$
+see [Tit86, Eq. (14.2.6)] and we may replace the bound for $\mu(\sigma)$ in (3.2) by
+(4.2)  $\mu(\sigma)\leq\max(\frac{1}{2}-\sigma,0).$
+Therefore on the vertical contour with $\sigma=b_{1}+it$, $|t|\leq T^{*}$, (3.14) becomes
+(4.3)  $\mathcal{F}(b_{1}+it)\ll(|t|+3)^{-2b_{1}-m-1}T^{\epsilon}x^{m+b_{1}}.$
+On integrating we obtain on taking $T=x^{5}$ that the contribution from this vertical contour is $\ll x^{m+b_{1}+\epsilon}$. Since $b_{1}$ can be taken as close to $-\frac{3}{4}$ as we wish, this proves Theorem 2.
+5. Proof of Theorem 3
+We first prove the following lemma.   Lemma 5.1 (Ng, 2004).
+Assuming the Riemann Hypothesis, the simplicity of all zeros, and the Gonek-Hejhal Conjecture, then the sums
+(5.1)  $T_{1}(b):=\sum_{\gamma}\frac{1}{|\gamma|^{b}|\zeta^{\prime}(\rho)|}\qquad\text{and}\qquad T_{2}(b):=\sum_{\gamma}\frac{1}{|\gamma|^{b}|\zeta^{\prime}(\rho)|^{2}}$
+both converge for any fixed number $b>1$. Assuming instead the Weak Mertens Conjecture these sums converge for any $b\geq 2$.
+This lemma is partially contained in [Ng04, Lemma 1].   Proof of Lemma 5.1.
+By the well-known unconditional estimate [Ing32, Theorem 25b]
+$U(T):=\sum_{0<\gamma\leq T}\frac{1}{\gamma}\ll\log^{2}T,$
+we have $\sum_{\gamma}\frac{1}{|\gamma|^{b}}$ converges for $b>1$ since
+$\begin{split}\sum_{0<\gamma\leq T}\frac{1}{\gamma^{b}}&=\int_{1}^{T}\frac{1}{t^{b-1}}\,dU(t)\\
+&=\frac{U(T)}{T^{b-1}}+(b-1)\int_{1}^{T}\frac{U(t)}{t^{b}}\,dt\\
+&\ll 1.\end{split}$
+Hence by Cauchy’s inequality
+$T_{1}(b)\leq\sqrt{T_{2}(b)\sum_{\gamma}\frac{1}{|\gamma|^{b}}},$
+and therefore when $b>1$ the convergence of $T_{1}(b)$ follows from the convergence of $T_{2}(b)$. By (1.15) the Weak Mertens Conjecture immediately shows $T_{2}(b)$ converges for $b\geq 2$. Denoting
+$V(T):=\sum_{0<\gamma\leq T}\frac{1}{|\zeta^{\prime}(\rho)|^{2}},$
+then for $b>1$
+$\begin{split}T_{2}(b)&=\int_{1}^{\infty}\frac{1}{t^{b}}\,dV(t)\\
+&=b\int_{1}^{\infty}\frac{V(t)}{t^{b+1}}\,dt\\
+&\ll 1,\end{split}$
+since by the Gonek-Hejhal Conjecture $V(t)\ll t$. ∎    Proof of Theorem 3.
+By (3.12) and the Riemann Hypothesis bounds used to obtain (4.3) we have
+$|a(\rho)|\ll\frac{1}{|\gamma|^{m-\frac{1}{2}-\epsilon}|\zeta^{\prime}(\rho)|}.$
+Here, assuming the simplicity of zeros, $a(\rho)$ is as defined in (1.8). Hence by Lemma 5.1 we have that $\sum_{\gamma}a(\rho)$ is absolutely convergent for $m\geq 2$ on the Gonek-Hejhal Conjecture and for $m\geq 3$ on the Weak Mertens Conjecture. To prove (1.18), by (1.10) we know that there exists a number $U$ satisfying $x^{5}\leq U\leq 2x^{5}$ for which, assuming the Riemann Hypothesis,
+$\begin{split}E_{m}(x)&=x^{m-\frac{3}{4}}\sum_{|\gamma|\leq U}a(\rho)x^{i\frac{\gamma}{2}}+O(x^{m-1+\epsilon})\\
+&=x^{m-\frac{3}{4}}\sum_{\gamma}a(\rho)x^{i\frac{\gamma}{2}}-x^{m-\frac{3}{4}}\sum_{|\gamma|>U}a(\rho)x^{i\frac{\gamma}{2}}+O(x^{m-1+\epsilon}).\end{split}$
+By Lemma 5.1,
+$\displaystyle\sum_{|\gamma|>U}a(\rho)x^{i\frac{\gamma}{2}}\ll\sum_{|\gamma|>U}\frac{1}{|\gamma|^{m-\frac{1}{2}-\epsilon}|\zeta^{\prime}(\rho)|}\leq\frac{1}{U^{\frac{1}{5}}}\sum_{|\gamma|>U}\frac{1}{|\gamma|^{m-\frac{3}{4}}|\zeta^{\prime}(\rho)|}\leq\frac{1}{U^{\frac{1}{5}}}\sum_{|\gamma|}\frac{1}{|\gamma|^{m-\frac{3}{4}}|\zeta^{\prime}(\rho)|}\ll\frac{1}{U^{\frac{1}{5}}}\ll\frac{1}{x},$
+for $m\geq 2$ on the Gonek-Hejhal conjecture and for $m\geq 3$ on the Weak Mertens Conjecture. Thus we obtain (1.18), and equations (1.19) and (1.20) are immediate consequences of (1.18). ∎
+6. Proof of Theorems 4 and 5
+It is well-known for the Mertens problem that the existence of a zero off the half-line or of a zero with multiplicity $m_{\rho}\geq 2$ creates large oscillations in the error term. Thus if $\rho=\Theta+i\gamma$ is a zero of multiplicity $m_{\rho}\geq 1$, then
+$M(x)=\Omega_{\pm}\left(x^{\Theta}\log^{m_{\rho}-1}x\right),$
+see [MV07, p. 467]. The same method implies for $E_{m}(x)$ that for $m\geq 1$
+(6.1)  $E_{m}(x)=\Omega_{\pm}\left(x^{m+\frac{\Theta}{2}-1}\log^{m_{\rho}-1}x\right),$
+and therefore in particular if the Riemann Hypothesis is false or if there is a zero that is not simple then (1.22) follows. Thus we are left to consider the case where the Riemann Hypothesis is true and all the zeros are simple, which we henceforth assume.
+Our proof is a simple application of a theorem of Ingham [Ing42]. Ingham stated his result in terms of Laplace transforms by making the change of variables $x=e^{u}$ in the Mellin transform; the form we give below is for the Mellin transform in the form given in [AS80], see also [BD04, Theorem 11.12]. Note we are considering here Mellin transforms that have a sequence of simple poles going to infinity on the line $s=\sigma_{0}$ symmetrically above and below the real axis.   Proposition (Ingham).
+Let $A(x)$ be a bounded Riemann integrable function in any finite interval $1\leq x\leq X$, and suppose that
+(6.2)  $\widehat{A}(s):=\int_{1}^{\infty}\frac{A(x)}{x^{s+1}}\,dx$
+converge for $\sigma>\sigma_{1}$ and $\widehat{A}(s)$ has an analytic continuation to $\sigma>\sigma_{0}$. Further, suppose we have a sequence of real numbers $0<\check{\gamma}_{1}<\check{\gamma}_{2}<\check{\gamma}_{3}<\ldots$, with $\check{\gamma}_{n}\to\infty$, and define $\check{\gamma}_{0}=0$ and $\check{\gamma}_{-n}=-\check{\gamma}_{n}$. Also define a corresponding sequence of complex numbers $r_{n}\neq 0$, $r_{-n}=\overline{r}_{n}$, and $r_{0}$ real and allowed to be zero. By (6.2) we obtain the Mellin transform pair, for any $T>0$,
+(6.3)  $S_{T}(x)=x^{\sigma_{0}}\sum_{|\check{\gamma}_{n}|\leq T}r_{n}x^{i\check{\gamma}_{n}},\qquad\widehat{S}_{T}(s)=\sum_{|\check{\gamma}_{n}|\leq T}\frac{r_{n}}{s-(\sigma_{0}+i\check{\gamma}_{n})}.$
+If $\widehat{A}(s)-\widehat{S}_{T}(s)$ can be analytically continued to the region $\sigma\geq\sigma_{0}$, $-T\leq t\leq T$, for some $T>0$, then we have
+(6.4)  $\liminf_{x\to\infty}\frac{A(x)}{x^{\sigma_{0}}}\leq S_{T}^{*}(x_{0})\leq\limsup_{x\to\infty}\frac{A(x)}{x^{\sigma_{0}}},$
+for any real number $x_{0}$, where
+(6.5)  $S_{T}^{*}(x)=\sum_{|\check{\gamma}_{n}|\leq T}\left(1-\frac{|\check{\gamma}_{n}|}{T}\right)r_{n}x^{i\check{\gamma}_{n}}=r_{0}+2\,{\rm Re}\sum_{0<\check{\gamma}_{n}\leq T}\left(1-\frac{\check{\gamma}_{n}}{T}\right)r_{n}x^{i\check{\gamma}_{n}}.$
+Notice
+$x^{\sigma_{0}}S_{T}^{*}(x)=\frac{1}{T}\int_{0}^{T}S_{t}(x)\,dt$
+has smoothed out some of the variation in $S_{T}(x)$, but in applications where we take $T\to\infty$ there is no loss in using $S_{T}^{*}(x)$ in place of $S_{T}(x)$. In numerical work however where $T$ is fixed, there is a better choice than $S_{T}^{*}(x)$, see [OtR85] and [BT15].
+To apply this Proposition to $E_{m}(x)$, we note by integration by parts that for $\sigma>1$
+$\int_{1}^{\infty}\frac{S_{m}(x)}{x^{s+m+1}}\,dx=\sum_{k=1}^{\infty}\mathfrak{S}(k)\int_{k}^{\infty}\frac{(x-k)^{m}}{x^{s+m+1}}\,dx=\frac{m!}{s(s+1)(s+2)\cdots(s+m)}F(s),$
+which may also be obtained from (2.4) and (2.5) with the Mellin inversion formula. On substituting (1.7) into this equation we obtain
+$\int_{1}^{\infty}\frac{E_{m}(x)}{x^{s+m+1}}\,dx=\frac{m!}{s(s+1)(s+2)\cdots(s+m)}F(s)-\frac{\frac{1}{m+1}}{s-1}+\frac{\frac{1}{2}}{s^{2}}-\frac{\frac{1}{2}(H_{m}-\gamma-\log 2\pi)}{s}.$
+The case $m=1$ was used in [GS20]. In the Proposition, we take
+$A(x)=\frac{E_{m}(x)}{x^{m}},\qquad\widehat{A}(s)=\frac{m!}{s(s+1)(s+2)\cdots(s+m)}F(s)-\frac{\frac{1}{m+1}}{s-1}+\frac{\frac{1}{2}}{s^{2}}-\frac{\frac{1}{2}(H_{m}-\gamma-\log 2\pi)}{s},$
+and see from Lemmas 2.1 and 2.2 that $\widehat{A}(s)$ is analytic for $\sigma>-\frac{3}{4}$ and meromorphic for $\sigma>-1$ with simple poles at $s=\frac{\rho}{2}-1=-\frac{3}{4}+i\frac{\gamma}{2}$, where $\rho$ are the complex zeros of $\zeta(s)$, and the residues at these simple poles are $a(\rho)$. Thus in the Proposition we have $\sigma_{0}=-\frac{3}{4}$, $\check{\gamma}_{n}=\frac{\gamma_{n}}{2}$, $r_{0}=0$, and $r_{n}=a(\rho_{n})$. Therefore we conclude that for any number $x_{0}$
+(6.6)  $\liminf_{x\to\infty}\frac{E_{m}(x)}{x^{m-\frac{3}{4}}}\leq 2\ {\rm Re}\ \sum_{0<\gamma_{n}\leq 2T}\left(1-\frac{\gamma_{n}}{2T}\right)a(\rho_{n})(x_{0})^{i\frac{\gamma_{n}}{2}}\leq\limsup_{x\to\infty}\frac{E_{m}(x)}{x^{m-\frac{3}{4}}}.$     Proof of Theorem 4.
+Since $\gamma_{1}=14.134725\ldots$ and $\gamma_{2}=21.022039\ldots$, we choose $T=10$ in (6.6), and obtain
+$\liminf_{x\to\infty}\frac{E_{m}(x)}{x^{m-\frac{3}{4}}}\leq 2\left(1-\frac{\gamma_{1}}{20}\right){\rm Re}\left(a(\rho_{1})(x_{0})^{i\frac{\gamma_{1}}{2}}\right)\leq\limsup_{x\to\infty}\frac{E_{m}(x)}{x^{m-\frac{3}{4}}}.$
+We can clearly find values for $x_{0}$ so that
+$a(\rho_{1})(x_{0})^{i\frac{\gamma_{1}}{2}}=|a(\rho_{1})|e^{i(\arg(a(\rho_{1})+\frac{\gamma_{1}}{2}\log(x_{0}))}=\pm|a(\rho_{1})|,$
+and Theorem 4 follows. ∎    Proof of Theorem 5.
+We will prove the limsup parts of theorem since the liminf is handled the same way. Pick an $\epsilon>0$. If the imaginary parts of the zeros are linearly independent over the integers, by Kronecker’s theorem we can find values of $x_{0}=x_{0}(T)$ so that
+(6.7)  $\limsup_{x\to\infty}\frac{E_{m}(x)}{x^{m-\frac{3}{4}}}\geq 2\ {\rm Re}\sum_{0<\gamma_{n}\leq 2T}\left(1-\frac{\gamma_{n}}{2T}\right)a(\rho_{n})(x_{0})^{i\frac{\gamma_{n}}{2}}>2(1-\epsilon)\sum_{0<\gamma_{n}\leq 2T}\left(1-\frac{\gamma_{n}}{2T}\right)|a(\rho_{n})|.$
+Case 1. Suppose $\sum_{\gamma}|a(\rho)|$ diverges. Then (1.22) holds since
+$\limsup_{x\to\infty}\frac{E_{m}(x)}{x^{m-\frac{3}{4}}}\gg\sum_{0<\gamma_{n}\leq T}|a(\rho_{n})|\to\infty,\qquad\text{as}\ \ T\to\infty.$
+Case 2. Suppose $c_{m}=\sum_{\gamma}|a(\rho)|$ converges. With the $\epsilon$ in (6.7), we have on taking $T$ sufficiently large
+$\begin{split}\limsup_{x\to\infty}\frac{E_{m}(x)}{x^{m-\frac{3}{4}}}&>2(1-\epsilon)\sum_{0<\gamma_{n}\leq 2\epsilon T}\left(1-\frac{\gamma_{n}}{2T}\right)|a(\rho_{n})|\\
+&>2(1-\epsilon)^{2}\sum_{0<\gamma_{n}\leq 2\epsilon T}|a(\rho_{n})|\\
+&>(1-\epsilon)^{3}c_{m}.\end{split}$
+and we conclude $\limsup_{x\to\infty}\frac{E_{m}(x)}{x^{m-\frac{3}{4}}}\geq c_{m}$ and (1.23) follows.
+It remains to prove that $\sum_{\gamma}|a(\rho)|$ diverges when $m=1$. By (3.5) and (3.12) we have
+$\begin{split}|a(\rho)|&\asymp\frac{|\zeta(\frac{\rho}{2}-1)|\zeta(\frac{\rho}{2})|}{|\rho^{2}\zeta^{\prime}(\rho)|}\\
+&\asymp\frac{|\zeta(2-\frac{\rho}{2})|\zeta(1-\frac{\rho}{2})|}{|\rho^{\frac{1}{2}}\zeta^{\prime}(\rho)|}\\
+&\gg\frac{1}{|\rho^{\frac{1}{2}+\epsilon}\zeta^{\prime}(\rho)|},\end{split}$
+since assuming the Riemann Hypothesis $\left|\frac{1}{\zeta(s)}\right|=O((|t|+3)^{\epsilon})$ for $\sigma>\frac{1}{2}$, see [Tit86, Eq. (14.2.6)]. By Theorem 15.6 of [MV07], the Riemann Hypothesis implies that
+$\sum_{0<\gamma\leq T}\frac{1}{|\zeta^{\prime}(\rho)|}\gg T,$
+and the divergence follows from
+$\sum_{0<\gamma\leq T}|a(\rho)|\gg\sum_{0<\gamma\leq T}\frac{1}{|\gamma^{\frac{1}{2}+\epsilon}\zeta^{\prime}(\rho)|}\gg\frac{1}{T^{\frac{1}{2}+\epsilon}}\sum_{0<\gamma\leq T}\frac{1}{|\zeta^{\prime}(\rho)|}\gg T^{\frac{1}{2}-\epsilon}.$
+∎
+References
+[AS80]  Anderson, Robert J. Anderson and H. M. Stark, Oscillation theorems, Analytic number theory (Philadelphia, Pa., 1980), 79–106, Lecture Notes in Math., 899, Springer, Berlin-New York, 1981.
+[BBHKS71]  P. T. Bateman, J. W. Brown, R. S. Hall, K. E. Kloss, and R. M. Stemmler, Linear relations connecting the imaginary parts of the zeros of the zeta function, Computers in number theory: Proceedings of the Science Research Council Atlas Symposium, No. 2, 1971, 11–19.
+[BD04]  Paul T. Bateman and Harold G. Diamond, Analytic Number Theory, An Introductory Course, World Scientific, Singapore, 2004.
+[BT15]  D. G. Best and T. S. Trudgian, Linear relations of zeroes of the zeta-function, Math. Comp. 84 (2015), no. 294, 2047–2058.
+[BJ32]  H. Bohr and B. Jessen, One more proof of Kronecker’s theorem, J. London Math. Soc. 7 (1932), 274–275.
+[FG95]  J. B. Friedlander and D. A. Goldston, Some Singular Series Averages and the distribution of Goldbach numbers in short intervals, Illinois Journal of Mathematics 39, No. 1, Spring 1995, 158–180.
+[GL17]  Wenxu Ge and Huake Liu, On the singular series for primes in arithmetic progressions, Lithuanian Mathematical Journal, 57, no. 3, 2017, 294–318.
+[GM87]  D. A. Goldston and H. L. Montgomery, Pair correlation of zeros and primes in short intervals, Analytic Number Theory and Diophantine Problems (A. C. Adolphson et al., eds.), Proc. of a Conference at Oklahoma State University (1984), Birkhauser Verlag, 1987, 183–203.
+[GZHN17]  D. A. Goldston, Julian Ziegler Hunts, Timothy Ngotiaoco, The tail in the singular series for the prime pair and Goldbach problems, Functiones et Approximatio, 56.1 (2017), 117–141.
+[GS20]  D. A. Goldston and Ade Irma Suriajaya, The error term in the Cesàro mean of the prime pair singular series, arXiv:2007.14616 (submitted).
+[GV96]  D. A. Goldston and R. C. Vaughan, On the Montgomery-Hooley asymptotic formula, Sieve Methods, Exponential Sums, and their Application in Number Theory, Greaves, Harman, Huxley Eds., Cambridge University Press, (1996), 117–142.
+[Gon89]  S. M. Gonek, On negative moments of the Riemann zeta-function, Mathematika 36 (1989), 71–88.
+[HL19]  G. H. Hardy and J. E. Littlewood, Note on Messrs. Shah and Wilson’s paper entitled: On an empirical formula connected with Goldbach’s Theorem, Proceedings of the Cambridge Philosophical Society, vol. 19 (1919), 245–254. Reprinted as pp. 535–544 in Collected Papers of G. H. Hardy, Vol. I, Clarendon Press, Oxford University Press, Oxford, 1966.
+[HL22]  G. H. Hardy and J. E. Littlewood, Some problems of ‘Partitio numerorum’; III: On the expression of a number as a sum of primes, Acta Math. 44 (1922), no. 1, 1–70. Reprinted as pp. 561–630 in Collected Papers of G. H. Hardy, Vol. I, Clarendon Press, Oxford University Press, Oxford, 1966.
+[Hej89]  D. Hejhal, On the distribution of $\log|\zeta^{\prime}(\frac{1}{2}+it)|$, Number Theory, Trace formula and Discrete Groups, Symposium in Honor of Atle Selberg, Oslo, Norway, July 14-21, 1987, edited by K. E. Aubert, E. Bombieri, and D. Goldfeld, Academic Press, San Diego, 1989, 343–370.
+[Ing32]  A. E. Ingham, The Distribution of Prime Numbers, Cambridge Tracts in Mathematics and Mathematical Physics 30, Cambridge Univ. Press, Cambridge, 1932.
+[Ing42]  A. E. Ingham, On two conjectures in the theorem of numbers, Amer. J. Math. 64 (1942), 313–319.
+[II17]  Tetsuya Inaba and Shōta Inoue, Riesz means of the Dedekind function II, arXiv:1705.05594.
+[Ino19]  Shōta Inoue, Relations among some conjectures on the Möbius function and the Riemann zeta-function, Acta Arithmetica 191.1 (2019), 1–32.
+[IK17]  Shōta Inoue and Isao Kiuchi, Riesz means of the Dedekind function, Kyushu J. Math. 71 (2017), no. 1, 105–114.
+[IK19]  Shōta Inoue and Isao Kiuchi, Riesz means of the Euler totient function, Funct. Approx. Comment. Math. 60 (2019), no. 1, 31–40.
+[Kat76]  Yitzhak Katznelson, An introduction to harmonic analysis, Second Corrected Edition, Dover Publications, Inc., New York, 1976.
+[MS02]  H. L. Montgomery and K. Soundararajan, Beyond pair correlation, Paul Erdős and his mathematics, I (Budapest, 1999), 507–514, Bolyai Soc. Math. Stud., 11, Janos Bolyai Math. Soc., Budapest, 2002.
+[MV07]  H. L. Montgomery and R. C. Vaughan, Multiplicative Number Theory, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, Cambridge, 2007.
+[Ng04]  Nathan Ng, The distribution of the summatory function of the Möbius function, Proc. London Math. Soc. (3) 89 (2004), 361–389.
+[OtR85]  A. M. Odlyzko and H. J. J. te Riele, Disproof of the Mertens conjecture, J. reine angew. Math. 357 (1985), 138–160.
+[RS91]  K. Ramachandra and A. Sankaranarayanan, Notes on the Riemann zeta-function, J. Indian Math. Soc. 57 (1991) 67–77.
+[Ran40]  R. A. Rankin, The difference between consecutive prime numbers, II, Proc. Cambridge Philos. Soc. 36 (1940), 255–266.
+[Tru15]  Tim Trudgian, Explicit bounds on the logarithmic derivative and the reciprocal of the Riemann zeta-function,  Functiones et Approximatio 52.2 (2015), 253–261.
+[SS19]  Biswajyoti Saha and Ayyadurai Sankaranarayanan, On estimates of the Mertens function, International Journal of Number Theory, 15, No. 2 (2019), 327–337.
+[SS13]  A. Sankaranarayanan and Saurabh Kumar Singh, On the Riesz means of $\frac{n}{\phi(n)}$, Hardy-Ramanujan Journal, Hardy-Ramanujan Society, 36, (2013), 8–20.
+[SS14]  Ayyadurai Sankaranarayanan and Saurabh Kumar Singh, On the Riesz means of $\frac{n}{\phi(n)}$-II, Arch. Math. 103 (2014), 329–343.
+[Tit86]  E. C. Titchmarsh, The Theory of the Riemann Zeta-Function, 2nd ed., revised by D. R. Heath-Brown, Clarendon (Oxford), 1986.
+[Vau01]  R. C. Vaughan, On a variance associated with the distribution of primes in arithmetic progressions, Proc. London Math. Soc. (3) 82 (2001), 533–553.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

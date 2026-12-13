@@ -1,0 +1,315 @@
+Bounded intervals containing a given number of primes              Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract
+1 Introduction
+2 Application of Maynard’s sieve for linear forms
+3 Evaluation of the number of intervals containing a given number of primes
+4 A lower bound for the ratio of integrals in Maynard’s sieve
+5 Acknowledgements
+References      License: arXiv.org perpetual non-exclusive license   arXiv:2609.18414v1 [math.NT] 16 Sep 2026
+Bounded intervals containing a given number of primes   Keiju Sono  Abstract
+Let $m$ be a non-negative integer and $f(x)$ a positive, non-decreasing function satisfying certain conditions. We give an explicit lower bound for the number of integers $n\leq x$ such that $\#([n,n+f(n)]\cap\mathbb{P})=m$ for sufficiently large $x$, where $\mathbb{P}$ denotes the set of prime numbers. This work extends the results of Mastrostefano in [6], [7] and of Freiberg in [1], and also makes the lower bound in [7] explicit. In addition, we show that if the interval length is sufficiently large, then there exist infinitely many bounded intervals of the same length that contain exactly a prescribed number of primes. 00 0 2020 Mathematics Subject Classification. 11N36 00 0 Key Words and Phrases. Small gaps between primes, Maynard-Tao sieve
+1 Introduction
+The distribution of prime numbers in short intervals is a central topic in analytic number theory. In particular, since the introduction of the GPY sieve [2]-[5] and the breakthroughs of Zhang [11] and Maynard [8], this field has continued to develop rapidly. The main objective of this area is to clarify how many prime numbers can be contained in intervals of a given length. For example, Zhang proved that, for $H=7.0\times 10^{7}$, there exist infinitely many positive integers $n$ such that the interval $[n,n+H]$ contains at least two primes.
+This result was soon sharpened : Maynard proved the same claim for $H=600$, and the DHJ Polymath [10] further reduced $H$ to $246$. Maynard also showed that for any $m\in\mathbb{N}$, there exists a positive integer $H_{m}\asymp m^{3}e^{4m}$ such that for infinitely many positive integers $n$, the interval $[n,n+H_{m}]$ contains at least $m$ primes.
+On the other hand, studying the existence of intervals of fixed length containing exactly a given number of primes is more delicate, as it requires not only adapting the Maynard-Tao sieve but also precise estimates of the number of primes. Several results are known in the cases where the length of the interval increases slowly as $x\to\infty$. Freiberg [1] proved that for any fixed real number $\lambda$ and any non-negative integer $m$, if $x$ is sufficiently large in terms of $\lambda$ and $m$, then
+$\#\{n\leq x\;|\;\#([n,n+\lambda\log n]\cap\mathbb{P})=m\}\geq x^{1-\varepsilon(x)},$
+where $\mathbb{P}$ denotes the set of primes and $\varepsilon(x)$ is a certain function that tends to zero as $x\to\infty$. Mastrostefano [6] sharpened Freiberg’s result and showed that the left-hand side of the above is $\gg_{m}x/\log x$. Shortly thereafter, he also proved that there exists a positive proportion of integers $n\leq x$ such that the interval $[n,n+\lambda\log n]$ contains exactly $m$ primes. More specifically, he proved that
+$d_{\lambda,m}(x):=\frac{\#\{n\leq x\;|\;\#([n,n+\lambda\log n]\cap\mathbb{P})=m\}}{x}\gg\lambda^{k+1}e^{-Dk^{4}\log k}$
+for a certain absolute constant $D>0$, if $x$ is sufficiently large in terms of $m$ and $\lambda$, where $k=C\exp(49m/C^{\prime})$ for some positive constants $C$, $C^{\prime}$.
+The main aim of this paper is to provide an explicit evaluation of the proportion of positive integers $n\leq x$ for which more general intervals of the form $[n,n+f(n)]$ contain exactly $m$ primes, where $f$ is a non-decreasing function that satisfies certain conditions. For two functions $f(x)$ and $g(x)$, we write $f(x)\ll g(x)$, or equivalently, $f(x)=O(g(x))$, if there exists a constant $C>0$, independent of $x$, such that $|f(x)|\leq Cg(x)$ holds for all sufficiently large $x$. The constant $C$ is called the implied constant.
+We prove the following theorem.   Theorem 1.1.
+Let $m$ be a sufficiently large positive integer and put $k=\lfloor\exp(245m)\rfloor$. Let $f(x)$ be a non-decreasing function with $f(x)\geq 8e^{\gamma}k\log k$ $($$\gamma=0.57721\ldots$ denotes the Euler-Mascheroni constant$)$ and
+$f(x)\leq\frac{C}{k^{4}\log^{2}k}\log x$  (1.1)
+for any fixed absolute constant $C>0$ and any sufficiently large $x$, and
+$f(32xf(x))\leq 2f(x).$  (1.2)
+Put $g(x):=20xf(x)$. Then, for any sufficiently large $x$, we have
+$\#\{n\leq x\;|\;\#([n,n+f(n)]\cap\mathbb{P})=m\}\gg\frac{x}{k^{2}\log k}e^{-3k^{4}\log k}\left(\frac{f(g^{-1}(x))}{\log g^{-1}(x)}\right)^{k}.$  (1.3)
+Here, the implied constant is independent of $m$ and $x$. Furthermore, the same estimate remains valid even under the additional condition that ”all primes in the interval $[n,n+f(n)]$ are at least $\gg\frac{f(g^{-1}(x))}{k\log k}$ apart” to the set of the left-hand side.
+As another example besides Mastrostefano’s case $f(x)=\lambda\log x$, $f(x)=\log\log x$ also satisfies the conditions of Theorem 1.1. As a corollary to the above theorem, we obtain the following result, which is an explicit version of Mastrostefano’s theorem in [7].   Corollary 1.2.
+Let $m$ be a sufficiently large positive integer and set $k=\lfloor\exp(245m)\rfloor$. Then, for any constant $\lambda$ with $0<\lambda\ll k^{-4}\log^{-2}k$ and any sufficiently large $x$, we have
+$\#\{n\leq x\;|\;\#([n,n+\lambda\log n]\cap\mathbb{P})=m\}\gg x\frac{\lambda^{k}}{k^{2}\log k}e^{-3k^{4}\log k}.$
+The implied constant is independent of $m$ and $x$.
+The function $g^{-1}(x)$ is somewhat difficult to handle. The following estimate can be used as a simplified version.   Corollary 1.3.
+Let $m$ be a sufficiently large positive integer and put $k=\lfloor\exp(245m)\rfloor$. Suppose that $f$ is a differentiable function that satisfies the conditions of Theorem 1.1 and $\frac{f^{\prime}(x)}{f(x)}\leq\frac{1}{x\log x}$. Then, for any sufficiently large $x$, we have
+$\#\{n\leq x\;|\;\#([n,n+f(n)]\cap\mathbb{P})=m\}\gg\frac{xe^{-3k^{4}\log k}}{k^{2}\log k}\left(\frac{f(x)}{\log x}\right)^{k}.$
+The implied constant is independent of $x$ and $m$. In particular, if $f$ satisfies these conditions, then there exist infinitely many positive integers $n$ that satisfy $\#([n,n+f(n)]\cap\mathbb{P})=m$.
+Finally, in case where the interval lengths are bounded, the following result is obtained.   Corollary 1.4.
+Let $m$ be a sufficiently large positive integer and put $k=\lfloor\exp(245m)\rfloor$. Let $C_{k}$ be an arbitrary positive constant such that $C_{k}\geq 8e^{\gamma}k\log k$. Then, for any sufficiently large $x$, we have
+$\#\{n\leq x\;|\;\#([n,n+C_{k}]\cap\mathbb{P})=m\}\gg\frac{xe^{-3k^{4}\log k}}{k^{2}\log k}\left(\frac{C_{k}}{\log\frac{x}{20C_{k}}}\right)^{k}.$
+The implied constant is independent of $x$ and $m$. In particular, there exist infinitely many positive integers $n$ that satisfies $\#([n,n+C_{k}]\cap\mathbb{P})=m$.    Remark 1.5.
+Maynard [8] showed that there exist infinitely many positive integers $n$ such that the bounded interval $[n,n+C]$ contains at least $m$ primes if $C\geq m^{3}e^{4m}$. While the value $m^{3}e^{4m}$ is significantly smaller than $8e^{\gamma}k\log k(\asymp me^{245m})$, it seems difficult to prove the existence of infinitely many intervals of fixed length $\asymp m^{3}e^{4m}$ containing **exactly** $m$ primes, based solely on Maynard’s argument.
+2 Application of Maynard’s sieve for linear forms
+Let $\mathbb{P}$ denote the set of all primes. For any set $S\subset\mathbb{N}$, denote its characteristic function by $\mathbf{1}_{S}$. For $k$ distinct integers $h_{i}$ ($i=1,\ldots,k$), we say that the set ${\cal H}=\{h_{1},\ldots,h_{k}\}$ is admissible if the set of residue classes $\{h_{i}\;(\textrm{mod}\;p)\;|\;i=1,\ldots,k\}$ is a proper subset of $\mathbb{Z}/p\mathbb{Z}$ for any $p\in\mathbb{P}$. More generally, the set ${\cal L}=\{L_{1},\ldots,L_{k}\}$ consisting of $k$ distinct linear forms
+$L_{i}(n)=a_{i}n+b_{i}\quad(a_{i},b_{i}\in\mathbb{Z})$
+$(i=1,\ldots,k)$ is called admissible if for any $p\in\mathbb{P}$, there exists some integer $n=n_{p}\in\mathbb{Z}$ such that
+$L_{1}(n)\cdots L_{k}(n)\not\equiv 0\quad(\mathrm{mod}\;p).$
+In particular, if these linear forms are of the form $L_{i}(n)=gn+h_{i}$ ($g\in\mathbb{N}$, $h_{1},\ldots,h_{k}\in\mathbb{Z}$) for $i=1,\ldots,k$, then it follows that ${\cal L}=\{L_{1},\ldots,L_{k}\}$ is admissible if and only if ${\cal H}=\{h_{1},\ldots,h_{k}\}$ is so. Let $\varphi$ denote Euler’s totient function. The following proposition is an adaptation of Maynard’s sieve ([9], Proposition 6.1) to our situation.   Proposition 2.1.
+Let $x$ be a sufficiently large real number and $k$ a sufficiently large positive integer with $k\leq(\log x)^{\frac{1}{5}}$. Suppose that ${\cal H}=\{h_{1},\ldots,h_{k}\}$ is an admissible set with $0<h_{1}<\cdots<h_{k}<f(x)$, where $f(x)$ is a non-decreasing function with $f(x)\geq 1$, $f(x)\ll_{\varepsilon}x^{\varepsilon}$ as $x\to\infty$, and put ${\cal L}=\{gn+h_{1},\ldots,gn+h_{k}\}$. Put $\eta=\frac{c}{500k^{2}}$, where $c>0$ is a fixed constant. Put $R:=x^{\frac{1}{24}}$, and suppose $k^{-4}\leq\rho\leq\frac{1}{80}$. Let $B$ be an integer which is either $1$ or a prime number satisfying $\log\log x^{\eta}\ll B\ll x^{2\eta}$. Define a subset of positive integers $S(\rho,B)$ by
+$S(\rho,B)=\{n\in\mathbb{N}\;|\;p|n\Rightarrow(p>x^{\rho}\;\mathrm{or}\;p|B)\}.$
+Finally, let $g$ be a square-free positive integer in $[6f(x),8f(x)]$ which is coprime to $B$. Then, there exists a non-negative weight $w_{n}=w_{n}({\cal H})$ that satisfies
+$w_{n}\ll(\log R)^{2k}\prod_{i=1}^{k}\underset{p\nmid B}{\prod_{p|gn+h_{i}}}4$  (2.1)
+and the following estimates hold.
+$\sum_{x<n\leq 2x}w_{n}=\left(1+O\left(\frac{1}{(\log x)^{\frac{1}{10}}}\right)\right)\frac{B^{k}}{\varphi(B)^{k}}\mathfrak{S}_{B}({\cal H})x(\log R)^{k}I_{k},$  (2.2)
+$\displaystyle\sum_{x<n\leq 2x}\mathbf{1}_{\mathbb{P}}(gn+h_{i})w_{n}$ $\displaystyle\geq\left(1+O\left(\frac{1}{(\log x)^{\frac{1}{10}}}\right)\right)\frac{B^{k-1}}{\varphi(B)^{k-1}}\mathfrak{S}_{B}({\cal H})\frac{\varphi(g)}{g}(\log R)^{k+1}J_{k}\sum_{x<n\leq 2x}\mathbf{1}_{\mathbb{P}}(gn+h_{i})$  (2.3)
+$\displaystyle+O\left(\frac{B^{k}}{\varphi(B)^{k}}\mathfrak{S}_{B}({\cal H})x(\log R)^{k-1}I_{k}\right),$
+$(i=1,\ldots,k)$, and
+$\displaystyle\sum_{x<n\leq 2x}\mathbf{1}_{S(\rho,B)}(gn+h)w_{n}$ $\displaystyle\ll\rho^{-1}\frac{\Delta_{\cal L}}{\varphi(\Delta_{\cal L})}\frac{B^{k+1}}{\varphi(B)^{k+1}}\mathfrak{S}_{B}({\cal H})x(\log R)^{k-1}I_{k}$  (2.4)
+for any integer $h\in[1,5f(x)]\backslash{\cal H}$, where
+$\Delta_{\cal L}:=g^{k+1}\prod_{i=1}^{k}|h-h_{i}|\neq 0.$
+Finally,
+$\sum_{x<n\leq 2x}\left(\sum_{\begin{subarray}{c}p|gn+h_{i}\\
+p<x^{\rho},p\nmid B\end{subarray}}1\right)w_{n}\ll\rho^{2}k^{4}(\log k)^{2}\frac{B^{k}}{\varphi(B)^{k}}\mathfrak{S}_{B}({\cal H})x(\log R)^{k}I_{k}$  (2.5)
+for $i=1,\ldots,k$. Here, $I_{k}$ and $J_{k}$ are some quantities depending only on $k$, $\mathfrak{S}_{B}({\cal H})=\mathfrak{S}_{g,B}({\cal H})$ is a quantity that depends only on $g$, $B$ and ${\cal H}$ satisfying
+$\mathfrak{S}_{B}({\cal H})\gg\frac{1}{\exp(O(k))},$  (2.6)
+and
+$I_{k}\gg(2k\log k)^{-k},\quad J_{k}\gg\frac{\log k}{k}I_{k}.$  (2.7)
+(For detailed definitions of the notation, see Proposition 6.1 of [9].)   Remark 2.2.
+The implied constant in (2.7) can be determined specifically. At the last of this paper, we will see that one can choose $w_{n}$ so that
+$J_{k}\geq\frac{1}{5}\frac{\log k}{k}I_{k}$  (2.8)
+holds for any sufficiently large $k$.
+Following Mastrostefano [7], consider the sum
+$S=\sum_{\cal H}^{\hskip 8.19447pt\hskip 8.19447pt*}\sum_{x<n\leq 2x}S({\cal H},n),$  (2.9)
+where
+$\displaystyle S({\cal H},n)$ $\displaystyle:=\left(\sum_{i=1}^{k}\mathbf{1}_{\mathbb{P}}(gn+h_{i})-m-k\sum_{i=1}^{k}\sum_{\begin{subarray}{c}p|gn+h_{i}\\
+p\leq x^{\rho},p\nmid B\end{subarray}}1-k\sum_{\begin{subarray}{c}h\leq 5f(x)\\
+(h,g)=1,h\not\in{\cal H}\end{subarray}}\mathbf{1}_{S(\rho,B)}(gn+h)\right)w_{n}({\cal H}),$  (2.10)
+for $g$ in the Proposition 2.1 and $\sum_{\cal H}^{*}$ denotes the sum over all admissible sets ${\cal H}=\{h_{1},\ldots,h_{k}\}$ with $k$ elements satisfying
+$0<h_{1}<h_{2}<\cdots<h_{k}<f(x),$
+$|h_{i}-h_{j}|>\frac{f(x)}{C_{0}}$
+for any $1\leq i\neq j\leq k$, where $k=O(1)$ and $C_{0}=C_{0}(k)$ is a quantity which depends only on $k$. (We will determine this specifically later.) The weight $w_{n}({\cal H})$ is that of the above proposition. Since the terms with $S({\cal H},n)>0$ only give positive contributions to $S$, and for such $n$ and ${\cal H}$,
+$k\sum_{i=1}^{k}\sum_{\begin{subarray}{c}p|gn+h_{i}\\
+p\leq x^{\rho},p\nmid B\end{subarray}}1=0$  (2.11)
+must hold. Hence in (2.1), the conditions $p|gn+h_{i}$ and $p\nmid B$ imply $p>x^{\rho}$. Therefore, by Proposition 2.1, it follows that
+$w_{n}\ll(\log R)^{2k}\prod_{i=1}^{k}\prod_{\begin{subarray}{c}p|gn+h_{i}\\
+p>x^{\rho},p\nmid B\end{subarray}}4.$
+Since $g\in[6f(x),8f(x)]$ and $0<h_{i}<f(x)$, we have $gn+h_{i}\leq 17xf(x)$. Put
+$n_{i}:=\#\{p\in\mathbb{P}\;|\;p|gn+h_{i},\;p>x^{\rho}\}.$
+Then
+$(x^{\rho})^{n_{i}}\leq gn+h_{i}\leq 17xf(x).$
+Combining this with $f(x)\ll x^{\varepsilon}$, it follows that $n_{i}\leq\frac{2}{\rho}$ for $i=1,\ldots,k$. Hence
+$\displaystyle w_{n}$ $\displaystyle\ll(\log R)^{2k}\prod_{i=1}^{k}4^{\frac{2}{\rho}}\ll(\log x)^{2k}\exp\left(\frac{4k}{\rho}\log 2\right).$
+Therefore,
+$S\ll k(\log x)^{2k}\exp\left(\frac{4k\log 2}{\rho}\right)\sum_{{\cal H}}^{\hskip 8.19447pt\hskip 8.19447pt*}\sum_{x<n\leq 2x}\mathbf{1}_{S({\cal H},n)>0}.$  (2.12)
+Furthermore, in order that $S({\cal H},n)>0$ holds, in addition to the condition (2.11), the following must also be satisfied.
+$\sum_{i=1}^{k}\mathbf{1}_{\mathbb{P}}(gn+h_{i})-m>0,$  (2.13)
+and
+$k\sum_{\begin{subarray}{c}h\leq 5f(x)\\
+(h,g)=1,h\not\in{\cal H}\end{subarray}}\mathbf{1}_{S(\rho,B)}(gn+h)=0.$  (2.14)
+Note that condition (2.11) implies that all of $gn+h_{1},\ldots,gn+h_{k}$ are divisible only by a prime $p$ with $p>x^{\rho}$ or $p|B$.
+Condition (2.13) ensures that at least $m+1$ of $gn+h_{1},\ldots,gn+h_{k}$ are primes.
+Finally, condition (2.14) implies that for any integers $1\leq h\leq 5f(x)$ with $h\not\in{\cal H}$, $gn+h$ is divisible by some prime $p\leq x^{\rho}$. (In fact, this statement directly follows from the definition if $(h,g)=1$. If $(h,g)>1$, then $gn+h$ is divisible by a common prime factor of $g$ and $h$, since $g,h\ll f(x)\ll x^{\varepsilon}<x^{\rho}$.) In particular, all $gn+h$ with $h\in[1,5f(x)]$, $h\not\in{\cal H}$ are not primes.
+Therefore, all primes in $[gn,gn+5f(x)]$ are contained in the set $\{gn+h_{1},\ldots,gn+h_{k}\}$ for some admissible set ${\cal H}=\{h_{1},\cdots,h_{k}\}$, and for any fixed $n$, there are no distinct admissible sets that give positive contributions to $S$. Consequently,
+$S\ll k(\log x)^{2k}\exp\left(\frac{4k\log 2}{\rho}\right)|I(x)|.$  (2.15)
+Here, the set $I(x)$ consists of the intervals of the form $[gn,gn+5f(x)]$, $x<n\leq 2x$ which have the property that there exists a unique admissible set ${\cal H}=\{h_{1},\ldots,h_{k}\}$ with $0<h_{1}<\ldots<h_{k}<f(x)$, $|h_{i}-h_{j}|>\frac{f(x)}{C_{0}}$ ($i\neq j$) such that
+$|[gn,gn+5f(x)]\cap\mathbb{P}|=|\{gn+h_{1},\ldots,gn+h_{k}\}\cap\mathbb{P}|\geq m+1$
+holds. Moreover, these intervals in $I(x)$ are disjoint, since such intervals are expressed by $[gn,gn+5f(x)]$, $[gm,gm+5f(x)]$ ($n<m$) and
+$gn+5f(x)<g(n+1)\leq gm,$
+since $g\geq 6f(x)$.
+Next, we give a lower bound for $S$. By substituting (2.2)-(2.5) into (2.10) and combining (2.9), we have
+$\displaystyle S$ $\displaystyle\geq\left(1+O\left(\frac{1}{(\log x)^{\frac{1}{10}}}\right)\right)\sum_{{\cal H}}^{\hskip 8.19447pt\hskip 8.19447pt*}\Bigg[\frac{B^{k-1}}{\varphi(B)^{k-1}}\mathfrak{S}_{B}({\cal H})\frac{\varphi(g)}{g}(\log R)^{k+1}J_{k}\sum_{x<n\leq 2x}\sum_{i=1}^{k}\mathbf{1}_{\mathbb{P}}(gn+h_{i})$  (2.16)
+$\displaystyle+O\left(\frac{kB^{k}}{\varphi(B)^{k}}\mathfrak{S}_{B}({\cal H})x(\log R)^{k-1}I_{k}\right)-m\frac{B^{k}}{\varphi(B)^{k}}\mathfrak{S}_{B}({\cal H})x(\log R)^{k}I_{k}$
+$\displaystyle+O\left(\rho^{2}k^{6}(\log k)^{2}\frac{B^{k}}{\varphi(B)^{k}}\mathfrak{S}_{B}({\cal H})x(\log R)^{k}I_{k}\right)$
+$\displaystyle+O\left(k\rho^{-1}\frac{B^{k+1}}{\varphi(B)^{k+1}}\mathfrak{S}_{B}({\cal H})x(\log R)^{k-1}I_{k}\sum_{\begin{subarray}{c}h\leq 5f(x)\\
+(h,g)=1,h\not\in{\cal H}\end{subarray}}\frac{\Delta_{{\cal L}}}{\varphi(\Delta_{{\cal L}})}\right)\Bigg].$
+By (2.7) of [6], we have
+$\frac{\varphi(B)}{B}\frac{\varphi(g)}{g}\sum_{i=1}^{k}\sum_{x<n\leq 2x}\mathbf{1}_{\mathbb{P}}(gn+h_{i})>\frac{kx}{2\log x},$  (2.17)
+and by replacing $\lambda\log x$ with $f(x)$ in the proof of Lemma 3.1 of the same paper, by almost the same argument it follows that
+$\sum_{\begin{subarray}{c}h\leq 5f(x)\\
+(h,g)=1,h\not\in{\cal H}\end{subarray}}\frac{\Delta_{{\cal L}}}{\varphi(\Delta_{{\cal L}})}\ll(\log k)f(x)$  (2.18)
+for $g\in[6f(x),8f(x)]$. By substituting (2.17), (2.18) into (2.16), we obtain
+$\displaystyle S$ $\displaystyle\gg\sum_{{\cal H}}^{\hskip 8.19447pt\hskip 8.19447pt*}\frac{B^{k}}{\varphi(B)^{k}}\mathfrak{S}_{B}({\cal H})x(\log R)^{k}$
+$\displaystyle\quad\times\left[kJ_{k}\frac{\log R}{2\log x}+O\left(\frac{kI_{k}}{\log R}\right)-mI_{k}+O(\rho^{2}k^{6}(\log k)^{2}I_{k})+O\left(\frac{k\log k}{\rho}\frac{B}{\varphi(B)}\frac{f(x)}{\log R}I_{k}\right)\right].$
+Set
+$\rho=k^{-3}(\log k)^{-1}.$  (2.19)
+Substituting this and $R=x^{\frac{1}{24}}$, and using (2.8), we obtain
+$\displaystyle S$ $\displaystyle\gg\sum_{{\cal H}}^{\hskip 8.19447pt\hskip 8.19447pt*}\frac{B^{k}}{\varphi(B)^{k}}\mathfrak{S}_{B}({\cal H})x(\log R)^{k}\left[\frac{I_{k}\log k}{240}+O\left(\frac{kI_{k}}{\log x}\right)-mI_{k}+O(I_{k})+O\left(k^{4}\log^{2}k\frac{f(x)}{\log x}I_{k}\right)\right].$  (2.20)
+If $f(x)$ satisfies
+$f(x)\leq\frac{C}{k^{4}\log^{2}k}\log x$  (2.21)
+for an arbitrarily fixed absolute constant $C$ and any $x\geq x_{0}=x_{0}(k)$, and
+$k=\lfloor\exp(245m)\rfloor,$  (2.22)
+then for any sufficiently large $m$, the sum of the terms in brackets in (2.20) becomes $\gg I_{k}$ uniformly for $x>10$, and combining this with $\frac{B}{\varphi(B)}\asymp 1$, it follows that
+$S\gg x(\log R)^{k}I_{k}\sum_{{\cal H}}^{\hskip 8.19447pt\hskip 8.19447pt*}\mathfrak{S}_{B}({\cal H}).$  (2.23)
+Since
+$I_{k}\gg(2k\log k)^{-k},\quad\mathfrak{S}_{B}({\cal H})\gg\exp(-O(k))$
+by (2.6) and (2.7), we obtain
+$\displaystyle S\gg x(\log x)^{k}e^{-k^{2}}\sum_{\begin{subarray}{c}{\cal H}=\{h_{1},\ldots,h_{k}\}:\mathrm{admissible}\\
+0<h_{1}<\cdots<h_{k}<f(x)\\
+|h_{i}-h_{j}|>\frac{f(x)}{C_{0}}\;(1\leq i\neq j\leq k)\end{subarray}}1.$  (2.24)
+We evaluate the number of admissible sets in (2.24) by using the method in [7]. First, from the interval $[0,f(x)]$, for each prime number $p$ less than or equal to $k$, in ascending order, remove all integers with the smallest number of elements in the residue class modulo $p$, and denote the resulted set by ${\cal A}$. By Mertens formula, we have
+$|{\cal A}|\geq f(x)\prod_{p\leq k}\left(1-\frac{1}{p}\right)\geq\frac{e^{-\gamma}f(x)}{2\log k}.$
+The set of $k$ distinct integers $\{h_{1},\ldots,h_{k}\}$ arbitrarily chosen from ${\cal A}$ is admissible. Next, we construct a subset $\{h_{1},\ldots,h_{k}\}$ that satisfies $|h_{i}-h_{j}|>\frac{f(x)}{C_{0}}$ $(\forall i\neq j$) from ${\cal A}$. Take $h_{1}\in{\cal A}$ arbitrarily. There are $|{\cal A}|$ ways to choose such $h_{1}$. Put ${\cal A}_{1}:={\cal A}$. Next, put
+${\cal A}_{2}:={\cal A}_{1}\backslash\left[h_{1}-\left\lfloor\frac{f(x)}{C_{0}}\right\rfloor,h_{1}+\left\lfloor\frac{f(x)}{C_{0}}\right\rfloor\right]$
+and choose $h_{2}\in{\cal A}_{2}$ arbitrarily. There are
+$|{\cal A}_{2}|\geq|{\cal A}|-2\left\lfloor\frac{f(x)}{C_{0}}\right\rfloor$
+ways to choose such $h_{2}$. Inductively, for $1\leq i\leq k$, once ${\cal A}_{i-1}$ are defined and $h_{i-1}\in{\cal A}_{i-1}$ are chosen, define ${\cal A}_{i}$ by
+${\cal A}_{i}:={\cal A}_{i-1}\backslash\left[h_{i-1}-\left\lfloor\frac{f(x)}{C_{0}}\right\rfloor,h_{i-1}+\left\lfloor\frac{f(x)}{C_{0}}\right\rfloor\right]$
+and choose $h_{i}\in{\cal A}_{i}$ arbitrarily. There are
+$|{\cal A}_{i}|\geq|{\cal A}|-2(i-1)\left\lfloor\frac{f(x)}{C_{0}}\right\rfloor$
+ways to choose such $h_{i}$. In this way, an admissible set ${\cal H}=\{h_{1},\ldots,h_{k}\}$ is constructed, and this satisfies the condition $|h_{i}-h_{j}|>\frac{f(x)}{C_{0}}$ for $i\neq j$, and taking the order $0<h_{1}<h_{2}<\ldots<h_{k}$ into account, the number of such admissible sets is
+$\displaystyle\frac{1}{k!}\prod_{i=1}^{k}|{\cal A}_{i}|$ $\displaystyle\geq\frac{1}{k^{k}}\prod_{i=1}^{k}\left(|{\cal A}|-2(i-1)\left\lfloor\frac{f(x)}{C_{0}}\right\rfloor\right)$
+$\displaystyle\geq\frac{1}{k^{k}}\left(\frac{e^{-\gamma}f(x)}{2\log k}-2(k-1)\left\lfloor\frac{f(x)}{C_{0}}\right\rfloor\right)^{k}.$
+We set
+$C_{0}=8e^{\gamma}k\log k.$  (2.25)
+Then
+$\frac{1}{k!}\prod_{i=1}^{k}|{\cal A}_{i}|\geq\frac{1}{k^{k}}\left(\frac{e^{-\gamma}f(x)}{4\log k}\right)^{k}\geq e^{-k^{2}}f(x)^{k}.$
+This gives a lower bound for the sum in (2.24). Therefore,
+$S\gg x(\log x)^{k}e^{-2k^{2}}f(x)^{k}.$  (2.26)
+Combining this with (2.19) and (2.15), we have
+$k(\log x)^{2k}\exp\left(4(\log 2)k^{4}\log k\right)|I(x)|\gg x(\log x)^{k}e^{-2k^{2}}f(x)^{k}.$
+Consequently, we have
+$|I(x)|\gg\frac{x}{k}e^{-3k^{4}\log k}\left(\frac{f(x)}{\log x}\right)^{k}.$  (2.27)
+Here, the implied constant above is independent of $k,x$.
+3 Evaluation of the number of intervals containing a given number of primes
+Let $I$ be an interval which is an element of $I(x)$ in (2.15) and $m,k$ the integers introduced in the previous section. Then, for some integer $n$ with $x<n\leq 2x$ and a unique admissible set ${\cal H}=\{h_{1},\ldots,h_{k}\}$ with $0<h_{1}<\ldots<h_{k}<f(x)$ and $|h_{i}-h_{j}|>\frac{f(x)}{C_{0}}$ ($\forall i\neq j$) ($C_{0}$ is given by (2.25)), we have $I=[gn,gn+5f(x)]$ and
+$\#([gn,gn+5f(x)]\cap\mathbb{P})=\#(\{gn+h_{1},\ldots,gn+h_{k}\}\cap\mathbb{P})\geq m+1.$
+Put $N_{j}=gn+j$, $I_{j}=[N_{j},N_{j}+f(N_{j})]$ for $j=0,\ldots,\lfloor f(N_{0})\rfloor$. Then the followings hold. Fact 1. $I_{j}\subset I$ for $j=0,\ldots,\lfloor f(N_{0})\rfloor$. In fact, $N_{j}=gn+j\geq gn$, and since $f$ is non-decreasing and $f(N_{0})=f(gn)<gn$,
+$\displaystyle N_{j}+f(N_{j})$ $\displaystyle=gn+j+f(gn+j)$
+$\displaystyle\leq gn+\lfloor f(N_{0})\rfloor+f(gn+\lfloor f(N_{0})\rfloor)$
+$\displaystyle\leq gn+f(gn)+f(2gn)$
+$\displaystyle\leq gn+5f(x)$
+for $g\in[6f(x),8f(x)]$. Note that the last inequality holds if
+$f(16xf(x))+f(32xf(x))\leq 5f(x),$  (3.1)
+and this inequality holds when $f$ is non-decreasing and satisfies (1.2). Fact 2. If $j=h_{1}$, then
+$I_{j}\cap\{gn+h_{1},\ldots,gn+h_{k}\}=\{gn+h_{1},\ldots,gn+h_{k}\}.$  (3.2)
+In fact,
+$\displaystyle I_{h_{1}}=[N_{h_{1}},N_{h_{1}}+f(N_{h_{1}})]=[gn+h_{1},gn+h_{1}+f(gn+h_{1})],$
+and $h_{1}+f(gn+h_{1})\geq h_{k}$, since the left-hand side is at least $f(6xf(x))$ whereas the right-hand side is less than $f(x)$. Fact 3. If $j=\lfloor f(N_{0})\rfloor$, then
+$I_{j}\cap\{gn+h_{1},\ldots,gn+h_{k}\}=\emptyset.$  (3.3)
+In fact, we have
+$I_{\lfloor f(N_{0})\rfloor}=[N_{\lfloor f(N_{0})\rfloor},N_{\lfloor f(N_{0})\rfloor}+f(\lfloor f(N_{0})\rfloor)]=[gn+\lfloor f(gn)\rfloor,gn+\lfloor f(gn)\rfloor+f(\lfloor f(gn)\rfloor)],$
+and since $f(x)$ is non-decreasing, $f(x)\geq 1$ and $g\geq 6f(x)$, it follows that
+$\lfloor f(gn)\rfloor\geq\lfloor f(6xf(x))\rfloor>f(x)>h_{k}.$
+Hence (3.3) holds. Fact 4. If
+$|I_{j}\cap\mathbb{P}|>|I_{j+1}\cap\mathbb{P}|,$  (3.4)
+then
+$|I_{j}\cap\mathbb{P}|=|I_{j+1}\cap\mathbb{P}|+1.$  (3.5)
+In fact, since
+$I_{j}=[gn+j,gn+j+f(gn+j)],\quad I_{j+1}=[gn+j+1,gn+j+1+f(gn+j+1)],$
+the inequality (3.4) holds only when $gn+j$ is a prime and the semi-open interval $(gn+j+f(gn+j),gn+j+1+f(gn+j+1)]$ does not contain any prime. In this case, $I_{j}$ contains one more prime number than $I_{j+1}$ by $gn+j$. Hence (3.5) holds. Put
+$\tilde{j}:=\max\{0\leq j\leq\lfloor f(N_{0})\rfloor\;\;\vline\;\;|I_{j}\cap\mathbb{P}|\geq m+1\}.$
+Then $N_{\tilde{j}}=gn+\tilde{j}$ is a prime and $|I_{\tilde{j}+1}\cap\mathbb{P}|=m$. Now, by this and the properties of ${\cal H}$, the following fact holds. Fact 5. For any integers $1\leq l\leq\left\lfloor\frac{f(x)}{C_{0}}\right\rfloor$, we have
+$|I_{\tilde{j}+l}\cap\mathbb{P}|=m.$  (3.6)
+In fact, since
+$I_{\tilde{j}+l}=[gn+\tilde{j}+l,gn+\tilde{j}+l+f(gn+\tilde{j}+l)]$
+and $gn+\tilde{j}=N_{\tilde{j}}\in\mathbb{P}$, there exists some integer $1\leq n(\tilde{j})\leq k$ for which
+$gn+\tilde{j}=gn+h_{n(\tilde{j})}$
+holds. Furthermore, since
+$h_{n(\tilde{j})+1}>h_{n(\tilde{j})}+\left\lfloor\frac{f(x)}{C_{0}}\right\rfloor\geq h_{n(\tilde{j})}+l,$
+we have $gn+\tilde{j}+l<gn+h_{n(\tilde{j})+1}$. Hence the interval $(gn+\tilde{j},gn+\tilde{j}+l]$ does not contain any prime. In addition, since $|I_{\tilde{j}+l}\cap\mathbb{P}|\leq m$, the interval $(gn+\tilde{j}+f(gn+\tilde{j}),gn+\tilde{j}+l+f(gn+\tilde{j}+l)]$ also does not contain any prime. By the above facts, it follows that
+$((I_{\tilde{j}}\backslash I_{\tilde{j}+l})\cup(I_{\tilde{j}+l}\backslash I_{\tilde{j}}))\cap\mathbb{P}=\{gn+\tilde{j}\}.$
+Hence $I_{\tilde{j}}$ contains one more prime than $I_{\tilde{j}+l}$, that is $gn+\tilde{j}$, and we know that $|I_{\tilde{j}}|=m+1$. So, the statement of Fact 5 holds.
+From this observation, it follows that for any $I\in I(x)$, there exist $\left\lfloor\frac{f(x)}{C_{0}}\right\rfloor$ distinct intervals of the form $[N,N+f(N)]$ ($N\leq gn+\tilde{j}+\lfloor\frac{f(x)}{C_{0}}\rfloor\leq 20xf(x)$) that contain exactly $m$ primes. (Here, we used $gn\leq 16xf(x)$ and $\tilde{j}\leq f(N_{0})=f(gn)\leq f(16xf(x))\leq 2f(x)$.) Therefore, by (2.27) with $C_{0}$ in (2.25), we have
+$\displaystyle\#\{N\leq 20xf(x)\;|\;\#([N,N+f(N)]\cap\mathbb{P})=m\}$ $\displaystyle\gg\left\lfloor\frac{f(x)}{C_{0}}\right\rfloor|I(x)|$
+$\displaystyle\gg\frac{xf(x)}{k^{2}\log k}e^{-3k^{4}\log k}\left(\frac{f(x)}{\log x}\right)^{k}.$
+By putting $X=g(x)=20xf(x)$, we obtain
+$\{N\leq X\;|\;\#([N,N+f(N)]\cap\mathbb{P})=m\}\gg\frac{X}{k^{2}\log k}e^{-3k^{4}\log k}\left(\frac{f(g^{-1}(X))}{\log g^{-1}(X)}\right)^{k}.$
+By the preceding arguments, the above estimation holds with $k$ in (2.22). Thus, the proof of Theorem 1.1 is completed. $\Box$
+(Proof of Corollary 1.2) In case that $f(x)=\lambda\log x$ for some $\lambda>0$ (independent of $x$), both (2.21) and (1.2) hold if $\lambda\ll k^{-4}\log^{-2}k$. In this case,
+$\frac{f(g^{-1}(x))}{\log g^{-1}(x)}=\frac{\lambda\log g^{-1}(x)}{\log g^{-1}(x)}=\lambda,$
+hence for any sufficiently large $m$, we have
+$\#\{n\leq x\;|\;\#([n,n+\lambda\log n]\cap\mathbb{P})=m\}\gg\frac{x\lambda^{k}}{k^{2}\log k}e^{-3k^{4}\log k}$
+holds for any sufficiently large $x$, in terms of $m$, with $k$ in (2.22). $\Box$
+(Proof of Corollary 1.3) Since $f$ is non-decreasing and $f(x)\geq 1$, the function $g(x)=20xf(x)$ satisfies $g^{-1}(x)\leq x$. The condition
+$\frac{f^{\prime}(x)}{f(x)}\leq\frac{1}{x\log x}$
+implies that $\frac{f(x)}{\log x}$ is monotonically decreasing. Therefore,
+$\frac{f(g^{-1}(x))}{\log g^{-1}(x)}\geq\frac{f(x)}{\log x}.$
+Hence the statement of Corollary 1.3 follows from Theorem 1.1. $\Box$
+(Proof of Corollary 1.4) If $f(x)=C_{k}$ with $C_{k}\geq 8e^{\gamma}k\log k$, then the conditions of Theorem 1.1 hold and $g(x)=20C_{k}x$. Hence $g^{-1}(x)=\frac{x}{20C_{k}}$ and $f(g^{-1}(x))=C_{k}$. Thus the statement of Corollary 1.4 follows from Theorem 1.1. $\Box$
+4 A lower bound for the ratio of integrals in Maynard’s sieve
+In this section, we prove that the inequality (2.8) holds for any sufficiently large $k$. First, we briefly see the explicit constructions of the functions $F$ and $F_{1}$ in Maynard’s paper [9], which are obtained by optimizing multidimensional Selberg sieve weight. Let $\psi:[0,\infty)\to[0,1]$ be a smooth non-increasing function that has a compact support in $[0,1]$ and equal to $1$ identically in $[0,\frac{9}{10}]$. For $k\in\mathbb{Z}_{\geq 2}$, define $F:\mathbb{R}^{k}\to\mathbb{R}$ by
+$F(t_{1},\ldots,t_{k})=\psi\left(\sum_{i=1}^{k}t_{i}\right)\prod_{i=1}^{k}\frac{\psi(\sqrt{k}t_{i})}{1+t_{i}k\log k},$
+and define $F_{1}:\mathbb{R}^{k}\to\mathbb{R}$ by
+$F_{1}(t_{1},\ldots,t_{k})=\prod_{i=1}^{k}\frac{\psi(\sqrt{k}t_{i})}{1+t_{i}k\log k}.$
+For a square-integrable function $G:\mathbb{R}^{k}\to\mathbb{R}$, put
+$I_{k}(G):=\int_{0}^{\infty}\ldots\int_{0}^{\infty}G(t_{1},\ldots,t_{k})^{2}dt_{1}\cdots dt_{k},$
+$J_{k}(G):=\int_{0}^{\infty}\ldots\int_{0}^{\infty}\left(\int_{0}^{\infty}G(t_{1},\ldots,t_{k})dt_{k}\right)^{2}dt_{1}\cdots dt_{k-1}.$
+Maynard [9] proved that the above $F$ and $F_{1}$ satisfy
+$I_{k}(F)\leq I_{k}(F_{1})\ll I_{k}(F),$  (4.1)
+$J_{k}(F)\leq J_{k}(F_{1})\ll J_{k}(F),$  (4.2)
+and
+$\frac{J_{k}(F_{1})}{I_{k}(F_{1})}=\frac{\log k}{4k}\left(1+O\left(\frac{1}{\log k}\right)\right).$  (4.3)
+It follows from these estimates that there exists a positive constant $c_{IJ}=c_{IJ}(\psi)$ for which
+$\frac{J_{k}(F)}{I_{k}(F)}=c_{IJ}\frac{\log k}{k}\left(1+O\left(\frac{1}{\log k}\right)\right)$  (4.4)
+holds. We see below that one can take $c_{IJ}\geq\frac{1}{4}-\varepsilon$ for any $\varepsilon>0$ with an appropriate choice of $\psi=\psi_{\varepsilon}$.   Proposition 4.1.
+For any $\varepsilon>0$, there exists an appropriate function $\psi$ for which (4.4) holds with $c_{IJ}\geq\frac{1}{4}-\varepsilon$.    Proof.
+Since there exists some function $\psi$ which satisfies the conditions above and is identically $1$ in $[0,1-\delta]$ for any fixed $\delta>0$, to obtain the lower bound for $c_{IJ}$, it suffices to compute the integrals under the assumption that $\psi$ is the characteristic function of the interval $[0,1]$. Then, since $\psi(\sqrt{k}t_{i})$ is the characteristic function of the interval $[0,1/\sqrt{k}]$,
+$\displaystyle J_{k}(F_{1})$ $\displaystyle=\int_{0}^{\frac{1}{\sqrt{k}}}\ldots\int_{0}^{\frac{1}{\sqrt{k}}}\left(\int_{0}^{\frac{1}{\sqrt{k}}}\frac{dt_{k}}{1+t_{k}k\log k}\right)^{2}\frac{dt_{1}\cdots dt_{k-1}}{\prod_{i=1}^{k-1}(1+t_{i}k\log k)^{2}}$  (4.5)
+$\displaystyle=\left(\frac{\log(1+\sqrt{k}\log k)}{k\log k}\right)^{2}\left(\frac{1}{k\log k}\left(1-\frac{1}{1+\sqrt{k}\log k}\right)\right)^{k-1}.$
+On the other hand,
+$\displaystyle J_{k}(F)$ $\displaystyle\geq\underset{\begin{subarray}{c}t_{1}+\ldots+t_{k}\leq 1-\frac{1}{\sqrt{k}}\\
+0\leq t_{1},\ldots,t_{k}\leq\frac{1}{\sqrt{k}}\end{subarray}}{\int\ldots\int}\left(\int_{0}^{\frac{1}{\sqrt{k}}}\frac{dt_{k}}{1+t_{k}k\log k}\right)^{2}\frac{dt_{1}\cdots dt_{k-1}}{\prod_{i=1}^{k-1}(1+t_{i}k\log k)^{2}}$  (4.6)
+$\displaystyle=\left(\frac{\log(1+\sqrt{k}\log k)}{k\log k}\right)^{2}\underset{\begin{subarray}{c}t_{1}+\ldots+t_{k}\leq 1-\frac{1}{\sqrt{k}}\\
+0\leq t_{1},\ldots,t_{k}\leq\frac{1}{\sqrt{k}}\end{subarray}}{\int\ldots\int}\frac{dt_{1}\cdots dt_{k-1}}{\prod_{i=1}^{k-1}(1+t_{i}k\log k)^{2}}.$
+Put
+$K_{k}(F):=\underset{\begin{subarray}{c}t_{1}+\ldots+t_{k}\leq 1-\frac{1}{\sqrt{k}}\\
+0\leq t_{1},\ldots,t_{k}\leq\frac{1}{\sqrt{k}}\end{subarray}}{\int\ldots\int}\frac{dt_{1}\cdots dt_{k-1}}{\prod_{i=1}^{k-1}(1+t_{i}k\log k)^{2}}$
+and decompose this by
+$K_{k}(F)=K_{k}^{\prime}(F)-E_{k}(F),$  (4.7)
+where
+$K_{k}^{\prime}(F)=\underset{\begin{subarray}{c}0\end{subarray}\leq t_{1},\ldots,t_{k}\leq\frac{1}{\sqrt{k}}}{\int\ldots\int}\frac{dt_{1}\cdots dt_{k-1}}{\prod_{i=1}^{k-1}(1+t_{i}k\log k)^{2}}=\left(\frac{1}{k\log k}\left(1-\frac{1}{\sqrt{k}\log k}\right)\right)^{k-1},$  (4.8)
+$E_{k}(F):=\underset{\begin{subarray}{c}t_{1}+\ldots+t_{k}\geq 1-\frac{1}{\sqrt{k}}\\
+0\leq t_{1},\ldots,t_{k}\leq\frac{1}{\sqrt{k}}\end{subarray}}{\int\ldots\int}\frac{dt_{1}\cdots dt_{k-1}}{\prod_{i=1}^{k-1}(1+t_{i}k\log k)^{2}}.$  (4.9)
+To evaluate $E_{k}(F)$, it is useful to keep
+$\int_{0}^{\frac{1}{\sqrt{k}}}\frac{dt}{(1+tk\log k)^{2}}=\frac{1}{k\log k}\left(1-\frac{1}{1+\sqrt{k}\log k}\right)$
+and
+$\displaystyle\int_{0}^{\frac{1}{\sqrt{k}}}\frac{t}{(1+tk\log k)^{2}}dt$ $\displaystyle=\frac{1}{k\log k}\left(\int_{0}^{\frac{1}{\sqrt{k}}}\frac{dt}{1+tk\log k}-\int_{0}^{\frac{1}{\sqrt{k}}}\frac{dt}{(1+tk\log k)^{2}}\right)$
+$\displaystyle=\frac{\log(1+\sqrt{k}\log k)}{(k\log k)^{2}}-\frac{1}{(k\log k)^{2}}\left(1-\frac{1}{1+\sqrt{k}\log k}\right)$
+$\displaystyle\sim\frac{1}{2k^{2}\log k}$
+in mind. In the integration of (4.9), since $t_{1}+\ldots+t_{k-1}\geq 1-\frac{1}{\sqrt{k}}$, for any $0\leq\mu<1-\frac{1}{\sqrt{k}}$, we have
+$t_{1}+\ldots+t_{k-1}-\mu\geq 1-\frac{1}{\sqrt{k}}-\mu>0.$
+Therefore,
+$\frac{1}{(1-\frac{1}{\sqrt{k}}-\mu)^{2}}(t_{1}+\ldots+t_{k-1}-\mu)^{2}\geq 1.$
+We remove the condition $t_{1}+\ldots+t_{k-1}\geq 1-\frac{1}{\sqrt{k}}$ in (4.9) by multiplying this to the integrand. Thus
+$\displaystyle E_{k}(F)$ $\displaystyle\leq\frac{1}{\left(1-\frac{1}{\sqrt{k}}-\mu\right)^{2}}\underset{\begin{subarray}{c}0\leq t_{1},\ldots,t_{k-1}\leq\frac{1}{\sqrt{k}}\end{subarray}}{\int\ldots\int}\frac{(t_{1}+\ldots+t_{k-1}-\mu)^{2}}{\prod_{i=1}^{k-1}(1+t_{i}k\log k)^{2}}dt_{1}\cdots dt_{k-1}$  (4.10)
+$\displaystyle=\frac{1}{\left(1-\frac{1}{\sqrt{k}}-\mu\right)^{2}}\left\{\sum_{j=1}^{k-1}I_{j}^{(1)}+\underset{j\neq l}{\sum_{j,l=1}^{k-1}}I_{j,l}^{(2)}-2\mu\sum_{j=1}^{k-1}I_{j}^{(3)}+\mu^{2}I^{(4)}\right\},$
+where
+$I_{j}^{(1)}:=\underset{\begin{subarray}{c}0\end{subarray}\leq{t_{1},\ldots,t_{k-1}\leq\frac{1}{\sqrt{k}}}}{\int\ldots\int}\frac{t_{j}^{2}}{\prod_{i=1}^{k-1}(1+t_{i}k\log k)^{2}}dt_{1}\cdots dt_{k-1},$
+$I_{j,l}^{(2)}:=\underset{\begin{subarray}{c}0\leq t_{1},\ldots,t_{k-1}\leq\frac{1}{\sqrt{k}}\end{subarray}}{\int\ldots\int}\frac{t_{j}t_{l}}{\prod_{i=1}^{k-1}(1+t_{i}k\log k)^{2}}dt_{1}\cdots dt_{k-1},$
+$I_{j}^{(3)}:=\underset{\begin{subarray}{c}0\leq t_{1},\ldots,t_{k-1}\leq\frac{1}{\sqrt{k}}\end{subarray}}{\int\ldots\int}\frac{t_{j}}{\prod_{i=1}^{k-1}(1+t_{i}k\log k)^{2}}dt_{1}\cdots dt_{k-1}$
+for $j,l=1,\ldots,k-1$, and
+$I^{(4)}:=\underset{\begin{subarray}{c}0\leq t_{1},\ldots,t_{k-1}\leq\frac{1}{\sqrt{k}}\end{subarray}}{\int\ldots\int}\frac{1}{\prod_{i=1}^{k-1}(1+t_{i}k\log k)^{2}}dt_{1}\cdots dt_{k-1}.$
+By using $t_{j}^{2}\leq\frac{1}{\sqrt{k}}t_{j}$ for $t_{j}\in[0,1/\sqrt{k}]$, it follows that
+$\displaystyle I_{j}^{(1)}$ $\displaystyle\leq\frac{1}{\sqrt{k}}\int_{0}^{\frac{1}{\sqrt{k}}}\frac{t}{(1+tk\log k)^{2}}dt\left(\int_{0}^{\frac{1}{\sqrt{k}}}\frac{dt}{1+tk\log k}\right)^{k-2}$
+$\displaystyle=\frac{1}{\sqrt{k}}\left\{\frac{\log(1+\sqrt{k}\log k)}{(k\log k)^{2}}-\frac{1}{(k\log k)^{2}}\left(1-\frac{1}{1+\sqrt{k}\log k}\right)\right\}\left\{\frac{1}{k\log k}\left(1-\frac{1}{1+\sqrt{k}\log k}\right)\right\}^{k-2}$
+$\displaystyle\leq(1+o(1))\frac{\log k}{2\sqrt{k}}\frac{1}{(k\log k)^{k}},$
+and by direct computations, we have
+$I_{j,l}^{(2)}=\frac{1}{4}(1+o(1))(\log k)^{2}\frac{1}{(k\log k)^{k+1}},$
+$I_{j}^{(3)}=\frac{1}{2}(1+o(1))\log k\frac{1}{(k\log k)^{k}},$
+and
+$I^{(4)}=(1+o(1))\frac{1}{k(\log k)^{k-1}}.$
+Inserting these into (4.10), we have
+$E_{k}(F)\leq\frac{1}{\left(1-\frac{1}{\sqrt{k}}-\mu\right)^{2}}\frac{(2\mu-1)^{2}}{4(k\log k)^{k-1}}+o\left(\frac{1}{(k\log k)^{k-1}}\right).$
+By putting $\mu=\frac{1}{2}$, we obtain
+$E_{k}(F)=o\left(\frac{1}{(k\log k)^{k-1}}\right).$  (4.11)
+Since by (4.7), (4.8) and (4.11) we have
+$K_{k}(F)\sim\frac{1}{(k\log k)^{k-1}}.$
+Therefore, by (4.6),
+$J_{k}(F)\geq(1+o(1))\frac{\log^{2}(1+\sqrt{k}\log k)}{(k\log k)^{k+1}}.$  (4.12)
+By (4.5) and (4.12), we have
+$J_{k}(F)\geq(1+o(1))J_{k}(F_{1}),$
+thus it follows that
+$\frac{J_{k}(F)}{I_{k}(F)}\geq(1+o(1))\frac{J_{k}(F_{1})}{I_{k}(F_{1})}=\frac{1}{4}(1+o(1))\frac{\log k}{k}.$
+Actually, the function $\psi$ cannot be taken to be a characteristic function of the interval $[0,1]$, but since the characteristic function can be approximated uniformly with infinite precision by $\psi$, the above inequality is valid if we replace $\frac{1}{4}$ with $\frac{1}{4}-\varepsilon$ for any $\varepsilon>0$. ∎
+5 Acknowledgements
+This work is partially supported by the JSPS, KAKENHI Grant Number 24K06697. The author sincerely thanks the referee for reading this paper carefully and for providing valuable comments and suggestions.
+References
+[1]  T. Freiberg, Short intervals with a given number of primes, J. Number Theory $\mathbf{163}$ (2016) 159-171.
+[2]  D. A. Goldston, J. Pintz, C. Y. Yıldırım, Primes in tuples I, Ann. of Math. (2) ${\bf 170}$ (2009), No. 2, 819-862
+[3]  D. A. Goldston, J. Pintz, C. Y. Yıldırım, Primes in tuples II, Acta. Math. ${\bf 204}$ (2010), No. 1, 1-47
+[4]  D. A. Goldston, J. Pintz, C. Y. Yıldırım, Primes in tuples III. On the difference $p_{n+\nu}-p_{n}$, Funct. Approx. Comment. Math. ${\bf 35}$ (2006), 79-89
+[5]  D. A. Goldston, J. Pintz, C. Y. Yıldırım, Primes in tuples IV: Density of small gaps between consecutive primes, Acta Arith. ${\bf 160}$ (2013), No. 1, 37-53
+[6]  D. Mastrostefano, Short intervals containing a prescribed number of primes, J. Number Theory $\mathbf{197}$ (2019), 49-61.
+[7]  D. Mastrostefano, Positive proportion of short intervals containing a prescribed number of primes, Bull. Aust. Math. Soc. $\mathbf{100}$, Issue 3, (2019) 378 - 387.
+[8]  J. Maynard, Small gaps between primes, Ann. of Math. (2) ${\bf 181}$ (2015), No. 1, 383-413
+[9]  J. Maynard, Dense clusters of primes in subsets, Compositio Math. $\mathbf{152}$ (2016), 1517-1554.
+[10]  D. H. J. Polymath, Variants of the Selberg sieve, and bounded intervals containing many primes, Res. Math. Sci. $\mathbf{1}$ (2014), 1:12
+[11]  Y. Zhang, Bounded gaps between primes, Ann. of Math. (2) ${\bf 179}$ (2014), No. 3, 1121-1174.
+Kanto Gakuin University, Kanazawa, Yokohama, Kanagawa, Japan E-mail address: sono@kanto-gakuin.ac.jp       Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

@@ -1,0 +1,524 @@
+On limit points of the sequence of normalized prime gaps               Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+2 Notation
+3 Outline of the proof
+4 A uniform Maynard–Tao theorem
+4.1 Preliminaries
+4.2 Key estimates
+5 An Erdős–Rankin type construction
+6 Deduction of Theorems  and
+7 Concluding remarks
+References      License: arXiv.org perpetual non-exclusive license   arXiv:1404.5094v2 [math.NT] 20 Oct 2014
+On limit points of the sequence of normalized prime gaps   William D. Banks  Address: Department of Mathematics, University of Missouri, Columbia MO, USA.  Email address: bankswd@missouri.edu  ,  Tristan Freiberg  Address: Department of Mathematics, University of Missouri, Columbia MO, USA.  Email address: freibergt@missouri.edu   and  James Maynard  Address: Magdalen College, Oxford, UK.  Email address: maynard@maths.ox.ac.uk  Date: August 24, 2026 Abstract.
+Let $p_{n}$ denote the $n$th smallest prime number, and let $\boldsymbol{L}$ denote the set of limit points of the sequence $\left\{(p_{n+1}-p_{n})/\log p_{n}\right\}_{n=1}^{\infty}$ of normalized differences between consecutive primes. We show that for $k=9$ and for any sequence of $k$ nonnegative real numbers $\beta_{1}\leqslant\beta_{2}\leqslant\cdots\leqslant\beta_{k}$, at least one of the numbers $\beta_{j}-\beta_{i}$ ($1\leqslant i<j\leqslant k$) belongs to $\boldsymbol{L}$. It follows that at least $12.5\%$ of all nonnegative real numbers belong to $\boldsymbol{L}$.
+1. Introduction
+Let $p_{1}=2<p_{2}=3<p_{3}=5<\cdots$ be the sequence of all primes. The prime number theorem asserts that $p_{n}\sim n\log p_{n}$ as $n\to\infty$, hence the $n$th prime gap
+$d_{n}=p_{n+1}-p_{n}$
+is of length approximately $\log p_{n}$ on average. It is natural to ask how often the normalized $n$th prime gap $d_{n}/\log p_{n}$ lies between two given numbers $\alpha$ and $\beta$. For fixed $\beta>\alpha\geqslant 0$, heuristics based on Crámer’s probabilistic model for primes lead to the conjecture that
+(1.1)  $\displaystyle N^{-1}\big|\big\{n\leqslant N:d_{n}/\log p_{n}\in(\alpha,\beta]\big\}\big|\sim\intop\nolimits_{\alpha}^{\beta}\mathrm{e}^{-t}\mathrm{d}{t}\qquad(N\to\infty).$
+Thus, one expects that the normalized prime gaps are distributed according to a Poisson process, and the probability that $d_{n}$ is close to $t\log p_{n}$ is about $\mathrm{e}^{-t}$. We refer the reader to the expository article [21] of Soundararajan for further discussion of these fascinating statistics.
+Gallagher [9] has shown that (1.1) follows from the truth of a suitable uniform version of the Hardy–Littlewood prime $k$-tuple conjecture; however, such results must lie very deep. An approximation to (1.1) is the conjecture11 1 Erdős [6, p.4] wrote: “It seems certain that $d_{n}/\log n$ is everywhere dense in the interval $(0,\infty)$.”  of Erdős [6] that if $\boldsymbol{L}$ is the set of limit points of the sequence $\left\{d_{n}/\log p_{n}\right\}_{n=1}^{\infty},$ then $\boldsymbol{L}=[0,\infty]$. It had already been established by Westzynthius [23] in 1931 that
+$\limsup_{n\to\infty}\frac{d_{n}}{\log p_{n}}=\infty.$
+In 2005, the groundbreaking work of Goldston–Pintz–Yıldırım [11] established for the first time that
+$\liminf_{n\to\infty}\frac{d_{n}}{\log p_{n}}=0.$
+Hence, $0\in\boldsymbol{L}$ and $\infty\in\boldsymbol{L}$, but no other limit point of $\boldsymbol{L}$ is known at present.
+The prime number theorem implies the existence of a limit point in $\boldsymbol{L}$ that is less than or equal to $1$. Erdős [6] and Ricci [20] were able to show that $\boldsymbol{L}$ has positive Lebesgue measure, but were unable to show that $\boldsymbol{L}$ contains a limit point greater than $1$. Hildebrand and Maier [12] were the first to show that $\boldsymbol{L}$ contains a limit point greater than $1$. Indeed, they showed that there is a positive constant $c$ such that $\lambda([0,T]\cap\boldsymbol{L})\geqslant c\,T$ holds for all sufficiently large $T$, where $\lambda$ denotes the Lebesgue measure on $\mathbb{R}$, and hence that $\boldsymbol{L}$ contains arbitrarily large limit points. In fact, Hildebrand and Maier proved an $m$-dimensional analogue of this result for the limit points of “chains” of $m$ consecutive gaps between primes (see Theorem 1.3 below).
+Using the recent breakthrough work of Zhang [24] on bounded gaps between primes, Pintz [16] has shown that there is a small (ineffective) positive constant $c$ such that $\boldsymbol{L}\supseteq[0,c]$. Most recently, Goldston and Ledoan [10] have shown that Erdős’ method yields infinitely many limit points in intervals of the form $[(1/\mathcal{C})(1-(1/M)-\epsilon),M]$ for any $M>1$, where $\mathcal{C}$ is an overestimate in the sieve upper bound for the number of generalized twin primes (one can take $\mathcal{C}=4$). Further, Goldston and Ledoan have shown that there are infinitely many limit points in intervals such as $[1/2000,3/4]$.
+In this paper, we prove the following.   Theorem 1.1.
+Let $d_{n}=p_{n+1}-p_{n}$, where $p_{n}$ denotes the $n$th smallest prime, and let $\boldsymbol{L}$ be the set of limit points of $\left\{d_{n}/\log p_{n}\right\}_{n=1}^{\infty}.$ For any sequence of $k=9$ nonnegative real numbers $\beta_{1}\leqslant\beta_{2}\leqslant\cdots\leqslant\beta_{k}$, we have
+(1.2)  $\displaystyle\big\{\beta_{j}-\beta_{i}:1\leqslant i<j\leqslant k\big\}\cap\boldsymbol{L}\neq\emptyset.$
+We have the following corollary, which shows that at least $12.5\%$ of nonnegative real numbers belong to $\boldsymbol{L}$.   Corollary 1.2.
+Let $\boldsymbol{L}$ be as in Theorem 1.1, and let $\lambda$ be the Lebesgue measure on $\mathbb{R}$. The following bound holds (with an ineffective $o\!\left(1\right)$):
+(1.3)  $\displaystyle\lambda([0,T]\cap\boldsymbol{L})\geqslant(1-o\!\left(1\right))T/8\qquad(T\to\infty).$
+The following effective bound also holds:
+(1.4)  $\displaystyle\lambda([0,T]\cap\boldsymbol{L})>T/22\qquad(T>0).$      Proof.
+We first observe that the set $\boldsymbol{L}$, being a countable number of unions and intersections of open balls, is Lebesgue measurable.
+Now let $\kappa\geqslant 2$ be the smallest integer such that for any sequence of $\kappa$ real numbers $\alpha_{\kappa}\geqslant\cdots\geqslant\alpha_{1}\geqslant 0$, we have
+$\{\alpha_{j}-\alpha_{i}:1\leqslant i<j\leqslant\kappa\}\cap\boldsymbol{L}\neq\emptyset.$
+By Theorem 1.1 such a $\kappa$ exists and is at most $9$. If $\kappa=2$ then $\boldsymbol{L}=[0,\infty]$. If $\kappa\geqslant 3$ then by minimality there is a sequence of real numbers $\hat{\alpha}_{\kappa-1}\geqslant\cdots\geqslant\hat{\alpha}_{1}\geqslant 0$ such that
+$\{\hat{\alpha}_{j}-\hat{\alpha}_{i}:1\leqslant i<j\leqslant\kappa-1\}\cap\boldsymbol{L}=\emptyset.$
+Then for any number $\alpha\geqslant\hat{\alpha}_{\kappa-1}$, $\{\alpha-\hat{\alpha}_{j}:1\leqslant j\leqslant\kappa-1\}\cap\boldsymbol{L}\neq\emptyset,$ that is, for any $T_{2}\geqslant T_{1}\geqslant\hat{\alpha}_{\kappa-1}$,
+$[T_{1},T_{2}]={\textstyle\bigcup_{j=1}^{\kappa-1}}\hskip 3.0pt\{\beta+\hat{\alpha}_{j}:\beta\in[T_{1}-\hat{\alpha}_{j},T_{2}-\hat{\alpha}_{j}]\cap\boldsymbol{L}\}.$
+Thus, by subadditivity and translation invariance of Lebesgue measure,
+$\displaystyle T_{2}-T_{1}$ $\displaystyle\leqslant\textstyle\sum_{j=1}^{\kappa-1}\lambda([T_{1}-\hat{\alpha}_{j},T_{2}-\hat{\alpha}_{j}]\cap\boldsymbol{L})\leqslant(\kappa-1)\lambda([0,T_{2}]\cap\boldsymbol{L}).$
+This gives (1.3).
+With $\kappa$ as above we have
+$\{\alpha,2\alpha,\ldots,(\kappa-1)\alpha\}\cap\boldsymbol{L}\neq\emptyset$
+for every real number $\alpha\geqslant 0$ (take $\hat{\alpha}_{j}=j\alpha$ for $1\leqslant j\leqslant\kappa$). For any $T\geqslant 0$, by subadditivity and positive homogeneity of Lebesgue measure, we have
+$\displaystyle\lambda([0,T])$ $\displaystyle\textstyle\leqslant\sum_{j=1}^{\kappa-1}\lambda([0,T]\cap j^{-1}\boldsymbol{L})\textstyle=\sum_{j=1}^{\kappa-1}j^{-1}\lambda([0,jT]\cap\boldsymbol{L})$
+$\displaystyle\textstyle\leqslant\lambda([0,(\kappa-1)T]\cap\boldsymbol{L})\sum_{j=1}^{\kappa-1}j^{-1}.$
+Replacing $T$ by $(\kappa-1)^{-1}T$ and recalling that $\kappa\leqslant 9$, this gives (1.4). ∎
+We actually prove the following more general result on “chains” of gaps between primes, for which Theorem 1.1 is a stronger version of the special case $m=1$.   Theorem 1.3.
+Let $d_{n}=p_{n+1}-p_{n}$, where $p_{n}$ denotes the $n$th smallest prime. Fix an integer $m\geqslant 2$, and let $\boldsymbol{L}_{m}$ be the set of limit points in $[0,\infty]^{m}$ of
+$\textstyle\big\{\big(\frac{d_{n}}{\log p_{n}},\ldots,\frac{d_{n+m-1}}{\log p_{n+m-1}}\big)\big\}_{n=1}^{\infty}.$
+Given $\boldsymbol{\beta}=(\beta_{1},\ldots,\beta_{k})\in\mathbb{R}^{k}$, let $S_{m}(\boldsymbol{\beta})$ be the set
+$\left\{\left(\beta_{J(2)}-\beta_{J(1)},\ldots,\beta_{J(m+1)}-\beta_{J(m)}\right):1\leqslant J(1)<\cdots<J(m+1)\leqslant k\right\}.$
+For any sequence of $k=8m^{2}+8m$ nonnegative real numbers
+$\beta_{1}\leqslant\beta_{2}\leqslant\ldots\leqslant\beta_{8m^{2}+8m},$
+we have
+(1.5)  $\displaystyle S_{m}(\boldsymbol{\beta})\cap\boldsymbol{L}_{m}\neq\emptyset.$      Acknowledgements.
+For helpful comments, corrections or discussions we are grateful to Daniel Goldston, Andrew Granville, Paul Pollack and Terence Tao.
+2. Notation
+The set of all primes is denoted by $\mathbb{P}$, the $n$th smallest prime by $p_{n}$, the $n$th difference $p_{n+1}-p_{n}$ in the sequence of primes by $d_{n}$, and $p$ always stands for a prime. The indicator function for $\mathbb{P}$ is denoted $\mathbf{1}_{\mathbb{P}}$. The Euler, von Mangoldt and $k$-fold divisor functions are denoted by $\phi$, $\Lambda$ and $\tau_{k}$, the prime counting functions by $\pi(x)=\sum_{n\leqslant x}\mathbf{1}_{\mathbb{P}}(n)$, $\psi(x)=\sum_{n\leqslant x}\Lambda(n)$,
+$\pi(N;q,a)=\sum_{\begin{subarray}{c}n\leqslant N\\
+n\equiv a\bmod q\end{subarray}}\mathbf{1}_{\mathbb{P}}(n),\quad\psi(N;q,a)=\sum_{\begin{subarray}{c}n\leqslant N\\
+n\equiv a\bmod q\end{subarray}}\Lambda(n).$
+A Dirichlet character to the modulus $q$ is denoted $\chi\bmod q$ or simply $\chi$, and the $L$-function associated with it is denoted $L(s,\chi)$.
+The $n$th iterated logarithm is denoted by $\log_{n}x$ and defined recursively as follows: $\log_{1}x=\max\{1,\log x\}$ and $\log_{n+1}x=\log_{1}(\log_{n}x)$ for $n\geqslant 1$.
+The greatest prime factor of an integer $q$ is denoted $P^{+}\hskip-1.4pt(q)$.
+For any $k$-tuple of integers $\mathcal{H}=\{h_{1},\ldots,h_{k}\}$ and an integer $n$, the translated $k$-tuple $\{n+h_{1},\ldots,n+h_{k}\}$ is denoted by $\mathcal{H}(n)$.
+Throughout, $c$ denotes a positive constant that may differ at each occurrence. Expressions of the form $A=O\!\left(B\right)$, $A\ll B$ and $B\gg A$ signify that $|A|\leqslant c|B|$. If $c$ depends on certain parameters this may be indicated by subscripts (as in $A\ll_{\epsilon}B$, etc.). The relation $A\ll B\ll A$ is denoted $A\asymp B$. Finally, $o\!\left(1\right)$ denotes a quantity that tends to $0$ as a certain parameter (clear in context) tends to infinity.
+3. Outline of the proof
+For the sake of exposition we ignore (only in this section) the possibility of Siegel zeros22 2 We are abusing terminology here. By a Siegel zero we mean a real, simple zero of a Dirichlet $L$-function (corresponding to a primitive character), in a region that we can show is otherwise zero free. In some cases this is a wider region than the classical one — see Lemma 4.1 below.  – accounting for this possibility introduces certain minor technical complications in parts of the proof.
+The idea underlying our proof of Theorem 1.3 is to combine a construction of Erdős [7] and Rankin [19] with the recent theorem of Maynard [14] and33 3 Tao (unpublished) independently discovered the same method as Maynard around the same time.  Tao.
+The Erdős–Rankin construction produces long intervals $(n,n+z]$ containing only composite integers. This is accomplished by choosing a set of integers $\{a_{p}:p\leqslant y\}$, one for each prime $p\leqslant y<z$, so that for every integer $g\in(0,z]$, the congruence $g\equiv a_{p}\bmod p$ holds for at least one $p\leqslant y$. By the Chinese remainder theorem one can find an integer $b$, uniquely determined modulo $P(y)=\prod_{p\leqslant y}p$, such that $b\equiv-a_{p}\bmod p$ for every $p\leqslant y$. Now suppose $n\equiv b\bmod P(y)$ and $n>y$. For any $g\in(0,z]$ we have $g\equiv a_{p}\bmod p$ for some $p\mid P(y)$, and so $g+n\equiv a_{p}-a_{p}\equiv 0\bmod p$; hence, $g+n$ is composite for each $g\in(0,z]$. In this situation we say that the progression $b\bmod P(y)$ sieves out intervals of the form $(n,n+z]$, where $n\equiv b\bmod z$ and $n>y$. Noting that $\log P(y)\sim y$ by the prime number theorem, the goal is to maximize the ratio $z/y$.
+The Maynard–Tao theorem establishes, for the first time, the existence of $(m+1)$-tuples of primes in $k$-tuples of integers the form
+$\mathcal{H}(n)=\{n+h_{1},\ldots,n+h_{k}\},$
+whenever $\mathcal{H}=\{h_{1},\ldots,h_{k}\}$ is an admissible $k$-tuple (see (4.1)) and $k$ is large enough in terms of $m$, say $k\geqslant k_{m}$. The prime $k$-tuple conjecture asserts that one can take $k_{m}=m+1$, but since in the Maynard–Tao theorem $k_{m}$ is exponential in $m$ (and this seems to be the limit of the method of proof at present), no given admissible $(m+1)$-tuple $\mathcal{H}=\{h_{1},\ldots,h_{m+1}\}$ is known to give $|\mathcal{H}(n)\cap\mathbb{P}|=m+1$ for infinitely many $n$.
+It turns out that in the Maynard–Tao theorem one can restrict $n$ to lie in an arithmetic progression — in fact this is a feature of its proof. Given a sufficiently large number $N$ and a modulus $W=\prod_{p\leqslant w}p$, where $w$ grows slowly with $N$, one can take $n\in(N,2N]$ with $n\equiv b\bmod W$, provided that $b$ is an integer for which $(b+h_{i},W)=1$ for each $i$. Choosing the progression $b\bmod W$ carefully, one can use it to sieve out all integers in intervals of the form $(n,n+z]$ with $n\equiv b\bmod W$ except for the integers in $\mathcal{H}(n)$. Used in this way, the Maynard–Tao theorem produces consecutive $m$-tuples of primes in intervals of bounded length.
+In the present paper, we modify the above ideas to obtain consecutive primes in $\mathcal{H}(n)=\{n+h_{1},\ldots,n+h_{k}\}$, $n\in(N,2N]$, with differences $h_{j}-h_{i}\asymp\log N$. To do this, we give a uniform version of the Maynard–Tao theorem in which the elements of the $k$-tuple $\mathcal{H}=\{h_{1},\ldots,h_{k}\}$ are allowed to grow with $N$, and in which $w$ can be as large as $\epsilon\log N$ for a sufficiently small $\epsilon$. This means that the modulus $W$ is as large as a small power of $N$, and for reasons concerning level of distribution (see (4.2) et seq.), this extension of the Maynard--Tao theorem requires a modification of the Bombieri--Vinogradov theorem44 4 Putative Siegel zeros have an impact here, and any exceptional moduli must be taken into account.  that exploits the fact that the arithmetic progressions with which we are concerned have moduli that are all multiples of the smooth integer $W$.
+To obtain stronger quantitative results, we use a further modification of the Maynard–Tao theorem, which might be of independent interest. We show that given a partition $\mathcal{H}=\mathcal{H}_{1}\cup\cdots\cup\mathcal{H}_{8m+1}$ of $\mathcal{H}$ into $8m+1$ equal sized subsets, there are infinitely many $n$ such that $|\mathcal{H}_{j}(n)\cap\mathbb{P}|\geqslant 1$ for at least $m+1$ different values of $j\in\{1,\ldots,8m+1\}$, provided that the size of $\mathcal{H}$ is sufficiently large.
+We use a slight modification of the Erdős–Rankin construction to find an arithmetic progression $b\bmod W$ that sieves out the integers in an interval $(0,z]$, except for precisely $k$ integers $\mathcal{H}=\{h_{1},\ldots,h_{k}\}\subseteq(0,z]$ that constitute our admissible $k$-tuple. We want to choose $\mathcal{H}$ so that $h_{j}-h_{i}\sim(\beta_{j}-\beta_{i})\log N$ for $1\leqslant i<j\leqslant k$, where $\beta_{k}\geqslant\cdots\geqslant\beta_{1}\geqslant 0$ are given.
+As in the Erdős–Rankin construction, we select the integers $\{a_{p}:p\leqslant y\}$, $y\leqslant z$, in stages according to their size.55 5 The effect of any Siegel zero here would mean that here we must actually select integers $\{a_{p}:p\leqslant y,\,p\not\in\mathcal{Z}\}$ for a certain sparse set of primes $\mathcal{Z}$.  We take $0<y_{1}<y_{2}<y<z$, say, where $y_{1}$ and $y_{2}$ are parameters to be chosen optimally later. First, we put $a_{p}=0$ for primes $p\in(y_{1},y_{2}]$. Next, we use a “greedy sieve” to choose the $a_{p}$ optimally for the small primes $2<p\leqslant y_{1}$, that is, we successively choose $a_{p}$ so that $g\equiv a_{p}\bmod p$ for the maximum possible number of $g\in(0,z]$ that have remain “unsifted” thus far. Since we do not know the congruence classes $a_{p}\bmod p$ for the smallest primes, our approach does not work in general for all $k$-tuples $\mathcal{H}=\{h_{1},\ldots,h_{k}\}$; we find it convenient to select our $k$-tuple only after sieving by primes $p\leqslant y_{2}$. We choose the numbers $h_{i}$ from among the primes in $(y,z]$. (This is why we do not use $p=2$ “greedily” – if we had $a_{2}=1$ then only even integers would remain unsifted.) It is clear that each $h_{i}\not\equiv a_{p}\bmod p$ for all $p\in(y_{1},y_{2}]$ since for those primes we have $a_{p}=0$. We can also guarantee that $h_{i}\not\equiv a_{p}\bmod p$ for the small primes $p\leqslant y_{1}$ if we select primes $h_{i}$ in a suitable arithmetic progression $b\bmod P_{1}$, where $P_{1}=\prod_{2<p\leqslant y_{1}}p$. We choose $y_{1}=(\log y)^{1/4}$, so such primes exist by (Page’s version of) the prime number theorem for arithmetic progressions.66 6 Again, this is assuming Siegel zeros do not exist. If they do, we need only discard at most one prime from the product defining $P_{1}$ to ensure it isn’t a multiple of an “exceptional” modulus. 77 7 The reader will note that $y_{1}=(\log y)^{1/4}$ is smaller than the optimal choice for $y_{1}$ in the original Erdős–Rankin construction. By a more careful argument one may be able to take $y_{1}$ larger, but this is not necessary for our application, and so we satisfy ourselves with a smaller choice of $y_{1}$.
+4. A uniform Maynard–Tao theorem
+4.1. Preliminaries
+A precise statement of the version of Maynard–Tao that we will use requires some notation, terminology and setting up.
+We say that a given $k$-tuple of integers $\mathcal{H}=\{h_{1},\ldots,h_{k}\}$ is admissible if
+(4.1)  $\displaystyle\textstyle\big|\big\{n\bmod p:\prod_{i=1}^{k}(n+h_{i})\equiv 0\bmod p\big\}\big|<p\qquad(p\in\mathbb{P}).$
+The prime $k$-tuple conjecture asserts that if $\mathcal{H}$ is admissible then there are infinitely many integers $n$ for which $|\mathcal{H}(n)\cap\mathbb{P}|=k$.
+Level of distribution concerns how evenly the primes are distributed among arithmetic progressions. We say that the primes have level of distribution $\theta$ if for any given $\epsilon\in(0,\theta)$ and $A>0$ one has, for all $N>2$, the bound
+(4.2)  $\displaystyle\sum_{q\leqslant N^{\theta-\epsilon}}\max_{(q,a)=1}\bigg|\psi(N;q,a)-\frac{\psi(N)}{\phi(q)}\bigg|\ll_{\epsilon,A}\frac{N}{(\log N)^{A}}.$
+The celebrated Bombieri–Vinogradov theorem [2, Théorème 17] implies that the primes have level of distribution $\theta=\frac{1}{2}$, and the Elliott–Halberstam conjecture [5, 8] asserts that the primes have level of distribution $\theta=1$.
+Next, fix an integer $k\geqslant 2$ and a number $\eta\in[0,1)$, and for any fixed compactly supported square-integrable function $F:[0,\infty+)\to\mathbb{R}$, define the functionals
+$I_{k}(F)=\intop\nolimits_{[0,\infty+)^{k}}F(t_{1},\ldots,t_{k})^{2}\,\mathrm{d}{t_{1}}\ldots\mathrm{d}{t_{k}}$
+and (for $i=1,\ldots,k$),
+$J_{i,1-\eta}(F)=\intop\nolimits_{(1-\eta)\cdot\mathcal{R}_{k-1}}\!\!\!\bigg(\intop\nolimits_{0}^{\infty}F(t_{1},\ldots,t_{k})\,\mathrm{d}{t_{i}}\bigg)^{2}\mathrm{d}{t_{1}}\ldots\mathrm{d}{t_{i-1}}\mathrm{d}{t_{i+1}}\ldots\mathrm{d}{t_{k}},$
+$(1-\eta)\cdot\mathcal{R}_{k-1}$ being the simplex
+$(1-\eta)\cdot\mathcal{R}_{k-1}=\{(t_{1},\ldots,t_{k})\in[0,1]^{k-1}:t_{1}+\cdots+t_{k}\leqslant 1-\eta\}.$
+Define $M_{k,\eta}$ to be the supremum
+(4.3)  $\displaystyle M_{k,\eta}=\sup\frac{\sum_{i=1}^{k}J_{i,1-\eta}(F)}{I_{k}(F)}$
+over square-integrable functions $F$ that are supported on the simplex
+$(1+\eta)\cdot\mathcal{R}_{k}=\{(t_{1},\ldots,t_{k})\in[0,1]^{k}:t_{1}+\cdots+t_{k}\leqslant 1+\eta\},$
+and are not identically zero. Maynard [14, Proposition 4.2] has shown that for any given $m$ there are infinitely many $n$ with $|\mathcal{H}(n)\cap\mathbb{P}|\geqslant m+1$, provided $M_{k}=M_{k,0}>2\theta^{-1}m$, where $\theta$ is an admissible level of distribution for $\mathbb{P}$. By [14, Proposition 4.3] one has $M_{5}>2$, $M_{105}>4$, and that $M_{k}>\log k-\log\log k-2$ for all sufficiently large $k$. A recent Polymath project [18, Theorem 3.9] has refined these bounds as follows:
+(4.4)  $\displaystyle M_{54}>4,\quad M_{k}\geqslant\log{k}-c,$
+for some absolute constant $c$. Moreover, the Polymath project has refined the method of [14] slightly, allowing one to reduce the condition $M_{k}>2\theta^{-1}m$ to $M_{k,\eta}>2\theta^{-1}m$ for some $0\leqslant\eta\leqslant\theta^{-1}-1$. They have also [18, Theorem 3.13] produced the bound
+(4.5)  $\displaystyle M_{50,1/25}>4.$
+Therefore, if $\mathcal{H}(x)=\{x+h_{i}\}_{i=1}^{k}$ is any admissible $k$-tuple, then for infinitely many $n$ we have $|\mathcal{H}(n)\cap\mathbb{P}|\geqslant m+1$, provided $k\geqslant 50$ in the case $m=1$, and $k\geqslant\mathrm{e}^{4m+c}$ in general. On the Elliott–Halberstam conjecture this holds provided $k\geqslant 5$ in the case $m=1$, and $k\geqslant\mathrm{e}^{2m+c}$ in general.
+The key to extending Maynard–Tao in the way we require involves an extension of (4.2) in which the moduli $q$ are all multiples of an integer $q_{0}$, which may be as large as a small power of $N$, but all of whose prime factors are relatively small. This extension of Bombieri–Vinogradov in turn requires a zero free region for the corresponding Dirichlet $L$-functions, given by the following lemma.   Lemma 4.1.
+Let $T\geqslant 3$ and let $P\geqslant T^{1/\log_{2}T}$. Among all primitive characters $\chi\bmod q$ to moduli $q$ satisfying $q\leqslant T$ and $P^{+}\hskip-1.4pt(q)\leqslant P$, there is at most one for which $L(s,\chi)$ has a zero in the region
+(4.6)  $\displaystyle\Re(s)>1-\frac{c}{\log P},\quad|\Im(s)|\leqslant\exp\left(\log P/\sqrt{\log T}\right).$
+where $c$ is a (sufficiently small) positive absolute constant. If such a character $\chi\bmod q$ exists, then $\chi$ is real, $L(s,\chi)$ has just one zero in the region (4.6), which is real and simple, and
+(4.7)  $\displaystyle P^{+}\hskip-1.4pt(q)\gg\log q\gg\log_{2}T.$      Proof outline.
+Lemma 4.1 follows from Chang’s bound [3] for character sums to smooth moduli; the argument is somewhat standard and so we only give an outline of the proof.
+If $\chi\bmod q$ is real and primitive then $q$ is squarefree up to a factor of at most $4$, so $\log q\ll\sum_{p\leqslant P^{+}\hskip-1.4pt(q)}\log p\ll P^{+}\hskip-1.4pt(q)$ by Chebyshev’s bound. If $\beta$ is any real zero of $L(s,\chi)$ then $1-\beta\gg 1/(\sqrt{q}(\log q)^{2})$ [4, §14, (12)]. Hence (4.7).
+If $\chi\bmod q$ is primitive and $\kappa\left(\log P^{+}\hskip-1.4pt(q)+\log q/\log_{2}q\right)<\log u<\log q$, $\kappa$ a sufficiently large absolute constant, then a result of Chang [3, Theorem 5] yields $\sum_{n\leqslant u}\chi(n)\ll u\mathrm{e}^{-\sqrt{\log u}}$. If $P^{+}\hskip-1.4pt(q)\leqslant P$, where $P\geqslant q^{1/\log_{2}q}$, we can deduce that $L(\sigma+it,\chi)\ll(|t|+1)P^{\eta}\log P$ for $\sigma>1-\eta/(2\kappa)$, where $0<\eta\leqslant 1/(2\sqrt{\log q})$. We do this by writing $L(s,\chi)=s\intop\nolimits_{1}^{\infty}u^{-s-1}(\sum_{n\leqslant u}\chi(n))\mathrm{d}{u},$ using Chang’s bound for $u$ in an applicable range, the Polya–Vinogradov bound for larger $u$ and a trivial bound for smaller $u$.
+Under the additional assumption $\eta\gg(\log_{2}P)/\log P$, we can then show by standard calculations (see [13, Lemmas 10–12] for instance) that $L(\sigma+it,\chi)$ has no zeros for $\sigma>1-c_{1}\eta/\log((|t|+1)P^{\eta})$ if $\chi$ is complex, and at most one zero this region, necessarily real and simple, if $\chi$ is real. Moreover, we can show that for any distinct real primitive characters $\chi_{1}\bmod q_{1}$ and $\chi_{2}\bmod q_{2}$ (possibly $q_{1}=q_{2}$), if $P^{+}\hskip-1.4pt(q)\leqslant P$, where $P\geqslant q^{1/\log_{2}q}$ and $q=[q_{1},q_{2}]$, and if $\beta_{1}$ and $\beta_{2}$ are real zeros of $L(s,\chi_{1})$ and $L(s,\chi_{2})$, then $\min(\beta_{1},\beta_{2})\leqslant 1-c_{2}/\log P$. (Here, $c_{1}$ and $c_{2}$ are a constants that are sufficiently small in terms of $\kappa$.) ∎
+We fix an absolute constant $c$ as in Lemma 4.1 and define
+(4.8)  $\displaystyle Z_{T}=P^{+}(q)$
+if such an exceptional modulus $q$ exists, and $Z_{T}=1$ if no such modulus exists. For future reference, note that the bound (4.7) implies that, regardless of whether or not such a modulus exists, we have
+(4.9)  $\displaystyle\frac{Z_{T}}{\phi(Z_{T})}=1+O\!\left(\frac{1}{\log_{2}T}\right).$     Theorem 4.2 (Modified Bombieri–Vinogradov theorem).
+Let $N>2$. Fix any $C>0$ and $\theta=1/2-\delta\in(0,1/2)$. Fix $\epsilon>0$ and suppose $q_{0}$ is a squarefree integer satisfying $q_{0}<N^{\epsilon}$ and $P^{+}\hskip-1.4pt(q_{0})<N^{\epsilon/\log_{2}N}$. If $\epsilon=\epsilon(C,\delta,c)$ is sufficiently small in terms of $C$, $\delta$ and the constant $c$ in Lemma (4.1), then with $Z_{N^{2\epsilon}}$ as in (4.8) we have
+(4.10)  $\displaystyle\sum_{\begin{subarray}{c}q\,<\,N^{\theta}\\
+q_{0}\,\mid\,\,q\hskip 8.0pt\\
+(q,\,{Z_{N^{2\epsilon}}})\,=\,1\end{subarray}}\max_{(q,a)=1}\left|\psi(N;q,a)-\frac{\psi(N)}{\phi(q)}\right|\ll_{\delta,C}\frac{N}{\phi(q_{0})(\log N)^{C}}.$      Proof.
+The result follows from standard zero density estimates combined with the zero free region for smooth moduli given in Lemma 4.1. We assume that $(q_{0},Z_{N^{2\epsilon}})=1$, for otherwise the result is trivial. First, we rewrite $\psi(N;q,a)$ as $\phi(q)^{-1}\sum_{\chi}\psi(N,\chi)\bar{\chi}(a)$, where $\psi(N,\chi)=\sum_{n\leqslant N}\chi(n)\Lambda(n)$. Next, we replace $\psi(N,\chi)$ with $\psi(N,\chi^{\prime})$, where $\chi^{\prime}$ is the primitive character that induces $\chi$. The error in making this change is at most
+$\sum_{q<N^{\theta}}\frac{1}{\phi(q)}\hskip 3.0pt\sum_{\chi\bmod q}\hskip 3.0pt\sum_{\begin{subarray}{c}n\leqslant N\\
+(n,q)\neq 1\end{subarray}}\Lambda(n)\ll N^{\theta}(\log{N})^{2},$
+which is acceptable. Since $\psi(N,\chi^{\prime}_{0})=\psi(N)$ holds for the principal character $\chi_{0}\bmod q$, we need only bound
+(4.11)  $\displaystyle\sum_{\begin{subarray}{c}q\,<\,N^{\theta}\\
+q_{0}\,\mid\,\,q\hskip 8.0pt\\
+(q,\,{Z_{N^{2\epsilon}}})\,=\,1\end{subarray}}\frac{1}{\phi(q)}\hskip 3.0pt\sum_{\begin{subarray}{c}\chi\bmod{q}\\
+\chi\neq\chi_{0}\end{subarray}}|\psi(N,\chi^{\prime})|.$
+For nonprincipal characters $\chi$, the explicit formula [4, §19, (13)–(14)] yields
+(4.12)  $\displaystyle|\psi(N;\chi)|\leqslant\sum_{|\rho|<N^{1/2}}\frac{N^{\Re(\rho)}}{|\rho|}+O\!\left(N^{1/2}(\log{qN})^{2}\right),$
+where the sum is over nontrivial zeros of $L(s,\chi)$ with real part at least $1/2$. The error term here makes a negligible contribution.
+We substitute (4.12) into (4.11), and rewrite the summation in terms of the moduli $q^{\prime}$ of the primitive characters that are present. Thus, we need to bound
+$\displaystyle\sum_{q^{\prime}\leqslant N^{\theta}}\hskip 3.0pt\sideset{}{{}^{\prime}}{\sum}_{\chi\bmod q^{\prime}}\hskip 3.0pt\sum_{|\rho|<N^{1/2}}\frac{N^{\Re(\rho)}}{|\rho|}\sum_{\begin{subarray}{c}q<N^{\theta}\\
+{[q_{0},q^{\prime}]}\,\mid\,q\\
+(q,\,{Z_{N^{2\epsilon}}})\,=\,1\end{subarray}}\frac{1}{\phi(q)}$
+$\displaystyle\hskip 30.0pt\ll\frac{\log N}{\phi(q_{0})}\sum_{a\,\mid\,q_{0}}\sum_{\begin{subarray}{c}b<N^{\theta}/a\\
+(b,\,q_{0}{Z_{N^{2\epsilon}}})\,=\,1\end{subarray}}\frac{1}{\phi(b)}\hskip 3.0pt\sideset{}{{}^{\prime}}{\sum}_{\chi\bmod ab}\hskip 3.0pt\sum_{|\rho|<N^{1/2}}\frac{N^{\Re(\rho)}}{|\rho|}.$
+Here we have written $q^{\prime}=ab$ with $a\mid q_{0}$ and $(b,q_{0})=1$ (we are supposing $q_{0}$ is squarefree); we use $\sideset{}{{}^{\prime}}{\textstyle\sum}$ to denote a sum restricted to primitive characters.
+We cover the sum over $a$ and $b$ with $O\!\left((\log{N})^{2}\right)$ dyadic ranges, and the sum over zeros with $O\!\left((\log N)^{2}\right)$ sums over zeros that satisfy
+$\Re(\rho)\in I_{m}=[1-m/\log N,1-(m-1)/\log N],\quad|\Im(\rho)|\in J_{n}=[n-1,2n],$
+where $n$ runs over powers of $2$. Hence, we are left to bound
+(4.13)  $\displaystyle\begin{split}&\frac{(\log N)^{5}}{\phi(q_{0})}\sup_{\begin{subarray}{c}2m<\log N\\
+2n<N^{1/2}\\
+A<q_{0},\,AB<N^{\theta}\end{subarray}}\hskip 3.0pt\sum_{\begin{subarray}{c}A\leqslant a<2A\\
+B\leqslant b<2B\\
+a\,\mid\,q_{0},\,(b,\,q_{0}{Z_{N^{2\epsilon}}})\,=\,1\end{subarray}}\frac{1}{\phi(b)}\hskip 6.0pt\sideset{}{{}^{\prime}}{\sum}_{\chi\bmod{ab}}\hskip 3.0pt\sum_{\begin{subarray}{c}\Re(\rho)\,\in\,I_{m}\\
+|\Im(\rho)|\,\in\,J_{n}\end{subarray}}\frac{N^{\Re(\rho)}}{|\rho|}\\
+&\hskip 75.0pt\ll\frac{N(\log N)^{6}}{\phi(q_{0})}\sup_{\begin{subarray}{c}m<\log N\\
+n<N^{1/2}\\
+A<q_{0},\,AB<N^{\theta}\end{subarray}}\frac{\mathrm{e}^{-m}}{nB}N^{*}\Big(1-\frac{m}{\log N},A,B,n\Big),\end{split}$
+where
+$N^{*}(\sigma,A,B,T)=\sum_{\begin{subarray}{c}A\leqslant a<2A\\
+a\,\mid\,q_{0}\end{subarray}}\sum_{\begin{subarray}{c}B\leqslant b<2B\\
+(b,\,q_{0}{Z_{N^{2\epsilon}}})\,=\,1\end{subarray}}\hskip 3.0pt\sideset{}{{}^{\prime}}{\sum}_{\chi\bmod ab}\hskip 3.0pt\sum_{\begin{subarray}{c}|\Im(\rho)|\leqslant T\\
+\Re(\rho)\geqslant\sigma\end{subarray}}1.$
+We first consider the range $m\geqslant C^{\prime}\log_{2}N$ where $C^{\prime}=(C+15)/\delta$. Montgomery’s estimate [15, Theorem 12.2] shows that
+(4.14)  $\displaystyle N^{*}(\sigma,A,B,T)\ll(A^{2}B^{2}T)^{3(1-\sigma)/(2-\sigma)}(\log(ABT))^{9}.$
+For $1/2\leqslant\sigma\leqslant 1$, we have $1/(2-\sigma)\leqslant 1$, $6(1-\sigma)/(2-\sigma)\leqslant 1+2(1-\sigma)$ and $3(1-\sigma)/(2-\sigma)\leqslant 1$. For $4\epsilon\leqslant\delta$ we have $\log(A^{6}B^{2})\leqslant\log{N^{2\theta+4\epsilon}}\leqslant(1-\delta)\log N.$ Thus, (4.14) implies
+$N^{*}\Big(1-\frac{m}{\log N},A,B,n\Big)\ll(\log N)^{9}nB\exp(m(1-\delta)).$
+After using this bound, we see that the supremum in (4.13), when restricted to $m\geqslant C^{\prime}\log_{2}N$, occurs when $n=1$, $m=C^{\prime}\log_{2}N$, $A=q_{0}$, $B=\log N$, and the overall contribution is $\ll\phi(q_{0})^{-1}N(\log N)^{-C}$, as required.
+We now consider the range $m\leqslant C^{\prime}\log_{2}N$. In this region (4.14) implies
+$N^{*}\Big(1-\frac{m}{\log N},A,B,n\Big)\ll(\log N)^{9}n^{1/2}B^{1/2}\exp\Big(6m\frac{\log A}{\log N}\Big).$
+After applying this bound, we see the supremum occurs at $m=0$ (since $A^{6}\leqslant N$), and then it is easy to see that if either $n\geqslant(\log N)^{2C^{\prime}}$ or $B\geqslant(\log N)^{2C^{\prime}}$ then the bound is acceptable. We therefore restrict our attention to $n,B<(\log N)^{2C^{\prime}}$.
+By Lemma 4.1, if $\chi\bmod q$ is primitive with $q<N^{2\epsilon}$ and $P^{+}\hskip-1.4pt(q)<N^{2\epsilon/\log_{2}N^{2\epsilon}}$, then $L(s,\chi)$ has no zeros in the region
+$\Re(s)>1-c\frac{\log_{2}N^{2\epsilon}}{\log N^{2\epsilon}},\quad|\Im(s)|\leqslant\exp\left(\sqrt{\log N^{2\epsilon}}/\log_{2}N^{2\epsilon}\right),$
+unless $(q,Z_{N^{2\epsilon}})\neq 1$. If $\epsilon$ is sufficiently small in terms of $C$, $\delta$ and $c$, then this region covers the range $m\leqslant C^{\prime}\log_{2}N$, $n\leqslant(\log N)^{2C^{\prime}}$. We are supposing that $q_{0}<N^{\epsilon}$, $P^{+}\hskip-1.4pt(q_{0})<N^{\epsilon/\log_{2}N}$ and $B<(\log{N})^{2C^{\prime}}$, so for all remaining moduli $q^{\prime}=ab$ we certainly have $q^{\prime}<N^{2\epsilon}$ and $P^{+}\hskip-1.4pt(q^{\prime})<N^{2\epsilon/\log_{2}N^{2\epsilon}}$. Our assumptions also imply that $(q^{\prime},Z_{N^{2\epsilon}})=1$. ∎    Theorem 4.3.
+Let $m$, $k$ and $\epsilon=\epsilon(k)$ be fixed. If $k$ is a sufficiently large multiple of $(8m+1)(8m^{2}+8m)$ and $\epsilon$ is sufficiently small, there is some $N(m,k,\epsilon)$ such that the following holds for all $N\geqslant N(m,k,\epsilon)$. With $Z_{N^{4\epsilon}}$ given by (4.8), let
+(4.15)  $\displaystyle w=\epsilon\log N\quad\text{and}\quad W=\prod_{\begin{subarray}{c}p\leqslant w\\
+\hskip 8.0ptp\,\nmid\,{Z_{N^{4\epsilon}}}\end{subarray}}p.$
+Let $\mathcal{H}=\{h_{1},\ldots,h_{k}\}$ be an admissible $k$-tuple such that
+(4.16)  $\displaystyle 0\leqslant h_{1},\ldots,h_{k}\leqslant N$
+and
+(4.17)  $\displaystyle\textstyle p\,\Big|\prod_{1\leqslant i<j\leqslant k}(h_{j}-h_{i})\implies p\leqslant w.$
+Let
+(4.18)  $\displaystyle\mathcal{H}=\mathcal{H}_{1}^{(1)}\cup\cdots\cup\mathcal{H}_{8m+1}^{(1)}=\mathcal{H}_{1}^{(2)}\cup\cdots\cup\mathcal{H}_{8m^{2}+8m}^{(2)}$
+be two partitions of $\mathcal{H}$ into $8m+1$ and $8m^{2}+8m$ sets of equal size respectively. Finally, let $b$ be an integer such that
+(4.19)  $\displaystyle\textstyle\left(\prod_{i=1}^{k}(b+h_{i}),W\right)=1.$
+(i) There is some $n_{1}\in(N,2N]$ with $n_{1}\equiv b\bmod W$, and some set of $m+1$ distinct indices $\{i_{1}^{(1)},\ldots,i_{m+1}^{(1)}\}\subseteq\{1,\ldots,8m+1\},$ such that
+(4.20)  $\displaystyle|\mathcal{H}_{i}^{(1)}(n_{1})\cap\mathbb{P}|=1\quad\text{for all $i\in\{i_{1}^{(1)},\ldots,i_{m+1}^{(1)}\}$}.$
+(ii) There is some $n_{2}\in(N,2N]$ with $n_{2}\equiv b\bmod W$, and some set of $m+1$ distinct indices $\{i_{1}^{(2)},\ldots,i_{m+1}^{(2)}\}\subseteq\{1,\ldots,8m^{2}+8m\},$ such that
+(4.21)  $\displaystyle\begin{split}|\mathcal{H}_{i}^{(2)}(n_{2})\cap\mathbb{P}|&=1\quad\text{for all $i\in\{i_{1}^{(2)},\ldots,i_{m+1}^{(2)}\}$},\\
+|\mathcal{H}_{i}^{(2)}(n_{2})\cap\mathbb{P}|&\leqslant 1\quad\text{for all $i_{1}^{(2)}<i<i_{m+1}^{(2)}$}.\end{split}$
+If we fix $m$, $k$ and $\eta\in[0,1)$ with $M_{k,\eta}-4m>0$ (where $M_{k,\eta}$ is as in (4.3)), and if we assume the remaining hypotheses of Theorem 4.3 hold (disregarding (4.18)), then we can show, for all $N\geqslant N(m,k,\epsilon)$, that $|\mathcal{H}(n)\cap\mathbb{P}|\geqslant m+1$ for at least one $n\in(N,2N]$ with $n\equiv b\bmod W$. This follows from an essentially identical argument to that presented in [14, 18], although there are two differences in our setting that potentially affect the argument. Namely, $w$ is considerably larger here than in [14] or [18] (we take $w=\epsilon\log N$ instead of $w=\log_{3}N$), and the elements of $\mathcal{H}$ here may vary with $N$.
+However, this actually only leads to weaker versions of Theorems 1.1 and 1.3, for instance (cf. (4.4), (4.5)) with $k=50$ instead of $k=9$ in our main theorem (Theorem 1.1), which is concerned with the case $m=1$ of Theorem 4.3. The proof of Theorem 4.3, given in Section 4.2, does not require such refined estimates as in [14, 18], but does require an additional sieve upper bound, whose use had been considered by the authors of [18].
+We remark that with more significant modifications to the argument presented in [14, 18], it is in principle possible to remove the requirement (4.17) from the statement of Theorem 4.3. We do not consider this here.
+4.2. Key estimates
+Throughout this section (including Lemmas 4.4 – 4.6): $k$ is fixed; $\delta>0$ and $\epsilon>0$ are fixed and satisfy $2\delta+2\epsilon<\frac{1}{2}$ (as well as $\delta>2\epsilon$ in Lemma 4.6 (iii)); $N$ is to be thought of as tending to infinity, hence is sufficiently large in terms of any fixed quantity; implicit constants may depend on any fixed quantity (though our notation will not indicate this explicitly); $Z_{N^{4\epsilon}}$ is given by (4.8); $w$, $W$, $\mathcal{H}=\{h_{1},\ldots,h_{k}\}$ and $b$ are as in (4.15) – (4.19). (Note that by the prime number theorem, $W<N^{2\epsilon}$, hence $N^{2\delta}W<N^{\theta}$ where $\theta<1/2$, and likewise if $\delta\geqslant 2\epsilon$ then $N^{1/2-\delta}W<N^{\theta}$ where $\theta<1/2$.)
+Also, $\lambda_{d_{1},\ldots,d_{k}}$ are sieve weights given by
+(4.22)  $\displaystyle\begin{split}\lambda_{d_{1},\ldots,d_{k}}=\begin{cases}\big(\prod_{i=1}^{k}\mu(d_{i})\big)\sum_{j=1}^{J}\prod_{\ell=1}^{k}F_{\ell,j}\big(\frac{\log{d_{\ell}}}{\log{N}}\big)\quad&\text{if $(d_{1}\cdots d_{k},Z_{N^{4\epsilon}})=1$,}\\
+0&\text{otherwise,}\end{cases}\end{split}$
+for some fixed $J$ and fixed smooth nonnegative compactly supported functions $F_{\ell,j}:[0,\infty+)\to\mathbb{R}$ that are not identically $0$ and that satisfy the support restriction
+$\sup\big\{\textstyle\sum_{\ell=1}^{k}t_{\ell}:\prod_{\ell=1}^{k}F_{\ell,j}(t_{\ell})\neq 0\big\}\leqslant\delta,$
+for each $j\in\{1,\ldots,J\}$. This support condition implies $\lambda_{d_{1},\ldots,d_{k}}$ is supported on $d_{i}$ with $\prod_{i=1}^{k}d_{i}\leqslant N^{\delta}$. The fact that $J$, $F_{\ell,j}$ are fixed means we have the bound $\lambda_{d_{1},\ldots,d_{k}}\ll 1$ uniformly in the $d_{i}$. To ease notation we put
+$F(t_{1},\ldots,t_{k})=\sum_{j=1}^{J}\prod_{\ell=1}^{k}F^{\prime}_{\ell,j}(t_{\ell}),$
+$F^{\prime}_{\ell,j}$ denoting the derivative of $F_{\ell,j}$, and we assume that we have chosen the $F_{\ell,j}$ such that $F$ is symmetric. Also, we put
+$B=\frac{\phi(W)}{W}\log N.$     Lemma 4.4.
+If $F_{1},\ldots,F_{k},G_{1},\ldots,G_{k}:[0,\infty+)\to\mathbb{R}$ are fixed smooth compactly supported functions, then
+$\displaystyle\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}d_{1},\ldots,d_{k}\\
+d_{1}^{\prime},\ldots,d_{k}^{\prime}\end{subarray}}\hskip 5.0pt\prod_{j=1}^{k}\frac{\mu(d_{j})\mu(d_{j}^{\prime})}{[d_{j},d_{j}^{\prime}]}F_{j}\bigg(\frac{\log d_{j}}{\log N}\bigg)G_{j}\bigg(\frac{\log d_{j}^{\prime}}{\log N}\bigg)=(c+o\!\left(1\right))B^{-k},$
+where $\sideset{}{{}^{\prime}}{\textstyle\sum}$ denotes summation with the restriction that $[d_{1},d_{1}^{\prime}],\ldots,[d_{k},d_{k}^{\prime}],WZ_{N^{4\epsilon}}$ are pairwise coprime, and
+$c=\prod_{j=1}^{k}\intop\nolimits_{0}^{\infty}F_{j}^{\prime}(t_{j})G_{j}^{\prime}(t_{j})\mathrm{d}{t_{j}}.$
+The same holds if the denominators $[d_{j},d_{j}^{\prime}]$ are replaced by $\phi([d_{j},d_{j}^{\prime}])$.    Proof.
+This is [18, Lemma 4.1] combined with the fact that, by (4.9),
+$(Z_{N^{4\epsilon}}/\phi(Z_{N^{4\epsilon}}))^{k}=1+o\!\left(1\right).$
+∎
+We may now prove the main estimates of the Maynard–Tao sieve method. To state the estimates we define
+$\displaystyle I_{k}(F)$ $\displaystyle=\intop\nolimits_{0}^{\infty}\hskip-6.0pt\cdots\intop\nolimits_{0}^{\infty}F(t_{1},\ldots,t_{k})^{2}\mathrm{d}{t_{1}}\ldots\mathrm{d}{t_{k}},$
+$\displaystyle J_{k}(F)$ $\displaystyle=\intop\nolimits_{0}^{\infty}\hskip-6.0pt\cdots\intop\nolimits_{0}^{\infty}\bigg(\intop\nolimits_{0}^{\infty}F(t_{1},\ldots,t_{k})\mathrm{d}{t_{k}}\bigg)^{2}\mathrm{d}{t_{1}}\ldots\mathrm{d}{t_{k-1}}$
+and
+$\displaystyle L_{k}(F)$ $\displaystyle=\intop\nolimits_{0}^{\infty}\hskip-6.0pt\cdots\intop\nolimits_{0}^{\infty}\bigg(\intop\nolimits_{0}^{\infty}\intop\nolimits_{0}^{\infty}F(t_{1},\ldots,t_{k})\mathrm{d}{t_{k-1}}\mathrm{d}{t_{k}}\bigg)^{2}\mathrm{d}{t_{1}}\ldots\mathrm{d}{t_{k-2}}.$     Lemma 4.5.
+(i) We have
+$\displaystyle\sum_{\begin{subarray}{c}N<n\leqslant 2N\\
+n\equiv b\bmod W\end{subarray}}\bigg(\sum_{\begin{subarray}{c}d_{1},\ldots,d_{k}\\
+d_{i}\mid n+h_{i}\end{subarray}}\lambda_{d_{1},\ldots,d_{k}}\bigg)^{2}=(1+o\!\left(1\right))\frac{N}{W}B^{-k}I_{k}(F).$
+(ii) For each $j\in\{1,\ldots,k\}$, we have
+$\displaystyle\sum_{\begin{subarray}{c}N<n\leqslant 2N\\
+n\equiv b\bmod W\end{subarray}}\mathbf{1}_{\mathbb{P}}(n+h_{j})\bigg(\sum_{\begin{subarray}{c}d_{1},\ldots,d_{k}\\
+d_{i}\mid n+h_{i}\end{subarray}}\lambda_{d_{1},\ldots,d_{k}}\bigg)^{2}=(1+o\!\left(1\right))\frac{N}{W}B^{-k}J_{k}(F).$
+(iii) For each pair $j,\ell\in\{1,\ldots,k\}$, $j\neq\ell$, we have
+$\displaystyle\sum_{\begin{subarray}{c}N<n\leqslant 2N\\
+n\equiv b\bmod W\end{subarray}}\mathbf{1}_{\mathbb{P}}(n+h_{j})\mathbf{1}_{\mathbb{P}}(n+h_{\ell})\bigg(\sum_{\begin{subarray}{c}d_{1},\ldots,d_{k}\\
+d_{i}\mid n+h_{i}\end{subarray}}\lambda_{d_{1},\ldots,d_{k}}\bigg)^{2}\leqslant(4+O\!\left(\delta\right))\frac{N}{W}B^{-k}L_{k}(F).$      Proof.
+(i) We expand the square and swap the order of summation to obtain
+$\sum_{\begin{subarray}{c}N<n\leqslant 2N\\
+n\equiv b\bmod W\end{subarray}}\bigg(\sum_{\begin{subarray}{c}d_{1},\ldots,d_{k}\\
+d_{i}\mid n+h_{i}\end{subarray}}\lambda_{d_{1},\ldots,d_{k}}\bigg)^{2}=\sum_{\begin{subarray}{c}d_{1},\ldots,d_{k}\\
+d_{1}^{\prime},\ldots,d_{k}^{\prime}\end{subarray}}\lambda_{d_{1},\ldots,d_{k}}\lambda_{d_{1}^{\prime},\ldots,d_{k}^{\prime}}\sum_{\begin{subarray}{c}N<n\leqslant 2N\\
+n\equiv b\bmod W\\
+{[d_{i},d_{i}^{\prime}]}\mid n+h_{i}\end{subarray}}1.$
+By our choice of $b$, there is no contribution to the inner sum unless all the $d_{i}$ and $d_{i}^{\prime}$ are coprime to $W$. By the restriction on the support of $\lambda_{d_{1},\ldots,d_{k}}$, there is no contribution unless all the $d_{i},d_{i}^{\prime}$ are coprime to $Z_{N^{4\epsilon}}$. Since $p$ does not divide $\prod_{i\neq j}(h_{i}-h_{j})$ unless $p\leqslant w$, we see that there is no contribution unless all of $[d_{1},d_{1}^{\prime}],\ldots,[d_{k},d_{k}^{\prime}]$ are pairwise coprime. If all these conditions are satisfied then the inner sum is equal to
+$\frac{N}{W\prod_{i=1}^{k}[d_{i},d_{i}^{\prime}]}+O\!\left(1\right).$
+Since $\lambda_{d_{1},\ldots,d_{k}}\ll 1$ and is supported on $\prod_{i=1}^{k}d_{i}\leqslant N^{\delta}$, we see that the error term trivially contributes $O\!\left(N^{2\delta+o(1)}\right)$, which is negligible.
+Expanding $\lambda_{d_{1},\ldots,d_{k}}$ using the definition (4.22), we see that the main term contributes
+$\frac{N}{W}\sum_{j=1}^{J}\sum_{j^{\prime}=1}^{J}\hskip 5.0pt\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}d_{1},\ldots,d_{k}\\
+d_{1}^{\prime},\ldots,d_{k}^{\prime}\end{subarray}}\hskip 5.0pt\prod_{\ell=1}^{k}\frac{\mu(d_{\ell})\mu(d_{\ell}^{\prime})}{[d_{\ell},d_{\ell}^{\prime}]}F_{\ell,j}\bigg(\frac{\log{d_{\ell}}}{\log N}\bigg)F_{\ell,j^{\prime}}\bigg(\frac{\log{d_{\ell}^{\prime}}}{\log N}\bigg),$
+where $\sideset{}{{}^{\prime}}{\textstyle\sum}$ signifies pairwise coprimality of $[d_{1},d_{1}^{\prime}],\ldots,[d_{k},d_{k}^{\prime}],WZ_{N^{4\epsilon}}$. The inner sum can be estimated by Lemma 4.4, which gives the result.
+(ii) The argument here is similar. For ease of notation we will consider $j=k$, the other cases being entirely analogous. There is no contribution to the sum unless $d_{k}=1$. With this restriction, we expand the square and swap the order of summation to obtain
+$\displaystyle\sum_{\begin{subarray}{c}N<n\leqslant 2N\\
+n\equiv b\bmod W\end{subarray}}\mathbf{1}_{\mathbb{P}}(n+h_{j})\bigg(\sum_{\begin{subarray}{c}d_{1},\ldots,d_{k-1}\\
+d_{i}\mid n+h_{i}\end{subarray}}\lambda_{d_{1},\ldots,d_{k-1},1}\bigg)^{2}$
+$\displaystyle\hskip 60.0pt=\sum_{\begin{subarray}{c}d_{1},\ldots,d_{k-1}\\
+d_{1}^{\prime},\ldots,d_{k-1}^{\prime}\end{subarray}}\lambda_{d_{1},\ldots,d_{k-1},1}\lambda_{d_{1}^{\prime},\ldots,d_{k-1}^{\prime},1}\sum_{\begin{subarray}{c}N<n\leqslant 2N\\
+n\equiv b\bmod W\\
+[d_{i},d_{i}^{\prime}]\mid n+h_{i}\end{subarray}}\mathbf{1}_{\mathbb{P}}(n+h_{j}).$
+As in (i), we may assume pairwise coprimality of $[d_{1},d_{1}^{\prime}],\ldots,[d_{k},d_{k}^{\prime}],WZ_{N^{4\epsilon}}$, in which case the inner sum is equal to
+$\frac{\pi(2N+h_{j})-\pi(N+h_{j})}{\phi(W)\prod_{i=1}^{k}\phi([d_{i},d_{i}^{\prime}])}+O\!\left(E(N;{[d_{1},d_{1}^{\prime}]\cdots[d_{k},d_{k}^{\prime}]}W)\right),$
+where
+$E(N;q)=\max_{\begin{subarray}{c}(a,q)=1\\
+h\in\mathcal{H}\end{subarray}}\bigg|\pi(2N+h;q,a)-\pi(N+h;q,a)-\frac{\pi(2N+h)-\pi(N+h)}{\phi(q)}\bigg|.$
+By the bound $\lambda_{d_{1},\ldots,d_{k}}\ll 1$, the trivial bound $E(N;q)\ll 1+N/\phi(q)$, the Cauchy–Schwarz inequality and Theorem 4.2, the error contributes
+$\displaystyle\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}d_{1},\ldots,d_{k}\\
+d_{1}^{\prime},\ldots,d_{k}\end{subarray}}|\lambda_{d_{1},\ldots,d_{k-1},1}\lambda_{d_{1}^{\prime},\ldots,d_{k-1}^{\prime},1}|E(N;W[d_{1},d_{1}^{\prime}]\cdots[d_{k},d_{k}^{\prime}])$
+$\displaystyle\ll\sum_{\begin{subarray}{c}r\leqslant N^{2\delta}\\
+(r,W{Z_{N^{2\epsilon}})=1}\end{subarray}}\mu(r)^{2}\tau_{3k}(r)E(N;rW)$
+$\displaystyle\ll\bigg(\sum_{\begin{subarray}{c}r\leqslant N^{2\delta}\\
+(r,W{Z_{N^{2\epsilon}})=1}\end{subarray}}\mu(r)^{2}\tau_{3k}(r)^{2}(1+N/\phi(rW))\bigg)^{1/2}\bigg(\sum_{\begin{subarray}{c}r\leqslant N^{2\delta}\\
+(r,W{Z_{N^{2\epsilon}})=1}\end{subarray}}\mu(r)^{2}E(N;rW)\bigg)^{1/2}$
+$\displaystyle\ll\frac{N}{W(\log N)^{2k}}.$
+As in (i), expanding $\lambda_{d_{1},\ldots,d_{k}}$ using the definition (4.22) and applying Lemma 4.4 to the resulting sums shows that the main term contributes
+$(1+o\!\left(1\right))\frac{N}{W}B^{-k}\sum_{j=1}^{J}\sum_{j^{\prime}=1}^{J}F_{k,j}(0)F_{k,j^{\prime}}(0)\prod_{\ell=1}^{k-1}\intop\nolimits_{0}^{\infty}F^{\prime}_{\ell,j}(t_{\ell})F^{\prime}_{\ell,j^{\prime}}(t_{\ell})\mathrm{d}{t_{\ell}}.$
+Noting that the double sum is $J_{k}(F)$ and that assumed symmetry of $F$ means that the expression is independent of $j\in\{1,\ldots,k\}$, this gives the result.
+(iii) As in (ii), we see there is no contribution unless $d_{j}=d_{\ell}=1$. We first impose this restriction, and then use the sieve upper bound
+$\mathbf{1}_{\mathbb{P}}(n+h_{\ell})\leqslant\bigg(\sum_{e\mid n+h_{\ell}}\mu(e)G\bigg(\frac{\log e}{\log R}\bigg)\bigg)^{2},$
+for a smooth function $G:[0,\infty+)\to\mathbb{R}$ supported on $[0,1/4-2\delta]$, with $G(0)=1$. (The use of such a bound was previously suggested in discussions of the Polymath 8b project.) Thus, we have
+$\displaystyle\sum_{\begin{subarray}{c}N<n\leqslant 2N\\
+n\equiv b\bmod W\end{subarray}}\mathbf{1}_{\mathbb{P}}(n+h_{j})\mathbf{1}_{\mathbb{P}}(n+h_{\ell})\bigg(\sum_{\begin{subarray}{c}d_{1},\ldots,d_{k}\\
+d_{i}\mid n+h_{i}\end{subarray}}\lambda_{d_{1},\ldots,d_{k}}\bigg)^{2}$
+$\displaystyle\hskip 30.0pt\leqslant\sum_{\begin{subarray}{c}N<n\leqslant 2N\\
+n\equiv b\bmod W\end{subarray}}\mathbf{1}_{\mathbb{P}}(n+h_{j})\bigg(\sum_{e\mid n+h_{\ell}}\mu(e)G\bigg(\frac{\log e}{\log R}\bigg)\bigg)^{2}\bigg(\sum_{\begin{subarray}{c}d_{1},\ldots,d_{k}\\
+d_{i}\mid n+h_{i}\\
+d_{j}=d_{\ell}=1\end{subarray}}\lambda_{d_{1},\ldots,d_{k}}\bigg)^{2}.$
+The right-hand side of this expression is now of essentially an identical form to that of part (ii), with $F$ replaced by $\tilde{F}$, where
+$\tilde{F}(t_{1},\ldots,t_{k})=G^{\prime}(t_{\ell})\intop\nolimits_{0}^{\infty}F(t_{1},\ldots,t_{\ell-1},u_{\ell},t_{\ell+1},\ldots,t_{k})\mathrm{d}{u_{\ell}}.$
+(The cases where $j\geqslant\ell-1$ are analogous.) We note that $\tilde{F}$ is supported on $t_{1},\ldots,t_{k}$ such that $\sum_{i=1}^{k}t_{i}\leqslant 1/4-\delta$, by the support of $F$ and $G$. This means we can still apply Theorem 4.2 as in (ii) (since we may restrict to arithmetic progressions modulo $rW$, where $r=[d_{1},d_{1}^{\prime}]\cdots[d_{k},d_{k}^{\prime}][e_{\ell},e_{\ell}^{\prime}]\leqslant N^{1/2-\delta}$). Therefore the same argument as in (ii) gives
+$\displaystyle\sum_{\begin{subarray}{c}N<n\leqslant 2N\\
+n\equiv b\bmod W\end{subarray}}\mathbf{1}_{\mathbb{P}}(n+h_{j})\bigg(\sum_{e\mid n+h_{\ell}}\mu(e)G\bigg(\frac{\log e}{\log R}\bigg)\bigg)^{2}\bigg(\sum_{\begin{subarray}{c}d_{1},\ldots,d_{k}\\
+d_{i}\mid n+h_{i}\\
+d_{j}=d_{\ell}=1\end{subarray}}\lambda_{d_{1},\ldots,d_{k}}\bigg)^{2}$
+$\displaystyle=(1+o\!\left(1\right))\frac{N}{W}B^{-k}\intop\nolimits_{0}^{\infty}\hskip-6.0pt\cdots\intop\nolimits_{0}^{\infty}\bigg(\intop\nolimits_{0}^{\infty}\tilde{F}(t_{1},\ldots,t_{k})\mathrm{d}{t_{j}}\bigg)^{2}\mathrm{d}{t_{1}}\ldots\mathrm{d}{t_{j-1}}\mathrm{d}{t_{j+1}}\ldots\mathrm{d}{t_{k}}$
+$\displaystyle=(1+o\!\left(1\right))\frac{N}{W}B^{-k}L_{k}(F)\intop\nolimits_{0}^{\infty}G^{\prime}(t_{\ell})^{2}\mathrm{d}{t_{\ell}}.$
+Finally, we take $G(t)$ to be a fixed smooth approximation to $1-t/(1/4-\delta)$ supported on $1/4-t$ with $G(0)=1$ and $\intop\nolimits_{0}^{\infty}G^{\prime}(t)^{2}\mathrm{d}{t}\leqslant 4+O\!\left(\delta\right).$ This gives the result. ∎    Lemma 4.6.
+Let $0<\rho<1$. Then there is a fixed choice of $J$ and $F_{\ell,j}$ for $\ell\in\{1,\ldots,k\}$, $j\in\{1,\ldots,J\}$, with the required properties such that
+$\displaystyle J_{k}(F)$ $\displaystyle\geqslant\left(1+O\!\left((\log k)^{-1/2}\right)\right)\bigg(\frac{\rho\delta\log k}{k}\bigg)I_{k}(F),$
+$\displaystyle L_{k}(F)$ $\displaystyle\leqslant\left(1+O\!\left((\log k)^{-1/2}\right)\right)\bigg(\frac{\rho\delta\log k}{k}\bigg)^{2}I_{k}(F).$      Proof.
+This follows from the method of [14, Proposition 4.3]. The result is trivial if $k$ is bounded, so we assume that $k$ is sufficiently large. Let $F_{k}=F_{k}(t_{1},\ldots,t_{k})$ be defined by
+$\displaystyle F_{k}(t_{1},\ldots,t_{k})$ $\displaystyle=\begin{cases}\prod_{i=1}^{k}g(kt_{i})&\text{if $\sum_{i=1}^{k}t_{i}\leqslant 1$,}\\
+0&\text{otherwise,}\end{cases}$
+$\displaystyle g(t)$ $\displaystyle=\begin{cases}1/(1+At)&\text{if $t\in[0,T]$,}\\
+0&\text{otherwise,}\end{cases}$
+$\displaystyle A$ $\displaystyle=\log k-2\log\log k,$
+$\displaystyle T$ $\displaystyle=(\mathrm{e}^{A}-1)/A.$
+The proof of [14, Proposition 4.3] shows that
+$J_{k}(F_{k})\geqslant\left(1+O\!\left((\log k)^{-1/2}\right)\right)(\log k)I_{k}(F_{k})/k.$
+We see that
+$\displaystyle\bigg(\intop\nolimits_{0}^{x}g(t)\mathrm{d}{t}\bigg)^{2}$ $\displaystyle=\min\bigg(\bigg(\frac{\log(1+Ax)}{A}\bigg)^{2},1\bigg)$
+$\displaystyle\leqslant(\log k)\min\bigg(\frac{x}{1+Ax},\frac{T}{1+AT}\bigg)=(\log k)\intop\nolimits_{0}^{x}g(t)^{2}\mathrm{d}{t}$
+for any $x\geqslant 0$. Hence
+$\displaystyle L_{k}(F_{k})$ $\displaystyle=\idotsint\limits_{\sum_{i=1}^{k-2}t_{i}\leqslant 1}\bigg(\prod_{i=1}^{k-2}g(kt_{i})^{2}\bigg)$
+$\displaystyle\hskip 30.0pt\times\bigg(\intop\nolimits_{0}^{1-\sum_{i=1}^{k-2}t_{i}}g(kt_{k-1})\intop\nolimits_{0}^{1-\sum_{i=1}^{k-1}t_{i}}g(kt_{k})\mathrm{d}{t_{k}}\mathrm{d}{t_{k-1}}\bigg)^{2}\mathrm{d}{t_{1}}\ldots\mathrm{d}{t_{k-2}}$
+$\displaystyle\leqslant\bigg(\frac{\log k}{k}\bigg)^{2}\idotsint\limits_{\sum_{i=1}^{k-2}t_{i}\leqslant 1}\bigg(\prod_{i=1}^{k-2}g(kt_{i})^{2}\bigg)$
+$\displaystyle\hskip 30.0pt\times\bigg(\intop\nolimits_{0}^{1-\sum_{i=1}^{k-2}t_{i}}g(kt_{k-1})^{2}\intop\nolimits_{0}^{1-\sum_{i=1}^{k-1}t_{i}}g(kt_{k})^{2}\mathrm{d}{t_{k}}\mathrm{d}{t_{k-1}}\bigg)\mathrm{d}{t_{1}}\ldots\mathrm{d}{t_{k-2}}$
+$\displaystyle=\bigg(\frac{\log{k}}{k}\bigg)^{2}I_{k}(F_{k}).$
+By the Stone–Weierstrass theorem we can take $F(t_{1},\ldots,t_{k})$ to be a smooth approximation to $F_{k}(\rho\delta t_{1},\ldots,\rho\delta t_{k})$ such that
+$\displaystyle I_{k}(F)$ $\displaystyle=(\delta\rho)^{k}\left(1+O\!\left((\log k)^{-1/2}\right)\right)I_{k}(F_{k}),$
+$\displaystyle J_{k}(F)$ $\displaystyle=(\delta\rho)^{k+1}\left(1+O\!\left((\log k)^{-1/2})\right)\right)J_{k}(F_{k})$
+and
+$\displaystyle L_{k}(F)$ $\displaystyle=(\delta\rho)^{k+2}\left(1+O\!\left((\log k)^{-1/2})\right)\right)L_{k}(F_{k}).$
+This gives the result. ∎    Deduction of Theorem 4.3.
+We first consider part (i). We suppose $k$ is a multiple of $8m+1$ and
+$\mathcal{H}=\mathcal{H}_{1}^{(1)}\cup\cdots\cup\mathcal{H}_{8m+1}^{(1)}$
+is a partition of $\mathcal{H}$ into $8m+1$ sets each of size $k/(8m+1)$. We consider
+$S=\sum_{N<n\leqslant 2N}\bigg(\sum_{i=1}^{k}\mathbf{1}_{\mathbb{P}}(n+h_{i})-m-\sum_{j=1}^{8m+1}\sum_{\begin{subarray}{c}h,h^{\prime}\in\mathcal{H}_{j}^{(1)}\\
+h\neq h^{\prime}\end{subarray}}\mathbf{1}_{\mathbb{P}}(n+h)\mathbf{1}_{\mathbb{P}}(n+h^{\prime})\bigg)\\
+\times\bigg(\sum_{\begin{subarray}{c}d_{1},\ldots,d_{k}\\
+d_{i}\mid n+h_{i}\,\forall i\end{subarray}}\lambda_{d_{1},\ldots,d_{k}}\bigg)^{2}.$
+We note that if $S>0$ then there must be at least one $n$ that makes a positive contribution to the sum, and this occurs only when there exists $m+1$ elements $h^{\prime}_{1},\ldots,h_{m+1}^{\prime}$ of $\mathcal{H}$ each in different subsets $\mathcal{H}_{i}^{(1)}$ such that $n+h^{\prime}_{j}$ is prime for all $1\leqslant j\leqslant m+1$. By Lemmas 4.5 and 4.6, we see that for $k>k_{0}(m,\delta)$, by choosing $\rho<1$ such that $\delta\rho\log k=2m$ there exists a choice of $F$ such that
+$\displaystyle S$ $\displaystyle=\frac{N}{W}B^{-k}I_{k}(F)\bigg(\sum_{i=1}^{k}\frac{2m}{k}-m-4\sum_{j=1}^{8m+1}\sum_{\begin{subarray}{c}h,h^{\prime}\in\mathcal{H}_{j}\\
+h\neq h^{\prime}\end{subarray}}\frac{(2m)^{2}}{k^{2}}+O\!\left(\delta\right)\bigg)$
+$\displaystyle=\frac{N}{W}B^{-k}I_{k}(F)\bigg(\frac{m}{1+8m}+\frac{8m^{2}}{k}+O(\delta)\bigg).$
+Thus, $S>0$ for $\delta$ sufficiently small, as required.
+Part (ii) follows from an essentially identical argument. Given a partition
+$\mathcal{H}=\mathcal{H}_{1}^{(2)}\cup\cdots\cup\mathcal{H}_{8m^{2}+8m}^{(2)}$
+of $\mathcal{H}$ into equally sized sets, we consider
+$\displaystyle S^{\prime}=$
+$\displaystyle\sum_{N<n\leqslant 2N}\bigg(\sum_{i=1}^{k}\mathbf{1}_{\mathbb{P}}(n+h_{i})-m-(m+1)\sum_{j=1}^{8m^{2}+8m}\sum_{\begin{subarray}{c}h,h^{\prime}\in\mathcal{H}_{j}^{(2)}\\
+h\neq h^{\prime}\end{subarray}}\mathbf{1}_{\mathbb{P}}(n+h)\mathbf{1}_{\mathbb{P}}(n+h^{\prime})\bigg)$
+$\displaystyle\hskip 280.0pt\times\bigg(\sum_{\begin{subarray}{c}d_{1},\ldots,d_{k}\\
+d_{i}\mid n+h_{i}\,\forall i\end{subarray}}\lambda_{d_{1},\ldots,d_{k}}\bigg)^{2}.$
+If $n$ makes a positive contribution to $S^{\prime}$ then we must have that the number of indices $j$ for which $|\mathcal{H}_{j}^{(2)}(n)\cap\mathbb{P}|=1$ is at least $m+1+mr$, where $r$ is the number of indices $i$ for which $|\mathcal{H}_{i}^{(2)}(n)\cap\mathbb{P}|>1$. Thus in particular, there must be some set of $m+1$ indices $i_{1}<\cdots<i_{m+1}$ for which $|\mathcal{H}_{i}^{(2)}(n)\cap\mathbb{P}|=1$ for $i=i_{1},\ldots,i_{m+1}$, and $|\mathcal{H}_{i}^{(2)}(n)\cap\mathbb{P}|=0$ for $i_{1}<i<i_{m+1}$ and $i\neq i_{1},\ldots,i_{m+1}$. Applying Lemmas 4.5 and 4.6 and choosing $\delta\rho\log k=2m$ as above, we find that $S^{\prime}>0$ for $\delta$ sufficiently small and $N$ sufficiently large, so such an $n$ must exist. ∎
+5. An Erdős–Rankin type construction
+We give our Erdős–Rankin type construction in Lemma 5.2. We need the following elementary lemma.   Lemma 5.1.
+Let $\{h_{1},\ldots,h_{k}\}$ be an admissible $k$-tuple, let $S$ be a set of integers, and let $\mathscr{P}$ be a set of primes, such that for some $x\geqslant 2$,
+$\textstyle\{h_{1},\ldots,h_{k}\}\subseteq S\subseteq[0,x^{2}]\qquad\text{and}\qquad|\{p\in\mathscr{P}:p>x\}|>|S|+k.$
+There is a set of integers $\{a_{p}:p\in\mathscr{P}\}$ with the property that
+$\textstyle\{h_{1},\ldots,h_{k}\}=S\setminus\bigcup_{p\in\mathscr{P}}\{g:g\equiv a_{p}\bmod p\}.$      Proof.
+First, we observe the following. Let $\{h_{1},\ldots,h_{k}\}$ be an admissible $k$-tuple, let $\mathscr{P}_{0}\subseteq\mathscr{P}$ be sets of primes, and let $\{a_{p}:p\in\mathscr{P}_{0}\}$ be a set of integers. If
+$\textstyle\{h_{1},\ldots,h_{k}\}=S\setminus\bigcup_{p\in\mathscr{P}_{0}}\{g:g\equiv a_{p}\bmod p\},$
+then we can add integers to $\{a_{p}:p\in\mathscr{P}_{0}\}$ to form a set $\{a_{p}:p\in\mathscr{P}\}$ such that
+$\textstyle\{h_{1},\ldots,h_{k}\}=S\setminus\bigcup_{p\in\mathscr{P}}\{g:g\equiv a_{p}\bmod p\}.$
+Indeed, since $\{h_{1},\ldots,h_{k}\}$ is admissible, for every prime $p$ there is a congruence class $b_{p}\bmod p$ for which $\prod_{i=1}^{k}(b_{p}-h_{i})\not\equiv 0\bmod p,$ so for any $p\in\mathscr{P}\setminus\mathscr{P}_{0}$ we can choose $a_{p}$ with $a_{p}\equiv b_{p}\bmod p$.
+Second, we observe that for any given integer $n$, if
+$\textstyle\prod_{i=1}^{k}(n-h_{i})\equiv 0\bmod p$
+for every prime $p$ in a set $\mathscr{P}_{0}$ of $k+1$ or more distinct primes, then
+$n-h_{i}\equiv 0\bmod pp^{\prime}$
+for some $h_{i}\in\{h_{1},\ldots,h_{k}\}$ and $p,p^{\prime}\in\mathscr{P}_{0}$, so either $n-h_{i}=0$ or $|n-h_{i}|\geqslant pp^{\prime}$. Therefore, if $0\leqslant n,h_{1},\ldots,h_{k}\leqslant x^{2}$, $n\not\in\{h_{1},\ldots,h_{k}\}$, and $\mathscr{P}_{0}$ is any set of primes at least $k+1$ of which are greater than $x$, there must be a prime $p\in\mathscr{P}_{0}$ such that
+$\textstyle\prod_{i=1}^{k}(n-h_{i})\not\equiv 0\bmod p.$
+Now, let $\{h_{1},\ldots,h_{k}\}$ be an admissible $k$-tuple contained in $S\subseteq[0,x^{2}]$, and let $\mathscr{P}$ be any set of primes such that $|\{p\in\mathscr{P}:p>x\}|\geqslant|S|+k+1$. By our first observation it suffices to show that
+$\textstyle\{h_{1},\ldots,h_{k}\}=S\setminus\bigcup_{p\in\mathscr{P}_{0}}\{g:g\equiv a_{p}\bmod p\},$
+for some $\mathscr{P}_{0}\subseteq\mathscr{P}$. Suppose $n\in S\setminus\{h_{1},\ldots,h_{k}\}$. By our second observation we may choose a prime $p\in\mathscr{P}$ such that $\prod_{i=1}^{k}(n-h_{i})\not\equiv 0\bmod p.$ Choose any such prime $p$ and choose any $a_{p}$ with $a_{p}\equiv n\bmod p$. Let $S_{1}=S\setminus\{g:g\equiv a_{p}\bmod p\}$, so that $n\not\in S_{1}$, and let $\mathscr{P}_{1}=\mathscr{P}\setminus\{p\}$. If $S_{1}=\{h_{1},\ldots,h_{k}\}$ then we’re done. Otherwise, we have $\{h_{1},\ldots,h_{k}\}\subsetneq S_{1}$ and $|\mathscr{P}_{1}|=|\mathscr{P}|-1\geqslant|S|+k\geqslant|S_{1}|+k+1.$ We repeat the above argument as many times as necessary. ∎
+To prove Lemma 5.2 we also need some standard estimates. First, we use Mertens’ theorem in the following forms. For $x\geqslant 2$,
+(5.1)  $\displaystyle\sum_{p\leqslant x}\frac{1}{p}=\log\log x+\gamma+O\!\left((\log x)^{-1}\right),$
+and
+(5.2)  $\displaystyle\prod_{p\leqslant x}\left(1-\frac{1}{p}\right)=\frac{\mathrm{e}^{-\gamma}}{\log x}\left(1+O\!\left(\frac{1}{\log x}\right)\right),$
+where $\gamma=0.5772\ldots$ is the Euler–Mascheroni constant. Second, we use a bound for the number of $y$-smooth numbers less than or equal to $x$, that is for
+$\Psi(x,y)=|\{n\leqslant x:p\mid n\implies p\leqslant y\}|.$
+Namely, as a consequence of [22, Theorem III.5.1], we have
+(5.3)  $\displaystyle\Psi(x,y)\ll x(\log x)^{-1}\qquad(1\leqslant 2\log y\leqslant(\log x)(\log_{2}x)^{-1}).$
+Third, we use the prime number theorem for arithmetic progressions in the following form due to Page (see [4, §20, (13)] and also the proof of (4.7) above). Let $c$ be any positive constant. There is a positive constant $c^{\prime}$, which is determined by $c$, such that
+(5.4)  $\displaystyle\sum_{\begin{subarray}{c}x<p\leqslant x+y\\
+p\equiv a\bmod q\end{subarray}}\log p=\frac{y}{\phi(q)}+O\!\left(x\exp(-c^{\prime}\sqrt{\log x})\right)$
+uniformly for $2\leqslant y\leqslant x$, $q\leqslant\exp\left(c\sqrt{\log x}\right)$ and $(q,a)=1$, except possibly if $q$ is a multiple of a certain integer $q_{1}$ depending on $x$ which, if it exists, satisfies $P^{+}\hskip-1.4pt(q_{1})\gg\log_{2}x$ (the implicit constant also determined by $c$).   Lemma 5.2.
+Fix an integer $k\geqslant 1$ and real numbers $\beta_{k}\geqslant\cdots\geqslant\beta_{1}\geqslant 0$. There is a number $y(\boldsymbol{\beta},k)$, depending only on $\beta_{1},\ldots,\beta_{k}$ and $k$, such that the following holds. Let $x,y,z$ be any numbers satisfying $x\geqslant 1$, $y\geqslant y(\boldsymbol{\beta},k)$ and
+(5.5)  $\displaystyle 2y(1+(1+\beta_{k})x)\leqslant 2z\leqslant y(\log_{2}y)(\log_{3}y)^{-1}.$
+Let $\mathcal{Z}$ be any (possibly empty) set of primes such that for all $p^{\prime}\in\mathcal{Z}$,
+(5.6)  $\displaystyle\sum_{\begin{subarray}{c}p\in\mathcal{Z}\\
+p\geqslant p^{\prime}\end{subarray}}\frac{1}{p}\ll\frac{1}{p^{\prime}}\ll\frac{1}{\log z}.$
+There is a set $\{a_{p}:p\leqslant y,\,p\not\in\mathcal{Z}\}$ and an admissible $k$-tuple $\{h_{1},\ldots,h_{k}\}$ such that
+(5.7)  $\displaystyle\textstyle\{h_{1},\ldots,h_{k}\}=\left((0,z]\cap\mathbb{Z}\right)\setminus\bigcup_{p\leqslant y,\,p\not\in\mathcal{Z}}\{g:g\equiv a_{p}\bmod p\}.$
+Moreover, for $1\leqslant i<j\leqslant k$,
+(5.8)  $\displaystyle p\mid(h_{j}-h_{i})\implies p\leqslant y,$
+and for $1\leqslant i\leqslant k$,
+(5.9)  $\displaystyle h_{i}=\beta_{i}xy+y+O\big(y\mathrm{e}^{-(\log y)^{1/4}}\big).$      Proof.
+Let $y_{1}$, $y_{2}$, $y$ and $z$ be numbers such that
+(5.10)  $\displaystyle 2<y_{1}<y_{2}<y<z<y_{1}y_{2}\quad\text{and}\quad 2\log y_{1}\leqslant(\log z)(\log_{2}z)^{-1}.$
+Let $\mathcal{Z}$ be any set of primes satisfying (5.6). We assume that $2\not\in\mathcal{Z}$ (which follows from (5.6) if $y$ [and hence $z$] is large enough). Let
+$P_{1}=\prod_{\begin{subarray}{c}2<p\leqslant y_{1}\\
+p\not\in\mathcal{Z},\,p\neq\ell\end{subarray}}p,\quad P_{2}=\prod_{\begin{subarray}{c}y_{1}<p\leqslant y_{2}\\
+p\not\in\mathcal{Z}\end{subarray}}p,\quad P_{3}=\prod_{\begin{subarray}{c}y_{2}<p\leqslant y\\
+p\not\in\mathcal{Z}\end{subarray}}p,$
+where in the definition of $P_{1}$, $\ell$ is a prime satisfying $\ell\gg\log y_{1}$. (We will eventually specify $\ell$ according to (5.4), but for the time being it can be treated as arbitrary.) It is important to note that $2\nmid P_{1}$.
+We record three bounds related to $\mathcal{Z}$, which all follow from (5.6). First, using the notation $(n,\mathcal{Z})\neq 1$ to indicate that $p\mid n$ for some $p\in\mathcal{Z}$, we have
+(5.11)  $\displaystyle\sum_{\begin{subarray}{c}n\leqslant z\\
+(n,\mathcal{Z})\neq 1\end{subarray}}1\leqslant\sum_{p\in\mathcal{Z}}\left[\frac{z}{p}\right]\ll\frac{z}{\log z}.$
+Second, we have
+$\sum_{p\in\mathcal{Z}}\log\left(\frac{p}{p-1}\right)\leqslant\sum_{p\in\mathcal{Z}}\frac{1}{p-1}\ll\frac{1}{\log z},$
+hence (upon exponentiation),
+(5.12)  $\displaystyle\prod_{p\in\mathcal{Z}}\left(1-\frac{1}{p}\right)^{-1}=1+O\!\left(\frac{1}{\log z}\right).$
+Third, since $\sum_{p\in\mathcal{Z},\,p\geqslant p^{\prime}}1/p\ll 1/p^{\prime}$ for all $p^{\prime}\in\mathcal{Z}$, the elements of $\mathcal{Z}$ grow at least as fast as a geometric progression, hence for all $y_{0}\geqslant 1$,
+(5.13)  $\displaystyle\sum_{\begin{subarray}{c}p\in\mathcal{Z}\\
+p\leqslant y_{0}\end{subarray}}1\ll\log y_{0}.$
+For $p\mid P_{2}$ we choose $a_{p}=0$. Thus, letting
+$\textstyle\mathcal{N}_{1}=\left((0,z]\cap\mathbb{Z}\right)\setminus\bigcup_{p\,\mid\,P_{2}}\{g:g\equiv a_{p}\bmod p\}=\{h\in(0,z]:(h,P_{2})=1\},$
+it is clear that $h\in\mathcal{N}_{1}$ only if at least one of the following holds:
+(i)
+$(h,\mathcal{Z})\neq 1$;
+(ii)
+$h$ is $y_{1}$-smooth;
+(iii)
+$h=pm$ for some prime $p>y_{2}$ and positive integer $m\leqslant z/p$.
+In case (iii), the prime $p$ is uniquely determined since $z<y_{1}y_{2}<y_{2}^{2}$. Therefore, by (5.11), the smooth number bound (5.3) and Mertens’ theorem (5.1),
+$|\mathcal{N}_{1}|\leqslant\sum_{\begin{subarray}{c}h\leqslant z\\
+(h,\mathcal{Z})\neq 1\end{subarray}}1+\Psi(z,y_{1})+\sum_{y_{2}<p\leqslant z}\left[\frac{z}{p}\right]=z\log\left(\frac{\log z}{\log y_{2}}\right)+O\!\left(\frac{z}{\log y_{2}}\right).$
+Taking into account that
+$\log\bigg(\frac{\log z}{\log y_{2}}\bigg)=\log\bigg(1+\frac{\log(z/y_{2})}{\log y_{2}}\bigg)\leqslant\frac{\log(z/y_{2})}{\log y_{2}},$
+it follows that
+(5.14)  $\displaystyle|\mathcal{N}_{1}|\leqslant\frac{z}{\log y_{2}}\left(\log(z/y_{2})+O\!\left(1\right)\right).$
+For $p\mid P_{1}$ we choose $a_{p}$ “greedily” as follows. For any finite set $S$ of integers and any prime $p$,
+$|S|=\sum_{a\bmod p}\hskip 3.0pt\sum_{\begin{subarray}{c}g\in S\\
+g\equiv a\bmod p\end{subarray}}1,$
+so there exists an integer $a_{p}$ such that $|\{g\in S:g\equiv a_{p}\bmod p\}|\geqslant|S|/p.$ We select a prime $p\mid P_{1}$ and choose $a_{p}$ so that this holds with $\mathcal{N}_{1}$ in place of $S$. Repeating this process one prime at a time, with $p$ varying over the prime divisors of $P_{1}$, we eventually obtain a set
+$\textstyle\mathcal{N}_{2}=\mathcal{N}_{1}\setminus\bigcup_{p\,\mid\,P_{1}}\{g:g\equiv a_{p}\bmod p\}$
+whose cardinality satisfies the bound
+(5.15)  $\displaystyle|\mathcal{N}_{2}|\leqslant|\mathcal{N}_{1}|\prod_{p\,\mid\,P_{1}}\left(1-\frac{1}{p}\right)\leqslant 2\mathrm{e}^{-\gamma}\frac{z\left(\log(z/y_{2})+O\!\left(1\right)\right)}{(\log y_{1})(\log y_{2})}.$
+The last bound follows by combining Mertens’ theorem (5.2), (5.12) and (5.14). (Recall that $2\nmid P_{1}$, $\ell\nmid P_{1}$, $\ell\gg\log y_{1}$ and $\log(z/y_{2})<\log y_{1}$.)
+Now, by the prime number theorem,
+$\displaystyle\pi(y)-\pi(y_{2})$ $\displaystyle=\frac{y}{\log y}+O\!\left(\frac{y}{(\log y)^{2}}+\frac{y_{2}}{\log y_{2}}\right)$
+$\displaystyle\geqslant\frac{y}{\log y_{2}}+O\!\left(\frac{y_{2}}{\log y_{2}}+\frac{y}{(\log y_{2})(\log y)}\right).$
+Combining this with (5.13) and (5.15), we obtain
+(5.16)  $\displaystyle\begin{split}|\{p\in(y_{2},y]:p\not\in\mathcal{Z}\}|-|\mathcal{N}_{2}|&\geqslant\frac{y}{\log y_{2}}\left(1-2\mathrm{e}^{-\gamma}\frac{z\log(z/y_{2})}{y\log y_{1}}\right)\\
+&\hskip 30.0pt+O\!\left(\frac{y_{2}}{\log y_{2}}+\frac{z}{(\log y_{1})(\log y_{2})}\right).\end{split}$
+We will presently require that $y_{1}\leqslant c\sqrt{\log y}$, so we now assume that
+$y_{1}=(\log y)^{1/4},\quad y_{2}=y(\log_{3}y)^{-1},\quad y<2z\leqslant y(\log_{2}y)(\log_{3}y)^{-1}.$
+Then by (5.16) we have
+$|\{p\in(y_{2},y]:p\not\in\mathcal{Z}\}|-|\mathcal{N}_{2}|\geqslant\frac{y}{\log y}\left(1-\mathrm{e}^{-\gamma}\right)+O\!\left(\frac{y}{(\log y)(\log_{3}y)}\right).$
+The right-hand side tends to infinity with $y$, and so
+$|\{p\in(y_{2},y]:p\not\in\mathcal{Z}\}|>|\mathcal{N}_{2}|+k$
+if $y$ is sufficiently large in terms of $k$, as we now assume.
+Applying Lemma 5.2 we see that if $\{h_{1},\ldots,h_{k}\}$ is an arbitrary admissible $k$-tuple contained in $\mathcal{N}_{2}$, then there are integers $\{a_{p}:p\mid 2\ell P_{3}\}$ such that
+$\{h_{1},\ldots,h_{k}\}=\mathcal{N}_{2}\setminus\textstyle\bigcup_{p\,\mid\,2\ell P_{3}}\{g:g\equiv a_{p}\bmod p\}.$
+Therefore, since $\{p\leqslant y:p\not\in\mathcal{Z}\}=\{p\leqslant y:p\mid 2\ell P_{1}P_{2}P_{3}\}$, to complete the proof it suffices to show that there is an admissible $k$-tuple $\{h_{1},\ldots,h_{k}\}\subseteq\mathcal{N}_{2}$ satisfying (5.8) and (5.9).
+To this end, let $A\bmod P_{1}$ be the arithmetic progression modulo $P_{1}$ such that for all $p\mid P_{1}$,
+$\displaystyle A\equiv\begin{cases}-1&\text{if $a_{p}\equiv 1\bmod p$,}\\
+\phantom{-}1&\text{if $a_{p}\not\equiv 1\bmod p$.}\end{cases}$
+(Recall that $2\nmid P_{1}$, so $-1\not\equiv 1\bmod p$ for all $p\mid P_{1}$.) Then $(A,P_{1})=1$ and the primes $h\in(y,z]$ with $h\equiv A\bmod P_{1}$ all lie in $\mathcal{N}_{2}$. (If $h\in(y,z]$ is prime then $(h,P_{2})=1$, hence $h\in\mathcal{N}_{1}$.) We choose the elements of our $k$-tuple from among those primes. We note that by the prime number theorem and (5.13), $P_{1}=\mathrm{e}^{(1+o(1))y_{1}}$ as $y$ (and hence $y_{1}$) tends to infinity. Thus, if $h$ and $h^{\prime}<h$ are any two such primes then
+$p\mid h-h^{\prime}\quad\implies\quad\text{$p\mid P_{1}$ or $p\mid(h-h^{\prime})/P_{1}$}\quad\implies\quad p\leqslant\max\{y_{1},z/P_{1}\}<y$
+if $y$ is large enough, as we assume, so any $k$-tuple of primes $\{h_{1},\ldots,h_{k}\}$ chosen in this way satisfies (5.8). Moreover, such a $k$-tuple of primes is admissible since $\min\{h_{1},\ldots,h_{k}\}>k$ (we assume that $y>k$).
+By Chebyshev’s bound we have $\sum_{p\leqslant y_{1}}\log p<2y_{1}$, whence $P_{1}<\mathrm{e}^{2(\log y)^{1/4}}$. Thus, by (5.4) we have
+$\sum_{\begin{subarray}{c}u<p\leqslant u+\Delta\\
+p\equiv A\bmod P_{1}\end{subarray}}\log p=\frac{\Delta}{\phi(P_{1})}+O\!\left(y\exp\left(-c^{\prime}\sqrt{\log y}\right)\right),$
+uniformly for $2\leqslant\Delta\leqslant y\leqslant u\leqslant z$, where $c^{\prime}$ is an absolute constant, except possibly if $P_{1}$ is a multiple of a certain integer $q_{1}$ whose greatest prime factor satisfies $P^{+}\hskip-1.4pt(q_{1})\gg\log_{2}y\gg\log y_{1}$. We now specify $\ell$ accordingly so that this possibility cannot arise.88 8 If $q_{1}$ does not exist we can either let $\ell=1$ or choose any $\ell\gg\log y_{1}$. Indeed, we could remove any set $\mathcal{Z}_{1}$ of primes from $P_{1}$ such that $\sum_{\ell\in\mathcal{Z}^{\prime}}1/\ell\ll 1/\log y_{1}$, without affecting the proof.  We let $\Delta=y\mathrm{e}^{-(\log y)^{1/4}}.$ Thus,
+$\sum_{\begin{subarray}{c}u<p\leqslant u+\Delta\\
+p\equiv A\bmod P_{1}\end{subarray}}\log p\gg y\exp\left(-3(\log y)^{1/4}\right)$
+uniformly for $y\leqslant u\leqslant z$, and the left-hand side is a sum over at least $k$ primes if $y$ is sufficiently large in terms of $k$, as we now assume.
+Recall that $\beta_{k}\geqslant\cdots\geqslant\beta_{1}\geqslant 0$ are given real numbers. We now assume that $y$ is large enough in terms of $\beta_{k}$ so that
+$2(1+(1+\beta_{k}))\leqslant(\log_{2}y)(\log_{3}y)^{-1},$
+and we let $x$ be any number such that $x\geqslant 1$ and
+$2y(1+(1+\beta_{k})x)\leqslant 2z\leqslant y(\log_{2}y)(\log_{3}y)^{-1}.$
+For $1\leqslant i\leqslant k$, let
+$u_{i}=\beta_{i}xy+y,$
+so that the intervals $(u_{i},u_{i}+\Delta]$ are all contained in $(y,z]$. For each $1\leqslant i\leqslant k$ in turn, we choose a prime $h_{i}\in(u_{i},u_{i}+\Delta]$ with $h_{i}\equiv A\bmod P_{1}$ a nd $h_{i}\neq h_{j}$ for any $j\leqslant i$. This is possible since each interval contains at least $k$ primes that are congruent to $A\bmod P_{1}$. We see that the resulting set $\{h_{1},\ldots,h_{k}\}$ is admissible since no element is congruent to $a_{p}\bmod p$ for any prime $p\leqslant k$. Moreover, $h_{i}=u_{i}+O\!\left(\Delta\right)$, which gives (5.9). ∎
+6. Deduction of Theorems 1.1 and 1.3
+Deduction of Theorem 1.3
+Fix $k\geqslant m\geqslant 2$ and $\epsilon=\epsilon(k,m)\in(0,1)$, with $k$ a sufficiently large multiple of $(8m^{2}+8m)(8m+1)$, and $\epsilon$ sufficiently small, in the sense of Theorem 4.3.
+Fix real numbers $\beta_{8m^{2}+8m}\geqslant\cdots\geqslant\beta_{1}\geqslant 0$. Let $\boldsymbol{\beta}\in\mathbb{R}^{k}$ be given by
+$\boldsymbol{\beta}=(\beta_{1},\ldots,\beta_{1},\beta_{2},\ldots,\beta_{2},\ldots,\beta_{8m^{2}+8m},\ldots,\beta_{8m^{2}+8m}),$
+where there are $k/(8m^{2}+8m)$ consecutive copies of each $\beta_{i}$ appearing in $\boldsymbol{\beta}$. Let $N\geqslant N(k,m,\epsilon)$ (as in Theorem 4.3) and put
+$x=\epsilon^{-1},\quad y=w=\epsilon\log N,\quad z=y(\log_{2}y)(2\log_{3}y)^{-1}.$
+If $N\geqslant N(\boldsymbol{\beta},k,m,\epsilon)$ is large enough in terms of $\boldsymbol{\beta}$ and $k$, then with $y(\boldsymbol{\beta},k)$ as in Lemma 5.2 we have
+$x>1,\quad y\geqslant y(\boldsymbol{\beta},k),\quad 2y(1+(1+\beta_{k})x)\leqslant 2z\leqslant y(\log_{2}y)(\log_{3}y)^{-1}.$
+Let $Z_{N^{4\epsilon}}$ be given by (4.8) and let $W=\prod_{p\leqslant w,\,p\,\nmid\,Z_{N^{4\epsilon}}}p$. Let us define $\mathcal{Z}$ by putting $\mathcal{Z}=\emptyset$ if $Z_{N^{4\epsilon}}=1$ and $\mathcal{Z}=Z_{N^{4\epsilon}}$ if $Z_{N^{4\epsilon}}\neq 1$. Then (4.7) implies that the condition (5.6) is satisfied since $\log z\ll\log_{2}N^{\epsilon}$.
+The hypotheses of Lemma 5.2 being verified, we conclude that there exists a set $\{a_{p}:p\leqslant y,\,p\not\in\mathcal{Z}\}$ and an admissible $k$-tuple $\{h_{1},\ldots,h_{k}\}$ such that
+(6.1)  $\displaystyle\textstyle\{h_{1},\ldots,h_{k}\}=\left((0,z]\cap\mathbb{Z}\right)\setminus\bigcup_{p\leqslant y,\,p\not\in\mathcal{Z}}\{g:g\equiv a_{p}\bmod p\}.$
+Moreover, for $1\leqslant i<j\leqslant k$,
+(6.2)  $\displaystyle p\mid(h_{j}-h_{i})\implies p\leqslant y=w$
+and we have the partition
+(6.3)  $\displaystyle\mathcal{H}=\mathcal{H}_{1}\cup\cdots\cup\mathcal{H}_{8m^{2}+8m}$
+such that for each $j\in\{1,\ldots,8m^{2}+8m\}$ we have
+(6.4)  $\displaystyle h=(\beta_{j}+\epsilon+o\!\left(1\right))\log N\quad\text{for all $h\in\mathcal{H}_{j}$.}$
+We let $b$ be an integer satisfying
+(6.5)  $\displaystyle b\equiv-a_{p}\bmod p$
+for all $p\leqslant y$, $p\not\in\mathcal{Z}$.
+We now wish to apply part (ii) of Theorem 4.3. We have $0<h_{i}\leqslant z<N$ for each $i$, so (4.16) is satisfied. We see (6.2) and (6.3) give the conditions (4.17) and (4.18). Finally, by (6.1) and (6.5), we have $(\prod_{i=1}^{k}(b+h_{i}),W)=1$, and so (4.19) also holds. We conclude that there exists some $n\in(N,2N]$ with $n\equiv b\bmod W$ and some set $\{i_{1},\dots,i_{m+1}\}$ such that
+$\displaystyle|\mathcal{H}_{i}(n)\cap\mathbb{P}|$ $\displaystyle=1\quad\text{for all $i\in\{i_{1},\ldots,i_{m+1}\}$},$
+$\displaystyle|\mathcal{H}_{i}(n)\cap\mathbb{P}|$ $\displaystyle\leqslant 1\quad\text{for all $i_{1}<i<i_{m+1}$.}$
+For any $n>y$ such that $n\equiv b\bmod W$, (6.1) implies that
+$(n,n+z]\cap\mathbb{P}=\mathcal{H}(n)\cap\mathbb{P},$
+because if $g\in(0,z]$ and $g\not\in\{h_{1},\ldots,h_{k}\}$, we have $g+n\equiv a_{p}-a_{p}\equiv 0\bmod p$ for some $p\leqslant w$ with $p\in\mathcal{Z}$. The primes in $\mathcal{H}(n)$ are therefore consecutive primes. Therefore there are indices $J(1)<\cdots<J(m+1)$ for which $|\mathcal{H}_{J(i)}(n)\cap\mathbb{P}|=1$ and the primes counted here form a sequence of $m+1$ consecutive primes. Thus, by (6.4), and since $N\leqslant n+h_{i}\leqslant 3N$, we have for some $r$ that
+(6.6)  $\displaystyle\frac{p_{r+i+1}-p_{r+i}}{\log{p_{r+i}}}=\beta_{J(i+1)}-\beta_{J(i)}+o\!\left(1\right),$
+for $1\leqslant i\leqslant m$.
+Letting $N$ tend to infinity, we see that for infinitely many $r$ there exists some $1\leqslant J(1)<\cdots<J(m+1)\leqslant 8m^{2}+8m$ such that (6.6) holds. Since there are at most $O_{k}\!\left(1\right)$ distinct ways to choose the indices $J(i)$, at least one pattern of indices occurs infinitely often. For that pattern we have (6.6) for infinitely many $r$, and so $(\beta_{J(2)}-\beta_{J(1)},\ldots,\beta_{J(m+1)}-\beta_{J(m)})\in\boldsymbol{L}_{m}.$ ∎
+Deduction of Theorem 1.1
+The argument is essentially the same as that for Theorem 1.3, but uses part (i) Theorem 4.3 instead of part (ii).
+We take $k$ to be a sufficiently large multiple of $9\times 17$. Given $\beta_{9}\geqslant\cdots\geqslant\beta_{1}\geqslant 0$, we construct $\mathcal{H}$ as before and form a partition $\mathcal{H}=\mathcal{H}_{1}\cup\cdots\cup\mathcal{H}_{9}$, so that each $\mathcal{H}_{i}$ has size $k/9$ and all elements of $\mathcal{H}_{i}$ have size $(\beta_{i}+\epsilon+o\!\left(1\right))\log N$. Applying part (i) of Theorem 4.3 (with $m=1$) then shows that there is an $n\in(N,2N]$ such that $|\mathcal{H}_{i}(n)\cap\mathbb{P}|\geqslant 1$, $|\mathcal{H}_{i}(n)\cap\mathbb{P}|\geqslant 1$ for some $1\leqslant i<j\leqslant 9$. As before, our construction shows that there are no other primes in $[n,n+z]$, and so there must be two consecutive primes $p_{r}$, $p_{r+1}$ of the form $n+h,n+h^{\prime}$ with $h,h^{\prime}$ in different sets $\mathcal{H}_{i}$. But then we have
+$\frac{p_{r+1}-p_{r}}{\log{p_{r}}}=\beta_{j}-\beta_{i}+o\!\left(1\right),$
+for some $i<j$. Since this occurs for every large $N$, we obtain the result. ∎
+7. Concluding remarks
+If the statement of Theorem 4.2 held with an arbitrary fixed $\theta\in(0,1)$, then one could apply a minor adaptation of the Maynard–Tao argument to show that given $\beta_{1},\ldots,\beta_{5}$, there are infinitely many $n$ such that at least two of the integers in $\{n+h_{1},\ldots,n+h_{5}\}$ are primes with $h_{i}\approx\beta_{i}\log{n}$, and so we could take $k=5$ in Theorem 1.1. This would give $\lambda([0,T]\cap\boldsymbol{L})\geqslant(1-o\!\left(1\right))\,T/4$ as $T\to\infty$, and $\lambda([0,T]\cap\boldsymbol{L})\geqslant 3T/25$ for all $T\geqslant 0$, in place of (1.3) and (1.4).
+We can replace the logarithm in (6.6), hence in Theorems 1.1 and 1.3, by a function $f:[N_{0},\infty)\to[1,\infty)$ that is a monotone, strictly increasing, unbounded and satisfies $f(N)\leqslant\log N$ and $f(2N)-f(N)\ll 1$ for all $N\geqslant N_{0}$. In fact we can let $f(N)/\log N$ tend to infinity slowly (as fast as $\log_{3}N/\log_{4}N$). It is possible to improve upon this, and it would be of interest to see how fast $f(N)$ can grow while Theorem 1.1 remains valid. This question has recently been addressed by Pintz [17].
+References
+[2]  Bombieri, E. Le grand crible dans la théorie analytique des nombres. 2nd edn. Astérisque 18, Paris, 1987.
+[3]  Chang, Mei-Chu. “Short character sums for composite moduli.” To appear in J. Anal. Math. 42pp.
+[4]  Davenport, H. Multiplicative number theory. 3rd edn. Graduate Texts in Mathematics 74. Springer–Verlag, New York, 2000. Revised and with a preface by H. L. Montgomery.
+[5]  Elliott, P. D. T. A. and H. Halberstam. “A conjecture in prime number theory.” Symposia Mathematica, Vol. IV (INDAM, Rome, 1968/69), 59–72. Academic Press, London, 1970.
+[6]  Erdős, P. “Some problems on the distribution of prime numbers.” C. I. M. E. Teoria dei numeri, Math. Congr. Varenna, 1954. 8pp., 1955.
+[7]  Erdős, P. “On the difference of consecutive primes.” Quart. J. Math., Oxford Ser. 6(22):124–128, 1935.
+[8]  Friedlander, J. and A. Granville. “Limitations to the equi-distribution of primes. I.” Ann. of Math. (2), 129(2):363–382, 1989.
+[9]  Gallagher, P. X. “On the distribution of primes in short intervals.” Mathematika 23(1):4–9, 1976.
+[10]  Goldston, D. A. and A. H. Ledoan. “Limit points of normalized consecutive prime gaps.” To appear.
+[11]  Goldston, D. A., J. Pintz and C. Y. Yıldırım. “Primes in tuples I.” Ann. of Math. (2) 170(2):819–862, 2009.
+[12]  Hildebrand, A. and H. Maier. “Gaps between prime numbers.” Proc. Amer. Math. Soc. 104(1):1–9, 1988.
+[13]  Iwaniec, H. “On zeros of Dirichlet’s $L$-series.” Invent. Math. 23(2):97–104, 1974.
+[14]  Maynard, J. “Small gaps between primes.” To appear in Ann. of Math. (2).
+[15]  Montgomery, H. L. Topics in multiplicative number theory. Lecture Notes in Mathematics, Vol. 227. Springer–Verlag, Berlin-New York, 1971.
+[16]  Pintz, J. “Polignac numbers, conjectures of Erdős on gaps between primes, arithmetic progressions in primes, and the bounded gap conjecture.” Preprint (arXiv:1305.6289). 14pp., 2013.
+[17]  Pintz, J. “On the distribution of gaps between consecutive primes.” Preprint (arXiv:1407.2213). 16pp., 2014.
+[18]  Polymath, D. H. J. “Variants of the Selberg sieve, and bounded intervals containing many primes.” Preprint (arXiv:1407.4897). 79 pp., 2014.
+[19]  Rankin, R. A. “The difference between consecutive prime numbers.” J. London Math. Soc. s1-13(4):242–247, 1938.
+[20]  Ricci, G. “Recherches sur l’allure de la suite $\{(p_{n+1}-p_{n})/\log p_{n}\}$.” pp.93–106 in: Colloque sur la Théorie des Nombres, Bruxelles, 1955. G. Thone, Liège, 1956.
+[21]  Soundararajan, K. ‘‘The distribution of prime numbers.” pp.59–83 in: Granville, A. and Z. Rudnick (eds.). Equidistribution in number theory, an introduction. NATO Sci. Ser. II Math. Phys. Chem. 237. Springer, Dordrech, 2007.
+[22]  Tenenbaum, G. Introduction to analytic and probabilistic number theory. Cambridge Studies in Advanced Mathematics 46. Cambridge University Press, Cambridge, 1995. Translated from the second French edition C. B. Thomas.
+[23]  Westzynthius, E. “Über die Verteilung der Zahlen, die zu den $n$ ersten Primzahlen teilerfremd sind.” Commentat. Phys.-Math. 5(25):1–37, 1931.
+[24]  Zhang, Y. “Bounded gaps between primes.” Ann. of Math. (2) 179(3):1121–1174, 2014.          Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

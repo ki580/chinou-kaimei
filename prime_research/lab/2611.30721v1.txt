@@ -1,0 +1,301 @@
+partition rank and analytic rank over finite field              Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+1.1 Background and main results
+1.2 Overview of the proof
+1.3 Organization
+2 Notation and preliminaries
+2.1 Partition rank and analytic rank
+2.2 Multilinear equations and multilinear approximation
+3 Dense subvarieties and the relative differential Schur complement
+3.1 Dense multilinear varieties and matrix fibers
+3.2 A relative differential Schur complement
+4 Elimination of multilinear equations
+4.1 Eliminating a system of linear equations defined by a polynomial matrix
+4.2 Finding a tensor of small analytic rank
+5 Putting everything together
+References      License: arXiv.org perpetual non-exclusive license   arXiv:2611.30721v1 [math.CO] 23 Nov 2026
+partition rank and analytic rank over finite field   Qiyuan Chen  Address: Korteweg-de Vries Institute for Mathematics, University of Amsterdam, P.O. Box 94248, 1090 GE Amsterdam, The Netherlands  Email address: q.chen3@uva.nl   and  Ke Ye  Address: State Key Laboratory of Mathematical Sciences, Academy of Mathematics and Systems Science, Chinese Academy of Sciences, Beijing 100190, China  Email address: keyk@amss.ac.cn  Abstract.
+We prove that the partition rank and the analytic rank of a tensor over any finite field are equivalent up to a constant depending only on the order of the tensor. The proof combines Milićević’s theorem on dense multilinear varieties with the differential Schur complement of Moshkovitz and Zhu. The new ingredient is a method for approximately eliminating multilinear equations.
+1. Introduction
+1.1. Background and main results
+A basic question about polynomials over finite fields is how the bias of a polynomial constrains its algebraic structure. For multilinear forms, this question can be expressed precisely in terms of two notions of rank. Let $d\geq 2$, let $\mathbb{F}=\mathbb{F}_{q}$, let $V_{1},\ldots,V_{d}$ be finite-dimensional $\mathbb{F}$-vector spaces, and let $T\colon V_{1}\times\cdots\times V_{d}\to\mathbb{F}$ be a multilinear form. Its partition rank $\prank_{\mathbb{F}}(T)$ is the least number of summands in an expression
+$T(x_{1},\ldots,x_{d})=\sum_{\nu=1}^{s}f_{\nu}(x_{I_{\nu}})g_{\nu}(x_{[d]\setminus I_{\nu}}),\qquad\varnothing\neq I_{\nu}\subsetneq[d],$
+where $[d]=\{1,\ldots,d\}$, $x_{I}=(x_{i})_{i\in I}$, and both factors are multilinear in the indicated variables. Naslund [19] introduced this notion in the context of the polynomial method. The analytic rank, introduced by Gowers and Wolf [8], is
+$\arank_{\mathbb{F}}(T)=-\log_{q}\bias_{\mathbb{F}}(T),\qquad\bias_{\mathbb{F}}(T)=\mathbb{E}_{x_{1},\ldots,x_{d}}\chi(T(x_{1},\ldots,x_{d})),$
+where $\chi$ is any nontrivial additive character of $\mathbb{F}$. For a multilinear form, this expectation is positive and independent of $\chi$. Thus partition rank measures the length of a shortest decomposition, whereas analytic rank measures the quasirandomness of the tensor. Both ranks agree with matrix rank when $d=2$.
+The inequality $\arank_{\mathbb{F}}(T)\leq\prank_{\mathbb{F}}(T)$ follows immediately from the subadditivity of analytic rank proved in [14]. The reverse comparison has been the subject of a long sequence of results. The work of Green and Tao [9], together with refinements by Kaufman and Lovett [11] and by Bhowmick and Lovett [2], gives a qualitative bound for partition rank in terms of analytic rank. Milićević [15] and Janzer [10] independently obtained polynomial bounds. For trilinear forms, Adiprasito, Kazhdan, and Ziegler [1] and, independently, Cohen and Moshkovitz [5] proved a linear bound. Both proofs use Derksen’s stability result for slice rank [7]. Lampert [13] later gave an elementary proof of this bound without using geometric invariant theory. For forms of arbitrary order, Cohen and Moshkovitz [6] proved a linear bound when the field size is sufficiently large in terms of the analytic rank. Moshkovitz and Zhu [17, Theorem 2] sharpened the dependence on the field size and obtained the bound
+(1)  $\prank_{\mathbb{F}}(T)\ll_{d}\arank_{\mathbb{F}}(T)\bigl(1+\log_{q}(\arank_{\mathbb{F}}(T)+1)\bigr)$
+over every finite field. Here and below, the implicit constant in $\ll_{d}$ depends only on $d$.
+The partition rank versus analytic rank conjecture [14, 12, 1] asserts that the logarithmic factor in (1) can be removed. In this paper, we prove this conjecture.   Theorem 1.1.
+For every integer $d\geq 2$, there is a constant $C_{d}$ such that, for every finite field $\mathbb{F}$ and every $d$-linear form $T$ over $\mathbb{F}$,
+$\arank_{\mathbb{F}}(T)\leq\prank_{\mathbb{F}}(T)\leq C_{d}\,\arank_{\mathbb{F}}(T).$
+In particular, the field size need not grow with the analytic rank. We do not attempt to optimize the dependence of $C_{d}$ on $d$. In terms of the bias, Theorem 1.1 reads
+$q^{-\prank_{\mathbb{F}}(T)}\leq\bias_{\mathbb{F}}(T)\leq q^{-\prank_{\mathbb{F}}(T)/C_{d}}.$
+This gives an exponential estimate for equidistribution in terms of partition rank. For example, let $T_{1},\ldots,T_{a}$ be $d$-linear forms on the same spaces, and suppose that $\prank_{\mathbb{F}}(\lambda_{1}T_{1}+\cdots+\lambda_{a}T_{a})\geq R$ for every $0\neq\lambda\in\mathbb{F}^{a}$. Fourier inversion and Theorem 1.1 give, for every $c\in\mathbb{F}^{a}$,
+$\left|\Prob_{x}\bigl[(T_{1}(x),\ldots,T_{a}(x))=c\bigr]-q^{-a}\right|\leq q^{-R/C_{d}}.$
+Indeed, each nontrivial Fourier coefficient is the bias of such a linear combination. This is a direct application to counting rational solutions of systems of multilinear equations.
+The comparison also enters higher-order Fourier analysis through polarization. The standard reductions in [6, §7.3] and [17, §§8.2, 8.5], applied to Theorem 1.1, give a polynomial bound in the degree-$d$ versus degree-$(d-1)$ case of the Gowers inverse theorem for polynomial phases over $\mathbb{F}_{p}$ with $p>d$. Specifically, a degree-$d$ polynomial phase with $U^{d}$-norm at least $\delta$ has correlation at least $\delta^{O_{d}(1)}$ with some polynomial phase of degree at most $d-1$. Bias and rank estimates also play a role in the geometry and universality of high-rank polynomial maps [12] and in the study of Reed–Muller codes [2]. These connections explain the importance of bounds that are independent of the number of variables.
+Our proof of Theorem 1.1 uses the partial decomposition strategy proposed by Moshkovitz and Zhu [18, §7]. We remove a form whose partition rank is bounded linearly in the original analytic rank and reduce the analytic rank of the remainder by a fixed factor. The remainder is a form on the original spaces, so the procedure can be iterated. More precisely, we prove the following theorem.   Theorem 1.2 (Partial decomposition).
+For each $d\geq 3$, there are constants $Q_{d},L_{d},B_{d}$ depending only on $d$ with the following property. Let $|\mathbb{F}|=q\geq Q_{d}$ and let $T$ be a $d$-linear form with $r=\arank_{\mathbb{F}}(T)$. There exists a $d$-linear form $T^{\prime}$ on the same spaces such that, for $D=2^{d-3}$,
+(2)  $\prank_{\mathbb{F}}(T-T^{\prime})\leq L_{d}r,\qquad\arank_{\mathbb{F}}(T^{\prime})\leq\min\{r/2,\ B_{d}(r+1)q^{-1/D}\}.$
+1.2. Overview of the proof
+We first explain how Theorem 1.2 gives Theorem 1.1. When $d=2$, both ranks equal the matrix rank. For $d\geq 3$, suppose $q\geq Q_{d}$, increasing $Q_{d}$ if necessary so that every nonzero $d$-linear form has analytic rank at least $1/2$ (Lemma 2.1). Starting with $T_{0}=T$, apply Theorem 1.2 successively to obtain remainders $T_{i}$ with
+$\arank_{\mathbb{F}}(T_{i})\leq 2^{-i}\arank_{\mathbb{F}}(T),\qquad\prank_{\mathbb{F}}(T_{i}-T_{i+1})\leq L_{d}\arank_{\mathbb{F}}(T_{i}).$
+The remainders eventually vanish. Summing the bounds gives $\prank_{\mathbb{F}}(T)\leq 2L_{d}\arank_{\mathbb{F}}(T)$. For smaller finite fields, the same conclusion up to a constant depending only on $d$ follows by the standard scalar extension argument of [17, Lemmas 8.1 and 8.2]. Thus it suffices to prove Theorem 1.2.
+Write $k=d-2$. For fixed $x$, the last two blocks of $T$ define a bilinear form with matrix $M_{T}(x)$, so that
+$T(x,z,w)=\langle M_{T}(x)z,w\rangle,\qquad x\in X=X_{1}\times\cdots\times X_{k}.$
+The proof combines three ingredients.
+Dense multilinear varieties. The first ingredient, Proposition 3.2, follows from Milićević’s theorem on dense multilinear varieties [16]. In the form used here, this theorem gives a subvariety defined by $O_{d}(r+1)$ multilinear equations inside any multilinear variety of density $q^{-r}$. Applied to the equation $M_{T}(x)z=0$, it gives a subvariety of $X$ defined by $O_{d}(r+1)$ multilinear equations on which $M_{T}$ has rank $O_{d}(r+1)$.
+A relative differential Schur complement. The second ingredient, Proposition 3.7, adapts the proof of [18, Theorem 1.1]. Suppose that $V\subseteq X$ is defined by $s$ multilinear equations and that $e=\max_{x\in V}\rk_{\mathbb{F}}M_{T}(x)$. By refining the system to $O_{d}(s)$ equations and subtracting a form of partition rank $O_{d}(e)$ from $T$, we obtain a remainder whose maximum matrix rank on the refined variety is $O_{d}(e/(q-k))$ when $q>k$.
+Approximate elimination of multilinear equations. The third ingredient, Proposition 4.4, uses a bound on the matrix rank over $V$ to obtain a bound on the analytic rank over the whole space. With $s$ and $e$ as above, we find a form $S$ with $\prank_{\mathbb{F}}(T-S)\ll_{d}s$. When $k=1$, we have $\arank_{\mathbb{F}}(S)\leq e$. When $k\geq 2$, we have $\arank_{\mathbb{F}}(S)\ll_{d}s/m+m^{2^{k-1}-1}e$ for every $m$ in the range of Proposition 4.4(b).
+1.3. Organization
+Section 2 collects the notation and preliminary facts. Section 3 contains the density result and the relative differential Schur complement. Section 4 develops the approximate elimination argument. Section 5 combines these ingredients to prove Theorem 1.2.
+2. Notation and preliminaries
+Throughout this paper, $\mathbb{F}=\mathbb{F}_{q}$ is a finite field, and all vector spaces are finite-dimensional over $\mathbb{F}$ unless otherwise specified. Write $[h]=\{1,\ldots,h\}$. Given spaces $X_{1},\ldots,X_{h}$ and $I\subseteq[h]$, set $X_{I}=\prod_{i\in I}X_{i}$ and write $x_{I}=(x_{i})_{i\in I}$. In a partial evaluation, the entries retain their original positions. We write $A\ll_{h}B$ if $A\leq c_{h}B$ for a constant $c_{h}$ depending only on $h$. All expectations and probabilities are taken with respect to the uniform distribution on the relevant spaces.
+2.1. Partition rank and analytic rank
+We regard an order-$d$ tensor as a multilinear form $T\colon V_{[d]}\to\mathbb{F}$. For $d\geq 2$, its partition rank $\prank_{\mathbb{F}}(T)$ is the least integer $s$ such that
+$T(x)=\sum_{\nu=1}^{s}f_{\nu}(x_{I_{\nu}})\,g_{\nu}(x_{[d]\setminus I_{\nu}}),\qquad\varnothing\neq I_{\nu}\subsetneq[d],$
+where both factors are multilinear in the indicated blocks. Concatenating decompositions gives the subadditivity of $\prank_{\mathbb{F}}$. For a nontrivial additive character $\chi$ of $\mathbb{F}$, the bias and the analytic rank of $T$ are given by
+$\bias_{\mathbb{F}}(T)=\mathbb{E}_{x\in V_{[d]}}\chi(T(x)),\qquad\arank_{\mathbb{F}}(T)=-\log_{q}\bias_{\mathbb{F}}(T).$     Lemma 2.1.
+For $d\geq 2$, the bias of $T$ is positive. For any $i\in[d]$, it equals the probability that the induced linear functional on $V_{i}$ is zero when all other blocks are chosen independently and uniformly [14, (1)]. Analytic rank is subadditive [14, Theorem 1.5] and does not increase under linear pullbacks in the individual blocks [3, Lemma 1.4.7]. Moreover, by [14, Theorem 1.7(i)],
+(3)  $\arank_{\mathbb{F}}(T)\leq\prank_{\mathbb{F}}(T).$
+For bilinear forms, partition rank equals matrix rank by rank factorization, and analytic rank has the same value [14, Example 1.4]. If $T\neq 0$ and $q\geq(d-1)^{2}$, then $\arank_{\mathbb{F}}(T)\geq 1/2$.
+For the last claim, choose $v_{i}\in V_{i}$ with $T(v_{1},\ldots,v_{d})\neq 0$. On the lines $\mathbb{F}v_{i}$, the restricted tensor has a single nonzero entry. By monotonicity and [14, Theorem 1.7(ii)] applied to this singleton, $\arank_{\mathbb{F}}(T)\geq 1-\log_{q}(d-1)\geq 1/2$.
+2.2. Multilinear equations and multilinear approximation
+On $X=X_{[h]}$, a multilinear equation with support $I$, where $\varnothing\neq I\subseteq[h]$, is an equation $\gamma(x_{I})=0$ for a scalar multilinear form $\gamma$ on $X_{I}$. For a finite system $\Gamma$ of such equations, we denote its set of common $\mathbb{F}$-rational zeros by $V(\Gamma)$ and call it a multilinear variety. We write $|\Gamma|$ for the number of equations. Every nonempty fiber obtained by fixing all but one block is a linear subspace. Indeed, the equations involving the free block become homogeneous linear equations in that block, and the others are already satisfied.
+For $a,x\in X$ and $t=(t_{1},\ldots,t_{h})$, write $a+t\odot x=(a_{i}+t_{i}x_{i})_{i=1}^{h}$. Following [18, §2.1], we write $f[a_{S}]$ for the function obtained by fixing the blocks in $S$ at $a_{S}$. We work with rational functions in the function field $\mathbb{F}(X)$. Such a function is regular at $a$ if it can be written as a quotient whose denominator is nonzero at $a$. Moshkovitz and Zhu [18, Definition 3.1] define the multilinear approximation of a rational function $f$ of multidegree $(1,\ldots,1)$ that is regular at $a$ by
+$[f]_{a}(x)=\left.\frac{\partial}{\partial t_{1}}\cdots\frac{\partial}{\partial t_{h}}\,f(a+t\odot x)\right|_{t=0}.$
+We use the same formula for any rational function regular at $a$ and apply it entrywise to matrices. The derivatives are formal. Since each $t_{i}$ is differentiated only once, the value is the coefficient of $t_{1}\cdots t_{h}$ in the expansion at $t=0$, in every characteristic.
+For fixed $a$ and $J\subseteq[h]$, write $J^{c}=[h]\setminus J$ and set
+$f_{J}(x_{J})=\bigl[f[a_{J^{c}}]\bigr]_{a_{J}}(x_{J}).$
+Thus $f_{J}$ is obtained by fixing the blocks in $J^{c}$ and taking the multilinear approximation in the blocks in $J$. In particular, $f_{[h]}=[f]_{a}$ and $f_{\varnothing}=f(a)$. If $f$ is already multilinear, then $f_{J}(x_{J})=f[a_{J^{c}}](x_{J})$. For a rational matrix $R(u_{1},\ldots,u_{h})$ in scalar variables that is regular at the origin, we write $[R]_{0}(\mathbf{1})$ for this approximation at the origin evaluated at the all-ones vector. Its value is the coefficient of $u_{1}\cdots u_{h}$. When substituting indeterminates into a blockwise affine map, we use its polynomial expression of total degree at most one in each block. We write $\rk_{\mathbb{F}(t)}$ for rank over the rational function field $\mathbb{F}(t)$.   Lemma 2.2.
+Let $A$ and $B$ be rational matrices regular at $a\in X$. For every $J\subseteq[h]$, $A_{J}(x_{J})$ is multilinear in $x_{J}$. This applies in particular to blockwise affine matrices, sums and products of compatible matrices, and $A^{-1}$ when $A(a)$ is invertible. For a product, we have
+$(AB)_{J}(x_{J})=\sum_{I\subseteq J}A_{I}(x_{I})\,B_{J\setminus I}(x_{J\setminus I}).$      Proof.
+Expand each entry of $A(a+v)$ as a formal power series in the block coordinates of $v$. After the substitution $v_{i}=t_{i}x_{i}$, the mixed derivative with respect to the variables $t_{i}$ for $i\in J$, evaluated at $t=0$, selects precisely the terms of degree one in each of those blocks and degree zero in the others. These terms are multilinear in $x_{J}$. Sums and products of regular matrices are regular, as is $A^{-1}=\operatorname{adj}(A)/\det A$ when $\det A(a)\neq 0$. In the Leibniz rule, the summand indexed by $I$ occurs when each derivative with index in $I$ acts on $A$ and each remaining derivative acts on $B$. ∎
+We use the partial evaluations from the proof of [4, Theorem 1.2, §3.2] in the following finite-field form.   Lemma 2.3.
+Let $\Gamma$ be a system of multilinear equations on $X_{[h]}$, and let $a\in V(\Gamma)$. There is a system $\Gamma_{a}$ of at most $(2^{h}-1)|\Gamma|$ multilinear equations with $V(\Gamma_{a})\subseteq V(\Gamma)$ such that
+$\prod_{i=1}^{h}\operatorname{span}_{\mathbb{F}}\{a_{i},x_{i}\}\subseteq V(\Gamma)\qquad(x\in V(\Gamma_{a})).$      Proof.
+For each $\gamma\in\Gamma$ with support $I$ and each nonempty $J\subseteq I$, include the equation $\gamma[a_{I\setminus J}](x_{J})=0$ in $\Gamma_{a}$. This gives at most $2^{|I|}-1$ equations per $\gamma$ and includes $\gamma(x_{I})=0$ when $J=I$. If $x\in V(\Gamma_{a})$, all these mixed evaluations vanish. The evaluation for $J=\varnothing$ also vanishes since $a\in V(\Gamma)$. By multilinearity, $\gamma((s_{i}a_{i}+t_{i}x_{i})_{i\in I})$ is a linear combination of these evaluations for every choice of scalars $s_{i},t_{i}\in\mathbb{F}$. This proves the inclusion. ∎
+For $k=d-2\geq 1$, we denote the last two blocks of a form by $Z$ and $W$ and set $X=\prod_{i=1}^{k}X_{i}$. The form determines a multilinear map
+$M_{T}\colon X\longrightarrow\Hom_{\mathbb{F}}(Z,W^{*}),\qquad\langle M_{T}(x)z,w\rangle=T(x,z,w),$
+where $\langle\lambda,w\rangle=\lambda(w)$. We write $M=M_{T}$ when $T$ is fixed. In particular, $\rk_{\mathbb{F}}M(x)$ is the ordinary rank of the bilinear form obtained by fixing $x$.
+3. Dense subvarieties and the relative differential Schur complement
+3.1. Dense multilinear varieties and matrix fibers
+Milićević states the following theorem for prime fields. However, each step of his proof in [16, §§2–3] applies over an arbitrary finite field $\mathbb{F}_{q}$. The directional convolutions use only addition, and the density of a subspace of codimension $r$ over $\mathbb{F}_{q}$ is $q^{-r}$.   Theorem 3.1 ([16, Theorem 2]).
+For each $h\geq 1$ there is a constant $K_{h}$ with the following property. Let $G_{1},\ldots,G_{h}$ be finite-dimensional vector spaces over $\mathbb{F}$, where $|\mathbb{F}|=q$, and let $V\subseteq G_{1}\times\cdots\times G_{h}$ be a multilinear variety of density $q^{-\rho}$. There is a set $\Gamma$ of at most $K_{h}(\rho+1)$ multilinear equations such that $V(\Gamma)\subseteq V$.
+The following proposition is a consequence of Theorem 3.1.   Proposition 3.2.
+Let $X=X_{1}\times\cdots\times X_{k}$, where $k\geq 1$, and let $T\colon X\times Z\times W\to\mathbb{F}$ be multilinear. Write $T(x,z,w)=\langle M(x)z,w\rangle$ and $r=\arank_{\mathbb{F}}(T)$. There is a set $\Gamma$ of $s$ multilinear equations on $X$ such that
+$s+\max_{x\in V(\Gamma)}\rk_{\mathbb{F}}M(x)\leq K_{k+1}(r+1).$      Proof.
+Let $P=\{(x,z)\in X\times Z:M(x)z=0\}$. By the definition of analytic rank, the density of $P$ in $X\times Z$ is $q^{-r}$. Theorem 3.1 therefore gives a multilinear subvariety $U\subseteq P$ defined by $N\leq K_{k+1}(r+1)$ equations. Let $\Gamma$ consist of the equations defining $U$ whose supports omit $Z$, and write $s=|\Gamma|$. The remaining $N-s$ equations have the form $N(x)z=0$, where $N(x)$ is an $(N-s)\times\dim Z$ matrix whose rows are multilinear on their respective supports in $X$. For every $x_{0}\in V(\Gamma)$, we have
+$\ker N(x_{0})\subseteq\ker M(x_{0}),$
+since $U\subseteq P$. It follows that
+$\rk_{\mathbb{F}}M(x_{0})\leq\rk_{\mathbb{F}}N(x_{0})\leq N-s,$
+where the last inequality holds because $N(x_{0})$ has $N-s$ rows. Taking the maximum over $x_{0}\in V(\Gamma)$ gives
+$s+\max_{x_{0}\in V(\Gamma)}\rk_{\mathbb{F}}M(x_{0})\leq N\leq K_{k+1}(r+1).$
+∎
+3.2. A relative differential Schur complement
+The differential Schur complement introduced by Moshkovitz and Zhu [18, Definition 4.3] is the multilinear approximation of a rational matrix. They used it to prove the following result.   Theorem 3.3 ([18, Theorem 1.1]).
+Let $M\colon X_{1}\times\cdots\times X_{k}\to\Hom_{\mathbb{F}}(Y,Z)$ be a multilinear matrix. Then
+$\prank(M)\ll_{k}\max_{x\in X_{1}\times\cdots\times X_{k}}\rk_{\mathbb{F}}M(x),$
+where $\prank(M)$ denotes the matrix partition rank as defined in [18].
+We prove a relative version of Theorem 3.3 in Proposition 3.7 by modifying the proof in [18]. The following lemma is based on the proof of [18, Lemma 5.2].   Lemma 3.4.
+Let $I\subseteq\mathbb{F}$ have size $n$, and let $C(t)$ be a polynomial matrix whose entries have degree at most $h<n$. If $\rk_{\mathbb{F}}C(c)\leq e$ for all $c\in I$, then
+$\rk_{\mathbb{F}(t)}C(t)-e\leq\frac{he}{n-h}.$      Proof.
+Put $g=\rk_{\mathbb{F}(t)}C(t)$. We may assume that $g>e$. Choose a $g\times g$ submatrix $M$ whose determinant $f(t)$ is nonzero. Then $\deg f\leq hg$. For each $c\in I$, put $r_{c}=\rk_{\mathbb{F}}M(c)\leq e$. By constant elementary row operations, we may arrange that $g-r_{c}$ rows of $M$ vanish at $c$. Every entry in these rows is divisible by $t-c$, so $(t-c)^{g-r_{c}}$ divides $f(t)$. Counting roots with multiplicity gives $n(g-e)\leq\sum_{c\in I}(g-r_{c})\leq\deg f\leq hg$. This gives the bound. ∎
+The following lemma adapts the argument of [18, Proposition 3.7]. We include the proof for completeness.   Lemma 3.5.
+Let $f(u)$ be a rational matrix in $h\geq 1$ variables, regular at the origin. For $S\subseteq[h]$, let $\mathbf{1}_{S}$ be its indicator vector. Then
+$\rk_{\mathbb{F}}\bigl([f]_{0}(\mathbf{1})\bigr)\leq\sum_{S\subseteq[h]}\rk_{\mathbb{F}(t)}f(t\mathbf{1}_{S}).$
+If $f(0)=0$, the term for $S=\varnothing$ is zero.    Proof.
+Consider the alternating sum along lines from [18, Lemma 3.5],
+$F(t)=\sum_{S\subseteq[h]}(-1)^{h-|S|}f(t\mathbf{1}_{S}).$
+We claim that $F(t)=[f]_{0}(\mathbf{1})t^{h}+O(t^{h+1})$. Let $u^{\alpha}$ be a monomial in the Taylor expansion of an entry of $f$. If $u^{\alpha}$ omits $u_{i}$, then $u^{\alpha}(t\mathbf{1}_{S})=u^{\alpha}(t\mathbf{1}_{S\cup\{i\}})$, so
+$\sum_{S\subseteq[h]}(-1)^{h-|S|}u^{\alpha}(t\mathbf{1}_{S})=\sum_{S\subseteq[h]\setminus\{i\}}(-1)^{h-|S|}\bigl(u^{\alpha}(t\mathbf{1}_{S})-u^{\alpha}(t\mathbf{1}_{S\cup\{i\}})\bigr)=0.$
+Thus $u^{\alpha}$ can contribute to $F(t)$ only if $\operatorname{supp}(\alpha)=[h]$. The only such monomial of degree at most $h$ is $u_{1}\cdots u_{h}$, whose coefficient matrix is $[f]_{0}(\mathbf{1})$. This proves the claim.
+It follows that $t^{-h}F(t)$ is regular at $0$ and has value $[f]_{0}(\mathbf{1})$ there. Therefore
+$\rk_{\mathbb{F}}([f]_{0}(\mathbf{1}))\leq\rk_{\mathbb{F}(t)}F(t)\leq\sum_{S\subseteq[h]}\rk_{\mathbb{F}(t)}f(t\mathbf{1}_{S}).$
+∎
+Lemma 3.5 gives the following analogue of [18, Proposition 4.5].   Lemma 3.6.
+Let $0\in I\subseteq\mathbb{F}$ with $m=|I|>k\geq 1$. Let $L(u)$ be a matrix of polynomials of degree at most one in each of $u_{1},\ldots,u_{k}$, and write
+$L(u)=\begin{pmatrix}A&B\\
+C&D\end{pmatrix},\qquad b=\rk_{\mathbb{F}}L(0).$
+Assume the $b\times b$ block $A(0)$ is invertible and $\rk_{\mathbb{F}}L(c\mathbf{1}_{J})\leq b$ for $c\in I$ and $\varnothing\neq J\subseteq[k]$. Put $g_{J}=\rk_{\mathbb{F}(t)}L(t\mathbf{1}_{J})$ for each nonempty $J$. Then the Schur complement $E(u)=D-CA^{-1}B$ satisfies
+(4)  $\rk_{\mathbb{F}}\bigl([E]_{0}(\mathbf{1})\bigr)\leq\sum_{\varnothing\neq J\subseteq[k]}(g_{J}-b)\leq\sum_{\varnothing\neq J\subseteq[k]}\frac{|J|b}{m-|J|}\leq\frac{k2^{k-1}b}{m-k}.$      Proof.
+The invertibility of $A(0)$ ensures that $E$ is regular at zero. Block elimination at zero gives
+$\rk_{\mathbb{F}}E(0)=\rk_{\mathbb{F}}L(0)-b=0.$
+Since $A(t\mathbf{1}_{J})$ is invertible over $\mathbb{F}(t)$, block elimination of $L(t\mathbf{1}_{J})$ implies $\rk_{\mathbb{F}(t)}E(t\mathbf{1}_{J})=g_{J}-b$.
+Applying Lemma 3.5 to $E$ yields
+$\rk_{\mathbb{F}}\bigl([E]_{0}(\mathbf{1})\bigr)\leq\sum_{\varnothing\neq J\subseteq[k]}\rk_{\mathbb{F}(t)}E(t\mathbf{1}_{J})=\sum_{\varnothing\neq J\subseteq[k]}(g_{J}-b).$
+The term for the empty subset vanishes because $E(0)=0$. For nonempty $J$, the entries of $L(t\mathbf{1}_{J})$ have degree at most $|J|$. By hypothesis, $\rk_{\mathbb{F}}L(c\mathbf{1}_{J})\leq b$ at all $m$ values $c\in I$. By Lemma 3.4,
+$\rk_{\mathbb{F}(t)}L(t\mathbf{1}_{J})-b\leq\frac{|J|b}{m-|J|}.$
+Summing these bounds gives the second inequality in (4). The last inequality follows from $m-|J|\geq m-k$ and $\sum_{J\subseteq[k]}|J|=k2^{k-1}$, since each index occurs in $2^{k-1}$ subsets. ∎
+The following proposition gives a relative version of the differential Schur complement estimate. By adding multilinear equations and subtracting a tensor of bounded partition rank, we reduce the maximum matrix rank on the resulting variety.   Proposition 3.7.
+Let $X=\prod_{i=1}^{k}X_{i}$, where $1\leq k<q$, and let $T(x,z,w)=\langle M(x)z,w\rangle$ be a multilinear form on $X\times Z\times W$. For a set $\Gamma$ of $s$ multilinear equations on $X$, let
+$b=\max_{x\in V(\Gamma)}\rk_{\mathbb{F}}M(x).$
+There exist a set $\Gamma^{\prime}$ of multilinear equations on $X$ and a multilinear form $S(x,z,w)=\langle M_{S}(x)z,w\rangle$ on $X\times Z\times W$ such that
+$V(\Gamma^{\prime})\subseteq V(\Gamma),\qquad|\Gamma^{\prime}|\leq(2^{k}-1)s,\qquad\prank_{\mathbb{F}}(T-S)\leq 2^{k}b.$
+Moreover, for every $x\in V(\Gamma^{\prime})$,
+(5)  $\rk_{\mathbb{F}}M_{S}(x)\leq\sum_{\varnothing\neq J\subseteq[k]}\frac{|J|b}{q-|J|}\leq\frac{k2^{k-1}b}{q-k}.$      Proof.
+If $b=0$, take $S=T$ and $\Gamma^{\prime}=\Gamma$. Otherwise, choose $a\in V(\Gamma)$ with $\rk_{\mathbb{F}}M(a)=b$. By Lemma 2.3, the refinement $\Gamma^{\prime}$ at $a$ satisfies $|\Gamma^{\prime}|\leq(2^{k}-1)s$ and $V(\Gamma^{\prime})\subseteq V(\Gamma)$. Moreover,
+(6)  $a+u\odot x\in V(\Gamma)\qquad(x\in V(\Gamma^{\prime}),\ u\in\mathbb{F}^{k}).$
+After choosing suitable bases in $Z$ and $W$, we may assume that
+$M=\begin{pmatrix}A&B\\
+C&D\end{pmatrix},\qquad M(a)=\begin{pmatrix}I_{b}&0\\
+0&0\end{pmatrix}.$
+Here $A$ is the $b\times b$ block. Write $E=D-CA^{-1}B$. Following [18, Definition 4.3], set
+$M/A=\begin{pmatrix}0&0\\
+0&E\end{pmatrix},\qquad M_{S}=[M/A]_{a},\qquad S(x,z,w)=\langle M_{S}(x)z,w\rangle.$
+The entries of $M/A$ have multidegree $(1,\ldots,1)$, since those of $A^{-1}$ have multidegree $(-1,\ldots,-1)$. Thus $M_{S}$ is the differential Schur complement and is multilinear in the blocks of $X$.
+By [18, Proposition 4.4], $\prank_{\mathbb{F}}(T-S)\leq 2^{k}b$. It suffices to show (5). Fix any $x\in V(\Gamma^{\prime})$. Set $L(u)=M(a+u\odot x)$. The Schur complement of $L(u)$ with respect to $A(a+u\odot x)$ is $E_{x}(u)=E(a+u\odot x)$, so $[E_{x}]_{0}(\mathbf{1})=[E]_{a}(x)$. By (6), $\rk_{\mathbb{F}}L(u)=\rk_{\mathbb{F}}M(a+u\odot x)\leq b$ for every $u\in\mathbb{F}^{k}$. Applying Lemma 3.6 to $L$ with $I=\mathbb{F}$, we obtain from (4) that
+$\rk_{\mathbb{F}}M_{S}(x)=\rk_{\mathbb{F}}[E_{x}]_{0}(\mathbf{1})\leq\frac{k2^{k-1}b}{q-k}.$
+∎
+4. Elimination of multilinear equations
+4.1. Eliminating a system of linear equations defined by a polynomial matrix
+Let $A(u)\colon Y\to E$ be a polynomial matrix of degree at most one in each of $u_{1},\ldots,u_{\ell}$, where $\ell\geq 1$. Put $e=\rk A(0)$. Choosing suitable bases of $Y$ and $E$, we can write
+$A(u)=\begin{pmatrix}Q&R\\
+S&T\end{pmatrix},\qquad A(0)=\begin{pmatrix}I_{e}&0\\
+0&0\end{pmatrix}.$
+For $y=(v,k)$, the equation $A(u)y=0$ gives $Qv+Rk=0$. Since $Q(0)=I_{e}$, we can solve this equation for $v$ near zero while keeping $k$ fixed. The resulting projection is
+(7)  $P(u)(v,k)=(-Q^{-1}Rk,k),\qquad P(u)=\begin{pmatrix}0&-Q^{-1}R\\
+0&I\end{pmatrix}.$
+Substituting $v=-Q^{-1}Rk$ into $Sv+Tk=0$ gives $(T-SQ^{-1}R)k=0$. Thus
+$AP=\begin{pmatrix}0&0\\
+0&T-SQ^{-1}R\end{pmatrix}$
+is the Schur complement $A/Q$. For $J\subseteq[\ell]$, we write $P_{J}(\mathbf{1})$ for the mixed derivative at zero in the variables indexed by $J$, with $P_{\varnothing}(\mathbf{1})=P(0)$.
+In this section, we write $u^{J}=\prod_{j\in J}u_{j}$, with $u^{\varnothing}=1$.   Lemma 4.1 (Interpolation on kernels).
+Let $A$ and $P$ be the polynomial and rational matrices defined above, respectively. Let $0\in I\subseteq\mathbb{F}$ with $m=|I|>\ell$, and set $\Omega=\{c\mathbf{1}_{D}:c\in I,\ D\subseteq[\ell]\}$. Assume that $\rk A(\xi)\leq e=\rk A(0)$ for every $\xi\in\Omega$. Let $G$ consist of the vectors $y\in Y$ for which there exists a tuple $(v_{\xi})_{\xi\in\Omega}$, with $v_{\xi}\in\ker A(\xi)$, satisfying
+(8)  $P_{J^{c}}(\mathbf{1})y=\sum_{\xi\in\Omega}\xi^{J}v_{\xi}\qquad\text{for every }J\subseteq[\ell].$
+Then $G$ is a linear subspace of $Y$ and
+(9)  $\codim_{Y}G\leq\sum_{\varnothing\neq D\subseteq[\ell]}\frac{|D|e}{m-|D|}\leq\frac{\ell 2^{\ell-1}e}{m-\ell}.$      Proof.
+First we show that $G$ is a linear subspace of $Y$. Write $U=\bigoplus_{J\subseteq[\ell]}Y$ and define linear maps
+$\displaystyle L\colon\bigoplus_{\xi\in\Omega}\ker A(\xi)$ $\displaystyle\longrightarrow U,$ $\displaystyle(v_{\xi})_{\xi}$ $\displaystyle\longmapsto\biggl(\sum_{\xi\in\Omega}\xi^{J}v_{\xi}\biggr)_{J},$
+$\displaystyle C\colon Y$ $\displaystyle\longrightarrow U,$ $\displaystyle y$ $\displaystyle\longmapsto\bigl(P_{J^{c}}(\mathbf{1})y\bigr)_{J}.$
+By definition, $G=C^{-1}(\im L)$, so $G$ is a linear subspace of $Y$.
+Let $\mathbb{F}[u_{1},\ldots,u_{\ell}]_{\mathrm{aff}}$ denote the space of polynomials of degree at most one in each variable. We identify $U^{*}$ with $Y^{*}\otimes_{\mathbb{F}}\mathbb{F}[u_{1},\ldots,u_{\ell}]_{\mathrm{aff}}$ via the map $\phi\colon(\lambda_{J})_{J}\mapsto\sum_{J\subseteq[\ell]}\lambda_{J}\otimes u^{J}$. Under this identification, each element of $U^{*}$ is a polynomial row vector.
+For each $\lambda=(\lambda_{J})_{J}\in U^{*}$, we have
+$\lambda\bigl(L((v_{\xi})_{\xi})\bigr)=\sum_{\xi\in\Omega}\sum_{J\subseteq[\ell]}\xi^{J}\lambda_{J}(v_{\xi})=\sum_{\xi\in\Omega}\phi(\lambda)(\xi)v_{\xi}.$
+Thus $\lambda\in(\im L)^{\perp}$ if and only if $\phi(\lambda)(\xi)v=0$ for every $\xi\in\Omega$ and every $v\in\ker A(\xi)$. Equivalently, $\phi(\lambda)(\xi)$ lies in the row space of $A(\xi)$ for every $\xi\in\Omega$.
+Now $Cy\in\im L$ if and only if $\lambda(Cy)=0$ for every $\lambda\in(\im L)^{\perp}$. We have
+$\lambda(Cy)=\sum_{J\subseteq[\ell]}\lambda_{J}\bigl(P_{J^{c}}(\mathbf{1})y\bigr)=\sum_{J\subseteq[\ell]}\phi(\lambda)_{J}(\mathbf{1})P_{J^{c}}(\mathbf{1})y=[\phi(\lambda)P]_{0}(\mathbf{1})y,$
+where the last equality follows from Lemma 2.2.
+Choose a basis of $(\im L)^{\perp}$ and let $\Lambda(u)$ be the $\codim_{U}(\im L)\times\dim Y$ matrix whose rows are the corresponding polynomial row vectors. Consequently,
+$G=\ker\bigl([\Lambda P]_{0}(\mathbf{1})\bigr),\qquad\codim_{Y}G=\rk_{\mathbb{F}}\bigl([\Lambda P]_{0}(\mathbf{1})\bigr).$
+Write $\Lambda=(\Lambda_{1},\Lambda_{2})$ and set
+$M=\begin{pmatrix}Q&R\\
+\Lambda_{1}&\Lambda_{2}\end{pmatrix}.$
+For every $\xi\in\Omega$, each row of $M(\xi)$ lies in the row space of $A(\xi)$. Hence
+$\rk_{\mathbb{F}}M(\xi)\leq\rk_{\mathbb{F}}A(\xi)\leq e.$
+Since $Q(0)=I_{e}$, we also have $\rk_{\mathbb{F}}M(0)=e$. Moreover,
+$M/Q=\begin{pmatrix}0&0\\
+0&\Lambda_{2}-\Lambda_{1}Q^{-1}R\end{pmatrix}=\binom{0}{\Lambda P}.$
+Applying Lemma 3.6 to $M$ gives
+$\codim_{Y}G=\rk_{\mathbb{F}}\bigl([\Lambda P]_{0}(\mathbf{1})\bigr)\leq\sum_{\varnothing\neq D\subseteq[\ell]}\frac{|D|e}{m-|D|}\leq\frac{\ell 2^{\ell-1}e}{m-\ell}.$
+∎    Lemma 4.2.
+Let $T\colon X_{1}\times\cdots\times X_{k}\times Y\to\mathbb{F}$ be a multilinear form, and let $Y^{\prime}$ be a subspace of $Y$ of codimension $s$. Let $T^{\prime}$ be the restriction of $T$ to $X_{1}\times\cdots\times X_{k}\times Y^{\prime}$ induced by the inclusion $Y^{\prime}\hookrightarrow Y$. Then $\arank(T^{\prime})\geq\arank(T)-s$.    Proof.
+We have $T=T^{\prime}+\sum_{i=1}^{s}x_{i}\otimes y_{i}$ for some $x_{i}\in X_{1}^{*}\otimes\cdots\otimes X_{k}^{*}$ and $y_{i}\in Y^{*}$. The claim follows from Lemma 2.1. ∎
+The following proposition allows us to eliminate multilinear equations one layer at a time at a linear cost in partition rank.   Proposition 4.3.
+Let $X=X_{1}\times\cdots\times X_{\ell}$ and $Z=Z_{1}\times\cdots\times Z_{p}$, where $\ell\geq 1$ and $p\geq 2$. Let $\Gamma$ be a system of multilinear equations on $X$, and let $B\colon X\to\Hom_{\mathbb{F}}(Y,E)$ be affine in each block of $X$. Let $H\colon X\times Y\times Z\to\mathbb{F}$ be multilinear. Suppose that
+$e=\max_{x\in V(\Gamma)}\rk_{\mathbb{F}}B(x),\qquad\arank_{\mathbb{F}}\bigl(H(x,y,\cdot)\bigr)\leq b\quad(x\in V(\Gamma),\ y\in\ker B(x)).$
+There exist a system $\Gamma^{\prime}$ of multilinear equations on $X$ and a multilinear form $\widehat{H}$ on $X\times Y\times Z$ such that
+$V(\Gamma^{\prime})\subseteq V(\Gamma),\qquad|\Gamma^{\prime}|\leq(2^{\ell}-1)|\Gamma|,\qquad\prank_{\mathbb{F}}(H-\widehat{H})\leq 2^{\ell}e.$
+For every $x\in V(\Gamma^{\prime})$ and every integer $m$ with $\ell<m\leq q$, we have
+(10)  $\arank_{\mathbb{F}}\bigl(\widehat{H}(x,\cdot,\cdot)\bigr)\leq\frac{\ell 2^{\ell-1}e}{m-\ell}+\bigl(1+(2^{\ell}-1)(m-1)\bigr)b.$      Proof.
+Choose $a\in V(\Gamma)$ with $\rk_{\mathbb{F}}B(a)=e$. In suitable bases, we have
+$B=\begin{pmatrix}Q&R\\
+S&T\end{pmatrix},\qquad B(a)=\begin{pmatrix}I_{e}&0\\
+0&0\end{pmatrix}.$
+Define $P=\begin{pmatrix}0&-Q^{-1}R\\
+0&I\end{pmatrix}$ as above. Let $\mathcal{H}=\Hom_{\mathbb{F}}(Z_{1}\otimes\cdots\otimes Z_{p},\mathbb{F})$. We identify $H$ with a polynomial matrix $h\colon X\to\Hom_{\mathbb{F}}(Y,\mathcal{H})$. Set $\widehat{h}=[hP]_{a}$, and let $\widehat{H}$ be the tensor associated with $\widehat{h}$. This is well defined since $P$ is regular at $a$. Write $h=(h_{1},h_{2})$. Since $h$ is multilinear in the blocks of $X$, we have $[h]_{a}=h$. Hence
+$h-\widehat{h}=[h(I_{Y}-P)]_{a}.$
+If $e=0$, then $P=I_{Y}$ and $\widehat{h}=h$. For $e>0$, set
+$D=\begin{pmatrix}I_{e}&Q^{-1}R\end{pmatrix}.$
+The definition of $P$ gives
+$h(I_{Y}-P)=h_{1}D.$
+For $1\leq i\leq e$, let $c_{i}$ be the $i$th column of $h_{1}$ and let $d_{i}$ be the $i$th row of $D$. Thus $c_{i}$ takes values in $\mathcal{H}$, $d_{i}$ takes values in $Y^{*}$, and both are regular at $a$. By Lemma 2.2,
+$(h-\widehat{h})(x)=\sum_{i=1}^{e}\sum_{J\subseteq[\ell]}(c_{i})_{J}(x_{J})\,(d_{i})_{J^{c}}(x_{J^{c}}).$
+After evaluation at $y\in Y$ and $z\in Z$, the summand indexed by $(i,J)$ is
+$\bigl((c_{i})_{J}(x_{J})\bigr)(z)\,\bigl((d_{i})_{J^{c}}(x_{J^{c}})\bigr)(y).$
+The first factor is multilinear in $x_{J},z_{1},\ldots,z_{p}$, and the second is multilinear in $x_{J^{c}},y$. These two sets of blocks form a nontrivial partition for every $J\subseteq[\ell]$, including $J=\varnothing$ and $J=[\ell]$. Thus
+$\prank_{\mathbb{F}}(H-\widehat{H})\leq 2^{\ell}e.$
+Next, choose $\Gamma^{\prime}$ as in Lemma 2.3. It suffices to prove (10). Fix $x\in V(\Gamma^{\prime})$ and write $x_{\xi}=a+\xi\odot x$. Let $G\subseteq Y$ be the subspace in Lemma 4.1 satisfying (8) and (9). For each $y\in G$, there exist vectors $v_{\xi}\in\ker B(x_{\xi})$ such that $P_{J^{c}}(x_{J^{c}})y=\sum_{\xi\in\Omega}\xi^{J}v_{\xi}$ for every $J\subseteq[\ell]$. Hence, by Lemma 2.2,
+$\displaystyle\widehat{h}(x)y$ $\displaystyle=\sum_{J\subseteq[\ell]}h_{J}(x_{J})P_{J^{c}}(x_{J^{c}})y$
+$\displaystyle=\sum_{\xi\in\Omega}\biggl(\sum_{J\subseteq[\ell]}\xi^{J}h_{J}(x_{J})\biggr)v_{\xi}=\sum_{\xi\in\Omega}h(a+\xi\odot x)v_{\xi},$
+where the last equality follows from the multilinearity of $h$. Applying Lemmas 2.1 and 4.2 to this identity for $y\in G$ and using the hypothesis gives (10). ∎
+4.2. Finding a tensor of small analytic rank
+Under the hypotheses of Proposition 3.7, we show how to obtain a form of small analytic rank by subtracting a form whose partition rank is bounded linearly in the number of defining equations.   Proposition 4.4.
+Let $Y$ and $Z$ be vector spaces, and let $T$ be a multilinear form on $X_{1}\times\cdots\times X_{k}\times Y\times Z$, where $k\geq 1$. Suppose that $\Gamma_{k}$ consists of $s$ multilinear equations on the first $k$ blocks and that $\rk_{\mathbb{F}}M_{T}(x)\leq t$ on $V(\Gamma_{k})$. There is a multilinear form $S$ on the same spaces with the following properties.
+$\mathrm{(a)}$
+If $k=1$, then $\prank_{\mathbb{F}}(T-S)\leq s$ and $\arank_{\mathbb{F}}(S)\leq t$.
+$\mathrm{(b)}$
+If $k\geq 2$, then $\prank_{\mathbb{F}}(T-S)\ll_{k}s$ and
+(11)  $\arank_{\mathbb{F}}(S)\ll_{k}\frac{s}{m}+m^{\,2^{k-1}-1}t$
+for every integer $m$ satisfying $2(k-1)\leq m$ and $m^{2^{k-2}}\leq q$.      Proof.
+Fix $k$ and put $C=k2^{k-1}$. Set $H_{k}=T$ and take $\Gamma_{k}$ as in the hypothesis. We claim that for each $j=k,k-1,\ldots,1$, we can choose a system $\Gamma_{j}$ of multilinear equations on $X_{[j]}$ and a multilinear form $H_{j}$ on the original $k+2$ blocks with the following properties. Write
+$s_{j}=|\Gamma_{j}|,\qquad b_{j}=\max_{x\in V(\Gamma_{j})}\arank_{\mathbb{F}}\bigl(H_{j}(x,\cdot)\bigr).$
+These quantities satisfy the following bounds.
+(i)
+$s_{j}+\prank_{\mathbb{F}}(T-H_{j})\leq C^{k-j}s$.
+(ii)
+If $k\geq 2$, then $m^{2^{j-1}}b_{j}\leq C^{k-j}\bigl(s+m^{2^{k-1}}t\bigr)$ for every $m$ in the range of (b).
+Assume the claim and take $j=1$. The equations in $\Gamma_{1}$ are linear, so $L:=V(\Gamma_{1})$ is a linear subspace of $X_{1}$ of codimension $c\leq s_{1}$. Choose a projection $p\colon X_{1}\to L$ and set $S(x_{1},\cdot)=H_{1}(px_{1},\cdot)$. If $(v_{1},\ldots,v_{c})$ is a basis of $\ker p$, write $x_{1}-px_{1}=\sum_{i=1}^{c}\lambda_{i}(x_{1})v_{i}$ with $\lambda_{i}\in X_{1}^{*}$. Then
+$(H_{1}-S)(x_{1},\cdot)=\sum_{i=1}^{c}\lambda_{i}(x_{1})H_{1}(v_{i},\cdot).$
+Each summand is a partition term, so by (i) $\prank_{\mathbb{F}}(T-S)\leq\prank_{\mathbb{F}}(T-H_{1})+s_{1}\leq C^{k-1}s$. For uniformly distributed $x_{1}\in X_{1}$, the vector $px_{1}$ is uniform on $L$. Thus
+$q^{-\arank_{\mathbb{F}}(S)}=\mathbb{E}_{u\in L}\,q^{-\arank_{\mathbb{F}}(H_{1}(u,\cdot))}\geq q^{-b_{1}}.$
+Hence $\arank_{\mathbb{F}}(S)\leq b_{1}$, which gives the desired bound in each case.
+We prove the claim by descending induction on $j$. The case $j=k$ follows from the hypothesis.
+Suppose that $(\Gamma_{j},H_{j})$ satisfies (i) and (ii) for some $2\leq j\leq k$. Put $\ell=j-1$, write $x=(x_{1},\ldots,x_{\ell})$ and $y=x_{j}$, and let $\Delta\subseteq\Gamma_{j}$ consist of the equations whose supports omit $y$. Arrange the remaining $s_{j}-|\Delta|$ equations as the rows of a map $B(x)\colon X_{j}\to\mathbb{F}^{s_{j}-|\Delta|}$. Each equation is linear in $y$ and multilinear on its support. Thus $B$ is affine in each parameter block, and
+$V(\Gamma_{j})=\{(x,y):x\in V(\Delta),\ y\in\ker B(x)\},\qquad e:=\max_{x\in V(\Delta)}\rk_{\mathbb{F}}B(x)\leq s_{j}-|\Delta|.$
+Apply Proposition 4.3 to $H_{j}$, $\Delta$, and $B$ to obtain $H_{j-1}$ and $\Gamma_{j-1}$. The proposition gives
+(12)  $s_{j-1}+\prank_{\mathbb{F}}(H_{j}-H_{j-1})\leq(2^{\ell}-1)|\Delta|+2^{\ell}e\leq 2^{\ell}s_{j}.$
+By subadditivity, (12) bounds $s_{j-1}+\prank_{\mathbb{F}}(T-H_{j-1})$ by $2^{\ell}s_{j}+\prank_{\mathbb{F}}(T-H_{j})$. Since $2^{\ell}\leq C$, property (i) at $j$ gives (i) at $j-1$.
+Put $M=m^{2^{j-2}}$. Then $2\ell\leq M\leq q$ and $M^{2}=m^{2^{j-1}}$. By (10),
+$\displaystyle m^{2^{j-2}}b_{j-1}$ $\displaystyle\leq\frac{\ell 2^{\ell-1}M}{M-\ell}e+M\bigl(1+(2^{\ell}-1)(M-1)\bigr)b_{j}$
+$\displaystyle\leq\ell 2^{\ell}e+2^{\ell}m^{2^{j-1}}b_{j}$
+$\displaystyle\leq 2^{\ell}C^{k-j}\bigl((\ell+1)s+m^{2^{k-1}}t\bigr)$
+$\displaystyle\leq C^{k-j+1}\bigl(s+m^{2^{k-1}}t\bigr),$
+where we used $e\leq s_{j}\leq C^{k-j}s$ and $(\ell+1)2^{\ell}\leq C$. This proves (ii) at $j-1$ and completes the induction. ∎
+5. Putting everything together
+We now combine Propositions 3.2, 3.7, and 4.4 to prove Theorem 1.2.   Proof of Theorem 1.2.
+If $T=0$, take $T^{\prime}=0$. Suppose $T\neq 0$. Write $k=d-2$ and $D=2^{k-1}$, and for now assume $q\geq(2k)^{D}$. We view the first $k$ blocks as $X=X_{1}\times\cdots\times X_{k}$ and denote the last two by $Z,W$.
+Proposition 3.2 gives a system $\Gamma$ of multilinear equations on $X$ such that
+$s_{0}=|\Gamma|,\qquad b=\max_{x\in V(\Gamma)}\rk_{\mathbb{F}}M_{T}(x),\qquad s_{0}+b\leq K_{k+1}(r+1).$
+Since $q\geq 2k>k$, Proposition 3.7 gives a form $S$ and a refined system $\Gamma^{\prime}$ of $s$ multilinear equations on $X$ such that
+$\prank_{\mathbb{F}}(T-S)\leq 2^{k}b,\qquad s\leq(2^{k}-1)s_{0},\qquad\max_{x\in V(\Gamma^{\prime})}\rk_{\mathbb{F}}M_{S}(x)\leq t:=\frac{k2^{k-1}b}{q-k}.$
+The inequality $q-k\geq q/2$ gives $t\leq k2^{k}b/q$.
+For $k=1$, Proposition 4.4(a) applied to $S$ and $\Gamma^{\prime}$ gives a form $T^{\prime}$ such that $\prank_{\mathbb{F}}(S-T^{\prime})\leq s$ and $\arank_{\mathbb{F}}(T^{\prime})\leq t\leq 2b/q$. Since $D=1$, this gives the required power of $q$.
+For $k\geq 2$, Proposition 4.4(b) gives a form $T^{\prime}$ with $\arank_{\mathbb{F}}(T^{\prime})\ll_{k}s/m+m^{D-1}t$. To bound both terms by a multiple of $(s+b)q^{-1/D}$, take $m=\lfloor q^{1/D}\rfloor$. Indeed, $q^{1/D}\geq 2k$, so $m\geq 2(k-1)$. Also $m^{2^{k-2}}=m^{D/2}\leq q^{1/2}\leq q$. This verifies both restrictions on $m$. Since $q^{1/D}\geq 2$, we have $m\geq q^{1/D}/2$, whereas $m^{D-1}\leq q^{(D-1)/D}$. Therefore
+$\frac{s}{m}\leq 2sq^{-1/D},\qquad m^{D-1}t\leq q^{(D-1)/D}\frac{k2^{k}b}{q}=k2^{k}bq^{-1/D}.$
+It follows that $\prank_{\mathbb{F}}(S-T^{\prime})\ll_{k}s$ and $\arank_{\mathbb{F}}(T^{\prime})\ll_{k}(s+b)q^{-1/D}$, and these bounds also hold for $k=1$.
+By subadditivity, the partition rank of $T-T^{\prime}$ is at most the sum of the bounds for $T-S$ and $S-T^{\prime}$, which is $O_{k}(b+s)$. Moreover, $b+s\leq(2^{k}-1)(b+s_{0})\leq(2^{k}-1)K_{k+1}(r+1)$. Since $k=d-2$, we may choose constants $L_{d}^{0},B_{d}\geq 1$ depending only on $d$ such that
+$\prank_{\mathbb{F}}(T-T^{\prime})\leq L_{d}^{0}(r+1),\qquad\arank_{\mathbb{F}}(T^{\prime})\leq B_{d}(r+1)q^{-1/D}.$
+Set $L_{d}=3L_{d}^{0}$ and choose an integer $Q_{d}$ at least $\max\{(2k)^{D},(d-1)^{2},(6B_{d})^{D}\}$. For $q\geq Q_{d}$, the first threshold ensures that the preceding construction applies. The second gives $r\geq 1/2$ by Lemma 2.1, since $T\neq 0$. Thus $r+1\leq 3r$, and our partition-rank bound is at most $L_{d}r$. Finally, the third threshold gives $3B_{d}q^{-1/D}\leq 1/2$, so the analytic rank of the same $T^{\prime}$ is at most $B_{d}(r+1)q^{-1/D}\leq r/2$. This proves (2). ∎
+Declaration of AI use
+Multiple versions of ChatGPT (mainly 5.6 Sol and 6 Astra) were used by the authors to develop the idea of the proof. The AI tool first found a proof of the conjecture for 4-tensors(especially the 4-tensor version of Proposition 4.4). The authors then generalized the proof to any order tensors. All AI-assisted outputs were independently checked, verified, and simplified by the authors, who assume full responsibility for the content of this work.
+References
+[1]  K. Adiprasito, D. Kazhdan, and T. Ziegler.  On the schmidt and analytic ranks for trilinear forms.  arXiv preprint arXiv:2102.03659, 2021.
+[2]  A. Bhowmick and S. Lovett.  Bias vs structure of polynomials in large fields, and applications in information theory.  IEEE Trans. Inform. Theory, 69(2):963–977, 2023.  doi:10.1109/TIT.2022.3214372.
+[3]  A. Blatter, J. Draisma, and F. Rupniewski.  A tensor restriction theorem over finite fields.  Compos. Math., 161:1021–1053, 2025.  doi:10.1112/S0010437X25007067.
+[4]  Q. Chen and K. Ye.  Geometry of multilinear varieties over infinite fields and its applications.  arXiv:2605.04859, 2026.
+[5]  A. Cohen and G. Moshkovitz.  Structure vs randomness for bilinear maps.  Discrete Anal., 2022.  Paper No. 12, 21 pp.
+[6]  A. Cohen and G. Moshkovitz.  Partition and analytic rank are equivalent over large fields.  Duke Math. J., 172:2433–2470, 2023.  arXiv:2102.10509.
+[7]  H. Derksen.  The $g$-stable rank for tensors and the cap set problem.  Algebra & Number Theory, 16(5):1071–1097, 2022.
+[8]  W. T. Gowers and J. Wolf.  Linear forms and higher-degree uniformity for functions on $\mathbb{F}_{p}^{n}$.  Geom. Funct. Anal., 21(1):36–69, 2011.  doi:10.1007/s00039-010-0106-3.
+[9]  B. Green and T. Tao.  The distribution of polynomials over finite fields, with applications to the Gowers norms.  Contrib. Discrete Math., 4(2):1–36, 2009.  doi:10.55016/ojs/cdm.v4i2.62086.
+[10]  O. Janzer.  Polynomial bound for the partition rank vs the analytic rank of tensors.  Discrete Analysis, 2019.
+[11]  T. Kaufman and S. Lovett.  Worst case to average case reductions for polynomials.  In Proceedings of the 49th Annual IEEE Symposium on Foundations of Computer Science, pages 166–175, 2008.  doi:10.1109/FOCS.2008.17.
+[12]  D. Kazhdan and T. Ziegler.  Applications of algebraic combinatorics to algebraic geometry.  Indag. Math. (N.S.), 32(6):1412–1428, 2021.  doi:10.1016/j.indag.2021.09.002.
+[13]  A. Lampert.  Slice rank and analytic rank for trilinear forms.  Discrete Anal., 2025.  Paper No. 25, 6 pp.
+[14]  S. Lovett.  The analytic rank of tensors and its applications.  Discrete Analysis, 2018.
+[15]  L. Milićević.  Polynomial bound for partition rank in terms of analytic rank.  Geometric and Functional Analysis, 29(5):1503–1530, 2019.
+[16]  L. Milićević.  Low-codimensional subvarieties inside dense multilinear varieties.  In Proceedings of the 13th European Conference on Combinatorics, Graph Theory and Applications (EuroComb ’25), pages 904–909, 2025.  arXiv:2512.14529.
+[17]  G. Moshkovitz and D. G. Zhu.  Quasi-linear relation between partition and analytic rank.  arXiv:2211.05780, 2022.  Version 2, 2024; version 1 cited where indicated.
+[18]  G. Moshkovitz and D. G. Zhu.  Schur complements for tensors and multilinear commutative rank.  arXiv:2603.11038, 2026.
+[19]  E. Naslund.  The partition rank of a tensor and $k$-right corners in $\mathbb{F}_{q}^{n}$.  J. Combin. Theory Ser. A, 174:105190, 2020.  doi:10.1016/j.jcta.2019.105190, 25 pp.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

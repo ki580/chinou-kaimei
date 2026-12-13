@@ -1,0 +1,418 @@
+On a conjecture of Soundararajan                Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+1.1 Set-up and background
+1.2 New results
+2 Preliminaries
+2.1 Notation
+2.2 Initial discussion
+2.3 Reduction to characters in the problem range
+3 Characters in the problem range
+3.1 Exceptional zeros
+3.2 Bounds on character sums
+3.3 $L$-function bounds and zero-free regions
+4 Proofs of the main results
+4.1 Proof of Theorem
+4.2 Proof of Theorem
+References      License: arXiv.org perpetual non-exclusive license   arXiv:2009.06800v1 [math.NT] 15 Sep 2020
+On a conjecture of Soundararajan   William Banks  Address: Department of Mathematics, University of Missouri, Columbia MO 65211 USA.  Email address: bankswd@missouri.edu   and  Igor Shparlinski  Address: Department of Pure Mathematics, University of New South Wales, Sydney, NSW 2052 Australia  Email address: igor.shparlinski@unsw.edu.au  Date: August 24, 2026 Abstract.
+Building on recent work of A. Harper (2012), and using various results of M.-C. Chang (2014) and H. Iwaniec (1974) on the zero-free regions of $L$-functions $L(s,\chi)$ for characters $\chi$ with a smooth modulus $q$, we establish a conjecture of K. Soundararajan (2008) on the distribution of smooth numbers over reduced residue classes for such moduli $q$. A crucial ingredient in our argument is that, for such $q$, there is at most one “problem character” for which $L(s,\chi)$ has a smaller zero-free region. Similarly, using the “Deuring-Heilbronn” phenomenon on the repelling nature of zeros of $L$-functions close to one, we also show that Soundararajan’s conjecture holds for a family of moduli having Siegel zeros.   Key words and phrases: Smooth number, arithmetic progression, smooth modulus  2010 Mathematics Subject ClassificationPrimary: 11N25, 11N69; Secondary: 11M20  Contents
+1 Introduction
+1.1 Set-up and background
+1.2 New results
+2 Preliminaries
+2.1 Notation
+2.2 Initial discussion
+2.3 Reduction to characters in the problem range
+3 Characters in the problem range
+3.1 Exceptional zeros
+3.2 Bounds on character sums
+3.3 $L$-function bounds and zero-free regions
+4 Proofs of the main results
+4.1 Proof of Theorem
+4.2 Proof of Theorem
+References
+1. Introduction
+1.1. Set-up and background
+Let $P(n)$ denote the largest prime factor of the natural number $n\geqslant 2$, and put $P(1)\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=1$. A number $n$ is said to be $y$-smooth if $n$ has no prime factor exceeding $y$, that is, if $P(n)\leqslant y$.
+Let $\mathcal{S}(y)$ denote the set of all $y$-smooth numbers, and let $\mathcal{S}(x,y)$ be the set of $y$-smooth numbers not exceeding $x$:
+$\mathcal{S}(x,y)\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\mathcal{S}(y)\cap[1,x].$
+As usual, we use $\Psi(x,y)$ to denote the cardinality of $S(x,y)$.
+In this note, we study the distribution of smooth numbers over arithmetic progressions $a\bmod q$ with the coprimality condition $(a,q)=1$. Defining
+$\Psi(x,y;q,a)\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\sum_{\begin{subarray}{c}n\in\mathcal{S}(x,y)\\
+n\equiv a\bmod q\end{subarray}}1\qquad\mbox{and}\qquad\Psi_{q}(x,y)\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\sum_{\begin{subarray}{c}n\in\mathcal{S}(x,y)\\
+(n,q)=1\end{subarray}}1,$
+it is expected that the asymptotic relation
+(1.1)  $\Psi(x,y;q,a)\sim\frac{\Psi_{q}(x,y)}{\varphi(q)}$
+holds (with $\varphi$ the Euler function) under the condition $(a,q)=1$, over a wide range in the parameters $x,y,q,a$.
+Soundararajan[22, Conjecture I(A)] has proposed the following conjecture.   Conjecture.
+(Soundararajan) For any fixed value of $A>0$, if $q$ is sufficiently large $($depending only on $A)$ with $q\leqslant y^{A}$ and $(a,q)=1$, then (1.1) holds as $\log x/\log q\to\infty$.
+Earlier, Granville [6, 7] had established this result for $A<1$, and he pointed out that the proof for arbitrarily large values of $A$ must lie fairly deep, for it implies Vinogradov’s conjecture that the least quadratic nonresidue modulo $p$ is of size $p^{o(1)}$. Soundararajan [22] has shown that (1.1) holds for moduli
+$q\leqslant y^{4\sqrt{e}-\varepsilon}$
+provided that
+(1.2)  $y^{(\log\log y)^{4}}\leqslant x\leqslant\exp(y^{1-\varepsilon}).$
+In [10] Harper demonstrates how to remove the conditions (1.2), thereby settling Soundararajan’s Conjecture for all $A<4\sqrt{e}$.
+Short of an improvement of the Burgess bound on character sums, one can consider the following variant of Soundararajan’s Conjecture in which the moduli all belong to a prescribed subset $\mathcal{Q}$ of the natural numbers $\mathbb{N}$.
+Hypothesis ${\tt SC}\llbracket\hskip 1.0pt\mathcal{Q}\hskip 1.0pt\rrbracket$. Let $\mathcal{Q}\subseteq\mathbb{N}$. For every fixed $A>0$, if $q$ is sufficiently large $($depending only on $A)$ with
+$q\leqslant y^{A},\qquad(a,q)=1,\qquad q\in\mathcal{Q},$
+then (1.1) holds as $\log x/\log q\to\infty$.
+Note that Soundararajan’s Conjecture is nothing but ${\tt SC}\llbracket\hskip 1.0pt\mathbb{N}\hskip 1.0pt\rrbracket$, and it is clear that ${\tt SC}\llbracket\hskip 1.0pt\mathbb{N}\hskip 1.0pt\rrbracket$ holds if and only if ${\tt SC}\llbracket\hskip 1.0pt\mathcal{Q}\hskip 1.0pt\rrbracket$ is true for every set $\mathcal{Q}\subseteq\mathbb{N}$. We say that Soundararajan’s Conjecture holds over $\mathcal{Q}$ whenever ${\tt SC}\llbracket\hskip 1.0pt\mathcal{Q}\hskip 1.0pt\rrbracket$ is true.
+1.2. New results
+We start by establishing ${\tt SC}\llbracket\hskip 1.0pt\mathcal{Q}\hskip 1.0pt\rrbracket$ for a class of sufficiently smooth moduli.   Theorem 1.1.
+For every fixed value of $A>0$, there is a number $Q_{A}>0$ $($depending only on $A)$ for which the following holds. If
+(1.3)  $P(q)^{Q_{A}}<q\leqslant y^{A}\qquad\mbox{and}\qquad(a,q)=1,$
+then the asymptotic relation (1.1) holds as $\log x/\log q\to\infty$.    Corollary 1.2.
+Let $\mathcal{Q}$ be a set of natural numbers $q$ with the property that
+$\log P(q)=o(\log q)\qquad(q\to\infty,~q\in\mathcal{Q}).$
+Then Soundararajan’s Conjecture holds over $\mathcal{Q}$.
+An important special case of Corollary 1.2 is the set $\mathcal{Q}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=p^{\mathbb{N}}$ consisting of all powers of a fixed prime $p$. In fact, our work in the present paper has been initially motivated by a series of results on arithmetic problems involving progressions modulo large powers of a fixed prime. Such results include:
+•
+bounds on the zero-free regions of $L$-functions, which leads to results on the distribution of primes in arithmetic progressions (see [1, 2, 5, 14]),
+•
+asymptotic formulas in the Dirichlet problem on sums with the divisor function over arithmetic progressions modulo $p^{n}$ (see [16, 19]),
+•
+asymptotic formulas for moments of $L$-functions (see [20, 21]).
+It is clear that, for any given set $\mathcal{Q}$, to establish ${\tt SC}\llbracket\hskip 1.0pt\mathcal{Q}\hskip 1.0pt\rrbracket$ one must show that the following hypothesis holds for all large $A$.
+Hypothesis ${\tt SC}\llbracket\hskip 1.0pt\mathcal{Q},A\hskip 1.0pt\rrbracket$. Fix $\mathcal{Q}\subseteq\mathbb{N}$ and $A>0$. There is a number $Q_{A}>0$ such that if
+(1.4)  $Q_{A}<q\leqslant y^{A},\qquad(a,q)=1,\qquad q\in\mathcal{Q},$
+then (1.1) holds as $\log x/\log q\to\infty$.
+Since the number of moduli $q\leqslant x$ with $q\geqslant P(q)^{Q_{A}}$ is $\Psi(x,x^{1/Q_{A}})\sim\rho(Q_{A})x$, where $\rho$ is the Dickman function, Theorem 1.1 implies that the following variant of Soundararajan’s Conjecture (with $A$ arbitrary but fixed) holds over a set of positive asymptotic density.   Corollary 1.3.
+For any fixed $A>0$, there is a set $\mathcal{Q}\subseteq\mathbb{N}$ of positive asymptotic density for which ${\tt SC}\llbracket\hskip 1.0pt\mathcal{Q},A\hskip 1.0pt\rrbracket$ holds.
+Corollary 1.3 complements certain Bombieri-Vinogradov type results due to Granville and Shao [8] and Harper [11], which imply (1.1) for a set of moduli $q$ of asymptotic density one, but in more restrictive ranges of $y$. For example, none of those results apply to very smooth numbers with (say) $y$ of size $(\log x)^{o(1)}$.
+The next result asserts that the asymptotic relation (1.1) holds as $q$ varies over a set of exceptional moduli.   Theorem 1.4.
+For every fixed value of $A>0$, there is a number $Q_{A}>0$ $($depending only on $A)$ for which the following holds. If
+(1.5)  $Q_{A}<q\leqslant y^{A}\qquad\mbox{and}\qquad(a,q)=1,$
+and there is a character $\chi$ modulo $q$ such that $L(s,\chi)$ has a zero $\beta+i\gamma$ of $L(s,\chi)$ satisfying
+(1.6)  $\beta>1-\frac{Q_{A}^{-1}}{\log q(|\gamma|+3)},$
+then the asymptotic relation (1.1) holds as $\log x/\log q\to\infty$.    Corollary 1.5.
+Let $\mathcal{Q}$ be a set of natural numbers such that, for every $q\in\mathcal{Q}$, there is a character $\chi$ modulo $q$ and a real zero $\beta_{q}$ of $L(s,\chi)$ satisfying
+$(1-\beta_{q})\log q=o(1)\qquad(q\to\infty,~q\in\mathcal{Q}).$
+Then Soundararajan’s Conjecture holds over $\mathcal{Q}$.
+In particular, Corollary 1.5 shows that any future work on Soundararajan’s Conjecture (over $\mathbb{N}$) can assume that Siegel zeros do not exist.   Remark.
+It also true that Soundararajan’s Conjecture is true if one assumes the Extended Riemann Hypothesis. This is easily proved using Proposition 2.1 in §2.3 below.
+Our proofs of Theorems 1.1 and 1.4 rely on the argument of Harper [10] (which in turn builds upon original ideas of Soundararajan [22]). The treatment of the so-called “problem range” is the primary issue (see §2.2 below), thus a major part of the proof of Theorem 1.1 is devoted to elimination of this range. This is accomplished via a combination of results of Chang [3] and Iwaniec [14], which give bounds on certain character sums and on the zero-free regions of $L$-functions modulo highly composite integers. We remark that, for a slightly more restrictive class of moduli, some stronger bounds have been obtained by the authors (see [1, 2]), but these do not lead to better results on Soundararajan’s Conjecture. Concerning Theorem 1.4, our proof exploits the “Deuring-Heilbronn” phenomenon on the repelling nature of zeros of $L$-functions close to one.
+2. Preliminaries
+2.1. Notation
+In what follows, given functions $F$ and $G>0$ we use the equivalent notations $F=O(G)$ and $F\ll G$ to signify that the inequality $|F|\leqslant c\,G$ holds with some constant $c>0$. Throughout the paper, any implied constants may depend on the parameters $A$ and $\Phi$ but are independent of other variables.
+We also write $F\asymp G$ or $F=\Theta(G)$ whenever $F,G>0$ and we have both $F=O(G)$ and $G=O(F)$.
+The notations $F\sim G$ and $F=o(G)$ are used to indicate that $F/G\to 1$ and $F/G\to 0$, respectively, as certain specified parameters tend to infinity.
+2.2. Initial discussion
+Harper’s theorem [10, Theorem 1] implies ${\tt SC}\llbracket\hskip 1.0pt\mathcal{Q},A\hskip 1.0pt\rrbracket$ for any set $\mathcal{Q}$ and any $A<4\sqrt{e}$. Thus, in what follows we can assume that $A\geqslant 4\sqrt{e}$ and $y^{4\sqrt{e}}\leqslant q\leqslant y^{A}$. In particular, the parameters
+$u\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\frac{\log x}{\log y}\qquad\mbox{and}\qquad v\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\frac{\log x}{\log q}$
+are comparable in size (that is, $u\asymp v$) since $A\geqslant u/v\geqslant 4\sqrt{e}$, and so $u\to\infty$ if and only if $v\to\infty$.
+We remark that, in this section and the next, $y$ is sometimes required to exceed a large number that might depend on $A$. However, in view of (1.4), we can begin by taking $Q_{A}$ large enough to guarantee that $y$ meets these requirements.
+For any character $\chi$ modulo $q$ we put
+$\Psi(x,y;\chi)\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\sum_{\begin{subarray}{c}n\in\mathcal{S}(x,y)\end{subarray}}\chi(n).$
+In particular, $\Psi_{q}(x,y)=\Psi(x,y;\chi_{0})$, where $\chi_{0}$ is the principal character. Using Dirichlet orthogonality we see that (1.1) is equivalent to the assertion that
+(2.1)  $\sum_{\begin{subarray}{c}\chi\neq\chi_{0}\end{subarray}}\overline{\chi}(a)\Psi(x,y;\chi)=o\bigl(\Psi(x,y;\chi_{0})\bigr)\qquad(u\to\infty),$
+As in [10, 22] it suffices to establish a smooth variant of (2.1). More precisely, let $\Phi:[0,\infty)\to[0,1]$ be a function that is supported on $[0,2]$, equal to one on $[0,\tfrac{1}{2}]$, and such that $\Phi\in C^{9}$, that is, $\Phi$ is nine times continuously differentiable. For every character $\chi$ modulo $q$ we denote
+$\Psi(x,y;\chi,\Phi)\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\sum_{\begin{subarray}{c}n\in\mathcal{S}(y)\end{subarray}}\chi(n)\Phi(n/x).$
+Then, it is enough show that
+(2.2)  $\sum_{\begin{subarray}{c}\chi\neq\chi_{0}\end{subarray}}\overline{\chi}(a)\Psi(x,y;\chi,\Phi)=o\bigl(\Psi(x,y;\chi_{0},\Phi)\bigr)\qquad(u\to\infty)$
+holds, since the passage from (2.2) back to (2.1) can be accomplished using the unsmoothing method outlined by Harper [10, Appendix A].
+As in [10, 22] we start by writing
+(2.3)  $\Psi(x,y;\chi,\Phi)=\frac{1}{2\pi i}\intop\nolimits_{c-i\infty}^{c+i\infty}L(s,\chi;y)x^{s}\breve{\Phi}(s)\,ds\qquad(c>0)$
+for any $c>0$, where
+$L(s,\chi;y)\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\prod_{p\leqslant y}(1-\chi(p)p^{-s})^{-1}=\sum_{n\in\mathcal{S}(y)}\chi(n)n^{-s}$
+and
+$\breve{\Phi}(s)\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\intop\nolimits_{0}^{\infty}\Phi(t)t^{s-1}\,dt.$
+Note that the bound
+(2.4)  $\breve{\Phi}(s)\ll|s|^{-1}(|s|+1)^{-8}$
+follows from our smoothness assumption on $\Phi$ (using integration by parts and the continuity of $\Phi^{(9)}$). We choose $c$ to be $\alpha\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\alpha(x,y)$, the unique positive solution to the equation
+$\sum_{p\leqslant y}\frac{\log p}{p^{\alpha}-1}=\log x.$
+The quantity $\alpha$ is introduced in a saddle point argument of Hildebrand and Tenenbaum [12] for $\Psi(x,y)$ (see also [13]), and it has been applied by de la Bretéche and Tenenbaum [4] to $\Psi_{q}(x,y)$ for an arbitrary modulus $q$. Using only the trivial bound $\omega(q)\ll\log q$ on the number of distinct prime factors of $q$, from (1.4) it follows immediately that $\omega(q)\ll y^{1/2}/\log y$ (the implied constant is independent of $A$ if (say) $Q_{A}\geqslant A^{4A}$). Therefore, $q$ satisfies one of the conditions $(C_{1})$ or $(C_{2})$ of [4, Corollaire 2.2], and so an application of [4, Théorème 2.1] allows us to conclude that
+(2.5)  $\Psi(x,y;\chi_{0})\asymp\Psi(x,y)\prod_{p\,\mid\,q}(1-p^{-\alpha})$
+provided both quantities $y$ and $u$ exceed a certain absolute constant; note that the implied constants in (2.5) are absolute. Combining (2.5) with [12, Theorem 1] it follows that
+(2.6)  $\Psi(x,y;\chi_{0})\asymp W\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\frac{x^{\alpha}L(\alpha,\chi_{0};y)}{\alpha\sqrt{(1+\log x/y)\log x\log y}}.$
+Since $0<\alpha\ll 1$ the quantities $\Psi(\tfrac{1}{2}x,y;\chi_{0})$ and $\Psi(2x,y;\chi_{0})$ are comparable in size; thus, as $\mathbf{1}_{[0,\frac{1}{2}]}\leqslant\Phi\leqslant\mathbf{1}_{[0,2]}$ one finds that
+$\Psi(x,y;\chi_{0},\Phi)\asymp W.$
+Following [10, 22] we now denote
+$\Xi_{q}(k)\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\mathcal{X}_{q}(k)\setminus\mathcal{X}_{q}(k+1)\qquad(0\leqslant k\leqslant\tfrac{1}{2}\log q)$
+with
+$\mathcal{X}_{q}(k)\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\bigl\{\chi\bmod q:\chi\neq\chi_{0},\ L(\sigma+it,\chi)\neq 0\ \text{for}\ \sigma>1-k/\log q,\ |t|\leqslant q\bigr\}.$
+Using (2.3) (with $c\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\alpha$), the sum on the left side of (2.2) satisfies the bound
+$\sum_{\begin{subarray}{c}\chi\neq\chi_{0}\end{subarray}}\overline{\chi}(a)\Psi(x,y;\chi,\Phi)\ll\sum_{0\leqslant k\leqslant\frac{1}{2}\log q}|\Xi_{q}(k)|\max\limits_{\chi\in\Xi_{q}(k)}\biggl|\intop\nolimits_{\alpha-i\infty}^{\alpha+i\infty}L(s,\chi;y)x^{s}\breve{\Phi}(s)\,ds\biggr|.$
+For the specific moduli considered in Theorem 1.1 and in Theorem 1.4, we show that the $L$-functions $L(s,\chi)$ attached to characters $\chi$ modulo $q$ have no zeros close to one, with at most one exceptional “problem character” $\chi_{\bullet}$ (in the sense of [22]). More precisely, we need to know (see Proposition 2.1 in §2.3 below):
+(2.7)  $\mathcal{A}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\bigcup\limits_{k<k_{0}}\Xi_{q}(k)=\varnothing\text{~or~}\{\chi_{\bullet}\}\qquad\text{with}\quad k_{0}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}={\left\lceil 4A\log A+D\right\rceil},$
+where $D$ is the absolute constant described in [10, Rodosskiĭ Bound 1]. This means that the “problem range” (in the sense of Harper [10]) can be handled easily (this is definitely not the case in situations where (2.7) fails). It is precisely for this reason that we have been able to remove the obstruction $A<4\sqrt{e}$ encountered in the previous papers [10, 22] in the case that $\mathcal{Q}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\mathbb{N}$.
+Assume from now on that $\mathcal{Q}$ is a set of natural numbers such that (2.7) holds for every $q\in\mathcal{Q}$. Taking the above considerations into account, and introducing the notation
+$\mathcal{I}(\chi)\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\intop\nolimits_{\alpha-i\infty}^{\alpha+i\infty}L(s,\chi;y)x^{s}\breve{\Phi}(s)\,ds\qquad(\chi\neq\chi_{0}),$
+to verify (2.2) (and establish ${\tt SC}\llbracket\hskip 1.0pt\mathcal{Q},A\hskip 1.0pt\rrbracket$) it suffices to show that
+(2.8)  $\big|\mathcal{I}(\chi_{\bullet})\big|=o(W)\qquad(u\to\infty)$
+holds for a problem character $\chi_{\bullet}\in\mathcal{A}$, and that
+(2.9)  $\sum_{k\geqslant k_{0}}|\Xi_{q}(k)|\max\limits_{\chi\in\Xi_{q}(k)}\big|\mathcal{I}(\chi)\big|=o(W)\qquad(u\to\infty),$
+where $W$ is defined by (2.6). For the most part, the results we need are already contained in [10]; these are briefly reviewed in §2.3.
+In what follows, we use the terminology (cf. [10, p. 184])
+•
+$y$ is “large” if $e^{(\log x)^{0.1}}<y\leqslant x$;
+•
+$y$ is “small” if $(\log\log x)^{3}\leqslant y\leqslant e^{(\log x)^{0.1}}$;
+•
+$y$ is “very small” if $y<(\log\log x)^{3}$.
+We also say (cf. [10, p. 186]) that $k$ lies in
+•
+the “basic range” if $\sqrt{u}\leqslant k\leqslant\tfrac{1}{2}\log q$;
+•
+the “Rodosskiĭ range” if $k_{0}\leqslant k<\sqrt{u}$,
+•
+the “problem range” if $0\leqslant k<k_{0}$,
+where $k_{0}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}={\left\lceil 4A\log A+D\right\rceil}$ as in (2.7). Again, we emphasize that our proofs of Theorems 1.1 and 1.4 essentially amount to showing that the problem range contains at most one character $\chi_{\bullet}$ in each case.
+2.3. Reduction to characters in the problem range
+Both Theorems 1.1 and 1.4 follow from the following general statement (which does not assume anything about the arithmetic structure of the modulus $q$).   Proposition 2.1.
+Fix $\mathcal{Q}\subseteq\mathbb{N}$ and $A>0$. Suppose that, for every $q\in\mathcal{Q}$, there is at most one nonprincipal character $\chi_{\bullet}$ modulo $q$ for which the $L$-function $L(s,\chi_{\bullet})$ has a zero $\beta+i\gamma$ in the rectangle
+$\beta>1-\frac{{\left\lceil 4A\log A+D\right\rceil}}{\log q},\qquad|\gamma|\leqslant q.$
+Then ${\tt SC}\llbracket\hskip 1.0pt\mathcal{Q},A\hskip 1.0pt\rrbracket$ is true.    Proof.
+We outline what is needed to establish (2.8) and (2.9) for $y$ lying in various ranges; the proposition follows. The underlying ideas are due to Soundararajan [22], and subsequent refinements are due to Harper [10]. To begin, when $y$ is not very small, we express $\mathcal{I}(\chi)$ as a sum
+$\mathcal{I}(\chi)=\mathcal{I}_{-}(\chi)+\mathcal{I}_{0}(\chi)+\mathcal{I}_{+}(\chi),$
+where the central integral is
+$\mathcal{I}_{0}(\chi)\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\intop\nolimits_{\alpha-i(yq)^{1/4}}^{\alpha+i(yq)^{1/4}}L(s,\chi;y)x^{s}\check{\Phi}(s)\,ds,$
+and the integral tails are given by
+$\mathcal{I}_{\pm}(\chi)\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\intop\nolimits_{\alpha\pm i(yq)^{1/4}}^{\alpha\pm i\infty}L(s,\chi;y)x^{s}\check{\Phi}(s)\,ds$
+for either choice of the sign $\pm$.
+Case 1: Integral tails with $y$ not very small and $k$ arbitrary.
+In view of (2.4), one has (cf. [10, p. 186])
+$\mathcal{I}_{\pm}(\chi)\ll\frac{x^{\alpha}L(\alpha,\chi_{0};y)}{y^{2}q^{2}}.$
+Since $\sum_{k}|\Xi_{q}(k)|$ is at most the total number of characters modulo $q$, that is,
+(2.10)  $\sum_{k\geqslant 0}|\Xi_{q}(k)|\leqslant\varphi(q),$
+and we have (cf. [10, p. 185])
+$\alpha=\begin{cases}\Theta\bigl(\frac{y}{\log x\log y}\bigr)&\quad\hbox{if $y\leqslant\log x$},\\
+\\
+1-\frac{\log(u\log u)}{\log y}+O(\frac{1}{\log y})&\quad\hbox{if $y>\log x$},\end{cases}$
+it is immediate that
+(2.11)  $\sum_{k\geqslant 0}|\Xi_{q}(k)|\max\limits_{\chi\in\Xi_{q}(k)}\big|\mathcal{I}_{\pm}(\chi)\big|\ll\frac{W}{yq},$
+where $W$ is defined in (2.6). Since $x\geqslant u$ and $y\geqslant(\log\log x)^{3}$, we have $y\to\infty$ as $u\to\infty$; this implies that the sums in (2.11) contribute an amount of size $o(W)$ to both (2.8) and (2.9).
+Case 2: Central integral with $y$ large and $k$ in the basic range.
+In addition to (2.10), one needs a strong individual bound on $|\Xi_{q}(k)|$ for smallish values of $k$. The papers [10, 22] use
+(2.12)  $|\Xi_{q}(k)|\leqslant C_{1}e^{C_{2}k},$
+where $C_{1},C_{2}>0$ are certain absolute constants, which is a consequence of the log-free density estimate for Dirichlet $L$-functions; see, for example, Iwaniec and Kowalski [15, Chapter 18]. In particular, in terms of the same constant $C_{2}$, Harper [10, p. 189] derives the bound
+$\mathcal{I}_{0}(\chi)\ll\biggl\{\frac{1}{yq^{1.99}}+e^{-(C_{2}+1)k}\biggr\}W$
+for all sufficiently large $u$. We multiply this bound by $|\Xi_{q}(k)|$ and then sum over all $k$ in the basic range, taking into account (2.10) and (2.12), we get that
+$\sum_{\text{basic~}k}|\Xi_{q}(k)|\max\limits_{\chi\in\Xi_{q}(k)}\big|\mathcal{I}_{0}(\chi)\big|\ll\biggl\{\frac{1}{yq^{0.99}}+e^{-\sqrt{u}}\biggr\}W.$
+As in Case 1, $y\to\infty$ as $u\to\infty$, so the sum in this bound contributes an amount of size $o(W)$ to the sum in (2.9).
+Case 3: Central integral with $y$ large and $k$ in the Rodosskiĭ range.
+As an application of his Rodosskiĭ Bound 1 (which combines earlier results of Soundararajan [22, Lemmas 4.2 and 4.3]), Harper [10, p. 189] shows that
+$\mathcal{I}_{0}(\chi)\ll e^{-\Theta(\sqrt{u\log u}\,)}W$
+holds in the present case (one requires that $y/(A+1)^{2}$ is sufficiently large, which we can assume). Using (2.12) we get that
+$\sum_{\text{Rodosski\u{\i}~}k}|\Xi_{q}(k)|\max\limits_{\chi\in\Xi_{q}(k)}\big|\mathcal{I}_{0}(\chi)\big|\ll e^{-\Theta(\sqrt{u\log u}\,)}W=o(W)\qquad(u\to\infty).$
+Case 4: Central integral with $y$ large and $k$ in the problem range.
+Following Harper [10, p. 191] we define $\mathcal{A}$ as in (2.7) and put $B\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=|\mathcal{A}|\leqslant 1$. When $B=0$, there is nothing to do. When $B=1$, using [10, Rodosskiĭ Bound 2] instead of [10, Rodosskiĭ Bound 1], and arguing as in [10, §2.4], we derive the individual bound
+(2.13)  $\mathcal{I}_{0}(\chi_{\bullet})\ll e^{-\Theta(\sqrt{u\log u}\,)}W,$
+which suffices to establish (2.8).   Remark.
+It is worth reiterating that our use of [10, Rodosskiĭ Bound 2] to derive (2.13) relies on the fact that the character $\chi_{\bullet}$ (if it exists) has order two, which exceeds the cardinality $B$ of $\mathcal{A}$. In other words, the set $\mathcal{B}$ defined in [10, Section 2.5] is empty.
+Case 5: Central integral with $y$ small and $k$ arbitrary.
+Building on ideas of Soundararajan [22], Harper [10, §2.6] proves that
+(2.14)  $\mathcal{I}_{0}(\chi)\ll W\begin{cases}2^{-y^{1/3}}&\quad\hbox{if $(\log\log x)^{3}\leqslant y\leqslant\log x$},\\
+2^{-(\log y)^{4}}&\quad\hbox{if $\log x<y\leqslant e^{(\log x)^{0.1}}$},\end{cases}$
+holds for every $\chi\neq\chi_{0}$ when $k\geqslant k_{0}$. Again, using [10, Rodosskiĭ Bound 2] in place of [10, Rodosskiĭ Bound 1], it is further shown that the same individual bound holds for $\chi_{\bullet}$. As in Case 1 we have $y\to\infty$ as $u\to\infty$, hence (2.8) follows.
+Using (2.10) and (2.14) we also get that
+$\sum_{k\geqslant k_{0}}|\Xi_{q}(k)|\max\limits_{\chi\in\Xi_{q}(k)}\big|\mathcal{I}_{0}(\chi)\big|\ll W\begin{cases}q\,2^{-y^{1/3}}&\quad\hbox{if $(\log\log x)^{3}\leqslant y\leqslant\log x$},\\
+q\,2^{-(\log y)^{4}}&\quad\hbox{if $\log x<y\leqslant e^{(\log x)^{0.1}}$}.\end{cases}$
+Since $y\to\infty$ and $q\leqslant y^{A}=o\bigl(2^{(\log y)^{4}}\bigr)$, the above sum contributes $o(W)$ to (2.9).
+Case 6: Full integral with $y$ very small and $k$ arbitrary.
+Harper [10, §2.6] shows that $\mathcal{I}_{0}(\chi)\ll W/\log x$ holds for $1\ll y\leqslant(\log\log x)^{3}$, and thus
+$\sum_{k\geqslant 0}|\Xi_{q}(k)|\max\limits_{\chi\in\Xi_{q}(k)}\big|\mathcal{I}_{0}(\chi)\big|\ll\frac{q}{\log x}\,W.$
+Since $q\leqslant(\log\log x)^{3A}$ in this case, the sum here contributes an amount of size $o(W)$ to the sum in (2.9). In view of (2.11) we complete the proof of (2.8) and (2.9) in this situation provided that $yq\to\infty$ as $u\to\infty$, e.g., whenever $q\sqrt{y}>(\log\log x)^{1/3}$.
+When $q\sqrt{y}\leqslant(\log\log x)^{1/3}$, we express $\mathcal{I}(\chi)$ as a sum $\mathcal{J}_{\infty}(\chi)+\mathcal{J}_{0}(\chi)$ with
+$\displaystyle\mathcal{J}_{\infty}(\chi)$ $\displaystyle\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\intop\nolimits\limits_{|t|\geqslant 1}L(\alpha+it,\chi;y)x^{\alpha+it}\breve{\Phi}(\alpha+it)\,dt,$
+$\displaystyle\mathcal{J}_{0}(\chi)$ $\displaystyle\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\intop\nolimits\limits_{|t|<1}L(\alpha+it,\chi;y)x^{\alpha+it}\breve{\Phi}(\alpha+it)\,dt,$
+and we apply the method of Harper in [10, §2.7] with $\varepsilon\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=1$ in his notation. Harper shows that
+$\mathcal{J}_{\infty}(\chi)\ll\frac{\sqrt{y}}{(\log\log x)^{2/5}}\,W,$
+hence by (2.10) one has
+$\sum_{k\geqslant 0}|\Xi_{q}(k)|\max\limits_{\chi\in\Xi_{q}(k)}\big|\mathcal{J}_{\infty}(\chi)\big|\ll\frac{q\sqrt{y}}{(\log\log x)^{2/5}}\,W\leqslant\frac{W}{(\log\log x)^{1/15}}.$
+Thus, this sum contributes an amount of size $o(W)$ to both (2.8) and (2.9). On the other hand, arguing as in [10, §2.7] and applying [10, Rodosskiĭ Bound 1] or [10, Rodosskiĭ Bound 2] as appropriate, for some small constant $c\in(0,1)$ we have
+$\biggl|\frac{L(\alpha+it,\chi;y)}{L(\alpha,\chi_{0};y)}\biggr|\ll\biggl(1+\frac{\log x}{y}\biggr)^{-0.2c\sqrt{y}}.$
+Therefore, for $100/c^{2}\leqslant y<(\log\log x)^{3}$, and keeping in mind the definition (2.6), we get that
+$\mathcal{J}_{0}(\chi)\ll\frac{(\log\log x)^{3/2}}{\log x}\,W.$
+Using (2.10) again, it follows that
+$\sum_{k>k_{0}}|\Xi_{q}(k)|\max\limits_{\chi\in\Xi_{q}(k)}\big|\mathcal{J}_{0}(\chi)\big|\ll\frac{q\,(\log\log x)^{3/2}}{\log x}\,W.$
+This sum also contributes an amount of size $o(W)$ to both (2.8) and (2.9), and we are done. ∎
+3. Characters in the problem range
+3.1. Exceptional zeros
+We apply two familiar principles that are commonly used in treatments of Linnik’s Theorem. The first is the zero-free region for Dirichlet $L$-functions (see Gronwall [9], Landau [17] and Titchmarsh [23]).   Lemma 3.1.
+There is an absolute constant $c_{1}>0$ such that, for every $q\in\mathbb{N}$, the function
+(3.1)  $\prod_{\chi\bmod q}L(s,\chi)$
+has at most one zero $\beta+i\gamma$ satisfying
+$\beta>1-\frac{c_{1}}{\ell}\qquad\text{with}\quad\ell\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\log q(|\gamma|+3).$
+Such a zero, if one exists, is simple and real, and corresponds to a nonprincipal real character.
+The second principle, which is due to Linnik [18], is often referred to as the “Deuring-Heilbronn” phenomenon.   Lemma 3.2.
+There is an absolute constant $c_{2}>0$ for which the following holds. Suppose the exceptional zero in Lemma 3.1 exists and is $($say$)$ $\beta=1-\varepsilon/\log q$. Then the function (3.1) does not vanish in the region
+$\sigma>1-\frac{c_{2}\log(\varepsilon^{-1})}{\ell}\qquad\text{with}\quad\ell\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\log q(|\gamma|+3).$
+3.2. Bounds on character sums
+The proof of Theorem 1.1 relies heavily on the following result of Chang [3, Corollary 9], which bounds short character sums over intervals for certain primitive characters with a smooth conductor.   Lemma 3.3.
+There are absolute constants $c_{1},c_{2}>0$ for which the following holds. Let $\chi$ be a primitive character modulo $q$, let $T\geqslant 1$, and let $\mathcal{I}$ be an arbitrary interval of length $N$, where $q>N>P(q)^{1000}$ and
+$\log N\geqslant(\log qT)^{1-c_{1}}+c_{2}\log\Bigl(\frac{2\log q}{\log q_{\,\sharp}}\Bigr)\frac{\log q_{\,\sharp}}{\log\log q}\qquad\text{with}\quad q_{\,\sharp}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\prod_{p\,\mid\,q}p.$
+Then
+(3.2)  $\biggl|\sum_{n\in\mathcal{I}}\chi(n)n^{-it}\biggr|\leqslant Ne^{-\sqrt{\log N}}\qquad(|t|\leqslant T).$
+We apply the following corollary of Lemma 3.3, which provides a weaker bound but has the advantage that it can be applied to longer intervals.   Corollary 3.4.
+Fix $\nu,\tau>0$. There is a constant $c_{3}(\nu,\tau)>0$, which depends only on $\nu$ and $\tau$, such that the following holds. Put
+$q_{\,\flat}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=P(q)^{1000}+\exp\Bigl(\frac{c_{3}(\nu,\tau)\log q}{\log\log q}\Bigr)\qquad\mbox{and}\qquad\xi\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\min\{1,\tfrac{1}{3\nu}\}.$
+For any primitive character $\chi$ modulo $q$, if $q_{\,\flat}<N<M\leqslant 2N$ and $N\leqslant q^{\nu}$, then
+(3.3)  $\biggr|\sum_{N<n\leqslant M}\chi(n)n^{-\sigma-it}\biggr|\leqslant 4N^{1-\sigma}e^{-\xi\sqrt{\log N}}\qquad(\tfrac{1}{2}<\sigma<1,~|t|\leqslant 3q^{\tau}).$      Proof.
+By partial summation, it suffices to show that if $\mathcal{I}$ is an arbitrary interval whose length $N$ lies in $(q_{\,\flat},q^{\nu}]$, then
+(3.4)  $\biggl|\sum_{n\in\mathcal{I}}\chi(n)n^{-it}\biggr|\leqslant Ne^{-\xi\sqrt{\log N}}\qquad(|t|\leqslant 3q^{\tau}).$
+We apply Lemma 3.3 with $T\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=3q^{\tau}$. With this choice, the inequality
+$(\log qT)^{1-c_{1}}+c_{2}\log\Bigl(\frac{2\log q}{\log q_{\,\sharp}}\Bigr)\frac{\log q_{\,\sharp}}{\log\log q}\leqslant\frac{c_{3}(\nu,\tau)\log q}{\log\log q}$
+clearly holds if $c_{3}(\nu,\tau)$ is large enough. In the case that $q_{\,\flat}<N<\tfrac{1}{2}q$ we obtain (3.2), which clearly implies (3.4). When $\tfrac{1}{2}q\leqslant N\leqslant q^{\nu}$, we put $k\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}={\left\lfloor 2N/q\right\rfloor}$, $L\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=N/k$, and split $\mathcal{I}$ into a sum of $k$ disjoint subintervals of length $L$. Since $q>L\geqslant\frac{1}{2}q$ we can use (3.2) to bound the sum over each subinterval; this gives
+$\biggl|\sum_{n\in\mathcal{I}}\chi(n)n^{-it}\biggr|\leqslant kLe^{-\sqrt{\log L}}.$
+Since $kL=N$ and
+$\log L\geqslant\log(\tfrac{1}{2}q)\geqslant\tfrac{1}{3\nu}\log q^{\nu}\geqslant\tfrac{1}{3\nu}\log N,$
+we obtain (3.4) in this case as well. ∎
+3.3. $L$-function bounds and zero-free regions  Corollary 3.5.
+Fix $\tau\geqslant 1$. There is a constant $c_{4}(\tau)>0$, which depends only on $\tau$, such that the following holds. Put $\nu\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=8\tau$, and let $c_{3}(\nu,\tau)>0$ have the property described in Corollary 3.4. For every primitive character $\chi$ of modulus $q>c_{4}(\tau)$ we have
+$\big|L(s,\chi)\big|\leqslant\eta^{-1}q_{\,\flat}^{\eta}\qquad(\sigma>1-\eta,~|t|\leqslant 3q^{\tau}),$
+where
+$\eta\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\ell^{-1/2}(\log 2\ell)^{-3/4},\quad\text{with}\ \ell\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\log q(|t|+3),$
+and
+$q_{\,\flat}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=P(q)^{1000}+\exp\Bigl(\frac{c_{3}(\nu,\tau)\log q}{\log\log q}\Bigr).$      Proof.
+Since $|t|\leqslant 3q^{\tau}$ and $\tau\geqslant 1$, it is easy to check that
+$2\ell=2\log q(|t|+3)\leqslant 8\tau=\nu,$
+and thus $q^{\nu}\geqslant e^{2\ell}$ holds throughout the region $\{\sigma>1-\eta,~|t|\leqslant 3q^{\tau}\}$. As in the proof of [14, Lemma 8] we get that
+$\biggl|\sum_{n\leqslant q_{\,\flat}}\chi(n)n^{-s}\biggr|<\eta^{-1}(q_{\,\flat}^{\eta}-1)+1\qquad\mbox{and}\qquad\biggl|\sum_{n>Z}\chi(n)n^{-s}\biggr|<1\qquad(Z\geqslant q^{\nu}).$
+If $q^{\nu}\leqslant q_{\,\flat}$ then we are done. Otherwise, we split the interval $(q_{\,\flat},q^{\nu}]$ into dyadic subintervals and apply Corollary 3.4 to bound the sum over each subinterval. For $q_{\,\flat}<N<M\leqslant 2N$ and $N\leqslant q^{\nu}$, we have by (3.3):
+$\biggl|\sum_{N<n\leqslant M}\chi(n)n^{-s}\biggr|\leqslant b(N)\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=4N^{\eta}e^{-\xi\sqrt{\log N}}.$
+By calculus, $b(N)$ is decreasing for
+$N<\Omega\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\exp(2\eta^{-2}\xi^{2})=\exp\bigl(\tfrac{1}{4}\xi^{2}\ell(\log 2\ell)^{3/2}\bigr),$
+hence at all points $N\in(q_{\,\flat},q^{\nu}]$ provided that $c_{4}(\tau)$ is large enough. For any such $N$ we have
+$\log b(N)\leqslant\log b(q_{\,\flat})=\log 4+\eta\log q_{\,\flat}-\xi\sqrt{\log q_{\,\flat}}<\log 4-\tfrac{1}{2}\xi\sqrt{\log q_{\,\flat}},$
+where the last inequality follows from $q_{\,\flat}<\Omega$, and we conclude that
+$b(N)\leqslant\frac{1}{10\nu\log q}\qquad\bigl(N\in(q_{\,\flat},q^{\nu}]\bigr)$
+holds provided that
+$\log(40\nu\log q)\leqslant\tfrac{1}{2}\xi\sqrt{\log q_{\,\flat}}.$
+Since by definition
+$\log q_{\,\flat}>\frac{c_{3}(\nu,\tau)\log q}{\log\log q},$
+the latter condition is verified if $c_{4}(\tau)$ is large enough. Finally, summing the contributions from all subintervals, we find that
+$\biggl|\sum_{q_{\,\flat}<n\leqslant q^{\nu}}\chi(n)n^{-s}\biggr|\leqslant\frac{\nu\log q}{\log 2}\cdot\frac{1}{10\nu\log q}<1,$
+and the result follows. ∎    Lemma 3.6.
+Let $\eta\in(0,\tfrac{1}{3})$, $M\geqslant e$, and put
+$\Theta\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\eta^{-1}\log M,\qquad\vartheta\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\frac{1}{400\Theta}.$
+Let $q\geqslant 3$, and suppose that
+(3.5)  $8\log(5\log 3q)+24\eta^{-1}\log(160\Theta)\leqslant\tfrac{8}{3}\Theta.$
+There is at most one nonprincipal character $\chi$ modulo $q$ such that simultaneously
+$(i)$
+$|L(s,\chi)|\leqslant M$ holds for all $s=\sigma+it$ with $\sigma>1-\eta$ and $|t|\leqslant 3T$;
+$(ii)$
+$L(s,\chi)$ has a zero $\beta+i\gamma$ with $\beta>1-\vartheta$ and $|\gamma|\leqslant T$.
+Such a zero, if it exists, is unique, simple and real.    Proof.
+The inequality (3.5) is equivalent to
+(3.6)  $8\log(5\log 3q)+\frac{24}{\eta}\log(2M/5\vartheta)\leqslant\frac{1}{15\vartheta}.$
+The first part of the proof of [14, Lemma 11] shows that $L(s,\chi)\neq 0$ throughout the region
+$\Gamma\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\begin{cases}\{\sigma+it:\sigma>1-\vartheta,~|t|\leqslant T\}&\quad\hbox{if $\chi^{2}\neq\chi_{0}$},\\
+\{\sigma+it:\sigma>1-\vartheta,~\eta/4<|t|\leqslant T\}&\quad\hbox{if $\chi^{2}=\chi_{0}$},\\
+\end{cases}$
+provided that
+$6\log(5\log 3q)+\frac{16}{\eta}\log(M/5\vartheta)+\frac{8}{\eta}\log(2M/5\vartheta)\leqslant\frac{1}{15\vartheta}.$
+The second part of the proof of [14, Lemma 11] shows that $L(s,\chi)$ has at most one zero in the region
+$\Delta\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\{\sigma+it:\sigma>1-\vartheta,~|t|\leqslant\eta/4\},$
+and any such zero is simple and real provided that
+$8\log(5\log 3q)+\frac{16}{\eta}\log(M/5\vartheta)\leqslant\frac{1}{15\vartheta}.$
+Finally, [14, Lemma 12] asserts that there is at most one character $\chi\neq\chi_{0}$ such that $L(s,\chi)$ has a real zero $\beta>1-\vartheta$ provided that
+$2\log(5\log 3q)+\frac{12}{\eta}\log(M/5\vartheta)\leqslant\frac{2}{15\vartheta}.$
+In view of (3.6) the above three inequalities hold, and since for any $\chi\neq\chi_{0}$ we have
+$\Gamma\cup\Delta=\{\sigma+it:\sigma>1-\vartheta,~|t|\leqslant T\},$
+the result follows. ∎
+Finally, we use the following statement, which is an immediate consequence of a result of Iwaniec [14, Theorem 2].   Lemma 3.7.
+For any $q\geqslant 3$, there is no primitive character $\chi$ modulo $q$ for which $L(s,\chi)$ has a zero $\beta+i\gamma$ satisfying
+$\beta>1-\frac{1}{40000(\log q+(\ell\log 2\ell)^{3/4})}\qquad\mbox{and}\qquad\gamma\neq 0,$
+where $\ell\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\log q(|\gamma|+3)$.
+4. Proofs of the main results
+4.1. Proof of Theorem 1.1
+Let $\mathcal{Q}$ be the set of numbers that satisfy the conditions of Theorem 1.1 with some large $Q_{A}>0$. Let $q\in\mathcal{Q}$ with $q>Q_{A}$, and observe that the condition (1.3) of Theorem 1.1 implies the condition (1.4) of Hypothesis ${\tt SC}\llbracket\hskip 1.0pt\mathcal{Q},A\hskip 1.0pt\rrbracket$. Thus, by Proposition 2.1, to prove the desired result it suffices to establish (2.7); that is, we need to show that
+$\mathcal{A}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\Bigl\{\chi\neq\chi_{0}:L(s,\chi)=0\text{~has a zero in~}\{\sigma>1-k_{0}/\log q,~|t|\leqslant q\}\Bigr\}.$
+has cardinality at most one.
+First, we claim that there is a sufficiently large constant $\tau_{A}>0$ (depending only on $A$) with the following property. For every character $\chi$ modulo $q$, let $\check{q}$ be the conductor of $\chi$, and let $\check{\chi}$ be the character modulo $\check{q}$ that induces $\chi$. Put
+$\mathcal{R}_{\chi}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\bigl\{\sigma+it:\sigma>1-k_{0}/\log q,~|t|\leqslant\min\{q,\check{q}^{\tau_{A}}\}\bigr\}.$
+Then
+(4.1)  $\mathcal{A}=\{\chi\neq\chi_{0}:L(s,\chi)=0\text{~has a zero in~}\mathcal{R}_{\chi}\}.$
+To prove the claim, suppose on the contrary that there is a character $\chi\neq\chi_{0}$ such that $L(s,\chi)$ has a zero $\beta+i\gamma$ satisfying
+(4.2)  $\beta>1-\frac{k_{0}}{\log q},\qquad\min\{q,\check{q}^{\tau_{A}}\}<|\gamma|\leqslant q.$
+Clearly, this is not possible unless $\check{q}^{\tau_{A}}<q$, which we assume. Put $\ell\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=q(|\gamma|+3)$ and $\check{\ell}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\check{q}(|\gamma|+3)$, and note that
+$40000(\log\check{q}+(\check{\ell}\log 2\check{\ell})^{3/4})\leqslant 40000(\tau_{A}^{-1}\log q+(\ell\log 2\ell)^{3/4})\leqslant k_{0}^{-1}\log q$
+if $\tau_{A}$ is large enough, since $\ell\ll\log q$ and $q>\check{q}^{\tau_{A}}>2^{\tau_{A}}$ (we remind the reader that, in the definition (2.7) of $k_{0}$, the constant $D$ is absolute). Therefore, (4.2) implies
+$\beta>1-\frac{1}{40000(\log\check{q}+(\check{\ell}\log 2\check{\ell})^{3/4})}\qquad\mbox{and}\qquad\gamma\neq 0.$
+As this contradicts Lemma 3.7 (with $\check{\chi},\check{\ell},\check{q}$ replacing $\chi,\ell,q$ respectively), we conclude that (4.1) is a correct description of the set $\mathcal{A}$.
+Next, we eliminate from $\mathcal{A}$ certain characters with a bounded conductor. Let $c_{4}(\tau_{A})>0$ be the constant described in Corollary 3.5 for $\tau\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\tau_{A}$. Let $\chi\in\mathcal{A}$, and suppose that $\check{q}\leqslant c_{4}(\tau_{A})$. Since $L(s,\chi)$ has a zero $\beta+i\gamma\in\mathcal{R}_{\chi}$, using the inequalities
+$\log q\geqslant\log Q_{A}$
+and
+$\log\check{q}(|\gamma|+3)\leqslant\log\check{q}(\check{q}^{\tau_{A}}+3)\leqslant\log(6\check{q}^{\tau_{A}+1})<(\tau_{A}+3)\log\check{q}\leqslant(\tau_{A}+3)\log c_{4}(\tau_{A}),$
+we derive that
+$\displaystyle\beta$ $\displaystyle>1-\frac{k_{0}}{\log q}\geqslant 1-\frac{k_{0}}{\log Q_{A}}$
+$\displaystyle\geqslant 1-\frac{k_{0}}{\log Q_{A}}\frac{(\tau_{A}+3)\log c_{4}(\tau_{A})}{\log\check{q}(|\gamma|+3)}>1-\frac{k_{0}(\tau_{A}+3)\log c_{4}(\tau_{A})/\log Q_{A}}{\log\check{q}(|\gamma|+3)}.$
+Since $Q_{A}$ can be chosen after both $\tau_{A}$ and $c_{4}(\tau_{A})$ are defined, and $\beta+i\gamma$ is a zero of $L(s,\check{\chi})$, taking $Q_{A}$ large enough and applying Lemma 3.1 we deduce that $\gamma=0$. Consequently, the real zero $\beta$ of $L(s,\chi)$ satisfies
+$\beta>1-\frac{k_{0}(\tau_{A}+3)\log c_{4}(\tau_{A})/\log Q_{A}}{\log 9}.$
+However, this situation is untenable if $Q_{A}$ is sufficiently large, for there are only finitely many characters $\chi$ modulo $q$ with a conductor $\check{q}\leqslant c_{4}(\tau_{A})$, and the $L$-function attached to any one of these characters has at most finitely many zeros in the real interval $[0,1]$; such zeros must lie in $(0,1)$, hence they are bounded away from one by a constant that depends only on $\tau$. In summary, if $Q_{A}$ is large enough, then every $\chi\in\mathcal{A}$ has $\check{q}>c_{4}(\tau_{A})$, and so (4.1) transforms to
+(4.3)  $\mathcal{A}=\{\chi\neq\chi_{0}:\check{q}>c_{4}(\tau_{A})\text{~and~}L(s,\chi)=0\text{~has a zero in~}\mathcal{R}_{\chi}\}.$
+It remains to show that $\mathcal{A}$ defined by (4.3) has cardinality at most one:
+(4.4)  $|\mathcal{A}|\leqslant 1.$
+To this end, let $\chi\in\mathcal{A}$. Applying Corollary 3.5 with $\tau\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\tau_{A}$ we have
+$\big|L(s,\check{\chi})\big|\leqslant\check{\eta}^{-1}\check{q}_{\,\flat}^{\check{\eta}}\qquad(\sigma>1-\check{\eta},~|t|\leqslant 3\check{q}^{\tau_{A}}),$
+where
+$\check{\eta}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\check{\ell}^{-1/2}(\log 2\check{\ell})^{-3/4}\qquad\text{with}\quad\check{\ell}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\log\check{q}(|t|+3),$
+and
+(4.5)  $\check{q}_{\,\flat}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=P(\check{q})^{1000}+\exp\Bigl(\frac{c_{3}(\nu,\tau)\log\check{q}}{\log\log\check{q}}\Bigr).$
+We apply Lemma 3.6 with
+$M\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\check{\eta}^{-1}\check{q}_{\,\flat}^{\check{\eta}},\qquad\Theta\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\check{\eta}^{-1}\log M,\qquad T\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\check{q}^{\tau_{A}}.$
+To establish (the analogue of) the bound (3.5), it suffices to show
+(4.6)  $\log(5\log 3\check{q})\leqslant\tfrac{1}{6}\Theta\qquad\mbox{and}\qquad 3\check{\eta}^{-1}\log(160\Theta)\leqslant\tfrac{1}{6}\Theta,$
+where
+$\Theta\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\check{\eta}^{-1}\log M=\log\check{q}_{\,\flat}-\check{\eta}^{-1}\log\check{\eta}.$
+In $\mathcal{R}_{\chi}$ we have $|t|\leqslant 3\check{q}^{\tau_{A}}$, so that
+(4.7)  $\check{\ell}\asymp\log\check{q}\qquad\mbox{and}\qquad\check{\eta}\asymp(\log\check{q})^{-1/2}(\log\log\check{q})^{-3/4},$
+where the implied constants can be made explicit and depend only on $A$. In view of (4.5) we deduce that
+$\Theta=\log\check{q}_{\,\flat}+O((\log\check{q})^{1/2}(\log\log\check{q})^{7/4})=\log\check{q}_{\,\flat}+O((\log\check{q}_{\,\flat})^{2/3}).$
+Increasing the value of $c_{4}(\tau_{A})$ if necessary, the first inequality in (4.6) follows from
+$\log(5\log 3\check{q})\leqslant\tfrac{1}{10}\log\check{q}_{\,\flat},$
+which is clear if $c_{4}(\tau_{A})$ is large enough in view of (4.5). Indeed, it suffices that $c_{3}(\nu,\tau)\geqslant 1$ and that $c_{4}(\tau_{A})$ exceeds a certain absolute constant, and this can all be arranged before the value of $Q_{A}$ is chosen. Next, taking into account the second estimate of (4.7), we see that there is a constant $C_{A}>0$ (depending only on $A$) such that the second inequality in (4.6) follows from
+$(\log\check{q})^{1/2}(\log\log\check{q})^{7/4}\leqslant C_{A}\log\check{q}_{\,\flat}\qquad(\check{q}>c_{4}(\tau_{A})),$
+and this inequality is also clear (for large $c_{4}(\tau)$) by (4.5).
+The preceding argument shows that every character $\chi\in\mathcal{A}$ satisfies (3.5) and the condition $(i)$ of Lemma 3.6.
+We claim that the condition $(ii)$ also holds when
+(4.8)  $P(q)^{Q_{A}}<q$
+holds with some suitably large number $Q_{A}>0$. To prove the claim, suppose that (4.8) holds. Since $\chi\in\mathcal{A}$ we see that $L(s,\chi)$ has a zero $\beta+i\gamma$ satisfying
+$\beta>1-\frac{k_{0}}{\log q},\qquad|\gamma|\leqslant\min\{q,\check{q}^{\tau_{A}}\}.$
+Since $T\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\check{q}^{\tau_{A}}$, it follows that
+$\beta>1-\vartheta,\qquad|\gamma|\leqslant T,$
+and so the condition $(ii)$ is satisfied, provided that
+$k_{0}\leqslant\vartheta\log q=\frac{\log q}{400\Theta}=(1+o(1))\frac{\log q}{400\log\check{q}_{\,\flat}}\qquad(c_{4}(\tau_{A})\to\infty).$
+Since $\check{q}_{\,\flat}\leqslant q_{\,\flat}$, for large enough $c_{4}(\tau_{A})$ it suffices to have $q>q_{\,\flat}^{500k_{0}}$. Recalling the definition of $q_{\,\flat}$, we see that a value
+$Q_{A}\geqslant 500000k_{0}=500000(4A\log A+D)$
+in (4.8) ensures that the condition $(ii)$ of Lemma 3.6 holds.
+Above, we have shown that any characters in $\mathcal{A}$ satisfy all of the conditions of Lemma 3.6. By the lemma, there is at most one nonprincipal character meeting these conditions, thus we obtain (4.4). This completes the proof of Theorem 1.1.
+4.2. Proof of Theorem 1.4
+Let $\mathcal{Q}$ be the set of numbers that satisfy the conditions of Theorem 1.4 with some large $Q_{A}>0$. Let $q\in\mathcal{Q}$ with $q>Q_{A}$, and observe that the condition (1.5) of Theorem 1.4 agrees with the condition (1.4) of Hypothesis ${\tt SC}\llbracket\hskip 1.0pt\mathcal{Q},A\hskip 1.0pt\rrbracket$.
+If $Q_{A}^{-1}\leqslant c_{1}$, then Lemma 3.1 asserts that there is at most one nonprincipal character $\chi$ modulo $q$ such that $L(s,\chi)$ has a zero $\beta+i\gamma$ satisfying (1.6), and in this case $\beta>1-Q_{A}^{-1}/\log q$ and $\gamma=0$. Let $\chi_{\bullet}$ be such a character. Taking $\varepsilon\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=Q_{A}^{-1}$, Lemma 3.2 asserts that for any nonprincipal character $\chi\neq\chi_{\bullet}$ the $L$-function $L(s,\chi)$ does not vanish in the region defined by
+$\sigma>1-\frac{c_{2}\log Q_{A}}{\log q(|t|+3)}.$
+In particular, if $Q_{A}$ is large enough, then $L(s,\chi)$ cannot have a zero $\beta+i\gamma$ with
+$\beta>1-\frac{{\left\lceil 4A\log A+D\right\rceil}}{\log q},\qquad|\gamma|\leqslant q;$
+therefore ${\tt SC}\llbracket\hskip 1.0pt\mathcal{Q},A\hskip 1.0pt\rrbracket$ is true by Proposition 2.1.
+References
+[1]  W. D. Banks and I. E. Shparlinski, Bounds on short character sums and $L$-functions for characters with a smooth modulus. J. d’Anal. Math. 139 (2019), 239–263.
+[2]  W. D. Banks and I. E. Shparlinski, Sums with the Mobius function twisted by characters with powerful moduli. Trans. Amer. Math. Soc. 373 (2020), 249–272.
+[3]  M.-C. Chang, Short character sums for composite moduli. J. Anal. Math. 123 (2014), 1–33.
+[4]  R. de la Bretèche and G. Tenenbaum, Propriétés statistiques des entiers friables. Ramanujan J. 9 (2005), 139–202.
+[5]  P. X. Gallagher, Primes in progressions to prime-power modulus. Invent. Math. 16 (1972), 191–201.
+[6]  A. Granville, Integers, without large prime factors, in arithmetic progressions. I. Acta Math. 170 (1993), 255–273.
+[7]  A. Granville, Integers, without large prime factors, in arithmetic progressions. II. Philos. Trans. Roy. Soc. London Ser. A 345 (1993), 349–362.
+[8]  A. Granville and X. Shao, Bombieri-Vinogradov for multiplicative functions, and beyond the $x^{1/2}$-barrier. Adv. Math. 345 (1993), 350 (2019), 304–358.
+[9]  T. H. Gronwall, Sur les séries de Dirichlet correspondant á des charactéres complexes. Rendiconti di Palermo 35 (1913), 145–159.
+[10]  A. J. Harper, On a paper of K. Soundararajan on smooth numbers in arithmetic progressions. J. Number Theory 132 (2012), 182–199.
+[11]  A. J. Harper, Bombieri-Vinogradov and Barban-Davenport-Halberstam type theorems for smooth numbers. Preprint, 2012 (available from http://arxiv.org/abs/:1208.5992).
+[12]  A. Hildebrand and G. Tenenbaum, On integers free of large prime factors. Trans. Amer. Math. Soc. 296 (1986), 265–290.
+[13]  A. Hildebrand and G. Tenenbaum, Integers without large prime factors. J. Théorie des Nombres de Bordeaux 5 (1993), 411–484.
+[14]  H. Iwaniec, On zeros of Dirichlet’s $L$ series. Invent. Math. 23 (1974), 97–104.
+[15]  H. Iwaniec and E. Kowalski, Analytic number theory. Amer. Math. Soc., Providence, RI, 2004.
+[16]  R. Khan, The divisor function in arithmetic progressions modulo prime powers. Mathemat. 62 (2016), 898–908.
+[17]  E. Landau, Über die Klassenzahl imaginär-quadratischer Zahlkörper. Göttinger Nachrichten (1918), 285–295.
+[18]  Yu. V. Linnik, On the least prime in an arithmetic progression. I. The basic theorem. Rec. Math. (Mat. Sbornik) N.S. 15(57) (1944), 347–368.
+[19]  K. Liu, I. E. Shparlinski and T. P. Zhang, Divisor problem in arithmetic progressions modulo a prime power. Adv. Math. 325 (2018), 459–481.
+[20]  D. Milićević, Sub-Weyl subconvexity for Dirichlet $L$-functions to powerful moduli. Compos. Math. 152 (2016), 825–875.
+[21]  D. Milićević and D. White, Twelfth moment of Dirichlet $L$-functions to prime power moduli. Preprint, 2019 (available from http://arxiv.org/abs/:1908.04833).
+[22]  K. Soundararajan, The distribution of smooth numbers in arithmetic progressions. Anatomy of Integers, 115–128. CRM Proc. Lect. Notes, vol. 46, Amer. Math. Soc., Providence, RI, 2008.
+[23]  E. C. Titchmarsh, A divisor problem. Rendiconti Palermo 54 (1930), 414–429.          Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

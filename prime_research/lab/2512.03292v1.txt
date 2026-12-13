@@ -1,0 +1,751 @@
+The distribution of prime values of random polynomials              Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+1.1 Prime values along (random) polynomials
+1.2 Averaged Bateman–Horn
+1.3 Averaged Prime Tuples and Poisson Tail
+1.4 Averaged polynomial Chowla
+1.5 Related questions
+1.6 Structure of the paper
+2 Preliminaries and heuristics
+2.1 Notation
+2.2 Singular series
+2.3 Heuristics for sign patterns of the Liouville function
+2.4 Distribution of gaps between primes
+3 Higher-order Fourier analysis input
+3.1 Leng’s quantitative result on linear equations in primes
+3.2 Application to random polynomials
+4 Averaged polynomial Chowla
+4.1 Liouville sums
+4.2 Sign patterns
+5 Moments for averaged Bateman–Horn
+6 Prime tuples on average
+7 Distributions for prime tails
+7.1 From prime tuples to moments
+7.2 Poisson tail
+7.3 Gaussian counts
+References      License: CC BY-SA 4.0   arXiv:2512.03292v1 [math.NT] 02 Dec 2025
+The distribution of prime values of random polynomials   Noah Kravitz  Address: St John’s College, Oxford and Mathematical Institute, University of Oxford; St Giles’, Oxford OX1 3JP, UK  Email address: noah.kravitz@maths.ox.ac.uk  ,  Katharine Woo  Address: Stanford University, 450 Serra Mall, Stanford, CA 94306  Email address: katywoo@gmail.com   and  Max Wenqiang Xu  Address: Courant Institute of Mathematical Sciences, 251 Mercer Street, New York 10012, USA  Email address: maxxu1729@gmail.com  Abstract.
+The Bateman–Horn Conjecture predicts how often an irreducible polynomial $f(x)\in\mathbb{Z}[x]$ assumes prime values. We demonstrate that with sufficient averaging in the coefficients of $f$ (viz. exponential in the size of the inputs), one can not only prove Bateman–Horn results on average but also pin down precise information about the distribution of prime values. We show that 100% of polynomials (in an $L^{k}$ sense for all $k\in\mathbb{N}$) satisfy the Bateman–Horn Conjecture, and that that 100% of polynomials (in an $L^{2}$ sense) satisfy an appropriate polynomial analogue of the Hardy–Littlewood Prime Tuples Conjecture. We use the latter to prove that 100% of polynomials satisfy the appropriate analogue of the Poisson Tail Conjecture, in the sense that the distribution of the gaps between consecutive prime values around the average spacing is Poisson.
+We also study the frequencies of sign patterns of the Liouville function evaluated at the consecutive outputs of $f$; viewing $f$ as a random variable, we establish the limiting distribution for every sign pattern. The Chowla problem along random polynomials is a special case. A key input behind all of our arguments is Leng’s recent quantitative work on the higher-order Fourier uniformity of the von Mangoldt and Möbius functions (in turn relying on Leng, Sah, and Sawhney’s quantitative inverse theorem for the Gowers norms).
+1. Introduction
+1.1. Prime values along (random) polynomials
+A notorious number-theoretic problem is determining whether a given polynomial $f\in\mathbb{Z}[x]$ assumes prime values at infinitely many positive integer inputs. It is clear that $f$ fails to achieve prime values if it factors, if it is uniformly zero modulo some prime (e.g., $x^{2}+x+2$ is always even), or if it is eventually always negative. In 1854, Bunyakovsky [5] conjectured that these are the only three things that can go wrong: If an irreducible polynomial has positive leading coefficient and its outputs have no common factor, then it should be prime for infinitely many integer inputs. Dirichlet’s Theorem on primes in arithmetic progressions proves this conjecture for linear polynomials. There is no non-linear polynomial for which the conclusion of Bunyakovsky’s Conjecture is known to hold.
+In 1962, Bateman and Horn [3] refined Bunyakovsky’s Conjecture by predicting how frequently such prime values should occur. Using quasirandomness heuristics for the distribution of primes, they predicted that if $f(x)\in\mathbb{Z}[x]$ is an irreducible polynomial, then
+(1.1)  $\sum_{n\leq X}\Lambda(f(n))\sim\mathfrak{S}_{f}X,$
+where $\Lambda$ denotes the generalized von Mangoldt function
+$\Lambda(n):=\begin{cases}\log(p),&\text{if }n=\pm p^{k}\text{ for some prime }p;\\
+0,&\text{ otherwise}\end{cases}$
+and $\mathfrak{S}_{f}$ denotes the singular series
+$\mathfrak{S}_{f}:=\prod_{p}\left(\frac{p^{-1}\#\{x\in\mathbb{F}_{p}:f(x)\in\mathbb{F}_{p}^{\times}\}}{1-1/p}\right).$
+Using the same heuristics, they also predicted the asymptotic frequency with which several irreducible polynomials simultaneously achieve prime values; the Hardy–Littlewood Prime Tuples Conjecture is a special case. The Bateman–Horn Conjecture, even more than Bunyakovsky’s Conjecture, seems far out of reach with current methods.
+A related family of problems concerns sums of the Liouville function along polynomials. Recall that the Liouville function $\lambda:\mathbb{N}\to\{-1,1\}$ is the completely multiplicative function that equals $-1$ at all of the primes. Cancellation in sums of the Liouville function are closely related to the density of primes and the Riemann Hypothesis. In 1965, Chowla [6] conjectured that
+$\sum_{n\leq X}\lambda(f(n))=o(X)$
+for any $f(x)\in\mathbb{Z}[x]$ that cannot be written as a constant times the square of another polynomial. The problem in general is still wide open, although there has been some recent progress in the case where $f$ is a product of linear factors. See the further discussion in Section 2.3.
+Although we cannot prove the Bateman–Horn Conjecture or the Chowla Conjecture for particular polynomials $f$, we are able to describe what happens for a “random” $f$. For our model, we fix $d\in\mathbb{N}$ and consider a uniformly random polynomial $f\in\mathbb{Z}[x]$ of degree at most $d$ with integer coefficients of size at most $H$. With a sufficiently large amount of averaging in $f$, we can prove an “almost-all” version of the Bateman–Horn Conjecture, and we can precisely describe the lower-order fluctuations for the Chowla Conjecture. Our averaged Bateman–Horn results also let us show that 100% of polynomials $f$ satisfy a suitable polynomial analogue of the Poisson Tail Conjecture. The moral of this paper is that all of the usual “prime number quasirandomness” heuristics hold, and to great precision, if one includes enough averaging. This can be viewed as weak evidence towards the original non-averaged versions of the conjectures.
+The main technical idea, which we will expand on shortly, is that while the expression $a_{0}+\ldots+a_{d}x^{d}$ is a degree-$d$ polynomial in $x$, it is linear in $a_{0},\ldots,a_{d}$ for each fixed $x$. In our proofs, we will be able to switch the order of summation so that the quantities of interest are expressed as average correlations of $\Lambda$ or $\lambda$ evaluated at such linear forms (for various $x$’s). At this point the tools of higher-order Fourier analysis can be fruitfully deployed. A particularly important input is Leng’s work [25] on the higher-order Fourier uniformity of the von Mangoldt and Möbius functions, which combines the techniques of Green and Tao [14, 16, 15] with recent quantitative improvements on the Green–Tao–Ziegler machinery [13] due to Leng [24] and Leng, Sah, and Swahney [23]. This idea also occurs in the work of Teräväinen [43]; it is more potent in our work because of recent quantitative improvements that were not available at the time of [43].
+1.2. Averaged Bateman–Horn
+The earliest averaged Bateman–Horn result is due to Skorobogatov and Sofos [38], who in 2020 proved that asymptotically 100% of fixed-degree polynomials satisfy (1.1); among the arithmetic applications of this breakthrough is the fact that as a positive proportion of generalized Châtelet surfaces and a positive proportion of a family of conic bundles have rational points. Let us state the result of [38]. Let $d\in\mathbb{N}$ and let $\delta>0$ be a small constant, and set $H=H(X):=\exp(X^{\delta})$. Let $\mathcal{P}(d,H)$ denote the set of integer-coefficient polynomials of degree at most $d$ where all coefficients have absolute value at most $H$. Skorobogatov and Sofos showed that
+$\E_{f\in\mathcal{P}(d,H)}\left|\frac{1}{X}\sum_{n\leq X}\Lambda(f(n))-\mathfrak{S}_{f}^{\prime}\right|\ll\frac{1}{\sqrt{\log X}},$
+where $\mathfrak{S}_{f}^{\prime}$ is a suitable truncated version of the singular series $\mathfrak{S}_{f}$. It is desirable to prove such an inequality with $H$ growing more slowly in terms of $X$ (corresponding to less averaging). Browning, Sofos, and Teräväinen [4] later achieved this with $H:=X^{c}$ for $c>\frac{19d}{5}$ with polylogarithmic savings; their work also handles the setting where the coefficients of $f$ are constrained to certain combinatorial cubes. See [1] for further work in this direction.
+This brings us to our first result, which provides more precise information in the regime of $H$ exponential in $X$. We are able to control not only the first moment of the expression of interest but also all higher moments.   Theorem 1.1.
+Let $d\geq 1$ be an integer, and let $0<\delta<1$ be a real. Set $H=H(X):=\exp(X^{\delta})$. Then for every $k\in\mathbb{N}$, we have
+(1.2)  $\E_{f\in\mathcal{P}(d,H)}\left(\frac{1}{X}\sum_{n\leq X}\Lambda(f(n))-\mathfrak{S}_{f}\left(\frac{\log X}{\log\log X}\right)\right)^{k}=O_{d,\delta,k}((\log X)^{-1+o(1)}),$
+where the truncated singular series is given by
+$\mathfrak{S}_{f}\left(\frac{\log X}{\log\log X}\right):=\prod_{p\leq(\log X)/(\log\log X)}\left(\frac{p^{-1}\#\{x\in\mathbb{F}_{p}:f(x)\in\mathbb{F}_{p}^{\times}\}}{1-1/p}\right).$
+Let us pause to highlight a few aspects of this theorem statement; these remarks also apply to our later results.
+(1)
+Recall that the heuristic (1.1) pertains only to irreducible polynomials $f$. It has been known since the work of van der Waerden [44] that a uniformly random polynomial $f\in\mathcal{P}(d,H)$ is irreducible with probability $1-\exp(-\Omega_{d}((\log H)/(\log\log H)))$. Thus reducible polynomials $f$ make a negligible contribution to (1.2).
+(2)
+The truncated singular series is nonzero as long as there is no prime $p\leq(\log X)/(\log\log X)$ such that $f(x)\equiv 0\bmod p$ for all $x$. For $p>d$, we have $f\equiv 0\bmod p$ if and only if $p$ divides all of the coefficients of $f$, so our truncated singular series is nonzero for a positive proportion (depending on $d$) of polynomials $f\in\mathcal{P}(d,H)$. In particular, (1.2) provides a meaningful statement about the $\mathfrak{S}_{f}\neq 0$ case.
+(3)
+We truncate our singular series because of issues related to its absolute convergence; at the present, such a truncation seems necessary. The authors of [38, 4] also truncate their singular series, but at different spots ($\log X$ and $\exp(\sqrt{\log X})$, respectively) from ours. We chose the truncation spot $\log X/\log\log X$ in order to make our computations cleaner.
+(4)
+Our proof would still work if instead of averaging over all of $\mathcal{P}(d,H)$, we fixed all but two of the coefficients of $f$ and then averaged over just the last two coefficients. The work of [4] has the same feature, even though their proof techniques there are quite different.
+(5)
+There is no real difference between averaging over polynomials of degree exactly $d$ and averaging over polynomials of degree at most $d$, since only a $O(1/H)$-fraction of polynomials in $\mathcal{P}(d,H)$ have degree strictly smaller than $d$.
+(6)
+We can obtain the same conclusion with $H(X)$ as large as around $\exp(X/(\log X)^{k+1})$.     Remark 1.2.
+Browning, Sofos and Teräväinen [4] proved a version of Theorem 1.1 in the (more interesting and difficult) polynomial regime where $X\in[H^{c},2H^{c}]$ for $0<c<19d/5$. This does not immediately imply our result in the exponential regime, due to the upper bound needed on $H$.
+1.3. Averaged Prime Tuples and Poisson Tail
+Theorem 1.1 pertained to the one-polynomial case of the Bateman–Horn Conjecture. Our methods also are applicable to many instances with multiple polynomials. We will focus on what might be termed the “Hardy–Littlewood Prime Tuples Conjecture along polynomials” because this case has interesting consequences for gaps between prime values of polynomials. Our averaged version goes as follows.   Theorem 1.3.
+Let $d\geq 1$ be an integer and let $0<\delta<1$ be a real. Set $H=H(X):=\exp(X^{\delta})$. Let $1\leq k<1/\delta$ be an integer, and let $\alpha>0$ be a real. Then for any distinct integers $\ell_{1},\ldots,\ell_{k}$ of size $|\ell_{i}|\leq X^{\alpha}$, we have
+$\E_{f\in\mathcal{P}(d,H)}\left|\frac{1}{X}\sum_{n\leq X}\prod_{i=1}^{k}\Lambda(f(n+\ell_{i}))-\mathfrak{S}_{f,\vec{\ell}}\,\left(\frac{\log X}{\log\log X}\right)\right|^{2}=O_{d,\delta,\alpha,k}((\log X)^{-1+o(1)}),$
+where the truncated singular series is given by
+$\mathfrak{S}_{f,\vec{\ell}}\,\left(\frac{\log X}{\log\log X}\right):=\prod_{p\leq\log X/(\log\log X)}\left(\frac{p^{-1}\#\{x\in\mathbb{F}_{p}:f(x+\ell_{i})\in\mathbb{F}_{p}^{\times}~\forall 1\leq i\leq k\}}{(1-1/p)^{k}}\right).$      Remark 1.4.
+A standard diagonalization argument produces a function $\delta(X)=\delta_{d,\alpha}(X)$, tending very slowly to $0$ as $X\to\infty$, such that the following holds with $H(X):=\exp(X^{\delta(X)})$: For any $k\in\mathbb{N}$ and any distinct integers $\ell_{1}<\cdots<\ell_{k}$ of size at most $X^{\alpha}$, we have
+$\E_{f\in\mathcal{P}(d,H)}\left|\frac{1}{X}\sum_{n\leq X}\prod_{i=1}^{k}\Lambda(f(n+\ell_{i}))-\mathfrak{S}_{f,\vec{\ell}}\,\left(\frac{\log X}{\log\log X}\right)\right|^{2}=O_{d,\alpha,k}((\log X)^{-99/100}).$
+This inequality holds uniformly in the $\ell_{i}$’s for each fixed $k$ (but of course it is non-uniform in $k$). This formulation is useful because it sets us up to study gaps between prime values assumed by $f$; we emphasize that the uniformity in the shifts $\ell_{i}$ will be important for this application.
+Gallagher [10] and Montgomery and Soundararajan [33] showed that if one assumes a strong form of the Hardy–Littlewood Prime Tuples Conjecture, then one can show that primes are distributed like Poisson random variables in short intervals and like Gaussian random variables in longer intervals. Given a polynomial $f$, one can ask about the distribution of integer inputs on which $f$ achieves prime values; of course the general case of this problem is even more difficult than the case $f(x)=x$ that we just described.
+By combining the approach of Gallagher with the (diagonalized version of) Theorem 1.3, we are able to establish unconditional almost-all results for this polynomial prime gaps problem. The setup is a bit delicate. For $f$ a polynomial and $X,L$ natural numbers, define the counting function
+$P_{f}(X,L;k):=\#\{1\leq x\leq X:f([x,x+L))\textrm{ contains exactly $k$ primes}\}.$
+We obtain a probability distribution $\rho_{f,X,L}$ on $\mathbb{Z}_{\geq 0}$ by setting $\rho_{f,X,L}(k):=X^{-1}P_{f}(X,L;k)$. Since $f(X)\asymp HX^{d}$ for typical $f\in\mathcal{P}(d,H)$, the Poisson Tail Conjecture heuristic suggests that $\rho_{f,X,L}$ should be close to the Poisson distribution with mean
+$\mathcal{L}:=\frac{\mathfrak{S}_{f}\left(w(X)\right)L}{\log(HX^{d})},$
+where $w(X)$ is a suitable slowly-growing function and $\mathfrak{S}_{f}(w(X))$ is a truncated singular series as in Theorem 1.1. We will show that this is indeed the case asymptotically for 100% of polynomials $f\in\mathcal{P}(d,H)$. Note that $\mathfrak{S}_{f}(w)$ is nonzero with a positive probability; of course, on the positive-probability event that $\mathfrak{S}_{f}(w)$ does vanish, determining $\rho_{f,X,L}$ is trivial.   Theorem 1.5.
+Let $d\geq 1$ be an integer, and let $\delta(X)=\delta_{d,1}(X)$ be the function from Remark 1.4. Let $\mathcal{L}>0$. Let $X_{1},X_{2},\ldots$ be a sequence of natural numbers satisfying $X_{i}\geq\exp(i^{1+\gamma})$ for some $\gamma>0$. Set $H_{i}:=\exp(X_{i}^{\delta(X_{i})})$ and $w_{i}:=\delta(X_{i})(\log X_{i})/(\log\log X_{i})^{2}$; for each $i\in\mathbb{N}$, sample $f_{i}$ uniformly at random from the polynomials $f\in\mathcal{P}(d,H_{i})$ with $\mathfrak{S}_{f}(w_{i})\neq 0$, and set $L_{i}:=\frac{\mathcal{L}\log(H_{i}X_{i}^{d})}{\mathfrak{S}_{f_{i}}(w_{i})}$. Then with probability $1$, for all $k\in\mathbb{Z}_{\geq 0}$ we have
+$\lim_{i\to\infty}\frac{P_{f_{i}}(X_{i},L_{i};k)}{X_{i}}=\frac{e^{-\mathcal{L}}\mathcal{L}^{k}}{k!}.$      Remark 1.6.
+The conclusion of this conjecture also implies the following weaker statement along the lines of what sometimes goes under the name of the Poisson Tail Conjecture. For each $i$, let $n_{i,1}<\cdots<n_{i,R_{i}}$ be the integers $1\leq n\leq X_{i}$ such that $f_{i}(n_{i,j})$ is prime. Then for any $\lambda>0$, with probability $1$ we have
+$\#\{1\leq j<R_{i}:|f(n_{i,j+1})-f(n_{i,j})|\geq\lambda\log(H_{i}X_{i}^{d})\}\asymp e^{-\lambda}\frac{X_{i}}{\log(H_{i}X_{i}^{d})}.$
+In the regime where $\mathcal{L}$ tends to infinity, one would expect $\rho_{f,X,L}$ to be close to a Gaussian distribution with mean $\mathcal{L}$. We can, once again, establish that this is the case asymptotically asymptotically 100% of polynomials $f\in\mathcal{P}(d,H)$, for a reasonably wide range of parameters.   Theorem 1.7.
+Let $d\geq 1$ be an integer, let $\alpha>0$, and let $\delta(X)=\delta_{d,\alpha}(X)$ be the function from Remark 1.4. Let $\mathcal{L}=\mathcal{L}(X)>0$ be a function tending to infinity with $X$ and satisfying $\log\mathcal{L}(X)=o(\log(\delta(X)(\log X)/(\log\log X)^{2}))$. Let $X_{1},X_{2},\ldots$ be a sequence of natural numbers satisfying $X_{i}\geq\exp(i^{1+\gamma})$ for some $\gamma>0$, and and set $H_{i}:=\exp(X_{i}^{\delta(X_{i})})$ and $w_{i}=\delta(X_{i})(\log X_{i})/(\log\log X_{i})^{2}$; for each $i\in\mathbb{N}$, sample $f_{i}$ uniformly at random from the polynomials $f\in\mathcal{P}(d,H_{i})$ with $\mathfrak{S}_{f}(w_{i})\neq 0$, and set $p_{i}:=\frac{\mathfrak{S}_{f_{i}}(w_{i})}{\log(H_{i}X_{i}^{d})}$ and $L_{i}:=p_{i}^{-1}\mathcal{L}(X_{i})$. Then with probability $1$, for all $t\in\mathbb{R}$ we have
+$\lim_{i\to\infty}\frac{\sum_{k\leq p_{i}L_{i}+t\sqrt{(p_{i}-p_{i}^{2})L_{i}}}P_{f_{i}}(X_{i},L_{i};k)}{X_{i}}=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{t}e^{-x^{2}/2}\,dx.$      Remark 1.8.
+In the classical setting of primes in short intervals, it is expected that
+$\#\{1\leq x\leq X:[x,x+L]\textrm{ contains exactly $k$ primes}\}=0$
+if $L$ is sufficiently large with respect to $k$ and $X$. Moreover, this quantity should become harder to estimate when $L$ is larger relative to $k$ . Our work corresponds to the regime $L=\log X\cdot(\log\log\log X)^{A}$ for arbitrary $A>0$ in the classical setting.
+If for a suitable choice of $w(X)$ one could replace the upper bound in Theorem 1.3 with square-root cancellation, namely,
+$\E_{f\in\mathcal{P}(d,H)}\left|\frac{1}{X}\sum_{n\leq X}\prod_{i=1}^{k}\Lambda(f(n+\ell_{i}))-\mathfrak{S}_{f,\vec{\ell}}\,(w(X))\right|^{2}=O_{d,\delta,\alpha}(X^{-1/2+o(1)}),$
+then we could extend the range of $\mathcal{L}$ to $\mathcal{L}(X)\ll X^{A\delta(X)}$ for any $A>0$. This would correspond to $L=\log X\cdot(\log\log X)^{A}$ for $A>0$ in the classical setting. It may be of interest to note that Montgomery and Soundararajan [33] work with a similar uniform square-root cancellation hypothesis in their study of the Gaussian range in the classical setting.
+1.4. Averaged polynomial Chowla
+We now turn our attention from the von Mangoldt function $\Lambda$ to the Liouville function $\lambda$. In the Bateman–Horn-type problems above, we identified main terms (via singular series) in various averages of $\Lambda$. In Chowla-type problems, the main term is typically zero, and the interesting problems concern the rate of decay and the “shape” of lower-order terms. Instead of establishing “almost-all” results as we vary the polynomial $f$, we will view $f$ as a random variable and study the limiting distributions (over $f$) of various Liouville sums involving $f$.
+The overarching theme of this subsection is that one should expect $\lambda$ to behave like a uniformly random $\{-1,1\}$-valued sequence, and one can compare its statistics to the corresponding statistics of a truly random $\{-1,1\}$-valued sequence. For example, the sum of $N$ independent uniformly random $\pm 1$’s is typically of size $\asymp N^{1/2}$, and the limiting distribution of these fluctuations (after normalization) is Gaussian.
+The first results in this direction were due to Browning, Sofos, and Teräväinen [4] and Teräväinen [43]; Wilson [47] later studied the higher moments of the expression
+$\frac{1}{X^{1/2}}\sum_{n\leq X}\lambda(f(n)),$
+considered as a random variable depending on the random polynomial $f\in\mathcal{P}(d,H)$. Since the Gaussian distribution is determined by its moments, one can deduce that the random variable $X^{-1/2}\sum_{n\leq X}\lambda(f(n))$ converges to a Gaussian (as a distribution) if one knows that all of its individual moments converge to the corresponding moments of a Gaussian. Wilson made progress towards this goal by using the circle method to show that indeed the first $d+1$ moments of $X^{-1/2}\sum_{n\leq X}\lambda(f(n))$ approach the first $d+1$ moments of a Gaussian of variance $1$.
+We mentioned previously that one can view a collection of polynomials $\{a_{0}+\ldots+a_{d}n_{i}^{d}\}_{i=1}^{t}$ as a system of linear form in the variables $a_{0},\ldots,a_{d}$. The overdetermination of this system for $t>d+1$ limits Wilson’s circle-method approach to the first $d+1$ moments. By replacing Wilson’s Fourier-analytic approach with higher-order Fourier-analytic tools, we are able to obtain all moments. Let $C_{k}:=k!!\cdot{\bf 1}_{\text{$k$ even}}$ denote the $k$-th moment of the Gaussian of mean $0$ and variance $1$.   Theorem 1.9.
+Let $d\geq 1$ be an integer. Suppose $H=H(X)\geq\exp(X^{\delta})$ for some real $\delta>0$. Then for every $k\in\mathbb{N}$, we have
+$\E_{f\in\mathcal{P}(d,H)}\left(\frac{1}{X^{1/2}}\sum_{n\leq X}\lambda(f(n))\right)^{k}=C_{k}+O_{d,\delta,k}(X^{-1}).$
+An immediate corollary is that $X^{-1/2}\sum_{n\leq X}\lambda(f(n))$ converges in distribution to a Gaussian of mean $0$ and variance $1$, i.e.,
+$\lim_{X\to\infty}\Pr_{f\in\mathcal{P}(d,H)}\left(\frac{1}{X^{1/2}}\sum_{n\leq X}\lambda(f(n))\leq t\right)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{t}e^{-x^{2}/2}\,dx$
+for all $t\in\mathbb{R}$.
+Theorem 1.9 is a special case of a more general result about sign patterns of the Liouville function sampled along a random polynomial. Recall that the sign-pattern instance of the Chowla Conjecture asserts that the sequence $\lambda(n+1),\ldots,\lambda(n+s)$ assumes each of the $2^{s}$ possible sign patterns for $(1+o(1))2^{-s}X$ values of $1\leq n\leq X$. For a polynomial $f$ that is not a constant times a square of another polynomial, one can make the analogous conjecture about the sign patterns of the sequence
+$\lambda(f(n+1)),\lambda(f(n+2)),\ldots,\lambda(f(n+s)).$
+As usual, we are able to address this conjecture only on average; as in Theorem 1.9, we show not only that the main term is as expect but also that the lower-order fluctuations of these counts converge to Gaussians.   Theorem 1.10.
+Let $d\geq 1$ be an integer. Suppose $H=H(X)\geq\exp(X^{\delta})$ for some $\delta>0$. Let $\vec{\epsilon}=(\epsilon_{1},\ldots,\epsilon_{s})\in\{-1,1\}^{s}$ be a sign pattern. Then for every $k\in\mathbb{N}$, we have
+$\E_{f\in\mathcal{P}(d,H)}\left(\frac{\#\{n\leq X:(\lambda(f(n+1)),...,\lambda(f(n+s)))=\vec{\epsilon}~\}-2^{-s}X}{X^{1/2}}\right)^{k}=\sigma(\vec{\epsilon})^{k}C_{k}+O_{d,\delta,s,k}(X^{-1}),$
+where the standard deviation $\sigma(\vec{\epsilon})\geq 0$ is given by
+$\sigma(\vec{\epsilon})^{2}=4^{-s}\left(\sum_{\begin{subarray}{c}\emptyset\neq T_{1},T_{2}\subseteq[s]\\
+\text{translates}\end{subarray}}\prod_{i\in T_{1}}\epsilon_{i}\cdot\prod_{i\in T_{2}}\epsilon_{i}\right).$
+Of course, it follows that the main quantity under consideration is distributed as a Gaussian of mean $0$ and variance $\sigma(\vec{\epsilon})^{2}$ in the limit. The $s=1$ case corresponds to Theorem 1.9 (via the identity $\sum_{n\leq X}\lambda(f(n))=X-2\#\{n\leq X:\lambda(f(n))=-1\}$).
+In the course of the proof of Theorem 1.10, we will see that if $y(1),y(2),\ldots$ is a sequence of independent uniformly random $\pm 1$’s, then the limiting distribution of the count
+$\frac{\#\{n\leq X:(y(n+1),\ldots,y(n+s))=(\epsilon_{1},...,\epsilon_{s})\}-2^{-s}X}{X^{1/2}}$
+is also a Gaussian of mean $0$ and variance $\sigma(\overline{\varepsilon})^{2}$, in accordance with the heuristic from the beginning of this subsection. The latter fact follows from a more general classical result of Hoeffding and Robbins [19] on $m$-dependent random variables.
+1.5. Related questions
+There are several ways in which one could hope to extend our results. Our argument for Theorem 1.3 should also give $L^{q}$-bounds with $q>2$, possibly under further restrictions among $\delta,k,q$; we worked out only the $L^{2}$-bounds because these suffices for our Poisson Tail applications. The hypotheses $\delta<1$ in Theorem 1.1 and $\delta<1/k$ in Theorem 1.3 seem to reflect a technical limitation of our methods, and it would be interesting to remove or weaken these assumptions.
+A natural follow-up question is whether Theorems 1.1 and 1.3 can be established with $H(X)$ growing more slowly, e.g., polynomially in $X$. [4, Theorem 1.2] directly implies a version of Theorem 1.1 where $H(X)$ grows polynomially in $X$. Indeed, their result shows that for $0<c<5/(19d)$ and for $H\asymp X^{1/c}$, for any $k\in\mathbb{N}$ and $A>0$, we have
+$\E_{f\in\mathcal{P}(d,H)}\left(\frac{1}{X}\sum_{n\leq X}\Lambda(f(n))-\mathfrak{S}_{f}(\exp(\sqrt{\log X}))\right)^{k}=O_{d,c,k,A}((\log X)^{-A}).$
+The techniques of Browning, Sofos and Teräväinen differ greatly from ours; one topic for future work could be seeing what their methods say about analogues of the Hardy–Littlewood Prime Tuples Conjecture and the Poisson Tail Conjecture. Another possible path towards decreasing $H(X)$ is utilizing the “Siegel zero model” for the von Mangoldt function (described explicitly in [31]) and exploiting the fact that we are averaging over many linear systems (indexed by the variables $n_{i}$ below).
+1.6. Structure of the paper
+In Section 2 we gather notation, our singular series conventions, and other preliminaries and background. In Section 3 we explain the necessary inputs from higher-order Fourier analysis. Section 4 contains our on-average result about the polynomial Chowla problem and Liouville sign patterns. We upper-bound all moments for Bateman–Horn in Section 5. We prove our almost-all prime tuples result in Section 6, and in Section 7 we establish our almost-all results on Poisson and Gaussian tails.
+2. Preliminaries and heuristics
+2.1. Notation
+Throughout this paper, $\Lambda,\lambda,\mu$ denote the von Mangoldt, Liouville, and Möbius functions, respectively. We extend each of these functions to all of $\mathbb{Z}$ by declaring it to be equal on $n,-n$ for all $n$. We write $\mathscr{P}$ for the set of primes (again both positive and negative).
+We will always treat the degree $d$ as fixed, and we will often treat the moment or tuple length $k$ as fixed as well. In proofs, we will sometimes omit the dependence on $d,k$ in our asymptotic notation $O(\cdot)$, $o(\cdot)$, $\ll$ when there is no risk of confusion.
+2.2. Singular series
+In general, we will write $\mathfrak{S}$ for a singular series and $\mathfrak{S}(w)$ for a truncation of it. Singular series depending on polynomials $f(x)\in\mathbb{Z}[x]$ often need to be truncated due to issues about absolute convergence.
+Let us write down some singular series that we will encounter later. First,the Bateman–Horn heuristic involves the singular series
+$\mathfrak{S}_{f}:=\prod_{p}\left(\frac{p^{-1}\#\{x\in\mathbb{F}_{p}:f(x)\in\mathbb{F}_{p}^{\times}\}}{1-1/p}\right).$
+Second, the singular series from the Hardy–Littlewood Prime Tuples Conjecture is
+$\mathfrak{S}_{\vec{\ell}}:=\prod_{p}\left(\frac{p^{-1}\#\{x\in\mathbb{F}_{p}:x+\ell_{i}\in\mathbb{F}_{p}^{\times}~\forall i\}}{(1-1/p)^{|\vec{\ell}|}}\right).$
+Third, our “hybrid” problem about prime tuples along polynomials corresponds to the singular series
+$\mathfrak{S}_{f,\vec{\ell}}=\prod_{p}\left(\frac{p^{-1}\#\{x\in\mathbb{F}_{p}:f(x+\ell_{i})\in\mathbb{F}_{p}^{\times}~\forall i\}}{(1-1/p)^{|\vec{\ell}|}}\right).$
+We will work with truncated versions of the first and third of these singular series, viz.
+$\mathfrak{S}_{f}(w):=\prod_{p\leq w}\left(\frac{p^{-1}\#\{x\in\mathbb{F}_{p}:f(x)\in\mathbb{F}_{p}^{\times}\}}{1-1/p}\right),$
+$\mathfrak{S}_{f,\vec{\ell}}\,(w):=\prod_{p\leq w}\left(\frac{p^{-1}\#\{x\in\mathbb{F}_{p}:f(x+\ell_{i})\in\mathbb{F}_{p}^{\times}~\forall i\}}{(1-1/p)^{|\vec{\ell}|}}\right),$
+where the truncation point $w$ is a slowly-growing parameter. We need the following basic bounds.   Lemma 2.1.
+Let $f(x)\in\mathbb{Z}[x]$, and let $\vec{\ell}\in\mathbb{Z}^{k}$ be a tuple of distinct integers. Then
+$\mathfrak{S}_{f}(w)\ll\log w\quad\text{and}\quad\mathfrak{S}_{f,\vec{\ell}}\,(w)\ll(\log w)^{k}.$      Proof.
+From $\#\{x\in\mathbb{F}_{p}:f(x)\in\mathbb{F}_{p}^{\times}\},\,\#\{x\in\mathbb{F}_{p}:f(x+\ell_{i})\in\mathbb{F}_{p}^{\times}~\forall i\}\leq p$ we deduce that
+$\mathfrak{S}_{f}(w)\leq\prod_{p\leq w}\left(1-\frac{1}{p}\right)^{-1}\ll\exp\left(\sum_{p\leq w}\frac{1}{p}\right)\ll\log w$
+and likewise
+$\mathfrak{S}_{f,\vec{\ell}}\,(w)\leq\prod_{p\leq w}\left(1-\frac{1}{p}\right)^{-k}\ll\exp\left(k\sum_{p\leq w}\frac{1}{p}\right)\ll(\log w)^{k}.\qed$      Lemma 2.2.
+Let $f(x)\in\mathbb{Z}[x]$ be a polynomial of degree $d$. If there is a prime $p\leq w$ dividing $f(n)$ for all integer inputs, then $\mathfrak{S}_{f}(w)=0$. Otherwise, we have the lower bound
+$\mathfrak{S}_{f}(w)\gg_{d}(\log w)^{1-d}.$      Proof.
+For each prime $p$, if $f$ modulo $p$ is not the zero polynomial, then it vanishes on at most $d$ elements of $\mathbb{F}_{p}$. In particular, $\#\{x\in\mathbb{F}_{p}:f(x)\in\mathbb{F}_{p}^{\times}\}$ is either $0$ or at least $p-d$. If the former occurs for some $p\leq w$, then $\mathfrak{S}_{f}(w)=0$. Otherwise we have
+$\mathfrak{S}_{f}(w)\geq\prod_{p\leq w}\left(\frac{1-\min(d,p-1)/p}{1-1/p}\right)\gg_{d}\prod_{p\leq w}\left(1-\frac{1}{p}\right)^{d-1}\gg_{d}(\log w)^{1-d}.\qed$
+Finally, we record the singular series that appears in the main term of the asymptotic results of Green and Tao [14, 15, 16], and Green, Tao, and Ziegler [13] on linear equations in primes. Let $\Psi=(\psi_{1},\ldots,\psi_{k})$ denote a set of linear forms in $n$ variables with finite complexity. The corresponding singular series is
+$\mathfrak{S}_{\Psi}:=\prod_{p}\left(\frac{p^{-n}\#\{\vec{x}\in\mathbb{F}_{p}^{n}:\psi_{i}(\vec{x})\in\mathbb{F}_{p}^{\times}~\forall i\}}{(1-1/p)^{k}}\right).$
+Observe that $\mathfrak{S}_{\Psi}$ converges absolutely. Indeed, for all but finitely many primes $p$, we have
+$\#\{\vec{x}\in\mathbb{F}_{p}^{n}:\psi_{i}(\vec{x})\in\mathbb{F}_{p}^{\times}~\forall i\}=p^{n}-kp^{n-1}+O_{\Psi}(p^{n-2})$
+from the Inclusion-Exclusion Principle and the fact that each equation $\psi_{i}(\vec{x})=0$ cuts out a plane.
+2.3. Heuristics for sign patterns of the Liouville function
+It is believed that the sequence of Liouville values $\lambda(n)$ should behave “similarly” to a random $\pm 1$-valued sequence. A concrete conjecture in this direction is that a length-$s$ subinterval of Liouville values with a random starting point is equally likely to see each of the $2^{s}$ possible sign patterns.   Conjecture 2.3 (Chowla).
+Let $s\geq 1$ and let $(\epsilon_{1},\ldots,\epsilon_{s})\in\{-1,1\}^{s}$ be a sign pattern. Then the set $\{n\in\mathbb{N}:\lambda(n+i)=\epsilon_{i}~\forall i\}$ has natural density $2^{-s}.$
+The $s=1$ case is equivalent to the prime number theorem. Hildebrand [18] showed that each sign pattern of length at most $3$ occurs infinitely often, and in 2015 Matomäki, Radziwiłł, and Tao [29] established that these sign patterns occur with positive natural lower density. The same authors [28] studied the distribution of the tuple $(\lambda(n+h_{1}),\ldots,\lambda(n+h_{s}))$ when the $h_{i}$’s are averaged over an interval.
+In a related direction, there has been much recent progress on the logarithmically-weighted form of Chowla’s Conjecture, namely, the statement that
+$\frac{1}{\log X}\sum_{n\leq X}\frac{\lambda(n+1)\cdots\lambda(n+s)}{n}=o_{s}(1)$
+as $X\rightarrow\infty$. This conjecture is strictly weaker than Conjecture 2.3. Tao [42] proved the logarithmically-weighted Chowla Conjecture for $s=2$, and Tao and Teräväinen [39] later proved it for all odd $s$. The same authors showed that for $s=4$ all sign patterns occur with positive lower density. See also [17, 34]. Recent work towards the higher-uniformity conjecture [27, 30, 26, 45, 46] is approaching the range that would establish the logarithmically-weighted Chowla conjecture for all $s$. Sawin [37] has explained potential obstructions to obtaining more detailed information on sign patterns using this line of thought.
+The full polynomial Chowla Conjecture generalizes the above sign pattern conjecture.   Conjecture 2.4 (Chowla).
+Let $f(x)\in\mathbb{Z}[x]$. If $f$ is not a constant times the square of another polynomial, then as $X\rightarrow\infty$ we have
+$\frac{1}{X}\sum_{n\leq X}\lambda(f(n))=o_{f}(1).$
+Teräväinen [43] showed that if $f$ factors as a product of linear and quadratic polynomials and is not a constant times a perfect square, then $\lambda(f(n))$ attains each of $-1,1$ for a positive proportion of inputs. He also established an averaged version of the polynomial Chowla problem; this was improved upon quantitatively by [4]. These results hold more generally for nonpretentious multiplicative functions and can be understood as multiplicative analogues of the work of Skorobogatov and Sofos [38]. In the function-field setting, this question has been resolved by the work of Sawin and Shusterman [36]. Another recent development [21] is that for a fixed polynomial $f$, there is square-root cancellation when $\lambda$ is replaced by a random multiplicative function.
+2.4. Distribution of gaps between primes
+Most of this section is based on the survey of Funkhouser, Goldston and Ledoan [9] on the distribution of gaps between consecutive primes; any mistakes are, of course, our own.
+Based on Cramér’s model, one expects the average gap between two consecutive prime numbers $p_{n}$, $p_{n+1}$ to be of size $\sim\log p_{n}$. Works of Zhang [48], Maynard [32], and independently Tao (in unpublished work), and the Polymath project [35] exhibit explicit constants $c$ such that there are infinitely many prime gaps of size at most $c$. It is less clear what to expect regarding the largest gaps between consecutive primes. Building on the work of [8, 32], the authors of [7] showed that there are gaps of size at least
+$\gg\frac{(\log p_{n})(\log\log p_{n})(\log\log\log\log p_{n})}{\log\log\log p_{n}}.$
+The folklore Poisson Tail Conjecture predicts that the distribution of prime gaps should be roughly Poisson at scale $\log p_{n}$.   Conjecture 2.5.
+Let $\varepsilon>0$. For $1\leq H\leq(\log X)^{2-\varepsilon}$, we have
+$\sum_{\begin{subarray}{c}p_{n+1}\leq X\\
+p_{n+1}-p_{n}\geq H\end{subarray}}1\asymp e^{-H/\log X}\cdot\frac{X}{\log X};$
+$\sum_{\begin{subarray}{c}p_{n+1}\leq X\\
+p_{n+1}-p_{n}\geq H\end{subarray}}(p_{n+1}-p_{n})\asymp\left(1+\frac{H}{\log X}\right)\cdot e^{-H/\log X}\cdot X.$
+For $H>(\log X)^{2+\varepsilon}$ and $X$ sufficiently large, both of the above quantities vanish.
+Gallagher [10] studied the regime $H(X)=\lambda\log X$, with $\lambda>0$ constant, under the assumption of a uniform version of the Hardy–Littlewood Prime Tuples Conjecture.   Theorem 2.6 (Gallagher).
+Let $\lambda>0$, and set $H(X):=\lambda\log X$. Assume that for each fixed integer $k\geq 2$ and each admissible tuple $\vec{\ell}\in\mathbb{Z}^{k}$, we have
+$\#\{1\leq n\leq X:n+\ell_{i}\in\mathscr{P}~\forall i\}=(1+o_{k}(1))\mathfrak{S}_{\vec{\ell}}\,\cdot\frac{X}{(\log X)^{k}}$
+uniformly for $\ell_{1},\ldots,\ell_{k}$ of size at most $H$. Then the quantity
+$P(X,H;k)=\#\{1\leq n\leq X:(n,n+H]\textrm{ contains exactly $k$ primes}\}$
+satisfies the asymptotic (as $X\to\infty$)
+$P(X,H;k)\sim\frac{e^{-\lambda}\lambda^{k}}{k!}\cdot X.$
+Montgomery and Soundararajan [33] showed that under the assumption of a strong form of the Hardy–Littlewood Prime Tuples Conjecture —more precisely, one with both a uniformity assumption and square-root cancellation—the $2k$-th moments of the gaps between primes are consistent with the prediction of the Poisson Tail Conjecture in the range $\log X\leq H\leq X^{1/2k}$. They found that in this range of $H$, the lower-order fluctuations are slightly smaller than what the Crámer model would predict. There is no such “unexpected smaller variance” phenomenon in our work, essentially because our averaging parameter $H$ is so large that the averaging “covers up” more subtle lower-order behavior.
+Finally, we mention the thematically related work of Balog [2] and Kawada [20] (see also the references therein) on an averaged version of the Prime Tuples Conjecture where one averages over the shifts.
+3. Higher-order Fourier analysis input
+In this section we recall the necessary tools from higher-order Fourier analysis. This area originated in Gowers’s new proof of Szemerédi’s Theorem [11, 12]. The work of Green and Tao [14, 15, 16], and later Green, Tao, and Ziegler [13], used higher-order Fourier analysis to study the asymptotic frequency with which linear forms simultaneously assume prime values. In general, the circle method is useful for problems of this type when the number of variables exceeds the number of linear forms. Higher-order Fourier analysis allows one to access the regime where the number of linear forms exceeds the number of variables; it is this shift in perspective that lets us overcome the limitations of Wilson’s circle-method approach [47].
+Much of the early work in higher-order Fourier analysis came with poor quantitative dependences, and a major theme has been obtaining “reasonable” quantitative bounds. We will use the strongest known quantitative bounds for arithmetic functions evaluated along linear forms. The main tool is Leng’s recent breakthrough [25] on the higher-order Fourier-uniformity of the von Mangoldt and Möbius functions; as we mentioned above, this work builds on quantitative improvements for the inverse theory of the Gowers norms, as developed by Leng [24] and Leng, Sah, and Sawhney [23].
+3.1. Leng’s quantitative result on linear equations in primes
+We cannot quite use Leng’s main result out-of-the-box because it is stated for multilinear systems with constant coefficients, whereas we work with multilinear systems with slowly-growing coefficients. We will instead use the following variant.   Theorem 3.1.
+Let $m,t,A\in\mathbb{N}$, and let $N\in\mathbb{N}$ be a large parameter. Let $\Omega\subseteq[-N,N]^{m}$ be a convex set, and let $\psi_{1},\ldots,\psi_{t}:\mathbb{Z}^{m}\to\mathbb{Z}$ be affine linear forms of the form
+$\psi_{i}(\vec{n})=\vec{n}\cdot\dot{\psi}_{i}+\psi_{i}(0),$
+where $\dot{\psi}_{1},\ldots,\dot{\psi}_{m}\in\mathbb{Z}^{m}$ are pairwise linearly independent with coefficients of size at most $(\log N)^{A}$, and each $|\psi_{i}(0)|\leq(\log N)^{A}$. Then the following holds.
+First, we have the asymptotic
+$\sum_{\vec{n}\in\Omega\cap\mathbb{Z}^{m}}\prod_{i=1}^{t}\Lambda(\psi_{i}(\vec{n}))=\mathfrak{S}_{\Psi}\cdot\vol(\Omega)+O_{m,t,A}\left(N^{m}(\log N)^{-A}\right),$
+where the singular series $\mathfrak{S}_{\Psi}$ is given by
+$\mathfrak{S}_{\Psi}:=\prod_{p}\frac{p^{-m}\#\{\vec{n}\in\mathbb{F}_{p}^{m}:\psi_{i}(\vec{n})\in\mathbb{F}_{p}^{\times}~\forall i\}}{(1-1/p)^{t}}.$
+Second, we have the cancellation
+$\sum_{\vec{n}\in\Omega\cap\mathbb{Z}^{d}}\prod_{i=1}^{t}\mu(\psi_{i}(\vec{n})),\quad\sum_{\vec{n}\in\Omega\cap\mathbb{Z}^{d}}\prod_{i=1}^{t}\lambda(\psi_{i}(\vec{n}))\ll_{m,t,A}N^{m}(\log N)^{-A}.$
+There are two differences between this theorem and [25, Theorem 5]:
+•
+Leng assumes that the $\dot{\psi}_{i}$’s have coefficients of constant size.
+•
+Leng states his results only for $\Lambda$ and $\mu$ (not for $\lambda$).
+It is well-known to experts that one can obtain the statement of Theorem 3.1 from the arguments in [25]. We will briefly indicate the necessary modifications of the proof.
+The main work in [25] is establishing the Gowers-norm control
+$\|\Lambda-\Lambda_{\cramer,z}\|_{U^{s+1}[N]}\ll_{s,B}(\log N)^{-B},\quad\|\mu\|_{U^{s+1}[N]}\ll_{s,B}(\log N)^{-B}$
+for all $s\in\mathbb{N}$ and $B>0$. Here $\Lambda_{\cramer,z}$ denotes the Cramér approximant of the von Mangoldt function (where $z=z(N):=\exp((\log N)^{1/10})$ is an auxiliary parameter); its exact form is not relevant here. Leng’s deduction of these bounds goes by way of certain Siegel zero approximants $\Lambda_{\siegel},\mu_{\siegel}$ of $\Lambda,\mu$, whose particular forms are (again) not relevant for us. Leng shows in his Theorem 7 that for each $s\in\mathbb{N}$ there is some $c_{s}>0$ such that
+$\|\Lambda-\Lambda_{\siegel}\|_{U^{s+1}[N]},~\|\mu-\mu_{\siegel}\|_{U^{s+1}[N]}\ll_{s}\exp(-(\log N)^{c_{s}}).$
+He then applies11 1 Leng inserts Siegel’s Theorem into his application of [40, Theorem 2.5], so the version that he uses in his paper looks slightly different from the version stated in [40]. This use of Siegel’s Theorem makes the implied constants ineffective. a result of Tao and Teraväväinen [40, Theorem 2.5] which says that
+$\|\Lambda_{\siegel}-\Lambda_{\cramer,z}\|_{U^{s+1}[N]},~\|\mu_{\siegel}\|_{U^{s+1}[N]}\ll_{s,B}(\log N)^{-B}.$
+The desired Gowers-norm control then follows from the Triangle Inequality for Gowers norms.
+Unsurprisingly, we also need the analogous statement
+$\|\lambda\|_{U^{s+1}[N]}\ll_{s,B}(\log N)^{-B}$
+for the Liouville function. This can be deduced from the Gowers-norm control for the Möbius function as follows. As usual, choose a prime $5N\leq M\leq 10N$, and work in $\mathbb{Z}/M\mathbb{Z}$ instead of $\mathbb{Z}$; for ease of notation, write $\lambda^{\prime}:=\lambda\cdot{\bf 1}_{[N]}$ and $\mu^{\prime}:=\mu\cdot{\bf 1}_{[N]}$. Then
+$\|\lambda\|_{U^{s+1}[N]}\asymp_{s}\|\lambda^{\prime}\|_{U^{s+1}[N]}\asymp_{s}\|\lambda^{\prime}\|_{U^{s+1}(\mathbb{Z}/M\mathbb{Z})},$
+and likewise for $\mu$ (where we evaluate the functions on $\mathbb{Z}/M\mathbb{Z}$ by first lifting to $[M]\subseteq\mathbb{Z}$). Using the formula $\lambda(n)=\sum_{r:r^{2}|n}\mu(n/r^{2})$ (which applies equally well to the truncations $\lambda^{\prime},\mu^{\prime}$), we expand
+$\displaystyle\|\lambda^{\prime}\|_{U^{s+1}(\mathbb{Z}/M\mathbb{Z})}^{2^{s+1}}$ $\displaystyle=\E_{n,h_{1},\ldots,h_{s+1}\in\mathbb{Z}/M\mathbb{Z}}\prod_{\epsilon\in\{0,1\}^{s+1}}\lambda^{\prime}(n+\epsilon\cdot h)$
+$\displaystyle=\E_{n}\lambda^{\prime}(n)\E_{h_{1},\ldots,h_{s+1}}\prod_{0\neq\epsilon\in\{0,1\}^{s+1}}\lambda^{\prime}(n+\epsilon\cdot h)$
+$\displaystyle=\E_{n}\sum_{r:r^{2}|n}\mu^{\prime}(n/r^{2})\E_{h_{1},\ldots,h_{s+1}}\prod_{0\neq\epsilon\in\{0,1\}^{s+1}}\lambda^{\prime}(n+\epsilon\cdot h)$
+$\displaystyle=M^{-1}\sum_{r=1}^{\sqrt{M}}\sum_{m=1}^{M/r^{2}}\mu^{\prime}(m)\E_{h_{1},\ldots,h_{s+1}}\prod_{0\neq\epsilon\in\{0,1\}^{s+1}}\lambda^{\prime}(mr^{2}+\epsilon\cdot h).$
+Let $C>0$ be a constant to be chosen later. By the Triangle Inequality, the total contribution of $r>(\log M)^{C}$ is at most
+$M^{-1}\sum_{r=(\log M)^{C}}^{\infty}\frac{M}{r^{2}}\ll(\log M)^{-C}\ll(\log N)^{-C}.$
+Now, the contribution of a single value $r\leq(\log M)^{C}$ is
+$M^{-1}\sum_{m=1}^{M/r^{2}}\mu^{\prime}(m)\E_{h_{1},\ldots,h_{s+1}}\prod_{0\neq\epsilon\in\{0,1\}^{s+1}}\lambda^{\prime}(mr^{2}+\epsilon\cdot h)\\
+=\E_{m\in\mathbb{Z}/M\mathbb{Z}}\mu^{\prime}(m)\cdot{\bf 1}_{[M/r^{2}]}(m)\E_{h_{1},\ldots,h_{s+1}}\prod_{0\neq\epsilon\in\{0,1\}^{s+1}}\lambda^{\prime}(r^{2}(m+\epsilon\cdot h));$
+in passing to the second line we replaced the variables $h_{i}$ with the variables $h^{\prime}_{i}:=r^{-2}h_{i}$, which still range over $\mathbb{Z}/M\mathbb{Z}$. The Gowers–Cauchy–Schwarz Inequality (see, e.g., [41, Exercise 1.3.19]), applied to the function $\mu^{\prime}\cdot{\bf 1}_{[M/r^{2}]}$ and the dilated functions $\lambda^{\prime}(r^{2}\times\cdot)$, gives that the last centered quantity is of size at most
+$\|\mu^{\prime}\cdot{\bf 1}_{[M/r^{2}]}\|_{U^{s+1}(\mathbb{Z}/M\mathbb{Z})}\cdot\|\lambda^{\prime}(r^{2}\times\cdot)\|_{U^{s+1}(\mathbb{Z}/M\mathbb{Z})}^{2^{s+1}-1}\leq\|\mu^{\prime}\cdot{\bf 1}_{[M/r^{2}]}\|_{U^{s+1}(\mathbb{Z}/M\mathbb{Z})}.$
+Recalling that $\log(M/r)\asymp_{C}\log N$ and using the Gowers-norm control on $\mu$, we find that
+$\|\mu^{\prime}\cdot{\bf 1}_{[M/r^{2}]}\|_{U^{s+1}(\mathbb{Z}/M\mathbb{Z})}\asymp_{s}r^{-(s+1)}\|\mu\|_{U^{s+1}[M/r^{2}]}\ll_{s,C,\kappa}r^{-(s+1)}(\log N)^{-\kappa}$
+for all $\kappa>0$. The sum over $r\leq(\log M)^{B}$ is easily $\ll_{s,C,\kappa}(\log N)^{-\kappa}$. Taking $C=\kappa:=2^{s+1}B$, we conclude that $\|\lambda\|_{U^{s+1}[N]}\asymp_{s}\|\lambda^{\prime}\|_{U^{s+1}(\mathbb{Z}/M\mathbb{Z})}\ll_{s,B}(\log N)^{-B}$, as desired.
+The aforementioned Gowers uniformity bounds are stated for $\Lambda,\Lambda_{\cramer,z},\mu$ defined to vanish on negative inputs. The Triangle Inequality for the Gowers norms immediately gives bounds of the same quality for the extensions of these functions to negative integers via $\Lambda(-n):=\Lambda(n)$, etc.
+We now have the setup for the deduction of Theorem 3.1. Consider the multilinear operator
+$F(f_{1},\ldots,f_{t}):=\sum_{\vec{n}\in\Omega\cap\mathbb{Z}^{m}}\prod_{i=1}^{t}f_{i}(\psi_{i}(\vec{n})).$
+Set $Y=Y(N):=(m+1)(\log N)^{A+1}N$, so that $\psi_{i}([-N,N]^{m})\subseteq[-Y,Y]$ for all $i$. Standard applications of the Cauchy–Schwarz Inequality and monotonicity properties of box norms (see, e.g., [41, Exercise 1.3.23] for the Cauchy–Schwarz applications, [14, Appendix C] for handling the convex body, and [22, Lemma 3.5(iv)] for the polynomial dependence on the coefficient sizes) show that for any functions $f_{i}:[-Y,Y]\to\mathbb{C}$, we have
+$F(f_{1},\ldots,f_{t})\ll_{t}N^{m}(\log N)^{O_{t}(A)}\min_{1\leq i\leq t}\left(\|f_{i}\|_{U^{t-1}[\pm Y]}\cdot\prod_{j\neq i}\|f_{j}\|_{L^{\infty}}\right).$
+Inserting the Gowers uniformity bounds on $\mu,\lambda$ from above, we deduce that
+$F(\mu,\ldots,\mu),~F(\lambda,\ldots,\lambda)\ll_{t,B}N^{m}(\log N)^{O_{t}(A)}\cdot(\log N)^{-B,}$
+which is $\ll_{t,A}N^{m}(\log N)^{-A}$ if $B$ is sufficiently large depending on $t,A$. This completes the proof of the second statement of Theorem 3.1.
+It remains to prove the von Mangoldt part of Theorem 3.1. By expanding $\Lambda=\Lambda_{\cramer,z}+(\Lambda-\Lambda_{\cramer,z})$, we can write $F(\Lambda,\ldots,\Lambda)$ as $F(\Lambda_{\cramer,z},\ldots,\Lambda_{\cramer,z})$ plus a sum of $O_{t}(1)$ term of the form $F(g_{1},\ldots,g_{t})$, where each $g_{i}\in\{\Lambda,\Lambda_{\cramer,z},\Lambda-\Lambda_{\cramer,z}\}$ and there is at least one index $i$ with $g_{i}=\Lambda-\Lambda_{\cramer,z}$. The functions $\Lambda,\Lambda_{\cramer,z}$ are pointwise $\ll\log Y$ (the latter due to [40, Lemma 2.4]). Thus the considerations of the previous paragraph, the Triangle Inequality, and our Gowers uniformity bound on $\Lambda-\Lambda_{\cramer,z}$ (with $B$ suitably large in terms of $t,A$) together give
+$\displaystyle F(\Lambda,\ldots,\Lambda)$ $\displaystyle=F(\Lambda_{\cramer,z},\ldots,\Lambda_{\cramer,z})+O_{t}(N^{m}(\log N)^{O_{t}(A)}(\log Y)^{t-1}\|\Lambda-\Lambda_{\cramer,z}\|_{U^{t-1}[\pm Y]})$
+$\displaystyle=F(\Lambda_{\cramer,z},\ldots,\Lambda_{\cramer,z})+O_{t,A}(N^{m}(\log N)^{-A}).$
+Tao and Teräväinen [40] have used sieve methods to estimate this main term to good precision. In particular, their Theorem 5.2 (the coefficients of our linear forms are comfortably small enough) gives that
+$F(\Lambda_{\cramer,z},\ldots,\Lambda_{\cramer,z})=\mathfrak{S}_{\Psi}\cdot\vol(\Omega)+O_{m,t}(N^{m}\exp(-(\log N)^{4/5})).$
+Combining the last two equations completes the proof of Theorem 3.1.
+3.2. Application to random polynomials
+Theorem 3.1 is related to average correlations of random polynomials because for $n$ a fixed natural number and $f(x)=a_{d}x^{d}+\cdots+a_{0}$ a random degree-$d$ polynomial, we can interpret $f(n)$ as a linear form in the random variables $a_{0},\ldots,a_{d}$ whose coefficients are powers of $n$. The following theorem is the technical tool underpinning the arguments in the rest of the paper. The division into residue classes for the von Mangoldt statement will be useful for later computations involving truncated singular series.   Theorem 3.2.
+Let $t\in\mathbb{N}$ and $d\geq 1$, and let $\delta,A>0$. Let $X>0$ be a large parameter, and set $H:=\exp(X^{\delta})$. Let $n_{1},\ldots,n_{t}$ be distinct positive integers of size $|n_{i}|\leq X$, and let $M\leq(\log H)^{A}$ be a natural number. Then the following holds.
+First, for any polynomial $f_{0}\in\mathbb{Z}[x]$ of degree at most $d$, we have the asymptotic
+$\E_{\begin{subarray}{c}f\in\mathcal{P}(d,H)\\
+f\equiv f_{0}\bmod M\end{subarray}}\prod_{i=1}^{t}\Lambda(f(n_{i}))=\mathfrak{S}_{\vec{n},f_{0}\bmod M}+O_{t,d,\delta,A}((\log H)^{-A}),$
+where the singular series $\mathfrak{S}_{\vec{n},f_{0}\bmod M}$ is defined by
+$\mathfrak{S}_{\vec{n},f_{0}\bmod M}:=\left(\prod_{p\mid M}\prod_{i=1}^{t}\frac{\mathbf{1}_{f_{0}(n_{i})\neq 0\bmod p}}{1-1/p}\right)\cdot\left(\prod_{p\nmid M}\frac{p^{-(d+1)}\#\{\vec{a}\in\mathbb{F}_{p}^{d+1}:a_{0}+a_{1}n_{i}+\ldots+a_{d}n_{i}^{d}\in\mathbb{F}_{p}^{\times}~\forall i\}}{(1-1/p)^{t}}\right).$
+Second, we have the cancellation
+$\E_{f\in\mathcal{P}(d,H)}\prod_{i=1}^{t}\lambda(f(n_{i}))=O_{t,d,\delta,A}((\log H)^{-A}).$      Proof.
+We start with the Liouville statement since it is simpler. Write $f(x)=a_{d}x^{d}+\cdots a_{0}$, where $a_{0},\ldots,a_{d}$ range over the integers in $[-H,H]$. Then we can express
+$\E_{f\in\mathcal{P}(d,H)}\prod_{i=1}^{t}\lambda(f(n_{i}))=\frac{1}{(2H+1)^{d+1}}\sum_{\vec{a}\in[-H,H]^{d+1}}\prod_{i=1}^{t}\lambda(\psi_{i}(\vec{a})),$
+where the homogeneous linear forms $\psi_{i}=\dot{\psi}_{i}$ are given by
+$\psi_{i}(\vec{a}):=a_{0}+n_{i}a_{1}+\cdots+n_{i}^{d}a_{d}.$
+Since the $n_{i}$’s are distinct, the non-vanishing of the Vandermonde determinant guarantees that $\dot{\psi}_{i}$’s are in fact jointly linearly independent (not merely pairwise linearly independent). The coefficients of the linear forms have size at most $X^{d}=(\log H)^{\delta^{-1}d}$, where we view $\delta^{-1}d$ as a constant. Thus, for $A\geq\delta^{-1}d$, Theorem 3.1 tells us that
+$\E_{f\in\mathcal{P}(d,H)}\prod_{i=1}^{t}\lambda(f(n_{i}))=O_{t,d,\delta,A}((\log H)^{-A}),$
+as desired.
+We now turn to the von Mangoldt statement. Without loss of generality, we may take $f_{0}$ to be of the form $f_{0}(x)=b_{d}x^{d}+\cdots+b_{0}$ for some integers $1\leq b_{0},\ldots,b_{d}\leq M$. Then we can express $f$ as
+$f(x)=(b_{d}+Ma_{d})x^{d}+\cdots+(b_{0}+Ma_{0}),$
+where each $a_{j}$ ranges over the integers in $I_{j}=I_{j}(H,f_{0}\bmod M):=\left[\frac{-H-b_{j}}{M},\frac{H-b_{j}}{M}\right]$. Thus we can express
+$\E_{\begin{subarray}{c}f\in\mathcal{P}(d,H)\\
+f\equiv f_{0}\bmod M\end{subarray}}\prod_{i=1}^{t}\Lambda(f(n_{i}))=(1+O(M/H))\left(\frac{M}{2H}\right)^{d+1}\sum_{\vec{a}\in\prod_{j=0}^{d}I_{j}}\prod_{i=1}^{t}\Lambda(\psi_{i}(\vec{a})),$
+where now our linear forms are given by
+$\psi_{i}(\vec{a}):=Ma_{0}+Mn_{i}a_{1}+\cdots+Mn_{i}^{d}a_{d}+(b_{0}+b_{1}n_{i}+\cdots+b_{d}n_{i}^{d}).$
+Again the homogeneous parts are linearly independent by Vandermonde, and the coefficients are of size $\ll MX^{d}=(\log H)^{A+\delta^{-1}d}$. Applying Theorem 3.1 with $N=2H/M$ (say) and some $A^{\prime}\geq A+\delta^{-1}d$, we find that
+$\E_{\begin{subarray}{c}f\in\mathcal{P}(d,H)\\
+f\equiv f_{0}\bmod M\end{subarray}}\prod_{i=1}^{t}\Lambda(f(n_{i}))=(1+O(M/H))\mathfrak{S}_{\Psi}+O_{t,d,\delta,A}((\log H)^{-A})=\mathfrak{S}_{\Psi}+O_{t,d,\delta,A}((\log H)^{-A}).$
+It remains only to observe that the singular series $\mathfrak{S}_{\vec{n},f_{0}\bmod M}$ is a rewriting of the singular series $\mathfrak{S}_{\Psi}$ from Theorem 3.1. ∎
+4. Averaged polynomial Chowla
+The goal of this section is to prove Theorem 1.10. To illustrate our methods in a simpler setting, we start with a proof of Theorem 1.9.
+4.1. Liouville sums
+For the proof of Theorem 1.9, we need the following combinatorial fact about Gaussian moments (proven, e.g., in [47]).   Lemma 4.1.
+Let $k\in\mathbb{N}$. Then as $X\rightarrow\infty$, we have
+$\frac{1}{X^{k/2}}\sum_{u=1}^{k}\sum_{\begin{subarray}{c}\ell_{1},\ldots,\ell_{u}\geq 1\\
+2\mid\ell_{i}\\
+\sum_{i=1}^{u}\ell_{i}=k\end{subarray}}\frac{k!}{\ell_{1}!\cdots\ell_{u}!}\sum_{1\leq n_{1}<\ldots<n_{u}\leq X}1=C_{k}+O_{k}(X^{-1}).$      Proof of Theorem 1.9.
+Fix $d\geq 1$. We expand the quantity of interest as
+$\E_{f\in\mathcal{P}(d,H)}\left(\frac{1}{X^{1/2}}\sum_{n\leq X}\lambda(f(n))\right)^{k}=\E_{f\in\mathcal{P}(d,H)}\frac{1}{X^{k/2}}\sum_{u=1}^{k}\sum_{\begin{subarray}{c}\ell_{1},\ldots,\ell_{u}\geq 1\\
+\sum_{i=1}^{u}\ell_{i}=k\end{subarray}}\frac{k!}{\ell_{1}!\cdots\ell_{u}!}\sum_{1\leq n_{1}<\ldots<n_{u}\leq X}\prod_{i=1}^{u}\lambda(f(n_{i}))^{\ell_{i}}.$
+Since $\lambda(n)^{2}=1$ for all $n$, we care only about the parities of the $\ell_{i}$’s. We split the sum according to whether or not there is some odd $\ell_{i}$: Write
+$\E_{f\in\mathcal{P}(d,H)}\left(\frac{1}{X^{1/2}}\sum_{n\leq X}\lambda(f(n))\right)^{k}=M_{k}(X;H)+\sum_{v=1}^{k}\sum_{\begin{subarray}{c}\ell_{1},\ldots,\ell_{v}\geq 1\\
+2\nmid\ell_{i}\\
+\sum_{i=1}^{v}\ell_{i}\leq k\end{subarray}}E_{k}(\ell_{1},\ldots,\ell_{v};X;H),$
+where the main term is
+$M_{k}(X;H):=\E_{f\in\mathcal{P}(d,H)}\frac{1}{X^{k/2}}\sum_{u=1}^{k}\sum_{\begin{subarray}{c}\ell_{1},\ldots,\ell_{u}\geq 1\\
+2\mid\ell_{i}\\
+\sum_{i=1}^{u}\ell_{i}=k\end{subarray}}\frac{k!}{\ell_{1}!\cdots\ell_{u}!}\sum_{1\leq n_{1}<\ldots<n_{u}\leq X}1,$
+and for for odd $\ell_{1},\ldots,\ell_{v}$ we have defined the error term $E_{k}(\ell_{1},\ldots,\ell_{v};X;H)$ to be
+$\E_{f\in\mathcal{P}(d,H)}\frac{1}{X^{k/2}}\sum_{v^{\prime}=1}^{k-v}\sum_{\begin{subarray}{c}\ell_{1}^{\prime},\ldots,\ell_{v^{\prime}}^{\prime}\geq 1\\
+\sum_{i=1}^{v^{\prime}}\ell_{i}^{\prime}+\sum_{j=1}^{v}\ell_{j}=k\\
+2\mid\ell_{i}^{\prime}\end{subarray}}\frac{k!}{\ell_{1}!\cdots\ell_{v}!\cdot\ell_{1}^{\prime}!\cdots\ell_{v^{\prime}}!}\sum_{1\leq n_{1}<\ldots<n_{v}\leq X}\prod_{i=1}^{v}\lambda(f(n_{i})).$
+Lemma 4.1 tells us that
+$M_{k}(X;H)=C_{k}+O_{k}(X^{-1}),$
+and we will be done once we bound the error terms (of which there are only $O_{k}(1)$) as
+$E_{k}(\ell_{1},\ldots,\ell_{v};X;H)\ll_{d,\delta,k}X^{-1}.$
+The main idea is that we can swap the order of summation and then apply Theorem 3.2 to the resulting averages over $f$. To this end, write
+$E_{k}(\ell_{1},\ldots,\ell_{v};X;H)=\frac{1}{X^{k/2}}\sum_{v^{\prime}=1}^{k-v}\sum_{\begin{subarray}{c}\ell^{\prime}_{1},\ldots,\ell_{v^{\prime}}^{\prime}\geq 1\\
+\sum\ell_{i}^{\prime}+\sum\ell_{j}=k\\
+2\mid\ell_{i}^{\prime}\end{subarray}}\frac{k!}{\ell_{1}!\cdots\ell_{v}!\cdot\ell_{1}^{\prime}!\cdots\ell_{v^{\prime}}^{\prime}!}\sum_{1\leq n_{1}<\ldots<n_{v}\leq X}\E_{f\in\mathcal{P}(d,H)}\prod_{i=1}^{v}\lambda(f(n_{i})).$
+Due to the choice of $H$ and the upper bound on the $n_{i}$’s, Theorem 3.2 lets us control the inner averages over $f$ as
+$\E_{f\in\mathcal{P}(d,H)}\prod_{i=1}^{v}\lambda(f(n_{i}))\ll_{d,\delta,v,A}(\log H)^{-A},$
+which is $\ll_{d,\delta,k,B}X^{-B}$ (by choosing $A$ suitably depending on $\delta,B$). Summing over the at most $X^{v}$ possibilities for the $n_{i}$’s and the $O_{k}(1)$ choices for the remaining parameters, we conclude that each
+$E_{k}(\ell_{1},\ldots,\ell_{v};X;H)\ll_{d,\delta,k,B}X^{-k/2+v-B},$
+which is safely $\ll_{d,\delta,k}X^{-1}$ for a suitable choice of $B$ (e.g., $B=k+1$). This completes the proof.
+∎
+4.2. Sign patterns
+The proof of Theorem 1.10 follows the same general strategy as the proof of Theorem 1.9, but we must replace Lemma 4.1 with more complicated counting arguments. The connection goes as follows. It is straightforward to show that the equidistribution of Liouville sign patterns is equivalent to Chowla’s Conjecture for polynomials of the form $f(x)=(x+a_{1})\cdots(x+a_{t})$; more precisely, the equidistribution of Liouville sign patterns of length $s$ is equivalent to Chowla’s Conjecture for all polynomials $f(x)=(x+a_{1})\cdots(x+a_{t})$ with $1\leq a_{1}<\cdots<a_{t}\leq s$. The forward implication is immediate, and the backward implication follows from the important observation that for any $(\epsilon_{1},\ldots,\epsilon_{s})\in\{-1,1\}^{s}$, we have
+(4.1)  $2^{-s}\prod_{i=1}^{s}(1+\epsilon_{i}\lambda(n_{i}))=\begin{cases}1,&\text{if }\lambda(n_{i})=\epsilon_{i}\text{ for all $i$};\\
+0,&\text{otherwise}.\end{cases}$
+In the setting of Theorem 1.10, this identity implies that
+(4.2)  $\#\{n\leq X:(\lambda(f(n+1)),\ldots,\lambda(f(n+s)))=(\epsilon_{1},\ldots,\epsilon_{s})\}=2^{-s}\sum_{n\leq X}\prod_{i=1}^{s}(1+\epsilon_{i}\lambda(f(n+i)));$
+the advantage of this maneuver is that expanding out the product and averaging over $f$ gives a sum of several expressions, each of the type that we analyzed in the previous subsection.   Proof of Theorem 1.10.
+We wish to estimate the moments of
+(4.3)  $\frac{\#\{n\leq X:(\lambda(f(n+1)),\ldots,\lambda(f(n+s)))=(\epsilon_{1},\ldots,\epsilon_{s})\}-2^{-s}X}{X^{1/2}}$
+as $f$ ranges over $\mathcal{P}(d,H)$. Expanding the product in (4.2), we can express this quantity as
+$\frac{2^{-s}}{X^{1/2}}\sum_{n\leq X}\sum_{\emptyset\neq T\subseteq[s]}\prod_{i\in T}\epsilon_{i}\lambda(f(n+i)));$
+notice that $T=\emptyset$ corresponds to the “main term” $2^{-s}X$ that we subtracted off. Now the $k$-th moment of this random variable is
+(4.4)  $\left(\frac{2^{-s}}{X^{1/2}}\right)^{k}\E_{f\in\mathcal{P}(d,H)}\left(\sum_{n\leq X}\sum_{\emptyset\neq T\subseteq[s]}\prod_{i\in T}\epsilon_{i}\lambda(f(n+i)))\right)^{k},$
+which we can expand as
+$\left(\frac{2^{-s}}{X^{1/2}}\right)^{k}\sum_{n_{1},\ldots,n_{k}\leq X}\sum_{\emptyset\neq T_{1},\ldots,T_{k}\subseteq[s]}\E_{f\in\mathcal{P}(d,H)}\prod_{(i,j):i\in T_{j}}\epsilon_{i}\lambda(f(n_{j}+i)).$
+For each fixed choice of $n_{1},\ldots,n_{k},T_{1},\ldots,T_{k}$, we will estimate the contribution of the term
+$\prod_{(i,j):i\in T_{j}}\epsilon_{i}\cdot\E_{f\in\mathcal{P}(d,H)}\prod_{(i,j):i\in T_{j}}\lambda(f(n_{j}+i)).$
+As in the proof of Theorem 1.9, whether this contribution goes towards a main term or towards an error term depends on the form of the multiset $\{n_{j}+i:i\in T_{j}\}$. Say that a multiset is even if all of its elements appear with even multiplicity. Theorem 3.2 tells us that
+$\E_{f\in\mathcal{P}(d,H)}\prod_{(i,j):i\in T_{j}}\lambda(f(n_{j}+i))=\begin{cases}1,&\text{if the multiset $\{n_{j}+i:i\in T_{j}\}$ is even;}\\
+O_{d,\delta,s,k,A}((\log H)^{-A}),&\text{otherwise}.\end{cases}$
+Since there are at most $X^{k}2^{sk}$ choices of $n_{1},\ldots,n_{k},T_{1},\ldots,T_{k}$, the total contribution to (4.4) of the non-even multisets is
+$\ll_{d,\delta,s,k,A}\left(\frac{2^{-s}}{X^{1/2}}\right)^{k}X^{k}2^{sk}\cdot(\log H)^{-A},$
+which is comfortably $O_{d,\delta,s,k}(X^{-1})$ if we choose $A$ sufficiently large in terms of $\delta,k$. We are left with the contribution of the even multisets, and we conclude that (4.4) is equal to
+$\left(\frac{2^{-s}}{X^{1/2}}\right)^{k}\sum_{\emptyset\neq T_{1},\ldots,T_{k}\subseteq[s]}\left(\prod_{(i,j):i\in T_{j}}\epsilon_{i}\right)\cdot\Bigl|\Bigl\{\begin{subarray}{c}\displaystyle(n_{1},\ldots,n_{k}):\text{ the multiset}\\
+\displaystyle\{n_{j}+i:i\in T_{j}\}\text{ is even}\end{subarray}\Bigr\}\Bigr|+O_{d,\delta,s,k}(X^{-1}).$
+We pause to consider the analogous problem with $\lambda(f(1)),\lambda(f(2)),\ldots$ replaced by a sequence of independently random $\pm 1$’s. Let $y(1),y(2),\ldots\in\{-1,1\}$ be chosen independently and uniformly at random. The same argument that led to (4.4) tells us that the $k$-th moment of the quantity
+(4.5)  $\frac{\#\{n\leq X:(y(n+1),\ldots,y(n+s))=(\epsilon_{1},\ldots,\epsilon_{s})\}-2^{-s}X}{X^{1/2}}$
+is precisely
+$\left(\frac{2^{-s}}{X^{1/2}}\right)^{k}\E_{\vec{y}}\left(\sum_{n\leq X}\sum_{\emptyset\neq T\subseteq[s]}\prod_{i\in T}\epsilon_{i}y(n+i))\right)^{k},$
+where $\E_{\vec{y}}$ denotes the expectation over $\vec{y}=(y(1),\ldots,y({X+s}))$ drawn uniformly at random from $\{-1,1\}^{X+s}$ Expanding and swapping the order of summation gives
+$\left(\frac{2^{-s}}{X^{1/2}}\right)^{k}\sum_{n_{1},\ldots,n_{k}\leq X}\sum_{\emptyset\neq T_{1},\ldots,T_{k}\subseteq[s]}\prod_{(i,j):i\in T_{j}}\epsilon_{i}\cdot\E_{\vec{y}}\prod_{(i,j):i\in T_{j}}y(n_{j}+i).$
+The inner expectation is $1$ when the multiset $\{n_{j}+i:i\in T_{j}\}$ is even, and it is $0$ otherwise, so we can rewrite this $k$-th moment as
+(4.6)  $\left(\frac{2^{-s}}{X^{1/2}}\right)^{k}\sum_{\emptyset\neq T_{1},\ldots,T_{k}\subseteq[s]}\left(\prod_{(i,j):i\in T_{j}}\epsilon_{i}\right)\cdot\Bigl|\Bigl\{\begin{subarray}{c}\displaystyle(n_{1},\ldots,n_{k}):\text{ the multiset}\\
+\displaystyle\{n_{j}+i:i\in T_{j}\}\text{ is even}\end{subarray}\Bigr\}\Bigr|,$
+which agrees (up to $+o(1)$) with what appeared in the Liouville setting.
+Thus, if one of the quantities in (4.3), (4.5) has a limiting distribution as $X\to\infty$ that is determined by its moments, then these two quantities have the same limiting distribution. Indeed, it is a consequence of the so-called “$m$-dependent central limit theorem” of Hoeffding and Robbins [19] that the limiting distribution of the quantity in (4.5) is a Gaussian with mean zero; since Gaussians are determined by their moments, it follows that the quantity in (4.3) has the same limiting distribution. The result of Hoeffding and Robbins also provides a way to compute the variance of this Gaussian in terms of certain covariances, and one can conclude the proof of Theorem 1.10 by appealing to their work. For the sake of completeness and simplicity, we will also provide a direct combinatorial argument for estimating the moments in (4.6).
+It will be convenient to use some language from graph theory for bookkeeping. Fix a choice of $T_{1},\ldots,T_{k}$, and consider the complete multipartite graph $G=G(T_{1},\ldots,T_{k})$ with partite sets $T_{1},\ldots,T_{k}$. For each choice of $n_{1},\ldots,n_{k}$, we can obtain a subgraph $G^{\prime}=G^{\prime}(T_{1},\ldots,T_{k},n_{1},\ldots,n_{k})$ of $G$ by keeping the edge between the vertex $i_{1}$ in part $T_{j_{1}}$ and the vertex $i_{2}$ in part $T_{j_{2}}$ if and only if $n_{j_{1}}+i_{1}=n_{j_{2}}+i_{2}$. In this language, the multiset $\{n_{j}+i:i\in T_{j}\}$ is even if and only if the graph $G^{\prime}$ has a perfect matching. Such a perfect matching can exist only when $|T_{1}|+\cdots+|T_{k}|$ is even, so we restrict our attention to choices of $T_{1},\ldots,T_{k}$ for which this is the case.
+Fix a subgraph $G^{*}$ of $G$ that contains a perfect matching. We will estimate the number of tuples $(n_{1},\ldots,n_{k})$ for which $G^{\prime}(T_{1},\ldots,T_{k},n_{1},\ldots,n_{k})=G^{*}$. Consider the auxiliary graph $J$ with the vertex set $[k]$, where vertices $j_{1},j_{2}$ are adjacent if and only if $G^{*}$ contains an edge connecting $T_{j_{1}}$ and $T_{j_{2}}$. It is clear that $J$ has no isolated vertices (due to $G^{*}$ containing a perfect matching), so $J$ has some number $c\leq k/2$ of connected components. The connected components of $J$ partition $[k]$. For any connected component of $J$ with vertex set $U\subseteq[k]$, the corresponding edges of $G^{*}$ place linear constraints on $\{n_{j}:j\in U\}$, and specifying the value of $n_{j}$ for any single $j\in U$ determines the value of $n_{j}$ for every other $j\in U$; thus there are at most $X$ possible choices for the tuple $(n_{j})_{j\in U}$. In total, the number of tuples $(n_{1},\ldots,n_{j})$ with $G^{\prime}=G^{*}$ is at most $X^{c}$. There are $O_{s,k}(1)$ possibilities for graphs $G,G^{*}$, so the contribution to (4.6) of the $G^{*}$’s with $c<k/2$ is
+$\ll_{s,k}\left(\frac{2^{-s}}{X^{1/2}}\right)^{k}X^{k/2-1}\ll_{s,k}(X^{-1}).$
+It remains to consider the contribution of the graphs $G^{*}$ such that the auxiliary graph $J$ has exactly $c=k/2$ connected components. In this case, the graph $J$ must be a perfect matching, and for each each edge $(j_{1},j_{2})$ in $J$, the graph $G^{*}$ must contain a perfect matching between the vertex sets $T_{j_{1}},T_{j_{2}}$. This is possible exactly when the sets $T_{j_{1}},T_{j_{2}}$ are translates of one another, in which case there are $X-O_{s}(1)$ choices for the pair $(n_{j_{1}},n_{j_{2}})$. (The corresponding edges of $G^{*}$ match the $\ell$-th smallest element of $T_{j_{1}}$ with the $\ell$-th smallest element of $T_{j_{2}}$ for all $\ell$.) This gives $(X-O_{s}(1))^{k/s}$ choices for $(n_{1},\ldots,n_{s})$ such that $G^{\prime}$ contains $G^{*}$, and by the considerations of the previous paragraph the contribution where $G^{\prime}$ properly contains $G^{*}$ is negligible. Thus, the contribution to (4.6) of each such $G^{*}$ is
+$\left(\frac{2^{-s}}{X^{1/2}}\right)^{k}\left(\prod_{(i,j):i\in T_{j}}\epsilon_{i}\right)\cdot(X-O_{s}(1))^{k/2}+O_{s,k}(X^{-1})=2^{-sk}\left(\prod_{(i,j):i\in T_{j}}\epsilon_{i}\right)+O_{s,k}(X^{-1}).$
+The total number of possibilities for the graph $J$ is the number of perfect matchings of $[k]$, namely, $C_{k}=(k-1)!!$. Consider the contribution to (4.6) of all of the choices of $T_{1},\ldots T_{k}$ corresponding to a given perfect matching $J$; this is independent of $J$ (since the elements of $[k]$ can be relabeled), so we can estimate (4.6) as $C_{k}$ times the contribution from a single fixed $J$, say, the graph $J_{0}$ with the edges $(1,2),(3,4),\ldots,(k-1,k)$. The sum over such tuples $(T_{1},\ldots,T_{k})$ splits as a product over the edges of $J_{0}$, and we can write (4.6) as
+$C_{k}\cdot 2^{-sk}\cdot\left(\sum_{\begin{subarray}{c}\emptyset\neq T_{1},T_{2}\subseteq[s]\\
+\text{translates}\end{subarray}}\prod_{i\in T_{1}}\epsilon_{i}\cdot\prod_{i\in T_{2}}\epsilon_{i}\right)^{k/2}+O_{s,k}(X^{-1}),\vskip-7.11317pt$
+as desired. ∎
+5. Moments for averaged Bateman–Horn
+In this section we establish Theorem 1.1. The methods are similar to those of the previous section, but the computation is considerably more involved due to the presence of a main term. Recall that $H=\exp(X^{\delta})$ for some $0<\delta<1$.   Proof of Theorem 1.1.
+Set $w=w(X):=(\log X)/(\log\log X)$. We want to bound the $k$-th moment
+$\E_{f\in\mathcal{P}(d,H)}\left(\frac{1}{X}\sum_{n\leq X}\Lambda(f(n))-\mathfrak{S}_{f}(w)\right)^{k}=\E_{f\in\mathcal{P}(d,H)}\sum_{j=0}^{k}(-1)^{j}\binom{k}{j}\mathfrak{S}_{f}(w)^{k-j}X^{-j}\sum_{n_{1},\ldots,n_{j}\leq X}\prod_{i=1}^{j}\Lambda(f(n_{i})).$
+Switching the order of summation, we can rewrite this as
+$\sum_{j=0}^{k}(-1)^{j}\binom{k}{j}X^{-j}S_{j}(X;H),$
+where for each $0\leq j\leq k$ we have set
+$S_{j}(X;H):=\sum_{n_{1},\ldots,n_{j}\leq X}\E_{f\in\mathcal{P}(d,H)}\mathfrak{S}_{f}(w)^{k-j}\prod_{i=1}^{j}\Lambda(f(n_{i})).$
+Our intermediate goal is to show that for each $j\geq 1$, the sum $S_{j}(X;H)$ is dominated by the contribution where $n_{1},\ldots,n_{j}$ are all distinct. This distinctness will then facilitate the application of our main tool Theorem 3.2. The final step of the argument consists of exhibiting cancellation in the resulting sums of singular series. The details are as follows.
+For $1\leq\ell\leq j$, consider the contribution
+$S_{j,\ell}(X;H):=\sum_{\begin{subarray}{c}n_{1},\ldots,n_{j}\leq X\\
+\#\{n_{1},\ldots,n_{j}\}=\ell\end{subarray}}\E_{f\in\mathcal{P}(d,H)}\mathfrak{S}_{f}(w)^{k-j}\prod_{i=1}^{j}\Lambda(f(n_{i}))$
+from tuples $(n_{1},\ldots,n_{j})$ containing exactly $\ell$ distinct numbers. There are at most $X^{\ell}$ choices for the set $\{n_{1},\ldots,n_{j}\}$, and each such set corresponds to $O_{k}(1)$ tuples $(n_{1},\ldots,n_{j})$, so in total we are summing over $O_{k}(X^{\ell})$ tuples. Lemma 2.1 tells us that for any $\varepsilon>0$, we have $\mathfrak{S}_{f}(w)\ll_{d,k,\varepsilon}X^{\varepsilon/k}$ for all $f\in\mathcal{P}(d,H)$, so certainly $\mathfrak{S}_{f}(w)^{k-j}\ll_{d,k,\varepsilon}X^{\varepsilon}$. Finally, we have
+$\Lambda(f(n))\leq\log(2HX^{d})\leq X^{\delta}+d\log X+\log(2)\ll_{d,\delta}X^{\delta}$
+for all $f\in\mathcal{P}(d,H)$ and $n\leq X$. In total we have
+$S_{j,\ell}(X,H)\ll_{d,\delta,k,\varepsilon}X^{\ell+\varepsilon+j\delta}.$
+If $\ell<j$, then this exponent is at most $j-1+\varepsilon+k\delta$; since $k\delta<1$ by assumption, we can choose $\varepsilon>0$ sufficiently small (depending on $\delta,k$) that the exponent is strictly smaller than $j$, which gives
+$S_{j,\ell}(X;H)\ll_{d,\delta,k}X^{j-\gamma}$
+for some $\gamma=\gamma(\delta,k)>0$.
+Our next goal is to evaluate $S_{j,j}(X;H)$ using Theorem 3.2. Fix a tuple $\vec{n}=(n_{1},\ldots,n_{j})$ of distinct positive integers of size at most $X$, and consider the average
+$S_{j}(X,H;\vec{n}):=\E_{f\in\mathcal{P}(d,H)}\mathfrak{S}_{f}(w)^{k-j}\prod_{i=1}^{j}\Lambda(f(n_{i})).$
+Again splitting the expectation modulo $P=P(w)$ (see Section 2.1), we obtain
+$S_{j}(X,H;\vec{n})=\E_{f_{0}\bmod{P}}(1+O_{d}(P/H))\cdot\mathfrak{S}_{f_{0}}(w)^{k-j}\E_{\begin{subarray}{c}f\in\mathcal{P}(d,H)\\
+f\equiv f_{0}\bmod P\end{subarray}}\prod_{i=1}^{j}\Lambda(f(n_{i})).$
+From $P\sim\exp(\log X/\log\log X)\ll X$ we see that $P,n_{1},\ldots,n_{j}\ll_{\delta}\log(H)^{A^{\prime}}$ for some $A^{\prime}>0$, so we can use Theorem 3.2 (with $M=P$) to evaluate the inner expectation. We obtain
+$\displaystyle S_{j}(X,H;\vec{n})$ $\displaystyle=\E_{f_{0}\bmod{P}}(1+O_{d}(P/H))\mathfrak{S}_{f_{0}}(w)^{k-j}(\mathfrak{S}_{\vec{n},f_{0}\bmod P}+O_{d,k,A}((\log H)^{-2A}))$
+$\displaystyle=\E_{f_{0}\bmod{P}}\mathfrak{S}_{f_{0}}(w)^{k-j}\mathfrak{S}_{\vec{n},f_{0}\bmod P}+O_{d,k,A}((\log H)^{-A}),$
+where we used Lemma 2.1 to pass to the second line. Putting everything together gives
+$\displaystyle S_{j,j}(X;H)$ $\displaystyle=\sum_{\begin{subarray}{c}n_{1},\ldots,n_{j}\leq X\\
+\textrm{distinct}\end{subarray}}S_{j}(X,H;\vec{n})$
+$\displaystyle=\sum_{\begin{subarray}{c}n_{1},\ldots,n_{j}\leq X\\
+\textrm{distinct}\end{subarray}}\E_{f_{0}\bmod{P}}\mathfrak{S}_{f_{0}}(w)^{k-j}\mathfrak{S}_{\vec{n},f_{0}\bmod P}+O_{d,k,A}(X^{j}\log(H)^{-A}).$
+Since $\log(H)\gg X^{\delta}$, a suitable choice of $A$ lets us bound the error term by $O_{d,\delta,k}(X^{j-1})$.
+We now turn to the main term of $S_{j,j}(X;H)$. We truncate the singular series $\mathfrak{S}_{\vec{n},f_{0}\bmod P}$ and split the $n_{i}$’s into arithmetic progressions modulo $P$. The key to the calculation will be that the average over $\vec{n}\bmod{P}$ of the truncation of $\mathfrak{S}_{\vec{n},f_{0}\bmod P}$ precisely matches $\mathfrak{S}_{f_{0}}(w)^{j}$. Since this singular series $\mathfrak{S}_{\vec{n},f_{0}\bmod P}$ converges absolutely, we may safely write
+$\mathfrak{S}_{\vec{n},f_{0}\bmod P}=(1+O(w^{-1}))\prod_{p\leq w}\prod_{i=1}^{j}\frac{\mathbf{1}_{f_{0}(n_{i})\in\mathbb{F}_{p}^{\times}}}{1-1/p};$
+notice that the product depends only on $\vec{n}\bmod{P}$. So our main term from above can be written as
+$(1+O(w^{-1}))\E_{f_{0}\bmod P}\sum_{\vec{m}\bmod P}\mathfrak{S}_{f_{0}}(w)^{k-j}\prod_{p\leq w}\prod_{i=1}^{j}\frac{\mathbf{1}_{f_{0}(m_{i})\in\mathbb{F}_{p}^{\times}}}{1-1/p}\sum_{\begin{subarray}{c}n_{1},\ldots,n_{j}\leq X\\
+\textrm{distinct}\\
+\vec{n}\equiv\vec{m}\bmod P\end{subarray}}1.$
+For each choice of $\vec{m}$, the number of $\vec{n}$’s in the sum is
+$(X/P)^{j}+O_{j}(X^{j-1})=(1+O_{k}((\log X)^{-1}))(X/P)^{j}$
+(recall $P\sim\exp(\log X/\log\log X)\ll_{\varepsilon}X^{\varepsilon}$ for all $\varepsilon>0$), and we can simplify our main term as
+$(1+O_{k}(w^{-1}))X^{j}\E_{f_{0}\bmod P}\E_{\vec{m}\bmod P}\mathfrak{S}_{f_{0}}(w)^{k-j}\prod_{p\leq w}\prod_{i=1}^{j}\frac{\mathbf{1}_{f_{0}(m_{i})\in\mathbb{F}_{p}^{\times}}}{1-1/p}.$
+Here we have again used (the argument from) Lemma 2.1 to upper-bound $\mathfrak{S}_{f_{0}}(w)$ for the error term. Bringing the average over $\vec{m}$ inside the product over $p,i$, we find that
+$\E_{\vec{m}\bmod P}\prod_{p\leq w}\prod_{i=1}^{j}\frac{\mathbf{1}_{f_{0}(m_{i})\in\mathbb{F}_{p}^{\times}}}{1-1/p}=\prod_{p\leq w}\prod_{i=1}^{j}\frac{p^{-1}\#\{m_{i}\bmod p:f_{0}(m_{i})\in\mathbb{F}_{p}^{\times}\}}{1-1/p}=\mathfrak{S}_{f_{0}}(w)^{j}.$
+Reinstating the average over $f_{0}$, we conclude that
+$S_{j,j}(X;H)=(1+O(w^{-1}))X^{j}\E_{f_{0}\bmod P}\mathfrak{S}_{f_{0}}(w)^{k}+O_{d,\delta,k}(X^{j-1/2})$
+for $j\geq 1$. Observe that $X^{j-1/2}=O(w^{-1})\cdot X^{j}\E_{f_{0}\bmod P}\mathfrak{S}_{f_{0}}(w)^{k}$, so we can drop the second error term here.
+The only remaining term, corresponding to $j=0$, is
+$S_{0}(X;H)=\E_{f\in\mathcal{P}(d,H)}\mathfrak{S}_{f}(w)^{k}.$
+Since $P\ll_{\varepsilon}X^{\varepsilon}$ for all $\varepsilon>0$, we easily obtain
+$S_{0}(X;H)=\E_{f_{0}\bmod P}\mathfrak{S}_{f_{0}}(w)^{k}+O_{\varepsilon}(H^{-1}X^{\varepsilon}).$
+Recall that $H=\exp(X^{\delta})$, so this error is much smaller than $O(X^{-1/2}).$
+Putting everything together, we have
+$\displaystyle\E_{f\in\mathcal{P}(d,H)}$ $\displaystyle\left(\frac{1}{X}\sum_{n\leq X}\Lambda(f(n))-\mathfrak{S}_{f}(w)\right)^{k}=\sum_{j=0}^{k}(-1)^{j}\binom{k}{j}X^{-j}S_{j}(X;H)$
+$\displaystyle=\sum_{j=0}^{k}(-1)^{j}\binom{k}{j}(1+O(w^{-1}))\E_{f_{0}\bmod P}\mathfrak{S}_{f_{0}}(w)^{k}+O_{d,\delta,k,A}(X^{-1/2}+(\log X)^{-A}).$
+The main terms cancel perfectly due to the identity $\sum_{j=0}^{k}(-1)^{j}\binom{k}{j}=0$, and the remaining error terms have size
+$\ll_{d,\delta,k}w^{-1}\E_{f_{0}\bmod P}\mathfrak{S}_{f_{0}}(w)^{k}+(\log X)^{-1}.$
+Lemma 2.1 gives $\mathfrak{S}_{f_{0}}(w)\ll\log w$ pointwise, and (with plenty of room to spare) we obtain the desired upper bound $O_{d,\delta,k}(w^{-1+o(1)})=O_{d,\delta,k}((\log X)^{-1+o(1)})$. ∎
+6. Prime tuples on average
+Our goal is to prove the following refinement of Theorem 1.3; the latter corresponds to the special case $w(X)=(\log X)/(\log\log X)$.   Theorem 6.1.
+Let $d\geq 1$ be an integer and let $0<\delta<1$ be a real. Set $H=H(X):=\exp(X^{\delta})$, and suppose that $w=w(X)\leq(\log X)/(\log\log X)$. Let $1\leq k<1/\delta$ be an integer, and let $\alpha>0$ be a real. Then for any distinct integers $\ell_{1},\ldots,\ell_{k}$ of size at most $X^{\alpha}$, we have
+$\E_{f\in\mathcal{P}(d,H)}\left|\frac{1}{X}\sum_{n\leq X}\prod_{i=1}^{k}\Lambda(f(n+\ell_{i}))-\mathfrak{S}_{f,\vec{\ell}}\,(w)\right|^{2}=O_{d,\delta,\alpha,k}(w^{-1+o_{k}(1)}).$      Proof.
+Unsurprisingly, we first expand the square as
+$\E_{f\in\mathcal{P}(d,H)}\left|\frac{1}{X}\sum_{n\leq X}\prod_{i=1}^{k}\Lambda(f(n+\ell_{i}))-\mathfrak{S}_{f,\vec{\ell}}\,(w)\right|^{2}=\E_{f\in\mathcal{P}(d,H)}\frac{1}{X^{2}}\sum_{n_{1},n_{2}\leq X}\prod_{i=1}^{k}\Lambda(f(n_{1}+\ell_{i}))\Lambda(f(n_{2}+\ell_{i}))\\
+-\E_{f\in\mathcal{P}(d,H)}\frac{2}{X}\mathfrak{S}_{f,\vec{\ell}}\,(w)\sum_{n\leq X}\prod_{i=1}^{k}\Lambda(f(n+\ell_{i}))+\E_{f\in\mathcal{P}(d,H)}\mathfrak{S}_{f,\vec{\ell}}\,(w)^{2}.$
+We will see that the second term is approximately twice the size of the last term. Again, set $P:=P(w)$ and recall that $\mathfrak{S}_{f,\vec{\ell}}\,(w)$ depends only on $f\bmod P$; with this in mind, we will split the expectation over $f$ into residue classes modulo $P$. Recall that $P\ll\exp(\log X/\log\log X)=X^{o(1)}$. Hence an application of Theorem 3.2 gives
+$\frac{2}{X}\E_{f\in\mathcal{P}(d,H)}\mathfrak{S}_{f,\vec{\ell}}\,(w)\sum_{n\leq X}\prod_{i=1}^{k}\Lambda(f(n+\ell_{i}))\\
+=\frac{2}{X}\E_{f_{0}\bmod P}\mathfrak{S}_{f_{0},\vec{\ell}}\,(w)\sum_{n\leq X}\E_{\begin{subarray}{c}f\in\mathcal{P}(d,H)\\
+f\equiv f_{0}\bmod P\end{subarray}}\prod_{i=1}^{\ell}\Lambda(f(n+\ell_{i}))+O_{d}(P/H)\\
+=\frac{2}{X}\E_{f_{0}\bmod P}\mathfrak{S}_{f_{0},\vec{\ell}}\,(w)\sum_{n\leq X}\mathfrak{S}_{n+\vec{\ell},f_{0}\bmod P}+O_{d,\delta,\alpha,k,A}(\log(H)^{-A}).$
+Since $H=\exp(X^{\delta})$, we can bound the error term by $O_{d,\delta,\alpha,k}(X^{-1})$.
+The next task is evaluating the sum of singular series. Recall that we may truncate $\mathfrak{S}_{n+\vec{\ell},f_{0}\bmod P}$ since the singular series converges absolutely. In particular, we have
+$\mathfrak{S}_{n+\vec{\ell},f_{0}\bmod P}=(1+O_{k}(w^{-1}))\prod_{p\leq w}\prod_{i=1}^{k}\frac{\mathbf{1}_{f_{0}(n+\ell_{i})\in\mathbb{F}_{p}^{\times}}}{1-1/p},$
+where (for fixed $f_{0}$) the product depends only on $n\bmod P$. Hence
+$\frac{2}{X}\E_{f_{0}\bmod P}\mathfrak{S}_{f_{0},\vec{\ell}}\,(w)\sum_{n\leq X}\mathfrak{S}_{n+\vec{\ell},f_{0}\bmod P}\\
+=\frac{2(1+O_{k}(w^{-1}))}{P^{d+1}}\sum_{f_{0},n_{0}\bmod P}\mathfrak{S}_{f_{0},\vec{\ell}}\,(w)\prod_{p\leq w}\prod_{i=1}^{k}\frac{\mathbf{1}_{f_{0}(n+\ell_{i})\in\mathbb{F}_{p}^{\times}}}{1-1/p}\cdot\frac{1}{X}\sum_{\begin{subarray}{c}n\leq X\\
+n\equiv n_{0}\bmod P\end{subarray}}1\\
+=\frac{2(1+O_{k}(w^{-1}))}{P^{d+1}}\sum_{f_{0}\bmod P}\mathfrak{S}_{f_{0},\vec{\ell}}\,(w)\prod_{p\leq w}\left(\frac{p^{-1}\#\{n\in\mathbb{F}_{p}:f_{0}(n+\ell_{i})\in\mathbb{F}_{p}^{\times}~\forall i\}}{(1-1/p)^{k}}\right)+O_{k}(X^{-9/10})\\
+=2(1+O_{k}(w^{-1}))\E_{f_{0}\bmod P}\mathfrak{S}_{f_{0},\vec{\ell}}\,(w)^{2}+O_{k}(X^{-9/10}).$
+In obtaining the error term we used the fact that $P\ll_{\varepsilon}X^{\varepsilon}$ for all $\varepsilon>0$ and the pointwise upper bound on $\mathfrak{S}_{f_{0},\vec{\ell}}\,(w)$ from Lemma 2.1. At the same time,
+$\E_{f\in\mathcal{P}(d,H)}\mathfrak{S}_{f,\vec{\ell}}\,(w)^{2}=(1+O_{d}(P/H))\E_{f_{0}\bmod P}\mathfrak{S}_{f_{0},\vec{\ell}}\,(w)^{2}\E_{\begin{subarray}{c}f\in\mathcal{P}(d,H)\\
+f\equiv f_{0}\bmod P\end{subarray}}1=\E_{f_{0}\bmod P}\mathfrak{S}_{f_{0},\vec{\ell}}\,(w)^{2}+O(H^{-1/2}).$
+Thus, inserting the pointwise bound $\mathfrak{S}_{f_{0},\vec{\ell}}\,(w)\ll(\log w)^{k}=w^{o_{k}(1)}$ from Lemma 2.1, we find that the quantity in the statement of Theorem 6.1 is equal to
+$\frac{1}{X^{2}}\E_{f\in\mathcal{P}(d,H)}\sum_{n_{1},n_{2}\leq X}\prod_{i=1}^{k}\Lambda(f(n_{1}+\ell_{i}))\Lambda(f(n_{2}+\ell_{i}))-\E_{f_{0}\bmod P}\mathfrak{S}_{f_{0},\vec{\ell}}\,(w)^{2}+O(w^{-1+o_{k}(1)});$
+it remains to bound this quantity
+We separate the diagonal and off-diagonal contributions in the first sum. The diagonal terms are the pairs $(n_{1},n_{2})$ satisfying
+$\{n_{1}+\ell_{i}:1\leq i\leq k\}\cap\{n_{2}+\ell_{i}:1\leq i\leq k\}\neq\emptyset.$
+We can bound the diagonal contribution by
+$\frac{1}{X^{2}}\sum_{j=1}^{k}\log(HX^{d})^{j}\sum_{\begin{subarray}{c}n_{1},n_{2}\leq X\\
+|(n_{1}+\vec{\ell})\cap(n_{2}+\vec{\ell})|=j\end{subarray}}\E_{f\in\mathcal{P}(d,H)}\prod_{i=1}^{k}\Lambda(f(n_{1}+\ell_{i}))\prod_{n_{2}+\ell_{i}\not\in n_{1}+\vec{\ell}}\Lambda(f(n_{2}+\ell_{i})).$
+Using either Theorem 3.2 or an upper-bound sieve, we can bound the latter by
+(6.1)  $\ll_{k,\varepsilon}\frac{1}{X^{2}}\sum_{j=1}^{k}\log(HX^{d})^{j}\sum_{\begin{subarray}{c}n_{1},n_{2}\leq X\\
+|(n_{1}+\vec{\ell})\cap(n_{2}+\vec{\ell})|=j\end{subarray}}X^{\varepsilon}\ll_{\delta,k}X^{\delta k-1+\varepsilon}.$
+Since $\delta<1/k$, the diagonal contribution is $\ll_{k,\varepsilon^{\prime}}X^{\varepsilon^{\prime}}$.
+The off-diagonal terms are those with $(n_{1}+\vec{\ell})\cap(n_{2}+\vec{\ell})=\emptyset$. In this case, a direct application of Theorem 3.2 gives
+$\frac{1}{X^{2}}\sum_{\begin{subarray}{c}n_{1},n_{2}\leq X\\
+(n_{1}+\vec{\ell})\cap(n_{2}+\vec{\ell})=\emptyset\end{subarray}}\E_{f\in\mathcal{P}(d,H)}\prod_{i=1}^{k}\Lambda(f(n_{1}+\ell_{i}))\Lambda(f(n_{2}+\ell_{i}))\\
+=\frac{1}{X^{2}}\sum_{\begin{subarray}{c}n_{1},n_{2}\leq X\\
+(n_{1}+\vec{\ell})\cap(n_{2}+\vec{\ell})=\emptyset\end{subarray}}\mathfrak{S}_{n_{1}+\vec{\ell},n_{2}+\vec{\ell}}\,+O_{d,k,A}((\log H)^{-A}),$
+where the singular series is given by
+$\mathfrak{S}_{n_{1}+\vec{\ell},n_{2}+\vec{\ell_{2}}}:=\prod_{p}\left(\frac{p^{-d-1}\#\{f_{0}\in\mathbb{F}_{p}[x]:\deg(f_{0})\leq d;f_{0}(n_{1}+\ell_{i}),f_{0}(n_{2}+\ell_{i})\in\mathbb{F}_{p}^{\times}~\forall i\}\}}{(1-1/p)^{2k}}\right).$
+As $d\geq 1$, this singular series converges absolutely, and truncating it at $w$ yields the estimate
+$\mathfrak{S}_{n_{1}+\vec{\ell},n_{2}+\vec{\ell}}=(1+O(w^{-1}))\prod_{p\leq w}\frac{1}{p^{d+1}}\sum_{f_{0}\bmod p}~\prod_{i=1}^{k}\frac{\mathbf{1}_{f_{0}(n_{1}+\ell_{i})\in\mathbb{F}_{p}^{\times}}}{(1-1/p)}\cdot\frac{\mathbf{1}_{f_{0}(n_{2}+\ell_{i})\in\mathbb{F}_{p}^{\times}}}{(1-1/p)}.$
+This product depends only on $n_{1},n_{2}\bmod P$, so the main term of the off-diagonal contribution can be written as
+$(1+O(w^{-1}))\frac{1}{P^{d+1}}\sum_{f_{0}\bmod P}\sum_{n_{1}^{\prime},n_{2}^{\prime}\bmod P}\prod_{p\leq w}\prod_{i=1}^{k}\frac{\mathbf{1}_{f_{0}(n_{1}^{\prime}+\ell_{i})\in\mathbb{F}_{p}^{\times}}}{(1-1/p)}\frac{\mathbf{1}_{f_{0}(n_{2}^{\prime}+\ell_{i})\in\mathbb{F}_{p}^{\times}}}{(1-1/p)}\times\frac{1}{X^{2}}\sum_{\begin{subarray}{c}n_{1},n_{2}\leq X\\
+n_{i}\equiv n_{i}^{\prime}\bmod P\\
+(n_{1}+\vec{\ell})\cap(n_{2}+\vec{\ell})=\emptyset\end{subarray}}1.$
+Since $P\ll_{\varepsilon}X^{\varepsilon}$ for all $\varepsilon>0$, this inner sum is
+$\sum_{\begin{subarray}{c}n_{1},n_{2}\leq X\\
+n_{i}\equiv n_{i}^{\prime}\bmod P\\
+(n_{1}+\vec{\ell})\cap(n_{2}+\vec{\ell})=\emptyset\end{subarray}}1=\left(\frac{X}{P}\right)^{2}+O_{k}(X),$
+and the off-diagonal main term is
+$(1+O(w^{-1}))\frac{1}{P^{d+1}}\sum_{f_{0}\bmod P}\prod_{p\leq w}\frac{1}{p^{2}}\sum_{n_{1}^{\prime},n_{2}^{\prime}\bmod p}\prod_{i=1}^{k}\frac{\mathbf{1}_{f_{0}(n_{1}^{\prime}+\ell_{i})\in\mathbb{F}_{p}^{\times}}}{(1-1/p)}\frac{\mathbf{1}_{f_{0}(n_{2}^{\prime}+\ell_{i})\in\mathbb{F}_{p}^{\times}}}{(1-1/p)}+O_{k}(X^{-1/2})\\
+=(1+O(w^{-1}))\frac{1}{P^{d+1}}\sum_{f_{0}\bmod P}\prod_{p\leq w}\left(\frac{p^{-1}\#\{x\in\mathbb{F}_{p}:f_{0}(x+\ell_{i})\in\mathbb{F}_{p}^{\times}~\forall i\}}{(1-1/p)^{k}}\right)^{2}+O_{k}(X^{-1/2})\\
+=(1+O(w^{-1}))\frac{1}{P^{d+1}}\sum_{f_{0}\bmod P}\mathfrak{S}_{f_{0},\vec{\ell}}\,(w)^{2}+O_{k}(X^{-1/2}).$
+Let us return to the main quantity in the statement of Theorem 6.1. Combining the above calculation with (6.1) and recalling that $\mathfrak{S}_{f_{0},\vec{\ell}}\,(w)\ll\log w$, we see that this main quantity is bounded by
+$\left|\frac{1}{X^{2}}\E_{f\in\mathcal{P}(d,H)}\sum_{n_{1},n_{2}\leq X}\prod_{i=1}^{k}\Lambda(f(n_{1}+\ell_{i}))\Lambda(f(n_{2}+\ell_{i}))-\E_{f_{0}\bmod P}\mathfrak{S}_{f_{0},\vec{\ell}}\,(w)^{2}\right|+O_{k}(w^{-1+o_{k}(1)})\\
+\ll_{\varepsilon}w^{-1+o_{k}(1)}+O(w^{-1})\left|\E_{f_{0}\bmod P}\mathfrak{S}_{f_{0},\vec{\ell}}\,(w)^{2}\right|+O_{k,d,\varepsilon,A}(X^{\delta k-1+\varepsilon}+X^{-1/2}+\log(H)^{-A})\\
+\ll_{k,d,\varepsilon}X^{\delta k-1+\varepsilon}+w^{-1+o_{k}(1)}.$
+We conclude on noting that the first error term is negligible since $\delta<1/k$. ∎
+We remark that this argument allows us to bound not just the second moment but also all higher moments. We presented only the second-moment argument here because it will suffice for our applications in the following section.
+7. Distributions for prime tails
+We model our proof of our distributional results Theorems 1.5 and 1.7 on Gallagher’s proof of Theorem 2.6. The main input is Theorem 6.1, our averaged prime tuples result.
+7.1. From prime tuples to moments
+We can use our prime tuples result Theorem 1.3 to deduce information on the typical moments of $\rho_{f,X,L}$ for various ranges of $L$. To this end, set
+$M_{k}(\rho_{f,X,L}):=\E_{Y\sim\rho_{f,X,L}}[Y^{k}]=X^{-1}\sum_{n\leq X}(\pi_{f}(n+L)-\pi_{f}(n))^{k},$
+where $\pi_{f}(n)$ denotes the number of $1\leq x\leq n$ such that $f(x)$ is prime. Let $S(k,r)$ denote the Stirling number of the second kind (the number of partitions of $[k]$ into exactly $r$ parts).   Theorem 7.1.
+Let $d\geq 1$, let $0<\alpha<2/3$, and let $\delta(X)=\delta_{d,\alpha}(X)$ be the function from Remark 1.4. Set $H=H(X):=\exp(X^{\delta(X)})$. Let $L=L(X)\in\mathbb{N}$ satisfy $0<L\leq X^{\alpha}$ and $L(X)\rightarrow\infty$ as $X\rightarrow\infty$. Let $w=w(X)\in\mathbb{N}$ satisfy $w(X)\leq\min(\log L(X)/\log\log L(X),\log X/\log\log X)$. Then for every fixed $k\in\mathbb{N}$, we have
+$\E_{f\in\mathcal{P}(d,H)}\left|M_{k}(\rho_{f,X,L})-\sum_{r=1}^{k}S(k,r)\left(\frac{L\mathfrak{S}_{f}(w)}{\log(HX^{d})}\right)^{r}\right|^{2}\ll_{d,\alpha,k}\frac{1}{w^{1-o_{k}(1)}}\sum_{r=1}^{k}\left(\frac{L}{\log(HX^{d})}\right)^{2r}.$
+We remark that our argument would work with any $\alpha<1$, and we have presented the proof with $\alpha<2/3$ for notational simplicity; this makes no difference in our applications, where $L(X)$ will in fact grow more slowly than any positive power of $X$.
+Theorem 7.1 shows that for most $f$’s, the quantity $M_{k}(\rho_{f,X,L})$ is very close to the $k$-th moment of a Poisson random variable of expectation $\mathcal{L}:=\frac{L\mathfrak{S}_{f}(w)}{\log(HX^{d})}$. This underpins Theorem 1.5 in the regime of constant $\mathcal{L}$. In the regime where $\mathcal{L}$ tends to infinity, we deduce Theorem 1.7 from the standard fact that a Poisson distribution with growing expectation limits to a Gaussian after suitable centering and rescaling.
+We isolate two steps of the proof in advance. The first lemma records a singular series identity; this is an important component of the argument. The second lemma lets us replace $\Lambda$ with the indicator function of the primes in the conclusion of Theorem 1.3; this maneuver is standard.   Lemma 7.2.
+Let $d\geq 1$ and let $\alpha>0$. Let $L=L(X)\in\mathbb{N}$ satisfy $0<L\leq X^{\alpha}$ and $L(X)\to\infty$ as $X\to\infty$. Let $w=w(X)\in\mathbb{N}$ satisfy $w(X)\leq\min(\log L(X)/\log\log L(X),\log X/\log\log X)$. Then for every $f\in\mathbb{Z}[x]$, irreducible and of degree $d$, and every $r\in\mathbb{N}$, we have
+$(L\mathfrak{S}_{f}(w))^{r}=\sum_{\begin{subarray}{c}1\leq\ell_{1},...,\ell_{r}\leq L\\
+\text{distinct}\end{subarray}}\mathfrak{S}_{f,\vec{\ell}}\,(w)+O_{r}(L^{r-1+o_{r,\alpha}(1)}).$      Proof.
+We start with the sum on the right-hand side. Again, set $P:=P(w)$. We have
+$\sum_{\begin{subarray}{c}1\leq\ell_{1},...,\ell_{r}\leq L\\
+\text{distinct}\end{subarray}}\mathfrak{S}_{f,\vec{\ell}}\,(w)=\sum_{\begin{subarray}{c}1\leq\ell_{1},...,\ell_{r}\leq L\\
+\text{distinct}\end{subarray}}\prod_{p\leq w}\frac{p^{-1}\#\{x\in\mathbb{F}_{p}:f(x+\ell_{i})\in\mathbb{F}_{p}^{\times}~\forall i\}}{(1-1/p)^{r}}\\
+=\sum_{\vec{l}\in(\mathbb{Z}/P\mathbb{Z})^{r}}\prod_{p\leq w}\frac{p^{-1}\#\{x\in\mathbb{F}_{p}:f(x+l_{i})\in\mathbb{F}_{p}^{\times}~\forall i\}}{(1-1/p)^{r}}\\
+\times\#\{1\leq\ell_{1},...,\ell_{r}\leq L:\ell_{i}\equiv l_{i}\bmod P,~\text{distinct}\}.$
+For each $0\leq j<P$, let $e_{j}$ denote the number of indices $i$ such that $l_{i}=j$. Then we know that
+$\#\{1\leq\ell_{1},...,\ell_{r}\leq L:\ell_{i}\equiv l_{i}\bmod P,~\text{distinct}\}=\prod_{j}\frac{\lfloor(L-j)/P\rfloor!}{\lfloor(L-j)/P-e_{j}\rfloor!}=\left(\frac{L}{P}\right)^{r}+O_{r}(L^{r-1}).$
+Hence, we get that
+(7.1)  $\sum_{\begin{subarray}{c}1\leq\ell_{1},...,\ell_{r}\leq L\\
+\text{distinct}\end{subarray}}\mathfrak{S}_{f,\vec{\ell}}\,(w)=\left(\frac{L}{P}\right)^{r}\sum_{\vec{l}\in(\mathbb{Z}/P\mathbb{Z})^{r}}\prod_{p\leq w}\frac{p^{-1}\#\{x\in\mathbb{F}_{p}:f(x+l_{i})\in\mathbb{F}_{p}^{\times}~\forall i\}}{(1-1/p)^{r}}\\
++O_{r}\left(L^{r-1}\sum_{\vec{l}\in(\mathbb{Z}/P\mathbb{Z})^{r}}\mathfrak{S}_{f,\vec{l}}\,(w)\right).$
+Lemma 2.1 tells us that $\mathfrak{S}_{f,\vec{l}}\,(w)\ll(\log w)^{r}$, so the error term is $O_{r}(L^{r-1}P^{r}(\log w)^{r})$. From $w\leq(\log L)/(\log\log L)$ we get $P=L^{o_{\alpha}(1)}$, and the error can be bounded by $O(L^{r-1+o_{r,\alpha}(1)})$.
+Next, we manipulate the singular series
+$\sum_{\vec{l}\in(\mathbb{Z}/P\mathbb{Z})^{r}}\prod_{p\leq w}\frac{p^{-1}\#\{x\in\mathbb{F}_{p}:f(x+l_{i})\in\mathbb{F}_{p}^{\times}~\forall i\}}{(1-1/p)^{r}}=\prod_{p\leq w}\sum_{\vec{l}\in\mathbb{F}_{p}^{r}}\frac{p^{-1}\#\{x\in\mathbb{F}_{p}:f(x+l_{i})\in\mathbb{F}_{p}^{\times}~\forall i\}}{(1-1/p)^{r}}.$
+Switching the order of summation, we see that
+$\displaystyle\sum_{\vec{l}\in\mathbb{F}_{p}^{r}}\#\{x\in\mathbb{F}_{p}:f(x+l_{i})\in\mathbb{F}_{p}^{\times}~\forall i\}$ $\displaystyle=\sum_{x\in\mathbb{F}_{p}}~\prod_{i=1}^{r}\#\{l_{i}\in\mathbb{F}_{p}:f(x+\ell_{i})\in\mathbb{F}_{p}^{\times}\}$
+$\displaystyle=p\cdot\#\{y\in\mathbb{F}_{p}:f(y)\in\mathbb{F}_{p}^{\times}\}^{r}.$
+Thus we can write
+$\prod_{p\leq w}\sum_{\vec{l}\in\mathbb{F}_{p}^{r}}\frac{p^{-1}\#\{x\in\mathbb{F}_{p}:f(x+l_{i})\in\mathbb{F}_{p}^{\times}~\forall i\}}{(1-1/p)^{r}}=\prod_{p\leq w}\left(\frac{\#\{y\in\mathbb{F}_{p}:f(y)\in\mathbb{F}_{p}^{\times}\}}{1-1/p}\right)^{r}.$
+The main term in (7.1) now becomes
+$L^{r}\prod_{p\leq w}\left(\frac{p^{-1}\#\{y\in\mathbb{F}_{p}:f(y)\in\mathbb{F}_{p}^{\times}\}}{1-1/p}\right)^{r}=L^{r}\mathfrak{S}_{f}(w)^{r},$
+and we conclude that
+$\sum_{\begin{subarray}{c}1\leq\ell_{1},...,\ell_{r}\leq L\\
+\text{distinct}\end{subarray}}\mathfrak{S}_{f,\vec{\ell}}\,(w)=(L\mathfrak{S}_{f}(w))^{r}+O_{r}(L^{r-1+o_{r,\alpha}(1)}).\qed$      Lemma 7.3.
+Let $d\geq 1$ and let $0<\delta<1$ be a real. Set $H=H(X):=\exp(X^{\delta})$. Let $1\leq k<1/3\delta$ be an integer and let $0<\alpha<2/3$ be a real. Then for any distinct integers $\ell_{1},\ldots,\ell_{k}$ of size at most $X^{\alpha}$, we have
+$\E_{f\in\mathcal{P}(d,H)}\left|\#\{n\leq X:f(n+\ell_{i})\in\mathscr{P}~\forall i\}-X\frac{\mathfrak{S}_{f,\vec{\ell}}\,(w)}{\log(HX^{d})^{k}}\right|^{2}\ll_{d,\delta,\alpha,k}\frac{X^{2}w^{-1+o_{k}(1)}}{\log(HX^{d})^{2k}}.$      Proof.
+Theorem 6.1 tells us that
+$\E_{f\in\mathcal{P}(d,H)}\left|\frac{1}{X}\sum_{n\leq X}\prod_{i=1}^{k}\Lambda(f(n+\ell_{i}))-\mathfrak{S}_{f,\vec{\ell}}\,(w)\right|^{2}\ll_{d,\delta,\alpha,k}w^{-1+o_{k}(1)}.$
+This will give us the desired control once we replace $\Lambda$ with the function
+$\theta(n):=\begin{cases}\log(|n|),&n\text{ prime};\\
+0,&\text{otherwise}\end{cases}$
+and apply partial summation.
+First, we claim that
+(7.2)  $\E_{f\in\mathcal{P}(d,H)}\left|\frac{1}{X}\sum_{n\leq X}\prod_{i=1}^{k}\theta(f(n+\ell_{i}))-\mathfrak{S}_{f,\vec{\ell}}\,(w)\right|^{2}\ll_{d,\delta,\alpha,k}w^{-1+o_{k}(1)}.$
+Observe that
+$\E_{f\in\mathcal{P}(d,H)}\left|\frac{1}{X}\sum_{n\leq X}\prod_{i=1}^{k}\theta(f(n+\ell_{i}))-\mathfrak{S}_{f,\vec{\ell}}\,(w)\right|^{2}\\
+\ll\E_{f\in\mathcal{P}(d,H)}\left|\frac{1}{X}\sum_{n\leq X}\prod_{i=1}^{k}\theta(f(n+\ell_{i}))-\Lambda(f(n+\ell_{i}))\right|^{2}+\left|\frac{1}{X}\sum_{n\leq X}\prod_{i=1}^{k}\Lambda(f(n+\ell_{i}))-\mathfrak{S}_{f,\vec{\ell}}\,(w)\right|^{2}.$
+By Theorem 6.1, the second term is $O_{d,\delta,\alpha,k}(w^{-1+o(1)})$. For the first term, we crudely bound
+$\E_{f\in\mathcal{P}(d,H)}\left|\frac{1}{X}\sum_{n\leq X}\prod_{i=1}^{k}\theta(f(n+\ell_{i}))-\Lambda(f(n+\ell_{i}))\right|^{2}\\
+\ll\log(HX^{d})^{k}\E_{f\in\mathcal{P}(d,H)}\left|\frac{1}{X}\sum_{n\leq X}\prod_{i=1}^{k}\theta(f(n+\ell_{i}))-\Lambda(f(n+\ell_{i}))\right|.$
+Telescoping the product and applying the Triangle Inequality gives
+$\E_{f\in\mathcal{P}(d,H)}\left|\frac{1}{X}\sum_{n\leq X}\left(\prod_{i=1}^{k}\theta(f(n+\ell_{i}))-\prod_{i=1}^{k}\Lambda(f(n+\ell_{i})\right)\right|\\
+\leq\sum_{j=1}^{k}\E_{f\in\mathcal{P}(d,H)}\frac{1}{X}\sum_{n\leq X}\left|\prod_{i=1}^{j-1}\theta(f(n+\ell_{i}))\times(\theta(f(n+\ell_{j}))-\Lambda(f(n+\ell_{j}))\times\prod_{i=j+1}^{k}\Lambda(f(n+\ell_{i}))\right|.$
+The functions $\theta,\Lambda$ differ only on proper prime powers (that is, numbers of the form $p^{r}$ with $p$ prime and $r>1$), so the quantity inside the absolute value is nonzero only when $f(n+\ell_{j})$ is a proper prime power; when this does occur it can be bounded by $\ll_{d,\delta,k}(\log H)^{k}$. For each fixed $n$, the quantity $f(n+\ell_{j})$ is a perfect $r$-th power for at most a $O(H^{-1+1/r})$-proportion of $f$’s; summing over $r\geq 2$, we conclude that $f(n+\ell_{j})$ is a proper prime power for at most a $O(H^{-1/2})$-proportion of $f$’s. Thus the previous centered equation is at most $\ll_{d,\delta,k}(\log H)^{k}H^{-1/2}$, which is much smaller than $w^{-1+o_{k}(1)}$. This completes the proof of (7.2).
+With (7.2) in hand, we return to our main quantity of interest, namely,
+$\E_{f\in\mathcal{P}(d,H)}\left|\#\{n\leq X:f(n+\ell_{i})\in\mathscr{P}~\forall i\}-X\frac{\mathfrak{S}_{f,\vec{\ell}}\,(w)}{\log(HX^{d})^{k}}\right|^{2}.$
+We can bound this by
+$\ll\E_{f\in\mathcal{P}(d,H)}\left|\#\{n\leq X:f(n+\ell_{i})\in\mathscr{P}~\forall i\}-\frac{1}{\log(HX^{d})^{k}}\sum_{n\leq X}\prod_{i=1}^{k}\theta(f(n+\ell_{i}))\right|^{2}\\
++\E_{f\in\mathcal{P}(d,H)}\left|\frac{1}{\log(HX^{d})^{k}}\left(\sum_{n\leq X}\prod_{i=1}^{k}\theta(f(n+\ell_{i}))-X\mathfrak{S}_{f,\vec{\ell}}\,(w)\right)\right|^{2},$
+where (7.2) tells us that the second term is $\ll_{d,\delta,\alpha,k}\frac{w^{-1+o_{k}(1)}X^{2}}{\log(HX^{d})^{2k}}$. We will handle the first term using partial summation. Let us split the expectation over $f\in\mathcal{P}(d,H)$ according to whether $|a_{d}|\geq H/X^{2/3}$ or $|a_{d}|\leq H/X^{2/3}$. When $|a_{d}|\leq H/X^{2/3}$, we bound the sum over $n$ trivially as
+$\frac{1}{(2H+1)^{d+1}}\sum_{\begin{subarray}{c}f\in\mathcal{P}(d,H)\\
+|a_{d}|\leq H/X^{2/3}\end{subarray}}\left|\#\{n\leq X:f(n+\ell_{i})\in\mathscr{P}~\forall i\}-\frac{1}{\log(HX^{d})^{k}}\sum_{n\leq X}\prod_{i=1}^{k}\theta(f(n+\ell_{i}))\right|^{2}\\
+\ll\frac{1}{(2H+1)^{d+1}}\sum_{\begin{subarray}{c}f\in\mathcal{P}(d,H)\\
+|a_{d}|\leq H/X^{2/3}\end{subarray}}O(X^{2})\ll X^{2-2/3}.$
+The assumption $k<1/3\delta$ ensures that the power of $X$ in $(\log(HX^{d}))^{2k}\ll_{d}X^{2k\delta}$ is strictly smaller than $2/3$, so our $X^{2/3}$ saving is acceptable for the conclusion of the lemma.
+We now turn to the contribution of $f\in\mathcal{P}(d,H)$ with $|a_{d}|\geq H/X^{2/3}$. Observe that if $t\geq 2X^{2/3}$ then $|f(t)|\asymp|a_{d}|t^{d}$, i.e., $|f(t)|$ can be small only when $t\leq 2X^{2/3}$. We thus split our sum
+$\frac{1}{(2H+1)^{d+1}}\sum_{\begin{subarray}{c}f\in\mathcal{P}(d,H)\\
+|a_{d}|>H/X^{2/3}\end{subarray}}\left|\#\{n\leq X:f(n+\ell_{i})\in\mathscr{P}~\forall i\}-\frac{1}{\log(HX^{d})^{k}}\sum_{n\leq X}\prod_{i=1}^{k}\theta(f(n+\ell_{i}))\right|^{2}$
+according to the size of $n$. This quantity is $\ll S_{1}+S_{2}$, where $S_{1}$ is the small-$n$ contribution
+$\frac{1}{(2H+1)^{d+1}}\sum_{\begin{subarray}{c}f\in\mathcal{P}(d,H)\\
+|a_{d}|>H/X^{2/3}\end{subarray}}\left|\#\{n\leq 2X^{2/3}:f(n+\ell_{i})\in\mathscr{P}~\forall i\}-\frac{1}{\log(HX^{d})^{k}}\sum_{n\leq 2X^{2/3}}\prod_{i=1}^{k}\theta(f(n+\ell_{i}))\right|^{2}$
+and $S_{2}$ is the large-$n$ contribution
+$\frac{1}{(2H+1)^{d+1}}\sum_{\begin{subarray}{c}f\in\mathcal{P}(d,H)\\
+|a_{d}|>H/X^{2/3}\end{subarray}}\left|\#\{n\in[2X^{2/3},X]:f(n+\ell_{i})\in\mathscr{P}~\forall i\}-\frac{1}{\log(HX^{d})^{k}}\sum_{n\in[2X^{2/3},X]}\prod_{i=1}^{k}\theta(f(n+\ell_{i}))\right|^{2}.$
+We can trivially dispose of the first term as
+$S_{1}\ll\frac{1}{(2H+1)^{d+1}}\sum_{\begin{subarray}{c}f\in\mathcal{P}(d,H)\\
+|a_{d}|>H/X^{2/3}\end{subarray}}X^{4/3}\ll X^{2-2/3},$
+which is acceptable (as described at the end of the previous paragraph). We use partial summation to handle $S_{2}$. Writing
+$\psi_{f,\vec{\ell}}\,(t):=\sum_{n\leq X}\prod_{i=1}^{k}\theta(f(n+\ell_{i})),$
+we find by partial summation that
+$\#\{n\in[2X^{2/3},X]:f(n+\ell_{i})\in\mathscr{P}~\forall i\}=\frac{1}{\log(HX^{d})^{k}}\sum_{n\in[2X^{2/3},X]}\prod_{i=1}^{k}\theta(f(n+\ell_{i}))\\
++O\left(\int_{2X^{2/3}}^{X}\psi_{f,\vec{\ell}}\,(t)\cdot\frac{d}{dt}\left(\frac{1}{\prod_{i=1}^{k}\log(f(t+\ell_{i}))}\right)\,dt\right).$
+The lower bound on $t$ (together with the upper bound on the $\ell_{i}$’s) ensures that
+$\frac{d}{dt}\left(\frac{1}{\prod_{i=1}^{k}\log(f(t+\ell_{i}))}\right)\ll_{k}\frac{1}{t(\log|f(t)|)^{k+1}}.$
+Putting everything together, we have
+$S_{2}\ll_{k}\frac{1}{(2H+1)^{d+1}}\sum_{\begin{subarray}{c}f\in\mathcal{P}(d,H)\\
+|a_{d}|>H/X^{\beta}\end{subarray}}\left|\int_{2X^{2/3}}^{X}\frac{\psi_{f,\vec{\ell}}\,(t)}{t(\log|f(t)|)^{k+1}}\,dt\right|^{2}\\
+\ll_{k}\frac{1}{\log(HX^{d})^{2(k+1)}}\int_{2X^{2/3}}^{X}\int_{2X^{2/3}}^{X}\E_{f\in\mathcal{P}(d,H)}\frac{\psi_{f,\vec{\ell}}\,(t)}{t}\cdot\frac{\psi_{f,\vec{\ell}}\,(t^{\prime})}{t^{\prime}}\,dt\,dt^{\prime}.$
+Since $\delta<1/2k$, it is straightforward to check (by Cauchy–Schwarz) that the integrand is uniformly $O_{k}(1)$, so again this error term is acceptable (with room to spare). ∎
+With these two ingredients in hand, we can prove Theorem 7.1.   Proof of Theorem 7.1.
+Since $\pi_{f}(n+L)-\pi_{f}(n)=\sum_{\ell=1}^{L}{\bf 1}_{f(n+\ell)\in\mathscr{P}}$, we can expand
+$M_{k}(\rho_{f,X,L})=\sum_{n\leq X}(\pi_{f}(n+L)-\pi_{f}(n))^{k}=\sum_{r=1}^{k}S(k,r)\sum_{\begin{subarray}{c}1\leq\ell_{1},...,\ell_{r}\leq L\\
+\text{distinct}\end{subarray}}\#\{n\leq X:f(n+\ell_{i})\in\mathscr{P}~\forall i\}.$
+The main idea is that the sums over the $\ell_{i}$’s are of the form treated in Theorem 1.3 (via Lemma 7.3). Applying the Cauchy–Schwarz Inequality, inserting Lemma 7.2, and applying the Cauchy–Schwar Inequality again, we get
+$\left|M_{k}(\rho_{f,X,L})-X\sum_{r=1}^{k}S(k,r)\left(\frac{L\mathfrak{S}_{f}(w)}{\log(HX^{d})}\right)^{r}\right|^{2}\\
+\leq\sum_{r=1}^{k}S(k,r)^{2}\cdot\sum_{r=1}^{k}\left|\sum_{\begin{subarray}{c}1\leq\ell_{1},...,\ell_{r}\leq L\\
+\text{distinct}\end{subarray}}\#\{n\leq X:f(n+\ell_{i})\in\mathscr{P}~\forall i\}-X\left(\frac{L\mathfrak{S}_{f}(w)}{\log(HX^{d})}\right)^{r}\right|^{2}\\
+\ll_{k}\sum_{r=1}^{k}\left|\sum_{\begin{subarray}{c}1\leq\ell_{1},...,\ell_{r}\leq L\\
+\text{distinct}\end{subarray}}\left(\#\{n\leq X:f(n+\ell_{i})\in\mathscr{P}~\forall i\}-X\frac{\mathfrak{S}_{f,\vec{\ell}}\,(w)}{\log(HX^{d})^{r}}+O\left(X\frac{L^{-1+o_{r,\alpha}(1)}}{\log(HX^{d})^{r}}\right)\right)\right|^{2}\\
+\leq\sum_{r=1}^{k}L^{r}\sum_{\begin{subarray}{c}1\leq\ell_{1},...,\ell_{r}\leq L\\
+\text{distinct}\end{subarray}}\left|\#\{n\leq X:f(n+\ell_{i})\in\mathscr{P}~\forall i\}-X\frac{\mathfrak{S}_{f,\vec{\ell}}\,(w)}{\log(HX^{d})^{r}}+O\left(X\frac{L^{-1+o_{r,\alpha}(1)}}{\log(HX^{d})^{r}}\right)\right|^{2}\\
+\ll\sum_{r=1}^{k}L^{r}\sum_{\begin{subarray}{c}1\leq\ell_{1},...,\ell_{r}\leq L\\
+\text{distinct}\end{subarray}}\left[\left|\#\{n\leq X:f(n+\ell_{i})\in\mathscr{P}~\forall i\}-X\frac{\mathfrak{S}_{f,\vec{\ell}}\,(w)}{\log(HX^{d})^{r}}\right|^{2}+O\left(X\frac{L^{-1+o_{r,\alpha}(1)}}{\log(HX^{d})^{r}}\right)^{2}\right].$
+We now average over $f\in\mathcal{P}(d,H)$. Lemma 7.3 lets us bound the the first term’s contribution by
+$\ll_{d,\delta,\alpha,k}\sum_{r=1}^{k}L^{r}\sum_{\begin{subarray}{c}1\leq\ell_{1},...,\ell_{r}\leq L\\
+\text{distinct}\end{subarray}}\frac{X^{2}w^{-1+o_{k}(1)}}{\log(HX^{d})^{2r}}\ll_{d,\alpha,k}\frac{X^{2}}{w^{1-o_{k}(1)}}\sum_{r=1}^{k}\left(\frac{L}{\log(HX^{d})}\right)^{2r},$
+as desired. The second term contributes
+$\ll_{k}\sum_{r=1}^{k}L^{2r}\left(X\frac{L^{-1+o_{r,\alpha}(1)}}{\log(HX^{d})^{r}}\right)^{2},$
+which is certainly acceptable. ∎
+7.2. Poisson tail
+Theorem 7.1 tells us that, for a suitable range of $L$, the moments $M_{k}$ typically match the moments of a Poisson distribution. The Poisson distribution, like the Gaussian, is determined by its moments. However, before we can deduce Theorem 1.5, we must address three further points: We need to filter out $f$’s with $\mathfrak{S}_{f}=0$, we need a flexible version of Theorem 7.1 that allows $L$ to depend on $f$, and we need to obtain convergence for all moments simultaneously. The most important of these is the second: Since the value of $L_{i}$ depends on $f_{i}$ in the statement of Theorem 1.5, we need a statement like Theorem 7.1 for many different values of $L$. Taking a union bound over all of the possible values of $L$ (corresponding to the possible polynomials $f$) is much too expensive, so instead we will apply Theorem 7.1 with a suitable “net” of $L$-values.   Proof of Theorem 1.5.
+For now, fix some $k\in\mathbb{N}$. Lemmas 2.2 and 2.1 provide a constant $C=C(d)>0$ such that
+$C^{-1}(\log w)^{1-d}\leq\mathfrak{S}_{f}(w)\leq C\log w$
+whenever the singular series is nonzero. These upper and lower bounds differ by a multiplicative factor of $D=D(X):=C^{2}(\log w)^{d}$. Now let $\tau=\tau(X)$ be another slowly-growing function; we will later take $\tau$ to grow slightly faster than $\log D$. For $0\leq j\leq\tau$, consider the parameter
+$L(j):=\frac{\mathcal{L}\log(HX^{d})}{D^{j/\tau}C^{-1}(\log w)^{1-d}}.$
+The $L(j)$’s are decreasing from $\frac{\mathcal{L}\log(HX^{d})}{C^{-1}(\log w)^{1-d}}$ to $\frac{\mathcal{L}\log(HX^{d})}{C\log w}$, and consecutive $L(j)$’s have quotient $L(j)/L(j+1)=D^{1/\tau}=1+O((\log D)/\tau)$.
+Theorem 7.1 with
+$w=w(X):=\frac{\delta(X)\log X}{(\log\log X)^{2}}\leq\frac{\log L(\tau)}{\log\log L(\tau)}\leq\frac{\log L(j)}{\log\log L(j)}$
+gives
+$\E_{f\in\mathcal{P}(d,H)}\left|M_{k}(\rho_{f,X,L(j)})-\sum_{r=1}^{k}S(k,r)\left(\frac{L(j)\mathfrak{S}_{f}(w)}{\log(HX^{d})}\right)^{r}\right|^{2}\ll_{k}\frac{1}{w^{1-o(1)}}\sum_{r=1}^{k}\left(\frac{L(j)}{\log(HX^{d})}\right)^{2r}\\
+\ll_{k}\frac{1}{w^{1-o_{k}(1)}}\left(1+\left(\mathcal{L}\cdot C(\log w)^{d-1}\right)^{2k}\right)\ll_{k,\mathcal{L}}\frac{1}{w^{1-o_{k}(1)}}(\log w)^{2k(d-1)}.$
+Markov’s Inequality and a union bound over $j$ give
+$\mathbb{P}_{f\in\mathcal{P}(d,H)}\left[\left|M_{k}(\rho_{f,X,L(j)})-\sum_{r=1}^{k}S(k,r)\left(\frac{L(j)\mathfrak{S}_{f}(w)}{\log(HX^{d})}\right)^{r}\right|\geq\varepsilon\text{ for some $0\leq j\leq\tau$}\right]\\
+\ll_{\mathcal{L},k}\frac{\tau\varepsilon^{-2}(\log w)^{2k(d-1)}}{w^{1-o_{k}(1)}},$
+uniformly in $\varepsilon>0$.
+Now suppose we pick $f\in\mathcal{P}(d,H)$ uniformly at random subject to the constraint $\mathfrak{S}_{f}(w)\neq 0$. Take the $0\leq j\leq\tau-1$ satisfying
+$\frac{L(j)\mathfrak{S}_{f}(w)}{\log(HX^{d})}\geq\mathcal{L}>\frac{L(j+1)\mathfrak{S}_{f}(w)}{\log(HX^{d})}.$
+Since these upper and lower bounds differ by a multiplicative factor of $(1+O((\log D)/\tau))$, we conclude that they are both $(1+O((\log D)/\tau))\mathcal{L}$. In particular, we have
+$\sum_{r=1}^{k}S(k,r)\left(\frac{L(j)\mathfrak{S}_{f}(w)}{\log(HX^{d})}\right)^{r},\quad\sum_{r=1}^{k}S(k,r)\left(\frac{L(j+1)\mathfrak{S}_{f}(w)}{\log(HX^{d})}\right)^{r}=\sum_{r=1}^{k}S(k,r)\mathcal{L}^{r}+O_{\mathcal{L},k}((\log D)/\tau).$
+It follows from the inequality at the end of the previous paragraph that with probability at least
+$1-O_{d,\mathcal{L},k}\left(\frac{\tau\varepsilon^{-2}(\log w)^{2k(d-1)}}{w^{1-o_{k}(1)}}\right),$
+we have
+$M_{k}(\rho_{f,X,L(j)}),~M_{k}(\rho_{f,X,L(j+1)})=\sum_{r=1}^{k}S(k,r)\mathcal{L}^{r}+O_{\mathcal{L},k}(\varepsilon+(\log D)/\tau).$
+(For the bound on the error probability, note that $\mathfrak{S}_{f}(w)\neq 0$ for a positive proportion (depending on $d$) of polynomials $f\in\mathcal{P}(d,H)$, so our conditioning changes the error term by only a constant factor.) Since
+$L(j+1)<\frac{\mathcal{L}\log(HX^{d})}{\mathfrak{S}_{f}(w)}\leq L(j)$
+and $M_{k}(\rho_{f,X,L})$ is monotone in $L$, this implies that
+(7.3)  $\displaystyle M_{k}\left(\rho_{f,X;\frac{\mathcal{L}\log(HX^{d})}{\mathfrak{S}_{f}(w)}}\right)=\sum_{r=1}^{k}S(k,r)\mathcal{L}^{r}+O_{\mathcal{L},k}(\varepsilon+(\log D)/\tau).$
+This is nearly the desired conclusion. It remains to take a sequence of $f$’s and specify $\varepsilon,\tau$.
+Let $X_{i},H_{i},w_{i},f_{i},L_{i}$ be as in the statement of Theorem 1.5. Fix $\varepsilon>0$. Let $E_{i}$ denote the event that (7.3) fails for $f_{i}$. Then
+$\sum_{i=1}^{\infty}\Pr[E_{i}]\ll_{d,\mathcal{L},k}\varepsilon^{-2}\sum_{i=1}^{\infty}\frac{\tau(X_{i})(\log w_{i})^{2k(d-1)}}{w_{i}^{1-o_{k}(1)}}.$
+Notice that $w_{i}=(\log X_{i})^{1-o(1)}$ since $\delta(X)$ grows slowly (in fact we can take it to grow arbitrarily slowly). Set $\tau(X_{i}):=\varepsilon^{-1}\log D$, so that the error on the right-hand side of (7.3) is $O_{\mathcal{L},k}(\varepsilon)$ and
+$\tau(X_{i})\ll\varepsilon^{-1}\log\log w_{i}\ll\varepsilon^{-1}\log\log\log X_{i}.$
+Now we can bound
+$\sum_{i=1}^{\infty}\Pr[E_{i}]\ll_{d,\mathcal{L},k}\varepsilon^{-3}\sum_{i=1}^{\infty}\frac{(\log\log\log X_{i})(\log\log X_{i})^{2k(d-1)}}{(\log X_{i})^{1-o_{k}(1)}}\ll_{k}\varepsilon^{-3}\sum_{i=1}^{\infty}\frac{1}{(\log X_{i})^{1-o_{k}(1)}},$
+and this sum converges since the sequence $X_{i}$ grows sufficiently quickly. The Borel–Canteli Lemma then tells us that with probability $1$, the event $E_{i}$ occurs for only finitely many $i$’s; in particular, with probability $1$ it will fail for all sufficiently large $i$. This means that with probability $1$, we have
+$M_{k}\left(\rho_{f_{i},X_{i},L_{i}}\right)=\sum_{r=1}^{k}S(k,r)\mathcal{L}^{r}+O_{\mathcal{L},k}(\varepsilon)$
+for all sufficiently large $i$. Since this holds for all $\varepsilon>0$, we have
+$\lim_{i\to\infty}M_{k}\left(\rho_{f_{i},X_{i},L_{i}}\right)=\sum_{r=1}^{k}S(k,r)\mathcal{L}^{r}$
+with probability $1$. By a union bound, with probability $1$ this is the case for all $k\in\mathbb{N}$ simultaneously.
+Finally, since the Poisson distribution is determined by its moments, we conclude that with probability $1$, the distribution $\rho_{f_{i},X_{i},L_{i}}$ converges to a Poisson distribution with expectation $\mathcal{L}$. The statement of the theorem follows. ∎
+7.3. Gaussian counts
+The deduction of Theorem 1.7 goes similarly to the deduction of Theorem 1.5. The main difference is that now $\mathcal{L}$ is growing and we must rescale our distributions before taking a limit. We need the following (standard) identity relating rescaled central moments to raw moments for the Poisson distribution. Recall that we write $C_{k}$ for the $k$-th moment of the Gaussian of mean $0$ and variance $1$. We use the convention $S(0,0)=1$ and $S(0,r)=0$ for $r>0$.   Lemma 7.4.
+Set $m_{\ell}(\lambda):=\sum_{r=0}^{\ell}S(\ell,r)\lambda^{r}$ for $\ell\in\mathbb{Z}_{\geq 0}$. Then for every $k\in\mathbb{N}$, we have the identity
+$\frac{\sum_{\ell=0}^{k}\binom{k}{\ell}m_{\ell}(\lambda)(-\lambda)^{k-\ell}}{\lambda^{k/2}}=C_{k}+O_{k}(\lambda^{-1/2})$
+as $\lambda\to\infty$.    Proof.
+We proceed by induction on $k$. For convenience, set
+$\mu_{k}:=\sum_{\ell=0}^{k}\binom{k}{\ell}m_{\ell}\cdot(-\lambda)^{k-\ell}$
+for $k\in\mathbb{N}$. For the base cases, is easy to check that
+$\mu_{1}=m_{0}\cdot(-\lambda)+m_{1}=-\lambda+\lambda=0$
+and
+$\mu_{2}=m_{0}\cdot\lambda^{2}+2m_{1}\cdot(-\lambda)+m_{2}=\lambda^{2}-2\lambda^{2}+(\lambda+\lambda^{2})=\lambda,$
+as desired. We will show inductively that $\mu_{k}$ satisfies the recurrence
+(7.4)  $\mu_{k}=\lambda\sum_{t=0}^{k-2}\binom{k-1}{t}\mu_{t}.$
+From this recurrence it follows that each $\mu_{k}$ is a polynomial in $\lambda$, and that the degree of this polynomial is at most $\lfloor k/2\rfloor$. Isolating the $t=k-2$ contribution and using the induction hypothesis $\lambda^{-(k-2)/2}\mu_{k-2}=C_{k-2}+O_{k}(\lambda^{-1/2})$, we find that
+$\displaystyle\lambda^{-k/2}\mu_{k}$ $\displaystyle=(k-1)\lambda^{1-k/2}\mu_{k-2}+O_{k}(\lambda^{1-k/2+\lfloor(k-3)/2\rfloor})$
+$\displaystyle=(k-1)(C_{k-2}+O_{k}(\lambda^{-1/2}))+O_{k}(\lambda^{-1/2})$
+$\displaystyle=C_{k}+O_{k}(\lambda^{-1/2})$
+(since $C_{k}=(k-1)C_{k-2}$ by definition). It remains only to establish (7.4).
+We need the combinatorial identity
+(7.5)  $m_{\ell+1}=\lambda\sum_{s=0}^{\ell}\binom{\ell}{s}m_{s},$
+which is just a restatement of the Stein–Chen identity; we include the short proof for the reader’s convenience. Indeed, inserting the definition of $m_{s}$, we see that we need to show that
+$\sum_{r=0}^{\ell+1}S(\ell+1,r)\lambda^{r}=\lambda\sum_{s=0}^{\ell}\binom{\ell}{s}\sum_{u=0}^{s}S(s,u)\lambda^{u}.$
+Gathering like powers of $\lambda$ on the right-hand side, we need to show that
+$S(\ell+1,r)=\sum_{s=r-1}^{\ell}\binom{\ell}{s}S(s,r-1)$
+for all $1\leq r\leq\ell+1$ (we can ignore $r=0$ since neither side of the previous centered equation has any constant term). The left-hand side counts the number of ways to partition $[\ell+1]$ into exactly $r$ parts. The data of such a partition consists of the set $X\subseteq[\ell]$ of elements contained in the same part as the element $\ell+1$, together with a partition of $[\ell]\setminus X$ into exactly $r-1$ parts; this is precisely what the right-hand side counts. We have now established (7.5).
+Returning to (7.4), we can use Pascal’s Identity and (7.5) to expand
+$\displaystyle\mu_{k}=\sum_{\ell=0}^{k}\binom{k}{\ell}m_{\ell}\cdot(-\lambda)^{k-\ell}$ $\displaystyle=\sum_{\ell=0}^{k}\left[\binom{k-1}{\ell}+\binom{k-1}{\ell-1}\right]m_{\ell}\cdot(-\lambda)^{k-\ell}$
+$\displaystyle=-\lambda\sum_{\ell=0}^{k-1}\binom{k-1}{\ell}m_{\ell}\cdot(-\lambda)^{k-1-\ell}+\sum_{\ell=0}^{k-1}\binom{k-1}{\ell}m_{\ell+1}\cdot(-\lambda)^{k-\ell-1}$
+$\displaystyle=-\lambda\mu_{k-1}+\sum_{\ell=0}^{k-1}\binom{k-1}{\ell}\cdot(-\lambda)^{k-1-\ell}\cdot\lambda\sum_{s=0}^{\ell}\binom{\ell}{s}m_{s}.$
+Setting $t:=k-1-\ell+s$ and noting that
+$\binom{k-1}{\ell}\binom{\ell}{s}=\binom{k-1}{t}\binom{t}{s},$
+we can eliminate $\ell$ to obtain
+$\displaystyle\mu_{k}$ $\displaystyle=-\lambda\mu_{k-1}+\lambda\sum_{t=0}^{k-1}\sum_{s=0}^{t}\binom{k-1}{t}\binom{t}{s}(-\lambda)^{t-s}m_{s}$
+$\displaystyle=-\lambda\mu_{k-1}+\lambda\sum_{t=0}^{k-1}\binom{k-1}{t}\mu_{t}$
+$\displaystyle=\lambda\sum_{t=0}^{k-2}\binom{k-1}{t}\mu_{t},$
+as desired. ∎    Proof of Theorem 1.7.
+Fix $k\in\mathbb{N}$. Take $C=C(d),D=D(X),\tau=\tau(X),L(j),w=w(X)$ as in the proof of Theorem 1.5. Theorem 7.1 (with a union bound and keeping track of the dependence on $\mathcal{L}$) again gives
+$\mathbb{P}_{f\in\mathcal{P}(d,H)}\left[\left|M_{\ell}(\rho_{f,X,L(j)})-\sum_{r=1}^{\ell}S(\ell,r)\left(\frac{L(j)\mathfrak{S}_{f}(w)}{\log(HX^{d})}\right)^{r}\right|\geq\varepsilon\text{ for some $1\leq\ell\leq k$ and $0\leq j\leq\tau$}\right]\\
+\ll_{k}\frac{\tau\varepsilon^{-2}(\mathcal{L}\log w)^{2k(d-1)}}{w^{1-o(1)}},$
+uniformly in $\varepsilon>0$.
+Now pick $f\in\mathcal{P}(d,H)$ uniformly at random subject to the constraint $\mathfrak{S}_{f}(w)\neq 0$. Arguing as in the proof of Theorem 1.5 we conclude that with probability at least
+$1-O_{d,k}\left(\frac{\tau\varepsilon^{-2}(\mathcal{L}\log w)^{2k(d-1)}}{w^{1-o(1)}}\right),$
+we have
+(7.6)  $\displaystyle M_{\ell}\left(\rho_{f,X;\frac{\mathcal{L}\log(HX^{d})}{\mathfrak{S}_{f}(w)}}\right)=\sum_{r=1}^{\ell}S(\ell,r)\mathcal{L}^{r}+O_{k}(\varepsilon+(\log D)/\tau)$
+for all $1\leq\ell\leq k$. Set $\tau=\tau(X):=\varepsilon^{-1}\log D$. Consider the centered and rescaled distribution $\mathcal{L}^{-1/2}\left(\rho_{f,X;\frac{\mathcal{L}\log(HX^{d})}{\mathfrak{S}_{f}(w)}}-\mathcal{L}\right)$. By Lemma 7.4, its $k$-th moment is
+$\displaystyle\frac{\sum_{\ell=0}^{k}\binom{k}{\ell}M_{\ell}\left(\rho_{f,X;\frac{\mathcal{L}\log(HX^{d})}{\mathfrak{S}_{f}(w)}}\right)(-\mathcal{L})^{k-\ell}}{\mathcal{L}^{k/2}}$ $\displaystyle=\frac{\sum_{\ell=0}^{k}\binom{k}{\ell}m_{\ell}(\mathcal{L})(-\mathcal{L})^{k-\ell}}{\mathcal{L}^{k/2}}+O_{k}\left(\sum_{\ell=1}^{k}\varepsilon\mathcal{L}^{k/2-\ell}\right)$
+$\displaystyle=C_{k}+O_{k}\left(\mathcal{L}^{-1/2}+\varepsilon\mathcal{L}^{k/2-1}\right).$
+This error term is comfortably $o_{k}(1)$ if (say) $\varepsilon=\varepsilon(X):=\mathcal{L}^{-k/2}$.
+Take a sequence of $X_{i},H_{i},w_{i},f_{i}$ as in the statement of Theorem 1.7, and let $E_{i}$ denote the event that the last centered equation fails for $f_{i}$. Then, by the assumption $\log\mathcal{L}(X)=o(\log w(X))$ and the growth rate of $X_{i}$, we have
+$\displaystyle\sum_{i=1}^{\infty}\Pr[E_{i}]$ $\displaystyle\ll_{d,k}\sum_{i=1}^{\infty}\frac{\tau(X_{i})\varepsilon(X_{i})^{-2}(\mathcal{L}(X_{i})\log w_{i})^{2k(d-1)}}{w_{i}^{1-o_{k}(1)}}$
+$\displaystyle\ll_{k}\sum_{i=1}^{\infty}\frac{\varepsilon(X_{i})^{-3}\mathcal{L}(X_{i})^{2k(d-1)}}{w_{i}^{1-o_{k}(1)}}$
+$\displaystyle=\sum_{i=1}^{\infty}\frac{\mathcal{L}(X_{i})^{3k/2+2k(d-1)}}{w_{i}^{1-o_{k}(1)}}$
+$\displaystyle=\sum_{i=1}^{\infty}\frac{1}{w_{i}^{1-o_{k}(1)}}<\infty.$
+Apply the Borel–Cantelli Lemma and take a union bound over $k$ as in the proof of Theorem 1.5. This concludes the proof because the Gaussian distribution is determined by its moments. ∎
+Acknowledgments
+We would like to thank Kevin Ford, Vivian Kuperberg, James Leng, James Maynard, Efthymios Sofos, and Joni Teräväinen for helpful conversations and comments. We are grateful to Efthymios Sofos and Joni Teräväinen for showing us the argument for higher moments in the polynomial range mentioned in §1.5.
+The first author was supported in part by the National Science Foundation under grants DGE-203965 and DMS-2501336. The second author is partially supported by the NSF under grants DGE-2039656 and DMS-2502864. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation. The third author is supported by a Simons Junior Fellowship from the Simons Foundation.
+References
+[1] F. Balestrieri and N. Rome (2023)  Average Bateman-Horn for Kummer polynomials.  Acta Arith. 207 (4), pp. 315–350.  External Links: ISSN 0065-1036, Document, Link, MathReview (Liangyi Zhao)  Cited by: §1.2.
+[2] A. Balog (1990)  The prime $k$-tuplets conjecture on average.  In Analytic number theory (Allerton Park, IL, 1989),  Progr. Math., Vol. 85, pp. 47–75.  External Links: Document, Link, MathReview (D. R. Heath-Brown)  Cited by: §2.4.
+[3] P. T. Bateman and R. A. Horn (1962)  A heuristic asymptotic formula concerning the distribution of prime numbers.  Math. Comp. 16, pp. 363–367.  External Links: ISSN 0025-5718, Document, Link, MathReview (A. Schinzel)  Cited by: §1.1.
+[4] T. Browning, E. Sofos, and J. Teräväinen (2022)  Bateman-Horn, polynomial Chowla and the Hasse principle with probability 1.  Preprint arXiv:2212.10373.  External Links: 2212.10373, Link  Cited by: item 3, item 4, §1.2, §1.4, §1.5, Remark 1.2, §2.3.
+[5] V. Bunjakovskij (1854)  Sur les diviseurs numériques invariables des fonctions rationnelles entieres.   Imprimérie de l’Académie Impériale des Sciences.  Cited by: §1.1.
+[6] S. Chowla (1965)  The riemann hypothesis and hilbert’s tenth problem.  Mathematics and its Applications, Vol. 4, Gordon and Breach Science Publishers, New York-London-Paris.  Cited by: §1.1.
+[7] K. Ford, B. Green, S. Konyagin, J. Maynard, and T. Tao (2018)  Long gaps between primes.  J. Amer. Math. Soc. 31 (1), pp. 65–105.  External Links: ISSN 0894-0347, Document, Link, MathReview (Karin Halupczok)  Cited by: §2.4.
+[8] K. Ford, B. Green, S. Konyagin, and T. Tao (2016)  Large gaps between consecutive prime numbers.  Ann. of Math. (2) 183 (3), pp. 935–974.  External Links: ISSN 0003-486X, Document, Link, MathReview (A. Perelli)  Cited by: §2.4.
+[9] S. Funkhouser, D. A. Goldston, and A. H. Ledoan (2018)  Distribution of large gaps between primes.  In Irregularities in the distribution of prime numbers,  pp. 45–67.  External Links: MathReview (Tristan Freiberg)  Cited by: §2.4.
+[10] P. X. Gallagher (1976)  On the distribution of primes in short intervals.  Mathematika 23 (1), pp. 4–9.  External Links: ISSN 0025-5793, Document, Link, MathReview (W. Schwarz)  Cited by: §1.3, §2.4.
+[11] W. T. Gowers (1998)  A new proof of Szemerédi’s theorem for arithmetic progressions of length four.  Geom. Funct. Anal. 8 (3), pp. 529–551.  External Links: ISSN 1016-443X, Document, Link, MathReview (D. R. Heath-Brown)  Cited by: §3.
+[12] W. T. Gowers (2001)  A new proof of Szemerédi’s theorem.  Geom. Funct. Anal. 11 (3), pp. 465–588.  External Links: ISSN 1016-443X, Document, Link, MathReview (Hillel Furstenberg)  Cited by: §3.
+[13] B. Green, T. Tao, and T. Ziegler (2012)  An inverse theorem for the Gowers $U^{s+1}[N]$-norm.  Annals of Mathematics, pp. 1231–1372.  Cited by: §1.1, §2.2, §3.
+[14] B. Green and T. Tao (2010)  Linear equations in primes.  Ann. of Math. (2) 171 (3), pp. 1753–1850.  External Links: ISSN 0003-486X, Document, Link, MathReview (Tamar Ziegler)  Cited by: §1.1, §2.2, §3.1, §3.
+[15] B. Green and T. Tao (2012)  The Möbius function is strongly orthogonal to nilsequences.  Ann. of Math. (2) 175 (2), pp. 541–566.  External Links: ISSN 0003-486X, Document, Link, MathReview (Tamar Ziegler)  Cited by: §1.1, §2.2, §3.
+[16] B. Green and T. Tao (2012)  The quantitative behaviour of polynomial orbits on nilmanifolds.  Ann. of Math. (2) 175 (2), pp. 465–540.  External Links: ISSN 0003-486X, Document, Link, MathReview (Tamar Ziegler)  Cited by: §1.1, §2.2, §3.
+[17] H. A. Helfgott and M. Radziwiłł (2021)  Expansion, divisibility and parity.  Preprint arXiv:2103.06853.  Cited by: §2.3.
+[18] A. Hildebrand (1986)  On consecutive values of the Liouville function.  Enseign. Math. (2) 32 (3-4), pp. 219–226.  External Links: ISSN 0013-8584, MathReview (Ming Gao Lu)  Cited by: §2.3.
+[19] W. Hoeffding and H. Robbins (1948)  The central limit theorem for dependent random variables.  Duke Math. J. 15, pp. 773–780.  External Links: ISSN 0012-7094, Link, MathReview (M. Loève)  Cited by: §1.4, §4.2.
+[20] K. Kawada (1993)  The prime $k$-tuplets in arithmetic progressions.  Tsukuba J. Math. 17 (1), pp. 43–57.  External Links: ISSN 0387-4982, Document, Link, MathReview (Antal Balog)  Cited by: §2.4.
+[21] O. Klurman, I. D. Shkredov, and M. W. Xu (2023)  On the random Chowla conjecture.  Geom. Funct. Anal. 33 (3), pp. 749–777.  External Links: ISSN 1016-443X, Document, Link, MathReview (Joni Teräväinen)  Cited by: §2.3.
+[22] N. Kravitz, B. Kuca, and J. Leng (2024)  Quantitative concatenation for polynomial box norms.  Preprint arXiv:2407.08636.  Cited by: §3.1.
+[23] J. Leng, A. Sah, and M. Sawhney (2024)  Quasipolynomial bounds on the inverse theorem for the Gowers $U^{s+1}[N]$-norm.  Preprint arXiv:2402.17994.  Cited by: §1.1, §3.
+[24] J. Leng (2023)  Efficient equidistribution of periodic nilsequences and applications.  Preprint arXiv:2306.13820.  Cited by: §1.1, §3.
+[25] J. Leng (2024)  Efficient equidistribution of nilsequences.  Preprint arXiv:2312.10772.  External Links: 2312.10772, Link  Cited by: §1.1, §3.1, §3.1, §3.1, §3.
+[26] K. Matomäki, M. Radziwiłł, X. Shao, T. Tao, and J. Teräväinen (2024)  Higher uniformity of arithmetic functions in short intervals II. Almost all intervals.  Preprint arXiv:2411.05770.  External Links: 2411.05770, Link  Cited by: §2.3.
+[27] K. Matomäki, M. Radziwiłł, T. Tao, J. Teräväinen, and T. Ziegler (2023)  Higher uniformity of bounded multiplicative functions in short intervals on average.  Ann. of Math. (2) 197 (2), pp. 739–857.  External Links: ISSN 0003-486X, Document, Link, MathReview (Peter Shiu)  Cited by: §2.3.
+[28] K. Matomäki, M. Radziwiłł, and T. Tao (2015)  An averaged form of Chowla’s conjecture.  Algebra Number Theory 9 (9), pp. 2167–2196.  External Links: ISSN 1937-0652, Document, Link, MathReview (Martin Mereb)  Cited by: §2.3.
+[29] K. Matomäki, M. Radziwiłł, and T. Tao (2016)  Sign patterns of the Liouville and Möbius functions.  Forum Math. Sigma 4, pp. Paper No. e14, 44.  External Links: Document, Link, MathReview (Greg Martin)  Cited by: §2.3.
+[30] K. Matomäki, X. Shao, T. Tao, and J. Teräväinen (2023)  Higher uniformity of arithmetic functions in short intervals I. All intervals.  Forum Math. Pi 11, pp. Paper No. e29, 97.  External Links: Document, Link, MathReview (Peter Shiu)  Cited by: §2.3.
+[31] L. Matthiesen, J. Teräväinen, and M. Wang (2024)  Quantitative asymptotics for polynomial patterns in the primes.  Preprint arXiv:2405.12190.  External Links: 2405.12190, Link  Cited by: §1.5.
+[32] J. Maynard (2015)  Small gaps between primes.  Ann. of Math. (2) 181 (1), pp. 383–413.  External Links: ISSN 0003-486X, Document, Link, MathReview (Ya Ming Lu)  Cited by: §2.4.
+[33] H. L. Montgomery and K. Soundararajan (2004)  Primes in short intervals.  Comm. Math. Phys. 252 (1-3), pp. 589–617.  External Links: ISSN 0010-3616, Document, Link, MathReview (Tsz Ho Chan)  Cited by: §1.3, Remark 1.8, §2.4.
+[34] C. Pilatte (2023)  Improved bounds for the two-point logarithmic Chowla conjecture.  Preprint arXiv:2310.19357.  External Links: Document, 2310.19357  Cited by: §2.3.
+[35] D. H. J. Polymath (2014)  The “bounded gaps between primes” Polymath project - a retrospective.  Preprint arXiv:1409.8361.  External Links: 1409.8361, Link  Cited by: §2.4.
+[36] W. Sawin and M. Shusterman (2022)  Möbius cancellation on polynomial sequences and the quadratic Bateman-Horn conjecture over function fields.  Invent. Math. 229 (2), pp. 751–927.  External Links: ISSN 0020-9910, Document, Link, MathReview (Antonio Rojas León)  Cited by: §2.3.
+[37] W. Sawin (2020)  Dynamical models for Liouville and obstructions to further progress on sign patterns.  J. Number Theory 213, pp. 1–15.  External Links: ISSN 0022-314X, Document, Link, MathReview (Anh N. Le)  Cited by: §2.3.
+[38] A. N. Skorobogatov and E. Sofos (2023)  Schinzel hypothesis on average and rational points.  Invent. Math. 231 (2), pp. 673–739.  External Links: ISSN 0020-9910, Document, Link, MathReview (James Maynard)  Cited by: item 3, §1.2, §2.3.
+[39] T. Tao and J. Teräväinen (2019)  The structure of logarithmically averaged correlations of multiplicative functions, with applications to the Chowla and Elliott conjectures.  Duke Math. J. 168 (11), pp. 1977–2027.  External Links: ISSN 0012-7094, Document, Link, MathReview (Olivier Bordellès)  Cited by: §2.3.
+[40] T. Tao and J. Teräväinen (2025)  Quantitative bounds for Gowers uniformity of the Möbius and von Mangoldt functions.  J. Eur. Math. Soc. (JEMS) 27 (4), pp. 1321–1384.  External Links: ISSN 1435-9855, Document, Link, MathReview Entry  Cited by: §3.1, §3.1, §3.1, footnote 1.
+[41] T. Tao (2012)  Higher order Fourier analysis.  Graduate Studies in Mathematics, Vol. 142, American Mathematical Society, Providence, RI.  External Links: ISBN 978-0-8218-8986-2, Document, Link, MathReview (David Conlon)  Cited by: §3.1, §3.1.
+[42] T. Tao (2016)  The logarithmically averaged Chowla and Elliott conjectures for two-point correlations.  Forum Math. Pi 4, pp. e8, 36.  External Links: Document, Link, MathReview (Y.-F. S. Pétermann)  Cited by: §2.3.
+[43] J. Teräväinen (2024)  On the Liouville function at polynomial arguments.  Amer. J. Math. 146 (4), pp. 1115–1167.  External Links: ISSN 0002-9327, MathReview (Peter Shiu)  Cited by: §1.1, §1.4, §2.3.
+[44] B. L. van der Waerden (1936)  Die seltenheit der reduziblen gleichungen und der gleichungen mit affekt.  Monatshefte für Mathematik und Physik 43, pp. 133–147 (German).  Cited by: item 1.
+[45] M. N. Walsh (2023)  Phase relations and pyramids.  Preprint arXiv:2304.09792.  External Links: 2304.09792, Link  Cited by: §2.3.
+[46] M. N. Walsh (2025)  Stability under scaling in the local phases of multiplicative functions.  Invent. Math. 241 (1), pp. 325–362.  External Links: ISSN 0020-9910, Document, Link, MathReview Entry  Cited by: §2.3.
+[47] C. Wilson (2025)  Higher moments for polynomial Chowla.  Int. Math. Res. Not. (8), pp. Paper No. rnaf097, 11.  External Links: ISSN 1073-7928, Document, Link, MathReview (Joni Teräväinen)  Cited by: §1.4, §3, §4.1.
+[48] Y. Zhang (2014)  Bounded gaps between primes.  Ann. of Math. (2) 179 (3), pp. 1121–1174.  External Links: ISSN 0003-486X, Document, Link, MathReview (S. W. Graham)  Cited by: §2.4.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

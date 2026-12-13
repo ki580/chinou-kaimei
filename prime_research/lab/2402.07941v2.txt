@@ -1,0 +1,584 @@
+Moments of primes in progressions to a large modulus              Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+2 Reduced residues in a progression to a large modulus
+3 Properties of singular series along progressions
+4 Proof of Theorem
+5 Proof of Theorem
+6 Some statistics on the least primes in arithmetic progressions
+7 Unexpected discrepancies
+8 Future work
+References      License: CC BY 4.0   arXiv:2402.07941v2 [math.NT] 05 Jul 2025
+Moments of primes in progressions to a large modulus   and  Sun-Kai Leung  Address: Département de mathématiques et de statistique Université de Montréal CP 6128 succ. Centre-Ville Montréal, QC H3C 3J7 Canada  Current address:   Email address: sun.kai.leung@umontreal.ca    Address:   Current address:   Email address:   Abstract.
+Assuming a uniform $q$-variant of the prime $k$-tuple conjecture, we compute moments of the number of primes in arithmetic progressions to a large modulus $q$ as the residue classes vary. Consequently, depending on the size of $\varphi(q)$, the prime count follows either a Gaussian or a Poisson distribution. In particular, the least prime in progressions follows an exponential distribution, with some unexpected discrepancies observed for smooth moduli.  2020 Mathematics Subject Classification11N05, 11N13, 60F05
+1. Introduction
+The study of primes in arithmetic progressions began with Dirichlet’s celebrated theorem on the infinitude of primes in 1837. It states that if $(a,q)=1,$ i.e., admissible, then there are infinitely many primes $p\equiv a\ (\mathrm{mod}\ q).$ A century later, building on Siegel’s theorem on Dirichlet $L$-functions, Walfisz (1936) provided an estimate of the number of primes up to $N$ in admissible arithmetic progressions modulo $q$ provided that $q\leqslant(\log N)^{A},$ now known as the Siegel–Walfisz theorem, i.e., if $(a,q)=1,$ then
+$\displaystyle\psi(N;q,a):=\sum_{\begin{subarray}{c}1\leqslant n\leqslant N\\
+n\equiv a\ (\mathrm{mod}\ q)\end{subarray}}\Lambda(n)=\frac{N}{\varphi(q)}+O(N\exp(-c_{A}\sqrt{\log N}))$
+as $N\to\infty,$ where $\Lambda$ is the von Mangoldt function.
+However, due to our limited understanding of potential Siegel zeros (if they exist), primes in arithmetic progressions to large moduli remain mysterious, especially when $\log q\asymp\log N.$ In this direction, Linnik (1944) unconditionally proved the existence of absolute constants $c,L>0$ such that the least prime in an (admissible) arithmetic progression modulo $q$ is at most $cq^{L}.$ Nevertheless, a natural but ambitious question arises: given a large modulus $q$, what is the distribution of primes in arithmetic progressions as $a\ (\mathrm{mod}\ q)$ varies? In particular, one has to compute the variance
+$\displaystyle V(N;q):=\sideset{}{{}^{*}}{\sum}_{a\ (\mathrm{mod}\ q)}\left(\psi(N;q,a)-\frac{N}{\varphi(q)}\right)^{2}.$
+The mean of $V(N;q)$ over all moduli $q\leqslant Q$ has a long history, and related results are commonly referred to as the “Barban–Davenport–Halberstam” type theorems, notably by Hooley, Montgomery and Vaughan in a series of papers. For individual $V(N;q),$ however, much less is known. Hooley [Hoo76, p. 536] conjectured that $V(N;q)\sim N\log q$ in some unspecified range of $q\leqslant N.$ Assuming the Riemann hypothesis and a uniform Hardy–Littlewood conjecture on prime pairs, Friedlander and Goldston [FG96] showed that the asymptotic holds for $q\in[N^{\frac{1}{2}+\epsilon},N].$ Recently, Fiorilli [Fio15] and de la Bretèche–Fiorilli [BF23] have respectively studied variance and moments of primes in arithmetic progressions from a Fourier-analytic perspective (under the generalized Riemann hypothesis and the linear independence conjecture).
+In this paper, we revisit the “physical side”. Adapting the method of Montgomery and Soundararajan [MS04], we compute moments of primes in arithmetic progressions under a uniform $q$-variant of the prime $k$-tuple conjecture.
+Inspired by Granville’s random model (see [Gra95, pp. 23-24]), we propose the following conjecture, which can be viewed as a $q$-variant of the uniform prime $k$-tuple conjecture of Montgomery and Soundararajan [MS04, Theorem 3].   Conjecture 1.1 (Uniform $q$-variant of the Hardy–Littlewood prime $k$-tuple conjecture).
+Given integers $k,q,D,N\geqslant 1$ for which $\varphi(q)\leqslant N/\log N$ and $D\leqslant N,$ let $\mathcal{D}\subseteq[1,D]$ be a set consisting of $k$ distinct multiples of $q$. Then for any $1\leqslant x\leqslant N,$ there exists an absolute constant $0<\delta<1/2$ such that
+$\displaystyle\sum_{\begin{subarray}{c}1\leqslant n\leqslant x\\
+(n,q)=1\end{subarray}}\prod_{d\in\mathcal{D}}\Lambda(n+d)=\mathfrak{S}(\mathcal{D};q)\left|\{1\leqslant n\leqslant x\,:\,(n,q)=1\}\right|+O_{k,\delta}(N^{1-\delta}),$
+or equivalently (by partial summation) that
+$\displaystyle\sum_{\begin{subarray}{c}1\leqslant n\leqslant x\\
+(n,q)=1\end{subarray}}\prod_{d\in\mathcal{D}}1_{\mathbb{P}}(n+d)=\mathfrak{S}(\mathcal{D};q)\sum_{\begin{subarray}{c}1\leqslant n\leqslant x\\
+(n,q)=1\end{subarray}}\left(\prod_{d\in\mathcal{D}}\log(n+d)\right)^{-1}+O_{k,\delta}(N^{1-\delta}),$
+where $1_{\mathbb{P}}$ is the prime indicator function, and $\mathfrak{S}(\mathcal{D};q)$ is the singular series defined as the Euler product
+$\displaystyle\left(\frac{\varphi(q)}{q}\right)^{-k}\prod_{p\nmid q}\left(1-\frac{1}{p}\right)^{-k}\left(1-\frac{v_{p}(\mathcal{D})}{p}\right)$
+with $v_{p}(\mathcal{D}):=|\{d\in\mathcal{D}\ (\mathrm{mod}\ p)\}|.$
+Note that $\mathfrak{S}(\mathcal{D};q)=\left(\varphi(q)/q\right)^{-1}\mathfrak{S}(\mathcal{D}),$ where
+$\displaystyle\mathfrak{S}(\mathcal{D}):=\prod_{p}\left(1-\frac{1}{p}\right)^{-k}\left(1-\frac{v_{p}(\mathcal{D})}{p}\right)$
+is the classical singular series.
+Assuming the conjecture, we compute moments of weighted prime counts in progressions to a modulus $q,$ provided that $\varphi(q)\in[N^{1-\epsilon},\epsilon\frac{N}{\log N}],$ which can be viewed as the progression counterpart of [MS04, Theorem 3].   Theorem 1.1.
+Assume Conjecture 1.1. Let $K\geqslant 0$ and $N,q\geqslant 2$ be integers. Suppose $N^{1-2\delta/(K+3)}\leqslant\varphi(q)\leqslant\frac{N}{\log N}.$ Then as $N\to\infty,$ we have
+$\displaystyle M_{K}(N;q):=\frac{1}{\varphi(q)}\sideset{}{{}^{*}}{\sum}_{a\ (\mathrm{mod}\ q)}\left(\frac{1}{\sqrt{N\log q/\varphi(q)}}\sum_{\begin{subarray}{c}1\leqslant n\leqslant N\\
+n\equiv a\ (\mathrm{mod}\ q)\end{subarray}}\left(\Lambda(n)-\frac{q}{\varphi(q)}\right)\right)^{K}$
+$\displaystyle=\mu_{K}+O_{K,\delta}\left(\left(\frac{N}{\varphi(q)\log N}\right)^{-\frac{1}{8K}}+\left(\frac{N}{\varphi(q)}\right)^{\frac{K}{2}+1}(\log N)^{K/2}N^{-\delta}+\frac{(\log\log N)^{3}}{\log N}\right),$
+where
+$\displaystyle\mu_{K}:=\begin{cases}\frac{K!}{2^{K/2}(K/2)!}&\mbox{{if $K$ is even,} }\\
+\hfil 0&\mbox{{otherwise }}\end{cases}$
+is the $K$-th standard Gaussian moment.
+Applying the method of moments, the Gaussian law follows readily from Theorem 1.1.   Corollary 1.1.
+Assume Conjecture 1.1. Suppose $N^{1-\epsilon}\leqslant\varphi(q)\leqslant\epsilon\frac{N}{\log N}$ for any $\epsilon>0.$ If a reduced residue $a\ (\mathrm{mod}\ q)$ is chosen uniformly at random, then as $N\to\infty$, we have convergence in distribution to a standard Gaussian
+$\displaystyle\frac{1}{\sqrt{N\log q/\varphi(q)}}\left(\psi(N;q,a)-\frac{N}{\varphi(q)}\right)\xrightarrow{d}\mathcal{N}(0,1),$
+i.e., for any fixed $\alpha<\beta,$ we have
+$\displaystyle\frac{1}{\varphi(q)}\left|\left\{a\ (\mathrm{mod}\ q)\,:\,\frac{1}{\sqrt{N\log q/\varphi(q)}}\left(\psi(N;q,a)-\frac{N}{\varphi(q)}\right)\in(\alpha,\beta]\right\}\right|$
+$\displaystyle=\frac{1}{\sqrt{2\pi}}\int_{\alpha}^{\beta}e^{-\frac{x^{2}}{2}}dx+o_{N\to\infty}(1).$
+Our corollary is complementary to a recent conjecture of de la Bretèche and Fiorilli [BF23, Conjecture 1.9] that in the range of $q\in[(\log\log N)^{1+\epsilon},N^{1-\epsilon}],$ if $V\in\mathbb{R}$ is fixed, then
+$\displaystyle\frac{1}{\varphi(q)}\left|\left\{a\ (\mathrm{mod}\ q)\,:\,\frac{1}{\sqrt{N\log q/\varphi(q)}}\left(\psi(N;q,a)-\frac{\psi(N,\chi_{0,q})}{\varphi(q)}\right)>V\right\}\right|$
+$\displaystyle=\frac{1}{\sqrt{2\pi}}\int_{V}^{\infty}e^{-\frac{x^{2}}{2}}dx+o_{N\to\infty}(1),$
+where $\psi(N,\chi_{0,q}):=\sum_{1\leqslant n\leqslant N}\Lambda(n)\chi_{0,q}(n)$ with $\chi_{0,q}\ (\mathrm{mod}\ q)$ being the principal character.
+Similarly, we also compute moments of the number of primes in arithmetic progressions to a large modulus $q,$ provided that $\varphi(q)\asymp\frac{N}{\log N}.$   Theorem 1.2.
+Assume Conjecture 1.1. Let $k\geqslant 1$ be an integer. Suppose $\varphi(q)\asymp\frac{N}{\log N}.$ Then
+$\displaystyle\frac{1}{\varphi(q)}\sideset{}{{}^{*}}{\sum}_{a\ (\mathrm{mod}\ q)}\pi(N;q,a)^{k}=\sum_{j=1}^{k}\genfrac{}{}{0.0pt}{}{k}{j}\left(\frac{N}{\varphi(q)\log N}\right)^{j}+O\left(\frac{\log\log N}{\log N}\right)$
+as $N\to\infty,$ where $\genfrac{}{}{0.0pt}{}{k}{j}$ is the Stirling number of the second kind, i.e., the number of ways to partition a set of $k$ objects into $j$ non-empty subsets. The implied constant depends on $k$ and the ratio $\varphi(q)/\frac{N}{\log N}$ only.
+Applying the method of moments, the Poissonian law follows from Theorem 1.2.   Corollary 1.2.
+Assume Conjecture 1.1. Let $k\geqslant 0$ be a fixed integer. Suppose $\varphi(q)=(1+o(1))\frac{N}{\lambda\log N}$ for some fixed $\lambda>0$ as $N\to\infty.$ Then
+$\displaystyle\lim_{N\to\infty}\frac{1}{\varphi(q)}\left|\left\{a\ (\mathrm{mod}\ q)\,:\,\pi(N;q,a)=k\right\}\right|=e^{-\lambda}\frac{\lambda^{k}}{k!}.$
+How big is the first prime in a given arithmetic progression? Let $p(q,a)$ denote the least prime in the arithmetic progression congruent to $a$ modulo $q$. Then Linnik’s theorem states that there exists an absolute constant $L>0$ such that $p(q,a)\ll q^{L}.$ In fact, Xylouris [Xyl] proved that one can take $L=5.$ However, we believe this is far from the full truth and Heath-Brown [Hea78] conjectured that $p(q,a)\ll\varphi(q)\log^{2}q.$ Nonetheless, assuming the generalized Riemann hypothesis, Turán [Tur39] proved that $p(q,a)\ll_{\epsilon}\varphi(q)\log^{2+\epsilon}q$ except possibly for $o(\varphi(q))$ arithmetic progressions. Here, we show that as soon as $f(q)\to\infty$ with $q\to\infty,$ the least prime $p(q,a)$ is $\leqslant f(q)\varphi(q)\log q$ for almost all $a\ (\mathrm{mod}\ q)$ under the uniform variant of the prime $k$-tuple conjecture. In fact, as a direct consequence of Theorem 1.2, the least prime in arithmetic progressions to a large modulus has an exponential limiting distribution.   Corollary 1.3.
+Assume Conjecture 1.1. Let $t>0$ be a fixed real number. Then
+$\displaystyle\lim_{q\to\infty}\frac{1}{\varphi(q)}\left|\{a\ (\mathrm{mod}\ q)\,:\,p(q,a)\leqslant t\varphi(q)\log q\}\right|=1-e^{-t}.$
+In particular, as $q\to\infty$, the mean of $p(q,a)$ is
+$\displaystyle\frac{1}{\varphi(q)}\sideset{}{{}^{*}}{\sum}_{a\ (\mathrm{mod}\ q)}p(q,a)=(1+o(1))\varphi(q)\log q.$      Remark 1.1.
+Erdős [Erd49, Theorem 2] proved unconditionally that for each fixed $t>0,$ we have
+$\displaystyle\liminf_{q\to\infty}\frac{1}{\varphi(q)}\left|\{a\ (\mathrm{mod}\ q)\,:\,p(q,a)\leqslant t\varphi(q)\log q\}\right|>0.$
+These results can be viewed as the progression counterparts of the work by Gallagher [Gal76]. See also [Gra89], where $a$ is fixed but $q$ varies.
+In Section 6, we examine some statistics on the least primes in arithmetic progressions. Finally, Section 7 explains the unexpected discrepancies observed for smooth moduli.  Notation. Throughout the paper, we use the standard big $O,$ little $o$ notations, and the Vinogradov notation $\ll,$ where the implied constants depend only on the subscripted parameters, unless otherwise specified. Also, we write $\sum_{a\ (\mathrm{mod}\ q)}^{*}$ to denote the sum over reduced residues modulo $q.$
+2. Reduced residues in a progression to a large modulus
+Before embarking on the proof of Theorem 1.1, we first compute moments of the number of reduced residues in an arithmetic progression to a large modulus. To simplify notation, all implied constants henceforth depend on $K,k,\epsilon,\delta.$   Lemma 2.1.
+Let $k\geqslant 0,Q\geqslant 1,q\geqslant 2,a\geqslant 1$ be integers for which $(q,Q)=1$ and $(a,q)=1.$ Then for any $N\geqslant 2q,$ we have
+$\displaystyle V_{k}(Q;q,a):=$ $\displaystyle\frac{1}{Q}\sum_{m\ (\mathrm{mod}\ Q)}\left(\sum_{\begin{subarray}{c}1\leqslant n\leqslant N\\
+n\equiv a\ (\mathrm{mod}\ q)\end{subarray}}\left(\left(\frac{\varphi(Q)}{Q}\right)^{-1}1_{(n+m,Q)=1}-1\right)\right)^{k}$
+$\displaystyle=$ $\displaystyle\sum_{1<r_{i}\mid Q}\prod_{i=1}^{k}\frac{\mu(r_{i})}{\varphi(r_{i})}\sideset{}{{}^{*}}{\sum}_{\begin{subarray}{c}b_{i}\ (\mathrm{mod}\ r_{i})\\
+\sum_{i=1}^{k}b_{i}/r_{i}\equiv 0\ (\mathrm{mod}\ 1)\end{subarray}}\prod_{i=1}^{k}E_{q,a}\left(\frac{b_{i}}{r_{i}}\right),$
+where
+$\displaystyle E_{q,a}\left(\alpha\right):=\sum_{\begin{subarray}{c}1\leqslant n\leqslant N\\
+n\equiv a\ (\mathrm{mod}\ q)\end{subarray}}e\left(n\alpha\right).$     Proof.
+Let $c_{Q}(A)$ denote the Ramanujan sum $\sideset{}{{}^{*}}{\sum}_{B\ (\mathrm{mod}\ Q)}e\left(\frac{AB}{Q}\right).$ Then
+$\displaystyle 1_{(n,Q)=1}=\frac{1}{Q}\sum_{A\ (\mathrm{mod}\ Q)}c_{Q}(A)e\left(\frac{An}{Q}\right),$
+so that
+(2.1)  $\displaystyle\sum_{\begin{subarray}{c}1\leqslant n\leqslant N\\
+n\equiv a\ (\mathrm{mod}\ q)\end{subarray}}\left(\left(\frac{\varphi(Q)}{Q}\right)^{-1}1_{(n+m,Q)=1}-1\right)=\frac{1}{\varphi(Q)}\sum_{A\not\equiv 0\ (\mathrm{mod}\ Q)}c_{Q}(A)e\left(\frac{Am}{Q}\right)E_{q,a}\left(\frac{A}{Q}\right).$
+Recall the well-known identity (see [IK04, p.44])
+$\displaystyle c_{Q}(A)=\frac{\mu(Q/(A,Q))}{\varphi(Q/(A,Q))}\varphi(Q).$
+Let $r=Q/(A,Q).$ Then (2.1) becomes
+$\displaystyle\sum_{1<r|Q}\frac{\mu(r)}{\varphi(r)}\sideset{}{{}^{*}}{\sum}_{b\ (\mathrm{mod}\ r)}e\left(\frac{bn}{r}\right)E_{q,a}\left(\frac{b}{r}\right).$
+Therefore, we have
+$\displaystyle V_{k}(Q;q,a)$ $\displaystyle=\frac{1}{Q}\sum_{m\ (\mathrm{mod}\ Q)}\left(\sum_{1<r|Q}\frac{\mu(r)}{\varphi(r)}\sideset{}{{}^{*}}{\sum}_{b\ (\mathrm{mod}\ r)}e\left(\frac{bm}{r}\right)E_{q,a}\left(\frac{b}{r}\right)\right)^{k}$
+$\displaystyle=\sum_{1<r_{i}|Q}\prod_{i=1}^{k}\frac{\mu(r_{i})}{\varphi(r_{i})}\sideset{}{{}^{*}}{\sum}_{b_{i}\ (\mathrm{mod}\ r_{i})}\prod_{i=1}^{k}E_{q,a}\left(\frac{b_{i}}{r_{i}}\right)\frac{1}{Q}\sum_{m\ (\mathrm{mod}\ Q)}e\left(\left(\sum_{i=1}^{k}\frac{b_{i}}{r_{i}}\right)m\right)$
+$\displaystyle=\sum_{1<r_{i}\mid Q}\prod_{i=1}^{k}\frac{\mu(r_{i})}{\varphi(r_{i})}\sideset{}{{}^{*}}{\sum}_{\begin{subarray}{c}b_{i}\ (\mathrm{mod}\ r_{i})\\
+\sum_{i=1}^{k}b_{i}/r_{i}\equiv 0\ (\mathrm{mod}\ 1)\end{subarray}}\prod_{i=1}^{k}E_{q,a}\left(\frac{b_{i}}{r_{i}}\right)$
+as desired. ∎
+Using the lemma, we compute the moments of reduced residues in an arithmetic progression to a large modulus. This is essentially [Kup25, Theorem 1.1] with $c_{1}\equiv\cdots\equiv c_{k}\equiv a\ (\mathrm{mod}\ r)$ (in Kuperberg’s notation), except our error term depends on the modulus $q$ explicitly, which plays a key role in the proof of Theorem 1.1.   Proposition 2.1.
+Let $k\geqslant 0,Q\geqslant 1,q\geqslant 2,a\geqslant 1$ be integers for which $(q,Q)=1$ and $(a,q)=1.$ Then for any $N\geqslant 2q$, we have
+$\displaystyle V_{k}(Q;q,a)=\mu_{k}V_{2}\left(Q;q,a\right)^{k/2}+O\left(\left(\frac{N}{q}\right)^{\frac{k}{2}-\frac{1}{7k}}\left(\frac{\varphi(Q)}{Q}\right)^{-2^{k}-\frac{k}{2}}\right).$     Proof.
+We adapt the proof of [MS04, Theorem 1]. Without loss of generality, let us assume $1\leqslant a<q.$ Let $1<r\mid Q$ and $b\ (\mathrm{mod}\ r)$ be a reduced residue. Then by definition, we have
+$\displaystyle E_{q,a}\left(\frac{b}{r}\right)$ $\displaystyle=\sum_{\begin{subarray}{c}1\leqslant n\leqslant N\\
+n\equiv a\ (\mathrm{mod}\ q)\end{subarray}}e\left(\frac{bn}{r}\right)$
+$\displaystyle=\sum_{0\leqslant h\leqslant\frac{N-a}{q}}e\left(\frac{b}{r}(qh+a)\right)$
+$\displaystyle=e\left(\frac{ba}{r}\right)\sum_{0\leqslant h\leqslant\frac{N-a}{q}}e\left(\frac{bqh}{r}\right).$
+Since by assumption $(q,r)=(b,r)=1,$ we also have $(bq,r)=1.$ If $c\equiv bq\ (\mathrm{mod}\ r),$ then
+(2.2)  $\displaystyle\left|E_{q,a}\left(\frac{b}{r}\right)\right|\leqslant F_{q}\left(\frac{c}{r}\right):=\min\left\{\frac{N}{q}+1,\left\|\frac{c}{r}\right\|^{-1}\right\}.$
+Let $\mathcal{D}_{k}$ denote the set of $\bm{r}=(r_{i})_{1\leqslant i\leqslant k}$ for which the $r_{i}$’s are equal in pairs with no further equalities among them. Then, one can argue as in the proof of [MV86, Lemma 8] that
+$\displaystyle\sum_{\begin{subarray}{c}1<r_{i}\mid Q\\
+\bm{r}\notin\mathcal{D}_{k}\end{subarray}}\prod_{i=1}^{k}\frac{\mu^{2}(r_{i})}{\varphi(r_{i})}\sideset{}{{}^{*}}{\sum}_{\begin{subarray}{c}b_{i}\ (\mathrm{mod}\ r_{i})\\
+\sum_{i=1}^{k}b_{i}/r_{i}\equiv 0\ (\mathrm{mod}\ 1)\end{subarray}}\prod_{i=1}^{k}\left|E_{q,a}\left(\frac{b_{i}}{r_{i}}\right)\right|$
+$\displaystyle\leqslant\sum_{\begin{subarray}{c}1<r_{i}\mid Q\\
+\bm{r}\notin\mathcal{D}_{k}\end{subarray}}\prod_{i=1}^{k}\frac{\mu^{2}(r_{i})}{\varphi(r_{i})}\sideset{}{{}^{*}}{\sum}_{\begin{subarray}{c}c_{i}\ (\mathrm{mod}\ r_{i})\\
+\sum_{i=1}^{k}c_{i}/r_{i}\equiv 0\ (\mathrm{mod}\ 1)\end{subarray}}\prod_{i=1}^{k}F_{q}\left(\frac{c_{i}}{r_{i}}\right)$
+$\displaystyle\ll\left(\frac{N}{q}\right)^{\frac{k}{2}-\frac{1}{7k}}\left(\frac{\varphi(Q)}{Q}\right)^{-2^{k}-\frac{k}{2}}.$
+Appealing to Lemma 2.1, it remains to estimate
+(2.3)  $\displaystyle\sum_{\begin{subarray}{c}1<r_{i}\mid Q\\
+\bm{r}\in\mathcal{D}_{k}\end{subarray}}\prod_{i=1}^{k}\frac{\mu(r_{i})}{\varphi(r_{i})}\sideset{}{{}^{*}}{\sum}_{\begin{subarray}{c}b_{i}\ (\mathrm{mod}\ r_{i})\\
+\sum_{i=1}^{k}b_{i}/r_{i}\equiv 0\ (\mathrm{mod}\ 1)\end{subarray}}\prod_{i=1}^{k}E_{q,a}\left(\frac{b_{i}}{r_{i}}\right).$
+We can assume $k$ is even, for otherwise $\mathcal{D}_{\bm{k}}$ is empty. Let
+$\displaystyle\mathcal{B}_{k}:=\{\sigma=\{\{i,j\}\}_{i,j}\,:1\leqslant i<j\leqslant k,|\sigma|=k/2\}$
+denote the set of perfect matchings of $\{1,\ldots,k\}.$ Then, by definition (2.3) is
+$\displaystyle\sum_{\sigma\in\mathcal{B}_{k}}\sum_{\begin{subarray}{c}1<r_{\tau_{\sigma}}\mid Q\\
+\tau_{\sigma}=\{i,j\}\in\sigma\\
+r_{\tau_{\sigma}}\text{ distinct}\end{subarray}}\prod_{\tau_{\sigma}\in\sigma}\frac{\mu^{2}(r_{\tau_{\sigma}})}{\varphi^{2}(r_{\tau_{\sigma}})}\sideset{}{{}^{*}}{\sum}_{\begin{subarray}{c}c_{\tau_{\sigma}}\ (\mathrm{mod}\ r_{\tau_{\sigma}})\\
+\sum_{\tau_{\sigma}}c_{\tau_{\sigma}}/r_{\tau_{\sigma}}\equiv 0\ (\mathrm{mod}\ 1)\end{subarray}}\prod_{\tau_{\sigma}\in\sigma}J(c_{\tau_{\sigma}},r_{\tau_{\sigma}}),$
+where
+$\displaystyle J(c,r):=\sideset{}{{}^{*}}{\sum}_{\begin{subarray}{c}b\ (\mathrm{mod}\ r)\\
+(c-b,q)=1\end{subarray}}E_{q,a}\left(\frac{b}{r}\right)E_{q,a}\left(\frac{c-b}{q}\right).$
+As in the proof of [MS04, Theorem 1], the distinctness condition among the $r_{\tau_{\sigma}}$’s can be dropped, since the error induced is negligible (see [MS04, p. 597–598]). Besides, for each $\sigma\in\mathcal{B},$ the main contribution comes from $c_{\tau_{\sigma}}\equiv 0\ (\mathrm{mod}\ q_{\tau_{\sigma}})$ for all $\tau_{\sigma},$ and the rest is also negligible (see [MS04, p. 598–599]). In this case, note that
+$\displaystyle J(0,r)=\sideset{}{{}^{*}}{\sum}_{b\ (\mathrm{mod}\ r)}\left|E_{q,a}\left(\frac{b}{r}\right)\right|^{2}.$
+Therefore, we are left with
+$\displaystyle\sum_{\sigma\in\mathcal{B}_{k}}\sum_{\begin{subarray}{c}1<r_{\tau_{\sigma}}\mid Q\\
+\tau_{\sigma}=\{i,j\}\in\sigma\end{subarray}}\prod_{\tau_{\sigma}\in\sigma}\frac{\mu^{2}(q_{\tau_{\sigma}})}{\varphi^{2}(q_{\tau_{\sigma}})}\prod_{\tau_{\sigma}\in\sigma}J_{i_{1},i_{2}}(0,q_{\tau_{\sigma}}),$
+which is by Lemma 2.1
+$\displaystyle\mu_{k}V_{2}\left(Q;q,a\right)^{k/2},$
+and hence the proposition follows. ∎
+Therefore, it remains to compute $V_{2}(Q;q,a).$ See [Kup25, Lemma 3.2] for an estimate without uniformity in the modulus $q$.   Lemma 2.2.
+Given integers $N,q\geqslant 2$ for which $N\geqslant 2q$ and $\varphi(q)\leqslant\frac{N}{\log N},$ let $Q\geqslant 1$ be an integer which is divisible by all primes $p\leqslant\left(N/q\right)^{2}$ coprime to $q.$ Then for any $(a,q)=1,$ we have
+$\displaystyle V_{2}(Q;q,a)=H\sum_{1<r\mid Q}\frac{\mu^{2}(r)}{\varphi(r)}-\frac{\varphi(q)}{q}\times\frac{N}{q}\log\frac{N}{q}+O\left(\frac{\varphi(q)}{q}\times\frac{N}{q}(\log\log q)^{3}\right),$
+where $H=H_{N;q,a}:=|\{1\leqslant n\leqslant N\,:\,n\equiv a\ (\mathrm{mod}\ q)\}|.$   Proof.
+By definition, we have
+$\displaystyle\left|E_{q,a}(\alpha)\right|^{2}$ $\displaystyle=\left|\sum_{\begin{subarray}{c}1\leqslant n\leqslant N\\
+n\equiv a\ (\mathrm{mod}\ q)\end{subarray}}e(n\alpha)\right|^{2}$
+$\displaystyle=\sum_{\begin{subarray}{c}1\leqslant n_{1},n_{2}\leqslant N\\
+n_{1}\equiv n_{2}\equiv a\ (\mathrm{mod}\ q)\end{subarray}}e((n_{1}-n_{2})\alpha).$
+Let $m=(n_{1}-n_{2})/q.$ Then this becomes
+$\displaystyle\sum_{0\leqslant|m|\leqslant H}\left(H-|m|\right)e\left(qm\alpha\right).$
+Therefore, we obtain
+$\displaystyle\sideset{}{{}^{*}}{\sum}_{b\ (\mathrm{mod}\ r)}\left|E_{q,a}\left(\frac{b}{r}\right)\right|^{2}=\sum_{0\leqslant|m|\leqslant H}\left(H-|m|\right)c_{r}(qm),$
+where $c_{r}(qm)$ is Ramanujan’s sum. Since $c_{r}(0)=1$ and $c_{r}(-qm)=c_{r}(qm),$ this is
+$\displaystyle\varphi(r)H+2\sum_{1\leqslant m\leqslant H}\left(H-m\right)c_{r}(qm),$
+so that by Lemma 2.1
+(2.4)  $\displaystyle V_{2}(Q;q,a)=H\sum_{1<r\mid Q}\frac{\mu^{2}(r)}{\varphi(r)}+2\sum_{1\leqslant m\leqslant H}\left(H-m\right)\sum_{1<r\mid Q}\frac{\mu^{2}(r)}{\varphi^{2}(r)}c_{r}(qm).$
+Using the multiplicity of Ramanujan’s sum in $r$, we have
+$\displaystyle\sum_{r\mid Q}\frac{\mu^{2}(r)}{\varphi^{2}(r)}c_{r}(qm)$ $\displaystyle=\prod_{\begin{subarray}{c}p\mid Q\\
+p\mid qm\end{subarray}}\left(1+\frac{1}{p-1}\right)\prod_{\begin{subarray}{c}p\mid Q\\
+p\nmid qm\end{subarray}}\left(1-\frac{1}{(p-1)^{2}}\right)$
+$\displaystyle=\frac{\varphi(q)}{q}\prod_{\begin{subarray}{c}p\mid qQ\\
+p\mid qm\end{subarray}}\left(1+\frac{1}{p-1}\right)\prod_{\begin{subarray}{c}p\mid qQ\\
+p\nmid qm\end{subarray}}\left(1-\frac{1}{(p-1)^{2}}\right).$
+Since by assumption $qQ$ is divisible by all primes $p\leqslant(N/q)^{2},$ using the following Mertens-type estimates
+$\displaystyle\prod_{p|m}\left(1+\frac{1}{p-1}\right)\ll\log m$
+and
+$\displaystyle\prod_{p>(N/q)^{2}}\left(1-\frac{1}{(p-1)^{2}}\right)^{-1}=$ $\displaystyle 1+O\left(\left(\frac{N}{q}\right)^{-2}\left(\log\frac{N}{q}\right)^{-1}\right)$
+$\displaystyle=$ $\displaystyle 1+O\left(H^{-2}(\log H)^{-1}\right),$
+this is
+(2.5)  $\displaystyle\frac{\varphi(q)}{q}\prod_{\begin{subarray}{c}p\mid qm\end{subarray}}\left(1+\frac{1}{p-1}\right)\prod_{\begin{subarray}{c}p\nmid qm\\
+\end{subarray}}\left(1-\frac{1}{(p-1)^{2}}\right)+O\left(H^{-2}\right).$
+The main term here is
+(2.6)  $\displaystyle\frac{\varphi(q)}{q}\prod_{\begin{subarray}{c}p\mid qm\end{subarray}}\left(1-\frac{1}{p}\right)^{-2}\left(1-\frac{1}{p}\right)\prod_{\begin{subarray}{c}p\nmid qm\\
+\end{subarray}}\left(1-\frac{1}{p}\right)^{-2}\left(1-\frac{2}{p}\right)=\frac{\varphi(q)}{q}\times\mathfrak{S}(qm),$
+where $\mathfrak{S}(qm):=\mathfrak{S}(\{0,qm\})$ for convenience. Appealing to [FG96, Proposition 3], we have
+(2.7)  $\displaystyle\frac{\varphi(q)}{q}\times 2\sum_{1\leqslant m\leqslant H}(H-m)\mathfrak{S}(qm)=H^{2}+\frac{\varphi(q)}{q}\left(-H\log H+B_{q}H+I_{\delta}(H,q)\right)$
+for any $0<\delta<\frac{1}{2},$ where $B_{q}:=1-\gamma-\log 2\pi-\sum_{p\mid q}\frac{\log p}{p-1}$ and $I_{\delta}(H,q)$ is an integral
+$\displaystyle\ll\mathfrak{S}(2q)H^{1-\delta}\delta^{-1}\left(\frac{1}{2}-\delta\right)^{-\frac{3}{2}}\prod_{p\mid q}\left(1+\frac{1}{p^{1-\delta}}\right)\left(1+\frac{1}{p^{2(1-\delta)}}\right).$
+Taking $\delta=\frac{1}{\log\log q},$ this is $\ll H(\log\log q)^{3}$ (see [FG96, p. 322]), so that (2.7) becomes
+$\displaystyle H^{2}+\frac{\varphi(q)}{q}\left(-H\log H+B_{q}H+O(H(\log\log q)^{3})\right).$
+Therefore, combining with (2.5) and (2.6), the expression (2.4) is
+$\displaystyle H\sum_{1<r\mid Q}\frac{\mu^{2}(r)}{\varphi(r)}+2\sum_{1\leqslant m\leqslant H}\left(H-m\right)\left(\sum_{r\mid Q}\frac{\mu^{2}(r)}{\varphi^{2}(r)}c_{r}(qm)-1\right)$
+$\displaystyle=H\sum_{1<r\mid Q}\frac{\mu^{2}(r)}{\varphi(r)}+\frac{\varphi(q)}{q}\left(-H\log H+A_{q}H+O(H(\log\log q)^{3})\right)+O(1),$
+where
+$\displaystyle A_{q}:=B_{q}+\frac{q}{\varphi(q)}=1-\gamma-\log 2\pi-\sum_{p\mid q}\frac{\log p}{p-1}+\frac{q}{\varphi(q)}.$
+Since $H\gg N/q\gg\frac{\log q}{\log\log q},$ $\sum_{p\mid q}\frac{\log p}{p-1}\ll\log\log q,$ and $\frac{q}{\varphi(q)}\ll\log\log q,$ the lemma follows. ∎
+3. Properties of singular series along progressions
+Given $\mathcal{D}=\{d_{1},\ldots,d_{k}\}$ and $q\geqslant 1,$ let $\mathfrak{S}_{0}\left(\mathcal{D};q\right)$ denote the normalized singular series
+$\displaystyle\left(\frac{\varphi(q)}{q}\right)^{-k}\sum_{\begin{subarray}{c}r_{i}>1\\
+(r_{i},q)=1\end{subarray}}\prod_{i=1}^{k}\frac{\mu(r_{i})}{\varphi(r_{i})}\sideset{}{{}^{*}}{\sum}_{\begin{subarray}{c}b_{i}\ (\mathrm{mod}\ r_{i})\\
+\sum_{i=1}^{k}b_{i}/r_{i}\equiv 0\ (\mathrm{mod}\ 1)\end{subarray}}e\left(\sum_{i=1}^{k}\frac{b_{i}d_{i}}{r_{i}}\right).$
+We are interested in such singular series due to the following lemma.   Lemma 3.1.
+Assume Conjecture 1.1. Given integers $k,q,D,N\geqslant 1$ for which $\varphi(q)\leqslant N/\log N$ and $D\leqslant N,$ let $\mathcal{D}\subseteq[1,D]$ be a set consisting of $k$ distinct multiples of $q$. Then for any $1\leqslant x\leqslant N,$ we have
+$\displaystyle\sum_{\begin{subarray}{c}1\leqslant n\leqslant x\\
+(n,q)=1\end{subarray}}\prod_{d\in\mathcal{D}}\Lambda_{0}(n+d;q)=\mathfrak{S}_{0}(\mathcal{D};q)\left|\{1\leqslant n\leqslant x\,:\,(n,q)=1\}\right|+O\left(\left(\frac{\varphi(q)}{q}\right)^{-k}N^{1-\delta}\right),$
+where $\Lambda_{0}(n;q):=\Lambda(n)-\frac{q}{\varphi(q)}$ for $n\geqslant 1.$   Proof.
+Appealing to [MS04, Lemma 3] gives
+$\displaystyle\mathfrak{S}(\mathcal{D};q)=\left(\frac{\varphi(q)}{q}\right)^{-k}\sum_{\begin{subarray}{c}r_{i}\geqslant 1\\
+(r_{i},q)=1\end{subarray}}\prod_{i=1}^{k}\frac{\mu(r_{i})}{\varphi(r_{i})}\sideset{}{{}^{*}}{\sum}_{\begin{subarray}{c}b_{i}\ (\mathrm{mod}\ r_{i})\\
+\sum_{i=1}^{k}b_{i}/r_{i}\equiv 0\ (\mathrm{mod}\ 1)\end{subarray}}e\left(\sum_{i=1}^{k}\frac{b_{i}d_{i}}{r_{i}}\right),$
+so that
+(3.1)  $\displaystyle\mathfrak{S}_{0}(\mathcal{D};q)=\sum_{\mathcal{J}\subseteq\mathcal{D}}\left(-\frac{q}{\varphi(q)}\right)^{k-|\mathcal{J}|}\mathfrak{S}(\mathcal{J};q).$
+Therefore, we have
+$\displaystyle\sum_{\begin{subarray}{c}1\leqslant n\leqslant x\\
+(n,q)=1\end{subarray}}\prod_{d\in\mathcal{D}}\Lambda_{0}(n+d;q)=$ $\displaystyle\sum_{\begin{subarray}{c}1\leqslant n\leqslant x\\
+(n,q)=1\end{subarray}}\prod_{d\in\mathcal{D}}\left(\Lambda(n+d;q)-\frac{q}{\varphi(q)}\right)$
+$\displaystyle=$ $\displaystyle\sum_{\mathcal{J}\subseteq\mathcal{D}}\left(-\frac{q}{\varphi(q)}\right)^{k-|\mathcal{J}|}\sum_{\begin{subarray}{c}1\leqslant n\leqslant x\\
+(n,q)=1\end{subarray}}\prod_{d\in\mathcal{J}}\Lambda(n+d;q),$
+which is
+$\displaystyle\sum_{\mathcal{J}\subseteq\mathcal{D}}\left(-\frac{q}{\varphi(q)}\right)^{k-|\mathcal{J}|}\mathfrak{S}(\mathcal{J};q)\times\left|\{1\leqslant n\leqslant x\,:\,(n,q)=1\}\right|+O\left(\left(\frac{q}{\varphi(q)}\right)^{k}N^{1-\delta}\right).$
+under Conjecture 1.1. Then, the lemma follows from (3.1). ∎
+We also need a lemma on the mean of the singular series along an arithmetic progression. This is essentially [Kup25, Theorem 1.2] with $c_{1}\equiv\cdots\equiv c_{k}\equiv a\ (\mathrm{mod}\ r)$ (in Kuperberg’s notation), except our error term again depends on the modulus explicitly, which is crucial to the proof of Theorem 1.1.   Lemma 3.2.
+Given integers $k\geqslant 1,N,q\geqslant 2$ for which $N\geqslant 2q$ and $\varphi(q)\leqslant\frac{N}{\log N},$ let $R_{k}(N;q,a)$ denote the sum
+$\displaystyle\sum_{\begin{subarray}{c}1\leqslant n_{i}\leqslant N\\
+n_{i}\equiv a\ (\mathrm{mod}\ q)\\
+n_{i}\text{ distinct}\end{subarray}}\mathfrak{S}_{0}\left(\mathcal{N};q\right),$
+where $\mathcal{N}:=\{n_{1},\ldots,n_{k}\}.$ Then
+$\displaystyle R_{k}(N;q,a)=\mu_{k}\left(\left(\frac{\varphi(q)}{q}\right)^{-2}\left(V_{2}(Q;q,a)-H\sum_{\begin{subarray}{c}1<r\mid Q\end{subarray}}\frac{\mu^{2}(r)}{\varphi(r)}\right)\right)^{\frac{k}{2}}+O\left(\left(\frac{N}{q}\right)^{\frac{k}{2}-\frac{1}{7k}+\epsilon}\right),$
+where $H=H_{N;q,a}:=|\{1\leqslant n\leqslant N\,:\,n\equiv a\ (\mathrm{mod}\ q)\}|.$   Proof.
+We adapt the proof of [MS04, Theorem 2]. Let $y\geqslant N/q.$ Then by definition
+$\displaystyle\mathfrak{S}\left(\mathcal{N};q\right)=\left(\frac{\varphi(q)}{q}\right)^{-k}\prod_{\begin{subarray}{c}p\leqslant y\\
+p\nmid q\end{subarray}}\left(1-\frac{1}{p}\right)^{-k}\left(1-\frac{v_{p}(\mathcal{N})}{p}\right)\prod_{\begin{subarray}{c}p>y\\
+p\nmid q\end{subarray}}\left(1-\frac{1}{p}\right)^{-k}\left(1-\frac{v_{p}(\mathcal{N})}{p}\right).$
+Since $n_{i}\equiv a\ (\mathrm{mod}\ q)$ for any $i$ and are distinct, we must have $v_{p}(\mathcal{N})=k$ if $p>y$ and $p\nmid q,$ so that the last product is
+$\displaystyle\prod_{\begin{subarray}{c}p>y\\
+p\nmid q\end{subarray}}\left(1-\frac{1}{p}\right)^{-k}\left(1-\frac{v_{p}(\mathcal{N})}{p}\right)$ $\displaystyle=\prod_{\begin{subarray}{c}p>y\\
+p\nmid q\end{subarray}}\left(1+O\left(\frac{1}{p^{2}}\right)\right)$
+$\displaystyle=1+O\left(\frac{1}{y\log y}\right).$
+Also, since the first product is $\ll(\log y)^{k-1},$ we have
+(3.2)  $\displaystyle\mathfrak{S}(\mathcal{N};q)\ll(\varphi(q)/q)^{-k}(\log y)^{k-1},$
+or more precisely
+$\displaystyle\left(\frac{\varphi(q)}{q}\right)^{-k}\prod_{\begin{subarray}{c}p\leqslant y\\
+p\nmid q\end{subarray}}\left(1-\frac{1}{p}\right)^{-k}\left(1-\frac{v_{p}(\mathcal{N})}{p}\right)+O\left(\left(\frac{\varphi(q)}{q}\right)^{-k}\times\frac{(\log y)^{k-2}}{y}\right),$
+which is by [MS04, Lemma 3]
+$\displaystyle\left(\frac{\varphi(q)}{q}\right)^{-k}\sum_{\begin{subarray}{c}r_{i}\geqslant 1\\
+(r_{i},q)=1\\
+p\mid r\implies p\leqslant y\end{subarray}}\prod_{i=1}^{k}\frac{\mu(r_{i})}{\varphi(r_{i})}\sideset{}{{}^{*}}{\sum}_{\begin{subarray}{c}b_{i}\ (\mathrm{mod}\ r_{i})\\
+\sum_{i=1}^{k}b_{i}/r_{i}\equiv 0\ (\mathrm{mod}\ 1)\end{subarray}}e\left(\sum_{i=1}^{k}\frac{b_{i}n_{i}}{r_{i}}\right)$
+$\displaystyle+O\left(\left(\frac{\varphi(q)}{q}\right)^{-k}\times\frac{(\log y)^{k-2}}{y}\right).$
+Let $y=(N/q)^{k+1}$ and $Q=\prod_{\begin{subarray}{c}p\leqslant y,p\nmid q\end{subarray}}p.$ Then
+$\displaystyle R_{k}(N;q,a)=\left(\frac{\varphi(q)}{q}\right)^{-k}\sum_{\begin{subarray}{c}1<r_{i}\mid Q\end{subarray}}\prod_{i=1}^{k}\frac{\mu(r_{i})}{\varphi(r_{i})}S(r_{1},\ldots,r_{k};q,a)+O\left(\left(\frac{\varphi(q)}{q}\right)^{-k}\right),$
+where
+$\displaystyle S(r_{1},\ldots,r_{k};q,a):=\sum_{\begin{subarray}{c}1\leqslant n_{i}\leqslant N\\
+n_{i}\equiv a\ (\mathrm{mod}\ q)\\
+n_{i}\text{ distinct}\end{subarray}}\,\sideset{}{{}^{*}}{\sum}_{\begin{subarray}{c}b_{i}\ (\mathrm{mod}\ r_{i})\\
+\sum_{i=1}^{k}b_{i}/r_{i}\equiv 0\ (\mathrm{mod}\ 1)\end{subarray}}e\left(\sum_{i=1}^{k}\frac{b_{i}n_{i}}{r_{i}}\right).$
+To apply Proposition 2.1, let us remove the distinctness condition on the $n_{i}$’s. Denote
+$\displaystyle\delta_{i,j}:=\begin{cases}1&\mbox{if $d_{i}=d_{j},$}\\
+0&\mbox{otherwise.}\end{cases}$
+Then
+$\displaystyle\prod_{1\leqslant i<j\leqslant k}\left(1-\delta_{i,j}\right)$ $\displaystyle=\begin{cases}1&\mbox{{if $d_{i}$'s are distinct,} }\\
+0&\mbox{{otherwise. }}\end{cases}$
+When the left-hand side above is expanded, we obtain a linear combination of products of the $\delta$ symbols. Let $\Delta$ denote such a product, and $|\Delta|$ the number of factors in the product. As in the proof of [MS04, Theorem 2], we define an equivalence relation on these $\delta$-products by setting $\Delta_{1}\sim\Delta_{2}$ if $\Delta_{1}$ and $\Delta_{2}$ have the same value for all choices of $d_{i}$’s. Given a partition $\mathbb{P}_{i}=\{\mathcal{S}_{1},\ldots,\mathcal{S}_{M}\}$ of the set $\{1,\ldots,k_{i}\},$ let
+$\displaystyle\Delta_{\mathbb{P}}:=\prod_{m=1}^{M}\prod_{\begin{subarray}{c}i<j\\
+i,j\in\mathcal{S}_{m}\end{subarray}}\delta_{i,j}.$
+Note that every equivalence class of $\delta$-products contains a unique $\Delta_{\mathbb{P}}$. Thus, we have a bijective correspondence between equivalence classes of $\delta$-products and partitions of $\{1,\ldots,k\}.$ For a partition $\mathbb{P}$, denote
+$\displaystyle w(\mathbb{P}):=\sum_{\Delta\sim\Delta_{\mathbb{P}}}(-1)^{|\Delta|},$
+so that
+$\displaystyle\prod_{1\leqslant i<j\leqslant k}(1-\delta_{i,j})=\sum_{\mathbb{P}}w(\mathbb{P})\Delta_{\mathbb{P}}.$
+It follows that
+$\displaystyle S(r_{1},\ldots,r_{k};q,a)=\sum_{\begin{subarray}{c}\mathbb{P}=\{\mathcal{S}_{1},\ldots,\mathcal{S}_{M}\}\end{subarray}}w(\mathbb{P})\sideset{}{{}^{*}}{\sum}_{\begin{subarray}{c}b_{i}\ (\mathrm{mod}\ r_{i})\\
+\sum_{i=1}^{k}b_{i}/r_{i}\equiv 0\ (\mathrm{mod}\ 1)\end{subarray}}\prod_{\begin{subarray}{c}m=1\end{subarray}}^{M}E_{q,a}\left(\sum_{i\in\mathcal{S}_{m}}\frac{b_{i}}{r_{i}}\right).$
+As in [MS04, p. 605–606], using (2.2) and the trivial bound
+$\displaystyle\left|E_{q,a}\left(\sum_{i\in\mathcal{S}_{m}}\frac{b_{i}}{r_{i}}\right)\right|\leqslant\frac{N}{q}+1,$
+the contribution to $R_{k}(N;q,a)$ from terms where $|S_{m}|>2$ for some $m$ is
+$\displaystyle\ll(\varphi(q)/q)^{-k}\left(N/q\right)^{\frac{k-1}{2}+\epsilon},$
+so that $R_{k}(N;q,a)$
+$\displaystyle=\left(\frac{\varphi(q)}{q}\right)^{-k}\sum_{\begin{subarray}{c}\mathbb{P}=\{\mathcal{S}_{1},\ldots,\mathcal{S}_{M}\}\\
+|S_{m}|\leqslant 2\end{subarray}}w(\mathbb{P})\sum_{\begin{subarray}{c}1<r_{i}\mid Q\end{subarray}}\prod_{i=1}^{k}\frac{\mu(r_{i})}{\varphi(r_{i})}\sideset{}{{}^{*}}{\sum}_{\begin{subarray}{c}b_{i}\ (\mathrm{mod}\ r_{i})\\
+\sum_{i=1}^{k}b_{i}/r_{i}\equiv\,0\ (\mathrm{mod}\ 1)\end{subarray}}\prod_{m=1}^{M}E_{q,a}\left(\sum_{i\in\mathcal{S}_{m}}\frac{b_{i}}{r_{i}}\right)$
+(3.3)  $\displaystyle+O\left(\left(\frac{\varphi(q)}{q}\right)^{-k}\left(\frac{N}{q}\right)^{\frac{k-1}{2}+\epsilon}\right).$
+Suppose that the partition $\mathbb{P}$ consists of $l$ doubleton sets $\mathcal{S}_{1},\ldots,\mathcal{S}_{l}$ and $k-2l$ singleton sets $\mathcal{S}_{l+1},\ldots,\mathcal{S}_{k-l}$. Since no other $\delta$-product is equivalent to $\Delta_{\mathbb{P}}$, and $|\mathbb{P}|=l$, so $w(\mathbb{P})=(-1)^{l}.$ Therefore, the term in $R_{k}(N;q,a)$ corresponding to such partition $\mathbb{P}$ is
+(3.4)  $\displaystyle(-1)^{l}\left(\frac{\varphi(q)}{q}\right)^{-k}\sum_{\begin{subarray}{c}1<r_{i}\mid Q\end{subarray}}\prod_{i=1}^{k}\frac{\mu(r_{i})}{\varphi(r_{i})}\sideset{}{{}^{*}}{\sum}_{\begin{subarray}{c}b_{i}\ (\mathrm{mod}\ r_{i})\\
+\sum_{i=1}^{k}b_{i}/r_{i}\equiv\,0\ (\mathrm{mod}\ 1)\end{subarray}}\prod_{m=1}^{l}E_{q,a}\left(\sum_{i\in\mathcal{S}_{m}}\frac{b_{i}}{r_{i}}\right)\prod_{m=l+1}^{k-l}E_{q,a}\left(\frac{b_{\mathcal{S}_{m}}}{q_{\mathcal{S}_{m}}}\right),$
+where we are slightly abusing notation in the final product by identifying the singletons with their unique element as in [Kup25, p. 66].
+For $1\leqslant m\leqslant l,$ let $c_{m}$ and $t_{m}$ be defined by the relations
+$\displaystyle\frac{c_{m}}{t_{m}}\equiv\sum_{i\in\mathcal{S}_{m}}\frac{b_{i}}{r_{i}}\ (\mathrm{mod}\ 1),\qquad 1\leqslant c_{m}\leqslant t_{m},\qquad(c_{m},t_{m})=1,$
+and denote
+$\displaystyle G\left(\frac{c}{t}\right):=E_{q,a}\left(\frac{c}{t}\right)\sum_{\begin{subarray}{c}1<r_{1},r_{2}\mid Q\end{subarray}}\frac{\mu(r_{1})\mu(r_{2})}{\varphi(r_{1})\varphi(r_{2})}\sideset{}{{}^{*}}{\sum}_{\begin{subarray}{c}d_{i}\ (\mathrm{mod}\ r_{i}),i=1,2\\
+\frac{d_{1}}{r_{1}}+\frac{d_{2}}{r_{2}}\equiv\,\frac{c}{t}\ (\mathrm{mod}\ 1)\end{subarray}}1.$
+Then, (3.4) becomes
+$\displaystyle(-1)^{l}\left(\frac{\varphi(q)}{q}\right)^{-k}\sum_{\begin{subarray}{c}t_{m}\mid Q\\
+(t_{m},q)=1\\
+1\leqslant m\leqslant l\end{subarray}}\sideset{}{{}^{*}}{\sum}_{\begin{subarray}{c}c_{m}\ (\mathrm{mod}\ t_{m})\\
+1\leqslant m\leqslant l\end{subarray}}\prod_{\begin{subarray}{c}m=1\end{subarray}}^{l}G\left(\frac{c_{m}}{t_{m}}\right)$
+(3.5)  $\displaystyle\times\sum_{\begin{subarray}{c}1<r_{m}\mid Q\\
+l<m\leqslant k-l\end{subarray}}\quad\sideset{}{{}^{*}}{\sum}_{\begin{subarray}{c}b_{m}\ (\mathrm{mod}\ r_{m})\\
+l<m\leqslant k-l\\
+\sum_{m}\frac{b_{m}}{r_{m}}+\sum_{m}\frac{c_{m}}{t_{m}}\equiv\,0\ (\mathrm{mod}\ 1)\end{subarray}}\prod_{\begin{subarray}{c}m=l+1\end{subarray}}^{k-l}\frac{\mu(r_{m})}{\varphi(r_{m})}E_{q,a}\left(\frac{b_{m}}{r_{m}}\right).$
+As in [MS04, p. 607–609], the main contribution comes from those $m$’s for which $r_{m}=1,$ and the contribution of the remaining terms is again $\ll(\varphi(q)/q)^{-k}\left(N/q\right)^{\frac{k-1}{2}+\epsilon}.$ Also, since
+$\displaystyle G(1)=H\sum_{\begin{subarray}{c}1<r\mid Q\end{subarray}}\frac{\mu^{2}(r)}{\varphi(r)},$
+where $H:=|\{1\leqslant n\leqslant N\,:\,n\equiv a\ (\mathrm{mod}\ q)\}|,$ the expression (3.5) is
+$\displaystyle\left(\frac{\varphi(q)}{q}\right)^{-k}\left(-H\sum_{\begin{subarray}{c}1<r\mid Q\end{subarray}}\frac{\mu^{2}(r)}{\varphi(r)}\right)^{l}V_{k-2l}(Q;q,a)+O\left(\left(\frac{\varphi(q)}{q}\right)^{-k}\left(\frac{N}{q}\right)^{\frac{k-1}{2}+\epsilon}\right),$
+so that (3.3) becomes
+$\displaystyle\left(\frac{\varphi(q)}{q}\right)^{-k}\sum_{\begin{subarray}{c}0\leqslant l\leqslant k/2\end{subarray}}\left(-H\sum_{\begin{subarray}{c}1<r\mid Q\end{subarray}}\frac{\mu^{2}(r)}{\varphi(r)}\right)^{l}V_{k-2l}(Q;q,a)\sum_{\begin{subarray}{c}\mathbb{P}=\{\mathcal{S}_{1},\ldots,\mathcal{S}_{k-l}\}\\
+|\mathcal{S}_{m}|=2,1\leqslant m\leqslant l\\
+|\mathcal{S}_{m}|=1,l<m\leqslant k-l\end{subarray}}1$
+$\displaystyle+O\left(\left(\frac{\varphi(q)}{q}\right)^{-k}\left(\frac{N}{q}\right)^{\frac{k-1}{2}+\epsilon}\right)$
+$\displaystyle=\left(\frac{\varphi(q)}{q}\right)^{-k}\sum_{\begin{subarray}{c}0\leqslant l\leqslant k/2\end{subarray}}{k\choose 2l}\mu_{l}\times\left(-H\sum_{\begin{subarray}{c}1<r\mid Q\end{subarray}}\frac{\mu^{2}(r)}{\varphi(r)}\right)^{l}V_{k-2l}(Q;q,a)$
+$\displaystyle+O\left(\left(\frac{\varphi(q)}{q}\right)^{-k}\left(\frac{N}{q}\right)^{\frac{k-1}{2}+\epsilon}\right).$
+Appealing to Proposition 2.1, this is
+$\displaystyle\left(\frac{\varphi(q)}{q}\right)^{-k}\sum_{\begin{subarray}{c}0\leqslant l\leqslant k/2\end{subarray}}\mu_{2l}\mu_{k-2l}{k\choose 2l}\times\left(-H\sum_{\begin{subarray}{c}1<r\mid Q\end{subarray}}\frac{\mu^{2}(r)}{\varphi(r)}\right)^{l}V_{2}(Q;q,a)^{\frac{k}{2}-l}$
+$\displaystyle+O\left(\left(\frac{\varphi(q)}{q}\right)^{-k}\left(\frac{N}{q}\right)^{\frac{k}{2}-\frac{1}{7k}}\left(\frac{\varphi(Q)}{Q}\right)^{-2^{k}-\frac{k}{2}}\right),$
+where we use the trivial bound
+$\displaystyle\sum_{\begin{subarray}{c}1<r\mid Q\end{subarray}}\frac{\mu^{2}(r)}{\varphi(r)}\ll_{k}\log\frac{N}{q}.$
+Since by assumption $N/q\gg\log q/\log\log q$ and $Q=\prod_{p\leqslant y,p\nmid q}p,$ it follows that the error term is $\ll\left(N/q\right)^{\frac{k}{2}-\frac{1}{7k}+\epsilon}.$ Also, since $\mu_{2l}\mu_{k-2l}{k\choose 2l}=\mu_{k}{k\choose l},$ the main term can be simplified to
+$\displaystyle\left(\frac{\varphi(q)}{q}\right)^{-k}\mu_{k}\left(V_{2}(Q;q,a)-H\sum_{\begin{subarray}{c}1<r\mid Q\end{subarray}}\frac{\mu^{2}(r)}{\varphi(r)}\right)^{\frac{k}{2}}$
+and the lemma follows. ∎
+4. Proof of Theorem 1.1
+We shall adapt the proof of [MS04, Theorem 3]. When $K=0,$ it is clear that $M_{K}(N;q)=1$ holds unconditionally.
+When $K=1,$ we have
+$\displaystyle M_{1}(N;q)$ $\displaystyle=\frac{1}{\varphi(q)}\sideset{}{{}^{*}}{\sum}_{a\ (\mathrm{mod}\ q)}\frac{1}{\sqrt{N\log q/\varphi(q)}}\sum_{\begin{subarray}{c}1\leqslant n\leqslant N\\
+n\equiv a\ (\mathrm{mod}\ q)\end{subarray}}\left(\Lambda(n)-\frac{q}{\varphi(q)}\right)$
+$\displaystyle=\frac{1}{\sqrt{\varphi(q)N\log q}}\left(\sum_{\begin{subarray}{c}1\leqslant n\leqslant N\\
+(n,q)=1\end{subarray}}\Lambda(n)-\frac{q}{\varphi(q)}\left|\{1\leqslant n\leqslant N\,:\,(n,q)=1\}\right|\right),$
+which is $\ll N^{-\delta}\sqrt{N/\varphi(q)\log q}$ under Conjecture 1.1.
+Therefore, we can assume $K\geqslant 2.$ Recall $\Lambda_{0}(n;q):=\Lambda(n)-\frac{q}{\varphi(q)},$ so that
+$\displaystyle\sideset{}{{}^{*}}{\sum}_{a\ (\mathrm{mod}\ q)}\left(\sum_{\begin{subarray}{c}1\leqslant n\leqslant N\\
+n\equiv a\ (\mathrm{mod}\ q)\end{subarray}}\left(\Lambda(n)-\frac{q}{\varphi(q)}\right)\right)^{K}=\sideset{}{{}^{*}}{\sum}_{a\ (\mathrm{mod}\ q)}\sum_{\begin{subarray}{c}1\leqslant n_{i}\leqslant N\\
+n_{i}\equiv a\ (\mathrm{mod}\ q)\end{subarray}}\prod_{i=1}^{K}\Lambda_{0}(n_{i};q).$
+We group the distinct values of $n_{i}$ according to their multiplicities $M_{i}.$ Then, this becomes
+(4.1)  $\displaystyle\sum_{k=1}^{K}\sum_{\begin{subarray}{c}M_{i}\geqslant 1\\
+\sum_{i=1}^{k}M_{i}=K\end{subarray}}{K\choose M_{1},\ldots,M_{k}}\sideset{}{{}^{*}}{\sum}_{a\ (\mathrm{mod}\ q)}\sum_{\begin{subarray}{c}1\leqslant n_{1}<\cdots<n_{k}\leqslant N\\
+n_{i}\equiv a\ (\mathrm{mod}\ q)\end{subarray}}\prod_{i=1}^{k}\Lambda_{0}(n_{i};q)^{M_{i}}.$
+Denote $\Lambda_{m}(n;q):=\Lambda(n)^{m}\Lambda_{0}(n;q).$ Then the binomial theorem gives
+$\displaystyle\Lambda_{0}(n;q)^{M}$ $\displaystyle=\left(\Lambda(n)-\frac{q}{\varphi(q)}\right)^{M-1}\Lambda_{0}(n;q)$
+$\displaystyle=\sum_{m=0}^{M-1}\left(-\frac{q}{\varphi(q)}\right)^{M-1-m}{M-1\choose m}\Lambda_{m}(n;q).$
+Inserting into (4.1), we obtain
+(4.2)  $\displaystyle\sum_{k=1}^{K}\sum_{\begin{subarray}{c}M_{i}\geqslant 1\\
+\sum_{i=1}^{k}M_{i}=K\end{subarray}}{K\choose M_{1},\ldots,M_{k}}\sum_{0\leqslant m_{i}<M_{i}}\prod_{i=1}^{k}\left(-\frac{q}{\varphi(q)}\right)^{M_{i}-1-m_{i}}{M_{i}-1\choose m_{i}}L_{k}(\bm{m};q),$
+where
+$\displaystyle L_{k}(\bm{m};q):=\sideset{}{{}^{*}}{\sum}_{a\ (\mathrm{mod}\ q)}\sum_{\begin{subarray}{c}1\leqslant n_{1}<\cdots<n_{k}\leqslant N\\
+n_{i}\equiv a\ (\mathrm{mod}\ q)\end{subarray}}\prod_{i=1}^{k}\Lambda_{m_{i}}(n_{i};q).$
+Making the change of variables $n_{i}=n+d_{i}$ for $i=1,\ldots,k,$ this becomes
+(4.3)  $\displaystyle\sum_{\begin{subarray}{c}0=d_{1}<\cdots<d_{k}<N\\
+d_{i}\equiv 0\ (\mathrm{mod}\ q)\end{subarray}}\sum_{\begin{subarray}{c}1\leqslant n\leqslant N-d_{k}\\
+(n,q)=1\end{subarray}}\prod_{i=1}^{k}\Lambda_{m_{i}}(n+d_{i};q).$
+To estimate $L_{k}(\bm{m};q),$ let us denote $\mathcal{K}:=\{1,\ldots,k\},$ and introduce the following notation:
+$\displaystyle\mathcal{H}:=\{i\in\mathcal{K}\,:\,m_{i}\geqslant 1\},\quad$ $\displaystyle h=|\mathcal{H}|;$
+$\displaystyle\mathcal{I}:=\{i\in\mathcal{K}\,:\,m_{i}=0\},\quad$ $\displaystyle k-h=|\mathcal{I}|;$
+$\displaystyle\mathcal{J}\subseteq\mathcal{K},\quad$ $\displaystyle j=|\mathcal{J}|.$
+Let $\bm{m}=(m_{1},\ldots,m_{k})$ and $\bm{d}=(d_{1},\ldots,d_{k})$ be fixed for the moment. Then
+$\displaystyle\prod_{i\in\mathcal{I}}\Lambda_{0}(n+d_{i};q)\prod_{i\in\mathcal{H}}\Lambda(n+d_{i};q)$ $\displaystyle=\prod_{i\in\mathcal{I}}\Lambda_{0}(n+d_{i};q)\prod_{i\in\mathcal{H}}\left(\Lambda_{0}(n+d_{i};q)+\frac{q}{\varphi(q)}\right)$
+$\displaystyle=\sum_{\mathcal{I}\subseteq\mathcal{J}\subseteq\mathcal{K}}\left(\frac{q}{\varphi(q)}\right)^{k-j}\prod_{i\in\mathcal{J}}\Lambda_{0}(n+d_{i};q).$
+Let $1\leqslant x\leqslant N.$ Assume Conjecture 1.1. Then, it follows from Lemma 3.1 that
+$\displaystyle\sum_{\begin{subarray}{c}1\leqslant n\leqslant x\\
+(n,q)=1\end{subarray}}\prod_{i\in\mathcal{I}}\Lambda_{0}(n+d_{i};q)\prod_{i\in\mathcal{H}}\Lambda(n+d_{i};q)$
+$\displaystyle=|\{1\leqslant n\leqslant x\,:\,(n,q)=1\}|\sum_{\mathcal{I}\subseteq\mathcal{J}\subseteq\mathcal{K}}\left(\frac{q}{\varphi(q)}\right)^{k-j}\mathfrak{S}_{0}\left(\mathcal{D}_{\mathcal{J}}\right)+O\left(\left(\frac{q}{\varphi(q)}\right)^{h}N^{1-\delta}\right),$
+where $\mathcal{D}_{\mathcal{J}}=\{d_{i}\,:\,i\in\mathcal{J}\}.$ Let us denote
+$\displaystyle a_{n}:=\prod_{i\in\mathcal{I}}\Lambda_{0}(n+d_{i};q)\prod_{i\in\mathcal{H}}\Lambda(n+d_{i};q)$
+and
+$\displaystyle c:=\sum_{\mathcal{I}\subseteq\mathcal{J}\subseteq\mathcal{K}}\left(\frac{q}{\varphi(q)}\right)^{k-j}\mathfrak{S}_{0}\left(\mathcal{D}_{\mathcal{J}}\right),$
+so that the balanced sum
+(4.4)  $\displaystyle\widetilde{A}(x):=\sum_{\begin{subarray}{c}1\leqslant n\leqslant x\\
+(n,q)=1\end{subarray}}(a_{n}-c)\ll\left(\frac{q}{\varphi(q)}\right)^{h}N^{1-\delta}.$
+We also denote
+$\displaystyle f(n):=\prod_{i\in\mathcal{H}}(\log(n+d_{i}))^{m_{i}-1}\left(\log(n+d_{i})-\frac{q}{\varphi(q)}\right).$
+Then
+$\displaystyle\sum_{\begin{subarray}{c}1\leqslant n\leqslant N-d_{k}\\
+(n,q)=1\end{subarray}}a_{n}f(n)=c\sum_{\begin{subarray}{c}1\leqslant n\leqslant N-d_{k}\\
+(n,q)=1\end{subarray}}f(n)+\sum_{\begin{subarray}{c}1\leqslant n\leqslant N-d_{k}\\
+(n,q)=1\end{subarray}}(a_{n}-c)f(n).$
+By partial summation, the last sum is
+$\displaystyle\int_{1}^{N-d_{k}}f(x)d\widetilde{A}(x)$ $\displaystyle=\widetilde{A}(N-d_{k})f(N-d_{k})-\int_{1}^{N-d_{k}}\widetilde{A}(x)f^{\prime}(x)dx.$
+Therefore, using (4.4), we have
+(4.5)  $\displaystyle\sum_{\begin{subarray}{c}1\leqslant n\leqslant N-d_{k}\\
+(n,q)=1\end{subarray}}a_{n}f(n)=c\sum_{\begin{subarray}{c}1\leqslant n\leqslant N-d_{k}\\
+(n,q)=1\end{subarray}}f(n)+O\left(\left(\frac{q}{\varphi(q)}\right)^{h}N^{1-\delta}(\log N)^{K}\right).$
+For $m>0,$ $\Lambda_{m}(n;q)$ is nonzero when $n$ is a prime-power, and
+$\displaystyle\Lambda_{m}(n;q)=\Lambda(n)(\log n)^{m-1}\left(\log n-\frac{q}{\varphi(q)}\right)$
+if $n$ is a prime. Thus if $n$ is an integer such that $n+d_{i}$ is prime for all $i\in\mathcal{H},$ then $a_{n}f(n)=\prod_{i=1}^{k}\Lambda_{m_{i}}(n+d_{i};q).$ Also, since the contribution from those $n$ for which $n+d_{i}$ is a higher power of a prime for one or more $i\in\mathcal{H}$ is $\ll N^{\frac{1}{2}+\epsilon}$ to (4.5), we have
+$\displaystyle\sum_{\begin{subarray}{c}1\leqslant n\leqslant N-d_{k}\\
+(n,q)=1\end{subarray}}\prod_{i=1}^{k}\Lambda_{m_{i}}(n+d_{i};q)=c\sum_{\begin{subarray}{c}1\leqslant n\leqslant N-d_{k}\\
+(n,q)=1\end{subarray}}f(n)+O\left(\left(\frac{q}{\varphi(q)}\right)^{h}N^{1-\delta}(\log N)^{K}\right).$
+Inserting into (4.3) followed by reversing the change of variables $n_{i}=n+d_{i}$ gives $L_{k}(\bm{m};q)$
+$\displaystyle=\frac{1}{k!}\sum_{\mathcal{I}\subseteq\mathcal{J}\subseteq\mathcal{K}}\left(\frac{q}{\varphi(q)}\right)^{k-j}\sideset{}{{}^{*}}{\sum}_{a\ (\mathrm{mod}\ q)}\sum_{\begin{subarray}{c}1\leqslant n_{i}\leqslant N\\
+n_{i}\equiv a\ (\mathrm{mod}\ q)\\
+n_{i}\text{ distinct}\end{subarray}}\mathfrak{S}_{0}\left(\mathcal{N}_{\mathcal{J}}\right)\prod_{i\in\mathcal{H}}(\log n_{i})^{m_{i}-1}\left(\log n_{i}-\frac{q}{\varphi(q)}\right)$
+(4.6)  $\displaystyle+O\left(\left(\frac{N}{\varphi(q)}\right)^{k}N^{1-\delta}(\log N)^{K}\right).$
+By definition, the main term here is
+(4.7)  $\displaystyle\frac{1}{k!}\sum_{\mathcal{I}\subseteq\mathcal{J}\subseteq\mathcal{K}}\left(\frac{q}{\varphi(q)}\right)^{k-j}\sideset{}{{}^{*}}{\sum}_{a\ (\mathrm{mod}\ q)}R_{j}(N;q,a)\sum_{\begin{subarray}{c}1\leqslant n_{i}\leqslant N,i\notin\mathcal{J}\\
+n_{i}\equiv a\ (\mathrm{mod}\ q)\\
+n_{i}\text{ distinct}\end{subarray}}\prod_{i\in\mathcal{H}}(\log n_{i})^{m_{i}-1}\left(\log n_{i}-\frac{q}{\varphi(q)}\right).$
+For convenience, let us denote
+$\displaystyle S_{\bm{m}}(N;q,a):=\sum_{\begin{subarray}{c}1\leqslant n_{i}\leqslant N,i\in\mathcal{H}\\
+n_{i}\equiv a\ (\mathrm{mod}\ q)\\
+n_{i}\text{ distinct}\end{subarray}}\prod_{i\in\mathcal{H}}(\log n_{i})^{m_{i}-1}\left(\log n_{i}-\frac{q}{\varphi(q)}\right).$
+Then, isolating the term $\mathcal{J}=\mathcal{I},$ it follows from Lemma 2.2 and Lemma 3.2 that (4.7) is
+$\displaystyle\frac{1}{k!}\left(\frac{q}{\varphi(q)}\right)^{h}\sideset{}{{}^{*}}{\sum}_{a\ (\mathrm{mod}\ q)}R_{k-h}(N;q,a)S_{\bm{m}}(N;q,a)$
+$\displaystyle+O\left(\varphi(q)(\log N)^{\sum_{i\in\mathcal{H}}m_{i}}\sum_{k-h+1\leqslant j\leqslant k}\left(\frac{N}{\varphi(q)}\right)^{j/2}\left(\log\frac{N}{q}+(\log\log q)^{3}\right)^{j/2}\left(\frac{N}{\varphi(q)}\right)^{k-j}\right)$
+$\displaystyle=\frac{1}{k!}\left(\frac{q}{\varphi(q)}\right)^{h}\sideset{}{{}^{*}}{\sum}_{a\ (\mathrm{mod}\ q)}R_{k-h}(N;q,a)S_{\bm{m}}(N;q,a)$
+(4.8)  $\displaystyle+O\left(\varphi(q)(\log N)^{K-k}\left(\frac{N}{\varphi(q)}\right)^{(k-h+1)/2}\left(\log\frac{N}{q}+(\log\log q)^{3}\right)^{(k-h+1)/2}\left(\frac{N}{\varphi(q)}\right)^{h-1}\right),$
+where we have used the fact that
+$\displaystyle\sum_{i\in\mathcal{H}}m_{i}=\sum_{i=1}^{k}m_{i}\leqslant\sum_{i=1}^{k}(M_{i}-1)=K-k.$
+Before we proceed, note that
+(4.9)  $\displaystyle K=\sum_{i=1}^{k}M_{i}=\sum_{i\in\mathcal{H}}M_{i}+\sum_{i\in\mathcal{J}}M_{i}\geqslant 2|\mathcal{H}|+|\mathcal{J}|=2h+(k-h)=h+k.$
+First, we show that the contribution to (4.2) from those terms for which $h+k<K$ is negligible. Since
+$\displaystyle R_{k-h}(N;q,a)\ll\left(\frac{N}{\varphi(q)}\right)^{(k-h)/2}\left(\log\frac{N}{q}+(\log\log q)^{3}\right)^{(k-h)/2}$
+by Lemma 2.2 and Lemma 3.2, it follows from (4.6), (4.8) and (4.9) that
+$\displaystyle L_{k}(\bm{m};q)\ll\varphi(q)(\log N)^{K-k}\left(\frac{N}{\varphi(q)}\right)^{(k-h)/2}\left(\log\frac{N}{q}+(\log\log q)^{3}\right)^{(k-h)/2}\left(\frac{N}{\varphi(q)}\right)^{h}$
+$\displaystyle+\left(\frac{N}{\varphi(q)}\right)^{k}N^{1-\delta}(\log N)^{K}$
+$\displaystyle\ll\varphi(q)(\log N)^{K}\left(\frac{N}{\varphi(q)\log N}\right)^{(k+h)/2}\left(\frac{\log(N/q)+(\log\log q)^{3}}{\log N}\right)^{(k-h)/2}$
+$\displaystyle+\left(\frac{N}{\varphi(q)}\right)^{k}N^{1-\delta}(\log N)^{K}.$
+Therefore, using (4.9), the contribution of these terms to (4.2) is
+(4.10)  $\displaystyle\ll\varphi(q)(\log N)^{K}\left(\frac{N}{\varphi(q)\log N}\right)^{(K-1)/2}+\left(\frac{N}{\varphi(q)}\right)^{K}N^{1-\delta}(\log N)^{K}.$
+Finally, we consider those terms in (4.2) for which $h+k=K.$ Since $h\leqslant k,$ it follows that $k\geqslant K/2.$ We also have $h=|\mathcal{H}|=K-k,$ and $j=|\mathcal{I}|=k-h=2k-K.$ Since equality holds in (4.9), it follows that $M_{i}=2$ for all $i\in\mathcal{H}$ and that $M_{i}=1$ for all $i\in\mathcal{I}.$ Thus $m_{i}=M_{i}-1$ for all $i,$ and for such $\bm{m}$ we have
+$\displaystyle S_{\bm{m}}(N;q,a)$ $\displaystyle=\sum_{\begin{subarray}{c}1\leqslant n_{i}\leqslant N,i\in\mathcal{H}\\
+n_{i}\equiv a\ (\mathrm{mod}\ q)\\
+n_{i}\text{ distinct}\end{subarray}}\prod_{i\in\mathcal{H}}\left(\log n_{i}-\frac{q}{\varphi(q)}\right)$
+$\displaystyle=\left(\sum_{\begin{subarray}{c}1\leqslant n\leqslant N\\
+n\equiv a\ (\mathrm{mod}\ q)\\
+\end{subarray}}\left(\log n-\frac{q}{\varphi(q)}\right)\right)^{K-k}+O\left(\left(\frac{N}{q}\right)^{K-k-1}(\log N)^{K-k}\right)$
+$\displaystyle=:S(N;q,a)^{K-k}+O\left(\left(\frac{N}{q}\right)^{K-k-1}(\log N)^{K-k}\right).$
+Again, since
+$\displaystyle R_{2k-K}(N;q,a)\ll\left(\frac{N}{\varphi(q)}\left(\log\frac{N}{q}+(\log\log q)^{3}\right)\right)^{(2k-K)/2}$
+by Lemma 2.2 and Lemma 3.2, it follows from (4.6) and (4.8) that
+$\displaystyle L_{k}(\bm{m};q)$ $\displaystyle=\frac{1}{k!}\left(\frac{q}{\varphi(q)}\right)^{K-k}\sideset{}{{}^{*}}{\sum}_{a\ (\mathrm{mod}\ q)}R_{2k-K}(N;q,a)S(N;q,a)^{K-k}$
+$\displaystyle+O\left(\varphi(q)(\log N)^{K-k}\left(\frac{N}{\varphi(q)}\left(\log\frac{N}{q}+(\log\log q)^{3}\right)\right)^{(2k-K+1)/2}\left(\frac{N}{\varphi(q)}\right)^{K-k-1}\right)$
+$\displaystyle+O\left(\left(\frac{N}{\varphi(q)}\right)^{k}N^{1-\delta}(\log N)^{K}\right)$
+$\displaystyle=\frac{1}{k!}\left(\frac{q}{\varphi(q)}\right)^{K-k}\sideset{}{{}^{*}}{\sum}_{a\ (\mathrm{mod}\ q)}R_{2k-K}(N;q,a)S(N;q,a)^{K-k}$
+$\displaystyle+O\left(\varphi(q)(\log N)^{K}\left(\frac{N}{\varphi(q)\log N}\right)^{(K-1)/2}\right)+O\left(\left(\frac{N}{\varphi(q)}\right)^{K}N^{1-\delta}(\log N)^{K}\right).$
+Once $k$ is selected, there are precisely ${k\choose K-k}$ ways of choosing the set $\mathcal{H},$ and hence using (4.10) and the above, we have
+$\displaystyle\sideset{}{{}^{*}}{\sum}_{a\ (\mathrm{mod}\ q)}\left(\sum_{\begin{subarray}{c}1\leqslant n\leqslant N\\
+n\equiv a\ (\mathrm{mod}\ q)\end{subarray}}\left(\Lambda(n)-\frac{q}{\varphi(q)}\right)\right)^{K}$
+$\displaystyle=\sum_{K/2\leqslant k\leqslant K}\frac{K!}{k!2^{K-k}}{k\choose K-k}\left(\frac{q}{\varphi(q)}\right)^{K-k}\sideset{}{{}^{*}}{\sum}_{a\ (\mathrm{mod}\ q)}R_{2k-K}(N;q,a)S(N;q,a)^{K-k}$
+$\displaystyle+O\left(\varphi(q)(\log N)^{K}\left(\frac{N}{\varphi(q)\log N}\right)^{(K-1)/2}\right)+O\left(\left(\frac{N}{\varphi(q)}\right)^{K}N^{1-\delta}(\log N)^{K}\right).$
+Suppose $K$ is odd. Then so is $2k-K,$ and hence by Lemma 2.2 and Lemma 3.2, the main term here is
+$\displaystyle\ll\varphi(q)(\log N)^{\frac{K}{2}}\left(\frac{N}{\varphi(q)}\right)^{\frac{K}{2}-\frac{1}{7K}+\epsilon},$
+so that
+$\displaystyle\sideset{}{{}^{*}}{\sum}_{a\ (\mathrm{mod}\ q)}\left(\sum_{\begin{subarray}{c}1\leqslant n\leqslant N\\
+n\equiv a\ (\mathrm{mod}\ q)\end{subarray}}\left(\Lambda(n)-\frac{q}{\varphi(q)}\right)\right)^{K}$
+$\displaystyle\ll\varphi(q)\left(\frac{N\log N}{\varphi(q)}\right)^{\frac{K}{2}}\left(\frac{N}{\varphi(q)\log N}\right)^{-\frac{1}{8K}}+\left(\frac{N}{\varphi(q)}\right)^{K}N^{1-\delta}(\log N)^{K}.$
+Suppose $K$ is even. Then, it follows from Lemma 3.2 that
+$\displaystyle\sideset{}{{}^{*}}{\sum}_{a\ (\mathrm{mod}\ q)}\left(\sum_{\begin{subarray}{c}1\leqslant n\leqslant N\\
+n\equiv a\ (\mathrm{mod}\ q)\end{subarray}}\left(\Lambda(n)-\frac{q}{\varphi(q)}\right)\right)^{K}$
+$\displaystyle=\sum_{k=K/2}^{K}\frac{K!}{k!2^{K-k}}{k\choose K-k}\left(\frac{q}{\varphi(q)}\right)^{K-k}$
+$\displaystyle\times\mu_{2k-K}\left(\left(\frac{\varphi(q)}{q}\right)^{-2}\left(V_{2}(Q;q,a)-H\sum_{\begin{subarray}{c}1<r\mid Q\end{subarray}}\frac{\mu^{2}(r)}{\varphi(r)}\right)\right)^{k-\frac{K}{2}}\sideset{}{{}^{*}}{\sum}_{a\ (\mathrm{mod}\ q)}S(N;q,a)^{K-k}$
+$\displaystyle+O\left(\varphi(q)\left(\frac{N\log N}{\varphi(q)}\right)^{\frac{K}{2}}\left(\frac{N}{\varphi(q)\log N}\right)^{-\frac{1}{8K}}+\left(\frac{N}{\varphi(q)}\right)^{K}N^{1-\delta}(\log N)^{K}\right).$
+Making the change of variables $k=\frac{K}{2}+l,$ the main term here becomes
+$\displaystyle\mu_{K}\sideset{}{{}^{*}}{\sum}_{a\ (\mathrm{mod}\ q)}\sum_{l=0}^{K/2}{K/2\choose l}\left(\frac{q}{\varphi(q)}\sum_{\begin{subarray}{c}1\leqslant n\leqslant N\\
+n\equiv a\ (\mathrm{mod}\ q)\end{subarray}}\left(\log n-\frac{q}{\varphi(q)}\right)\right)^{\frac{K}{2}-l}$
+$\displaystyle\times\left(\left(\frac{\varphi(q)}{q}\right)^{-2}\left(V_{2}(Q;q,a)-H\sum_{\begin{subarray}{c}1<r\mid Q\end{subarray}}\frac{\mu^{2}(r)}{\varphi(r)}\right)\right)^{l},$
+which is by the binomial theorem
+$\displaystyle\mu_{K}\sideset{}{{}^{*}}{\sum}_{a\ (\mathrm{mod}\ q)}\left(\frac{q}{\varphi(q)}\sum_{\begin{subarray}{c}1\leqslant n\leqslant N\\
+n\equiv a\ (\mathrm{mod}\ q)\end{subarray}}\left(\log n-\frac{q}{\varphi(q)}\right)+\left(\frac{\varphi(q)}{q}\right)^{-2}\left(V_{2}(Q;q,a)-H\sum_{\begin{subarray}{c}1<r\mid Q\end{subarray}}\frac{\mu^{2}(r)}{\varphi(r)}\right)\right)^{\frac{K}{2}}.$
+By partial summation, we have
+$\displaystyle\sum_{\begin{subarray}{c}1\leqslant n\leqslant N\\
+n\equiv a\ (\mathrm{mod}\ q)\end{subarray}}\log n=\frac{N}{q}\log N-\frac{N}{q}+O(\log N).$
+Finally, the theorem follows readily from Lemma 2.2.
+5. Proof of Theorem 1.2
+We need an estimate for the sum of singular series along an arithmetic progression.   Lemma 5.1.
+Let $k\geqslant 1$ and $(a,q)=1.$ Then for any $N\geqslant 2q,$ we have
+$\displaystyle\sum_{\begin{subarray}{c}1\leqslant n_{i}\leqslant N\\
+n_{i}\equiv a\ (\mathrm{mod}\ q)\\
+n_{i}\text{ distinct}\end{subarray}}\mathfrak{S}(\mathcal{N};q)=\left(\frac{N}{\varphi(q)}\right)^{k}+O\left(\left(\frac{N}{\varphi(q)}\right)^{k-1}\log\frac{N}{q}\right),$
+where $\mathcal{N}=\{n_{1},\ldots,n_{k}\}.$    Proof.
+By definition, we have
+$\displaystyle\mathfrak{S}(\mathcal{N};q)=\sum_{\mathcal{M}\subseteq\mathcal{N}}\left(\frac{q}{\varphi(q)}\right)^{k-|\mathcal{M}|}\mathfrak{S}_{0}(\mathcal{M};q).\ $
+Let $R_{k}(N;q,a)$ denote the sum
+$\displaystyle\sum_{\begin{subarray}{c}1\leqslant n_{i}\leqslant N\\
+n_{i}\equiv a\ (\mathrm{mod}\ q)\\
+n_{i}\text{ distinct}\end{subarray}}\mathfrak{S}_{0}\left(\mathcal{N};q\right).$
+Then
+$\displaystyle\sum_{\begin{subarray}{c}1\leqslant n_{i}\leqslant N\\
+n_{i}\equiv a\ (\mathrm{mod}\ q)\\
+n_{i}\text{ distinct}\end{subarray}}\mathfrak{S}(\mathcal{N};q)=\sum_{\mathcal{M}\subseteq\mathcal{N}}\left(\frac{q}{\varphi(q)}\right)^{k-|\mathcal{M}|}\prod_{j=|\mathcal{M}|}^{k-1}\left(H-j\right)\sum_{\begin{subarray}{c}1\leqslant m_{i}\leqslant N\\
+m_{i}\equiv a\ (\mathrm{mod}\ q)\\
+m_{i}\text{ distinct}\end{subarray}}\mathfrak{S}_{0}(\mathcal{M};q)$
+$\displaystyle=\left(\frac{q}{\varphi(q)}\right)^{k}H^{k}+{k\choose 2}\left(\frac{q}{\varphi(q)}\right)^{k-2}H^{k-2}R_{2}(N;q,a)+O\left(\frac{q}{\varphi(q)}H^{k-1}\right)$
+$\displaystyle+O\left(\sum_{j=3}^{k}\left(\frac{q}{\varphi(q)}\right)^{k-j}H^{k-j}|R_{j}(N;q,a)|\right),$
+where $H:=|\{1\leqslant n\leqslant N\,:\,n\equiv a\ (\mathrm{mod}\ q)\}|.$ Then, the lemma follows readily from Lemma 2.2 and Lemma 3.2. ∎    Proof of Theorem 1.2.
+When $k=1,$ one can verify easily using the prime number theorem. Therefore, we can assume $k\geqslant 2.$ By the definition of Stirling numbers of the second kind, we have
+$\displaystyle\frac{1}{\varphi(q)}\sideset{}{{}^{*}}{\sum}_{a\ (\mathrm{mod}\ q)}\pi(N;q,a)^{k}$ $\displaystyle=\frac{1}{\varphi(q)}\sideset{}{{}^{*}}{\sum}_{a\ (\mathrm{mod}\ q)}\sum_{\begin{subarray}{c}1\leqslant p_{1},\ldots,p_{k}\leqslant N\\
+p_{1}\equiv\cdots\equiv p_{k}\equiv a\ (\mathrm{mod}\ q)\end{subarray}}1$
+$\displaystyle=\frac{1}{\varphi(q)}\sideset{}{{}^{*}}{\sum}_{a\ (\mathrm{mod}\ q)}\sum_{j=1}^{k}\genfrac{}{}{0.0pt}{}{k}{j}j!\sum_{\begin{subarray}{c}1\leqslant p_{1}<\cdots<p_{j}\leqslant N\\
+p_{1}\equiv\cdots\equiv p_{j}\equiv a\ (\mathrm{mod}\ q)\end{subarray}}1.$
+Making the change of variables $p_{i}=n+d_{i}$ for $i=1,\ldots,j,$ this becomes
+$\displaystyle\frac{1}{\varphi(q)}\sideset{}{{}^{*}}{\sum}_{a\ (\mathrm{mod}\ q)}\sum_{j=1}^{k}\genfrac{}{}{0.0pt}{}{k}{j}j!\sum_{\begin{subarray}{c}0=d_{1}<\cdots<d_{j}<N\\
+d_{i}\equiv 0\ (\mathrm{mod}\ q)\\
+\end{subarray}}\sum_{\begin{subarray}{c}n\,:\,1\leqslant n+d_{i}\leqslant N\\
+n\equiv a\ (\mathrm{mod}\ q)\end{subarray}}\prod_{i=1}^{j}1_{\mathbb{P}}(n+d_{i})$
+$\displaystyle=\frac{1}{\varphi(q)}\sum_{j=1}^{k}\genfrac{}{}{0.0pt}{}{k}{j}j!\sum_{\begin{subarray}{c}0=d_{1}<\cdots<d_{j}<N\\
+d_{i}\equiv 0\ (\mathrm{mod}\ q)\\
+\end{subarray}}\sum_{\begin{subarray}{c}n\,:\,1\leqslant n+d_{i}\leqslant N\\
+(n,q)=1\end{subarray}}\prod_{i=1}^{j}1_{\mathbb{P}}(n+d_{i})$
+$\displaystyle=\frac{1}{\varphi(q)}\sum_{j=1}^{k}\genfrac{}{}{0.0pt}{}{k}{j}j!\sum_{\begin{subarray}{c}0=d_{1}<\cdots<d_{j}<N\\
+d_{i}\equiv 0\ (\mathrm{mod}\ q)\\
+\end{subarray}}\sum_{\begin{subarray}{c}1\leqslant n\leqslant N-d_{j}\\
+(n,q)=1\end{subarray}}\prod_{i=1}^{j}1_{\mathbb{P}}(n+d_{i})$
+(5.1)  $\displaystyle=\frac{1}{\varphi(q)}\sum_{\begin{subarray}{c}1\leqslant n\leqslant N\\
+(n,q)=1\end{subarray}}1_{\mathbb{P}}(n)+\Sigma_{1}+\Sigma_{2},$
+where
+$\displaystyle\Sigma_{1}:=\frac{1}{\varphi(q)}\sum_{j=2}^{k}\genfrac{}{}{0.0pt}{}{k}{j}j!\sum_{\begin{subarray}{c}0=d_{1}<\cdots<d_{j}<N-q\\
+d_{i}\equiv 0\ (\mathrm{mod}\ q)\\
+\end{subarray}}\sum_{\begin{subarray}{c}1\leqslant n\leqslant N-d_{j}\\
+(n,q)=1\end{subarray}}\prod_{i=1}^{j}1_{\mathbb{P}}(n+d_{i})$
+and $\Sigma_{2}$ is the sum of the remaining terms, i.e., $0=d_{1}<\cdots<d_{j-1}<N-q\leqslant d_{j}.$
+Let us deal with $\Sigma_{2}$ first. Since $1\leqslant N-d_{j}\leqslant q,$ assuming Conjecture 1.1, the sum $\Sigma_{2}$ is
+$\displaystyle\ll\frac{q}{\varphi(q)}\times\max_{2\leqslant j\leqslant k}\frac{1}{\log^{j}q}\sum_{\begin{subarray}{c}0=d_{1}<\cdots<d_{j-1}<N-q\\
+d_{i}\equiv 0\ (\mathrm{mod}\ q)\\
+\end{subarray}}\mathfrak{S}(\mathcal{D};q)+\frac{1}{\varphi(q)}\left(\frac{N}{q}\right)^{k-1}N^{1-\delta},$
+where $\mathcal{D}=\{d_{1},\ldots,d_{j}\}.$ Using (3.2) with $y=N/q,$ i.e., $\mathfrak{S}(\mathcal{D};q)\ll(\varphi(q)/q)^{-k}(\log(N/q))^{k-1},$ and the assumption $\varphi(q)\asymp N/\log N,$ the first term is
+(5.2)  $\displaystyle\ll\left(\frac{\varphi(q)}{q}\right)^{-(k+1)}\left(\log\frac{N}{q}\right)^{k-1}\times\frac{1}{\log^{2}q}\ll\frac{(\log\log N)^{2k}}{\log^{2}N}.$
+Also, the second term is $\ll N^{-\delta/2},$ which is negligible.
+It remains to estimate $\Sigma_{1}.$ Since $N/\log N\ll q\leqslant N-d_{j}\leqslant N$ for any $\mathcal{D},$ assuming Conjecture 1.1, the sum $\Sigma_{1}$ is
+$\displaystyle\frac{1}{\varphi(q)}\sum_{j=2}^{k}\genfrac{}{}{0.0pt}{}{k}{j}j!\sum_{\begin{subarray}{c}0=d_{1}<\cdots<d_{j}<N-q\\
+d_{i}\equiv 0\ (\mathrm{mod}\ q)\\
+\end{subarray}}\left(1+O\left(\frac{1}{\log N}\right)\right)\frac{\mathfrak{S}(\mathcal{D};q)}{\log^{j}N}\sum_{\begin{subarray}{c}1\leqslant n\leqslant N-d_{j}\\
+(n,q)=1\end{subarray}}1+O(N^{-\frac{\delta}{2}}).$
+Arguing as above, this is
+$\displaystyle\frac{1}{\varphi(q)}\sum_{j=2}^{k}\genfrac{}{}{0.0pt}{}{k}{j}j!\sum_{\begin{subarray}{c}0=d_{1}<\cdots<d_{j}<N-q\\
+d_{i}\equiv 0\ (\mathrm{mod}\ q)\\
+\end{subarray}}\left(1+O\left(\frac{1}{\log N}\right)\right)\frac{\mathfrak{S}(\mathcal{D};q)}{\log^{j}N}\sum_{\begin{subarray}{c}1\leqslant n\leqslant N-q-d_{j}\\
+(n,q)=1\end{subarray}}1$
+(5.3)  $\displaystyle+O\left(\frac{(\log\log N)^{2k}}{\log^{2}N}\right)+O(N^{-\frac{\delta}{2}}).$
+Finally, since
+$\displaystyle\frac{1}{\varphi(q)}\sum_{\begin{subarray}{c}1\leqslant n\leqslant N\\
+(n,q)=1\end{subarray}}1_{\mathbb{P}}(n)=\frac{1}{\varphi(q)}\left(1+O\left(\frac{1}{\log N}\right)\right)\frac{1}{\log N}\sum_{\begin{subarray}{c}1\leqslant n\leqslant N-q\\
+(n,q)=1\end{subarray}}1$
+by the prime number theorem, combining with (5.1), (5.2) and (5.3) yields
+$\displaystyle\frac{1}{\varphi(q)}\sideset{}{{}^{*}}{\sum}_{a\ (\mathrm{mod}\ q)}\pi(N;q,a)^{k}$
+$\displaystyle=\frac{1}{\varphi(q)}\sum_{j=1}^{k}\genfrac{}{}{0.0pt}{}{k}{j}j!\sum_{\begin{subarray}{c}0=d_{1}<\cdots<d_{j}<N-q\\
+d_{i}\equiv 0\ (\mathrm{mod}\ q)\\
+\end{subarray}}\left(1+O\left(\frac{1}{\log N}\right)\right)\frac{\mathfrak{S}(\mathcal{D};q)}{\log^{j}N}\sum_{\begin{subarray}{c}1\leqslant n\leqslant N-q-d_{j}\\
+(n,q)=1\end{subarray}}1$
+$\displaystyle+O\left(\frac{(\log\log N)^{2k}}{\log^{2}N}\right)+O(N^{-\frac{\delta}{2}}).$
+Note that the error terms here are negligible. Making the change of variables $n_{i}=n+d_{i}$ for $i=1,\ldots,j,$ followed by separating into residue classes, the main term becomes
+$\displaystyle\frac{1}{\varphi(q)}\sum_{j=1}^{k}\genfrac{}{}{0.0pt}{}{k}{j}\left(1+O\left(\frac{1}{\log N}\right)\right)\frac{1}{\log^{j}N}\sideset{}{{}^{*}}{\sum}_{a\ (\mathrm{mod}\ q)}\sum_{\begin{subarray}{c}1\leqslant n_{i}\leqslant N-q\\
+n_{i}\equiv a\ (\mathrm{mod}\ q)\\
+n_{i}\text{ distinct}\end{subarray}}\mathfrak{S}(\mathcal{N};q),$
+which is by Lemma 5.1
+$\displaystyle\left(1+O\left(\frac{1}{\log N}\right)\right)\sum_{j=1}^{k}\genfrac{}{}{0.0pt}{}{k}{j}\left(1+O\left(\frac{\varphi(q)}{N}\log\left(\frac{N}{q}\right)\right)\right)\left(\frac{N-q}{\varphi(q)\log N}\right)^{j}$
+$\displaystyle=\left(1+O\left(\frac{\log\log N}{\log N}\right)\right)\sum_{j=1}^{k}\genfrac{}{}{0.0pt}{}{k}{j}\left(\frac{N}{\varphi(q)\log N}\right)^{j}$
+since again $\varphi(q)\asymp N/\log N,$ and the theorem follows. ∎
+6. Some statistics on the least primes in arithmetic progressions
+We begin by fixing the bin width to be $0.1.$ For those displaying the “probability density function (PDF)”, the histograms in orange represent ten times the proportion of $\frac{p(q,a)}{\varphi(q)\log q}\in(t,t+0.1],$ while the curves in blue represent the function $y=e^{-t}.$
+On the other hand, for those displaying the “cumulative distribution function (CDF)”, the histograms in orange represent the proportion of $\frac{p(q,a)}{\varphi(q)\log q}\leqslant t,$ while the curves in blue represent the function $y=1-e^{-t}.$
+We investigate the moduli $q=2023=7\times 17^{2},5749$ and $30030=2\times 3\times 5\times 7\times 11\times 13,$ for which the numbers of reduced residue classes (samples) are $1632,5748$ and $5760$ respectively.
+7. Unexpected discrepancies
+The final figure raises the question of what accounts for the substantial discrepancies when the modulus $q$ is smooth.
+Let $x=t\varphi(q)\log q.$ Then for any $x\leqslant q\left(\text{or }t\leqslant\frac{q}{\varphi(q)\log q}\right)$, every prime $\leqslant x$ must be the least prime in some progressions, so that the proportion of reduced residues $a\ (\mathrm{mod}\ q)$ for which $p(q,a)\leqslant x=t\varphi(q)\log q$ is
+$\displaystyle\sim\frac{\pi(x)}{\varphi(q)}\sim\left(1+\frac{1}{\log q}\right)t.$
+However, for any $q<x\leqslant 2q\left(\text{or }\frac{q}{\varphi(q)\log q}<t\leqslant\frac{2q}{\varphi(q)\log q}\right)$, this is no longer true and under a uniform Hardy–Littlewood conjecture on prime pairs, the proportion of reduced residues becomes
+$\displaystyle\sim\frac{1}{\varphi(q)}(\pi(x)-\pi_{2}(x-q;q))$
+$\displaystyle\sim\left(1+\frac{1-\mathfrak{S}(q)}{\log q}\right)\left(t-\frac{q}{\varphi(q)\log q}\right)+\frac{q}{\varphi(q)\log q}\left(1+\frac{1}{\log q}\right),$
+where
+$\displaystyle\pi_{2}(x-q;q):=|\{p\leqslant x-q\,:\,p,p+q\text{ are primes}\}|.$
+For $t\geqslant 0$ in general, our modified prediction for the CDF is given by the piecewise continuous linear function $F$ with a constant slope of
+$1+\frac{1}{\log q}\left(1-\sum_{j=1}^{k}\mathfrak{S}(jq)\right)$
+on the interval
+$\left(\frac{kq}{\varphi(q)\log q},\frac{(k+1)q}{\varphi(q)\log q}\right]$
+for each integer $k\geqslant 0$, satisfying the initial condition $F(0)=0$.   Remark 7.1.
+Applying Perron’s formula (see [FG96, Proposition 3]), it can be verified that for large integers $k$ that do not grow with $q,$ the corresponding slope is
+$\displaystyle\sim 1-\frac{kq}{\varphi(q)\log q}\sim\exp\left(-\frac{kq}{\varphi(q)\log q}\right),$
+which matches the slope of the standard exponential distribution’s CDF at $t=\frac{kq}{\varphi(q)\log q}.$
+In particular, transitions occur at every multiple of $\frac{q}{\varphi(q)\log q}$, which are noticeable if $q$ is smooth (and not sufficiently large). When $q=30030.$ this quantity is $\approx 0.50568$, which is greater than the bin width $0.1$. Nonetheless, since $\frac{q}{\varphi(q)\log q}\ll\frac{\log\log q}{\log q}\to 0$ as $q\to\infty,$ albeit very slowly, it will eventually be compared with any fixed bin width.
+8. Future work
+Given $m\geqslant 1$ and $(a,q)=1,$ we are also interested in the $m$-th least prime $p\equiv a\pmod{q},$ which we denote by $p_{m}(q,a).$ As $q\to\infty,$ not only do we have Corollary 1.3, but we further expect that the normalized primes in progressions
+$\displaystyle\frac{p_{1}(q,a)}{\varphi(q)\log q}<\frac{p_{2}(q,a)}{\varphi(q)\log q}<\cdots$
+should behave as random points on $(0,\infty)$ as $a\ (\mathrm{mod}\ q)$ varies in the sense of a Poisson point process, which has been explored in [Leu25].
+Acknowledgements
+The author is grateful to Andrew Granville for his advice and encouragement. He would also like to thank Brad Rodgers, Cihan Sabuncu, and the anonymous referees for their valuable comments. The latter part of this work was supported by the Swedish Research Council under grant no. 2016-06596 while the author was in residence at Institut Mittag-Leffler in Djursholm, Sweden during the semester of Winter 2024.
+References
+[BF23] R. de Bretèche and D. Fiorilli  “Moments of moments of primes in arithmetic progressions”  In Proc. Lond. Math. Soc. (3) 127.1, 2023, pp. 165–220
+[Erd49] P. Erdős  “On some applications of Brun’s method”  In Acta Univ. Szeged. Sect. Sci. Math. 13, 1949, pp. 57–63
+[FG96] J.. Friedlander and D.. Goldston  “Variance of distribution of primes in residue classes”  In Quart. J. Math. Oxford Ser. (2) 47.187, 1996, pp. 313–336
+[Fio15] D. Fiorilli  “The distribution of the variance of primes in arithmetic progressions”  In Int. Math. Res. Not. IMRN, 2015, pp. 4421–4448
+[Gal76] P.. Gallagher  “On the distribution of primes in short intervals”  In Mathematika 23.1, 1976, pp. 4–9
+[Gra89] A. Granville  “Least primes in arithmetic progressions”  In Théorie des nombres (Quebec, PQ, 1987)  de Gruyter, Berlin, 1989, pp. 306–321
+[Gra95] A. Granville  “Harald Cramér and the distribution of prime numbers” Harald Cramér Symposium (Stockholm, 1993)  In Scand. Actuar. J., 1995, pp. 12–28
+[Hea78] D.. Heath-Brown  “Almost-primes in arithmetic progressions and short intervals”  In Math. Proc. Cambridge Philos. Soc. 83.3, 1978, pp. 357–375
+[Hoo76] C. Hooley  “On the Barban-Davenport-Halberstam theorem. V”  In Proc. London Math. Soc. (3) 33.3, 1976, pp. 535–548
+[IK04] H. Iwaniec and E. Kowalski  “Analytic number theory” 53, American Mathematical Society Colloquium Publications  American Mathematical Society, Providence, RI, 2004, pp. xii+615
+[Kup25] V. Kuperberg  “Sums of singular series along arithmetic progressions and with smooth weights”  In Int. J. Number Theory 21.1, 2025, pp. 53–74
+[Leu25] S.-K. Leung  “Pseudorandomness of primes at large scales”  In Q. J. Math. 76.1, 2025, pp. 251–263
+[MS04] H.. Montgomery and K. Soundararajan  “Primes in short intervals”  In Comm. Math. Phys. 252.1-3, 2004, pp. 589–617
+[MV86] H.. Montgomery and R.. Vaughan  “On the distribution of reduced residues”  In Ann. of Math. (2) 123.2, 1986, pp. 311–333
+[Tur39] P. Turán  “Über die Primzahlen der arithmetischen Progression. (II)”  In Acta Litt. Sci. Szeged 9, 1939, pp. 187–192
+[Xyl] T. Xylouris  “Über die Nullstellen der Dirichletschen L-Funktionen und die kleinste Primzahl in einer arithmetischen Progression” 404, Bonner Mathematische Schriften [Bonn Mathematical Publications]         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

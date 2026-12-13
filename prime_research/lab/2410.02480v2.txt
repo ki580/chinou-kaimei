@@ -1,0 +1,1147 @@
+Répartition conjointe de trois nombres premiers et applications              Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract
+1 Introduction
+2 Lemmes techniques
+2.1 Sommation d’Abel en deux variables et majorations d’intégrales
+2.2 Estimations de sommes de fonctions arithmétiques
+2.3 Majoration de Le Boudec rendue explicite et ses conséquences
+2.4 Estimations usuelles de certaines doubles sommes
+2.5 Estimations de certaines sommes friables
+3 Première méthode de comptage
+3.1 Préliminaires
+3.2 Premier cas : $gyz=q_{1}>hT$ et $gx=q_{2}/z>hT.$
+3.3 Deuxième cas : $gyz=q_{1}\leqslant h/T$ et $gx=q_{2}/z>h.$
+4 Deuxième méthode de comptage
+4.1 Réduction du domaine pour les valeurs de $a_{1}$ et $a_{2}.$
+4.2 Troisième cas : $q_{1}=gyz>hT$, $gx\leqslant hT,$ $x>zT^{4}$.
+4.3 Quatrième cas : $g\leqslant T$, $gx\leqslant hT,$ $z\leqslant y\leqslant x\leqslant zT^{4}$.
+4.4 Cinquième cas : $g>T$.
+4.5 Sixième cas : $h/T<gyz\leqslant hT$, $gx\leqslant hT$.
+4.6 Septième cas : $h/T<gyz\leqslant hT$ et $gx>hT.$
+4.7 Conclusion de la démonstration du Théorème .
+5 Démonstration du Théorème
+6 Démonstration du Théorème
+7 Remerciements
+Références      License: arXiv.org perpetual non-exclusive license   arXiv:2410.02480v2 [math.NT] 03 Nov 2026
+Répartition conjointe de trois nombres premiers et applications   Régis de la Bretèche  Abstract
+We prove asymptotic results for the singular series associated to the distribution of three primes. Assuming a quantitative version of Hardy and Littlewood’s conjecture on prime 3-tuples, we deduce an asymptotic formula related to the joint distribution of three primes. This improves recent results of Kuperberg and completes results by Montgomery and Soundararajan. Following the Montgomery and Soundararajan approach, we derive conjectural applications to the distribution of primes in short intervals.
+MSC : 11N05, 11N37
+À la mémoire de Nicolas Bergeron
+1 Introduction
+La conjecture des $k$-uplets de nombres premiers par Hardy et Littlewood [7] s’écrit
+$\qquad\qquad\qquad\qquad\sum_{1\leqslant n\leqslant x}\prod_{j=1}^{k}\Lambda(n+d_{j})=(\mathfrak{S}(\mathcal{D})+o(1))x\qquad\qquad\qquad\qquad{(x\to+\infty)}$
+avec $\mathcal{D}:=\{d_{1},\ldots,d_{k}\}$ un ensemble de $k$ entiers distincts et $\mathfrak{S}(\mathcal{D})$ la série singulière définie par
+$\mathfrak{S}(\mathcal{D}):=\prod_{p}\Big(1-\frac{1}{p}\Big)^{-k}\Big(1-\frac{\nu_{p}(\mathcal{D})}{p}\Big),$
+avec $\nu_{p}(\mathcal{D})$ est le nombre de classes de résidu modulo $p$ parmi les éléments de $\mathcal{D}$. Ce produit eulérien est bien convergent puisque pour les grandes valeurs de nombre premier $p$ nous avons $\nu_{p}(\mathcal{D})=k$. De plus, $\mathfrak{S}(\mathcal{D})$ est nul s’il existe un nombre premier $p\leqslant k$ tel que $\nu_{p}(\mathcal{D})=p$. Nous renvoyons à [1] pour la pertinence de ce modèle et les implications de cette conjecture.
+D’après [14]*eq. (2) et Lemme 3, la série singulière vérifie aussi la relation
+$\mathfrak{S}(\mathcal{D})=\sum_{\begin{subarray}{c}q_{1},\ldots,q_{k}\\
+q_{j}\geqslant 1\end{subarray}}\Big(\prod_{j=1}^{k}\frac{\mu(q_{j})}{\varphi(q_{j})}\Big)\sum_{\begin{subarray}{c}a_{1},\ldots,a_{k}\\
+1\leqslant a_{j}\leqslant q_{j}\\
+(a_{j},q_{j})=1\\
+\sum_{j}a_{j}/q_{j}\in\mathbb{Z}\end{subarray}}\mathrm{e}\Big(\sum_{j=1}^{k}\frac{a_{j}d_{j}}{q_{j}}\Big),$
+avec $\mathrm{e}(t):=\mathrm{e}^{2\pi it}$. Nous notons $\Lambda_{0}=\Lambda-1$ la fonction arithmétique de moyenne asymptotiquement nulle construite à partir de la fonction de von Mangoldt $\Lambda$. La conjecture de Hardy et Littlewood s’écrit alors
+$\qquad\qquad\qquad\qquad\sum_{1\leqslant n\leqslant x}\prod_{j=1}^{k}\Lambda_{0}(n+d_{j})=(\mathfrak{S}_{0}(\mathcal{D})+o(1))x\qquad\qquad\qquad\qquad{(x\to+\infty)}$
+avec $\mathfrak{S}_{0}(\mathcal{D})$ définie (voir [14]*eq. (9)) par
+$\mathfrak{S}_{0}(\mathcal{D})=\sum_{\begin{subarray}{c}q_{1},\ldots,q_{k}\\
+q_{j}\geqslant 2\end{subarray}}\Big(\prod_{j=1}^{k}\frac{\mu(q_{j})}{\varphi(q_{j})}\Big)\sum_{\begin{subarray}{c}a_{1},\ldots,a_{k}\\
+1\leqslant a_{j}\leqslant q_{j}\\
+(a_{j},q_{j})=1\\
+\sum_{j}a_{j}/q_{j}\in\mathbb{Z}\end{subarray}}\mathrm{e}\Big(\sum_{j=1}^{k}\frac{a_{j}d_{j}}{q_{j}}\Big).$
+Le théorème des nombres premiers fournit $\mathfrak{S}_{0}(\{d\})=0$ pour tout $d\geqslant 1.$
+Considérant
+$R_{k}(h):=\sum_{\begin{subarray}{c}d_{1},\ldots,d_{k}\\
+1\leqslant d_{j}\leqslant h\\
+d_{j}\rm{distincts}\end{subarray}}\mathfrak{S}_{0}(\{d_{1},\ldots,d_{k}\}),$
+Montgomery et Soundararajan [14] ont établi pour tout $k\geqslant 1$ fixé et $h\geqslant 1$ l’estimation asymptotique
+$R_{k}(h)=\mu_{k}\big(-h\log h+Ah\big)^{k/2}+O_{k}\big(h^{k/2-1/(7k)+\varepsilon}\big),$  (1.1)
+où $A:=2-\gamma-\log(2\pi)$ et $\mu_{k}=(2k^{\prime})!/2^{k^{\prime}}k^{\prime}!$ si $k=2k^{\prime}$ est pair et $0$ si $k$ est impair. Pour cela, ils utilisent l’article important de Montgomery et Vaughan [15]. Rappelons aussi que, d’après [5], la somme relative à $\mathfrak{S}$ et non $\mathfrak{S}_{0}$ est équivalente à $h^{k}$ pour tout $k\geqslant 1.$ Cela s’explique notamment dans le fait que $\mathfrak{S}(\mathcal{D})$ est toujours positif ou nul.
+Lorsque $k$ est impair, la relation (1.1) ne fournit pas d’équivalent asymptotique. Lemke Oliver et Soundararajan [13] et Kuperberg [9] conjecturent lorsque $k$ est impair fixé et $h\geqslant 2$ la relation
+$R_{k}(h)\asymp h^{(k-1)/2}(\log h)^{(k+1)/2}$  (1.2)
+et Kuperberg [9] montre la majoration $R_{3}(h)\ll h(\log h)^{5}.$ De plus, Bloom et Kuperberg [2] montrent pour tout $k\geqslant 3$ impair fixé, $h\geqslant 2$, la majoration
+$R_{k}(h)\ll h^{(k-1)/2}(\log h)^{O_{k}(1)}.$
+Le but de cet article est de déterminer une évaluation asymptotique de $R_{3}(h)$. Nous notons $\log\log=\log_{2}.$ Nous obtenons l’estimation suivante pour laquelle nous n’avons pas cherché à obtenir dans le terme d’erreur le meilleur exposant possible de $\log_{2}h.$   Théorème 1.1.
+Lorsque $h\geqslant 3$, nous avons
+$R_{3}(h)={\frac{9}{4}}h(\log h)^{2}\Big(1+O\Big(\frac{(\log_{2}h)^{12}}{\log h}\Big)\Big).$
+Récemment, Leung [12] a étudié des généralisations de $R_{k}(h)$ où les conditions $d_{j}\equiv a\mod r$ sont rajoutées à la somme définissant $R_{k}(h)$. Il est clair que nos méthodes fonctionnent dans ce cadre.
+Déterminer un équivalent asymptotique de $R_{3}(h)$ est la première étape cruciale pour estimer asymptotiquement $R_{2k+1}(h)$ pour tout $k\geqslant\penalty\ 1.$ L’estimation de $R_{3}(h)$ du Théorème 1.1 permet de conjecturer l’ordre asymptotique des moments d’ordre impair. Nous retrouvons la conjecture (1.2) et nous la précisons.   Conjecture 1.2.
+Soit $k\geqslant 1$. Lorsque $h$ tend vers l’infini, nous avons
+$R_{2k+1}(h)\sim(-1)^{k-1}r_{2k+1}h^{k}(\log h)^{k+1},$
+avec
+$r_{2k+1}:={\frac{3}{4}}(2k+1)k\mu_{2k}.$
+Expliquons maintenant l’intuition qui nous permet d’énoncer cette conjecture. Dans le cas pair d’après [14], les cas dominants correspondent aux deux $2k$-uplets $(a_{1},\ldots,a_{2k})$ et $(q_{1},\ldots,q_{2k})$ tels que $q_{i}=q_{i+k}$ et $a_{i+k}=q_{i}-a_{i}$ pour tout $1\leqslant i\leqslant k$ et tous les autres cas obtenus par permutation des indices. Dans [14], cela permet d’obtenir lorsque $h$ tend vers l’infini l’équivalent
+$R_{2k}(h)\sim\mu_{2k}R_{2}(h)^{k}\sim\mu_{2k}(-h\log h)^{k}.$
+Pour une estimation de $R_{2}$ établie dans [14], on pourra voir infra (5.2). Dans le cas impair, les cas dominants devraient correspondre aux deux $(2k+1)$-uplets $(a_{1},\ldots,a_{2k+1})$ et $(q_{1},\ldots,q_{2k+1})$ tels que $a_{2k-1}/q_{2k-1}+a_{2k}/q_{2k}+a_{2k+1}/q_{2k+1}\in\mathbb{Z}$ et $q_{i}=q_{i+k-1}$ et $a_{i+k-1}=q_{i}-a_{i}$ pour tout $1\leqslant i\leqslant k-1$ et tous les autres cas obtenus par permutation des indices. Cela permet d’espérer lorsque $h$ tend vers l’infini l’équivalent asymptotique
+$R_{2k+1}(h)\sim\binom{2k+1}{3}\mu_{2k-2}R_{3}(h)R_{2}(h)^{k-1}.$
+Le Théorème 1.1 et l’estimation (5.2) permettent de formuler notre conjecture.
+Notons enfin qu’il n’y a pas d’obstacle conceptuel pour que la méthode de la preuve du Théorème 1.1 ne fonctionne pas pour estimer $R_{2k+1}(h)$ lorsque $k\geqslant 2.$ En revanche, le nombre $2^{2k+1}-2k-2$ de variables qui paramètrent les dénominateurs $q_{j}$ devient vite trop grand pour être facilement appréhendé.
+Nous développons maintenant une conséquence importante du Théorème 1.1. Nous estimons lorsque $k=3$ le moment
+$M_{k}(X,h):=\frac{1}{X}\sum_{1\leqslant n\leqslant X}\big(\psi(n+h)-\psi(n)-h\big)^{k}$
+où
+$\psi(x):=\sum_{1\leqslant n\leqslant x}\Lambda(n).$
+Conditionnellement à une forme quantitative de la conjecture de Hardy et Littlewood, Montgomery et Soundararajan [14] établissent une estimation asymptotique de $M_{k}(X,h)$ lorsque $k$ est pair. Lorsque $k$ est impair, ils n’obtiennent qu’une majoration. Nous reprenons les hypothèses de [14].   Théorème 1.3.
+Soit $E_{k}(x;{\cal D})$ défini par la relation
+$\sum_{1\leqslant n\leqslant x}\prod_{j=1}^{k}\Lambda(n+d_{j})=\mathfrak{S}(\mathcal{D})x+E_{k}(x;{\cal D}),$  (1.3)
+lorsque ${\cal D}=\{d_{1},\ldots,d_{k}\}$ avec les $d_{j}$ distincts. Supposons qu’uniformément lorsque $1\leqslant k\leqslant K,$ $0\leqslant x\leqslant X$ et ${\cal D}$ un ensemble de $k$ entiers $d_{j}$ distincts tous $\leqslant h$ nous ayons $|E_{k}(x;{\cal D})|\leqslant E_{K}(X,h)$ avec $E_{K}(X,h)\geqslant\sqrt{X}$. Alors, avec $B:=1-\gamma-\log(2\pi)$ où $\gamma$ est la constante d’Euler, pour tout $\varepsilon>0$, nous avons lorsque $h\leqslant X^{1/3}$
+$\begin{split}M_{3}(X,h)=&{\frac{h}{X}\int_{0}^{X}\big(\tfrac{9}{4}(\log h)^{2}-3(\log h-B)(\log x)+(\log x)^{2}\big){\rm d}x}\cr&+O\big(h(\log h)(\log_{2}h)^{12}+h(h+\log X)^{2}E_{3}(X,h)/X+h^{1/2+\varepsilon}\log X\big).\end{split}$  (1.4)
+Le Théorème 1.3 fournit un équivalent asymptotique de $M_{3}(X,h)$ lorsque, par exemple, il existe $\varepsilon>0$ tel que $(h+\log X)^{2}E_{3}(X,h)\ll X(\log X)^{2-\varepsilon}$. L’hypothèse (1.3) avec la majoration $E_{3}(X,h)\ll_{\varepsilon}X^{1/2+\varepsilon}$ pour tout $\varepsilon>0$ implique l’hypothèse de Riemann.
+Sous l’hypothèse de Riemann, il est établi dans [4] une minoration d’une forme pondérée de $(-1)^{k}M_{k}(X,h)$ mais pour des valeurs de $h$ très proche de $X$ (par exemple dans l’intervalle $X/(\log X)^{k/2-1-\varepsilon}<h\leqslant X$). Les deux résultats n’ont donc pas d’intersection de domaine de validité.
+Sous l’hypothèse de Hardy et Littlewood avec $E_{2K}(X,h)\ll X^{1/2+\varepsilon}$ pour tout $\varepsilon>0$, Montgomery et Soundararajan [14] établissent l’estimation valable dans le domaine $\log X\leqslant h\leqslant X^{1/2K}$
+$M_{2K}(X,h)=\mu_{2K}\frac{h^{K}}{X}\int_{0}^{X}(\log x/h+B)^{K}{\rm d}x+O\bigg((\log X)^{K}h^{K}\Big(\frac{h}{\log X}\Big)^{-1/16K}+h^{K}X^{-1/2+\varepsilon}\bigg).$
+La Conjecture 1.2 et celle de Hardy et Littlewood nous permettent d’obtenir une expression conjecturale de $M_{K}(X,h)$ pour tout $K$ impair. Dans le cas $K=3,$ nous retrouvons une forme affaiblie du Théorème 1.3.   Théorème 1.4.
+Soit $K\geqslant 1$. Sous la Conjecture 1.2 et celle de Hardy et Littlewood énoncée au Théorème 1.3, lorsque $h$ et $X$ tendent vers l’infini avec $\log X\leqslant h\leqslant X^{1/(2K+1)}$, nous avons
+$\begin{split}M_{2K+1}(X,h)=&(\tfrac{1}{3}+o(1))\mu_{2K+2}Kh^{K}\big(\log(X/h)\big)^{K-1}\big(\log(X/h^{3/2})\big)^{2}\cr&+O\big(h^{2K+1}E_{2K+1}(X,h)/X\big).\end{split}$  (1.5)
+Nous détaillons maintenant la méthode pour établir le Théorème 1.1 en mettant en valeur les idées importantes.
+Dans toute la suite, $h$ sera un entier $\geqslant 2$. Nous considérons
+$E_{h}(\alpha):=\sum_{1\leqslant d\leqslant h}\mathrm{e}(d\alpha)=\mathrm{e}(\alpha)\frac{\mathrm{e}(h\alpha)-1}{\mathrm{e}(\alpha)-1}\qquad\quad(\alpha\in\mathbb{R}\smallsetminus\mathbb{Z}).$  (1.6)
+Nous introduisons la somme $V_{3}(h)$ définie par
+$V_{3}(h)=\sum_{\begin{subarray}{c}P(q_{1}q_{2}q_{3})\leqslant h^{3}\\
+q_{j}\geqslant 2\end{subarray}}\prod_{j=1}^{3}\frac{\mu(q_{j})}{\varphi(q_{j})}\sum_{\begin{subarray}{c}a_{1},a_{2},a_{3}\\
+1\leqslant a_{j}\leqslant q_{j}\\
+(a_{j},q_{j})=1\\
+\sum_{j}a_{j}/q_{j}\in{\mathbb{Z}}\end{subarray}}\prod_{j=1}^{3}E_{h}\Big(\frac{a_{j}}{q_{j}}\Big)$  (1.7)
+qui correspond à la somme $R_{3}(h)$ avec la restriction supplémentaire $P(q_{1}q_{2}q_{3})\leqslant h^{3}$ mais sans la condition $d_{j}$ distincts. Ici, et dans la suite, $P(n)$ désigne le plus grand facteur premier d’un entier $n$ avec la convention $P(1)=1$. Nous posons $q:=\prod_{p\leqslant h^{3}}p$. Suivant [9]*lemmes 2.4 et 2.5, pour tout $\varepsilon>0$, nous avons
+$\begin{split}R_{3}(h)=&V_{3}(h)-h\Big(\frac{q}{\varphi(q)}\Big)^{2}+3h\big(\log h-B\big)\frac{q}{\varphi(q)}\cr&+h\big(-6\log h+6B+4\big)+O\big(h^{1/2+\varepsilon}\big).\end{split}$  (1.8)
+L’estimation de $R_{3}(h)$ se réduit donc à celle de $V_{3}(h)$.
+Comme dans [9], pour les entiers $q_{j}$ de la somme (1.7), nous utilisons la décomposition
+$q_{1}=gyz,\quad q_{2}=gxz,\quad q_{3}=gxy,$  (1.9)
+avec $g,x,y,z$ des entiers naturels premiers entre eux. La condition $\sum_{j}a_{j}/q_{j}\in{\mathbb{Z}}$ est alors équivalente à
+$a_{1}x+a_{2}y+a_{3}z\equiv 0(\bmod gxyz).$  (1.10)
+Nous pouvons donc écrire
+$V_{3}(h)=\sum_{\begin{subarray}{c}P(gxyz)\leqslant h^{3}\\
+gyz,gxz,gxy\geqslant 2\end{subarray}}\frac{\mu(g)\mu(gxyz)^{2}}{\varphi(g)\varphi(gxyz)^{2}}V(g,x,y,z;h),$  (1.11)
+avec
+$V(g,x,y,z;h):=\sum_{\begin{subarray}{c}a_{1},a_{2},a_{3}\\
+1\leqslant a_{j}\leqslant q_{j}\\
+(a_{j},q_{j})=1\\
+\sum_{j}a_{j}/q_{j}\in{\mathbb{Z}}\end{subarray}}\prod_{j=1}^{3}E_{h}\Big(\frac{a_{j}}{q_{j}}\Big).$  (1.12)
+Comme cela a été remarqué par Bloom et Kuperberg [2], la condition $\sum_{j}a_{j}/q_{j}\in{\mathbb{Z}}$ intervient dans de nombreux problèmes importants. Nous renvoyons à [2] pour une bibliographie complète. La difficulté principale de l’estimation de la somme $V_{3}(h)$ provient du caractère oscillant du facteur $\mu(g)$. Dans [9] et [2], ce terme est majoré en valeur absolue ce qui empêche d’obtenir un majorant meilleur que $h(\log h)^{4}.$
+La première étape de la démonstration du Théorème 1.1 consiste à utiliser les symétries du problème. Pour cela, nous introduisons les quantités
+$X=2^{j},\quad Y=2^{k},\quad Z=2^{\ell},$  (1.13)
+et nous scindons alors le domaine de la sommation en des sous-domaines définis par
+$X\leqslant x<2X,\quad Y\leqslant y<2Y,\quad Z\leqslant z<2Z.$  (1.14)
+Ainsi lorsque $(x,y,z)$ est fixé, nous avons (1.13) avec
+$j=\Big\lfloor\frac{\log x}{\log 2}\Big\rfloor,\qquad k=\Big\lfloor\frac{\log y}{\log 2}\Big\rfloor,\qquad\ell=\Big\lfloor\frac{\log z}{\log 2}\Big\rfloor.$
+Nous nous plaçons dans un ensemble de comptage tel que $x\geqslant y\geqslant z$ ce qui implique $X\geqslant Y\geqslant Z$.
+Nous écrivons aussi
+$Q_{1}:=gYZ,\quad Q_{2}:=gXZ,\quad Q_{3}:=gXY,$
+de sorte que
+$Q_{1}\leqslant q_{1}<4Q_{1},\quad Q_{2}\leqslant q_{2}<4Q_{2},\quad Q_{3}\leqslant q_{3}<4Q_{3}.$
+Au Lemme 3.1, pour des raisons de symétries, nous pourrons alors nous placer dans le cas où $x\geqslant y\geqslant z$ et $X\geqslant Y\geqslant Z$. La partition du domaine en $(x,y,z)$ en des cubes dyadiques est un des points importants de notre méthode.
+Pour pouvoir estimer précisément $V_{3}(h)$, il est donc important d’estimer asymptotiquement la somme intérieure $V(g,x,y,z;h)$ apparaissant dans le membre de droite de (1.7). Si on somme selon les variables $a_{1}$ et $a_{2}$, la congruence (1.10) devient $a_{1}x+a_{2}y\equiv 0(\bmod z)$. Les entiers $a_{j}$ contribuant principalement à la somme vérifient $a_{j}\approx q_{j}/h\approx Q_{j}/h.$ Ainsi si on fixe $a_{1}$ et on considère la congruence modulo $z$ vérifiée par $a_{2},$ on obtient une estimation précise lorsque $q_{2}/hz=gx/h>T$ et $gyz=q_{1}/h>T$ où $T$ est un paramètre suffisamment grand ($T$ sera pris à la fin de la démonstration égal à $\exp\{150(\log_{2}h)^{2}\}$). Cela sera fait au Lemme 3.2 en utilisant une sommation d’Abel de dimension $2$ (voir Lemme 2.1).
+De même lorsque $q_{1}/h\leqslant 1/T,$ la contribution attendue est petite puisque heuristiquement $a_{1}\approx Q_{1}/h.$ Cela sera montré au Lemme 3.3.
+Lorsque $a_{1}$ et $a_{2}$ ne varient pas dans des intervalles suffisamment grands, nous sommons par rapport aux variables $x$ et $y$ satisfaisant à la congruence $a_{1}x+a_{2}y\equiv 0(\bmod\,z)$. Si $x\geqslant zT^{4}$ par exemple, cela devrait être suffisant. Ici apparait un des apports les plus importants de l’article. On ne doit pas sommer la fonction constante mais une fonction arithmétique proche de $\mu^{2}$ la fonction indicatrice des entiers sans facteur carré. Or l’estimation de Hooley [8] qui s’écrit
+$\sum_{\begin{subarray}{c}1\leqslant n\leqslant X\\
+n\equiv a\bmod z\end{subarray}}\mu(n)^{2}=\frac{6X}{\pi^{2}{\color[rgb]{0,0,0}z}}\prod_{p\mid z}(1-1/p^{2})^{-1}+O\Big(\Big(\frac{X}{Z}\Big)^{1/2}+Z^{1/2+\varepsilon}\Big)$  (1.15)
+ne fournit une estimation non triviale que lorsque $Z\leqslant X^{2/3-\varepsilon}$. Notons que l’estimation (1.15) précise le résultat de [18] et qu’un plus grand domaine défini par $Z\leqslant X^{25/36-\varepsilon}$ a été obtenu dans [17]. Heureusement, des résultats en moyenne obtenus par Le Boudec [11] rendus explicites pour l’occasion (voir Lemme 2.7, puis les Lemmes 2.8, 2.10, 2.11) permettent de surmonter cette difficulté pour obtenir des estimations lorsque $X\gg ZT^{4}$ avec, là encore, $T$ un paramètre suffisamment grand.
+Les oscillations de $\mu(g)$ permettent de se placer dans le cas où $g$ est petit disons $g\leqslant T$ (voir Lemme 4.4). Le reste du domaine à couvrir est alors suffisamment petit pour conclure. Nous renvoyons aux Lemmes 4.5 et 4.6 où sont établis des majorations suffisantes.
+La deuxième section est consacrée à l’énoncé et à la démonstration de résultats techniques nécessaires à l’estimation de $V_{3}(h)$. On pourra l’omettre en première lecture. Ces résultats sont soit obtenus par des méthodes classiques, soit conséquences des travaux de Le Boudec sur l’équirépartition des entiers sans facteur carré dans les progressions arithmétiques.
+2 Lemmes techniques
+2.1 Sommation d’Abel en deux variables et majorations d’intégrales
+Lorsque $f$ est une fonction arithmétique en deux variables, notons
+$S(x_{1},x_{2};f):=\sum_{\begin{subarray}{c}1\leqslant n_{1}\leqslant x_{1}\\
+1\leqslant n_{2}\leqslant x_{2}\end{subarray}}f(n_{1},n_{2}).$
+Nous énonçons une formule de sommation d’Abel de dimension $2.$   Lemme 2.1.
+Soient $f$ une fonction arithmétique en deux variables et $g$ une fonction $C^{1}$ sur $[0,+\infty[^{2}.$ Alors pour tout $x_{1},x_{2}\geqslant 1,$ on a la formule
+$\begin{split}S(x_{1},\,&x_{2};fg)=g(x_{1},x_{2})S(x_{1},x_{2};f)-\int_{0}^{x_{1}}S(t_{1},x_{2};f)\partial_{1}g(t_{1},x_{2}){\rm d}t_{1}\\
+&\quad-\int_{0}^{x_{2}}S(x_{1},t_{2};f)\partial_{2}g(x_{1},t_{2}){\rm d}t_{2}+\int_{0}^{x_{1}}\int_{0}^{x_{2}}S(t_{1},t_{2};f)\partial_{1,2}^{2}g(t_{1},t_{2}){\rm d}t_{2}{\rm d}t_{1}.\end{split}$  (2.1)
+De plus lorsque $M$ est de classe $C^{1}$ sur $[0,+\infty[^{2}$ satisfaisant $M(t_{1},0)=M(0,t_{2})=0$ pour tout $t_{1},t_{2}\geqslant 0$, nous avons
+$\begin{split}(gM)(x_{1},x_{2})&-\int_{0}^{x_{1}}(M\partial_{1}g)(t_{1},x_{2}){\rm d}t_{1}-\int_{0}^{x_{2}}(M\partial_{2}g)(x_{1},t_{2}){\rm d}t_{2}\cr&+\int_{0}^{x_{1}}\int_{0}^{x_{2}}(M\partial_{1,2}^{2}g)(t_{1},t_{2}){\rm d}t_{2}{\rm d}t_{1}=\int_{0}^{x_{1}}\int_{0}^{x_{2}}(g\partial_{1,2}^{2}M)(t_{1},t_{2}){\rm d}t_{2}{\rm d}t_{1}.\end{split}$  (2.2)     Remarque 2.2.
+Ce résultat vaut aussi pour les sommes de la forme
+$\sum_{\begin{subarray}{c}1\leqslant n_{1}<x_{1}\\
+1\leqslant n_{2}<x_{2}\end{subarray}}f(n_{1},n_{2}).$      Démonstration.
+En appliquant successivement deux fois une sommation d’Abel, nous obtenons
+$\displaystyle S(x_{1},x_{2};fg)$ $\displaystyle=\sum_{\begin{subarray}{c}1\leqslant n_{1}\leqslant x_{1}\end{subarray}}\Big(\sum_{\begin{subarray}{c}1\leqslant n_{2}\leqslant x_{2}\end{subarray}}f(n_{1},n_{2})g(n_{1},x_{2})-\int_{1}^{x_{2}}\sum_{\begin{subarray}{c}1\leqslant n_{2}\leqslant t_{2}\end{subarray}}f(n_{1},n_{2})\partial_{2}g(n_{1},t_{2}){\rm d}t_{2}\Big)$
+$\displaystyle=g(x_{1},x_{2})S(x_{1},x_{2};f)-\int_{1}^{x_{1}}S(t_{1},x_{2};f)\partial_{1}g(t_{1},x_{2}){\rm d}t_{1}$
+$\displaystyle\quad-\int_{1}^{x_{2}}S(x_{1},t_{2};f)\partial_{2}g(x_{1},t_{2}){\rm d}t_{2}+\int_{1}^{x_{1}}\int_{1}^{x_{2}}S(t_{1},t_{2};f)\partial_{1,2}^{2}g(t_{1},t_{2}){\rm d}t_{2}{\rm d}t_{1}.$
+Nous déduisons la formule (2.1) en remarquant que les sommes $S(t_{1},t_{2};f)$ sont nulles lorsque $t_{1}\in[0,1[$ ou $t_{1}\in[0,1[$. Nous ne détaillons pas la preuve de (2.2) qui consiste à faire deux intégrations par parties. ∎
+Nous introduisons la quantité
+$E_{h}^{+}(t)=\frac{1}{1/h+||t||}.$  (2.3)    Lemme 2.3.
+Lorsque $h\geqslant 2,$ nous avons
+$\displaystyle\int_{-1/2}^{1/2}E_{h}^{+}(t){\rm d}t$ $\displaystyle\ll\log h,\qquad\int_{-1/2}^{1/2}E_{h}^{+}(t_{2})E_{h}^{+}(t_{2}+t_{1}){\rm d}t_{2}\ll E_{h}^{+}(t_{1})\log h$
+et
+$\displaystyle\int_{-1/2}^{1/2}\int_{-1/2}^{1/2}E_{h}^{+}(t_{1})E_{h}^{+}(t_{2})E_{h}^{+}(t_{2}+t_{1}){\rm d}t_{1}{\rm d}t_{2}$ $\displaystyle\ll h,$
+$\displaystyle\int_{-1/2}^{1/2}\int_{-1/2}^{1/2}{|}t_{1}{|}E_{h}^{+}(t_{1})E_{h}^{+}(t_{2})E_{h}^{+}(t_{2}+t_{1}){\rm d}t_{1}{\rm d}t_{2}$ $\displaystyle\ll(\log h)^{2},$
+$\displaystyle\int_{-1/2}^{1/2}\int_{-1/2}^{1/2}{|}t_{1}t_{2}{|}E_{h}^{+}(t_{1})E_{h}^{+}(t_{2})E_{h}^{+}(t_{2}+t_{1}){\rm d}t_{1}{\rm d}t_{2}$ $\displaystyle\ll{\log h}.$      Démonstration.
+Pour démontrer la deuxième majoration, nous distinguons le cas $|t_{2}|\leqslant\tfrac{1}{2}||t_{1}||$ du cas $|t_{2}|>\tfrac{1}{2}||t_{1}||$ et nous utilisons $\int_{-1/2}^{1/2}E_{h}^{+}(t){\rm d}t\ll\log h$. Nous n’indiquons pas plus de détails. ∎
+2.2 Estimations de sommes de fonctions arithmétiques
+Nous rappelons aussi le résultat suivant dont nous n’indiquons pas la preuve.   Lemme 2.4.
+Soient $\xi$ une fonction arithmétique et $M_{\xi}\geqslant 0$ tels que
+$\sum_{n=1}^{\infty}\frac{|\xi(n)|}{n^{1/2}}\leqslant M_{\xi}.$
+Lorsque $T^{\prime}>T\geqslant 1,$ nous avons
+$\sum_{T\leqslant n<T^{\prime}}\frac{(1*\xi)(n)}{n}=\log\Big(\frac{T^{\prime}}{T}\Big)\sum_{n=1}^{\infty}\frac{\xi(n)}{n}+O\Big(\frac{M_{\xi}}{T^{1/2}}\Big)$
+et
+$\sum_{1\leqslant n\leqslant T}{(1*\xi)(n)}=T\sum_{n=1}^{\infty}\frac{\xi(n)}{n}+O\big({M_{\xi}T^{1/2}}\big).$
+Nous posons
+$\psi_{\alpha}(m):=\prod_{p\mid m}\Big(1+\frac{1}{p^{\alpha}}\Big),\quad\varphi_{\alpha}(m):=\prod_{p\mid m}\Big(1-\frac{\alpha}{p}\Big)\qquad(\alpha\in\mathbb{R},\,m\in{\mathbb{N}}).$  (2.4)
+Nous notons
+${\cal L}(X):=\exp\sqrt{\log X},$
+et rappelons la notation (2.7). Nous notons aussi
+$\kappa(m):=\prod_{p\nmid m}\Big(1+\frac{2-1/p}{(p-1)^{2}(1+1/p)}\Big)$  (2.5)
+Nous considérons
+$S(X;q,a,m):=\sum_{\begin{subarray}{c}1\leqslant n\leqslant X\\
+n\equiv a\bmod q\\
+(n,m)=1\end{subarray}}\frac{\mu(n)^{2}n^{2}}{\varphi(n)^{2}},\qquad S_{\mu^{2}}(X;q,a,m):=\sum_{\begin{subarray}{c}1\leqslant n\leqslant X\\
+n\equiv a\bmod q\\
+(n,m)=1\end{subarray}}{\mu(n)^{2}},$  (2.6)
+$S(X;q):=\sum_{\begin{subarray}{c}1\leqslant n\leqslant X\\
+(n,q)=1\end{subarray}}\frac{\mu(n)^{2}n^{2}}{\varphi(n)^{2}},\qquad S_{\mu^{2}}(X;q):=\sum_{\begin{subarray}{c}1\leqslant n\leqslant X\\
+(n,q)=1\end{subarray}}{\mu(n)^{2}}.$  (2.7)    Lemme 2.5.
+Lorsque $m\in\mathbb{N}$ et $X\geqslant 1$, nous avons
+$S_{\mu^{2}}(X;m)=\frac{6X}{\pi^{2}\varphi_{-1}(m)}+O\big(\psi_{1/3}(m)^{2}X^{1/2}{\cal L}(X)^{-1}\big)$  (2.8)
+et
+$S(X;m)=\frac{6X\kappa(m)}{\pi^{2}\varphi_{-1}(m)}+O\big(\psi_{1/3}(m)^{2}X^{1/2}{\cal L}(X)^{-1}\big)$  (2.9)     Remarque 2.6.
+Le facteur supplémentaire ${\cal L}(X)^{-1}$ dans le terme d’erreur est crucial pour notre application. La valeur $\tfrac{1}{3}$ dans le terme d’erreur peut être aisément remplacée par tout réel $<\tfrac{1}{2}.$    Démonstration.
+Par souci de complétude, nous indiquons les idées de la preuve qui sont très classiques. Lorsque $m=1$, ce résultat est bien connu et peut être obtenu à partir d’une application de la méthode de l’hyperbole compte-tenu de la relation de convolution $\mu^{2}(n)=\sum_{d^{2}\mid n}\mu(d)$ et d’une conséquence du Théorème des nombres premiers qui s’écrit
+$\sum_{n\leqslant X}\mu(n)\ll X{\cal L}(X)^{-3}.$
+Soit $\lambda$ la fonction de Liouville définie par $\lambda(n):=(-1)^{\Omega(n)}$. La relation de convolution
+$\mu^{2}(n)1_{(n,m)=1}=\sum_{d\mid(n,m^{\infty})}\lambda(d)\mu^{2}(n/d),$  (2.10)
+fournit
+$S_{\mu^{2}}(X;m)=\sum_{d\mid m^{\infty}}\lambda(d)S_{\mu^{2}}(X/d;1).$
+Nous utilisons alors le résultat obtenu lorsque $d\leqslant\sqrt{X}$ alors que lorsque $\sqrt{X}<d\leqslant X$ la majoration triviale $\leqslant X/d$ suffit. Nous avons
+$\sum_{d\mid m^{\infty}}\frac{1}{d^{1/2}}\ll\psi_{1/2}(m)^{2},\qquad\sum_{d\mid m^{\infty}}\frac{1}{d^{1/3}}\ll\psi_{1/3}(m)\psi_{2/3}(m)\ll\psi_{1/3}(m)^{2}.$  (2.11)
+La seconde majoration de (2.11) et l’astuce de Rankin fournissent alors le résultat recherché. Nous n’indiquons pas plus de détails.
+La seconde estimation est déduite de la première par convolution et les calculs suivants. Nous notons $f_{1}$ la fonction arithmétique définie par
+$\frac{\mu(n)^{2}n^{2}}{\varphi(n)^{2}}=(\mu^{2}*f_{1})(n).$  (2.12)
+Lorsque $\Re e(s)>1$, un simple calcul fournit
+$\sum_{n=1}^{\infty}\frac{\mu(n)^{2}n^{2}}{\varphi(n)^{2}n^{s}}=\prod_{p}\Big(1+\frac{1}{(1-1/p)^{2}p^{s}}\Big)=\prod_{p}\Big(1+\frac{2-1/p}{(1-1/p)^{2}p(p^{s}+1)}\Big)\sum_{n=1}^{\infty}\frac{\mu(n)^{2}}{n^{s}}.$
+Ces calculs permettent facilement d’obtenir l’estimation (2.9) à partir de (2.8). ∎
+2.3 Majoration de Le Boudec rendue explicite et ses conséquences
+Nous rappelons les notations (2.6) de $S_{\mu^{2}}$ et $S.$ Notons
+$\begin{split}E_{\mu^{2}}(X;q,a,m)&:=S_{\mu^{2}}(X;q,a,m)-\frac{6X}{\pi^{2}\varphi(q)\varphi_{-1}(mq)},\cr E(X;q,a,m)&:=S(X;q,a,m)-\frac{6X\kappa(mq)}{\pi^{2}\varphi(q)\varphi_{-1}(mq)},\end{split}$  (2.13)
+où $\kappa$ est définie en (2.5) et
+${\cal M}_{2,\mu^{2}}(X,q,m):=\sum_{\begin{subarray}{c}1\leqslant a\leqslant q\\
+(a,q)=1\end{subarray}}E_{\mu^{2}}(X;q,a,m)^{2},\quad{\cal M}_{2}(X,q,m):=\sum_{\begin{subarray}{c}1\leqslant a\leqslant q\\
+(a,q)=1\end{subarray}}E(X;q,a,m)^{2}.$  (2.14)
+Notons que lorsque $q$ un nombre premier vérifie $X^{5/11+\varepsilon}\leqslant q\leqslant X$ et $X/q$ tend vers l’infini, il existe des estimations asymptotiques de $E_{\mu^{2}}(X;q,1,1)$ (cf. [6]). Nous rendons explicite la majoration du théorème 1 de Le Boudec [11] valable pour tout entier $q$ qui est une amélioration de celles de Blomer [3] et de Nunes [16].   Lemme 2.7 ([11]).
+Lorsque $1\leqslant q\leqslant X$ tel que $\mu(q)^{2}=1$, nous avons uniformément
+${\cal M}_{2,\mu^{2}}(X,q,1)\ll(\log X)^{5}\Big(2^{\omega(q)}X^{1/2}q^{1/2}+4^{\omega(q)}\frac{X}{q^{1/2}}\Big)\ll X(\log 2X)^{5}2^{\omega(q)}.$  (2.15)
+Lorsque $q>X$, nous avons
+${\cal M}_{2,\mu^{2}}(X,q,1)\ll X.$
+En première lecture, la preuve de ce lemme pourra être omise.   Démonstration.
+Pour établir la seconde majoration, il suffit de remarquer que
+${\cal M}_{2,\mu^{2}}(X,q,1)\ll X+\sum_{\begin{subarray}{c}1\leqslant a\leqslant q\\
+(a,q)=1\end{subarray}}\frac{X^{2}}{\varphi(q)^{2}\varphi_{-1}(q)^{2}}\ll X,$
+puisque $\varphi(q)\varphi_{-1}(q)^{2}\geqslant q>X$.
+Pour la première majoration, nous nous contentons d’indiquer les changements à faire par rapport à la démonstration de la proposition 1 de [11]. Les notations utilisées ici sont celles de [11]. Les lemmes 2 et 3 de [11] ont une version explicite établie dans [10]. Comme nous l’a indiqué Shuntaro Yamagishi, il faut rajouter au lemme 2 de [10] un facteur $\tau(q)\varphi(q)/q$ à $E_{1}(q)$ alors que le lemme 9 de [10] est juste sous la forme publiée. D’après le lemme 2 de [10] ainsi corrigé, on peut remplacer le majorant $q^{\varepsilon}M(q,a_{1},a_{2})$ dans le lemme 2 de [11] par $M(q,a_{1},a_{2})+(q/\varphi(q))^{2}(\log 2q)^{2}\tau(q)$. D’après le lemme 9 de [10], on peut remplacer le majorant $q^{\varepsilon}(F_{1}F_{2}+q)$ dans le lemme 3 de [11] par
+$2^{\omega(q)}(q/\varphi(q))^{3}(\log 2q)^{2}(\tau(q)F_{1}F_{2}+q).$
+La modification de l’énoncé du lemme 2 de [11] n’influe pas sur le résultat. Il suffit alors de suivre la démonstration de la proposition 1 de [11] en choisissant la même valeur du paramètre $y$ et en utilisant la majoration
+${\rm card}\{1\leqslant\rho\leqslant q:\rho^{2}\equiv a\bmod q\}\ll 2^{\omega(q)}$
+uniforme pour $(a,q)=1$ et la borne $\big({q}/{\varphi(q)}\big)^{3}(\log 2q)^{2}\ll(\log 2X)^{3}.$ Nous ne fournissons pas plus de détails. ∎
+Nous montrons le même type de majoration pour tous les ${\cal M}_{2,\mu^{2}}(X,q,m)$ puis pour ${\cal M}_{2}(X,q,m).$ Nous rappelons la définition (2.4) de $\psi_{\alpha}$.   Lemme 2.8.
+Lorsque $(q,m)=1$ et $\mu(q)^{2}=1$, nous avons
+${\cal M}_{2,\mu^{2}}(X,q,m)\ll\psi_{1/2}(m)^{4}X(\log 2X)^{5}2^{\omega(q)}$  (2.16)
+et
+${\cal M}_{2}(X,q,m)\ll\psi_{1/2}(m)^{4}X(\log 2X)^{5}2^{\omega(q)}.$  (2.17)     Remarque 2.9.
+La borne triviale est en $O(X^{2}/q+q).$ Donc nous obtenons ici une amélioration de la borne triviale dès que $q\leqslant X/T$ avec $T$ plus grand qu’une puissance de $\log X$.    Démonstration.
+En utilisant l’identité de convolution (2.10), nous obtenons
+$\displaystyle{\cal M}_{2,\mu^{2}}$ $\displaystyle(X,q,m)=\sum_{\begin{subarray}{c}1\leqslant a\leqslant q\\
+(a,q)=1\end{subarray}}\Bigg|\sum_{\begin{subarray}{c}d\mid m^{\infty}\\
+(d,q)=1\end{subarray}}\lambda(d)\Big(\sum_{\begin{subarray}{c}1\leqslant n\leqslant X/d\\
+dn\equiv a\bmod q\end{subarray}}\mu(n)^{2}-\prod_{p\nmid q}\Big(1-\frac{1}{p^{2}}\Big)\frac{X}{dq}\Big)\Bigg|^{2}$
+$\displaystyle\leqslant 2\Big(\sum_{\begin{subarray}{c}d\mid m^{\infty}\\
+1\leqslant d\leqslant X\end{subarray}}d^{-1/2}\Big)\sum_{\begin{subarray}{c}d\mid m^{\infty}\\
+1\leqslant d\leqslant X\end{subarray}}d^{1/2}{\cal M}_{2,\mu^{2}}(X/d,q,1)$
+$\displaystyle\quad+2\Big(\sum_{\begin{subarray}{c}d\mid m^{\infty}\\
+d>X\end{subarray}}\frac{{\color[rgb]{0,0,0}1}}{d}\Big)^{2}\prod_{p\nmid q}\Big(1-\frac{1}{p^{2}}\Big)^{2}\frac{X^{2}\varphi(q)}{q^{2}}.$
+Avec la majoration (2.11), la méthode de Rankin fournit
+$\Big|\sum_{\begin{subarray}{c}d\mid m^{\infty}\\
+d>X\end{subarray}}\frac{{\color[rgb]{0,0,0}1}}{d}\Big|\leqslant\sum_{\begin{subarray}{c}d\mid m^{\infty}\end{subarray}}\frac{1}{d^{1/2}\sqrt{X}}\ll\frac{\psi_{1/2}(m)^{2}}{\sqrt{X}}.$
+En utilisant (2.15), nous obtenons finalement
+${\cal M}_{2,\mu^{2}}(X,q,m)\ll\psi_{1/2}(m)^{4}X(\log 2X)^{5}2^{\omega(q)}.$
+Estimons maintenant ${\cal M}_{2}(X,q,m)$. De (2.12) puis (2.16), nous déduisons
+$\displaystyle{\cal M}_{2}(X,q,m)$ $\displaystyle=\sum_{\begin{subarray}{c}1\leqslant a\leqslant q\\
+(a,q)=1\end{subarray}}\Bigg|\sum_{\begin{subarray}{c}1\leqslant d\leqslant X\\
+(d,mq)=1\end{subarray}}f_{1}(d)\Big(\sum_{\begin{subarray}{c}1\leqslant n\leqslant X/d\\
+dn\equiv a\bmod q\\
+(n,m)=1\end{subarray}}\mu(n)^{2}-\frac{6X}{\pi^{2}d\varphi(q)\varphi_{-1}(mq)}\Big)\Bigg|^{2}$
+$\displaystyle\leqslant 2\Big(\sum_{\begin{subarray}{c}1\leqslant d\leqslant X\\
+(d,mq)=1\end{subarray}}\frac{1}{d^{1+\varepsilon}}\Big)\sum_{\begin{subarray}{c}1\leqslant d\leqslant X\\
+(d,mq)=1\end{subarray}}|f_{1}(d)|^{2}d^{1+\varepsilon}{\cal M}_{2,\mu^{2}}(X/d,q,m)$
+$\displaystyle\quad+2\Big(\sum_{\begin{subarray}{c}d>X\\
+(d,mq)=1\end{subarray}}\frac{f_{1}(d)}{d}\Big)^{2}\frac{36X^{2}}{\pi^{4}\varphi(q)\varphi_{-1}(mq)^{2}}.$
+En raisonnant de la manière que pour ${\cal M}_{2,\mu^{2}}(X,q,m)$, nous obtenons aisément le résultat annoncé. ∎
+Nous énonçons une conséquence directe du Lemme 2.8 (voir aussi [11]) et du Lemme 2.5.   Lemme 2.10.
+Lorsque $X,Y\geqslant 1$ et $u,m_{1},m_{2},q\geqslant 1$ tels que $\mu(q)^{2}=1$ et $(um_{1}m_{2},q)=1,$ alors
+$\begin{split}&\sum_{\begin{subarray}{c}1\leqslant a\leqslant q\\
+(a,q)=1\end{subarray}}S(X;q,a,m_{1})S(Y;q,au,m_{2})-\frac{36XY\kappa(m_{1}q)\kappa(m_{2}q)}{\pi^{4}\varphi(q)\varphi_{-1}(m_{1}q)\varphi_{-1}(m_{2}q)}\cr&\ll\psi_{1/2}(m_{1})^{2}\psi_{1/2}(m_{2})^{2}(XY)^{1/2}(\log 2X)^{5/2}(\log 2Y)^{5/2}2^{\omega(q)}\Big(1+\frac{X^{1/2}{\cal L}(Y)^{-1}+Y^{1/2}{\cal L}(X)^{-1}}{q}\Big),\end{split}$  (2.18)
+et
+$\begin{split}\sum_{\begin{subarray}{c}1\leqslant a\leqslant q\\
+(a,q)=1\end{subarray}}&S_{\mu^{2}}(X;q,a,1)S_{\mu^{2}}(Y;q,au,1)-\frac{36XY}{\pi^{4}\varphi(q)\varphi_{-1}(q)^{2}}\cr&\ll(XY)^{1/2}(\log 2X)^{5/2}(\log 2Y)^{5/2}2^{\omega(q)}\Big(1+\frac{X^{1/2}{\cal L}(Y)^{-1}+Y^{1/2}{\cal L}(X)^{-1}}{q}\Big).\end{split}$  (2.19)     Démonstration.
+Nous n’écrivons pas les détails de la preuve de la seconde estimation qui ne sera pas utilisée dans cet article mais est écrite à des fins de références ultérieures. Nous pouvons supposer $X\geqslant Y.$ Le terme à estimer s’écrit
+$\begin{split}&\sum_{\begin{subarray}{c}1\leqslant a\leqslant q\\
+(a,q)=1\end{subarray}}S(X;q,a,m_{1})S(Y;q,au,m_{2})-\frac{36XY\kappa(m_{1}q)\kappa(m_{2}q)}{\pi^{4}\varphi(q)\varphi_{-1}(m_{1}q)\varphi_{-1}(m_{2}q)}\cr&=\frac{6X\kappa(m_{2}q)}{\pi^{2}\varphi(q)\varphi_{-1}(m_{1}q)}\sum_{\begin{subarray}{c}1\leqslant a\leqslant q\\
+(a,q)=1\end{subarray}}E(Y;q,au,m_{2})+\frac{6Y}{\pi^{2}\varphi(q)\varphi_{-1}(m_{2}q)}\sum_{\begin{subarray}{c}1\leqslant a\leqslant q\\
+(a,q)=1\end{subarray}}E(X;q,a,m_{1})\cr&\quad+\sum_{\begin{subarray}{c}1\leqslant a\leqslant q\\
+(a,q)=1\end{subarray}}E(X;q,a,m_{1})E(Y;q,au,m_{2}).\end{split}$  (2.20)
+Or d’après le Lemme 2.5, nous avons
+$\displaystyle\sum_{\begin{subarray}{c}1\leqslant a\leqslant q\\
+(a,q)=1\end{subarray}}E(X;q,a,m_{1})$ $\displaystyle=S_{\mu^{2}}(X;m_{1}q)-\frac{6X\kappa(m_{1}q)}{\pi^{2}\varphi_{-1}(m_{1}q)}\ll\psi_{1/3}(m_{1}q)^{2}X^{1/2}{\cal L}(X)^{-1}.$
+Pour majorer le dernier terme du membre de droite de (2.20), nous appliquons la borne de Le Boudec (2.17) via l’inégalité de Cauchy-Schwarz. Le terme d’erreur est donc bien
+$\displaystyle\ll\psi_{1/3}(q)^{2}\frac{XY^{1/2}{\cal L}(Y)^{-1}}{q}+\psi_{1/2}(m_{1})^{2}\psi_{1/2}(m_{2})^{2}(XY)^{1/2}(\log 2X)^{5/2}(\log 2Y)^{5/2}2^{\omega(q)}$
+$\displaystyle\ll\psi_{1/2}(m_{1})^{2}\psi_{1/2}(m_{2})^{2}(XY)^{1/2}(\log 2X)^{5/2}(\log 2Y)^{5/2}2^{\omega(q)}\Big(1+\frac{X^{1/2}{\cal L}(Y)^{-1}}{q}\Big).$
+∎
+Lorsque $(a_{1}a_{2},gq)=1$, $(g,q)=1$, nous introduisons la somme
+$\displaystyle W(X,Y;g,q,a_{1},a_{2})$ $\displaystyle:=\sum_{\begin{subarray}{c}1\leqslant a\leqslant q\\
+(a,q)=1\end{subarray}}\sum_{\begin{subarray}{c}1\leqslant x\leqslant X\\
+agx\equiv a_{2}(\!\bmod q)\\
+(x,a_{2}g)=1\end{subarray}}\frac{\mu(x)^{2}x^{2}}{\varphi(x)^{2}}\sum_{\begin{subarray}{c}1\leqslant y\leqslant Y\\
+agy\equiv-a_{1}(\!\bmod q)\\
+(y,a_{1}gx)=1\end{subarray}}\frac{\mu(y)^{2}y^{2}}{\varphi(y)^{2}}.$
+Nous observons
+$\displaystyle W(X,Y;g,q,a_{1},a_{2})$ $\displaystyle=\sum_{\begin{subarray}{c}1\leqslant x\leqslant X,\,1\leqslant y\leqslant Y\\
+a_{1}x+a_{2}y\equiv 0(\!\bmod q)\\
+(y,a_{1}gqx)=1,\,(x,a_{2}gq)=1\end{subarray}}\frac{\mu(x)^{2}x^{2}}{\varphi(x)^{2}}\frac{\mu(y)^{2}y^{2}}{\varphi(y)^{2}}.$
+Nous aurons aussi besoin d’estimer la somme
+$\displaystyle W^{*}(X,Y;g,q,a_{1},a_{2})$ $\displaystyle:=\sum_{\begin{subarray}{c}1\leqslant x\leqslant X,\,1\leqslant y\leqslant Y\\
+a_{1}x+a_{2}y\equiv 0(\!\bmod q)\\
+(y,a_{1}gqx)=1,\,(x,a_{2}gq)=1\\
+(a_{1}x+a_{2}y,g)=1\end{subarray}}\frac{\mu(x)^{2}x^{2}}{\varphi(x)^{2}}\frac{\mu(y)^{2}y^{2}}{\varphi(y)^{2}}.$
+Nous introduisons les fonctions arithmétiques $w$ et $w^{*}$ définies par
+$w(q,a_{1},a_{2}):=\prod_{p\mid q(a_{1},a_{2})}\Big(\frac{(1-1/p)^{2}}{1+1/p^{2}}\Big)\prod_{\begin{subarray}{c}p\mid a_{1}a_{2}\\
+p\nmid(a_{1},a_{2})\end{subarray}}\Big(\frac{1-1/p+1/p^{2}}{1+1/p^{2}}\Big),$  (2.21)
+et
+$w^{*}(g,q,a_{1},a_{2}):=w(gq,a_{1},a_{2})\prod_{p\mid g}\Big(\frac{1-2/p}{1-1/p}\Big)=w(gq,a_{1},a_{2})\frac{\varphi_{2}(g)}{\varphi_{1}(g)}.$  (2.22)
+Le lemme suivant sera utilisé pour démontrer le Lemme 4.2.   Lemme 2.11.
+Lorsque $X,Y\geqslant 1$ et $a_{1},a_{2},g,q\geqslant 1$ tels que $\mu(q)^{2}=1$ et $(a_{1}a_{2},gq)=(g,q)=1,$ nous avons alors
+$\displaystyle W(X,Y;g,q,a_{1},a_{2})-\frac{\zeta(2)}{\zeta(4)}XY\frac{w(gq,a_{1},a_{2})}{\varphi(q)}$
+$\displaystyle\ll\psi_{1/3}(a_{1}g)^{2}\psi_{1/3}(a_{2}g)^{2}(XY)^{1/2}(\log(2XY))^{6}2^{\omega(q)}\Big(1+\frac{X^{1/2}{\cal L}(Y)^{-1}+Y^{1/2}{\cal L}(X)^{-1}}{q}\Big),$
+et
+$\displaystyle W^{*}(X,Y;g,q,a_{1},a_{2})-\frac{\zeta(2)}{\zeta(4)}XY\frac{w^{*}(g,q,a_{1},a_{2})}{\varphi(q)}$
+$\displaystyle\ll\psi_{1/3}(a_{1}g)^{2}\psi_{1/3}(a_{2}g)^{2}(XY)^{1/2}(\log(2XY))^{6}2^{\omega(q)}\Big(1+\frac{X^{1/2}{\cal L}(Y)^{-1}+Y^{1/2}{\cal L}(X)^{-1}}{q}\Big).$      Démonstration.
+La seconde estimation se déduit de la première par une simple interversion de Möbius puisque
+$W^{*}(X,Y;g,q,a_{1},a_{2})=\sum_{k\mid g}\mu(k)W(X,Y;g/k,kq,a_{1},a_{2}).$
+Estimons donc $W(X,Y;g,q,a_{1},a_{2})$. Nous avons
+$\displaystyle W(X,Y;g,q,a_{1},a_{2})=\sum_{\begin{subarray}{c}1\leqslant a\leqslant q\\
+(a,q)=1\end{subarray}}\sum_{\begin{subarray}{c}1\leqslant x\leqslant X\\
+x\equiv aa_{2}(\!\bmod q)\\
+(x,a_{2}g)=1\end{subarray}}\frac{\mu(x)^{2}x^{2}}{\varphi(x)^{2}}\sum_{\begin{subarray}{c}1\leqslant y\leqslant Y\\
+y\equiv-aa_{1}(\!\bmod q)\\
+(y,a_{1}gx)=1\end{subarray}}\frac{\mu(y)^{2}y^{2}}{\varphi(y)^{2}}.$
+Une interversion de Möbius fournit
+$\displaystyle W(X,Y;g,q,a_{1},a_{2})$ $\displaystyle=\sum_{\begin{subarray}{c}k\leqslant X\\
+(k,qa_{1}a_{2}g)=1\end{subarray}}\frac{\mu(k)k^{4}}{\varphi(k)^{4}}\sum_{\begin{subarray}{c}1\leqslant a\leqslant q\\
+(a,q)=1\end{subarray}}\sum_{\begin{subarray}{c}1\leqslant x\leqslant X/k\\
+x\equiv aa_{2}(\!\bmod q)\\
+(x,a_{2}gk)=1\end{subarray}}\frac{\mu(x)^{2}x^{2}}{\varphi(x)^{2}}\sum_{\begin{subarray}{c}1\leqslant y\leqslant Y/k\\
+y\equiv-aa_{1}(\!\bmod q)\\
+(y,a_{1}gk)=1\end{subarray}}\frac{\mu(y)^{2}y^{2}}{\varphi(y)^{2}}$
+$\displaystyle=\sum_{\begin{subarray}{c}k\leqslant X\\
+(k,qa_{1}a_{2}g)=1\end{subarray}}\frac{\mu(k)k^{4}}{\varphi(k)^{4}}\sum_{\begin{subarray}{c}1\leqslant a\leqslant q\\
+(a,q)=1\end{subarray}}S\Big(\frac{X}{k},q,aa_{2},a_{2}gk\Big)S\Big(\frac{Y}{k},q,-aa_{1},a_{1}gk\Big).$
+Nous supposons $X\geqslant Y$. Lorsque $k\leqslant Y$, nous pouvons appliquer le Lemme 2.10 avec $u$ satisfaisant à la congruence $-a_{1}\equiv a_{2}u\bmod q$. En prolongeant la série pour les $k>Y$, nous obtenons un terme principal égal à
+$=\frac{36XY}{\pi^{4}\varphi(q)}\sum_{(k,qa_{1}a_{2}g)=1}\frac{\mu(k)k^{2}}{\varphi(k)^{4}}\frac{\kappa(gqa_{1}k)\kappa(gqa_{2}k)}{\varphi_{-1}(gqa_{1}k)\varphi_{-1}(gqa_{2}k)}.$
+En écrivant cette somme sous forme de produit eulérien puis en calculant chaque facteur nous obtenons le terme principal annoncé.
+∎
+2.4 Estimations usuelles de certaines doubles sommes
+Nous aurons aussi besoin de sommer la fonction $w^{*}$ définie en (2.22). Nous rappelons ici la définition (2.4) de $\varphi_{j}$.   Lemme 2.12.
+Lorsque $q\geqslant 1,$ $a_{1},A_{2}\geqslant 1$ nous avons
+$\sum_{\begin{subarray}{c}1\leqslant a_{2}\leqslant A_{2}\\
+(a_{2},gq)=1\end{subarray}}w^{*}(g,q,a_{1},a_{2})=\frac{\varphi_{1}(gq)^{2}\varphi_{2}(g)}{\varphi_{-1}(gq)\varphi_{1}(g)}\frac{\zeta(4)}{\zeta(2)^{2}}A_{2}+O\big(\psi_{1/2}(a_{1}gq)A_{2}^{1/2}\big).$      Démonstration.
+Lorsque $(a_{1}a_{2},gq)=1,$ nous écrivons
+$w^{*}(g,q,a_{1},a_{2})=\frac{\varphi_{2}(g)}{\varphi_{1}(g)}\prod_{p\mid gq}\Big(\frac{(1-1/p)^{2}}{1+1/p^{2}}\Big)w(1,a_{1},a_{2}).$
+Lorsque $\Re e(s)>1$, un rapide calcul fournit
+$\displaystyle\sum_{\begin{subarray}{c}a_{2}=1\\
+(a_{2},gq)=1\end{subarray}}^{\infty}\frac{w(1,a_{1},a_{2})}{a_{2}^{s}}$ $\displaystyle=\prod_{\begin{subarray}{c}p\nmid gq\\
+p\mid a_{1}\end{subarray}}\Bigg(\frac{1-1/p+1/p^{2}}{1+1/p^{2}}+\frac{(1-1/p)^{2}}{(p^{s}-1)(1+1/p^{2})}\Bigg)$
+$\displaystyle\quad\prod_{\begin{subarray}{c}p\nmid gq\\
+p\nmid a_{1}\end{subarray}}\Bigg(1+\frac{1-1/p+1/p^{2}}{(1+1/p^{2})(p^{s}-1)}\Bigg)$
+$\displaystyle=\zeta(s)\prod_{\begin{subarray}{c}p\nmid gq\end{subarray}}\Big(\frac{1-1/p^{s+1}}{1+1/p^{2}}\Big)\prod_{\begin{subarray}{c}p\mid gq\end{subarray}}\Big(1-\frac{1}{p^{s}}\Big)$
+$\displaystyle\quad\prod_{\begin{subarray}{c}p\mid a_{1}\end{subarray}}\Big(\frac{1-1/p+1/p^{2}+(1-1/p)^{2}/(p^{s}-1)}{1+1/p^{2}-1/p^{1+s}}\Big).$
+Grâce au Lemme 2.4, nous en déduisons l’estimation
+$\sum_{\begin{subarray}{c}a_{2}\leqslant A_{2}\\
+(a_{2},gq)=1\end{subarray}}w(1,a_{1},a_{2})=\frac{\zeta(4)}{\zeta(2)^{2}\varphi_{-1}(gq)}\prod_{p\mid gq}\Big(1+\frac{1}{p^{2}}\Big)A_{2}+O\big(\psi_{1/2}(gqa_{1})^{2}A_{2}^{1/2}\big).$
+Cela fournit le résultat requis. ∎    Lemme 2.13.
+Lorsque $g,q\geqslant 1,$ nous avons lorsque $A_{1},A_{2}\geqslant 1$
+$\sum_{\begin{subarray}{c}1\leqslant a_{1}\leqslant A_{1}\\
+1\leqslant a_{2}\leqslant A_{2}\\
+(a_{1}a_{2},gq)=1\end{subarray}}w^{*}(g,q,a_{1},a_{2})=\frac{\varphi_{1}(gq)^{3}\varphi_{2}(g)}{\varphi_{-1}(gq)\varphi_{1}(g)}\frac{\zeta(4)}{\zeta(2)^{2}}A_{1}A_{2}+O\big(2^{\omega(gq)}(A_{1}+A_{2})\log(2A_{1}A_{2})\big).$      Démonstration.
+La méthode est bien connue. Nous détaillons les calculs afin de déterminer le facteur de $A_{1}A_{2}$ que nous obtenons. Lorsque $(a_{1}a_{2},gq)=1,$ nous écrivons
+$w^{*}(g,q,a_{1},a_{2})=\frac{\varphi_{2}(g)}{\varphi_{1}(g)}\prod_{p\mid gq}\Big(\frac{(1-1/p)^{2}}{1+1/p^{2}}\Big)w(1,a_{1},a_{2}).$
+Lorsque $\Re e(s_{1})>1$ et $\Re e(s_{2})>1$, un rapide calcul fournit
+$\displaystyle\sum_{\begin{subarray}{c}a_{1},a_{2}=1\\
+(a_{1}a_{2},gq)=1\end{subarray}}^{\infty}$ $\displaystyle\frac{w(1,a_{1},a_{2})}{a_{1}^{s_{1}}a_{2}^{s_{2}}}$
+$\displaystyle=\prod_{p\nmid gq}\Bigg(1+\Big(\frac{1}{p^{s_{1}}-1}+\frac{1}{p^{s_{2}}-1}\Big)\frac{1-1/p+1/p^{2}}{1+1/p^{2}}+\frac{(1-1/p)^{2}}{(p^{s_{1}}-1)(p^{s_{2}}-1)(1+1/p^{2})}\Bigg).$
+Nous avons donc la relation de convolution
+$1_{(a_{1}a_{2},gq)=1}w(1,a_{1},a_{2})=\big(1_{(a_{1}a_{2},gq)=1}*w^{\prime}\big)(a_{1},a_{2}),$
+avec, lorsque $\Re e(s_{1})>1$ et $\Re e(s_{2})>1$,
+$\sum_{a_{1},a_{2}=1}^{\infty}\frac{w^{\prime}(q,a_{1},a_{2})}{a_{1}^{s_{1}}a_{2}^{s_{2}}}=\prod_{p\nmid gq}\Bigg(1-\Big(\frac{1}{p^{s_{1}}}+\frac{1}{p^{s_{2}}}\Big)\frac{1}{p(1+1/p^{2})}\Bigg).$
+Nous avons
+$\sum_{\begin{subarray}{c}1\leqslant a_{1}\leqslant A_{1}\\
+1\leqslant a_{2}\leqslant A_{2}\end{subarray}}1_{(a_{1}a_{2},gq)=1}={\varphi_{1}(gq)^{2}}A_{1}A_{2}+O\big(2^{\omega(gq)}(A_{1}+A_{2})\big)$
+et
+$\sum_{a_{1},a_{2}=1}^{\infty}\frac{|w^{\prime}(gq,a_{1},a_{2})|}{a_{1}^{1/\log(2A_{1})}a_{2}^{1/\log(2A_{2})}}\Big(\frac{1}{a_{1}}+\frac{1}{a_{2}}\Big)\ll\log(2A_{1}A_{2})$
+ce qui fournit alors
+$\sum_{\begin{subarray}{c}1\leqslant a_{1}\leqslant A_{1}\\
+1\leqslant a_{2}\leqslant A_{2}\\
+(a_{1}a_{2},gq)=1\end{subarray}}w(1,a_{1},a_{2})-{\varphi_{1}(gq)^{2}}A_{1}A_{2}\prod_{p\nmid gq}\Big(\frac{1-1/p^{2}}{1+1/p^{2}}\Big)\ll 2^{\omega(gq)}(A_{1}+A_{2})\log(2A_{1}A_{2}).$
+L’estimation requise en découle. ∎
+Nous introduisons la double somme suivante
+$N(A_{1},A_{2};g,x,y,z):=\sum_{\begin{subarray}{c}1\leqslant a_{1}\leqslant A_{1}\\
+(a_{1},q_{1})=1\end{subarray}}\sum_{\begin{subarray}{c}1\leqslant a_{2}\leqslant A_{2}\\
+a_{2}\equiv-a_{1}xy^{-1}\bmod z\\
+(a_{2},gx)=(a_{1}x+a_{2}y,g)=1\end{subarray}}1$
+avec $q_{1}=gyz$, et rappelons la définition (2.4) de $\varphi_{j}$.   Lemme 2.14.
+Lorsque $\mu^{2}(gxyz)=1$ et $A_{1},A_{2}\geqslant 1$, nous avons uniformément l’estimation
+$\begin{split}N(A_{1},A_{2};g,x,y,z)&={\varphi_{1}(q_{1})\varphi_{2}(g)\varphi_{1}(x)}\frac{A_{1}A_{2}}{z}\cr&\quad+O\Big(2^{\omega(q_{1})}\frac{A_{2}}{z}+2^{\omega(x)}3^{\omega(g)}A_{1}+2^{\omega(q_{1})}2^{\omega(x)}3^{\omega(g)}\Big).\end{split}$  (2.23)     Démonstration.
+Nous avons
+$\displaystyle N(A_{1},A_{2}$ $\displaystyle;g,x,y,z)=\sum_{\begin{subarray}{c}1\leqslant a_{1}\leqslant A_{1}\\
+(a_{1},q_{1})=1\end{subarray}}\sum_{\begin{subarray}{c}k_{2}\mid gx\\
+k_{1}\mid g\\
+(k_{1},k_{2})=1\end{subarray}}\mu(k_{1})\mu(k_{2})\sum_{\begin{subarray}{c}a_{2}\leqslant A_{2}/k_{2}\\
+k_{2}a_{2}\equiv-a_{1}xy^{-1}\bmod(k_{1}z)\end{subarray}}1$
+$\displaystyle=\sum_{\begin{subarray}{c}1\leqslant a_{1}\leqslant A_{1}\\
+(a_{1},q_{1})=1\end{subarray}}\sum_{\begin{subarray}{c}k_{2}\mid gx\\
+k_{1}\mid g\\
+(k_{1},k_{2})=1\end{subarray}}\mu(k_{1})\mu(k_{2})\Big\{\frac{A_{2}}{k_{1}k_{2}z}+O(1)\Big\}$
+$\displaystyle=\Big({\varphi_{1}(q_{1})}A_{1}+O\big(2^{\omega(q_{1})}\big)\Big)\Big({\varphi_{2}(g)\varphi_{1}(x)}\frac{A_{2}}{z}+O\big(2^{\omega(x)}3^{\omega(g)}\big)\Big)$
+$\displaystyle={\varphi_{1}(q_{1})\varphi_{2}(g)\varphi_{1}(x)}\frac{A_{1}A_{2}}{z}+O\Big(2^{\omega(q_{1})}\frac{A_{2}}{z}+2^{\omega(x)}3^{\omega(g)}A_{1}+2^{\omega(q_{1})}2^{\omega(x)}3^{\omega(g)}\Big).$
+∎
+2.5 Estimations de certaines sommes friables
+Lorsque $\delta\in\{(1,1),(1,0),(0,1),(0,0)\}$, nous introduisons les ensembles
+$\begin{split}D(1,1)&:=\{(x,y,z)\in\mathbb{N}^{3}\,:\,x\geqslant y\geqslant z\geqslant 1\},\cr D(1,0)&:=\{(x,y,z)\in\mathbb{N}^{3}\,:\,x\geqslant y>z\geqslant 1\},\cr D(0,1)&:=\{(x,y,z)\in\mathbb{N}^{3}\,:\,x>y\geqslant z\geqslant 1\},\cr D(0,0)&:=\{(x,y,z)\in\mathbb{N}^{3}\,:\,x>y>z\geqslant 1\}.\end{split}$  (2.24)
+Nous estimons
+$C(h,T):=C\big(h,T;(1,1)\big)+2C\big(h,T;(0,1)\big)+2C\big(h,T;(1,0)\big)+C\big(h,T;(0,0)\big)$
+avec
+$C(h,T;\delta):=\sum_{\begin{subarray}{c}P(gxyz)\leqslant h^{3}\\
+gyz>hT,gx>hT\\
+(x,y,z)\in D(\delta)\end{subarray}}\frac{\mu(g)\varphi_{2}(g)\mu(gxyz)^{2}}{\varphi(g)\varphi_{1}(g)\varphi(xyz)},$  (2.25)
+où nous rappelons la définition (2.4) de $\varphi_{j}.$   Lemme 2.15.
+Lorsque $q=\prod_{p\leqslant h^{3}}p$ et ${h\geqslant}T\geqslant 2$, nous avons
+$C(h,T)=\Big(\frac{q}{\varphi(q)}\Big)^{2}-3\frac{q}{\varphi(q)}(\log h)+{\frac{3}{2}}(\log h)^{2}+O\big((\log T)^{3}\log h+(\log h)^{3}{\cal L}(T)^{-1}\big).$
+La preuve de cette estimation est longue mais élémentaire. Elle peut être omise en première lecture.   Démonstration du Lemme 2.15.
+Le principe d’inclusion-exclusion permet d’éviter les conditions de $h^{3}$-friabilité des variables à sommer. À l’aide du facteur oscillant $\mu(g)$, nous nous restreignons dès que possible au cas où $g$ est petit. Dans tous les calculs qui suivent, nous détaillons le cas où $\delta=(0,0)$. Les autres cas peuvent être traités de la même manière.
+Nous avons
+$\displaystyle C(h,T;(0,0))$ $\displaystyle=\sum_{\begin{subarray}{c}P(gxyz)\leqslant h^{3}\\
+x>y>z\end{subarray}}\frac{\mu(g)\varphi_{2}(g)\mu(gxyz)^{2}}{\varphi(g)\varphi_{1}(g)\varphi(xyz)}-\sum_{\begin{subarray}{c}P(gxyz)\leqslant h^{3}\\
+gyz\leqslant hT\\
+x>y>z\end{subarray}}\frac{\mu(g)\varphi_{2}(g)\mu(gxyz)^{2}}{\varphi(g)\varphi_{1}(g)\varphi(xyz)}$
+$\displaystyle\quad-\sum_{\begin{subarray}{c}gx\leqslant hT\\
+x>y>z\end{subarray}}\frac{\mu(g)\varphi_{2}(g)\mu(gxyz)^{2}}{\varphi(g)\varphi_{1}(g)\varphi(xyz)}+\sum_{\begin{subarray}{c}gyz\leqslant hT,gx\leqslant hT\\
+x>y>z\end{subarray}}\frac{\mu(g)\varphi_{2}(g)\mu(gxyz)^{2}}{\varphi(g)\varphi_{1}(g)\varphi(xyz)}.$
+Les autres sommes $C(h,T;\delta)$ se décomposent de la même manière. Appelons $C_{j}(h,T;\delta)$ la $j$-ième somme et $C_{j}(h,T)$ la somme pondérée associée. Par symétrie
+$C_{1}(h,T)=\sum_{\begin{subarray}{c}P(gxyz)\leqslant h^{3}\end{subarray}}\frac{\mu(g)\varphi_{2}(g)\mu(gxyz)^{2}}{\varphi(g)\varphi_{1}(g)\varphi(xyz)}.$
+Un calcul facile fournit
+$C_{1}(h,T)=\sum_{P(m)\leqslant h^{3}}\frac{\mu(m)^{2}}{\varphi(m)}\prod_{p\mid m}\Big(3-\frac{1-2/p}{1-1/p}\Big)=\Big(\frac{q}{\varphi(q)}\Big)^{2}.$  (2.26)
+Nous avons
+$\displaystyle C_{2}(h,T;(0,0))$ $\displaystyle=\sum_{\begin{subarray}{c}P(gxyz)\leqslant h^{3}\\
+gyz\leqslant hT\\
+x>y>z\end{subarray}}\frac{\mu(g)\varphi_{2}(g)\mu(gxyz)^{2}}{\varphi(g)\varphi_{1}(g)\varphi(xyz)}$
+$\displaystyle=\sum_{\begin{subarray}{c}P(gxyz)\leqslant h^{3}\\
+gyz\leqslant hT\\
+y>z\end{subarray}}\frac{\mu(g)\varphi_{2}(g)\mu(gxyz)^{2}}{\varphi(g)\varphi_{1}(g)\varphi(xyz)}-\sum_{\begin{subarray}{c}P(gxyz)\leqslant h^{3}\\
+gyz\leqslant hT\\
+y>z,y\geqslant x\end{subarray}}\frac{\mu(g)\varphi_{2}(g)\mu(gxyz)^{2}}{\varphi(g)\varphi_{1}(g)\varphi(xyz)}.$
+Notons $C_{21}(h,T;(0,0))$ et $C_{22}(h,T;(0,0))$ ces deux sommes. La somme sur $x$ dans la première somme est complète de sorte que
+$C_{21}(h,T)=\frac{3q}{\varphi(q)}c_{21}(h,T),$  (2.27)
+avec
+$c_{21}(h,T):=\sum_{\begin{subarray}{c}(g,y,z)\\
+gyz\leqslant hT\end{subarray}}\frac{\mu(g)\varphi_{2}(g)\mu(gyz)^{2}}{g\varphi_{1}(g)yz}.$
+En sommant sur les $m=gyz$ et en utilisant la formule
+$\mu(m)^{2}\sum_{\begin{subarray}{c}(g,y,z)\\
+gyz=m\end{subarray}}\frac{\mu(g)\varphi_{2}(g)}{\varphi_{1}(g)}=\mu(m)^{2}\prod_{p\mid m}\Big(2-\frac{1-2/p}{1-1/p}\Big)={\mu(m)^{2}m\over\varphi(m)},$  (2.28)
+nous obtenons
+$c_{21}(h,T)=\sum_{m\leqslant hT}\frac{\mu(m)^{2}}{\varphi(m)}=\log(h)+O(\log T),$
+puis
+$C_{21}(h,T)=\frac{3q}{\varphi(q)}\log(h)+O\big((\log h)\log T\big),$  (2.29)
+La somme $C_{22}(h,T;(0,0))$ sera estimée avec $C_{4}(h,T;(0,0))$.
+Estimons $C_{3}(h,T)$. Nous commençons par restreindre le comptage au domaine $x>h$, $g\leqslant T$, puis $y\leqslant h$. Il vient
+$\displaystyle C_{3}\big(h,T;$ $\displaystyle(0,0)\big)=\sum_{\begin{subarray}{c}(g,x,y,z)\\
+h<x\leqslant hT/g\\
+h\geqslant y>z\\
+g\leqslant T\end{subarray}}\frac{\mu(g)\varphi_{2}(g)\mu(gxyz)^{2}}{\varphi(g)\varphi_{1}(g)\varphi(xyz)}+O\big((\log h)(\log T)^{3}+(\log h)^{2}{\cal L}(T)^{-1}\big).$
+En utilisant
+$\sum_{\begin{subarray}{c}z<y\\
+(z,gxy)=1\end{subarray}}\frac{\mu(z)^{2}}{\varphi(z)}=\varphi_{1}(gxy)\log y+O\big(\psi_{1/2}(gxy)\big)$
+conséquence immédiate du Lemme 2.4, puis
+$\sum_{\begin{subarray}{c}y<h\\
+(y,gx)=1\end{subarray}}\frac{\mu(y)^{2}\log y}{y}=\frac{(\log h)^{2}}{2\zeta(2)\varphi_{1}(gx)}+O\big(\psi_{1/2}(gx)\log h\big),$
+nous obtenons
+$\displaystyle C_{3}\big(h,T;$ $\displaystyle(0,0)\big)=\frac{(\log h)^{2}}{2\zeta(2)}\!\!\!\sum_{\begin{subarray}{c}(g,x)\\
+h<x\leqslant hT/g\\
+g\leqslant T\\
+\end{subarray}}\frac{\mu(g)\varphi_{2}(g)\mu(gx)^{2}}{gx\varphi_{1}(g)\varphi_{-1}(gx)}+O\big((\log h)(\log T)^{3}+(\log h)^{2}{\cal L}(T)^{-1}\big).$
+Nous omettons alors les conditions $g\leqslant T$ et $h<x$ puisque
+$\sum_{g\leqslant G}\frac{\mu(g)\varphi_{2}(g)\mu(gx)^{2}}{\varphi(g)\varphi_{1}(g)}\ll\psi_{1/2}(x){\cal L}(G)^{-1}.$  (2.30)
+Puis nous rassemblons les termes en fonction de $m=gx$. En utilisant
+$\mu^{2}(m)\sum_{\begin{subarray}{c}(g,x)\\
+gx=m\end{subarray}}\frac{\mu(g)\varphi_{2}(g)}{\varphi_{1}(g)}={\mu^{2}(m)\over\varphi(m)},$  (2.31)
+nous obtenons après calculs
+$\displaystyle C_{3}\big(h,T;(0,0)\big)$ $\displaystyle=\frac{(\log h)^{2}}{2\zeta(2)}\sum_{\begin{subarray}{c}m\leqslant hT\end{subarray}}\frac{\mu(m)^{2}}{m^{2}\varphi_{1}(m)\varphi_{-1}(m)}+O\big((\log h)(\log T)^{3}+(\log h)^{2}{\cal L}(T)^{-1}\big)$
+$\displaystyle=\frac{1}{2}(\log h)^{2}+O\big((\log h)(\log T)^{3}+(\log h)^{2}{\cal L}(T)^{-1}\big).$
+Comme les sommes des cas $\delta\neq(0,0)$ vérifient la même estimation, nous obtenons
+$\begin{split}C_{3}(q,T)&=3(\log h)^{2}+O\big((\log h)(\log T)^{3}+(\log h)^{2}{\cal L}(T)^{-1}\big).\end{split}$  (2.32)
+Nous estimons maintenant $C_{422}(h,T;\delta):=C_{4}(h,T;\delta)+C_{22}(h,T;\delta)$ pour le cas $\delta=(0,0).$ Nous avons
+$\displaystyle C_{422}\big(h,T;(0,0)\big)$ $\displaystyle=\sum_{\begin{subarray}{c}(g,x,y,z)\\
+gyz\leqslant hT,gx\leqslant hT\\
+y>z\end{subarray}}\frac{\mu(g)\varphi_{2}(g)\mu(gxyz)^{2}}{\varphi(g)\varphi_{1}(g)\varphi(xyz)}$
+$\displaystyle=\sum_{\begin{subarray}{c}(g,x,y,z)\\
+h<yz\leqslant hT/g\\
+x\leqslant hT/g,\,g\leqslant T\\
+y>z\end{subarray}}\frac{\mu(g)\varphi_{2}(g)\mu(gxyz)^{2}}{\varphi(g)\varphi_{1}(g)\varphi(xyz)}+\sum_{\begin{subarray}{c}(g,x,y,z)\\
+h<x\leqslant hT/g\\
+yz\leqslant h,\,g\leqslant T\\
+y>z\end{subarray}}\frac{\mu(g)\varphi_{2}(g)\mu(gxyz)^{2}}{\varphi(g)\varphi_{1}(g)\varphi(xyz)}$
+$\displaystyle\quad+O\big((\log h)(\log T)^{3}+(\log h)^{2}{\cal L}(T)^{-1}\big).$
+Après sommation sur $x$ puis sur $(g,y,z)$, la première somme est approchée de manière satisfaisante par $\tfrac{1}{2}(\log h)^{2}$. Après sommation sur $(y,z)$ puis sur $(g,x)$, la seconde somme est approchée de manière satisfaisante par $\tfrac{1}{4}(\log h)^{2}$. Nous ne fournissons pas les détails qui sont semblables à ceux de l’estimation de $C_{3}$.
+Il en découle donc
+$C_{422}(h,T)=\frac{{9}}{2}{(\log h)^{2}}+O\big((\log h)(\log T)^{3}+(\log h)^{2}{\cal L}(T)^{-1}\big).$  (2.33)
+En rassemblant les estimations (2.26), (2.29), (2.32), (2.33), nous obtenons le Lemme 2.15. ∎
+3 Première méthode de comptage
+3.1 Préliminaires
+Nous rappelons la définition (1.7) de $V_{3}(h)$. Nous utilisons la décomposition (1.9) et la condition (1.10). Grâce à des raisons de symétrie, nous pouvons ordonner les variables $x,y,z$. Nous considérons
+$V_{3}(h;\delta):=\sum_{\begin{subarray}{c}P(gxyz)\leqslant h^{3}\\
+(x,y,z)\in D(\delta)\\
+gyz,gxz,gxy\geqslant 2\end{subarray}}\frac{\mu(g)\mu(gxyz)^{2}}{\varphi(g)\varphi(gxyz)^{2}}V(g,x,y,z;h),$  (3.1)
+lorsque $\delta\in\{(1,1),(1,0),(0,1),(0,0)\}$ où les $D(\delta)$ ont été introduits en (2.24) et $V$ a été défini en (1.12).
+Le lemme suivant permet de toujours se placer dans le cas $X\geqslant Y\geqslant Z\geqslant 1$.   Lemme 3.1.
+Lorsque $h\geqslant 2$, nous avons
+$V_{3}(h)=V_{3}\big(h;(1,1)\big)+2V_{3}\big(h;(1,0)\big)+2V_{3}\big(h;(0,1)\big)+V_{3}\big(h;(0,0)\big).$      Démonstration.
+Nous avons
+$\displaystyle{\mathbb{N}}^{3}=$ $\displaystyle\{(x,y,z)\in{\mathbb{N}}^{3}\,:\,x>y\geqslant z\}\cup\{(x,y,z)\in{\mathbb{N}}^{3}\,:\,x>z>y\}$
+$\displaystyle\cup\{(x,y,z)\in{\mathbb{N}}^{3}\,:\,y\geqslant x\geqslant z\}\cup\{(x,y,z)\in{\mathbb{N}}^{3}\,:\,y\geqslant z>x\}$
+$\displaystyle\cup\{(x,y,z)\in{\mathbb{N}}^{3}\,:\,z\geqslant x>y\}\cup\{(x,y,z)\in{\mathbb{N}}^{3}\,:\,z>y\geqslant x\}.$
+En exploitant la symétrie et en renommant les variables, nous obtenons le résultat annoncé. ∎
+Compte-tenu des notations (2.3) et (1.6), nous avons
+$\displaystyle E_{h}(\alpha)\ll E_{h}^{+}(\alpha),\qquad E^{\prime}_{h}(\alpha)\ll hE_{h}^{+}(\alpha).$  (3.2)
+Pour estimer $V_{3}(h;\delta),$ nous scindons la somme en plusieurs parties $S_{j}$ définies par des inégalités. Nous choisirons la notation $S_{j}^{+}$ lorsque l’on remplacera $\mu(g)$ par $\mu^{2}(g)$ et les $E_{h}$ par des $E_{h}^{+}$ de sorte que $|S_{j}|\ll S_{j}^{+}.$
+De plus, nous introduisons un paramètre $T$ qui, à la fin, vérifiera $T=\exp\{150(\log_{2}h)^{2}\}$.
+3.2 Premier cas : $gyz=q_{1}>hT$ et $gx=q_{2}/z>hT.$
+Soit $S_{1}(h,T;\delta)$ la contribution à la somme $V_{3}(h;\delta)$ du cas où $gyz>hT$ et $gx>hT.$ Nous rappelons la définition (2.25) et l’estimation du Lemme 2.15 de $C(h,T;\delta)$. Nous montrons dans cette sous-section le résultat suivant.   Lemme 3.2.
+Soit $\delta\in\{(1,1),(1,0),(0,1),(0,0)\}$. Lorsque $h\geqslant 2$ et $T\geqslant 1$, nous avons l’estimation
+$S_{1}(h,T;\delta)=hC(h,T;\delta)+O\Big(\frac{h}{T}(\log h)^{14}\Big).$  (3.3)     Démonstration.
+Pour estimer $V(g,x,y,z;h)$, nous utilisons une sommation d’Abel par rapport aux deux variables $a_{1}$ et $a_{2}$ (voir Lemme 2.1). Nous prenons les $a_{j}$ tels que $|a_{j}|\leqslant q_{j}/2$. Le terme principal issu de l’utilisation de l’estimation (2.23) du Lemme 2.14 est traité à l’aide de (2.2). Les termes d’erreur sont contrôlés grâce aux calculs décrits au Lemme 2.3 et aux majorations (3.2). Nous obtenons
+$\begin{split}V(g,x,y,z;h)&=\sum_{\begin{subarray}{c}1\leqslant|a_{1}|\leqslant q_{1}/2\\
+(a_{1},q_{1})=1\end{subarray}}\sum_{\begin{subarray}{c}1\leqslant|a_{2}|\leqslant q_{2}/2\\
+a_{2}\equiv-a_{1}xy^{-1}\bmod z\\
+(a_{2},gx)=(a_{1}x+a_{2}y,g)=1\end{subarray}}E_{h}\Big(\frac{a_{1}}{q_{1}}\Big)E_{h}\Big(\frac{a_{2}}{q_{2}}\Big)E_{h}\Big(-\frac{a_{1}}{q_{1}}-\frac{a_{2}}{q_{2}}\Big)\cr&=\frac{{\varphi_{1}(q_{1})\varphi_{2}(g)\varphi_{1}(x)}}{z}I(q_{1},q_{2};h)\cr&\quad+O\Big((\log h)^{2}\Big\{2^{\omega(x)}3^{\omega(g)}q_{1}h^{2}+2^{\omega(q_{1})}h^{2}\frac{q_{2}}{z}+h^{3}2^{\omega(q_{1})}2^{\omega(x)}3^{\omega(g)}\Big\}\Big),\end{split}$  (3.4)
+avec
+$\displaystyle I(q_{1},q_{2};h)$ $\displaystyle:=\sum_{(\varepsilon_{1},\varepsilon_{2})\in\{\pm 1\}^{2}}\int_{0}^{q_{1}/2}\int_{0}^{q_{2}/2}E_{h}\Big(\frac{\varepsilon_{1}\alpha_{1}}{q_{1}}\Big)E_{h}\Big(\frac{\varepsilon_{2}\alpha_{2}}{q_{2}}\Big)E_{h}\Big(-\frac{\varepsilon_{1}\alpha_{1}}{q_{1}}-\frac{\varepsilon_{2}\alpha_{2}}{q_{2}}\Big){\rm d}\alpha_{2}{\rm d}\alpha_{1}$
+$\displaystyle=\int_{-q_{1}/2}^{q_{1}/2}\int_{-q_{2}/2}^{q_{2}/2}E_{h}\Big(\frac{\alpha_{1}}{q_{1}}\Big)E_{h}\Big(\frac{\alpha_{2}}{q_{2}}\Big)E_{h}\Big(-\frac{\alpha_{1}}{q_{1}}-\frac{\alpha_{2}}{q_{2}}\Big){\rm d}\alpha_{2}{\rm d}\alpha_{1}=hq_{1}q_{2}.$
+En effet, comme le membre de droite de (2.1), le terme d’erreur issu de l’application du Lemme 2.1 comprend quatre termes. Détaillons le terme correspondant au dernier terme de (2.1). D’après les majorations du Lemme 2.3, il est
+$\displaystyle\ll\int_{-q_{1}/2}^{q_{1}/2}\int_{-q_{2}/2}^{q_{2}/2}\frac{\big(2^{\omega(q_{1})}|t_{2}|/{z}+2^{\omega(x)}3^{\omega(g)}|t_{1}|+2^{\omega(q_{1})}2^{\omega(x)}3^{\omega(g)}\big)h^{2}{\rm d}t_{2}{\rm d}t_{1}}{(|t_{1}/q_{1}|+1/h)(|t_{2}/q_{2}|+1/h)(||t_{1}/q_{1}+t_{2}/q_{2}||+1/h)}$
+$\displaystyle\ll q_{1}q_{2}\int_{-1/2}^{1/2}\int_{-1/2}^{1/2}\frac{\big(2^{\omega(q_{1})}{gx|t_{2}|}+2^{\omega(x)}3^{\omega(g)}q_{1}|t_{1}|+2^{\omega(q_{1})}2^{\omega(x)}3^{\omega(g)}\big)h^{2}{\rm d}t_{2}{\rm d}t_{1}}{(|t_{1}|+1/h)(|t_{2}|+1/h)(||t_{1}+t_{2}||+1/h)}$
+$\displaystyle\ll(\log h)^{2}\Big\{2^{\omega(x)}3^{\omega(g)}q_{1}h^{2}+2^{\omega(q_{1})}h^{2}gx+h^{3}2^{\omega(q_{1})}2^{\omega(x)}3^{\omega(g)}\Big\}$
+$\displaystyle{\ll h(\log h)^{2}2^{\omega(xyz)}6^{\omega(g)}\frac{g^{2}xyz}{T}}.$
+Nous ne fournissons pas les détails pour les trois autres termes.
+Lorsque $gyz>hT\geqslant 2,$ $gx>hT\geqslant 2$, nous avons toujours $gyz,gxz,gxy\geqslant 2.$ Avec les restrictions $gyz>hT,$ $gx>hT$, la contribution du terme principal est donc
+$\sum_{\begin{subarray}{c}P(gxyz)\leqslant h^{3}\\
+gyz>hT,gx>hT\\
+(x,y,z)\in D(\delta)\end{subarray}}\frac{\mu(g)\mu(gxyz)^{2}}{\varphi(g)\varphi(gxyz)^{2}}{\varphi_{1}(q_{1})\varphi_{2}(g)\varphi_{1}(x)}\frac{hq_{1}q_{2}}{z}=hC(h,T;\delta),$
+avec $C(h,T;\delta)$ défini en (2.25). La contribution du terme d’erreur dans la somme $S_{1}(\delta)$ est
+$\displaystyle\ll\frac{h}{T}(\log h)^{2}\sum_{\begin{subarray}{c}P(gxyz)\leqslant h^{3}\\
+gx>hT\\
+gyz>hT\end{subarray}}2^{\omega(xyz)}6^{\omega(g)}\frac{\mu(gxyz)^{2}g^{2}xyz}{\varphi(g)\varphi(gxyz)^{2}}\ll\frac{h}{T}(\log h)^{14}.$
+Cela achève la preuve du Lemme 3.2. ∎
+3.3 Deuxième cas : $gyz=q_{1}\leqslant h/T$ et $gx=q_{2}/z>h.$
+Soit $S_{2}^{+}(h,T;\delta)$ la somme des termes pris en module dans le cas $gyz=q_{1}\leqslant h/T$ et $gx=q_{2}/z>hT$. Nous montrons dans cette sous-section le résultat suivant.   Lemme 3.3.
+Soit $\delta\in\{(1,1),(1,0),(0,1),(0,0)\}$. Lorsque $h\geqslant 2$ et $T\geqslant 1$, nous avons l’estimation
+$S_{2}^{+}(h,T;\delta)\ll\frac{h}{T}(\log h)^{6}.$  (3.5)     Démonstration.
+Nous adaptons l’argument précédent au cas où $Q_{1}$ est petit en majorant
+$V^{+}(g,x,y,z;h)=\sum_{\begin{subarray}{c}1\leqslant|a_{1}|\leqslant q_{1}/2\end{subarray}}\sum_{\begin{subarray}{c}1\leqslant|a_{2}|\leqslant q_{2}/2\\
+a_{2}\equiv-a_{1}xy^{-1}\bmod z\end{subarray}}E_{h}^{+}\Big(\frac{a_{1}}{q_{1}}\Big)E_{h}^{+}\Big(\frac{a_{2}}{q_{2}}\Big)E_{h}^{+}\Big(-\frac{a_{1}}{q_{1}}-\frac{a_{2}}{q_{2}}\Big).$
+Une sommation d’Abel et la majoration
+$\sum_{\begin{subarray}{c}1\leqslant\varepsilon_{2}a_{2}\leqslant A_{2}\\
+a_{2}\equiv-a_{1}xy^{-1}\bmod z\end{subarray}}1\ll\frac{A_{2}}{z}+1$
+lorsque $\varepsilon_{2}\in\{\pm 1\}$ fournissent
+$\begin{split}V^{+}(g,x,y,z;h)&\ll\sum_{\begin{subarray}{c}1\leqslant|a_{1}|\leqslant q_{1}/2\\
+(a_{1},q_{1})=1\end{subarray}}\Big\{\frac{1}{z}I_{2}^{+}(a_{1},q_{1},q_{2};h)+R(a_{1})\Big\},\end{split}$  (3.6)
+avec
+$\displaystyle I_{2}^{+}(a_{1},q_{1},q_{2};h)$ $\displaystyle:=\sum_{\varepsilon_{2}\in\{\pm 1\}}\int_{0}^{q_{2}/2}E_{h}^{+}\Big(\frac{a_{1}}{q_{1}}\Big)E_{h}^{+}\Big(\frac{\varepsilon_{2}\alpha_{2}}{q_{2}}\Big)E_{h}^{+}\Big(-\frac{a_{1}}{q_{1}}-\frac{\varepsilon_{2}\alpha_{2}}{q_{2}}\Big){\rm d}\alpha_{2}$
+et $R(a_{1})$ le terme d’erreur vérifiant
+$\displaystyle R(a_{1})\ll$ $\displaystyle\frac{1}{q_{2}}E_{h}^{+}\Big(\frac{a_{1}}{q_{1}}\Big)\int_{-q_{2}/2}^{q_{2}/2}\Big|{E^{+}_{h}}^{\prime}\Big(\frac{\alpha_{2}}{q_{2}}\Big)E_{h}^{+}\Big(-\frac{a_{1}}{q_{1}}-\frac{\alpha_{2}}{q_{2}}\Big)-E_{h}^{+}\Big(\frac{\alpha_{2}}{q_{2}}\Big){E^{+}_{h}}^{\prime}\Big(-\frac{a_{1}}{q_{1}}-\frac{\alpha_{2}}{q_{2}}\Big)\Big|{\rm d}\alpha_{2}$
+$\displaystyle+E_{h}^{+}\Big(\frac{a_{1}}{q_{1}}\Big)\Big(E_{h}^{+}\Big(\frac{a_{1}}{q_{1}}\Big)+E_{h}^{+}\Big(\frac{1}{2}+\frac{a_{1}}{q_{1}}\Big)\Big).$
+Nous utilisons (3.2) et la deuxième majoration du Lemme 2.3 de sorte que le premier terme du majorant $R_{1}(a_{1})$ vérifie
+$\displaystyle R_{1}(a_{1})\ll$ $\displaystyle\frac{h}{||a_{1}/q_{1}||}\int_{-1/2}^{1/2}\frac{{\rm d}\alpha_{2}}{(||\alpha_{2}||+1/h)(||\alpha_{2}+a_{1}/q_{1}||+1/h)}\ll\frac{h(\log h)}{||a_{1}/q_{1}||^{2}}.$
+Nous obtenons
+$\displaystyle R(a_{1})\ll$ $\displaystyle h(\log h)\Big(\frac{1}{||a_{1}/q_{1}||^{2}}+\frac{q_{1}}{||a_{1}/q_{1}||}\Big)\ll h(\log h)\frac{q_{1}}{||a_{1}/q_{1}||}$
+et
+$\sum_{\begin{subarray}{c}1\leqslant|a_{1}|\leqslant q_{1}/2\\
+(a_{1},q_{1})=1\end{subarray}}R(a_{1})\ll h{q_{1}^{2}}(\log h)(\log q_{1}).$
+Nous avons aussi
+$I_{2}^{+}(a_{1},q_{1},q_{2};h)\ll\frac{q_{2}(\log h)}{||a_{1}/q_{1}||^{2}}.$
+En utilisant $h<gx$, $q_{1}\leqslant h/T$, nous obtenons
+$V^{+}_{h}(g,x,y,z)\ll\frac{q_{1}^{2}q_{2}(\log h)}{z}+hq_{1}^{2}(\log h)(\log q_{1})\ll\frac{q_{1}^{2}q_{2}}{z}{(\log h)^{2}}\ll\frac{hq_{1}q_{2}(\log h)^{2}}{zT}.$
+Il en découle
+$\displaystyle\sum_{\begin{subarray}{c}P(gxyz)\leqslant h^{3}\\
+gyz\leqslant h/T,gx>hT\\
+(x,y,z)\in D(\delta)\end{subarray}}\frac{\mu(gxyz)^{2}V^{+}(g,x,y,z;h)}{\varphi(g)\varphi(gxyz)^{2}}$ $\displaystyle\ll\frac{h(\log h)^{2}}{T}\sum_{\begin{subarray}{c}P(gxyz)\leqslant h^{3}\end{subarray}}\frac{\mu(gxyz)^{2}g^{2}xyz}{\varphi(g)^{3}\varphi(xyz)^{2}}\ll\frac{h}{T}(\log h)^{6}.$
+∎
+4 Deuxième méthode de comptage
+4.1 Réduction du domaine pour les valeurs de $a_{1}$ et $a_{2}.$
+Il reste donc à considérer le cas $h/T<gyz\leqslant hT$ et $gx>hT$ et le cas $gx\leqslant hT.$ Soit ${\mathcal{E}}$ un ensemble pour lesquels une des quatre inégalités suivantes est vérifiée
+$|a_{1}|>TQ_{1}/h,\quad|a_{2}|>TQ_{2}/h,\quad|a_{1}|\leqslant Q_{1}/hT,\quad|a_{2}|\leqslant Q_{2}/hT.$
+Nous notons $\Sigma$ la somme des modules des termes sommés sur un tel ensemble.   Lemme 4.1.
+Nous avons
+$\Sigma\ll\frac{h(\log h)^{8}}{T}.$      Démonstration.
+Nous écrirons $x\sim X$ pour indiquer la relation $x\in[X,2X[$. Nous nous restreindrons au cas $x\sim X$, $y\sim Y$, $||a_{1}/q_{1}||\sim A_{1}/q_{1}$, $||a_{2}/q_{2}||\sim A_{2}/q_{2}$, avant de sommer en $X$, $Y$ et $A_{1}$, $A_{2}$ où $A_{1}$, $A_{2}$ sont des puissances de $2$.
+Nous devons majorer la somme suivante prise sur $\mathcal{E}$
+$\begin{split}\Sigma(A_{1},A_{2},X,Y)&=\sum_{\begin{subarray}{c}g,z\mid q\\
+X\geqslant Y\geqslant Z\end{subarray}}\frac{\mu(gz)^{2}}{\varphi(g)^{3}\varphi(z)^{2}}\sum_{\begin{subarray}{c}|a_{2}|\sim A_{2}\\
+|a_{1}|\sim A_{1}\\
+(a_{2}a_{1},gz)=1\end{subarray}}\sum_{\begin{subarray}{c}Y\leqslant y<2Y\\
+(y,a_{1}gz)=1\end{subarray}}\frac{\mu(y)^{2}}{\varphi(y)^{2}}\sum_{\begin{subarray}{c}X\leqslant x<2X\\
+P(x)\leqslant h^{3}\\
+a_{1}x\equiv-a_{2}y\bmod z\\
+(x,a_{2}gy)=1\\
+(a_{1}x+a_{2}y,g)=1\end{subarray}}\frac{\mu(x)^{2}}{\varphi(x)^{2}}\cr&\quad\qquad\qquad\times\Big|E_{h}\Big(-\frac{a_{2}}{gzx}-\frac{a_{1}}{gzy}\Big)E_{h}\Big(\frac{a_{2}}{gzx}\Big)E_{h}\Big(\frac{a_{1}}{gzy}\Big)\Big|.\end{split}$  (4.1)
+Pour l’estimer, nous introduisons la quantité
+$\begin{split}\sigma^{+}(g,z,a_{1},a_{2})&:=\sum_{\begin{subarray}{c}Y\leqslant y<2Y\\
+(y,a_{1}gz)=1\end{subarray}}\frac{\mu(y)^{2}y^{2}}{\varphi(y)^{2}}\sum_{\begin{subarray}{c}X\leqslant x<2X\\
+P(x)\leqslant h^{3}\\
+a_{1}x\equiv-a_{2}y\bmod z\\
+(x,a_{2}gy)=1\\
+(a_{1}x+a_{2}y,g)=1\end{subarray}}\frac{\mu(x)^{2}x^{2}}{\varphi(x)^{2}}|F(x,y,gz,a_{1},a_{2})|,\end{split}$  (4.2)
+avec
+$F(x,y,z,a_{1},a_{2}):=\frac{1}{x^{2}y^{2}}E_{h}\Big(-\frac{a_{2}}{xz}-\frac{a_{1}}{yz}\Big)E_{h}\Big(\frac{a_{2}}{xz}\Big)E_{h}\Big(\frac{a_{1}}{yz}\Big).$  (4.3)
+Grâce à (3.2), nous avons les majorations suivantes
+$\begin{split}F(x,y,gz,a_{1},a_{2})&\ll\frac{h^{3}}{X^{2}Y^{2}(1+{h||a_{1}/q_{1}||})(1+{h||a_{2}/q_{2}||})(1+{h||a_{1}/q_{1}+a_{2}/q_{2}||)}},\cr\partial_{1}F(x,y,gz,a_{1},a_{2})&\ll\frac{h^{3}}{X^{3}Y^{2}(1+{h||a_{1}/q_{1}||})(1+{h||a_{1}/q_{1}+a_{2}/q_{2}||)}},\cr\partial_{2}F(x,y,gz,a_{1},a_{2})&\ll\frac{h^{3}}{X^{2}Y^{3}(1+{h||a_{2}/q_{2}||})(1+{h||a_{1}/q_{1}+a_{2}/q_{2}||)}},\cr\partial_{1}\partial_{2}F(x,y,gz,a_{1},a_{2})&\ll\frac{h^{3}}{X^{3}Y^{3}(1+{h||a_{1}/q_{1}+a_{2}/q_{2}||)}}\end{split}$  (4.4)
+Nous pouvons aisément écarter les cas où $A_{1}>TQ_{1}/h$ ou $A_{2}>TQ_{2}/h$. Prenons comme exemple le cas où $A_{2}/Q_{2}\notin[A_{1}/4Q_{1},4A_{1}/Q_{1}]$ de sorte que $1+h||a_{1}/q_{1}+a_{2}/q_{2}||\asymp 1+{hA_{1}}/{Q_{1}}+{hA_{2}}/{Q_{2}}$. Alors grâce à la majoration de $F$, nous avons
+$\displaystyle\sigma^{+}(g,z,a_{1},a_{2})$ $\displaystyle\ll\frac{h^{3}}{X^{2}Y^{2}(1+{hA_{1}}/{Q_{1}})(1+{hA_{2}}/{Q_{2}})(1+{hA_{1}}/{Q_{1}}+{hA_{2}}/{Q_{2}})}$
+$\displaystyle\qquad\qquad\times\sum_{\begin{subarray}{c}X\leqslant x<2X\\
+P(x)\leqslant h^{3}\\
+(x,a_{2}g)=1\end{subarray}}\frac{\mu(x)^{2}x^{2}}{\varphi(x)^{2}}\sum_{\begin{subarray}{c}Y\leqslant y<2Y\\
+a_{2}y\equiv-a_{1}x\bmod z\\
+(y,a_{1}gzx)=1\end{subarray}}\frac{\mu(y)^{2}y^{2}}{\varphi(y)^{2}}$
+$\displaystyle\ll\frac{h^{3}(\log h)^{2}}{XYZ(1+{hA_{1}}/{Q_{1}})(1+{hA_{2}}/{Q_{2}})(1+{hA_{1}}/{Q_{1}}+{hA_{2}}/{Q_{2}})}\sum_{\begin{subarray}{c}X\leqslant x<2X\\
+P(x)\leqslant h^{3}\end{subarray}}\frac{\mu(x)^{2}}{x},$
+où pour passer à la dernière ligne nous avons utilisé la majoration
+$\frac{x^{2}}{\varphi(x)^{2}}\frac{y^{2}}{\varphi(y)^{2}}=\frac{(xy)^{2}}{\varphi(xy)^{2}}\ll(\log h)^{2}.$
+En sommant sur $a_{1}\sim A_{1}$ et $a_{2}\sim A_{2},$ et en utilisant $1+{hA_{1}}/{Q_{1}}+{hA_{2}}/{Q_{2}}>T,$ nous obtenons
+$\displaystyle\sum_{\begin{subarray}{c}|a_{1}|\sim A_{1}\\
+|a_{2}|\sim A_{2}\\
+(a_{1}a_{2},gz)=1\end{subarray}}$ $\displaystyle\sigma^{+}(g,z,a_{1},a_{2})$
+$\displaystyle\ll\frac{h^{3}(\log h)^{2}A_{1}A_{2}}{XYZ(1+{hA_{1}}/{Q_{1}})(1+{hA_{2}}/{Q_{2}})(1+{hA_{1}}/{Q_{1}}+{hA_{2}}/{Q_{2}})}\sum_{\begin{subarray}{c}X\leqslant x<2X\\
+P(x)\leqslant h^{3}\end{subarray}}\frac{\mu(x)^{2}}{x}.$
+Puis nous sommons par rapport à $A_{1},A_{2}$, $g,z$ $X,Y,$ nous obtenons une contribution
+$\ll\sum_{X,Y,g,z}\frac{h(\log h)^{4}}{T}\frac{\mu(gz)^{2}g^{2}z}{\varphi(g)^{3}\varphi(z)^{2}}\ll\frac{h(\log h)^{8}}{T}.$
+L’intérêt d’avoir gardé la somme
+$\sum_{\begin{subarray}{c}X\leqslant x<2X\\
+P(x)\leqslant h^{3}\end{subarray}}\frac{\mu(x)^{2}}{x}$
+en $x$ provient du fait que le nombre de valeurs possibles de $X$ n’est pas forcément un $O(\log h)$ dans le cas où $gx>hT$ alors que
+$\sum_{X}\sum_{\begin{subarray}{c}X\leqslant x<2X\\
+P(x)\leqslant h^{3}\end{subarray}}\frac{\mu(x)^{2}}{x}\leqslant\sum_{\begin{subarray}{c}P(x)\leqslant h^{3}\end{subarray}}\frac{\mu(x)^{2}}{x}\ll\log h.$
+Majorons maintenant le cas où $A_{2}/Q_{2}\in[A_{1}/4Q_{1},4A_{1}/Q_{1}]$, $A_{1}/Q_{1}\gg T/h$ et $A_{2}/Q_{2}\gg T/h$. Dans un premier temps, nous traitons le cas $Q_{2}\leqslant h$ en particulier le nombre de $X$ sur lesquels sommer est $O(\log h)$. Nous majorons
+$\begin{split}\Sigma^{\prime}(A_{1},A_{3},X,Z)&=\sum_{\begin{subarray}{c}g,y\mid q\\
+X,Y\geqslant Z\end{subarray}}\frac{\mu(gy)^{2}}{\varphi(g)^{3}\varphi(y)^{2}}\sum_{\begin{subarray}{c}|a_{3}|\sim A_{3}\\
+|a_{1}|\sim A_{1}\\
+(a_{3}a_{1},gy)=1\end{subarray}}\sum_{\begin{subarray}{c}Z\leqslant z<2Z\\
+(z,a_{1}gy)=1\end{subarray}}\frac{\mu(z)^{2}}{\varphi(z)^{2}}\sum_{\begin{subarray}{c}X\leqslant x<2X\\
+a_{1}x\equiv-a_{3}z(\!\bmod y)\\
+(x,a_{3}gz)=1\\
+(a_{1}x+a_{3}z,g)=1\end{subarray}}\frac{\mu(x)^{2}}{\varphi(x)^{2}}\cr&\quad\qquad\qquad\times E_{h}^{+}\Big(\frac{a_{1}}{gyz}+\frac{a_{3}}{gxy}\Big)E_{h}^{+}\Big(\frac{a_{1}}{gyz}\Big)E_{h}^{+}\Big(\frac{a_{3}}{gxy}\Big).\end{split}$  (4.5)
+Nous notons $\sigma^{\prime}(g,y,a_{1},a_{3})$ la double somme intérieure. Nous imposons $|a_{3}|\sim A_{3}.$ Puisque $Y\leqslant X$, nous avons alors
+$\displaystyle\sigma^{\prime}(g,y,a_{1},a_{3})$ $\displaystyle\ll\frac{h^{3}}{X^{2}Z^{2}(1+{hA_{1}}/{Q_{1}})^{2}(1+{hA_{3}}/{Q_{3}})}\sum_{\begin{subarray}{c}Z\leqslant z<2Z\\
+(z,a_{1}gy)=1\end{subarray}}\frac{\mu(z)^{2}z^{2}}{\varphi(z)^{2}}\!\!\!\sum_{\begin{subarray}{c}X\leqslant x<2X\\
+a_{1}x\equiv-a_{3}z(\!\bmod y)\\
+(x,a_{3}gz)=1\\
+(a_{1}x+a_{3}z,g)=1\end{subarray}}\frac{\mu(x)^{2}x^{2}}{\varphi(x)^{2}}$
+$\displaystyle\ll\frac{h^{3}(\log h)^{2}}{XZY(1+{hA_{1}}/{Q_{1}})^{2}(1+{hA_{3}}/{Q_{3}})}.$
+La suite de la preuve est semblable à l’obtention de la majoration précédente. Ici comme $X\leqslant Q_{2}\leqslant h$, le nombre de valeurs possibles de $X$ est un $O(\log h).$ La contribution totale de ce cas-là est encore $\ll h(\log h)^{8}/T.$
+Nous traitons le cas $Q_{2}>h$. Nous répartissons dans des intervalles dyadiques l’ensemble des valeurs possibles de $||a_{1}/q_{1}+a_{2}/q_{2}||$ de sorte que $||a_{1}/q_{1}+a_{2}/q_{2}||\sim A_{3}/Q_{3}$ avec $Q_{3}=gXY.$ Nous avons alors
+$\displaystyle\sigma^{+}(g,z,a_{1},a_{2})$ $\displaystyle\ll\frac{h^{3}}{X^{2}Y^{2}(1+{hA_{1}}/{Q_{1}})^{2}(1+{hA_{3}}/{Q_{3}})}\sum_{\begin{subarray}{c}X\leqslant x<2X\\
+P(x)\leqslant h^{3}\\
+(x,a_{2}gz)=1\end{subarray}}\frac{\mu(x)^{2}x^{2}}{\varphi(x)^{2}}\!\!\!\!\!\!\sum_{\begin{subarray}{c}Y\leqslant y<2Y\\
+a_{2}y\equiv-a_{1}x\bmod z\\
+(y,a_{1}gx)=1\end{subarray}}\frac{\mu(y)^{2}y^{2}}{\varphi(y)^{2}}$
+$\displaystyle\ll\frac{h^{3}(\log h)^{2}}{XYZ(1+{hA_{1}}/{Q_{1}})^{2}(1+{hA_{3}}/{Q_{3}})}\sum_{\begin{subarray}{c}X\leqslant x<2X\\
+P(x)\leqslant h^{3}\end{subarray}}\frac{\mu(x)^{2}x}{\varphi(x)^{2}}.$
+L’intervalle de variation de $a_{2}$ lorsque $a_{1}$ est fixé est d’une taille $\ll A_{3}Q_{2}/Q_{3}$ de sorte que la contribution de la somme $\sigma^{+}(g,z,a_{1},a_{2})$ sur $a_{1}$ et $a_{2}$ soit
+$\displaystyle\ll\frac{h^{3}(\log h)^{2}A_{1}(A_{3}Q_{2}/Q_{3}+1)}{XYZ(1+{hA_{1}}/{Q_{1}})^{2}(1+{hA_{3}}/{Q_{3}})}\sum_{\begin{subarray}{c}X\leqslant x<2X\end{subarray}}\frac{\mu(x)^{2}x}{\varphi(x)^{2}}$
+$\displaystyle\ll\frac{h(\log h)^{2}Q_{1}Q_{2}}{XYZT}\Big(1+\frac{h}{Q_{2}}\Big)\sum_{\begin{subarray}{c}X\leqslant x<2X\\
+P(x)\leqslant h^{3}\end{subarray}}\frac{\mu(x)^{2}x}{\varphi(x)^{2}}\ll\frac{h(\log h)^{4}g^{2}z}{T}\sum_{\begin{subarray}{c}X\leqslant x<2X\\
+P(x)\leqslant h^{3}\end{subarray}}\frac{\mu(x)^{2}x}{\varphi(x)^{2}}$
+ce qui permet de conclure d’après les calculs précédents.
+Ensuite de la même manière, nous pouvons également écarter les cas où $A_{1}\leqslant Q_{1}/hT$ ou $A_{2}\leqslant Q_{2}/hT$. Prenons le cas $A_{1}\leqslant Q_{1}/hT$. Les mêmes majorations fournissent une contribution globale de
+$\displaystyle\ll\sum_{\begin{subarray}{c}P(gz)\leqslant h^{3}\\
+X,Y\geqslant Z\\
+A_{2}\leqslant Q_{2}/2,A_{1}\leqslant Q_{1}/Th\end{subarray}}\frac{\mu(gz)^{2}}{\varphi(g)^{3}\varphi(z)^{2}}\frac{A_{1}Q_{2}h^{2}(\log h)^{2}}{XYZ}\sum_{\begin{subarray}{c}X\leqslant x<2X\\
+P(x)\leqslant h^{3}\end{subarray}}\frac{\mu(x)^{2}x}{\varphi(x)^{2}}$
+$\displaystyle\ll\sum_{\begin{subarray}{c}P(gz)\leqslant h^{3}\\
+X,Y\geqslant Z\end{subarray}}\frac{\mu(gz)^{2}}{\varphi(g)^{3}\varphi(z)^{2}}\frac{Q_{1}Q_{2}h(\log h)^{3}}{TXYZ}\sum_{\begin{subarray}{c}X\leqslant x<2X\\
+P(x)\leqslant h^{3}\end{subarray}}\frac{\mu(x)^{2}x}{\varphi(x)^{2}}\ll\frac{h(\log h)^{7}}{T}.$
+∎
+4.2 Troisième cas : $q_{1}=gyz>hT$, $gx\leqslant hT,$ $x>zT^{4}$.
+Soit $S_{3}(h,T;\delta)$ la contribution du cas où $gyz>hT$, $gx\leqslant hT,$ $x>zT^{4}$, $(x,y,z)\in D(\delta)$. Nous montrons dans cette sous-section le résultat suivant.   Lemme 4.2.
+Soit $\delta\in\{(1,1),(1,0),(0,1),(0,0)\}$. Lorsque $\tfrac{1}{2}h\geqslant T\geqslant 1$, nous avons l’estimation
+$S_{3}(h,T;\delta)={\frac{1}{8}}h(\log h)^{2}+O\Big(h(\log T)^{2}\log h+\frac{h(\log h)^{10}}{{\cal L}(T)}+\frac{h(\log h)^{12}}{T}\Big).$  (4.6)     Démonstration.
+Dans le début de la démonstration, la condition $q_{1}>hT$ n’est pas nécessaire. À la section précédente, nous avons montré que nous pouvions nous restreindre au cas
+$Q_{1}/Th<|a_{1}|\leqslant Q_{1}T/h,\qquad Q_{2}/Th<|a_{2}|\leqslant Q_{2}T/h.$
+L’inégalité $q_{1}\geqslant Q_{1}\geqslant h/T$ découle de ces inégalités.
+Dans la suite de la démonstration, nous nous restreignons au cas $\delta=(1,1)$, les autres cas pouvant être obtenus de la même manière. Nous considérons la valeur de la contribution du cas où $hT/g\geqslant x\geqslant y\geqslant z,$ $x\geqslant zT^{4}$, $Q_{1}/Th<|a_{1}|\leqslant Q_{1}T/h,$ $Q_{2}/Th<|a_{2}|\leqslant Q_{2}T/h$. La condition $hT/g\geqslant x$ implique que la condition de $h^{3}$-friabilité sur $x$ et $y$ est automatiquement vérifiée. Nous rajouterons la condition $y>hT/hz$ en cours de démonstration.
+Pour estimer cette somme, nous introduisons la quantité
+$\begin{split}\sigma(g,z,a_{1},a_{2})&:=\sum_{\begin{subarray}{c}X\leqslant x<2X,\,Y\leqslant y<2Y\\
+a_{1}x+a_{2}y\equiv 0\bmod z\\
+(y,a_{1}gzx)=1,\,(x,a_{2}gz)=1\\
+(a_{1}x+a_{2}y,g)=1\\
+x\geqslant y\end{subarray}}\frac{\mu(x)^{2}x^{2}}{\varphi(x)^{2}}\frac{\mu(y)^{2}y^{2}}{\varphi(y)^{2}}F(x,y,gz,a_{1},a_{2}),\end{split}$  (4.7)
+avec $F$ définie en (4.3). Lorsque $hT/g\in[X,2X[$, on remplace l’intervalle de sommation $[X,2X[$ en $x$ par $[X,hT/g]$. Lorsque $zT^{4}\in[X,2X[$, on remplace l’intervalle de sommation $[X,2X[$ en $x$ par $[zT^{4},2X[$. Lorsque $Y=Z,$ on remplace l’intervalle de sommation $[Y,2Y[$ en $y$ par $[z,2Y[$. Lorsque $hT/gz\in[Y,2Y[$, on remplace l’intervalle de sommation $[Y,2Y[$ en $y$ par $[hT/gz,2Y]$. Ces différentes réductions ne présentent pas de difficulté supplémentaire. Enfin, nous expliquerons en fin de démonstration comment tenir compte de la condition $x\geqslant y$ qui intervient que lorsque $X=Y.$
+Nous aurons aussi besoin de la somme
+$\displaystyle W_{X,Y}^{*}(X^{\prime},Y^{\prime};g,z,a_{1},a_{2})$ $\displaystyle:=\sum_{\begin{subarray}{c}X\leqslant x<X^{\prime},\,Y\leqslant y<Y^{\prime}\\
+a_{1}x+a_{2}y\equiv 0\bmod z\\
+(y,a_{1}gzx)=1,\,(x,a_{2}gz)=1\\
+(a_{1}x+a_{2}y,g)=1\\
+x\geqslant y\end{subarray}}\frac{\mu(x)^{2}x^{2}}{\varphi(x)^{2}}\frac{\mu(y)^{2}y^{2}}{\varphi(y)^{2}}.$
+La condition $x\geqslant y$ est impliquée par $X>Y$. Elle n’est donc utile que si $X=Y$. Nous commençons par nous placer dans le cas $X>Y$.
+Du Lemme 2.11, nous déduisons lorsque $X^{\prime}\leqslant 2X$ et $Y^{\prime}\leqslant 2Y$, $Y\leqslant X$ l’estimation
+$\begin{split}W_{X,Y}^{*}&(X^{\prime},Y^{\prime};g,z,a_{1},a_{2})=\frac{\zeta(2)}{\zeta(4)}(X^{\prime}-X)(Y^{\prime}-Y)\frac{w^{*}(g,z,a_{1},a_{2})}{\varphi(z)}\cr&\quad+O\Big(2^{\omega(g)}\psi_{1/3}(a_{1}g)^{2}\psi_{1/3}(a_{2}g)^{2}(XY)^{1/2}(\log(XY))^{6}2^{\omega(z)}\Big(1+\frac{X^{1/2}{\cal L}(X)^{-1}}{z}\Big)\Big).\end{split}$  (4.8)
+Nous indiquons rapidement comment modifier l’estimation de $W_{X,Y}^{*}(X^{\prime},Y^{\prime};g,z,a_{1},a_{2})$ lorsque $X=Y$. Nous considérons
+$\displaystyle I_{r}$ $\displaystyle=[X+rX/T,\min\{X+(r+1)X/T,X^{\prime}\}[,\,\,I^{\prime}_{r}=[X+rX/T,\min\{X+(r+1)X/T,Y^{\prime}\}[,$
+$\displaystyle J_{r}=[X,\min\{X+rX/T,Y^{\prime}\}[.$
+Lorsque $X=Y$, nous recouvrons le domaine
+${\mathcal{D}}:=\{(x,y):\,X\leqslant x<X^{\prime},\,Y\leqslant y<Y^{\prime},x\geqslant y\}$
+par les $I_{r}\times J_{r}$ et par les $I_{r}\times I^{\prime}_{r}.$ Il est clair que nous pouvons supposer $X^{\prime}\geqslant Y^{\prime}$ quitte à remplacer $Y^{\prime}:=\min\{Y^{\prime},X^{\prime}\}.$
+La contribution de l’intervalle $I_{r}\times J_{r}$ dans la somme $W_{X,Y}^{*}(X^{\prime},Y^{\prime};g,z,a_{1},a_{2})$ a pour terme principal
+$\frac{\zeta(2)}{\zeta(4)}{\rm Vol}(I_{r}\times J_{r})\frac{w^{*}(g,z,a_{1},a_{2})}{\varphi(z)}.$
+Le terme d’erreur est le même que celui de (4.8) avec $X=Y$. La contribution de tous les intervalles $I_{r}\times I^{\prime}_{r}$ dans la somme $W_{X,Y}^{*}(X^{\prime},Y^{\prime};g,z,a_{1},a_{2})$ est majorée par
+$\sum_{0\leqslant r\leqslant T}\frac{X}{T}\Big(\frac{X}{zT}+1\Big)\ll\frac{X^{2}}{zT}.$
+Nous en déduisons que lorsque $X=Y$
+$\begin{split}W&{}_{X,Y}^{*}(X^{\prime},Y^{\prime};g,z,a_{1},a_{2})=\frac{\zeta(2)}{\zeta(4)}{\rm Vol}({\mathcal{D}})\frac{w^{*}(g,z,a_{1},a_{2})}{\varphi(z)}+O\Big(\frac{X^{2}}{zT}\Big)\cr&\quad+O\Big(T2^{\omega(g)}\psi_{1/3}(a_{1}g)^{2}\psi_{1/3}(a_{2}g)^{2}(XY)^{1/2}(\log(XY))^{6}2^{\omega(z)}\Big(1+\frac{X^{1/2}{\cal L}(X)^{-1}}{z}\Big)\Big).\end{split}$  (4.9)
+Une double sommation d’Abel fournit la formule
+$\displaystyle\sigma(g,z,$ $\displaystyle a_{1},a_{2})=F(2X,2Y)W_{X,Y}^{*}(2X,2Y)-\int_{X}^{2X}W_{X,Y}^{*}(t_{1},2Y)\partial_{1}F(t_{1},2Y){\rm d}t_{1}$
+$\displaystyle\quad-\int_{Y}^{2Y}W_{X,Y}^{*}({2}X,t_{2})\partial_{2}F(2X,t_{2}){\rm d}t_{2}+\int_{X}^{2X}\int_{Y}^{2Y}W_{X,Y}^{*}(t_{1},t_{2})\partial_{1,2}^{2}F(t_{1},t_{2}){\rm d}t_{2}{\rm d}t_{1},$
+où, pour simplifier la formule, nous n’avons pas indiqué la dépendance en $(g,z,a_{1},a_{2})$ de $F(x,y,gz,a_{1},a_{2})$ et de $W_{X,Y}^{*}(t_{1},t_{2};g,z,a_{1},a_{2}).$ Nous avons ici utilisé la remarque 2.2 afin de sommer sur les $x$ tels que $X\leqslant x<2X$ et non $X<x\leqslant 2X$.
+Nous pouvons donc appliquer (4.8) en utilisant les majorations (4.4). La contribution du terme d’erreur du Lemme 2.11 lorsque $X>Y$ dans l’estimation de $\sigma(g,z,a_{1},a_{2})$ est
+$\displaystyle\ll\frac{2^{\omega(g)}\psi_{1/3}(a_{1}g)^{2}\psi_{1/3}(a_{2}g)^{2}2^{\omega(z)}(\log h)^{6}h^{3}(1+{X^{1/2}{\cal L}(X)^{-1}}/{z})}{X^{3/2}Y^{3/2}(1+{hA_{1}}/{Q_{1}})(1+{hA_{2}}/{Q_{2}})}$
+$\displaystyle\ll\frac{2^{\omega(g)}\psi_{1/3}(g)^{4}2^{\omega(z)}(\log h)^{6}hQ_{1}Q_{2}(1+{X^{1/2}{\cal L}(X)^{-1}}/{z})}{X^{3/2}Y^{3/2}}\frac{h^{2}}{Q_{1}Q_{2}}\frac{\psi_{1/3}(a_{1})^{2}\psi_{1/3}(a_{2})^{2}}{(1+{hA_{1}}/{Q_{1}})(1+{hA_{2}}/{Q_{2}})}.$
+Or
+$\begin{split}\sum_{\begin{subarray}{c}A_{1},A_{2}\end{subarray}}\sum_{\begin{subarray}{c}a_{1}\sim A_{1}\\
+a_{2}\sim A_{2}\end{subarray}}\frac{\psi_{1/3}(a_{1})^{2}\psi_{1/3}(a_{2})^{2}}{(1+{hA_{1}}/{Q_{1}})(1+{hA_{2}}/{Q_{2}})}&\ll\sum_{\begin{subarray}{c}A_{1},A_{2}\end{subarray}}\frac{A_{1}A_{2}}{(1+{hA_{1}}/{Q_{1}})(1+{hA_{2}}/{Q_{2}})}\cr&\ll\frac{Q_{1}Q_{2}}{h^{2}}(\log Q_{1})(\log Q_{2}),\end{split}$  (4.10)
+donc en sommant sur $a_{1},a_{2},A_{1},A_{2},$ puis $g,z,X,Y$, nous obtenons un terme d’erreur global
+$\displaystyle\ll(\log h)^{8}\!\!\!\!\!\!\!\!\sum_{\begin{subarray}{c}P(gz)\leqslant h^{3}\\
+hT\geqslant X\geqslant Y\geqslant Z,X\geqslant ZT^{4}\end{subarray}}\!\!\!\!\!\!\!\!\!\!\frac{2^{\omega(g)}\mu(gz)^{2}g^{2}\psi_{1/3}(g)^{4}2^{\omega(z)}z^{2}}{\varphi(g)^{3}\varphi(z)^{2}}\Big(1+\frac{X^{1/2}{\cal L}(X)^{-1}}{z}\Big)\frac{hT}{X^{1/2}Y^{1/2}}$
+$\displaystyle\ll h(\log h)^{8}\sum_{\begin{subarray}{c}P(gz)\leqslant h^{3}\end{subarray}}\frac{2^{\omega(g)}\mu(gz)^{2}g^{2}\psi_{1/3}(g)^{4}2^{\omega(z)}z}{\varphi(g)^{3}\varphi(z)^{2}}\Big(\frac{1}{T}+\frac{1}{{\cal L}(T)z^{1/2}}\Big)$
+$\displaystyle\ll\frac{h(\log h)^{12}}{T}+\frac{h(\log h)^{10}}{{\cal L}(T)}.$
+De la manière, la contribution du terme d’erreur lorsque $X=Y$ est aussi englobée par ce majorant. D’après l’identité issue de (2.2)
+$\displaystyle\int_{X}^{2X}\int_{Y}^{2Y}$ $\displaystyle F(x,y){\rm d}x{\rm d}y=F(2X,2Y)XY-\int_{X}^{2X}(t_{1}-X)Y\partial_{1}F(t_{1},2Y){\rm d}t_{1}$
+$\displaystyle-\int_{Y}^{2Y}X(t_{2}-Y)\partial_{2}F(2X,t_{2}){\rm d}t_{2}+\int_{X}^{2X}\int_{Y}^{2Y}(t_{1}-X)(t_{2}-Y)\partial_{1,2}^{2}F(t_{1},t_{2}){\rm d}t_{2}{\rm d}t_{1},$
+lorsque $X>Y$ le terme principal vaut
+$\begin{split}&\sigma_{M}(g,z,a_{1},a_{2}):=\frac{\zeta(2)}{\zeta(4)}\frac{w^{*}(g,z,a_{1},a_{2})}{\varphi(z)}\int_{X}^{2X}\int_{Y}^{2Y}F(x,y,gz,a_{1},a_{2}){\rm d}y{\rm d}x\cr&=\frac{\zeta(2)}{\zeta(4)}\frac{w^{*}(g,z,a_{1},a_{2})}{\varphi(z)XY}\int_{1}^{2}\!\!\!\!\int_{1}^{2}E_{h}\Big(-\frac{a_{2}}{gzu_{1}X}-\frac{a_{1}}{gzu_{2}Y}\Big)E_{h}\Big(\frac{a_{2}}{gzu_{1}X}\Big)E_{h}\Big(\frac{a_{1}}{gzu_{2}Y}\Big)\frac{{\rm d}u_{1}{\rm d}u_{2}}{u_{1}^{2}u_{2}^{2}}\end{split}$  (4.11)
+avec $w^{*}$ défini en (2.21).
+Lorsque $X=Y$ le terme principal vaut
+$\begin{split}&\sigma_{M}(g,z,a_{1},a_{2}):=\frac{\zeta(2)}{\zeta(4)}\frac{w^{*}(g,z,a_{1},a_{2})}{\varphi(z)}\int_{X}^{2X}\int_{Y}^{2Y}F(x,y,gz,a_{1},a_{2})1_{x\geqslant y}{\rm d}y{\rm d}x\cr&=\frac{\zeta(2)}{\zeta(4)}\frac{w^{*}(g,z,a_{1},a_{2})}{\varphi(z)XY}\int_{1}^{2}\!\!\!\int_{1}^{2}E_{h}\Big(-\frac{a_{2}}{gzu_{1}X}-\frac{a_{1}}{gzu_{2}Y}\Big)E_{h}\Big(\frac{a_{2}}{gzu_{1}X}\Big)E_{h}\Big(\frac{a_{1}}{gzu_{2}Y}\Big)1_{u_{1}\geqslant u_{2}}\frac{{\rm d}u_{1}{\rm d}u_{2}}{u_{1}^{2}u_{2}^{2}}\end{split}$  (4.12)
+Nous sommons ensuite par rapport à $a_{1}$ et $a_{2}$ en appliquant le Lemme 2.13 et en faisant une sommation d’Abel double. Dorénavant, nous nous plaçons dans le cas $q_{1}>hT$. Le terme principal obtenu, après sommation en $(a_{1},a_{2})$ tel que $Q_{1}/hT<\varepsilon_{1}a_{1}\leqslant Q_{1}T/h$, $Q_{2}/hT<\varepsilon_{2}a_{2}\leqslant Q_{2}T/h$ et $(a_{1}a_{2},gz)=1$ est
+$\begin{split}=&\frac{1}{\zeta(2)}\frac{\varphi_{1}(gz)^{3}{\varphi_{2}(g)}}{\varphi_{-1}(gz){\varphi_{1}(g)}\varphi(z)XY}\sum_{(\varepsilon_{1},\varepsilon_{2})\in\{\pm 1\}^{2}}\int_{Q_{1}/hT}^{Q_{1}T/h}\int_{Q_{2}/hT}^{Q_{2}T/h}\cr&\qquad\int_{1}^{2}\!\!\!\int_{1}^{2}E_{h}\Big(-\frac{\alpha_{2}}{gzu_{1}X}-\frac{\alpha_{1}}{gzu_{2}Y}\Big)E_{h}\Big(\frac{\alpha_{2}}{gzu_{1}X}\Big)E_{h}\Big(\frac{\alpha_{1}}{gzu_{2}Y}\Big)\frac{{\rm d}u_{1}{\rm d}u_{2}}{u_{1}^{2}u_{2}^{2}}{\rm d}\alpha_{2}{\rm d}\alpha_{1}.\end{split}$  (4.13)
+Le terme d’erreur obtenu est scindé en quatre parties. Celle correspondant au dernier terme de (2.1) est, après sommation sur $A_{1}$ et $A_{2}$, majorée par
+$\displaystyle\ll\frac{2^{\omega(gz)}}{\varphi(z)XY}\frac{h^{2}}{Q_{1}Q_{2}}\int_{-Q_{1}/2}^{Q_{1}/2}\int_{-Q_{2}/2}^{Q_{2}/2}\int_{1}^{2}\!\!\!\int_{1}^{2}({\color[rgb]{1,0,0}|}\alpha_{1}{\color[rgb]{1,0,0}|}+{\color[rgb]{1,0,0}|}\alpha_{2}{\color[rgb]{1,0,0}|})(\log h)$
+$\displaystyle\qquad\qquad\qquad\quad E_{h}^{+}\Big(-\frac{\alpha_{2}}{gzu_{1}X}-\frac{\alpha_{1}}{gzu_{2}Y}\Big)E_{h}^{+}\Big(\frac{\alpha_{2}}{gzu_{1}X}\Big)E_{h}^{+}\Big(\frac{\alpha_{1}}{gzu_{2}Y}\Big){\rm d}u_{1}{\rm d}u_{2}{\rm d}\alpha_{2}{\rm d}\alpha_{1}$
+$\displaystyle\ll\frac{2^{\omega(gz)}}{\varphi(z)XY}{h^{2}(Q_{1}+Q_{2})}(\log h)^{3}\ll\frac{2^{\omega(gz)}}{\varphi(z)XY}{hQ_{1}Q_{2}}\frac{(\log h)^{3}}{T}\ll\frac{2^{\omega(gz)}(gz)^{2}h}{\varphi(z)}\frac{(\log h)^{3}}{T}$
+où nous avons fait le changement de variables $t_{1}=\alpha_{1}/gzu_{2}Y$ et $t_{2}=\alpha_{2}/gzu_{1}X$ et utilisé la quatrième majoration du Lemme 2.3.
+La partie du terme d’erreur correspondant au deuxième terme de (2.1) pour $A_{1}$ et $(\varepsilon_{1},\varepsilon_{2})$ fixés est
+$\displaystyle\ll\frac{2^{\omega(gz)}}{\varphi(z)XY}\frac{h}{Q_{1}}$ $\displaystyle\int_{1}^{2}\!\!\!\int_{1}^{2}\int_{A_{1}}^{2A_{1}}(\alpha_{1}+A_{2})(\log h)$
+$\displaystyle E_{h}^{+}\Big(-\frac{\varepsilon_{2}A_{2}}{gzu_{1}X}-\frac{\varepsilon_{1}\alpha_{1}}{gzu_{2}Y}\Big)E_{h}^{+}\Big(\frac{\varepsilon_{2}A_{2}}{gzu_{1}X}\Big)E_{h}^{+}\Big(\frac{\varepsilon_{1}\alpha_{1}}{gzu_{2}Y}\Big){\rm d}\alpha_{1}{\rm d}u_{1}{\rm d}u_{2}$
+$\displaystyle\ll\frac{2^{\omega(gz)}}{\varphi(z)XY}{h}$ $\displaystyle E_{h}^{+}\Big(\frac{A_{2}}{gzX}\Big)(\log h)\int_{1/2}^{1}\int_{1/2}^{1}\int_{A_{1}/Q_{1}}^{2A_{1}/Q_{1}}(Q_{1}t_{1}+A_{2})$
+$\displaystyle E_{h}^{+}\Big(-\frac{\varepsilon_{2}A_{2}}{gzu_{1}X}-{\varepsilon_{1}t_{1}u_{1}}\Big)E_{h}^{+}({t_{1}u_{1}}){\rm d}t_{1}{\rm d}u_{1}{\rm d}u_{2}.$
+Après sommation sur $A_{1}$ et $\varepsilon_{1}$, nous obtenons un majorant en
+$\displaystyle\ll\frac{2^{\omega(gz)}}{\varphi(z)XY}{h}$ $\displaystyle E_{h}^{+}\Big(\frac{A_{2}}{Q_{2}}\Big)(\log h)\int_{1}^{2}\int_{-1/2}^{1/2}(Q_{1}{|}t_{1}{|}+A_{2})E_{h}^{+}\Big(\frac{\varepsilon_{2}A_{2}}{gzu_{1}X}+{t_{1}}\Big)E_{h}^{+}(t_{1}){\rm d}t_{1}{\rm d}u_{1}.$
+où pour supprimer l’intégrale en $u_{1}$ nous avons fait un changement homothétique de variables. En distinguant les cas $|t_{1}|\leqslant 1/h$ et $|t_{1}|>1/h$, nous obtenons
+$\displaystyle hE_{h}^{+}\Big(\frac{A_{2}}{Q_{2}}\Big)$ $\displaystyle(\log h)\int_{1}^{2}\int_{-1/2}^{1/2}(Q_{1}{|}t_{1}{|}+A_{2})E_{h}^{+}\Big(\frac{A_{2}}{gzu_{1}X}+{t_{1}}\Big)E_{h}^{+}(t_{1}){\rm d}t_{1}{\rm d}u_{1}$
+$\displaystyle\ll hE_{h}^{+}\Big(\frac{A_{2}}{Q_{2}}\Big)(\log h)\Big\{\frac{Q_{1}}{h}E_{h}^{+}\Big(\frac{A_{2}}{Q_{2}}\Big)+Q_{1}\log h+A_{2}(\log h)E_{h}^{+}\Big(\frac{A_{2}}{Q_{2}}\Big)\Big\}.$
+Après sommation sur $A_{2}$, nous obtenons un terme d’erreur en
+$\ll\frac{2^{\omega(gz)}}{\varphi(z)XY}h^{2}(\log h)^{2}(Q_{1}+Q_{2})\ll\frac{2^{\omega(gz)}(gz)^{2}}{\varphi(z)}h\frac{(\log h)^{2}}{T}.$
+Nous ne détaillons pas la majoration de la contribution des autres termes.
+Restreignons-nous au cas $X>Y$. Grâce à une interversion des sommations et à un changement de variables, le terme principal (4.13) devient
+$\displaystyle=$ $\displaystyle\frac{\varphi_{1}(gz)^{2}\varphi_{2}(g)g^{2}z}{\varphi_{-1}(gz)\zeta(2)}$
+$\displaystyle\sum_{(\varepsilon_{1},\varepsilon_{2})\in\{\pm 1\}^{2}}\int_{1}^{2}\!\!\!\int_{1}^{2}\int_{Z/u_{1}zhT}^{ZT/u_{1}zh}\int_{Z/u_{2}zhT}^{ZT/u_{2}zh}\!E_{h}(-\varepsilon_{2}\alpha_{2}-\varepsilon_{1}\alpha_{1})E_{h}(\varepsilon_{2}\alpha_{2})E_{h}({\varepsilon_{1}}\alpha_{1}){\rm d}\alpha_{2}{\rm d}\alpha_{1}\frac{{\rm d}u_{1}{\rm d}u_{2}}{u_{1}u_{2}}.$
+Lorsque $q_{1}>hT$ et $q_{2}>hT$, nous étendons alors les intégrales en $\alpha_{j}$ à l’intervalle $[0,1/2]$ grâce au Lemme 2.3 et utilisons la formule issue de la méthode du cercle
+$\displaystyle\sum_{(\varepsilon_{1},\varepsilon_{2})\in\{\pm 1\}^{2}}$ $\displaystyle\int_{0}^{1/2}\int_{0}^{1/2}E_{h}(-\varepsilon_{2}\alpha_{2}-\varepsilon_{1}\alpha_{1})E_{h}(\varepsilon_{2}\alpha_{2})E_{h}(\varepsilon_{1}\alpha_{1}){\rm d}\alpha_{2}{\rm d}\alpha_{1}$
+$\displaystyle=\int_{-1/2}^{1/2}\int_{-1/2}^{1/2}E_{h}(-\alpha_{2}-\alpha_{1})E_{h}(\alpha_{2})E_{h}(\alpha_{1}){\rm d}\alpha_{2}{\rm d}\alpha_{1}=h,$
+où $E_{h}$ est défini en (1.6). Le terme principal (4.13) lorsque $X>Y$ est donc
+$\displaystyle=\frac{h}{\zeta(2)}\frac{\varphi_{1}(gz)^{2}\varphi_{2}(g)g^{2}z}{\varphi_{-1}(gz)}\Big\{\int_{X}^{2X}\int_{Y}^{2Y}\frac{{\rm d}u_{1}{\rm d}u_{2}}{u_{1}u_{2}}+O\Big(\frac{\log h}{T}\Big)\Big\}.$
+Lorsque $X=Y$, il devient
+$\displaystyle=\frac{h}{\zeta(2)}\frac{\varphi_{1}(gz)^{2}\varphi_{2}(g)g^{2}z}{\varphi_{-1}(gz)}\Big\{\int_{X}^{2X}\int_{X}^{2X}1_{u_{1}\geqslant u_{2}}\frac{{\rm d}u_{1}{\rm d}u_{2}}{u_{1}u_{2}}+O\Big(\frac{\log h}{T}\Big)\Big\}.$
+Nous sommons en $X$ et $Y$ tels que $X\geqslant Y$ nous obtenons un terme
+$\displaystyle=\frac{h}{\zeta(2)}\frac{\varphi_{1}(gz)^{2}\varphi_{2}(g)g^{2}z}{\varphi_{-1}(gz)}\Big\{{\mathcal{V}}(g,z)+O\Big(\frac{(\log h)^{3}}{T}\Big)\Big\}.$
+avec
+${\mathcal{V}}(g,z):=\int_{\begin{subarray}{c}u_{1}\geqslant zT^{4},u_{2}\geqslant z\\
+gzu_{2}>hT\\
+gu_{1}\leqslant hT\end{subarray}}1_{u_{1}\geqslant u_{2}}\frac{{\rm d}u_{1}{\rm d}u_{2}}{u_{1}u_{2}}.$
+Lorsque $gz\leqslant h/T^{3}$, on a
+${\mathcal{V}}(g,z)=\tfrac{1}{2}\big(\log(\min\{z,h/gzT^{3}\}\big)^{2}+\log\big(\min\{T^{4},T^{3}gz^{2}/h\}\big)\log(h/gzT^{3})1_{gz^{2}\geqslant h/T^{3}}.$
+Lorsque $gz>h/T^{3}$, cette intégrale est nulle.
+Il nous reste à estimer
+${\mathcal{V}}:=\frac{1}{\zeta(2)}\sum_{\begin{subarray}{c}g\leqslant T\end{subarray}}\frac{\mu(g)\varphi_{2}(g)}{g\varphi_{1}(g)}\sum_{z\leqslant h/gT^{3}}\frac{\mu^{2}(gz)}{z\varphi_{-1}(gz)}{\mathcal{V}}(g,z)$
+Nous considérons ${\mathcal{V}}_{1}$ (respectivement ${\mathcal{V}}_{2}$) la contribution du premier ${\mathcal{V}}_{1}(g,z)$ (respectivement du second ${\mathcal{V}}_{2}(g,z)$) terme de ${\mathcal{V}}(g,z).$
+La contribution des $(g,z)$ tels que $h/T^{3}\leqslant gz^{2}\leqslant hT^{2}/g$ dans ${\mathcal{V}}_{2}$ est clairement majorée par $\ll(\log T)^{3}(\log h)$. En négligeant la contribution des $g>T$ et en utilisant (2.31), nous obtenons donc
+${\mathcal{V}}_{2}=\frac{4}{\zeta(2)}\!\!\sum_{\sqrt{hT^{2}}<m\leqslant h/T^{3}}\!\!\!\!\!\!\!\!\frac{\mu(m)^{2}(\log T)\log(h/mT^{3})}{m^{2}\varphi_{1}(m)\varphi_{-1}(m)}+O\Big((\log T)^{3}(\log h)+\frac{\log h}{{\mathcal{L}}(T)}\Big)\ll(\log T)^{3}(\log h).$
+Nous scindons l’estimation de ${\mathcal{V}}_{1}$ en fonction de la taille de $z$. Lorsque $z\leqslant\sqrt{h}/T^{2},$ nous avons ${\mathcal{V}}_{1}(g,z)=(\log z)^{2}/2$ qui ne dépend pas de la valeur de $g$ et la condition de taille sur $g$ est l’inégalité $g\leqslant T.$ Grâce à (2.30), nous obtenons que cette contribution est
+$\ll(\log h)^{2}/{\mathcal{L}}(T).$
+Lorsque $\sqrt{h}/T^{2}<z\leqslant\sqrt{h/gT^{3}}$ et $g\leqslant T$, nous pouvons approcher le terme à sommer
+${\mathcal{V}}_{1}(g,z)=\tfrac{1}{2}(\log z)^{2}=\tfrac{1}{8}(\log h)^{2}+O\big((\log T)\log h\big).$
+Le terme d’erreur a une contribution négligeable majorée par $O((\log T)^{3}\log h).$ En appliquant le Lemme 2.4 et en utilisant la relation
+$\sum_{z=1}^{\infty}\frac{\mu^{2}(gz)}{z^{s}\varphi_{-1}(gz)}=\zeta(s)\prod_{p}\Big(1+\frac{1}{p^{s}(p+1)}\Big)\prod_{p\mid g}\Big(1+\frac{1}{p}+\frac{1}{p^{s}}\Big)^{-1},$
+nous obtenons
+$\frac{1}{\zeta(2)}\sum_{\sqrt{h}/T^{2}<z\leqslant\sqrt{h/gT^{3}}}\frac{\mu^{2}(gz)}{z\varphi_{-1}(gz)}=-\frac{C\log(g/T)}{2\varphi_{-2}(g)}+O\Big(\frac{\psi_{1/2}(g)}{h^{1/3}}\Big),$
+avec
+$C:=\prod_{p}\Big\{\Big(1+\frac{2}{p}\Big)\Big(1-\frac{1}{p}\Big)^{2}\Big\}.$
+De la formule
+$\sum_{\begin{subarray}{c}g=1\end{subarray}}^{\infty}\frac{-C\varphi_{2}(g)\mu(g)\log g}{g\varphi_{1}(g)\varphi_{-2}(g)}=1,$
+nous déduisons que la contribution à ${\mathcal{V}}_{1}$ des $\sqrt{h}/T^{2}<z\leqslant\sqrt{h/gT^{3}}$ est
+$=\frac{1}{16}(\log h)^{2}+O\Big((\log T)^{3}\log h+(\log h)^{2}/{\mathcal{L}}(T)\Big).$
+La contribution des $z$ tels que $\sqrt{h/gT^{3}}<z\leqslant\sqrt{h/T^{2}}/g$ est traitée de la même manière. Nous pouvons approcher le terme à sommer
+${\mathcal{V}}_{1}(g,z)=\tfrac{1}{2}(\log h/gzT)^{2}=\tfrac{1}{8}(\log h)^{2}+O\big((\log T)\log h\big).$
+Le terme d’erreur a encore une contribution négligeable majorée par $O((\log T)^{3}\log h).$ En appliquant le Lemme 2.4, nous obtenons
+$\frac{1}{\zeta(2)}\sum_{\sqrt{h/gT^{3}}<z\leqslant\sqrt{h/T^{2}}/g}\frac{\mu^{2}(gz)}{z\varphi_{-1}(gz)}=-\frac{C\log(g/T)}{2\varphi_{-2}(g)}+O\Big(\frac{\psi_{1/2}(g)}{h^{1/3}}\Big).$
+Nous en déduisons que la contribution à ${\mathcal{V}}_{1}$ des $\sqrt{h/gT^{3}}<z\leqslant\sqrt{h/T^{2}}/g$ est encore
+$=\frac{1}{16}(\log h)^{2}+O\Big((\log T)^{3}\log h+(\log h)^{2}/{\mathcal{L}}(T)\Big).$
+Reste le cas $\sqrt{h/T^{2}}/g<z\leqslant h/gT^{3}$. En négligeant la contribution des $g>T$ et en utilisant (2.31), nous obtenons une contribution
+$=\frac{1}{2\zeta(2)}\sum_{\sqrt{h/T^{2}}<m\leqslant h/T^{3}}\frac{\mu(m)^{2}}{m^{2}\varphi_{1}(m)\varphi_{-1}(m)}(\log(h/mT^{3}))^{2}+O\Big(\frac{(\log h)^{3}}{{\mathcal{L}}(T)}\Big)\ll\frac{(\log h)^{3}}{{\mathcal{L}}(T)}.$
+Nous obtenons une contribution globale
+$\displaystyle S_{3}(h,T;(1,1))$ $\displaystyle=\frac{1}{8}h(\log h)^{2}+O\Big(h(\log T)^{3}\log h+\frac{h(\log h)^{10}}{{\cal L}(T)}+\frac{h(\log h)^{12}}{T}\Big).$
+∎
+4.3 Quatrième cas : $g\leqslant T$, $gx\leqslant hT,$ $z\leqslant y\leqslant x\leqslant zT^{4}$.
+Majorons $S_{4}^{+}$ la somme des termes pris en module dans le cas $g\leqslant T$, $gx\leqslant hT,$ $z\leqslant y\leqslant x\leqslant zT^{4}$, $Q_{1}/Th<A_{1}\leqslant Q_{1}T/h,$ $Q_{2}/Th<A_{2}\leqslant Q_{2}T/h$.   Lemme 4.3.
+Soit $\delta\in\{(1,1),(1,0),(0,1),(0,0)\}$. Lorsque $h\geqslant 2$ et $T\geqslant 1$, nous avons l’estimation
+$S_{4}^{+}(h,T;\delta)\ll h(\log h)(\log_{2}h)^{2}(\log T)^{5}.$  (4.14)     Démonstration.
+Nous avons $g\leqslant T$, $X\leqslant hT/g,$ $Z\leqslant Y\leqslant X\leqslant 2ZT^{4}$, $Q_{1}/Th<A_{1}\leqslant Q_{1}T/h,$ $Q_{2}/Th<A_{2}\leqslant Q_{2}T/h$. Nous utilisons la majoration
+$\displaystyle F(x,y,gz,a_{1},a_{2})$ $\displaystyle\ll\frac{h^{3}}{X^{2}Y^{2}(1+{hA_{1}/Q_{1}})(1+{hA_{2}/Q_{2}})}.$
+Puisque $1/\varphi_{1}(n)\ll\log_{2}(3n),$ nous obtenons la majoration
+$\displaystyle\sigma^{+}(g,z,a_{1},a_{2})$ $\displaystyle\ll\sum_{\begin{subarray}{c}Y\leqslant y<2Y\\
+(y,a_{1}gz)=1\end{subarray}}\frac{\mu(y)^{2}}{\varphi_{1}(y)^{2}}\sum_{\begin{subarray}{c}X\leqslant x<2X\\
+a_{1}x\equiv-a_{2}y\bmod z\\
+(x,a_{2}gy)=1\\
+(a_{1}x+a_{2}y,g)=1\end{subarray}}\frac{\mu(x)^{2}}{\varphi_{1}(x)^{2}}\frac{h^{3}}{X^{2}Y^{2}(1+{hA_{1}/Q_{1}})(1+{hA_{2}/Q_{2}})}$
+$\displaystyle\ll\frac{(\log_{2}h)^{2}h^{3}}{XYZ(1+{hA_{1}/Q_{1}})(1+{hA_{2}/Q_{2}})},$
+De plus, nous avons
+$\sum_{\begin{subarray}{c}A_{1},A_{2}\\
+Q_{1}/Th<A_{1}\leqslant Q_{1}T/h\\
+Q_{2}/Th<A_{2}\leqslant Q_{2}T/h\end{subarray}}\frac{A_{1}A_{2}h^{3}}{(1+{hA_{1}/Q_{1}})(1+{hA_{2}/Q_{2}})}\ll hQ_{1}Q_{2}(\log T)^{2},$
+où les $A_{j}$ sont des puissances de $2$. Nous obtenons alors une contribution
+$\displaystyle S^{+}_{4}(h,T;\delta)$ $\displaystyle\ll h(\log_{2}h)^{2}(\log T)^{2}\sum_{\begin{subarray}{c}g\leqslant T\\
+Z<X,Y\leqslant 2ZT^{4}\\
+z\leqslant hT\end{subarray}}\frac{\mu(gz)^{2}zQ_{1}Q_{2}}{\varphi(g)^{3}\varphi(z)^{2}XYZ^{2}}$
+$\displaystyle\ll h(\log_{2}h)^{2}(\log T)^{4}\sum_{\begin{subarray}{c}g\leqslant T\\
+z\leqslant hT\end{subarray}}\frac{\mu(gz)^{2}g^{2}z}{\varphi(g)^{3}\varphi(z)^{2}}\ll h(\log h)(\log_{2}h)^{2}(\log T)^{5}.$
+∎
+4.4 Cinquième cas : $g>T$.
+Nous montrons que la contribution des $g>T$ est négligeable grâce aux oscillations de la fonction de Möbius.
+Nous fixons $X,Y,Z$ des puissances de $2$. Nous considérons que $(x,y,z)$ appartient à un ensemble $E$ inclus dans $D(\delta)$ et $g\in I_{G}(x,y,z)$ avec $I_{G}(X,Y,Z)$ un intervalle inclus dans $]G,2G]$ avec $T<G\leqslant hT$. Nous notons $S_{5}(X,Y,Z)$ la contribution. Nous notons $S_{5}(h)$ la somme des $|S_{5}(X,Y,Z)|$ lorsque $(X,Y,Z)$ vérifie $YZ\ll hT$.   Lemme 4.4.
+Soit $\delta\in\{(1,1),(1,0),(0,1),(0,0)\}$. Lorsque $h\geqslant T\geqslant 2$, nous avons l’estimation
+$S_{5}(h,T;\delta)\ll\frac{h(\log h)^{4}}{{\cal L}(T)}+\frac{h(\log h)^{8}}{T}.$  (4.15)     Démonstration.
+Quitte à multiplier par un facteur $\log h$, nous pouvons supposer $G\leqslant g<2G$ avec $T\leqslant G\leqslant hT.$ Sans changer les termes d’erreur, grâce au Lemme 4.1, nous pouvons remplacer les conditions $gYZ/Th<A_{1}\leqslant gYZT/h,\,gXZ/Th<A_{2}\leqslant gXZT/h$ en $GYZ/Th<A_{1}\leqslant 2GYZT/h,\,GXZ/Th<A_{2}\leqslant 2GXZT/h.$ Nous faisons une sommation d’Abel par rapport à $g$ en utilisant la majoration
+$M_{m}(G):=\sum_{\begin{subarray}{c}g<G\\
+(g,m)=1\end{subarray}}\frac{\mu(g)\varphi_{2}(g)\mu(g)^{2}g^{3}}{\varphi(g)^{3}}\ll\psi_{1/2}(m)G{\cal L}(G)^{-2}.$  (4.16)
+Cette majoration s’obtient de manière classique par la méthode d’analyse complexe. Nous avons la relation
+$\displaystyle x^{2}y^{2}\frac{\partial F}{\partial g}(x,y,gz,a_{1},a_{2})$
+$\displaystyle=-\frac{a_{2}}{g^{2}xz}\Big\{E_{h}\Big(-\frac{a_{2}}{gxz}-\frac{a_{1}}{gyz}\Big)E_{h}^{\prime}\Big(\frac{a_{2}}{gxz}\Big)E_{h}\Big(\frac{a_{1}}{gyz}\Big)-E^{\prime}_{h}\Big(-\frac{a_{2}}{gxz}-\frac{a_{1}}{gyz}\Big)E_{h}\Big(\frac{a_{2}}{gxz}\Big)E_{h}\Big(\frac{a_{1}}{gyz}\Big)\Big\}$
+$\displaystyle\quad-\frac{a_{1}}{g^{2}yz}\Big\{E_{h}\Big(-\frac{a_{2}}{gxz}-\frac{a_{1}}{gyz}\Big)E_{h}\Big(\frac{a_{2}}{gxz}\Big)E^{\prime}_{h}\Big(\frac{a_{1}}{gyz}\Big)-E^{\prime}_{h}\Big(-\frac{a_{2}}{gxz}-\frac{a_{1}}{gyz}\Big)E_{h}\Big(\frac{a_{2}}{gxz}\Big)E_{h}\Big(\frac{a_{1}}{gyz}\Big)\Big\}$
+$\displaystyle\!\!\!\!=-\frac{a_{2}}{g^{2}xz}E_{h}\Big(-\frac{a_{2}}{gxz}-\frac{a_{1}}{gyz}\Big)E_{h}^{\prime}\Big(\frac{a_{2}}{gxz}\Big)E_{h}\Big(\frac{a_{1}}{gyz}\Big)-\frac{a_{1}}{g^{2}yz}E_{h}\Big(-\frac{a_{2}}{gxz}-\frac{a_{1}}{gyz}\Big)E_{h}\Big(\frac{a_{2}}{gxz}\Big)E^{\prime}_{h}\Big(\frac{a_{1}}{gyz}\Big)$
+$\displaystyle+\Big(\frac{a_{2}}{g^{2}xz}+\frac{a_{1}}{g^{2}yz}\Big)E^{\prime}_{h}\Big(-\frac{a_{2}}{gxz}-\frac{a_{1}}{gyz}\Big)E_{h}\Big(\frac{a_{2}}{gxz}\Big)E_{h}\Big(\frac{a_{1}}{gyz}\Big)$
+qui fournit, à l’aide de (3.2), la majoration
+$\begin{split}\frac{\partial}{\partial g}\Big(\frac{F(x,y,gz,a_{1},a_{2})}{g^{3}}\Big)&\ll\frac{h^{3}}{G^{4}(XY)^{2}}\Big(\frac{1}{(1+{h/g||a_{1}/yz||})(1+{h/g||a_{1}/yz+a_{2}/xz||)}}\cr&\qquad+\frac{1}{(1+{h/g||a_{2}/xz||})(1+{h/g||a_{1}/yz+a_{2}/xz||)}}\cr&\qquad+\frac{1}{(1+{h/g||a_{2}/xz||})(1+{h/g||a_{1}/yz||)}}\Big).\end{split}$  (4.17)
+Nous avons $|S_{5}(X,Y,Z)|\leqslant\sum_{T\leqslant G\leqslant hT}S_{5}(G,X,Y,Z)$ avec
+$\displaystyle S_{5}(G,$ $\displaystyle X,Y,Z)=\sum_{\begin{subarray}{c}z\sim Z\end{subarray}}\frac{\mu(z)^{2}}{\varphi(z)^{2}}\!\!\!\sum_{\begin{subarray}{c}|a_{2}|\sim A_{2}\\
+|a_{1}|\sim A_{1}\\
+(a_{2}a_{1},z)=1\end{subarray}}\sum_{\begin{subarray}{c}X\leqslant x<2X\\
+(x,y,z)\in E\\
+(x,a_{2})=1\end{subarray}}\frac{\mu(x)^{2}x^{2}}{\varphi(x)^{2}}$
+$\displaystyle\quad\sum_{\begin{subarray}{c}Y\leqslant y<2Y\\
+a_{2}y\equiv-a_{1}x\bmod z\\
+(y,a_{1}zx)=1\end{subarray}}\frac{\mu(y)^{2}y^{2}}{\varphi(y)^{2}}\Bigg|\sum_{\begin{subarray}{c}g\in I_{G}(x,y,z)\cap[G,2G[\\
+(g,a_{2}a_{1}xyz(a_{1}x+a_{2}y))=1\end{subarray}}\!\!\!\!\!\!\frac{\mu(g)\varphi_{2}(g)\mu(g)^{2}g^{3}}{\varphi(g)^{3}}\frac{F(x,y,gz,a_{1},a_{2})}{g^{3}}\Bigg|.$
+Nous écrivons $I_{G}(x,y,z)\cap[G,2G[=[G^{\prime},G^{\prime\prime}[$ (Le cas d’intervalle fermé ou ouvert se traite de la même manière). Posant $m=a_{2}a_{1}xyz(a_{1}x+a_{2}y)$, la somme intérieure vaut
+$\displaystyle\frac{M_{m}(G^{\prime\prime})F(x,y,G^{\prime\prime}z,a_{1},a_{2})}{G^{\prime\prime 3}}$ $\displaystyle-\frac{M_{m}(G^{\prime})F(x,y,G^{\prime}z,a_{1},a_{2})}{G^{\prime 3}}$
+$\displaystyle\quad-\int_{G^{\prime}}^{G^{\prime\prime}}M_{m}(g)\frac{\partial}{\partial g}\Big(\frac{F(x,y,gz,a_{1},a_{2})}{g^{3}}\Big){\rm d}g.$
+D’après (4.16) et (3.2), les deux premiers termes sont majorés par
+$\ll\frac{\psi_{1/2}(m)h^{3}{\cal L}(G)^{-2}}{X^{2}Y^{2}G^{2}(1+{hA_{1}/GYZ})(1+{hA_{2}/GXZ})}\ll\frac{\psi_{1/2}(m)hZ^{2}{\cal L}(G)^{-2}}{XYA_{1}A_{2}}.$
+Après sommation sur $y\sim Y$ satisfaisant $a_{2}y\equiv-a_{1}x\bmod z$, puis sur $a_{1}\sim A_{1}$, $a_{2}\sim A_{2}$, leur contribution est alors facilement majorée par
+$\ll h{\cal L}(G)^{-2}\sum_{\begin{subarray}{c}z\sim Z\end{subarray}}\frac{\psi_{1/2}(z)\mu(z)^{2}Z}{\varphi(z)^{2}}\sum_{\begin{subarray}{c}P(x)\leqslant h^{3}\\
+(x,a_{2})=1\end{subarray}}\frac{\psi_{1/2}(x)\mu(x)^{2}x}{\varphi(x)^{2}}\ll h(\log h){\cal L}(G)^{-2}.$
+Le nombre de $(A_{1},A_{2})$ est majoré par $O((\log T)^{2})$ de sorte que la contribution à la somme des $|S_{5}(G,X,Y,Z)|$ de ces termes est
+$\ll h(\log h)^{3}{\cal L}(G)^{-2}(\log T)^{2}.$
+Un majorant de l’intégrale issu de la majoration de la dérivée par (4.17) peut être scindé en trois parties. La troisième correspond au troisième terme du majorant de (4.17) et fournit un majorant de la forme
+$=O\Big(\frac{\psi_{1/2}(m)h^{3}{\cal L}(G)^{-1}}{X^{2}Y^{2}G^{2}(1+{hA_{1}/GYZ})(1+{hA_{2}/GXZ})}\Big)$
+comme précédemment. La première et la deuxième nécessitent de faire un changement d’indice de sommations en prenant $a_{3}$ défini par $a_{3}z=-a_{1}x-a_{2}y$ et de sommer sous la condition supplémentaire $|a_{3}|\sim A_{3}.$ Le reste des calculs est semblable au cas précédent. Nous obtenons ainsi une contribution à la somme des $|S_{5}(G,X,Y,Z)|$
+$\ll h(\log h)^{3}(\log T)^{3}{\cal L}(T)^{-2}$
+où les puissances supplémentaires de $\log h$ correspondent à la fixation de $A_{1},A_{2}$ mais aussi éventuellement de $A_{3}.$ Il reste à multiplier par $O(\log h)$ le majorant du nombre de valeurs possibles de valeurs de $G$ pour obtenir la majoration du lemme. ∎
+4.5 Sixième cas : $h/T<gyz\leqslant hT$, $gx\leqslant hT$.
+Le sixième cas correspond au cas $h/T<gyz\leqslant hT$, $gx\leqslant hT$, $(x,y,z)\in D(\delta)$.   Lemme 4.5.
+Soit $\delta\in\{(1,1),(1,0),(0,1),(0,0)\}$. Lorsque $h\geqslant T\geqslant 2$, nous avons l’estimation
+$S_{6}(h;\delta)\ll\frac{h(\log h)^{4}}{{\cal L}(T)}+h(\log h)(\log_{2}h)^{2}(\log T)^{5}+\frac{h(\log h)^{8}}{T}.$  (4.18)     Démonstration.
+Nous modifions le domaine de sommation. Tout d’abord, grâce au cinquième cas, nous nous restreignons au cas où $g\leqslant T$, puis grâce au quatrième cas nous excluons le cas $x\leqslant zT^{4}$. Nous pouvons donc nous placer dans le cas
+$h/T<gyz\leqslant hT,\quad gx\leqslant hT,\quad x>zT^{4},\quad(x,y,z)\in D(\delta).$
+Enfin, d’après le Lemme 4.1, nous pouvons nous placer dans le cas où
+$Q_{1}/hT<|a_{1}|\leqslant TQ_{1}/h,\quad Q_{2}/hT<|a_{2}|\leqslant TQ_{2}/h.$
+La somme $\sigma(g,z,a_{1},a_{2})$ en $x$ et $y$ est approchée de manière satisfaisante par la quantité $\sigma_{M}(g,z,a_{1},a_{2})$ définie en (4.11). Nous avons aussi $gxz>h/T.$ Il est alors possible de la même manière qu’au quatrième cas de majorer la contribution du sous-cas $h/T<gxz\leqslant 2hT.$ Nous pouvons donc nous placer dans le cas $gxz>2hT$ et $Q_{2}=gXZ\gg hT.$ Nous avons ainsi $x>2y$ et donc $X>Y$. La relation $X>Y$ implique bien $x>y$.
+Nous considérons donc $X,Y,Z$ tels que
+$X/2\geqslant Y\geqslant Z,\quad h/4T<gYZ\leqslant ht,\quad gX\leqslant hT,\quad 2X\geqslant ZT^{4},2gXZ>hT.$
+À partir du Lemme 2.12, une sommation d’Abel permet d’estimer
+$\begin{split}&\sum_{\begin{subarray}{c}Q_{2}/hT<|a_{2}|\leqslant Q_{2}T/h\\
+(a_{2},gz)=1\end{subarray}}\sigma_{M}(g,z,a_{1},a_{2})\cr&=\frac{\zeta(2)}{\zeta(4){\varphi(z)}}\sum_{\begin{subarray}{c}Q_{2}/hT<|a_{2}|\leqslant Q_{2}T/h\\
+(a_{2},gz)=1\end{subarray}}w^{*}(g,z,a_{1},a_{2})\int_{X}^{2X}\int_{Y}^{2Y}F(x,y,gz,a_{1},a_{2}){\rm d}y{\rm d}x.\end{split}$  (4.19)
+Notons que l’intervalle d’intégration $[X,2X[$ en $x$ est en fait l’intervalle
+$[\max\{X,2Y,zT^{4},2hT/gz\},\min\{2X,hT/g\}[$  (4.20)
+tandis que l’intervalle d’intégration $[Y,2Y[$ en $y$ est en fait $[\max\{Y,h/gzT\},\min\{2Y,hT/gz\}[$.
+Le terme principal obtenu correspond au terme principal du Lemme 2.12 est
+$\displaystyle=\frac{\varphi_{2}(g)\varphi_{1}(gz)}{\zeta(2)\varphi_{-1}(gz)z}\Big(\int_{Q_{2}/hT}^{Q_{2}T/h}+\int_{-Q_{2}T/h}^{-Q_{2}/hT}\Big)$
+$\displaystyle\qquad\qquad\int_{Y}^{2Y}\!\!\!\int_{X}^{2X}E_{h}\Big(-\frac{\alpha_{2}}{gzv_{1}}-\frac{a_{1}}{gzv_{2}}\Big)E_{h}\Big(\frac{\alpha_{2}}{gzv_{1}}\Big)E_{h}\Big(\frac{a_{1}}{gzv_{2}}\Big)\frac{{\rm d}v_{1}{\rm d}v_{2}}{v_{1}^{2}v_{2}^{2}}{\rm d}\alpha_{2}.$
+Afin de compléter l’intégrale en $\alpha_{2}$, nous utilisons le résultat suivant. Posant
+$R(\alpha_{1},T):=E_{h}^{+}(\alpha_{1})^{2}/T+E_{h}^{+}(\alpha_{1})E_{h}^{+}(T/h+\alpha_{1}),$
+lorsque $1/hT<|\alpha_{1}|\leqslant T/h$, nous expliquons comment montrer
+$\Big(\int_{0}^{{1/hT}}+\int_{T/h}^{1/2}\Big)|E_{h}({\alpha_{1}})E_{h}({\alpha_{2}})E_{h}(-\alpha_{1}-{\alpha_{2}})|{\rm d}\alpha_{2}\ll R(\alpha_{1},T).$  (4.21)
+Lorsque $0\leqslant\alpha_{2}\leqslant 1/2hT$, nous avons alors $|\alpha_{1}+\alpha_{2}|\geqslant|\alpha_{1}|-|\alpha_{2}|\geqslant\tfrac{1}{2}|\alpha_{1}|$. Nous utilisons alors $E_{h}(-\alpha_{1}-{\alpha_{2}})\ll|E_{h}^{+}(\alpha_{1})|$ et $E_{h}({\alpha_{2}})\ll h$ ce qui fournit
+$\int_{0}^{{1/2hT}}|E_{h}({\alpha_{1}})E_{h}({\alpha_{2}})E_{h}(-\alpha_{1}-{\alpha_{2}})|{\rm d}\alpha_{2}\ll E_{h}^{+}(\alpha_{1})^{2}/T.$
+Lorsque $1/2hT<\alpha_{2}\leqslant 1/hT$ et $\alpha_{2}/2<-\alpha_{1}<2\alpha_{2}$, nous utilisons $E_{h}(-\alpha_{1}-{\alpha_{2}})\ll h$ et $E_{h}({\alpha_{2}})\ll E_{h}^{+}(-\alpha_{1})$ ce qui suffit encore
+$\int_{1/2hT}^{{1/hT}}|E_{h}({\alpha_{1}})E_{h}({\alpha_{2}})E_{h}(-\alpha_{1}-{\alpha_{2}})|{\rm d}\alpha_{2}\ll|E_{h}^{+}(\alpha_{1})|^{2}/T.$
+La contribution des $\alpha_{2}\in\,]\max\{{T/h},-2\alpha_{1}\},{1/2}]$ est facilement majorée puisqu’alors nous avons $E_{h}({\alpha_{1}})E_{h}(-\alpha_{1}-{\alpha_{2}})\ll E_{h}^{+}(\alpha_{1})^{2}$ et $E_{h}({\alpha_{2}})\ll h/T$. Reste le cas $\alpha_{2}\in\,]{T/h},2T/h]$ et $-\alpha_{1}\in\,]{T/2h},T/h]$. Nous avons
+$|E_{h}({\alpha_{1}})E_{h}({\alpha_{2}})|\ll E_{h}^{+}({\alpha_{1}})h/T.$
+et $|E_{h}(-\alpha_{1}-\alpha_{2})|\ll E_{h}^{+}(T/h+\alpha_{1}).$ Nous avons donc bien (4.21).
+En utilisant (4.21) pour compléter l’intégrale, nous obtenons une estimation de la somme (4.19) avec un terme principal égal à
+$\begin{split}&=\frac{g\varphi_{1}(gz)\varphi_{2}(g)}{\zeta(2)\varphi_{-1}(gz)}\int_{-1/2}^{1/2}\int_{X}^{2X}\!\!\!\int_{Y}^{2Y}E_{h}\Big(-{\alpha_{2}}-\frac{a_{1}}{gzv_{2}}\Big)E_{h}({\alpha_{2}})E_{h}\Big(\frac{a_{1}}{gzv_{2}}\Big)\frac{{\rm d}v_{2}}{v_{2}^{2}}\frac{{\rm d}v_{1}}{v_{1}}{\rm d}\alpha_{2}\cr&=\frac{g\varphi_{1}(gz)\varphi_{2}(g)}{\zeta(2)\varphi_{-1}(gz)}\int_{Y}^{2Y}\Big|E_{h}\Big(\frac{a_{1}}{gzv_{2}}\Big)\Big|^{2}\frac{{\rm d}v_{2}}{v_{2}^{2}}\int_{X}^{2X}\frac{{\rm d}v_{1}}{v_{1}}.\end{split}$  (4.22)
+La contribution du terme d’erreur est clairement $\ll h(\log h)^{4}/T^{1/2}.$ Nous n’indiquons pas les détails. Lorsque nous sommons en $X$ l’intégrale $\int_{X}^{2X}\frac{{\rm d}v_{1}}{v_{1}}$ dépendant de $X$ nous obtenons un facteur
+$\displaystyle\int_{\max\{2Y,zT^{4},2hT/gz\}}^{hT/g}\frac{{\rm d}v_{1}}{v_{1}}$ $\displaystyle=\log\big(\min\{h/Tgz,z/2,hT/2gY\}\big)$
+$\displaystyle=\log\big(\min\{h/Y,Y\}\big)+O\big(\log T\big)$
+$\displaystyle=\log(h/Y)+O\big(\log T\big).$
+since $Y^{2}\geqslant h/4gT.$ Au prix d’un terme d’erreur acceptable, nous remplaçons donc cette intégrale par $\log(h/Y).$
+Estimons maintenant la somme de l’approximation du terme (4.22) lorsque $z\sim Z$ et $(z,a_{1}g)=1$ avec un coefficient $\mu(g)\mu^{2}(gz)/\varphi(g)^{3}\varphi(z)^{2}$ autrement dit
+$\frac{(\log h/Y)\mu(g)\varphi_{2}(g)}{\zeta(2)\varphi_{-1}(g)\varphi(g)^{2}}\sum_{\begin{subarray}{c}z\sim Z\\
+(z,a_{1}g)=1\end{subarray}}\frac{\mu^{2}(z)}{\varphi_{-1}(z)z^{2}\varphi_{1}(z)}\int_{Y}^{2Y}\Big|E_{h}\Big(\frac{a_{1}}{gzv_{2}}\Big)\Big|^{2}\frac{{\rm d}v_{2}}{v_{2}^{2}}.$  (4.23)
+Nous pouvons supposer $Z>T.$ Lorsque $\Re e(s)>1$, nous avons
+$\sum_{\begin{subarray}{c}z=1\\
+(z,a_{1}g)=1\end{subarray}}^{\infty}\frac{\mu^{2}(z)}{\varphi_{-1}(z)\varphi_{1}(z)z^{s}}=\zeta(s)\prod_{p\mid a_{1}g}\Big(1-\frac{1}{p^{s}}\Big)\prod_{p\nmid a_{1}g}\Big(1+\frac{1}{p^{2+s}(1-1/p^{2})}-\frac{1}{p^{2s}(1-1/p^{2})}\Big).$
+Soit $\tilde{\varphi}$ la fonction arithmétique fortement multiplicative définie par
+$\tilde{\varphi}(p)=1+1/p-1/p^{2}.$
+Grâce au Lemme 2.4, nous obtenons
+$\displaystyle\sum_{\begin{subarray}{c}1\leqslant z\leqslant Z\\
+(z,a_{1}g)=1\end{subarray}}\frac{\mu^{2}(z)}{\varphi_{-1}(z)\varphi_{1}(z)}$ $\displaystyle=\varphi_{1}(a_{1}g)\prod_{p\nmid a_{1}g}\Big(1-\frac{1}{p^{2}(1+1/p)}\Big)Z+O\big(\psi_{1/2}(a_{1}g)^{2}Z^{1/2}\big)$
+$\displaystyle=C_{2}\varphi_{1}(a_{1}g)\frac{\varphi_{-1}(a_{1}g)}{\tilde{\varphi}(a_{1}g)}Z+O\big(\psi_{1/2}(a_{1}g)^{2}Z^{1/2}\big),$
+avec
+$C_{2}:=\prod_{p}\Big(1-\frac{1}{p^{2}(1+1/p)}\Big).$
+Après sommation d’Abel, nous obtenons pour l’estimation de la somme apparaissant dans (4.23) un terme principal égal à
+$\begin{split}&=C_{2}\varphi_{1}(a_{1}g)\frac{\varphi_{-1}(a_{1}g)}{\tilde{\varphi}(a_{1}g)}\int_{Z}^{2Z}\int_{Y}^{2Y}\Big|E_{h}\Big(\frac{a_{1}}{gv_{2}t}\Big)\Big|^{2}\frac{{\rm d}t{\rm d}v_{2}}{t^{2}v_{2}^{2}}.\cr&=C_{2}\varphi_{1}(a_{1}g)\frac{g\varphi_{-1}(a_{1}g)}{\tilde{\varphi}(a_{1}g)}\int_{1/2gZY}^{1/gZY}\int_{1/2}^{1}|E_{h}({a_{1}u_{1}u_{3}})|^{2}{\rm d}u_{1}{\rm d}u_{3}.\end{split}$  (4.24)
+Nous rappelons que la somme sur les $a_{1}$ porte sur les $a_{1}$ tels que $Q_{1}/hT<|a_{1}|\leqslant TQ_{1}/h$ ce qui implique $1\leqslant|a_{1}|\leqslant T^{2}.$ Cette somme peut être vue une somme courte (lorsque $Q_{1}=h/T$, nous avons $a_{1}=1$) ce qui empêche d’estimer asymptotiquement cette somme. De plus, nous pouvons élargir de le domaine de sommation des $a_{1}$ au cas $|a_{1}|<Q_{1}/hT$.
+Nous devons donc estimer
+$C_{2}\sum_{g\leqslant T}\frac{\mu(g)\varphi_{2}(g)}{\varphi(g)\tilde{\varphi}(g)}\sum_{(Y,Z)}\log(h/Y)\int_{1/2gZY}^{1/gZY}\int_{1/2}^{1}\sum_{\begin{subarray}{c}1\leqslant|a_{1}|\leqslant gYZT/h\\
+(a_{1},g)=1\end{subarray}}\!\!\!\!\!\varphi_{1}(a_{1})\frac{\varphi_{-1}(a_{1})}{\tilde{\varphi}(a_{1})}|E_{h}({a_{1}u_{1}u_{3}})|^{2}{\rm d}u_{1}{\rm d}u_{3},$
+où $(Y,Z)$ vérifie
+$h/4T<gYZ\leqslant hT,\quad Z\geqslant Y.$  (4.25)
+Montrons que la double intégrale ci-dessus est $O(h).$ En effet, la somme intérieure est $\ll h/u_{1}u_{3}.$ Lorsque $u_{3}\leqslant 1/a_{1}u_{1}h$, la majoration triviale $|E_{h}({a_{1}u_{1}u_{3}})|^{2}\leqslant h^{2}$ fournit le résultat. Lorsque $u_{3}>1/a_{1}u_{1}h$, la majoration $|E_{h}({a_{1}u_{1}u_{3}})|^{2}\leqslant 1/(a_{1}u_{1}u^{3})^{3}$ fournit aussi cette majoration après sommation sur $a_{1}>1/u_{1}u_{3}h$.
+Nous pouvons donc changer les inégalités (4.25) en
+$h/4T<gYZ\leqslant hT,\quad h^{1/2}<Y\leqslant h,$  (4.26)
+quitte à négliger un terme en $O(h(\log h)(\log T)^{2}).$ Ensuite nous observons que nous pouvons sommer $a_{1}$ jusqu’à $T^{2}$ au lieu de $gYZT/h$ quitte à négliger un terme en $O(h(\log h)^{2}(\log T)/T).$ En effet, la somme sur les $gYZT/h<a_{1}\leqslant T^{2}$ vérifie $|E_{h}({a_{1}u_{1}u_{3}})|\ll h/T.$
+Enfin, nous sommons par rapport à la variable $Z$, puis par rapport à $Y$, pour obtenir un terme principal
+$\displaystyle=C_{2}\sum_{g\leqslant T}\frac{\mu(g)\varphi_{2}(g)}{\varphi(g)\tilde{\varphi}(g)}\sum_{\begin{subarray}{c}h^{1/2}<Y\leqslant h\end{subarray}}\!\!\!\!\!\log(h/Y)\int_{1/2hT}^{T/h}\int_{1/2}^{1}\sum_{\begin{subarray}{c}1\leqslant|a_{1}|\leqslant T^{2}\\
+(a_{1},g)=1\end{subarray}}\varphi_{1}(a_{1})\frac{\varphi_{-1}(a_{1})}{\tilde{\varphi}(a_{1})}|E_{h}({a_{1}u_{1}u_{3}})|^{2}{\rm d}u_{1}{\rm d}u_{3}$
+$\displaystyle=\frac{C_{2}(\log h)^{2}}{8\log 2}\sum_{g\leqslant T}\frac{\mu(g)\varphi_{2}(g)}{\varphi(g)\tilde{\varphi}(g)}\int_{1/2hT}^{T/h}\int_{1/2}^{1}\sum_{\begin{subarray}{c}1\leqslant|a_{1}|\leqslant T^{2}\\
+(a_{1},g)=1\end{subarray}}\varphi_{1}(a_{1})\frac{\varphi_{-1}(a_{1})}{\tilde{\varphi}(a_{1})}|E_{h}({a_{1}u_{1}u_{3}})|^{2}{\rm d}u_{1}{\rm d}u_{3}$
+$\displaystyle\qquad+O\big(h(\log h)(\log T)\big).$
+Les modifications des domaines de comptage et ses sommations que nous venons de faire permettent d’intervertir les sommations en $a_{1}$ et en $g$ pour utiliser
+$\sum_{\begin{subarray}{c}1\leqslant g\leqslant T\\
+(g,a_{1})=1\end{subarray}}\frac{\mu(g)\varphi_{2}(g)}{\varphi(g)\tilde{\varphi}(g)}=-\sum_{\begin{subarray}{c}g>T\\
+(g,a_{1})=1\end{subarray}}\frac{\mu(g)\varphi_{2}(g)}{\varphi(g)\tilde{\varphi}(g)}\ll\psi_{1/2}(a_{1})^{2}{\cal L}(T)^{-2},$
+ce qui fournit une contribution
+$\ll h(\log h)^{2}{\cal L}(T)^{-1}.$
+En rassemblant ces résultats, nous obtenons bien la majoration (4.18). ∎
+4.6 Septième cas : $h/T<gyz\leqslant hT$ et $gx>hT.$
+Soit $S_{7}$ la contribution du cas $h/T<gyz\leqslant hT$ et $gx>hT.$ Nous montrons dans cette sous-section le résultat suivant.   Lemme 4.6.
+Soit $\delta\in\{(1,1),(1,0),(0,1),(0,0)\}$. Lorsque $T\geqslant 1$, nous avons l’estimation
+$S_{7}(h,T;\delta)\ll\frac{h(\log h)^{4}}{{\cal L}(T)}+h(\log h)(\log T)^{2}+\frac{h(\log h)^{8}}{T}.$  (4.27)     Démonstration.
+Nous nous procédons comme dans le sixième cas sauf qu’ici la sommation longue correspond à la variable $a_{2}$ puisque $Q_{2}/Z>hT$. Nous nous plaçons dans le cas $\delta=(1,1)$, les autres étant semblables. Nous n’indiquons que les étapes sans détailler tous les calculs.
+Quitte à négliger un terme d’erreur de taille acceptable, nous pouvons nous placer dans le cas où
+$g\leqslant T,\quad h/T<gYZ\leqslant hT,\quad gX>hT,\quad Y\geqslant Z,\qquad Q_{1}/hT<A_{1}\leqslant TQ_{1}/h,\quad$
+l’encadrement $Q_{2}/hT<A_{2}\leqslant TQ_{2}/h$ étant inutile et l’inégalité $X\geqslant Y$ étant une conséquence de celles ci-dessus.
+Lorsque $(a_{1},q_{1})=1$, nous avons
+$\displaystyle N(A_{2})$ $\displaystyle:=\!\!\!\!\!\!\!\!\!\sum_{\begin{subarray}{c}a_{2}\leqslant A_{2}\\
+a_{2}\equiv-a_{1}xy^{-1}\bmod z\\
+(a_{2},gx)=(a_{1}x+a_{2}y,g)=1\end{subarray}}\!\!\!\!\!\!1=\sum_{\begin{subarray}{c}k_{2}\mid gx\\
+k_{1}\mid g\\
+(k_{1},k_{2})=1\end{subarray}}\mu(k_{1})\mu(k_{2})\!\!\!\!\!\!\!\!\!\sum_{\begin{subarray}{c}a_{2}\leqslant A_{2}/k_{2}\\
+k_{2}a_{2}\equiv-a_{1}xy^{-1}\bmod(k_{1}z)\end{subarray}}\!\!\!\!\!\!1$
+$\displaystyle={\varphi_{2}(g)\varphi_{1}(x)}\frac{A_{2}}{z}+O\big(2^{\omega(x)}3^{\omega(g)}\big).$
+Nous rappelons la quantité $V$ définie en (1.12). Une sommation d’Abel fournit
+$\begin{split}V(g,x,y,z;h)&=\sum_{\begin{subarray}{c}1\leqslant|a_{1}|\leqslant TQ_{1}/h\\
+(a_{1},q_{1})=1\end{subarray}}\sum_{\begin{subarray}{c}1\leqslant|a_{2}|\leqslant q_{2}/2\\
+a_{2}\equiv-a_{1}xy^{-1}\bmod z\\
+(a_{2},gx)=(a_{1}x+a_{2}y,g)=1\end{subarray}}E_{h}\Big(\frac{a_{1}}{q_{1}}\Big)E_{h}\Big(\frac{a_{2}}{q_{2}}\Big)E_{h}\Big(-\frac{a_{1}}{q_{1}}-\frac{a_{2}}{q_{2}}\Big)\cr&=\sum_{\begin{subarray}{c}1\leqslant|a_{1}|\leqslant TQ_{1}/h\\
+(a_{1},q_{1})=1\end{subarray}}\Big\{\frac{\varphi_{2}(g)\varphi_{1}(x)}{z}I_{7}(a_{1},q_{1},q_{2};h)+O(R_{7}(a_{1}))\Big\},\end{split}$  (4.28)
+avec
+$\displaystyle I_{7}(a_{1},q_{1},q_{2};h)$ $\displaystyle:=\sum_{\varepsilon_{2}\in\{\pm 1\}}\int_{0}^{q_{2}/2}E_{h}\Big(\frac{a_{1}}{q_{1}}\Big)E_{h}\Big(\frac{\varepsilon_{2}\alpha_{2}}{q_{2}}\Big)E_{h}\Big(-\frac{a_{1}}{q_{1}}-\frac{\varepsilon_{2}\alpha_{2}}{q_{2}}\Big){\rm d}\alpha_{2}$
+$\displaystyle=q_{2}\int_{-1/2}^{1/2}E_{h}\Big(\frac{a_{1}}{q_{1}}\Big)E_{h}(\alpha_{2})E_{h}\Big(-\frac{a_{1}}{q_{1}}-\alpha_{2}\Big){\rm d}\alpha_{2}=q_{2}\Big|E_{h}\Big(\frac{a_{1}}{q_{1}}\Big)\Big|^{2}$
+et $R_{7}(a_{1})$ le terme d’erreur vérifiant
+$\displaystyle R_{7}(a_{1})\ll$ $\displaystyle\frac{2^{\omega(x)}3^{\omega(g)}}{q_{2}}\Big|E_{h}\Big(\frac{a_{1}}{q_{1}}\Big)\Big|\int_{-q_{2}/2}^{q_{2}/2}\Big|E^{\prime}_{h}\Big(\frac{\alpha_{2}}{q_{2}}\Big)E_{h}\Big(-\frac{a_{1}}{q_{1}}-\frac{\alpha_{2}}{q_{2}}\Big)-E_{h}\Big(\frac{\alpha_{2}}{q_{2}}\Big)E^{\prime}_{h}\Big(-\frac{a_{1}}{q_{1}}-\frac{\alpha_{2}}{q_{2}}\Big)\Big|{\rm d}\alpha_{2}$
+$\displaystyle+{2^{\omega(x)}3^{\omega(g)}}\Big|E_{h}\Big(\frac{a_{1}}{q_{1}}\Big)\Big|\Big(\Big|E_{h}\Big(\frac{a_{1}}{q_{1}}\Big)\Big|+\Big|E_{h}\Big(\frac{1}{2}+\frac{a_{1}}{q_{1}}\Big)\Big|\Big).$
+Nous utilisons (3.2) et le Lemme 2.3 de sorte que le premier terme du majorant $R_{71}(a_{1})$ vérifie
+$\displaystyle R_{71}(a_{1})\ll$ $\displaystyle\frac{{2^{\omega(x)}3^{\omega(g)}}h}{||a_{1}/q_{1}||+1/h}\int_{-1/2}^{1/2}\frac{{\rm d}\alpha_{2}}{(||\alpha_{2}||+1/h)(||\alpha_{2}+a_{1}/q_{1}||+1/h)}\ll\frac{{2^{\omega(x)}3^{\omega(g)}}h}{(||a_{1}/q_{1}||+1/h)^{2}}.$
+Il vient
+$\sum_{\begin{subarray}{c}1\leqslant|a_{1}|\leqslant q_{1}/2\\
+(a_{1},q_{1})=1\end{subarray}}R_{7}(a_{1})\ll 2^{\omega(x)}3^{\omega(g)}h^{2}{q_{1}}(\log q_{1})\ll 2^{\omega(x)}3^{\omega(g)}(\log q_{1})\frac{hq_{1}q_{2}}{zT}.$
+La contribution de ce terme d’erreur est clairement $O\big(h(\log h)^{8}/T\big)$.
+Il s’agit donc d’estimer la somme
+$\sum_{\begin{subarray}{c}P(gxyz)\leqslant h^{3}\\
+(x,y,z)\in D(\delta)\\
+g\leqslant T,h/T<gYZ\leqslant hT\\
+gX>hT\end{subarray}}\frac{\mu(g)\mu(gxyz)^{2}\varphi_{2}(g)}{\varphi(g)^{2}\varphi_{1}(g)\varphi(yz)^{2}\varphi(x)}\sum_{\begin{subarray}{c}1\leqslant|a_{1}|\leqslant TQ_{1}/h\\
+(a_{1},q_{1})=1\end{subarray}}\Big|E_{h}\Big(\frac{a_{1}}{q_{1}}\Big)\Big|^{2}.$
+Une sommation sur $x$ et $X$ fournit un terme
+$\Big(\frac{q}{\varphi(q)}-\log h\Big)\!\!\!\!\!\!\!\!\!\!\!\!\sum_{\begin{subarray}{c}g\leqslant T\\
+y\sim Y,z\sim Z\\
+h/T<gYZ\leqslant hT,\,Y\geqslant Z\end{subarray}}\!\!\!\!\!\!\!\!\!\!\!\!\frac{\mu(g)\mu(gyz)^{2}\varphi_{2}(g)}{\varphi(g)^{2}yz\varphi(yz)}\sum_{\begin{subarray}{c}1\leqslant|a_{1}|\leqslant TQ_{1}/h\\
+(a_{1},gyz)=1\end{subarray}}\Big|E_{h}\Big(\frac{a_{1}}{q_{1}}\Big)\Big|^{2}+O\big(h(\log h)(\log T)^{2}\big).$
+Puis nous intervertissons les sommes en $y$ et $z$ et celle de $a_{1}$ et sommons en $y$ et $z$. Un simple calcul fournit un terme principal
+$\displaystyle\frac{1}{\zeta(2)}$ $\displaystyle\Big(\frac{q}{\varphi(q)}-\log h\Big)\!\!\!\!\!\!\!\!\!\!\!\!\sum_{\begin{subarray}{c}g\leqslant T\\
+h/T<gYZ\leqslant hT,\,Y\geqslant Z\end{subarray}}\!\!\!\!\!\!\!\!\!\frac{\mu(g)\varphi_{2}(g)}{g\varphi(g)\varphi_{-1}(g)}\sum_{\begin{subarray}{c}1\leqslant|a_{1}|\leqslant TQ_{1}/h\\
+(a_{1},g)=1\end{subarray}}\frac{\varphi_{1}(a_{1})}{\varphi_{-1}(a_{1})}\int_{Y}^{2Y}\int_{Z}^{2Z}\Big|E_{h}\Big(\frac{a_{1}}{gt_{2}t_{3}}\Big)\Big|^{2}\frac{{\rm d}t_{3}{\rm d}t_{2}}{t_{2}^{2}t_{3}^{2}}$
+$\displaystyle=\frac{1}{\zeta(2)}\Big(\frac{q}{\varphi(q)}-\log h\Big)\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\sum_{\begin{subarray}{c}g\leqslant T\\
+h/T<gYZ\leqslant hT,\,Y\geqslant Z\end{subarray}}\frac{\mu(g)\varphi_{2}(g)}{\varphi(g)\varphi_{-1}(g)}$
+$\displaystyle\qquad\qquad\qquad\qquad\qquad\sum_{\begin{subarray}{c}1\leqslant|a_{1}|\leqslant TQ_{1}/h\\
+(a_{1},g)=1\end{subarray}}\frac{\varphi_{1}(a_{1})}{\varphi_{-1}(a_{1})}\int_{1/2}^{1}\int_{1/2gYZ}^{1/gYZ}|E_{h}({a_{1}u_{2}u_{3}})|^{2}{{\rm d}u_{3}{\rm d}u_{2}}.$
+Des manipulations semblables à celles du sixième cas permettent de se restreindre à $h/T<gYZ\leqslant hT,$ et $h^{1/2}\leqslant Y\leqslant h$, puis à $|a_{1}|\leqslant T^{2}.$
+Nous obtenons alors un terme principal égal à
+$\displaystyle=\frac{1}{\zeta(2)}\Big(\frac{q}{\varphi(q)}-\log h\Big)\!\!\!\!\sum_{\begin{subarray}{c}g\leqslant T\\
+h^{1/2}\leqslant Y\leqslant h\end{subarray}}\frac{\mu(g)\varphi_{2}(g)}{\varphi(g)\varphi_{-1}(g)}\sum_{\begin{subarray}{c}1\leqslant|a_{1}|\leqslant T^{2}\\
+(a_{1},g)=1\end{subarray}}\frac{\varphi_{1}(a_{1})}{\varphi_{-1}(a_{1})}\int_{1/2}^{1}\int_{1/2hT}^{T/h}|E_{h}({a_{1}u_{2}u_{3}})|^{2}{{\rm d}u_{3}{\rm d}u_{2}}$
+$\displaystyle=\frac{1}{\zeta(2)}\Big(\frac{q}{\varphi(q)}-\log h\Big)\!\!\sum_{\begin{subarray}{c}1\leqslant|a_{1}|\leqslant T^{2}\\
+h^{1/2}\leqslant Y\leqslant h\end{subarray}}\frac{\varphi_{1}(a_{1})}{\varphi_{-1}(a_{1})}\sum_{\begin{subarray}{c}g\leqslant T\\
+(g,a_{1})=1\end{subarray}}\frac{\mu(g)\varphi_{2}(g)}{\varphi(g)\varphi_{-1}(g)}\int_{1/2}^{1}\int_{1/2hT}^{T/h}|E_{h}({a_{1}u_{2}u_{3}})|^{2}{{\rm d}u_{3}{\rm d}u_{2}}.$
+Nous utilisons alors
+$\sum_{\begin{subarray}{c}1\leqslant g\leqslant T\\
+(a_{1},g)=1\end{subarray}}\frac{\mu(g)\varphi_{2}(g)}{\varphi(g)\varphi_{-1}(g)}=-\sum_{\begin{subarray}{c}g>T\\
+(a_{1},g)=1\end{subarray}}\frac{\mu(g)\varphi_{2}(g)}{\varphi(g)\tilde{\varphi}(g)}\ll\psi_{1/2}(a_{1})^{2}{\cal L}(T)^{-2}.$
+ce qui fournit une contribution
+$\ll h(\log h)^{2}(\log T){\cal L}(T)^{-2}.$
+En rassemblant ces résultats, nous obtenons bien
+$S_{7}(h,T;\delta)\ll h(\log h)^{4}{\cal L}(T)^{-1}+h(\log h)(\log T)^{2}.$
+∎
+4.7 Conclusion de la démonstration du Théorème 1.1.
+Nous partons de la formule (1.8). Nous devons donc estimer $V_{3}(h)$. Le Lemme 3.2 couplé avec le Lemme 2.15 permet de traiter le cas où $gyz>hT$ et $gx>hT.$ Le Lemme 3.3 permet de négliger la contribution du cas où $gyz\leqslant h/T$ et $gx>hT.$ Le Lemme 4.6 le complète en majorant la contribution du cas où $h/T<gyz\leqslant hT$ et $gx>hT.$
+Nous pouvons donc considérer le cas restant $gx\leqslant hT.$ Le Lemme 4.2 estime la contribution du cas $gyz>hT$, $x>zT^{4}$ sachant que grâce au Lemme 4.3 le cas $x\leqslant zT^{4}$ est négligeable. Le Lemme 4.5 qui traite du cas $h/T<gyz\leqslant hT$, $gx\leqslant hT$ permet de conclure.
+La somme des termes d’erreur apparaissant dans ces lemmes est majorée par
+$\ll h(\log h)(\log_{2}h)^{2}(\log T)^{5}+\frac{h(\log h)^{12}}{{\cal L}(T)}+\frac{h(\log h)^{14}}{T}.$
+En choisissant $T=\exp\{150(\log_{2}h)^{2}\}$, nous obtenons alors le terme d’erreur annoncé au Théorème 1.1.
+5 Démonstration du Théorème 1.3
+L’hypothèse 1.3 fournit lorsque $1\leqslant k\leqslant 3$ et $1\leqslant x\leqslant X$ l’estimation
+$\sum_{1\leqslant n\leqslant x}\prod_{j=1}^{k}\Lambda_{0}(n+d_{j})=\mathfrak{S}_{0}(\mathcal{D})x+O\big(E_{3}(X;h)\big).$  (5.1)
+Nous avons
+$M_{3}(X,h):=\frac{1}{X}\sum_{1\leqslant n\leqslant X}\Big(\sum_{1\leqslant d\leqslant h}\Lambda_{0}(n+d)\Big)^{3}.$
+En développant le cube, nous obtenons
+$\displaystyle M_{3}(X,h)$ $\displaystyle=\sum_{\begin{subarray}{c}1\leqslant d_{1},d_{2},d_{3}\leqslant h\\
+d_{j}\rm{distincts}\end{subarray}}\frac{1}{X}\sum_{1\leqslant n\leqslant X}\Lambda_{0}(n+d_{1})\Lambda_{0}(n+d_{2})\Lambda_{0}(n+d_{3})$
+$\displaystyle\quad+\sum_{\begin{subarray}{c}1\leqslant d_{1},d_{2}\leqslant h\\
+d_{1}\neq d_{2}\end{subarray}}\frac{3}{X}\sum_{1\leqslant n\leqslant X}\Lambda_{0}(n+d_{1})^{2}\Lambda_{0}(n+d_{2})+\sum_{\begin{subarray}{c}1\leqslant d\leqslant h\end{subarray}}\frac{1}{X}\sum_{1\leqslant n\leqslant X}\Lambda_{0}(n+d)^{3}.$
+Nous notons $M_{3,j}$ la $j$-ième double somme apparaissant dans le développement de $M_{3}(X,h)$. D’après l’hypothèse (1.3) et le Théorème 1.1,
+$\displaystyle M_{3,1}$ $\displaystyle=R_{3}(h)+O\big(h^{3}E_{3}(X,h)/X\big)$
+$\displaystyle={\frac{9}{4}}h(\log h)^{2}\Big(1+O\Big(\frac{(\log_{2}h)^{12}}{\log h}\Big)\Big)+O\big(h^{3}E_{3}(X,h)/X\big).$
+La valeur $\tfrac{9}{4}$ correspond à celle conjecturée par Kuperberg [9][section 5] après des calculs numériques.
+Nous suivons [14] pour estimer $M_{3,2}$, puis $M_{3,3}$. Nous observons que
+$\displaystyle\Lambda_{0}(n+d_{1})^{2}$ $\displaystyle=\Lambda(n+d_{1})\Lambda_{0}(n+d_{1})-\Lambda_{0}(n+d_{1})$
+$\displaystyle=\Lambda(n+d_{1})(\log(n+d_{1})-1)-\Lambda_{0}(n+d_{1})+O\big(\Lambda(n+d_{1})1_{n+d_{1}\notin{\cal P}}\log X\big)$
+$\displaystyle=\Lambda_{0}(n+d_{1})(\log(n+d_{1})-2)+\log(n+d_{1})-1+O\big(\Lambda(n+d_{1})1_{n+d_{1}\notin{\cal P}}\log X\big).$
+La contribution à $M_{3,2}$ du dernier terme est $\ll h^{2}(\log X)^{2}/\sqrt{X}$. Comme $\mathfrak{S}_{0}(\{d_{2}\})=0,$ une sommation d’Abel permet de montrer que la contribution à $M_{3,2}$ du terme $\log(n+d_{1})-1$ est $\ll h(\log X)E_{3}(X,h)/X.$ La contribution à $M_{3,2}$ du premier terme est
+$=\frac{R_{2}(h)}{X}\int_{0}^{X}(\log x-2){\rm d}x+O\big(h^{2}(\log X)E_{3}(X,h)/X\big).$
+D’après (16) de [14], lorsque $B$ est la constante définie dans l’énoncé, pour tout $\varepsilon>0$, nous avons
+$R_{2}(h)=-h(\log h-B-1)+O(h^{1/2+\varepsilon}).$  (5.2)
+Il vient
+$\displaystyle M_{3,2}$ $\displaystyle=-\frac{h}{X}(\log h-B-1)\int_{0}^{X}(\log x-2){\rm d}x+O\big(h^{2}(\log X)E_{3}(X,h)/X+h^{1/2+\varepsilon}\log X\big).$
+De même, nous observons que
+$\displaystyle\Lambda_{0}(n+d)^{3}$ $\displaystyle=\Lambda(n+d)(\Lambda_{0}(n+d)^{2}-\Lambda_{0}(n+d))+\Lambda_{0}(n+d)$
+$\displaystyle=\Lambda(n+d)(\log(n+d)-1)(\log(n+d)-2)+\Lambda_{0}(n+d)$
+$\displaystyle\quad+O\big(\Lambda(n+d)1_{n+d\notin{\cal P}}(\log X)^{2}\big)$
+$\displaystyle=\Lambda_{0}(n+d)\big((\log(n+d)-1)(\log(n+d)-2)+1\big)$
+$\displaystyle\quad+(\log(n+d)-1)(\log(n+d)-2)+O\big(\Lambda(n+d)1_{n+d\notin{\cal P}}(\log X)^{2}\big).$
+La contribution à $M_{3,3}$ du dernier terme est $\ll h^{2}(\log X)^{2}/\sqrt{X}$. Comme $\mathfrak{S}(\{d\})=0,$ la contribution à $M_{3,3}$ du premier terme est $\ll h(\log X)^{2}E_{3}(X,h)/X$. Ainsi
+$\displaystyle M_{3,3}$ $\displaystyle=\frac{h}{X}\int_{0}^{X}(\log x-1)(\log x-2){\rm d}x+O\big(h(\log X)^{2}E_{3}(X,h)/X+h^{2}(\log X)^{2}/X\big).$
+Cela implique bien
+$\displaystyle M_{3}(X,h)=$ $\displaystyle\frac{h}{X}\int_{0}^{X}\big({\tfrac{9}{4}}(\log h)^{2}-3(\log h-B)(\log x)+(\log x)^{2}\big){\rm d}x$
+$\displaystyle+O\big(h(\log h)(\log_{2}h)^{12}+h(h+\log X)^{2}E_{3}(X,h)/X+h^{1/2+\varepsilon}\log X\big).$
+6 Démonstration du Théorème 1.4
+Nous suivons la méthode de Montgomery et Soundararajan [14] en nous concentrant sur les moments d’ordre impair $K=2K^{\prime}+1$ avec $K^{\prime}\geqslant 1.$ À chaque étape, nous reprenons leurs notations sauf que leur $H$ est noté $h$, et leur $h$ sera noté $i.$ Nous n’indiquons pas la dépendance en $K$ des estimations.
+Suivant [14]*eq. (61), nous avons
+$M_{K}(X,h)=\frac{1}{X}\sum_{k=1}^{K}\sum_{\begin{subarray}{c}M_{1},\ldots,M_{k}\\
+M_{j}\geqslant 1\\
+\sum_{j}M_{j}=K\end{subarray}}\binom{K}{M_{1},\ldots,M_{k}}\frac{1}{k!}\sum_{\begin{subarray}{c}d_{1},\ldots,d_{k}\\
+1\leqslant d_{j}\leqslant h\\
+d_{j}\rm{distincts}\end{subarray}}\sum_{1\leqslant n\leqslant X}\prod_{j=1}^{k}\Lambda_{0}(n+d_{j})^{M_{j}},$  (6.1)
+avec
+$\binom{K}{M_{1},\ldots,M_{k}}:=\frac{K!}{M_{1}!\cdots M_{k}!}.$
+Lorsque $m\geqslant 1$, nous notons $\Lambda_{m}(n)=\Lambda(n)^{m}\Lambda_{0}(n)$. Ainsi lorsque $M\geqslant 1,$ nous avons
+$\Lambda_{0}(n)^{M}=\Lambda_{0}(n)(\Lambda(n)-1)^{M-1}=\sum_{m=0}^{M-1}(-1)^{M-m-1}\binom{M-1}{m}\Lambda_{m}(n).$
+En reportant dans (6.1), nous obtenons
+$\begin{split}M_{K}(X,h)=&\sum_{k=1}^{K}\frac{1}{k!}\sum_{\begin{subarray}{c}M_{1},\ldots,M_{k}\\
+M_{j}\geqslant 1\\
+\sum_{j}M_{j}=K\end{subarray}}\binom{K}{M_{1},\ldots,M_{k}}\cr&\times\sum_{\begin{subarray}{c}m_{1},\ldots,m_{k}\\
+0\leqslant m_{j}\leqslant M_{j}-1\end{subarray}}\prod_{j=1}^{k}(-1)^{M_{j}-m_{j}-1}\binom{M_{j}-1}{m_{j}}L_{k}(\mathbf{m}),\end{split}$  (6.2)
+où
+$L_{k}(\mathbf{m}):=\frac{1}{X}\sum_{\begin{subarray}{c}d_{1},\ldots,d_{k}\\
+1\leqslant d_{j}\leqslant h\\
+d_{j}\rm{distincts}\end{subarray}}\sum_{1\leqslant n\leqslant X}\prod_{j=1}^{k}\Lambda_{m_{j}}(n+d_{j}).$
+Pour chaque $\mathbf{m},$ nous introduisons quatre ensembles
+${\cal K}=\{1,\ldots,k\},\quad{\cal H}=\{j\in{\cal K}:m_{j}\geqslant 1\},\quad{\cal I}=\{i\in{\cal K}:m_{i}=0\},\quad{\cal J}\subset{\cal K}$
+et trois cardinaux associés $i={\cal H},$ $k-i={\cal I},$ $j={\cal J}.$ Ainsi
+$\displaystyle\prod_{j\in{\cal I}}\Lambda_{0}(n+d_{j})\prod_{j\in{\cal H}}\Lambda(n+d_{j})$ $\displaystyle=\prod_{i\in{\cal I}}\Lambda_{0}(n+d_{i})\prod_{j\in{\cal H}}\big(\Lambda_{0}(n+d_{j})+1\big)=\sum_{\begin{subarray}{c}{\cal J}\\
+{\cal I}\subset{\cal J}\subset{\cal K}\end{subarray}}\prod_{j\in{\cal J}}\Lambda_{0}(n+d_{j}).$
+L’hypothèse de Hardy et Littlewood fournit lorsque $1\leqslant x\leqslant X$
+$\sum_{n\leqslant x}\prod_{j\in{\cal I}}\Lambda_{0}(n+d_{j})\prod_{j\in{\cal H}}\big(\Lambda_{0}(n+d_{j})+1\big)=x\sum_{\begin{subarray}{c}{\cal J}\\
+{\cal I}\subset{\cal J}\subset{\cal K}\end{subarray}}\mathfrak{S}_{0}({\cal D}_{\cal J})+O(E_{K}(X,h))$
+avec ${\cal D}_{\cal J}:=\{d_{j}\quad(j\in{\cal J})\}.$ Lorsque $\Lambda(n+d_{j})$ est non nul avec $j\in{\cal H}$ (c’est-à-dire $m_{j}\geqslant 1$), soit $n+d_{j}$ est premier et alors le facteur $\Lambda(n+d_{j})^{m_{j}-1}\Lambda_{0}(n+d_{j})=\log(n+d_{j})^{m_{j}-1}(\log(n+d_{j})-1)$, soit $n+d_{j}$ est une puisssance supérieure à $2$ de nombre premier et alors la contribution de ce terme est négligeable puisque $E_{K}(X,h)\geqslant\sqrt{X}$. Nous avons
+$\sum_{j=1}^{k}m_{j}\leqslant\sum_{j=1}^{k}(M_{j}-1)\leqslant K-k.$
+En faisant une intégration par parties et en approchant $\log(n+d_{j})$ par $\log n$, Montgomery et Soundararajan obtiennent
+$\displaystyle\frac{1}{X}\sum_{1\leqslant n\leqslant X}\prod_{j=1}^{k}\Lambda_{m_{j}}(n+d_{j})$ $\displaystyle=\sum_{\begin{subarray}{c}{\cal J}\\
+{\cal I}\subset{\cal J}\subset{\cal K}\end{subarray}}\mathfrak{S}_{0}({\cal D}_{\cal J})\big(I(X,\mathbf{m})+O\big((\log X)^{K-k}(h+E_{K}(X,h))/X\big),$
+où
+$I(X,\mathbf{m}):=\frac{1}{X}\int_{0}^{X}\prod_{j\in{\cal H}}\big((\log x)^{m_{j}-1}(\log x-1)\big){\rm d}x.$
+Suivant [14], nous obtenons grâce à $h\leqslant X^{1/k}$
+$\displaystyle L_{k}(\mathbf{m})=I(X,\mathbf{m})\sum_{\begin{subarray}{c}{\cal J}\\
+{\cal I}\subset{\cal J}\subset{\cal K}\end{subarray}}R_{j}(h)h^{k-j}(1+O(1/h))+O\big(h^{k}(\log X)^{K-k}E_{K}(X,h)/X\big)$
+$\displaystyle=I(X,\mathbf{m})h^{i-1}\big(hR_{k-i}(h)(1+O(1/h))+iR_{k-i+1}(h)\big)+O\big(h^{k}(\log X)^{K-k}E_{K}(X,h)/X\big).$
+Le facteur $i$ devant $R_{k-i+1}(h)$ est le nombre de manière de choisir ${\cal J}$ contenant ${\cal I}$ avec un élement de ${\cal H}$ en plus.
+Nous supposons maintenant $h\geqslant\log X$. Nos hypothèses fournissent pour tout $k\geqslant 1$
+$R_{k}(h)\ll h^{\lfloor k/2\rfloor}(\log h)^{\lceil k/2\rceil}.$
+Puisque $\lfloor(k-i)/2\rfloor+\lceil(k+i)/2\rceil=k$, nous avons donc
+$\displaystyle L_{k}(\mathbf{m})$ $\displaystyle\ll(\log X)^{K-k}h^{\lfloor(k-i)/2\rfloor}(\log h)^{\lceil(k+i)/2\rceil}+h^{K}E_{K}(X,h)/X$
+$\displaystyle\ll(\log X)^{K}\Big(\frac{h}{\log X}\Big)^{\lfloor(k+i)/2\rfloor}\Big(\frac{\log h}{\log X}\Big)^{\lceil(k-i)/2\rceil}+h^{K}E_{K}(X,h)/X$
+$\displaystyle\ll(\log X)^{K}\Big(\frac{h}{\log X}\Big)^{\lfloor(k+i)/2\rfloor}+h^{K}E_{K}(X,h)/X.$
+Comme dans [14], nous remarquons que $k+i\leqslant k-i+\sum_{j}(M_{j}-1)\leqslant K.$ Il est aisé de négliger la contribution des $i$ tels que $k+i<K-1$. Le cas $k+i=K$ correspond au cas $M_{j}=2$ pour tout $j\in{\cal H}$ tandis que le cas $k+i=K-1$ correspond au cas $M_{j}=2$ pour tout $j\in{\cal H}$ sauf pour une valeur où $M_{j}=3.$
+Nous nous plaçons dans le cas où $k+i=K$, $M_{j}-1=m_{j}=1$ pour tout $j\in{\cal H}.$ Ainsi nous avons $2i=2(K-k)\leqslant K$ autrement dit $\tfrac{1}{2}K\leqslant k\leqslant K.$ Dans ce cas, nous avons aussi
+$I(X,\mathbf{m})=\frac{1}{X}\int_{0}^{X}(\log x-1)^{K-k}{\rm d}x=:I_{K-k}(X)=(\log X)^{K-k}\big(1+O(1/\log X)\big).$
+Notant $k^{\prime}=k-K^{\prime}-1$, nous obtenons
+$\displaystyle L_{k}(\mathbf{m})$ $\displaystyle=I_{K-k}(X)h^{K-k-1}\big(hR_{2k-K}(h)(1+O(1/h))+(K-k)R_{2k-K+1}(h)\big)$
+$\displaystyle\quad+O\big(h^{k}(\log X)^{K-k}E_{K}(X,h)\big)$
+$\displaystyle=(-1)^{k^{\prime}+1}Xh^{K^{\prime}}(\log X)^{K^{\prime}-k^{\prime}}(\log h)^{k^{\prime}+1}\big(r_{2k^{\prime}+1}+(K^{\prime}-k^{\prime})\mu_{2k^{\prime}+2}+o(1)\big)$
+$\displaystyle\quad+O\big(h^{k}(\log X)^{K-k}E_{K}(X,h)\big).$
+Nous nous plaçons dans le cas où $k+i=K-1=2K^{\prime}$, $M_{j}-1=m_{j}=1$ pour tout $j\in{\cal H}$ sauf peut être un exception où $M_{j}=3.$ Nous avons $2i+1=2(K-k-1)+1\leqslant K$ et $k+2\leqslant K$ autrement dit $\tfrac{1}{2}(K-1)\leqslant k\leqslant K-2.$ Nous pouvons donc choisir $k=K^{\prime}+k^{\prime}$ avec $0\leqslant k^{\prime}\leqslant K^{\prime}-1.$ Notons que cela implique $K^{\prime}\geqslant 1.$
+Dans ce cas-là, nous avons encore $I(X,\mathbf{m})\sim(\log X)^{K-k}$ et
+$\displaystyle L_{k}(\mathbf{m})$ $\displaystyle=I(X,\mathbf{m})h^{i}R_{k-i}(h)(1+O((\log h)/h))+O\big(h^{k}(\log X)^{K-k}E_{K}(X,h)/X\big)$
+$\displaystyle=(-1)^{k^{\prime}}\mu_{2k^{\prime}}(\log X)^{K^{\prime}+1-k^{\prime}}h^{K^{\prime}}(\log h)^{k^{\prime}}(1+o(1))+O\big(h^{k}(\log X)^{K-k}E_{K}(X,h)/X\big).$
+En reportant dans (6.2), nous obtenons
+$\begin{split}&\frac{M_{K}(X,h)}{h^{K^{\prime}}}\cr=&-(\log h)\sum_{0\leqslant k^{\prime}\leqslant K^{\prime}}(\log X)^{K^{\prime}-k^{\prime}}(-\log h)^{k^{\prime}}\frac{(2K^{\prime}+1)!}{(K^{\prime}+1+k^{\prime})!2^{K^{\prime}-k^{\prime}}}\binom{K^{\prime}+1+k^{\prime}}{K^{\prime}-k^{\prime}}\cr&\qquad\times\big(r_{2k^{\prime}+1}+(K^{\prime}-k^{\prime})\mu_{2k^{\prime}+2}+o(1)\big)\cr&+(\log X)\sum_{0\leqslant k^{\prime}\leqslant K^{\prime}-1}(\log X)^{K^{\prime}-k^{\prime}}(-\log h)^{k^{\prime}}\frac{(2K^{\prime}+1)!(\mu_{2k^{\prime}}+o(1))}{3(K^{\prime}+k^{\prime})!2^{K^{\prime}-k^{\prime}}}\binom{K^{\prime}+k^{\prime}}{K^{\prime}-k^{\prime}}(K^{\prime}-k^{\prime})\cr&+O\big(h\big\{h^{K^{\prime}}+(\log X)^{K^{\prime}}\big\}E_{K}(X,h)/X\big).\end{split}$  (6.3)
+Ici le coefficient $\binom{k}{K-k}=\binom{K^{\prime}+1+k^{\prime}}{K^{\prime}-k^{\prime}}$ permet de compter le nombre de sous-ensembles ${\cal I}$ de $\{1,\ldots,k\}$ de cardinal $k-i=2k-K=k-(K-k)$ tandis que le coefficient $\binom{k}{K-1-k}=\binom{K^{\prime}+k^{\prime}}{K^{\prime}-k^{\prime}}$ permet de compter le nombre de sous-ensembles ${\cal I}$ de $\{1,\ldots,k\}$ de cardinal $k-i=2k+1-K=k-(K-1-k)$. Dans le second cas, il faut choisir l’élément $j\in{\cal H}$ tel que $M_{j}=3$. Il y en a $i=K-k-1=K^{\prime}-k^{\prime}$ manières possibles.
+Nous observons facilement les formules
+$\frac{(2K^{\prime}+1)!}{(K^{\prime}+1+k^{\prime})!2^{K^{\prime}-k^{\prime}}}\binom{K^{\prime}+1+k^{\prime}}{K^{\prime}-k^{\prime}}\big(r_{2k^{\prime}+1}+(K^{\prime}-k^{\prime})\mu_{2k^{\prime}+2}\big)=\mu_{2K^{\prime}+2}(K^{\prime}+\tfrac{1}{2}k^{\prime})\binom{K^{\prime}}{k^{\prime}}$
+et
+$\frac{\mu_{2k^{\prime}}}{(K^{\prime}+k^{\prime})!}\binom{K}{M_{1},\ldots,M_{k}}\binom{K^{\prime}+k^{\prime}}{K^{\prime}+1-k^{\prime}}=\frac{(2K^{\prime}+1)!\mu_{2k^{\prime}}}{3(K^{\prime}+k^{\prime})!2^{K^{\prime}-k^{\prime}}}\binom{K^{\prime}+k^{\prime}}{K^{\prime}+1-k^{\prime}}=\tfrac{1}{3}\mu_{2K^{\prime}+2}\binom{K^{\prime}}{k^{\prime}}.$
+De plus
+$\sum_{0\leqslant k^{\prime}\leqslant K^{\prime}}(K^{\prime}+\tfrac{1}{2}k^{\prime})\binom{K^{\prime}}{k^{\prime}}(\log X)^{K^{\prime}-k^{\prime}}(-\log h)^{k^{\prime}}=K^{\prime}\big(\log(X/h)\big)^{K^{\prime}-1}\log(X/h^{3/2})$
+et
+$\sum_{0\leqslant k^{\prime}\leqslant K^{\prime}-1}(K^{\prime}-k^{\prime})\binom{K^{\prime}}{k^{\prime}}(\log X)^{K^{\prime}-k^{\prime}}(-\log h)^{k^{\prime}}=K^{\prime}\big(\log(X/h)\big)^{K^{\prime}-1}(\log X).$
+Nous en déduisons
+$\begin{split}&\frac{M_{K}(X,h)}{h^{K^{\prime}}}\cr&\qquad=(\tfrac{1}{3}+o(1))\mu_{2K^{\prime}+2}K^{\prime}\big(\log(X/h)\big)^{K^{\prime}-1}\big({\tfrac{9}{4}}(\log h)^{2}-3(\log h)(\log X)+(\log X)^{2}\big)\cr&\qquad\quad+O\big(h\big\{h^{K^{\prime}}+(\log X)^{K^{\prime}}\big\}E_{K}(X,h)/X\big)\cr&\qquad=(\tfrac{1}{3}+o(1))\mu_{2K^{\prime}+2}K^{\prime}\big(\log(X/h)\big)^{K^{\prime}-1}\big(\log(X/h^{3/2})\big)^{2}\cr&\qquad\quad+O\big(h\big\{h^{K^{\prime}}+(\log X)^{K^{\prime}}\big\}E_{K}(X,h)/X\big).\end{split}$  (6.4)
+7 Remerciements
+L’auteur a plaisir à remercier chaleureusement Vivian Kuperberg pour les discussions sur le sujet qu’il a eues avec elle et pour lui avoir signalé une erreur de calcul détectée à l’aide de ChatGPT, Daniel Fiorilli et Florent Jouve pour leurs remarques et encouragements, Gérald Tenenbaum pour sa relecture. L’auteur remercie l’Institut Mittag Leffler pour les excellentes conditions de travail lors de la fin de l’élaboration de ce travail et aussi les organisateurs pour leur invitation. Pendant cette période, l’auteur a été soutenu par une chaire senior de l’Institut Universitaire de France.
+Références
+[1]  W. Banks, K. Ford, T. Tao, Large prime gaps and probabilistic models, Invent. Math. 233 (2023), 1471–1518.
+[2]  T.F. Bloom, V. Kuperberg, Odd moments and adding fractions, https ://arxiv.org/abs/2312.09021.
+[3]  V. Blomer, The average value of divisor sums in arithmetic progressions, Q. J. Math. 59 (2008), no. 3, 275–286.
+[4]  R. de la Bretèche, D. Fiorilli, On a conjecture of Montgomery and Soundararajan, Math. Annalen, 381(1), (2021), 575–591.
+[5]  P.X. Gallagher, On the distribution of primes in short intervals, Mathematika 23, 4–9, (1976) ; Corrigendum, 28, 86 (1981).
+[6]  O. Gorodetsky, K. Matomäki, M. Radziwiłł, B. Rodgers, On the variance of squarefree integers in short intervals and arithmetic progressions, Geom. Funct. Anal. 31 (2021), no. 1, 111–149.
+[7]  G.H. Hardy, J.E. Littlewood, Some problems of ”Partitio numerorum” ; III : On the expression of a number as a sum of primes, Acta Math. 44 (1923), no. 1, 1–70.
+[8]  C. Hooley, A note on square-free numbers in arithmetic progressions, Bull. London Math. Soc. 7 (1975), 133–138.
+[9]  V. Kuperberg, Odd moments in the distribution of primes, Algebra and Number Theory, 19 (4), (2025), 617–666.
+[10]  P. Le Boudec, Affine congruences and rational points on a certain cubic surface, Algebra Number Theory 8 (2014), no. 5, 1259–1296.
+[11]  P. Le Boudec, On the distribution of squarefree integers in arithmetic progressions, Math. Z.  290 (2018), no. 1-2, 421–429.
+[12]  S.-K. Leung, Moments of primes in progressions to a large modulus, https ://arxiv.org/pdf/2402.07941 (2024).
+[13]  R.J. Lemke Oliver, K. Soundararajan, Unexpected biases in the distribution of consecutive primes, Proc. Natl. Acad. Sci. USA 113 (2016), no. 31, E4446–E4454.
+[14]  H.L. Montgomery, K. Soundararajan, Primes in short intervals, Comm. Math. Phys. 252 (2004), no. 1-3, 589–617.
+[15]  H.L. Montgomery, R.C. Vaughan, On the distribution of reduced residues, Ann. of Math. (2) 123 (1986), no. 2, 311–333.
+[16]  R. M. Nunes, Squarefree numbers in arithmetic progressions, J. Number Theory, 153 (2015), 1–36.
+[17]  R. M. Nunes, On the least squarefree number in an arithmetic progression, Mathematika, 63 (2017), no. 2, 483–498.
+[18]  K. Prachar, Über die kleinste quadratfreie Zahleiner arithmetischen Reihe, Monatsh. Math. 62 (1958), 173–176.
+[19]  G. Tenenbaum, Introduction à la théorie analytique et probabiliste des nombres, cinquième édition, Dunod, 2022.
+Institut de Mathématiques de Jussieu-Paris Rive Gauche Université Paris Cité, Sorbonne Université, CNRS UMR 7586 Institut Universitaire de France Case Postale 7012 F-75251 Paris CEDEX 13, France regis.delabreteche@imj-prg.fr       Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

@@ -1,0 +1,1293 @@
+Positive lower density of large prime gaps
+OpenAI
+September 25, 2026
+Abstract
+For every fixed C > 0, we prove that a positive proportion of consecutive prime gaps exceed
+C log p, where p is the smaller prime. The proportion is bounded below for every sufficiently
+large initial segment of the prime sequence, with a constant depending on C. It follows that the
+indices at which pn/n increases have positive lower asymptotic density, answering a question of
+Erdős and Prachar.
+Contents
+1
+Introduction
+1
+2
+From two adjacent intervals to gap counts
+3
+3
+A square with a small marked moment
+5
+4
+Cancellation between adjacent dimensions
+6
+5
+Analytic estimates for the square
+9
+5.1
+Residue classes and the prime mark
+. . . . . . . . . . . . . . . . . . . . . . . . . . .
+10
+5.2
+Fourier evaluation of the density sum . . . . . . . . . . . . . . . . . . . . . . . . . . .
+13
+5.3
+Averaging the singular series . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+15
+5.4
+Evaluation of the square . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+17
+1
+Introduction
+Let pn denote the nth prime and write dn = pn+1 −pn. The prime number theorem identifies log p
+as the average scale of prime gaps near p. Individual gaps can be much larger. Westzynthius proved
+that dn/ log pn is unbounded [18]; the constructions of Erdős and Rankin gave increasingly strong
+quantitative lower bounds for exceptionally large gaps [4, 15]. Modern refinements were obtained
+independently by Ford, Green, Konyagin and Tao and by Maynard [7, 14], followed by their joint
+work [6]. These results concern the size of very large gaps. A lower bound for the largest gap does
+not by itself give a positive proportion of gaps exceeding a fixed multiple of log p.
+We study this frequency question with equal weight on the prime indices. For a set A of positive
+integers, its lower asymptotic density is lim infN→∞|A ∩[1, N]|/N.
+Theorem 1.1. For every fixed real C > 0, there are constants c(C) > 0 and N0(C) such that, for
+every integer N ≥N0(C),
+#{1 ≤n ≤N : pn+1 −pn > C log pn} ≥c(C)N.
+1
+
+The density is ordinary lower density: the bound holds for every sufficiently large initial segment,
+and both constants may depend on the fixed threshold C.
+One consequence concerns successive values of pn/n. Erdős and Prachar asked whether the
+indices at which this ratio increases have positive lower density [5, p. 256].
+Corollary 1.2. The set
+
+n ≥1 : pn
+n < pn+1
+n + 1
+
+has positive lower asymptotic density.
+Proof. The displayed inequality is equivalent to pn+1 −pn > pn/n. The prime number theorem
+gives pn/n ∼log pn. Apply Theorem 1.1 with C = 2 and discard the finitely many indices for which
+pn/n ≥2 log pn.
+Thus the corollary answers the Erdős–Prachar question affirmatively.
+Gap frequency and empty intervals
+The distinction between counting intervals and counting prime gaps is essential. A long gap contains
+many integer starting points of prime-free short intervals. Consequently a positive proportion of
+empty intervals may be accounted for by a sparse set of very long gaps. Bazzanella, Languasco and
+Zaccagnini distinguish the two counting measures explicitly [1]. Their Theorem 5 gives positive prime-
+start proportions for each fixed threshold below 2/3.454 = 0.579038 . . ., whereas their Theorem 3
+reaches some intervals longer than the average prime spacing by counting integer starts. Tao’s
+empty-interval argument [16] also identifies the additional control required to pass from interval
+measure to gap counts.
+Conditional results describe much more of the distribution. Gallagher derived Poisson statistics
+for prime counts in integer-start intervals of length λ log X, for fixed λ > 0, from a uniform Hardy–
+Littlewood prime-tuple hypothesis [8, Theorem 1]. The Poisson-tail results of Jha [12, Theorems 1.4
+and 1.6] treat growing parameter ranges under a stronger uniform tuple hypothesis. The counting
+measures and uniformity assumptions matter in comparing these conclusions with Theorem 1.1.
+The adjacent-interval construction
+We control the number of distinct gaps by requiring a prime just before an empty interval. Fix
+λ > 0, put h = ⌊λ log X⌋, and average over integers X < m ≤2X. We construct a nonnegative
+weight for which a prime in (m, m + h] has substantial weighted probability, whereas the expected
+number of primes in (m + h, m + 2h] is arbitrarily small. One second-moment estimate detects the
+first prime; a separate second-moment estimate converts the resulting weighted mass into a positive
+proportion of ordinary integer starts. The last prime in (m, m + h] then begins a gap longer than h.
+It can be selected by at most h values of m, independently of the length of that gap. This bounded
+multiplicity is the step that turns the interval construction into a count of consecutive gaps.
+The weights are squares of signed sums of smooth divisor sums, each built from divisors of
+shifted integers in the second interval. The test functions make terms involving different shift sets
+orthogonal in the limiting unmarked second moment. At a prime belonging to one of those shift
+sets, the support cutoff forces the corresponding divisor coordinate to equal one in every nonzero
+summand. Removing that shift then couples terms whose sets differ in size by one. The central
+choice is an alternating family for which these neighboring terms nearly cancel. The resulting square
+has positive average but arbitrarily small weighted prime mass in the second interval. A detector
+2
+
+estimate for the first interval has a constant independent of the size of the chosen family, which
+allows the suppression to be made strong enough before the final counting argument.
+The analytic ingredients are smooth divisor-sum correlations, the Bombieri–Vinogradov distribu-
+tion theorem, and an average of the prime-tuple singular series. The distribution theorem originates
+in the work of Bombieri and A. I. Vinogradov [2, 17]. Goldston–Yıldırım’s correlation method is a
+direct antecedent: they square a linear combination of tuple approximations of different cardinalities
+[10, p. 6, equation (2.14) and the preceding paragraph]. Maynard’s smooth multidimensional
+sieve and product-profile construction [13] provide further antecedents. Here the orthogonality
+and coordinate-removal identities reduce the choice of a weight to cancellation between adjacent
+dimensions. All dimensions and test functions are fixed before X tends to infinity; the uniform error
+estimates needed to sum over the shifts are proved in the paper.
+Section 2 first deduces the theorem from a precise weight proposition and proves the passage to
+ordinary index density. Section 3 defines the square and states its moment identities; Section 4 chooses
+the test functions that make the adjacent dimensions cancel. Section 5 proves the general mixed-
+moment estimates, the singular-series average, and the moment identities used in the construction.
+2
+From two adjacent intervals to gap counts
+For an integer X ≥2 and a fixed λ > 0, write
+L = log X,
+h = ⌊λL⌋,
+J = {1, . . . , h},
+I = {h + 1, . . . , 2h}.
+We use the uniform average EXA = X−1 P
+X<m≤2X A(m). Set ϑ(n) = (log n)1{n prime} and
+VB(m) = 1
+L
+X
+b∈B
+ϑ(m + b)
+(B = I, J).
+The condition VB > 0 says exactly that the corresponding interval contains a prime. Moreover,
+VB ≥1 whenever VB > 0, since all its prime arguments exceed X.
+Proposition 2.1 (Weights for adjacent intervals). For each fixed λ > 0 there is a finite constant
+Kλ > 0 with the following property. For every ε > 0, there are weights WX(m) ≥0, defined for
+integers X < m ≤2X, such that
+EXWX −→1,
+EX(WXVJ) −→λ,
+(1)
+lim sup
+X→∞
+EX(WXVI) ≤ε,
+lim sup
+X→∞
+EX(WXV 2
+J ) ≤Kλ,
+(2)
+EXW 2
+X = Oλ,ε(1).
+(3)
+The constant Kλ is independent of ε.
+The construction and proof occupy Sections 3 through 5. We now show why precisely these
+estimates suffice. In particular, the bound in (3) need not be uniform as ε decreases.
+The estimate for EX(WXV 2
+J ) prevents the detected prime mass from being concentrated on too
+little weighted mass. After removing the starts that contain a prime in I, the separate estimate for
+EXW 2
+X prevents the remaining weighted mass from being concentrated on too few ordinary starts.
+This is why only the first constant must be chosen before the suppression tolerance.
+Lemma 2.2. Suppose h ≥1 and that for at least δX integers m ∈(X, 2X], the interval (m, m + h]
+contains a prime and (m + h, m + 2h] contains none. Then at least δX/h distinct primes p ∈
+(X, 2X + h] have a consecutive successor p+ satisfying p+ −p > h.
+3
+
+Proof. For each such m, let p(m) be the last prime in (m, m+h]. There is no prime in (p(m), m+2h],
+so p(m)+ > m + 2h ≥p(m) + h. For a fixed selected prime p, the condition m < p ≤m + h implies
+p −h ≤m ≤p −1. This interval contains exactly h integers. Thus each prime is selected at most h
+times, proving the claim.
+m
+m + h
+m + 2h
+contains a prime
+no primes
+t
+p(m)
+-
+no next prime before m + 2h
+Figure 1: The last prime in the first interval begins a gap longer than h. Its distance from m is at
+most h, which bounds the counting multiplicity even when the next prime is much farther away.
+Proof of Theorem 1.1. Fix C > 0 and choose λ > max{C, 1}. Take ε = λ2/(2Kλ) in Proposition 2.1,
+and fix the resulting weight family. There is a finite constant M > 0 such that EXW 2
+X ≤M for
+every sufficiently large X. Let AX = {VJ > 0} and BX = {VI > 0}. Weighted Cauchy–Schwarz
+gives
+EX(WX1AX) ≥
+ EX(WXVJ)
+2
+EX(WXV 2
+J )
+for all sufficiently large X; its denominator is positive because the numerator tends to λ2 > 0. By
+(1)–(2),
+lim inf
+X→∞EX(WX1AX) ≥λ2
+Kλ
+.
+Since 1BX ≤VI and WX ≥0, it follows that
+lim inf
+X→∞EX(WX1AX\BX) ≥λ2
+Kλ
+−ε =: ∆> 0.
+Another use of Cauchy–Schwarz yields, for every sufficiently large X,
+|AX \ BX|
+X
+≥
+ EX(WX1AX\BX)
+2
+EXW 2
+X
+≥∆2
+4M =: δ > 0.
+This is an ordinary proportion of integer starting points. Lemma 2.2 therefore gives at least
+δX
+h ≥
+δX
+λ log X
+distinct prime starts p ∈(X, 2X + h] with consecutive gap exceeding h. Uniformly on this range,
+log p = log X + O(1) and h = λ log X + O(1). The strict inequality λ > C consequently gives
+h > C log p for every sufficiently large X.
+For an arbitrary sufficiently large integer N, choose X = ⌊pN/3⌋. Then 2X + h < pN, so all
+these prime starts have indices at most N. The prime number theorem gives
+X
+log X ∼
+pN
+3 log pN
+∼N
+3 .
+4
+
+In particular X/ log X ≥N/4 for every sufficiently large N.
+The required count is at least
+δN/(4λ). Thus c(C) = δ/(4λ) > 0 is admissible. All choices preceding X depend only on the fixed
+threshold.
+The rest of the paper proves Proposition 2.1. The task is to make the weighted prime mass in I
+arbitrarily small without losing either the mass of the square or the uniform detector bound in the
+adjacent block J.
+3
+A square with a small marked moment
+We construct the weight in Proposition 2.1 as the square of a signed sum of smooth divisor sums.
+We first define that square and state the exact analytic estimates it satisfies. The next section uses
+their formulas to choose the coefficients and functions; the proofs of the analytic estimates follow in
+Section 5.
+Fix λ > 0, and write
+L = log X,
+h = ⌊λL⌋,
+J = {1, . . . , h},
+I = {h + 1, . . . , 2h}.
+Here X tends to infinity through integers, and EX denotes the average over the integers X < m ≤2X.
+Recall that
+VB(m) = 1
+L
+X
+b∈B
+ϑ(m + b),
+ϑ(n) = (log n)1{n prime}.
+Let µ denote the Möbius function. For a compactly supported function F : [0, ∞)j →R and a tuple
+of distinct shifts b = (b1, . . . , bj), define
+DF (m; b) =
+X
+di|m+bi
+µ(d1) · · · µ(dj)F
+log d1
+L
+, . . . , log dj
+L
+
+.
+The sum runs over positive divisors. The zero-dimensional convention makes DF = F a scalar. A
+symmetric function F allows us to write DF (m; S) for an unordered shift set S.
+Put τ = 1/8, and let k be a positive integer. For 1 ≤j ≤k, take a real symmetric function
+fj ∈C∞
+c
+ {t ∈(0, ∞)j : P
+i ti < τ}
+.
+Allow also a real scalar f0, and set fk+1 = Fk+1 = 0. Define
+Fj(v) =
+Z
+si≥vi (1≤i≤j)
+fj(s) ds,
+F0 = f0,
+(Tfj+1)(t) =
+Z ∞
+0
+fj+1(t, u) du.
+In dimension zero the last expression is a scalar. All norms below are Lebesgue L2 norms on
+nonnegative orthants, with absolute value in dimension zero. On the nonnegative orthant, Fj
+vanishes when P
+i vi ≥τ. Cumulative integration also gives
+(−1)j∂1 · · · ∂jFj = fj.
+(4)
+Thus these complete mixed derivatives vanish on every coordinate face, even though the cumulative
+functions themselves need not.
+Define the signed sum
+Z(m) =
+k
+X
+j=0
+X
+S⊂I
+|S|=j
+DFj(m; S),
+αj = λj
+j! .
+5
+
+The weight will be a positive normalization of Z2. The following analytic statement gives its mass,
+its interaction with the two prime counts, and the second-moment bounds for prime detection and
+removal of the weight. Its explicit formulas identify the remaining choice of the functions fj.
+Proposition 3.1 (Moment identities and a detector bound). Hold λ, k, and the family (fj)0≤j≤k
+fixed. Then, as X →∞,
+EXZ2 −→w :=
+k
+X
+j=0
+αj∥fj∥2
+2,
+EXZ4 = Oλ,k,f(1),
+(5)
+EX(Z2VJ) −→λw,
+EX(Z2VI) −→v := λ
+k
+X
+j=0
+αj∥fj + Tfj+1∥2
+2.
+(6)
+Choose once and for all a real G ∈C∞
+c (R) with G(0) = 1 and G(u) = 0 for u ≥τ, and put
+cG =
+Z ∞
+0
+|G′(u)|2 du,
+C∗= λ + λ2c2
+G.
+For every fixed family as above,
+lim sup
+X→∞
+EX(Z2V 2
+J ) ≤C∗w.
+(7)
+In particular, C∗is independent of k and of the family (fj).
+The formulas distinguish two effects of a prime mark. A prime in J lies outside every subset
+used to build Z, whereas a prime in I alters the sum itself. To see the latter point exactly, fix
+a ∈I. When m + a is prime, every nonzero term from a subset containing a has divisor one in that
+coordinate: the other possible divisor satisfies log(m + a)/L > 1 > τ, so its contribution vanishes by
+the support condition on Fj. Put eFj = Fj + Fj+1(·, 0). Deleting a from each subset that contains it
+therefore gives the exact identity
+Z(m) =
+k
+X
+j=0
+X
+U⊂I\{a}
+|U|=j
+De
+Fj(m; U)
+when m + a is prime.
+(8)
+Each subset occurs once, so deletion introduces no dimension factor. The signed complete mixed
+derivative of eFj is fj + Tfj+1. This explains why the marked form v couples neighboring dimensions.
+The analytic proof evaluates the products in these squares by pairing equal shifts. Any unmatched
+shift sets a coordinate of a complete mixed derivative to zero, so the face vanishing in (4) removes
+its main term. Only matching subsets remain in the limiting quadratic forms, producing the
+squared norms in w and v. The same proof controls the errors and establishes the two different
+second-moment bounds.
+For a family with w > 0, the normalization WX = Z2/w therefore has all the properties in
+Proposition 2.1 except the prescribed smallness of the prime mass in I. That last requirement is
+exactly v/w ≤ε. The next section constructs families with w →1 and v →0, while the detector
+constant C∗remains unchanged.
+4
+Cancellation between adjacent dimensions
+We now choose the functions so that the adjacent-dimension terms in v almost cancel. Product
+functions restricted to a simplex, with the truncation controlled by moments of their squared density,
+also occur in Maynard’s sieve construction [13, Section 7]. Here we combine such functions at a
+short range of dimensions with alternating signs.
+6
+
+Lemma 4.1 (A one-dimensional profile). For every λ > 0 and β > 0, there exists a nonnegative
+g ∈C∞
+c ((0, ∞)) such that
+Z ∞
+0
+g(u)2 du = 1,
+Z ∞
+0
+g(u) du =
+√
+λ,
+µg :=
+Z ∞
+0
+ug(u)2 du < β.
+Proof. For R ≥2, choose a smooth ϕR on (0, ∞), equal to 1/u on [1, R], with 0 ≤ϕR(u) ≤1/u and
+support in [1/2, 2R]. Put
+AR =
+Z
+ϕR,
+BR =
+Z
+uϕR(u)2 du,
+N2
+R =
+Z
+ϕ2
+R.
+Then AR ≥log R, BR ≤log(4R), and 1/2 ≤N2
+R ≤2. Set g0 = ϕR/NR, c = λ/(
+R g0)2, and
+g(u) = c−1/2g0(u/c). Changes of variable give exactly
+Z
+g2 = 1,
+Z
+g =
+√
+λ,
+µg = λBR
+A2
+R
+≤λ log(4R)
+(log R)2 .
+Choose R sufficiently large and then hold it fixed.
+The profile just constructed may have a very large support endpoint and variance. We need only
+their finiteness for this one fixed profile: the dimension will be chosen afterwards. The auxiliary
+limit in the next proposition concerns the constants w and v attached to finite families, before any
+asymptotic in X is taken.
+Proposition 4.2 (Cancellation between high dimensions). For every fixed λ > 0, there are families
+of the type used in Proposition 3.1, with increasing finite maximum dimension k, for which w →1
+and v →0.
+Proof. Fix 0 < β < γ < τ and choose g from Lemma 4.1. Write d = β −µg > 0. Let B be an upper
+endpoint of the support of g, and let s2
+g be the variance of the probability density g2. All these
+quantities are fixed and finite; they need not be bounded uniformly in λ.
+For a large integer k and 0 ≤j ≤k, define
+Qj(t) = kj/2
+jY
+i=1
+g(kti),
+Sj =
+j
+X
+i=1
+ti,
+with Q0 = 1 and S0 = 0. Before imposing the simplex cutoff, these products satisfy
+∥Qj∥2 = 1,
+TQj+1 =
+q
+λ/k Qj
+(0 ≤j < k).
+Since αj/αj+1 = (j +1)/λ, alternating products (−1)jQj/√αj at neighboring levels therefore cancel
+up to the factor 1 −
+p
+(j + 1)/k. We use r neighboring levels near k: the condition r/k →0 makes
+these factors small, while r →∞makes the two endpoint contributions small after normalizing the
+squared mass equally across the levels.
+Take r = ⌊
+√
+k⌋and a = k −r + 1. Choose once and for all a smooth cutoff χ with 0 ≤χ ≤1,
+equal to one on [0, β] and zero on [γ, ∞). At the r indices a ≤j ≤k, set
+fj(t) = (−1)j
+√r√αj
+Qj(t)χ(Sj),
+(9)
+7
+
+and set all other fj, including f0, to zero. Each selected finite family has compact interior support:
+every coordinate is bounded away from zero by a positive support endpoint of g divided by k, and
+the cutoff forces Sj ≤γ < τ.
+The density Q2
+j has total mass one. Under it the variables kti are independent with density g2,
+so, for j ≤k,
+EjSj = jµg
+k
+≤µg,
+Varj(Sj) = js2
+g
+k2 ≤s2
+g
+k .
+Chebyshev’s inequality therefore gives
+1 −s2
+g
+kd2 ≤w = 1
+r
+k
+X
+j=a
+Ej[χ(Sj)2] ≤1.
+(10)
+This proves w →1.
+For a ≤j ≤k −1, substituting u = ktj+1 and using αj/αj+1 = (j + 1)/λ gives
+√αj(fj + Tfj+1)(t) = (−1)jQj(t)
+√r
+
+χ(Sj) −
+s
+j + 1
+λk
+Z ∞
+0
+g(u)χ(Sj + u/k) du
+
+.
+(11)
+For k ≥2B/d, Chebyshev’s inequality gives, uniformly in j ≤k,
+Pj(Sj > β −B/k) ≤4s2
+g
+kd2 .
+On the complementary event every cutoff in (11) equals one. The bracket is then 1 −
+p
+(j + 1)/k,
+whose square is at most (r/k)2. Everywhere, both terms in the bracket lie in [0, 1], since g ≥0,
+R g =
+√
+λ, and j + 1 ≤k; its absolute value is at most one. After summing the r −1 interior terms,
+their total contribution to v/λ is at most
+(r/k)2 + 4s2
+g
+kd2 .
+Here the probability estimate is with respect to Q2
+j, while the coordinate-deletion integral contains
+g(u) du. The passage between them uses no comparison of these measures: on the complementary
+event, Sj + u/k ≤β holds for every u in the support of g. Thus the whole integral has its cutoff
+equal to one pointwise.
+Exactly two further indices can contribute. At the top, j = k, the term is αk∥fk∥2
+2 ≤1/r. At
+the bottom, j = a −1 = k −r, only Tfa occurs, and
+√αa−1Tfa = (−1)aQa−1
+√r
+r a
+λk
+Z ∞
+0
+g(u)χ(Sa−1 + u/k) du.
+Its squared norm is at most a/(kr) ≤1/r. Consequently
+0 ≤v
+λ ≤2
+r +
+r
+k
+2
++ 4s2
+g
+kd2 −→0.
+(12)
+Together with (10), this proves the proposition.
+8
+
+Proof of Proposition 2.1. Fix λ > 0 and one function G as in Proposition 3.1. Set
+Kλ = C∗= λ + λ2c2
+G.
+This choice is independent of ε. Given ε > 0, choose β, γ, g, and χ as in the preceding construction.
+By Proposition 4.2, one can select a single finite k and its family with w > 0 and v/w ≤ε. Freeze
+this family and define
+WX(m) = Z(m)2
+w
+.
+All conclusions follow from Proposition 3.1 by division by w, or by w2 for the second moment. Once
+the construction is chosen in terms of λ and ε, the fixed-family second-moment bound may be
+written Oλ,ε(1).
+The parameter order is essential: the auxiliary limit k →∞produces one family, and only then
+does X →∞. No divisor-sum asymptotic uniform in k is required. For an arbitrary fixed gap
+threshold C > 0, the application in Section 2 chooses a fixed λ > max{1, C} before making these
+choices.
+5
+Analytic estimates for the square
+It remains to prove the moment identities and detector bound in Proposition 3.1. The products in
+Z2 contain two divisor-sum factors, those in Z4 contain four, and the detector estimate uses six.
+We first evaluate all these products in one formula that allows repeated shifts and one prime mark.
+We then average the resulting singular series over the shifts in I and J, and apply the formulas to
+the square. All dimensions, support budgets and functions remain fixed as X tends to infinity.
+The leading coefficient separates into a test-function constant, determined by which coordinates
+share a shift, and a singular series carrying the numerical shifts. This separation is what permits
+the subset expansions of Z to be summed uniformly.
+For a finite set H of distinct integers, put
+νp(H) = |H mod p|,
+S(H) =
+Y
+p
+(1 −νp(H)/p)(1 −1/p)−|H|.
+We set S(∅) = 1. For a nonempty set the product converges: beyond its diameter, the factors are
+1 + O|H|(p−2). It is nonnegative and may be zero. The product is one when |H| = 1.
+Proposition 5.1 (Uniform mixed moments). Put L = log X, where X tends to infinity through
+integers, and let EX denote the average over X < m ≤2X. Fix nonnegative integers j1, . . . , jR.
+For each r, let Fr be a real function on [0, ∞)jr admitting a smooth compactly supported extension
+to Rjr, and suppose that on the orthant it vanishes outside
+v1 + · · · + vjr ≤ρr.
+Here the support budgets ρr ≥0 are fixed. Dimension zero means a scalar, with support budget zero.
+For positive divisors define
+DFr(m; b(r)) =
+X
+dr,ℓ|m+br,ℓ(1≤ℓ≤jr)
+jr
+Y
+ℓ=1
+µ(dr,ℓ)Fr
+ log dr,ℓ
+L
+jr
+ℓ=1
+!
+.
+For jr = 0, this means DFr = Fr.
+9
+
+Let Γ = {(r, ℓ) : 1 ≤r ≤R, 1 ≤ℓ≤jr}, and fix a surjection κ : Γ →{1, . . . , t}. Write
+Mi = κ−1({i}). Take distinct integer shifts a1, . . . , at with |ai| ≤DLB, where D > 0 and B ≥1 are
+fixed, and set br,ℓ= aκ(r,ℓ). Choose δ ∈{0, 1}. In the marked case take one more shift a0, distinct
+from these and satisfying the same bound. Put
+(χδ(m), H) =
+(
+(1, {a1, . . . , at}),
+δ = 0,
+(ϑ(m + a0), {a0, a1, . . . , at}),
+δ = 1,
+ϑ(n) = (log n)1{n prime}.
+Assume P
+r ρr < 1 if δ = 0, and P
+r ρr < 1/2 if δ = 1. Then there is a real constant C, depending
+only on the functions and κ, such that
+EX
+"
+χδ(m)
+Y
+r
+DFr(m; b(r))
+#
+= L−t n
+S(H)C + O
+
+L−1/2(log L)Ao
+.
+(13)
+Here A is a fixed finite number depending only on P
+r jr; the implied constant may depend on all the
+fixed data, but is uniform in the actual shifts. In particular the error is additive when S(H) = 0.
+If each |Mi| is at most two, the constant is
+C =
+Z Y
+r
+
+(−1)jr∂1 · · · ∂jrFr
+  (yκ(r,ℓ))jr
+ℓ=1
+
+Y
+i: |Mi|=2
+dyi,
+(14)
+where yi = 0 for |Mi| = 1, and each integrated variable ranges over [0, ∞). The zero-dimensional
+derivative is the original scalar. When Γ is empty, take t = 0 and C = Q
+r Fr.
+The integer t counts distinct numerical shifts, whereas P
+r jr counts divisor coordinates with
+repetitions. The power L−t is determined by the former. Repetitions are recorded by the fibers Mi
+and affect the constant C. For two divisor-sum factors whose individual shift tuples have distinct
+entries, these fibers have size at most two. Products of four such factors may have larger fibers;
+their estimates will use the general finiteness assertion rather than the displayed derivative formula.
+The marked formula retains the same power L−t, consistent with ϑ(m + a0) having average tending
+to one. The additional factor L−1 in VB is supplied when the marked shifts are summed.
+The scalar divisor-sum correlations of Goldston–Yıldırım [9, 10] and Tao’s smooth Fourier
+formulation, described by Maynard [13, Section 6, p. 404] motivate this calculation. We include its
+proof because coupled smooth functions, arbitrary equality patterns and an additive error uniform
+in logarithmic shifts are needed here. The choice of smooth cutoffs was also informed by the analysis
+of smoothing and high moments of divisor sums by Granville–Koukoulopoulos–Maynard [11]. This
+is motivation for the cutoff choice, not a source of the mixed-moment proposition proved here.
+5.1
+Residue classes and the prime mark
+Our objective is to replace a product of divisor sums, possibly weighted by one shifted prime, by an
+explicit finite density sum. We use the ordinary endpoint Bombieri–Vinogradov theorem in the form
+recorded by Bombieri, Friedlander and Iwaniec [3, p. 206, equation (1.4)]; their ψ notation is defined
+on p. 204. The additional divisor weights and endpoint shifts required here are handled below.
+We retain the notation of Proposition 5.1 and put HX = DLB. The two arithmetic lemmas
+below also allow B ≥0. Negative shifts cause no difficulty, since all shifted arguments are positive
+for sufficiently large X. We write Λ for the von Mangoldt function, φ(q) for Euler’s totient, ω(q) for
+the number of distinct prime divisors of q, d(q) for the number of positive divisors, and ζ for the
+Riemann zeta function.
+10
+
+Lemma 5.2 (Weighted distribution with uniform shifted endpoints). Assume the Bombieri–
+Vinogradov theorem: for every A > 0 there is b(A) > 0 such that
+X
+q≤x1/2(log x)−b(A)
+max
+(c,q)=1
+ψ(x; q, c) −
+x
+φ(q)
+ ≪A x(log x)−A.
+(15)
+Here ψ(x; q, c) = P
+n≤x, n≡c (mod q) Λ(n), and q = 1 is included. Fix 0 ≤σ < 1/2, K ≥1, and define
+EX(q) =
+max
+a∈Z, |a|≤HX
+(c,q)=1
+
+X
+X+a<n≤2X+a
+n≡c
+(mod q)
+ϑ(n) −
+X
+φ(q)
+
+.
+For every A > 0,
+X
+q≤Xσ
+µ2(q)Kω(q)EX(q) ≪A,σ,K,D,B XL−A.
+(16)
+The conventions are ω(1) = 0, K0 = 1, and φ(1) = 1.
+Proof. At either endpoint x = X, 2X, the range q ≤Xσ is contained in the range of (15) for every
+fixed logarithmic saving once X is sufficiently large. Removing proper prime powers from a ψ-sum
+costs at most
+X
+pj≤3X, j≥2
+log p ≪X1/2L2
+in each residue class. Indeed there are O(X1/2L) pairs p, j ≥2, and each summand is O(L).
+Translating the two endpoints through any |a| ≤HX costs O((HX + 1)L), uniformly in the residue
+class. Thus, writing Q = ⌊Xσ⌋, for every A0 > 0,
+X
+q≤Q
+EX(q) ≪A0 XL−A0 + Q{X1/2L2 + (HX + 1)L} ≪A0,σ,D,B XL−A0.
+(17)
+The last absorption uses the fixed strict inequality σ < 1/2. The same bound controls the maximum
+over all shifts at once; no union bound over shifts is used.
+An interval of length X contains at most X/q + 1 integers in one residue class. Also
+q
+φ(q) =
+Y
+p|q
+p
+p −1 ≤2ω(q) ≤d(q).
+Since q ≤Q < X for large X, these two facts give
+EX(q) ≪X
+q {L + d(q)}.
+(18)
+For every fixed real T ≥1,
+X
+q≤Q
+µ2(q)T ω(q)
+q
+≤
+Y
+p≤Q
+(1 + T/p) ≪T LcT
+(19)
+for a finite constant cT . The elementary bound P
+p≤y 1/p = O(log log(3y)) suffices: for y ≥2,
+compare 1/p ≤ep−1−1/ log y with log ζ(1+1/ log y), and bound ζ(1+u) ≤1+1/u. No prime-number
+theorem is needed for this estimate.
+11
+
+As squarefree q satisfy d(q) = 2ω(q), (18)–(19) imply, for some finite cK,
+X
+q≤Q
+µ2(q)K2ω(q)EX(q) ≪K XLcK.
+Cauchy–Schwarz, applied to the nonnegative numbers EX(q), therefore gives
+X
+q≤Q
+µ2(q)Kω(q)EX(q) ≤
+
+X
+q≤Q
+EX(q)
+
+
+1/2 
+X
+q≤Q
+µ2(q)K2ω(q)EX(q)
+
+
+1/2
+≪XL(cK−A0)/2.
+Choose A0 ≥cK + 2A. This proves (16).
+Lemma 5.3 (Exact density sum and arithmetic error). Use the notation and support assumptions
+of Proposition 5.1; this lemma requires only bounded functions Fr and also allows B ≥0 in the shift
+bound HX = DLB. Put M = |Γ| and σ = P
+r ρr. As in the proposition, assume σ < 1 when δ = 0
+and σ < 1/2 when δ = 1.
+For a squarefree divisor tuple d = (dγ)γ∈Γ, put q = [dγ : γ ∈Γ], with q = 1 when M = 0. Call
+the tuple compatible if, for every p | q, the shifts bγ with p | dγ have one common residue modulo p.
+When δ = 1, require this residue to differ from a0 mod p. Set
+ρδ(d) =
+
+
+
+
+
+Y
+p|q
+(p −δ)−1,
+d compatible,
+0,
+otherwise,
+and define the finite density sum
+Aδ =
+X
+d squarefree
+ρδ(d)
+Y
+γ∈Γ
+µ(dγ)
+Y
+r
+Fr
+ log dr,ℓ
+L
+jr
+ℓ=1
+!
+.
+(20)
+Empty products are one. For every A > 0, uniformly in the allowed shifts,
+EX
+"
+χδ(m)
+Y
+r
+DFr(m; b(r))
+#
+= Aδ + OA(L−A).
+(21)
+The implied constant may depend on the fixed functions, dimensions, support budgets, D, B, A. For
+δ = 0 and M ≥1, the error is
+O
+ Xσ−1(1 + log X)M−1 Y
+r
+∥Fr∥∞
+.
+(22)
+Proof. Expand the product of divisor sums. Möbius factors kill all nonsquarefree divisors. Whenever
+the product of the Fr’s is nonzero, the support hypothesis gives
+jr
+Y
+ℓ=1
+dr,ℓ≤Xρr
+for every r,
+q ≤
+Y
+γ
+dγ ≤Xσ.
+(23)
+This uses the budget of the sum of the coordinates in each factor, and does not impose a budget on
+the dimension.
+For a squarefree tuple, the conditions dγ | m + bγ prescribe at prime p | q the residues m ≡−bγ
+(mod p) for all selected coordinates. These congruences are inconsistent unless the selected shifts
+12
+
+agree modulo every p | q. When they agree, the Chinese remainder theorem prescribes exactly one
+class m (mod q). In the unmarked case this is precisely compatibility, and the count is X/q + O(1),
+with an absolute constant in the O(1).
+When M ≥1, the number of positive integer tuples whose product is at most Y ≥1 is at most
+Y
+
+X
+d≤Y
+1
+d
+
+
+M−1
+≤Y (1 + log Y )M−1.
+(24)
+Indeed, fix the first M −1 entries and bound the number of possible last entries by Y divided by
+their product, then enlarge each preceding summation to d ≤Y . Apply (24) with Y = Xσ, multiply
+the O(1) count error by Q
+r ∥Fr∥∞, and divide by X. This proves (22), hence (21) in the unmarked
+case. If M = 0, the unmarked average and (20) are both exactly Q
+r Fr.
+For the marked case, put n = m + a0. On a residue class satisfying these divisor congruences,
+the residue of n (mod p) is a0 −bγ whenever p | dγ. Consequently this class is reduced modulo q
+exactly when the additional marked compatibility condition holds. If it is not reduced, a prime n in
+that class would have to be a prime divisor of q, hence satisfy n ≤q. But (23) and σ < 1/2 give
+n ≥X −HX > Xσ ≥q
+for large X. The marked sum on a nonreduced class is therefore exactly zero, not an unestimated
+exceptional term. On a reduced class, the marked sum is
+X
+φ(q) + O(EX(q)).
+Since q is squarefree, φ(q) = Q
+p|q(p −1), proving the main density factor in (20).
+For fixed squarefree q, each prime dividing q must be assigned to a nonempty subset of the
+M divisor coordinates. There are at most (2M −1)ω(q) ≤(2M)ω(q) choices if M ≥1; support and
+compatibility only reduce this count. The empty tuple, if M = 0, has q = 1 and is handled directly
+by the same bound with K = 1. Thus the total normalized error is at most
+Q
+r ∥Fr∥∞
+X
+X
+q≤Xσ
+µ2(q)(2M)ω(q)EX(q),
+which is OA(L−A) by Lemma 5.2. This proves the marked case, including all scalar factors and the
+wholly zero-dimensional case.
+5.2
+Fourier evaluation of the density sum
+The residue-class calculation has controlled the prime-counting error. It remains to evaluate its
+finite density sum, separating a constant determined by the test functions from the singular series
+of the shifts.
+Proof of Proposition 5.1. Let M = |Γ|. By Lemma 5.3, it remains to evaluate Aδ from (20): the
+arithmetic error is ON(L−N) for every fixed N. If M = 0, that sum is exactly Q
+r Fr, and the
+assertion follows. We henceforth assume M > 0.
+Choose a smooth compact extension eFr of each positive-dimensional function and define its
+Fourier transform by
+Φr(u) = (2π)−jr
+Z
+Rjr e
+P
+ℓvℓeFr(v)eiu·v dv.
+13
+
+The function Φr is Schwartz, and Fourier inversion gives exactly
+Fr(v) =
+Z
+Rjr Φr(u)e−P
+ℓ(1+iuℓ)vℓdu
+(v ∈[0, ∞)jr).
+(25)
+For scalar factors use the scalar itself. Put Φ = Q
+r Φr, zγ = (1 + iuγ)/L, and zS = P
+γ∈S zγ.
+Insert (25) into the density sum (20), retaining the sum over all squarefree tuples. The following
+bound justifies moving that sum inside the integrals:
+X
+d
+ρδ(d)
+Y
+γ
+d−1/L
+γ
+≤
+Y
+p
+(1 + CMp−1−1/L) ≪M LCM .
+(26)
+Indeed 1/(p −δ) ≤2/p, every nonempty selected subset contributes at most p−1/L, and there are at
+most 2M −1 subsets. Moreover P
+p p−1−ε ≤log ζ(1 + ε) ≤log(1 + 1/ε). Multiplication by the finite
+integral
+R |Φ| proves absolute convergence of the sum-integral interchange.
+Call a nonempty subset S ⊂Γ allowed at p if its shifts satisfy the same compatibility and
+mark-exclusion conditions. The exact Euler factor is then
+Pp(z) = 1 +
+1
+p −δ
+X
+S allowed at p
+(−1)|S|p−zS,
+Aδ =
+Z
+Φ(u)
+Y
+p
+Pp(z) du.
+By (26) and Schwartz decay, the part of this integral where maxγ |uγ| >
+√
+L is ON(L−N) for every
+fixed N. All subsequent comparisons are made on the complementary region.
+The factors carrying the zeta poles are
+Bp(z) =
+tY
+i=1
+Y
+∅̸=S⊂Mi
+(1 −p−1−zS)−(−1)|S|,
+Hp(z) = Pp(z)/Bp(z).
+For ℜzγ ≥0, all denominators in this expression have absolute value at least 1/2, and |Hp(z)| ≤
+exp(CM/p). If distinct shifts in H have distinct residues modulo p, the allowed subsets are exactly
+the nonempty subsets of the individual fibers Mi. Matching the terms of order p−1 gives
+Hp(z) = 1 + OM(p−2),
+(27)
+uniformly for ℜzγ ≥0.
+At z = 0, summing signs over the nonempty subsets of each occupied allowed residue class gives
+Pp(0) = p −νp(H)
+p −δ
+,
+Bp(0) = (1 −1/p)t.
+It follows that Hp(0) is the local factor of S(H). This identity holds also when that factor is zero.
+We now compare the product of the Hp’s additively with its value at zero.
+Take Y
+=
+max(2, 2DLB). For p ≤Y , differentiation along the segment from zero to z gives
+|Hp(z) −Hp(0)| ≪M L−1/2 log p
+p
+.
+For example, |p−zS −1| ≤|zS| log p on that segment, while the denominators stay bounded away
+from zero. Each mixed partial product in the additive telescoping identity is at most
+exp
+
+CM
+X
+p≤Y
+1/p
+
+≪M (log Y )C′
+M .
+14
+
+Using even the elementary bound P
+p≤Y (log p)/p ≤P
+n≤Y (log n)/n = O((log Y )2), we obtain an
+error O(L−1/2(log L)A) for the finite product. For p > Y there are no collisions of distinct shifts, so
+(27) shows that both remaining tail products are 1 + OM(1/Y ). Consequently
+Y
+p
+Hp(z) = S(H) + O
+
+L−1/2(log L)A
+,
+S(H) ≪(log L)A.
+(28)
+This argument never divides by a possibly zero local singular-series factor.
+It remains to evaluate the zeta factors. Absolute Euler products for ℜzγ > 0 give
+Y
+p
+Bp(z) =
+tY
+i=1
+Y
+∅̸=S⊂Mi
+ζ(1 + zS)(−1)|S|.
+Write wγ = 1 + iuγ and
+Ki(u) =
+Y
+∅̸=S⊂Mi
+
+X
+γ∈S
+wγ
+
+
+(−1)|S|+1
+.
+The pole expansion ζ(1 + z) = z−1(1 + O(|z|)) and the identity P
+∅̸=S⊂Mi(−1)|S| = −1 imply
+Y
+p
+Bp(z) = L−t Y
+i
+Ki(u){1 + OM(L−1/2)}.
+(29)
+Every denominator in Ki has positive integer real part, so the product of the Ki has at most
+polynomial growth. Thus
+C =
+Z
+RM Φ(u)
+Y
+i
+Ki(u) du
+is absolutely convergent. Integrating (28) and (29) against the Schwartz transform, then restoring
+the negligible frequency tails, proves (13). The constant is real by conjugation under u 7→−u.
+Finally, a singleton fiber contributes wγ, and a double fiber contributes
+wγwγ′
+wγ + wγ′ = wγwγ′
+Z ∞
+0
+e−(wγ+wγ′)yi dyi.
+After taking absolute values, the new variables contribute e−2P
+i yi; the remaining factor is a
+Schwartz function times a fixed polynomial. Fubini therefore applies. Recombining the Fourier
+integrals by differentiating (25) proves (14).
+5.3
+Averaging the singular series
+We next average the numerical-shift factor in Proposition 5.1. The following form allows different
+coordinates to range over either of the two blocks. It is a box version of Gallagher’s singular-series
+mean [8, p. 5, equation (3)]. We give a self-contained proof by truncating the Euler product; no
+statement about the distribution of primes in individual short intervals is assumed.
+Lemma 5.4 (Singular series in boxes). Fix an integer s ≥0 and a constant K ≥1. For each
+positive integer h, let I1, . . . , Is be intervals of h consecutive integers, all contained in an interval of
+diameter at most Kh. Then, as h →∞,
+X
+ai∈Ii (1≤i≤s)
+a1,...,as distinct
+S({a1, . . . , as}) = hs(1 + o(1)).
+15
+
+The error is uniform in the intervals subject to this condition, with s, K fixed. Here As denotes a
+fixed finite constant depending only on s. In fact the normalized sum differs from one by
+Os,K(1/ log log h) + Os
+ h−1/2(log log h)As.
+Proof. The cases s = 0, 1 are immediate. Otherwise let y = (1/4) log h and Q = Q
+p≤y p. The prime
+number theorem gives Q ≤h1/2 for large h. For all tuples, including those with equal entries, define
+Sy(a) =
+Y
+p≤y
+(1 −νp({a1, . . . , as})/p)(1 −1/p)−s.
+The exponent remains −s even on tuples with collisions. For independent uniform residues a1, . . . , as
+modulo a prime p, averaging over an additional uniform residue x gives
+E(1 −νp/p) = P(ai ̸= x for every i) = (1 −1/p)s.
+The Chinese remainder theorem therefore shows that Sy has exactly mean one on complete residue
+tuples modulo Q.
+A uniform integer in a length-h interval has residue distribution modulo Q within total variation
+O(Q/h) of uniform. The elementary bound P
+p≤y 1/p = O(log log(3y)) used above gives
+0 ≤Sy(a) ≤
+Y
+p≤y
+(1 −1/p)−s ≪s (log y)As.
+It follows that
+h−s X
+ai∈Ii
+Sy(a) = 1 + Os
+ (Q/h)(log y)As.
+There are Os(hs−1) tuples with equal entries, so deleting them changes this normalized mean by at
+most Os(h−1(log y)As).
+For a distinct tuple put ∆= Q
+i<j |ai −aj|, a positive integer. For y > 2s every factor of the tail
+Ty(a) =
+Y
+p>y
+(1 −νp/p)(1 −1/p)−s
+is positive. A prime not dividing ∆has νp = s and a local factor 1 + Os(p−2); the logarithm of a
+remaining factor is Os(1/p). Hence
+| log Ty| ≪s
+1
+y +
+X
+p>y
+p|∆
+1
+p ≤Cs
+1
+y + log ∆
+y log y
+
+.
+Since log ∆≤
+ s
+2
+ log(Kh), this gives, uniformly in the distinct tuples,
+Ty(a) = 1 + Os,K(1/ log log h).
+Now use the identity S({a1, . . . , as}) = Sy(a)Ty(a) and the nonnegative truncated mean. This
+identity is valid also if a small-prime factor vanishes; no quotient by Sy is taken. The stated error
+follows from Q ≤h1/2 and log y ≍log log h.
+When the shifts are summed, an equality pattern with t distinct unmarked shifts has O(ht)
+assignments in fixed blocks of length h ≍L. Thus the uniform error in Proposition 5.1, summed
+over that pattern, is O(L−1/2(log L)A) = o(1). If one additional distinct prime shift is summed and
+its weight divided by L, there are O(ht+1) assignments and the same conclusion holds. Only finitely
+many patterns occur for a fixed family of functions. The family is chosen before X tends to infinity.
+16
+
+5.4
+Evaluation of the square
+We now apply the correlation formula and singular-series mean to the functions constructed in
+Section 3. The signed complete mixed derivative of each cumulative function is fj, as in (4); its
+vanishing on coordinate faces will leave only matching subsets in the quadratic moments.
+The support restrictions in the moment formula apply to the sum of the support budgets of the
+factors, independently of their dimensions. For the present choice τ = 1/8, the required uses are as
+follows:
+Quantity
+Moment used
+Total support budget
+EXZ2
+unmarked
+2τ < 1
+EX(Z2VB), B = I, J
+one prime mark
+2τ < 1/2
+EXZ4
+unmarked
+4τ < 1
+Detector off-diagonal terms
+unmarked
+6τ < 1
+The last line uses divisor-sum majorants for the two possible primes in J. It therefore requires no
+asymptotic formula with two prime marks.
+Proof of Proposition 3.1. First we check the smoothness and support needed by the moment formula.
+Extend fj by zero to Rj. Its cumulative integral is smooth on Rj, and multiplication by smooth
+coordinate cutoffs that equal one near [0, ∞) and vanish below −1 makes it compactly supported
+without changing its orthant values or derivatives. Indeed, the cumulative integral already vanishes
+when any coordinate exceeds an upper support bound of fj. On the nonnegative orthant, Fj
+vanishes if P
+i vi ≥τ, and its signed complete mixed derivative is given by (4). This derivative is
+zero on every coordinate face. For j ≥1, Tfj+1 has the same smoothness, interior-support, and
+face-vanishing properties.
+Expand Z2 over pairs of subsets S, T ⊂I. Any shift in S △T occurs once and sets a coordinate
+of one of the functions in (4) to zero. Its main coefficient is therefore zero. If S = T has size j, the
+coefficient is ∥fj∥2
+2. Averaging the singular series and using
+ h
+j
+
+Lj −→αj
+proves the first limit in (5). With a prime mark in J, the same matching rule applies and
+h
+ h
+j
+
+Lj+1 −→λαj.
+The two divisor factors have total support 2τ < 1/2, so the marked moment formula proves the first
+limit in (6).
+For an internal mark a ∈I, the exact deletion identity (8) replaces Fj by eFj = Fj + Fj+1(·, 0)
+on the prime event. Deletion is a bijection, so no extra dimension factor occurs. The support radius
+of eFj is still τ, and its signed complete mixed derivative is fj + Tfj+1. It vanishes on coordinate
+faces when j ≥1. Apply the external marked formula to these functions. Only equal subsets U
+survive, and
+h
+ h−1
+j
+
+Lj+1
+−→λαj.
+This proves the formula for v, including the scalar term λ|f0 +
+R f1|2.
+The equality-pattern estimate preceding this subsection justifies summing the errors in these
+limits. Applied to Z4, the same argument uses four divisor factors, total support 4τ < 1, and only
+17
+
+finiteness of their pattern constants. Bounded averages of the singular series then give the second
+assertion in (5).
+It remains to prove a detector estimate whose constant is independent of the chosen family. Write
+qX = log(2X + 2h)/L = 1 + o(1). At a relevant prime m + b, we have DG(m; b) = 1. Consequently,
+pointwise,
+ϑ(m + b)
+L
+≤qXDG(m; b)2,
+ϑ(m + b)
+L
+2
+≤qX
+ϑ(m + b)
+L
+.
+The first inequality holds at composites as well, since its left side is zero. Because Z2 ≥0, these
+inequalities give
+EX(Z2V 2
+J ) ≤qXEX(Z2VJ)
++ q2
+X
+X
+b,c∈J
+b̸=c
+EX
+Z2DG(m; b)2DG(m; c)2.
+An off-diagonal summand contains six divisor factors, with total support 6τ < 1. The shifts b, c are
+paired and lie outside I. The two subsets from Z2 must again be identical. For their common size j,
+the coefficient is c2
+G∥fj∥2
+2. The pair (b, c) is ordered, and
+h(h −1)
+ h
+j
+
+Lj+2
+−→λ2αj.
+Thus the off-diagonal sum tends to λ2c2
+Gw. Together with (6), this proves (7). Although the
+convergence rates may depend on the fixed family, the resulting C∗does not.
+References
+[1] Danilo Bazzanella, Alessandro Languasco, and Alessandro Zaccagnini. Prime numbers in
+logarithmic intervals. Transactions of the American Mathematical Society, 362:2667–2684,
+2010.
+[2] Enrico Bombieri. On the large sieve. Mathematika, 12(2):201–225, 1965.
+[3] Enrico Bombieri, John B. Friedlander, and Henryk Iwaniec. Primes in arithmetic progressions
+to large moduli. Acta Mathematica, 156:203–251, 1986.
+[4] Paul Erdős. On the difference of consecutive primes. The Quarterly Journal of Mathematics,
+6:124–128, 1935.
+[5] Paul Erdős and Karl Prachar. Sätze und Probleme über pk/k. Abhandlungen aus dem
+Mathematischen Seminar der Universität Hamburg, 25:251–256, 1962.
+[6] Kevin Ford, Ben Green, Sergei Konyagin, James Maynard, and Terence Tao. Long gaps
+between primes. Journal of the American Mathematical Society, 31(1):65–105, 2018.
+[7] Kevin Ford, Ben Green, Sergei Konyagin, and Terence Tao. Large gaps between consecutive
+prime numbers. Annals of Mathematics, 183(3):935–974, 2016.
+[8] Patrick X. Gallagher. On the distribution of primes in short intervals. Mathematika, 23(1):4–9,
+1976. Corrigendum concerning Theorem 2: Mathematika 28 (1981), no. 1, 86,
+doi:10.1112/S0025579300015382.
+18
+
+[9] D. A. Goldston and C. Y. Yıldırım. Higher correlations of divisor sums related to primes I:
+Triple correlations. Integers, 3:A05, 2003. 66 pp.
+[10] Daniel A. Goldston and Cem Y. Yıldırım. Small gaps between primes I.
+arXiv:math/0504336v1, 2005. Version 1, 16 April 2005. Published as Higher correlations of
+divisor sums related to primes III: small gaps between primes, Proc. London Math. Soc. (3) 95
+(2007), no. 3, 653–686, doi:10.1112/plms/pdm021.
+[11] Andrew Granville, Dimitris Koukoulopoulos, and James Maynard. Sieve weights and their
+smoothings. Annales scientifiques de l’École Normale Supérieure, 54(5):1089–1177, 2021.
+[12] Abhishek Jha. The Poisson Tail Conjecture for primes in short intervals. arXiv:2605.23014v2,
+2026. Version 2, 12 September 2026.
+[13] James Maynard. Small gaps between primes. Annals of Mathematics, 181(1):383–413, 2015.
+Published version.
+[14] James Maynard. Large gaps between primes. Annals of Mathematics, 183(3):915–933, 2016.
+[15] R. A. Rankin. The difference between consecutive prime numbers. Journal of the London
+Mathematical Society, 13(4):242–247, 1938.
+[16] Terence Tao. Answer to: Positive proportion of logarithmic gaps between consecutive primes.
+MathOverflow, answer 332888, May 2019. Accessed 25 September 2026.
+[17] A. I. Vinogradov. The density hypothesis for Dirichlet L-series. Izvestiya Akademii Nauk
+SSSR. Seriya Matematicheskaya, 29(4):903–934, 1965. In Russian; correction, vol. 30 (1966),
+no. 3, pp. 719–720, Math-Net correction record.
+[18] E. Westzynthius. Über die verteilung der zahlen, die zu den n ersten primzahlen teilerfremd
+sind. Commentationes Physico-Mathematicae, 5(25):1–37, 1931.
+19

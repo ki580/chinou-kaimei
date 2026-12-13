@@ -1,0 +1,368 @@
+Correlation of the Rudin–Shapiro              Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract
+1 Introduction
+1.1 Notations
+1.2 Correlation measure
+1.3 Rudin–Shapiro sequence
+1.4 Purpose of this paper
+2 Results
+3 Preliminaries
+4 Proof of
+5 Proof of
+5.1 First statement of  and $k$ even
+5.2 First statement of  and $k$ odd
+5.3 Second statement of
+6 Related open problems
+References      License: arXiv.org perpetual non-exclusive license   arXiv:2306.10629v1 [math.NT] 18 Jun 2023
+Correlation of the Rudin–Shapiro
+sequence along prime numbers
+Pierre Popoli Université de Lorraine, CNRS, IECL, F-54000 Nancy, France pierre.popoli@univ-lorraine.fr   Contents
+1 Introduction
+2 Results
+3 Preliminaries
+4 Proof of
+5 Proof of
+6 Related open problems
+References †† Keywords: exponential sums, prime numbers, Rudin–Shapiro sequence, correlations. Abstract
+The correlation measure of order $k$ is a measure of pseudorandomness that quantifies the similarity between a sequence and its shifts. It is known that the correlation of order $4$ is large for the Rudin–Shapiro sequence despite having nice pseudorandom properties with respect to the correlation of order $2$. In this paper, we prove a radically different behavior along the subsequence of prime numbers and continue the investigation towards the pseudorandomness of subsequences of automatic sequences. This result generalizes the result of Aloui, Mauduit, and Mkaouar (2021) about the correlation of the sum of digits function along prime numbers.
+1 Introduction
+1.1 Notations
+In this paper, we write $\mathbb{N}=\{0,1,2,\ldots\}$, and the variable $p$ denotes a prime number. We write $e(x)=\exp(2\pi ix)$ for any real number $x$. For $n\in\mathbb{N}$, $v_{p}(n)$ stands for the $p$-adic valuation of $n$, i.e.
+$\displaystyle v_{p}(n)=\max\{\nu\in\mathbb{N}:p^{\nu}\mid n\}.$
+We denote by $\Lambda$ the von Mangoldt function, that is $\Lambda(n)=\ln p$ if $n=p^{\nu}$ for some $\nu\geq 1$, and $\Lambda(n)=0$ if $n$ is not a prime power. We further denote by $\pi(x)$ the number of primes $p\leq x$ and $\pi(x;m,\ell)$ the number of prime $p\leq x$ that are congruent to $\ell\pmod{m}$ for some coprime pair $(\ell,m)\in\mathbb{N}\times\mathbb{N}$, $m\geq 1$. For $\alpha=(\alpha_{0},\ldots,\alpha_{k})\in\mathbb{R}^{k+1}$, we denote
+$\displaystyle\tilde{\alpha}=\sum\limits_{j=1}^{k}j\alpha_{j},\qquad\tilde{\alpha_{i}}=\sum\limits_{j=i}^{k}\alpha_{j},\quad 0\leq i\leq k.$
+For two vectors $a,b\in\mathbb{R}^{k}$, we denote by $a\cdot b=\sum_{i=1}^{k}a_{i}b_{i}$ the euclidean inner product. For any real $x$, we define $\lVert x\rVert$ as the distance from $x$ to the nearest integer. For an integer $M\geq 1$, we denote by $[M]$ the set $\{0,1,\ldots,M\}$. We denote $\log$ as the logarithm in base $10$ and $\log_{b}$ the logarithm in base $b$ for some integer $b\geq 2$. A binary word $\omega$ is a finite sequence of letters over the alphabet $\{\mathtt{0},\mathtt{1}\}$, denoted $\omega=a_{1}\cdots a_{k}$ with $a_{i}\in\{\mathtt{0},\mathtt{1}\}$. For $n\in\mathbb{N}$, we denote $(n)_{2}$ the binary word $\omega=\varepsilon_{\ell}\cdots\varepsilon_{0}$ such that $n=\sum_{0\leq i\leq\ell}\varepsilon_{i}2^{i}$.
+1.2 Correlation measure
+The series of papers “On finite pseudorandom binary sequences” I–VII, initiated by Mauduit and Sárközy in 1997, studies several measures of complexity for binary pseudorandom sequences. Among these measures of complexity, the correlation measure is one of the most important ones and studied in various contexts. In this section, we introduce the correlation measure of order $k$ and some theoretical results about this measure of complexity.
+Let $\mathcal{S}=(s_{n})_{n\geq 0}$ be a sequence on $\{-1,1\}$ and let $\mathcal{S}_{N}$ be the finite sequence of its $N$ first terms. Let $N,k,M\geq 2$ be integers, $D=(d_{1},\ldots,d_{k})\in\mathbb{N}^{k}$ such that $d_{1}<d_{2}<\cdots<d_{k}$ and $M+d_{k}\leq N$. We denote $V(\mathcal{S}_{N},M,D)$ the following sum,
+$V(\mathcal{S}_{N},M,D)=\sum\limits_{0\leq n\leq M-1}s_{n+d_{1}}s_{n+d_{2}}\cdots s_{n+d_{k}}.$     Definition 1.
+Let $k\geq 2$ be an integer. The correlation measure of order $k$ of $\mathcal{S}=(s_{n})_{n\geq 0}$, denoted $C_{k}(\mathcal{S},N)$, is defined by
+$C_{k}(\mathcal{S},N)=\max\limits_{M,D}|V(\mathcal{S}_{N},M,D)|=\max\limits_{M,D}\left|\sum\limits_{0\leq n\leq M-1}s_{n+d_{1}}s_{n+d_{2}}\cdots s_{n+d_{k}}\right|,$
+where the maximum is taken over all $D=(d_{1},\ldots,d_{k})\in\mathbb{N}^{k}$ and $M$ such that $d_{1}<d_{2}<\cdots<d_{k}$ and $M+d_{k}\leq N$.
+The correlation measure of order $k$ measures how many different values a sequence and its shifts have. If this is the case, the number of cancellations in the sum $V(\mathcal{S}_{N},M,D)$ is small, and its correlation measure of order $k$ will be large. Thus, it is reasonable to think that the correlation measures of order $k$ for a random binary sequence will be small. Cassaigne, Mauduit, and Sárközy [6] have specified this postulate in the following theorem.   Theorem 1.1 ([6]).
+For any $k\geq 2$ and for any real $\varepsilon>0$, there exist $N_{0}=N_{0}(\varepsilon,k)$ and $\delta=\delta(\varepsilon,k)>0$ such that for any $N\geq N_{0}$ we have with probability $>1-2\varepsilon$,
+$\delta\sqrt{N}<C_{k}(\mathcal{S},N)<5\sqrt{kN\log N}.$
+Alon et al. [3] improved this result, particularly for the lower bound.   Theorem 1.2 ([3]).
+For any $N_{0}=N_{0}(\varepsilon)$, there exists a $N_{0}=N_{0}(\varepsilon)$ such that for any $N\geq N_{0}$, we have with probability $1-\varepsilon$,
+$\frac{2}{5}\sqrt{N\log\binom{N}{k}}<C_{k}(\mathcal{S},N)<\frac{7}{4}\sqrt{N\log\binom{N}{k}}$
+for any integer $k$ such that $2\leq k\leq N/4$.
+Therefore, if a sequence possesses a correlation measure of order $k$ larger (resp. smaller) than the expected order for a truly random binary sequence, i.e., $\sqrt{N\log N}$ up to a multiplicative constant, then we say that the correlation of this sequence is large (resp. small).
+1.3 Rudin–Shapiro sequence
+The Rudin–Shapiro sequence $\mathcal{R}$, or Golay–Shapiro sequence, was first discovered by Golay [8] and was studied by Rudin [16] building upon work by Shapiro [18]. Notice that the present paper considers the Rudin–Shapiro sequence on the binary alphabet $\{-1,1\}$.   Definition 2.
+Let us denote by $\mathcal{R}=(r_{n})_{n\geq 0}$ the Rudin–Shapiro, or Golay–Shapiro, sequence defined by
+$\displaystyle r_{n}=(-1)^{r_{\mathtt{1}\mathtt{1}}(n)},$
+where $r_{\mathtt{1}\mathtt{1}}(n)$ denotes the number of occurences of the block $\mathtt{1}\mathtt{1}$ in the representation of $n$ in base $2$.
+The first values of the Rudin–Shapiro sequence are
+$1,1,1,-1,1,1,-1,1,1,1,1,-1,-1,-1,1,-1,1,1,\ldots$
+and this is the sequence A020985 in the On-line Encyclopedia of Integer Sequences (OEIS) [15]. The sequence $\mathcal{R}$ was originally studied for its properties concerning the $L^{2}$ norm. We define the $L^{2}$ norm of a function $f$ by
+$\left\lVert f\right\rVert_{2}=\left(\frac{1}{2\pi}\int_{0}^{2\pi}|f(t)|^{2}\right)^{1/2}.$
+For every sequence $(a_{n})_{n\geq 0}$ over $\{-1,1\}$, we have
+$\sup\limits_{\theta\in\mathbb{R}}\left|\sum\limits_{0\leq n<N}a_{n}e^{in\theta}\right|\geq\left\lVert\sum\limits_{0\leq n<N}a_{n}e^{in\theta}\right\rVert_{2}=\sqrt{N}.$
+Furthermore, almost every sequence $(a_{n})_{n\geq 0}$ over $\{-1,1\}$ satisfies
+$\sup\limits_{\theta\in\mathbb{R}}\left|\sum\limits_{0\leq n<N}a_{n}e^{in\theta}\right|=O(\sqrt{N\log N}),$
+see [17]. The Rudin–Shapiro is an example of a sequence with more cancelations than expected. Indeed, the sequence $\mathcal{R}$ satisfies the square-root property, that is, there exists a constant $C>0$ such that for all $N\geq 0$ we have
+$\sup\limits_{\theta\in\mathbb{R}}\left|\sum\limits_{0\leq n<N}r^{\prime}_{n}e^{in\theta}\right|\leq C\sqrt{N}.$
+Moreover, the power of $N$ is optimal and the best known constant is $C=(2+\sqrt{2})\sqrt{3/5}$, see [2, Page 122]. It is conjectured, and still, an open problem, that the optimal constant is $C=\sqrt{6}$.
+The Rudin–Shapiro $\mathcal{R}$ sequence is a famous automatic sequence, see [2] for more details on this type of sequence. More precisely, $\mathcal{R}$ is a $2$-automatic sequence, and this means that the $n$th term of the sequence is computed by a deterministic finite automaton with output (DFAO) after reading the representation of $n$ in base $2$.
+Automatic sequences are “bad” pseudorandom sequences with respect to a number of diffrent complexity measures. For instance, a classical measure of complexity is the subword complexity $p_{\mathcal{S}}(k)$, that is, the number of different patterns of length $k$ that appear in the whole sequence. Over a binary alphabet, the expected order of the subword complexity of a truly random binary sequence is $2^{k}$. However, it is known that the subword complexity of an automatic sequence is bounded by a linear function, see [2, Chapter 10] for more details. Notice that for the Rudin–Shapiro sequence, we also have an exact formula and $p_{\mathcal{R}}(k)=8k-8$, for all $k\geq 8$, see [1]. Furthermore, the correlation of order $2$ of automatic sequences is large, see [12].   Theorem 1.3 ([12]).
+Let $\mathcal{S}$ be a $q$-automatic sequence. We have
+$C_{2}(\mathcal{S},N)\gg N,$
+where the constant depends on $q$ and the number of states of the underlying automaton.
+Notice that the correlation of order $2$ of the Rudin–Shapiro sequence was already studied in [11], where the authors proved
+$C_{2}(\mathcal{R},N)\geq\frac{1}{6}N,$
+which can be compared to Theorem 1.3. Nevertheless, the Rudin–Shapiro sequence is often cited for having a pseudorandom behavior regarding the correlation of order $2$ over small ranges. Indeed, Mauduit and Sárközy [11] proved the following theorem.   Theorem 1.4 ([11]).
+Let $d,N$ be positive integers and suppose that $d=o(N)$. Then
+$\sum_{n<N}r_{n}r_{n+d}=o(N).$
+This behavior is radically different for larger orders of correlations, such as order $4$, even for a small range, see [11]. For instance, we have the following result for consecutive terms.   Theorem 1.5 ([11]).
+Let $M$ be a positive integer. Then
+$\sum_{n<2^{M}}r_{n}r_{n+1}r_{n+2}r_{n+3}=2^{M-1}.$
+Therefore, these considerations on the correlations imply, once more, that the Rudin–Shapiro sequence is far from being a pseudorandom sequence.
+1.4 Purpose of this paper
+The present paper is in the continuation of investigating the pseudorandomness of automatic sequences along subsequences. We refer to the survey [13] for more details of pseudorandomness arising from automatic sequences. For instance, there is a large amount of literature on the subsequences of the famous Thue–Morse sequence. In particular, Drmota, Mauduit, and Rivat [7] have proved that the Thue–Morse sequence along squares is a normal sequence, that is, any fixed pattern of length $k$ appears with the same uniform frequency $1/2^{k}$, which is the expected behavior for truly random binary sequences. Moreover, Müllner [14] extends this result to many automatic sequences, including the Rudin–Shapiro sequence.
+The mentioned articles deal with polynomial subsequences, and in this paper, we investigate the pseudorandomness of this kind of sequence along the subsequence of prime numbers. Since there are more prime numbers than perfect squares, this problem seems easier in appearance. However, we do not have a simple explicit formula to express all the primes numbers, leading to different difficulties. For example, proving that the Thue–Morse sequence is normal along primes is still an open problem.
+The main goal of this paper is to study sums of the form
+$\displaystyle\mathcal{S}_{k}(N)=\sum\limits_{p\leq N}r_{p}r_{p+1}\cdots r_{p+k}=\sum\limits_{p\leq N}(-1)^{r_{\mathtt{1}\mathtt{1}}(p)+\cdots+r_{\mathtt{1}\mathtt{1}}(p+k)},$
+$\displaystyle\mathcal{U}_{k}(N)=\sum\limits_{p\leq N}r_{p}r_{p+k}=\sum\limits_{p\leq N}(-1)^{r_{\mathtt{1}\mathtt{1}}(p)+r_{\mathtt{1}\mathtt{1}}(p+k)},$
+where $k\geq 1$ is an integer. The method used by Mauduit and Sárközy [11] for this type of sums is not compatible with sums over primes, and we shall use exponential sums instead. Thereby we define the exponential sum $S_{\alpha}(N)$ by
+(1)  $\displaystyle S_{\alpha}(N)=\sum\limits_{p\leq N}e\left(\alpha_{0}r_{\mathtt{1}\mathtt{1}}(p)+\cdots+\alpha_{k}r_{\mathtt{1}\mathtt{1}}(p+k)\right)$
+where $k\geq 1$ and $\alpha=(\alpha_{0},\ldots,\alpha_{k})\in\mathbb{R}^{k+1}$. Then we recover the sums $\mathcal{S}_{k}(N)$ and $\mathcal{U}_{k}(N)$ for specific vectors $\alpha$ with
+$\displaystyle\mathcal{S}_{k}(N)=\mathcal{S}_{\alpha}(N),\text{ for }\alpha=(1/2,\ldots,1/2),$
+$\displaystyle\mathcal{U}_{k}(N)=\mathcal{S}_{\alpha}(N),\text{ for }\alpha=(1/2,0,\ldots,0,1/2).$
+The motivation of this work also comes from the study of the sum
+$\sum\limits_{p\leq N}(-1)^{s_{2}(p)+\cdots+s_{2}(p+k)},\quad\sum\limits_{p\leq N}(-1)^{s_{2}(p)+s_{2}(p+k)}$
+from Aloui, Mauduit and Mkaouar [4], where $s_{2}$ is the sum of digits function in base $2$. These authors have proved the following result.   Theorem 1.6 ([4]).
+For any nonnegative integer $k$, we have
+$\displaystyle\lim\limits_{N\rightarrow+\infty}\frac{1}{\pi(N)}\sum\limits_{p\leq N}(-1)^{s_{2}(p)+\cdots+s_{2}(p+k)}=\lim\limits_{N\rightarrow+\infty}\frac{1}{N}\sum\limits_{\begin{subarray}{c}n\leq N\\
+n\text{odd}\end{subarray}}(-1)^{s_{2}(n)+\cdots+s_{2}(n+k)},$
+and
+$\displaystyle\lim\limits_{N\rightarrow+\infty}\frac{1}{\pi(N)}\sum\limits_{p\leq N}(-1)^{s_{2}(p)+s_{2}(p+k)}=\lim\limits_{N\rightarrow+\infty}\frac{1}{N}\sum\limits_{\begin{subarray}{c}n\leq N\\
+n\text{ odd}\end{subarray}}(-1)^{s_{2}(n)+s_{2}(n+k)}.$
+In this paper, we extend Theorem 1.6 to the block digital function $r_{\mathtt{1}\mathtt{1}}$ and prove that the corresponding sums are equal to $0$ in the limit. This study is more challenging, and some of the methods used in [4] need to be specifically adapted to this case.
+This paper is structured as follows. In Section 2, we give the main results of this paper. Some preliminaries are given in Section 3, and Sections 4 and 5 are dedicated to the proof of the main results of this paper.
+2 Results
+The main theorem is the following one.   Theorem 2.1.
+We have for any $k\geq 1$
+(2)   $\displaystyle\lim\limits_{N\rightarrow+\infty}\frac{1}{\pi(N)}\sum\limits_{p\leq N}(-1)^{r_{\mathtt{1}\mathtt{1}}(p)+\cdots+r_{\mathtt{1}\mathtt{1}}(p+k)}=0.$
+(3)   $\displaystyle\lim\limits_{N\rightarrow+\infty}\frac{1}{\pi(N)}\sum\limits_{p\leq N}(-1)^{r_{\mathtt{1}\mathtt{1}}(p)+r_{\mathtt{1}\mathtt{1}}(p+k)}=0.$
+This theorem implies that correlations of order $k$ of the Rudin–Shapiro sequence are smaller along primes and closer to random behavior. Therefore, this new result proves that this sequence is far more random than the original sequence along the sequence of primes.
+The proof will be split into two parts, according to the parity of $k$. If $k$ is even, the following theorem is sufficient and provides an upper bound for the sum $\mathcal{S}_{\alpha}(N)$ for any $\alpha$.   Theorem 2.2.
+Let $k\in\mathbb{N}$, $\alpha=(\alpha_{0},\ldots,\alpha_{k})\in\mathbb{R}^{k+1}$. Then for any integer $N$ large enough we have
+$\displaystyle\mathcal{S}_{\alpha}(N)\ll(\log N)^{K}N^{1-\sigma}$
+where $\sigma=\min(1/2,c\lVert\tilde{\alpha_{0}}\rVert^{2})$, the constant $K$ depends only on $k$ and the constant $c$ is independant from $\alpha$.
+It is clear that if $\tilde{\alpha_{0}}\in\mathbb{Z}$, the previous bound is trivial, and we shall prove a result for this case to extend Theorem 1.6 to the block digital function $r_{\mathtt{1}\mathtt{1}}$. This case will be done more precisely in Section 5.
+3 Preliminaries
+In this section, we discuss the main differences between the Rudin–Shapiro sequence and the sum of digits function. The following lemma is the proof’s key piece since it relies on two consecutive values of the Rudin–Shapiro sequence. Such as the function $r_{\mathtt{1}\mathtt{1}}$, we denote $r_{\mathtt{0}\mathtt{1}}(n)$ the number of occurrences of the block $\mathtt{0}\mathtt{1}$ in the $2$-ary expansion of $n$, including the block with the most significant digit.   Lemma 3.1.
+For any integer $n$, we have
+$\displaystyle r_{\mathtt{1}\mathtt{1}}(n+1)=r_{\mathtt{1}\mathtt{1}}(n)+1-v_{2}(n+1)+r_{\mathtt{0}\mathtt{1}}(n)-r_{\mathtt{0}\mathtt{1}}(n+1).$      Proof.
+Let $n$ be an integer and $n=\sum_{i=0}^{\ell}\varepsilon_{i}2^{i}$ be its $2$-ary expansion. Since $r_{\mathtt{1}\mathtt{1}}(n)=\sum_{i=0}^{\ell}\varepsilon_{i+1}\varepsilon_{i}$, we have
+$\displaystyle n-r_{\mathtt{1}\mathtt{1}}(n)$ $\displaystyle=\sum\limits_{i=0}^{\ell}\left(\varepsilon_{i}2^{i}-\varepsilon_{i+1}\varepsilon_{i}\right)=\sum\limits_{i=0}^{\ell}\varepsilon_{i}\left(2^{i}-\varepsilon_{i+1}\right)$
+$\displaystyle=\sum\limits_{i=0}^{\ell}\varepsilon_{i}\left(2^{i}-1\right)+\sum\limits_{\begin{subarray}{c}i=0\\
+\varepsilon_{i+1}=0\end{subarray}}^{\ell}\varepsilon_{i}=v_{2}(n!)+r_{\mathtt{0}\mathtt{1}}(n).$
+Thus we have
+$\displaystyle n$ $\displaystyle=r_{\mathtt{1}\mathtt{1}}(n)+v_{2}(n!)+r_{\mathtt{0}\mathtt{1}}(n)$
+$\displaystyle n+1$ $\displaystyle=r_{\mathtt{1}\mathtt{1}}(n+1)+v_{2}((n+1)!)+r_{\mathtt{0}\mathtt{1}}(n+1)$
+which implies the result since $v_{2}((n+1)!)=v_{2}(n+1)+v_{2}(n!)$. ∎
+By iterating Lemma 3.1 we have
+(4)  $\displaystyle r_{\mathtt{1}\mathtt{1}}(n+i)=r_{\mathtt{1}\mathtt{1}}(n)+i-\sum\limits_{j=1}^{i}v_{2}(n+j)+\Delta(n,i)$
+where $\Delta(n,i)=r_{\mathtt{0}\mathtt{1}}(n)-r_{\mathtt{0}\mathtt{1}}(n+i)$, is the term that appear on the right-hand side in the previous lemma.   Remark 1.
+This relation is very similar to the usual relation for the sum of digits function
+$\displaystyle s_{q}(n+1)=s_{q}(n)+1-(q-1)v_{q}(n+1),$
+that can be proved by using Legendre’s formula. We could also prove Lemma 3.1 by using the fact that $s_{2}(n)=r_{\mathtt{1}\mathtt{1}}(n)+r_{\mathtt{0}\mathtt{1}}(n)$.
+In the following lemma, we describe all the possible values of $\Delta(n,1)$.   Lemma 3.2.
+Let $n$ be an integer. Then $\Delta(n,1)\in\{-1,0,1\}$. More precisely, let us denote $u=v_{2}(n+1)$ and $\varepsilon\in\{0,1\}$ such that $n+1\equiv 2^{u}+\varepsilon 2^{u+1}\pmod{2^{u+2}}$. We have
+•
+If $u=0$ and $\varepsilon=0$, $\Delta(n,1)=-1$.
+•
+If $u=0$ and $\varepsilon=1$, $\Delta(n,1)=0$.
+•
+If $u>0$ and $\varepsilon=0$, $\Delta(n,1)=0$.
+•
+If $u>0$ and $\varepsilon=1$, $\Delta(n,1)=1$.      Proof.
+We study $\Delta(n,1)=r_{\mathtt{0}\mathtt{1}}(n)-r_{\mathtt{0}\mathtt{1}}(n+1)$ in more detail. We have the two following cases:
+•
+If $v_{2}(n+1)=0$, we have
+–
+If $n+1\equiv 1\pmod{4}$, we have $(n)_{2}=\omega\mathtt{0}\mathtt{0}$ and $(n+1)_{2}=\omega\mathtt{0}\mathtt{1}$ for some $\omega$ a binary word. Then $\Delta(n,1)=-1$.
+–
+If $n+1\equiv 3\pmod{4}$, we have $(n)_{2}=\omega\mathtt{1}\mathtt{0}$ and $(n+1)_{2}=\omega\mathtt{1}\mathtt{1}$ for some $\omega$ a binary word. Then $\Delta(n,1)=0$.
+•
+If $v_{2}(n+1)=u>0$, we have
+–
+If $n+1\equiv 2^{u}\pmod{2^{u+2}}$ ie $(n)_{2}=\omega\mathtt{0}\mathtt{0}\mathtt{1}\cdots\mathtt{1}$, with a block $u$ $\mathtt{1}$-bits. Thus $(n+1)_{2}=\omega\mathtt{0}\mathtt{1}\mathtt{0}\cdots\mathtt{0}$, for some $\omega$ a binary word, and $\Delta(n,1)=0$.
+–
+If $n+1\equiv 2^{u}+2^{u+1}\pmod{2^{u+2}}$ ie $(n)_{2}=\omega\mathtt{1}\mathtt{0}\mathtt{1}\cdots\mathtt{1}$, with a block $u$ $\mathtt{1}$-bits. Thus $(n+1)_{2}=\omega\mathtt{1}\mathtt{1}\mathtt{0}\cdots\mathtt{0}$, for some $\omega$ a binary word, and $\Delta(n,1)=1$.
+∎    Remark 2.
+The dependance of $\Delta(n,1)$ from $v_{2}(n+1)$ is in fact only a dependance on $v_{2}(n+1)=0$ or not, i.e. the first digit in base $2$.
+As a direct consequence of this lemma, we have that $\Delta(n,i)\in\{-i,\ldots,i\}$ and it depends only on the $2$-adic valuations of $u_{j}=v_{2}(n+j)$ for $1\leq j\leq i$ and on the vector $\varepsilon=(\varepsilon_{1},\ldots,\varepsilon_{i})$ such that $n+j\equiv 2^{u_{j}}+\varepsilon_{j}2^{u_{j}+1}\pmod{2^{u_{j}+2}}$. We shall see later that $\Delta(n,i)$ belongs to a much smaller set.
+The following fundamental fact allows us to detect congruences with exponential sums and to study arithmetic properties with analytic tools.   Lemma 3.3.
+Let $a\in\mathbb{Z}$. We have
+$\sum\limits_{x=0}^{m-1}e\left(\frac{ax}{m}\right)=\left\{\begin{array}[]{ll}m,&\text{si }a\equiv 0\pmod{m},\\
+0,&\text{sinon.}\end{array}\right.$
+The following lemma is the Prime Number theorem for arithmetic progressions, see [5][Theorem 7.3].   Lemma 3.4 (Prime Number Theorem for arithmetic progressions).
+Let $q\geq 1$ and $a\geq 0$ such that $(a,q)=1$. For all $N\geq 2$, we have
+$\displaystyle\pi(N;q,a)=\frac{\pi(N)}{\varphi(q)}(1+o(1))=\frac{1}{\varphi(q)}\frac{x}{\log x}(1+o(1)),\qquad N\rightarrow+\infty.$
+To prove the main theorem, we will study congruence systems of the form
+$\displaystyle\left\{\begin{array}[]{ll}p+1\equiv 2^{u_{1}}+\varepsilon_{1}2^{u_{1}+1}\pmod{2^{u_{1}+2}}\\
+\;\;\vdots\\
+p+k\equiv 2^{u_{k}}+\varepsilon_{k}2^{u_{k}+1}\pmod{2^{u_{k}+2}}\\
+\end{array}\right.$
+for some integers $(u_{i})$. By the Chinese Remainder Theorem, we have the following lemma.   Lemma 3.5.
+Let $\varepsilon=(\varepsilon_{1},\ldots,\varepsilon_{k})\in\{0,1\}^{k}$ and $(u_{j})_{j}$ a sequence such that $u_{2j+1}$ is a positive integer and $u_{2j}=0$ for $j\geq 1$. The following system
+$\displaystyle p+i\equiv 2^{u_{i}}+\varepsilon_{i}2^{u_{i}+1}\pmod{2^{u_{i}+2}},\;\forall i,$
+has a solution if and only if
+$\displaystyle 2^{u_{j}}+\varepsilon_{j}2^{u_{j}+1}-j\equiv 2^{u_{\ell}}+\varepsilon_{\ell}2^{u_{\ell}+1}-\ell\pmod{2^{\min(u_{j},u_{\ell})+2}},\;\forall j\neq\ell,$
+and the solution belongs to a certain class modulo $2^{\max_{i}(u_{i})+2}$.    Proof.
+The Chinese Remainder Theorem for non-coprime moduli states that the system of congruence $x\equiv a_{i}\pmod{a}_{i}$ for $1\leq i\leq r$ has a solution if and only if for each pair $(j,\ell)$, $a_{j}\equiv a_{\ell}\pmod{\gcd(a_{j},a_{\ell})}$. The solution is unique modulo $\lcm(m_{1},\ldots,m_{r})$. We apply this theorem for $a_{i}=2^{u_{i}}+\varepsilon_{i}2^{u_{i}+1}-i$ and $m_{i}=2^{u_{i}+2}$ for all $i\geq 0$. Therefore the lemma is proved sicne for a pair $(j,\ell)$ we have $\gcd(2^{u_{j}+2},2^{u_{\ell}+2})=2^{\min(u_{j},u_{\ell})+2}$ and $\lcm(2^{u_{1}+2},\ldots,2^{u_{k}+2})=2^{\max_{i}(u_{i})+2}$. ∎
+We also have the following lemma [4, Lemma 4.1], adapted for $q=2$ in this paper.   Lemma 3.6 ([4, Lemma 4.1]).
+Let $k\in\mathbb{N}$, $p>2$ a prime number. Let $(u_{j})_{j}$, for odd $j$, a sequence of positive integers. Then
+$2^{u_{j}}||p+j,\forall j\Leftrightarrow\left\{\begin{array}[]{ll}u_{i}=\max(u_{j})>\lfloor\log_{2}(k-1)\rfloor,\\
+2^{u_{j}}||p+j,\\
+u_{j}=v_{2}(|i-j|)\text{ for all }j\neq i.\end{array}\right.$
+This lemma implies that for such a system of congruences as (3), only a single $u_{j}$ is not entirely determined and can vary.
+For sums over prime numbers, it is a standard procedure to introduce the corresponding exponential sums over the integers with weight $\Lambda(n)$. Notice that $r_{\mathtt{1}\mathtt{1}}$ is not a digital function but rather a block–digital function since it depends on blocks of digits of length $2$. Therefore, estimates for digital functions of [9] used in [4] are no longer useful and we shall use [10, Theorem 4] instead.   Lemma 3.7 ([10, Theorem 4]).
+For any integer $N\geq 2$ and for all $(\alpha,\beta)$, we have
+$\displaystyle\sum\limits_{n\leq N}\Lambda(n)e(\alpha r_{\mathtt{1}\mathtt{1}}(n)+\beta n)\ll\log(N)^{11/4}N^{1-c||\alpha||^{2}}.$
+4 Proof of Theorem 2.2
+We first introduce some lemmas to prove Theorem 2.2.   Lemma 4.1.
+Let $\alpha,\beta\in\mathbb{R}$ and $(y_{n})_{n\in\mathbb{N}}$ be a sequence of complex numbers. Then for any integer $i\geq 1$ and for any integer $N$ large enough, we have
+$\displaystyle\sum\limits_{n\leq N}y_{n}e(\alpha v_{2}(n+i)+\beta\Delta(n,i))\ll_{i}(\log N)^{i}\max_{r\in[0,1)}\left|\sum\limits_{n\leq N}y_{n}e(rn)\right|.$
+The main difference with [4, Lemma 3.1] is that we have to deal with more congruence systems, implying that we have the power of $\log N$ instead.   Proof.
+By Lemma 3.2, a system of congruences fully determines the value of $\Delta(n,i)$. Let $M=\lfloor\log_{2}(N+i)\rfloor$. We write the sum
+$\displaystyle S=\sum\limits_{n\leq N}y_{n}e(\alpha v_{2}(n+i)+\beta\Delta(n,i))$
+in the following way
+$\displaystyle S=\sum\limits_{(u_{1},\ldots,u_{i})\in[M]^{i}}\sum\limits_{\begin{subarray}{c}n\leq N\\
+v_{2}(n+j)=u_{j}\\
+1\leq j\leq i\end{subarray}}y_{n}e(\alpha u_{i}+\beta\Delta(n,i)).$
+Since $v_{2}(n+1)=u_{1}$ if and only if $n+1\equiv 0\pmod{2^{u_{1}}}$ and $n+1\not\equiv 0~(\Mod 2^{u_{1}+1})$, we have
+$S=S_{0}-S_{1},$
+where
+$\displaystyle S_{0}$ $\displaystyle=\sum\limits_{(u_{1},\ldots,u_{i})\in[M]^{i}}\sum\limits_{\begin{subarray}{c}n\leq N\\
+v_{2}(n+j)=u_{j}\\
+2\leq j\leq i\end{subarray}}\sum\limits_{n+1\equiv 0~(\Mod{2^{u_{1}}})}y_{n}e(\alpha u_{i}+\beta\Delta(n,i)),$
+$\displaystyle S_{1}$ $\displaystyle=\sum\limits_{(u_{1},\ldots,u_{i})\in[M]^{i}}\sum\limits_{\begin{subarray}{c}n\leq N\\
+v_{2}(n+j)=u_{j}\\
+2\leq j\leq i\end{subarray}}\ \sum\limits_{n+1\equiv 0~(\Mod{2^{u_{1}+1}})}y_{n}e(\alpha u_{i}+\beta\Delta(n,i)).$
+Then we apply the same cutting on $S_{0}$ and $S_{1}$ according to the values of $v_{2}(n+2)=u_{2}$. By applying this cutting on $v_{2}(n+j)$ for every $j\geq 1$, we have
+$\displaystyle S=T_{0}+T_{1}+\cdots+T_{2^{i}-1},$
+where $T_{\lambda}$, $0\leq\lambda<2^{i}$, is of the form
+$\displaystyle T_{\lambda}=(-1)^{\tilde{\varepsilon_{1}}}\sum\limits_{(u_{1},\ldots,u_{i})\in[M]^{i}}\sum\limits_{\begin{subarray}{c}n\leq N\\
+n+j\equiv 0~(\Mod 2^{u_{j}+\varepsilon_{j}})\\
+1\leq j\leq i\end{subarray}}y_{n}e(\alpha u_{i}+\beta\Delta(n,i))$
+with $\lambda=\sum_{1\leq j\leq i}\varepsilon_{j}2^{j-1}$, for some $\varepsilon=(\varepsilon_{1},\ldots,\varepsilon_{i})\in\{0,1\}^{i}$ and let us recall that $\tilde{\varepsilon_{1}}$ is defined by $\tilde{\varepsilon_{1}}=\varepsilon_{1}+\cdots+\varepsilon_{i}$. By Lemma 3.2, the value $\Delta(n,i)$ only depends of $\lambda$ in the inner sum of $T_{\lambda}$, denoted by $\Delta_{\lambda}$. Thus, we have
+$\displaystyle T_{\lambda}=(-1)^{\tilde{\varepsilon_{1}}}\sum\limits_{(u_{1},\ldots,u_{i})\in[M]^{i}}e(\alpha u_{i}+\beta\Delta_{\lambda})\sum\limits_{\begin{subarray}{c}n\leq N\\
+n+j\equiv 0~(\Mod 2^{u_{j}+\varepsilon_{j}})\\
+1\leq j\leq i\end{subarray}}y_{n}.$
+By Lemma 3.3, we can translate the set of solutions of the following system of congruences
+$\left\{\begin{array}[]{ll}&n+1\equiv 0\pmod{2^{u_{1}+\varepsilon_{1}}},\\
+&\;\;\vdots\\
+&n+i\equiv 0\pmod{2^{u_{i}+\varepsilon_{i}}},\end{array}\right.$
+by an exponential sum. Then we have
+$\displaystyle T_{\lambda}$ $\displaystyle=(-1)^{\tilde{\varepsilon_{1}}}\sum\limits_{(u_{1},\ldots,u_{i})\in[M]^{i}}e\left(\alpha u_{i}+\beta\Delta_{\lambda}\right)$
+$\displaystyle\qquad\qquad\times\sum\limits_{n\leq N}y_{n}\left(\frac{1}{2^{u_{1}+\varepsilon_{1}}}\sum\limits_{0\leq\ell_{1}<2^{u_{1}+\varepsilon_{1}}}e\left(\frac{\ell_{1}(n+1)}{2^{u_{1}+\varepsilon_{1}}}\right)\right)$
+$\displaystyle\qquad\qquad\times\cdots\times\left(\frac{1}{2^{u_{i}+\varepsilon_{i}}}\sum\limits_{0\leq\ell_{i}<2^{u_{i}+\varepsilon_{i}}}e\left(\frac{\ell_{i}(n+i)}{2^{u_{i}+\varepsilon_{i}}}\right)\right)$
+$\displaystyle=(-1)^{\tilde{\varepsilon_{1}}}\sum\limits_{(u_{1},\ldots,u_{i})\in[M]^{i}}e\left(\alpha u_{i}+\beta\Delta_{\lambda}\right)\frac{1}{2^{u_{1}+\cdots+u_{i}+\tilde{\varepsilon_{1}}}}$
+$\displaystyle\qquad\qquad\times\sum\limits_{\begin{subarray}{c}0\leq\ell_{j}<2^{u_{j}+\varepsilon_{j}}\\
+1\leq j\leq i\end{subarray}}e\left(\frac{\ell_{1}}{2^{u_{1}+\varepsilon_{1}}}+\cdots+\frac{i\ell_{i}}{2^{u_{i}+\varepsilon_{i}}}\right)$
+$\displaystyle\qquad\qquad\times\sum\limits_{n\leq N}y_{n}e\left(\left(\frac{\ell_{1}}{2^{u_{1}+\varepsilon_{1}}}+\cdots+\frac{\ell_{i}}{2^{u_{i}+\varepsilon_{i}}}\right)n\right).$
+Thus for every $0\leq\lambda<2^{i}$, we have
+$\displaystyle T_{\lambda}\ll M^{i}\max\limits_{r\in[0,i)}\left|\sum\limits_{n\leq N}y_{n}e(rn)\right|=M^{i}\max\limits_{r\in[0,1)}\left|\sum\limits_{n\leq N}y_{n}e(rn)\right|,$
+by periodicity of the function $e(x)$. ∎    Lemma 4.2.
+Let $k\geq 2$, $(\alpha_{1},\ldots,\alpha_{k})\in\mathbb{R}^{k}$, $(\beta_{1},\ldots,\beta_{k})\in\mathbb{R}^{k}$ and $(y_{n})_{n\geq 0}$ a sequence of complex numbers. Then for any fixed $k\in\mathbb{N}$ and for any integer $N$ large enough we have
+$\displaystyle\sum\limits_{n\leq N}y_{n}e\left(\sum\limits_{1\leq i\leq k}\alpha_{i}v_{2}(n+i)+\sum\limits_{1\leq i\leq k}\beta_{i}\Delta(n,i)\right)$
+$\displaystyle\ll_{k}(\log N)^{K}\max_{r\in[0,1)}\left|\sum\limits_{n\leq N}y_{n}e(rn)\right|$
+with $K=k(k+1)/2$.    Proof.
+By Lemma 4.1, we have
+$\displaystyle\sum\limits_{n\leq N}$ $\displaystyle y_{n}e\left(\sum\limits_{1\leq i\leq k}\alpha_{i}v_{2}(n+i)+\sum\limits_{1\leq i\leq k}\beta_{i}\Delta(n,i)\right)$
+$\displaystyle=\sum\limits_{n\leq N}y_{n}e\left(\sum\limits_{1\leq i\leq k-1}\alpha_{i}v_{2}(n+i)+\sum\limits_{1\leq i\leq k-1}\beta_{i}\Delta(n,i)\right)e\left(\alpha_{k}v_{2}(n+k)+\beta_{k}\Delta(n,k)\right),$
+$\displaystyle\ll_{k}(\log N)^{K}\max_{r\in[0,1)}\left|\sum\limits_{n\leq N}y_{n}e(rn)e\left(\sum\limits_{1\leq i\leq k-1}\beta_{i}\Delta(n,i)\right)\right|.$
+Then we get the desired bound by applying $k$ times the precedent lemma. ∎
+We are now ready to prove Theorem 2.2.   Proof of Theorem 2.2.
+Set
+$\displaystyle\Psi(N)=\sum\limits_{n\leq N}\Lambda(N)e\left(\alpha_{0}r_{\mathtt{1}\mathtt{1}}(n)+\cdots+\alpha_{k}r_{\mathtt{1}\mathtt{1}}(n+k)\right).$
+From (4) we obtain
+(8)  $\displaystyle\sum\limits_{i=0}^{k}\alpha_{i}r_{\mathtt{1}\mathtt{1}}(n+i)=\tilde{\alpha}+\tilde{\alpha_{0}}r_{\mathtt{1}\mathtt{1}}(n)-\sum\limits_{i=1}^{k}\tilde{\alpha_{i}}v_{2}(n+i)+\sum\limits_{i=1}^{k}\alpha_{i}\Delta(n,i).$
+Then by Lemma 4.2 and (8) with $y_{n}=\Lambda(N)e(\tilde{\alpha_{0}}r_{\mathtt{1}\mathtt{1}}(n))$ for all $n\leq N$, we have
+$\displaystyle\Psi(N)$ $\displaystyle=e(\tilde{\alpha})\sum\limits_{n\leq N}\Lambda(N)e\left(\tilde{\alpha_{0}}r_{\mathtt{1}\mathtt{1}}(n)-\sum\limits_{i=1}^{k}\tilde{\alpha_{i}}v_{2}(n+i)+\sum\limits_{i=1}^{k}\alpha_{i}\Delta(n,i)\right).$
+$\displaystyle\ll_{k}(\log N)^{K}\max\limits_{r\in[0,1)}\left|\sum\limits_{n\leq N}\Lambda(N)e(\tilde{\alpha_{0}}r_{\mathtt{1}\mathtt{1}}(n)+rn)\right|.$
+$\displaystyle\ll_{k}(\log N)^{K+11/4}N^{1-c||\tilde{\alpha_{0}}||^{2}}.$
+Thus by partial summation,
+$\displaystyle\mathcal{S}_{\alpha}(N)\ll\frac{1}{\log N}\max\limits_{m\leq N}|\Psi(m)|+\sqrt{N},$
+and the theorem is proved. ∎
+5 Proof of Theorem 2.1
+In this section, we prove Theorem 2.1, and we start by establishing (2), the first statement of the theorem. The proof of this case is split into two cases, according to the parity of $k$. The case $k$ odd is the most difficult since Theorem 2.2 is insufficient.
+5.1 First statement of Theorem 2.1 and $k$ even
+Let $k\geq 1$ be even and $\alpha=(1/2,\ldots,1/2)\in\mathbb{R}^{k+1}$.   Proof.
+We have $\tilde{\alpha_{0}}=\frac{k+1}{2}$ and $\lVert\tilde{\alpha_{0}}\rVert=\frac{1}{2}$. Thus, by Theorem 2.2, we have
+$\displaystyle\mathcal{S}_{k}(N)=\mathcal{S}_{\alpha}(N)\ll(\log N)^{K}N^{1-\sigma},$
+for $\sigma=\min(1/2,c/4)$ with $c>0$. Thus, by Lemma 3.4, we have
+$\displaystyle\lim\limits_{N\rightarrow+\infty}\frac{1}{\pi(N)}\sum\limits_{p\leq N}(-1)^{r_{\mathtt{1}\mathtt{1}}(p)+\cdots+r_{\mathtt{1}\mathtt{1}}(p+k)}=0.$
+∎
+5.2 First statement of Theorem 2.1 and $k$ odd
+Let $k\geq 1$ be odd and $\alpha=(\alpha_{0},\ldots,\alpha_{k})\in\mathbb{R}^{k+1}$ be such that $\tilde{\alpha_{0}}=h\in\mathbb{Z}$.
+Let us denote $\Lambda_{k}$ the set of all possible values of $\Delta_{k}(p)=(\Delta(p,1),\ldots,\Delta(p,k))$. Since $\Delta_{k}(p)$ is fully determined by the values of $(\Delta(p,1),\Delta(p+1,1),\ldots,\Delta(p+k-1,1))$, and each term has two possible values, we have $\Card(\Lambda_{k})=2^{k}$. Let us denote
+$\displaystyle V_{b,a}(N)=\sum\limits_{p\leq N}e\left(\sum\limits_{i=1}^{k}b_{i}v_{2}(p+i)+\sum\limits_{i=1}^{k}a_{i}\Delta(p,i)\right)$
+for real vectors $b=(b_{1},\ldots,b_{k})$ and $a=(a_{1},\ldots,a_{k})$.   Proof.
+Let us recall that
+$\displaystyle\sum\limits_{i=0}^{k}\alpha_{i}r_{\mathtt{1}\mathtt{1}}(n+i)=\tilde{\alpha}+\tilde{\alpha_{0}}r_{\mathtt{1}\mathtt{1}}(n)-\sum\limits_{i=1}^{k}\tilde{\alpha_{i}}v_{2}(n+i)+\sum\limits_{i=1}^{k}\alpha_{i}\Delta(n,i).$
+Therefore, we have
+$\displaystyle S_{\alpha}(N)$ $\displaystyle=\sum\limits_{p\leq N}e\left(\sum\limits_{i=0}^{k}\alpha_{i}r_{\mathtt{1}\mathtt{1}}(n+i)\right),$
+$\displaystyle=\sum\limits_{p\leq N}e\left(\tilde{\alpha}+\tilde{\alpha_{0}}r_{\mathtt{1}\mathtt{1}}(n)-\sum\limits_{i=1}^{k}\tilde{\alpha_{i}}v_{2}(n+i)+\sum\limits_{i=1}^{k}\alpha_{i}\Delta(n,i)\right),$
+$\displaystyle=e(\tilde{\alpha})V_{b,\alpha^{\prime}}(N),$
+for $b=(\tilde{\alpha_{1}},\ldots,\tilde{\alpha_{k}})$ and $\alpha^{\prime}=(\alpha_{1},\ldots,\alpha_{k})$ since $e(\tilde{\alpha_{0}}r_{\mathtt{1}\mathtt{1}}(n))=1$ by the hypothesis $\tilde{\alpha_{0}}=h\in\mathbb{Z}$. In the following, we denote $\alpha^{\prime}$ by $\alpha$ since only $\alpha_{0}$ is omitted. Therefore we now focus on the study of $V_{b,\alpha}(N)$.
+Let $M=\log_{2}(N+k)$, thus we have
+(9)  $\displaystyle V_{b,\alpha}(N)=\sum\limits_{\Delta\in\Lambda_{k}}e(\alpha\cdot\Delta)\sum\limits_{\begin{subarray}{c}0\leq u_{i}\leq M\\
+1\leq i\leq k\end{subarray}}e(b\cdot u)\sum\limits_{\begin{subarray}{c}p\leq N\\
+2^{u_{i}}||p+i\\
+1\leq i\leq k\\
+\Delta_{k}(p)=\Delta\end{subarray}}1+O(1)$
+since we can remove $p=2$ from the sum.
+Let $\Delta=(\Delta_{1},\ldots,\Delta_{k})\in\Lambda_{k}$ and $0\leq u_{i}\leq M,1\leq i\leq k$. The congruence system that appears in the inner sum of (9) is
+$\displaystyle\left\{\begin{array}[]{ll}\Delta(p,1)=\Delta_{1},\;v_{2}(p+1)=u_{1},\\
+\;\;\vdots\\
+\Delta(p,k)=\Delta_{k},\;v_{2}(p+k)=u_{k}.\\
+\end{array}\right.$
+This system can be traduced uniquely by a system of congruences for a vector $\varepsilon=(\varepsilon_{1},\ldots,\varepsilon_{k})\in\{0,1\}^{k}$ such that
+$\displaystyle\left\{\begin{array}[]{ll}p+1\equiv 2^{u_{1}}+\varepsilon_{1}2^{u_{1}+1}\pmod{2^{u_{1}+2}}\\
+\;\;\vdots\\
+p+k\equiv 2^{u_{k}}+\varepsilon_{k}2^{u_{k}+1}\pmod{2^{u_{k}+2}}\\
+\end{array}\right.$
+By Lemma 3.6 , a solution of (5.2) implies that
+$\left\{\begin{array}[]{ll}u_{i}=\max(u_{j})>\lfloor\log_{2}(k-1)\rfloor,\\
+2^{u_{j}}||p+j,\\
+u_{j}=v_{2}(|i-j|)\text{ for all }j\neq i,\end{array}\right.$
+for some odd $i$.
+Let us define $\varepsilon^{\prime}=(\varepsilon_{1},\ldots,\varepsilon_{i-1},1-\varepsilon_{i},\varepsilon_{i+1},\ldots,\varepsilon_{k})$, where $i$ is given by the system (5.2) and Lemma 3.6, and let $\Delta^{\prime}$ be the associated vector of $\Lambda_{k}$. Notice that there does not necessarily exist a solution of the system (5.2). But in this case, both sums associated with $\Delta$ and $\Delta^{\prime}$ will contribute $0$ to the final sum.
+Without loss of generality, we can suppose that $\Delta(p+i,1)=0$ and $\Delta^{\prime}(p+i,1)=1$ since we can exchange $\Delta$ and $\Delta^{\prime}$, otherwise. Therefore, we have
+$\left\{\begin{array}[]{ll}\Delta(p,1)=\lambda_{1}\\
+\vdots\\
+\Delta(p+i,1)=0\\
+\vdots\\
+\Delta(p+k-1,1)=\lambda_{k}\\
+\end{array}\right.$
+for some $\lambda_{2j}\in\{0,1\}$, $\lambda_{2j+1}\in\{-1,0\}$, $1\leq 2j+1\leq k$ and $2j+1\neq i$. Then we have
+$\Delta=\begin{pmatrix}\lambda_{1}\\
+\vdots\\
+\lambda_{1}+\cdots+\lambda_{i-1}+0\\
+\vdots\\
+\lambda_{1}+\cdots+0+\cdots+\lambda_{k}\end{pmatrix}.$
+We also have
+$\left\{\begin{array}[]{ll}\Delta^{\prime}(p,1)=\lambda_{1}\\
+\vdots\\
+\Delta^{\prime}(p+i,1)=1\\
+\vdots\\
+\Delta^{\prime}(p+k-1,1)=\lambda_{k}\\
+\end{array}\right.$
+and
+$\Delta^{\prime}=\begin{pmatrix}\lambda_{1}\\
+\vdots\\
+\lambda_{1}+\cdots+\lambda_{i-1}+1\\
+\vdots\\
+\lambda_{1}+\cdots+1+\cdots+\lambda_{k}\end{pmatrix}.$
+We can write the sum
+(13)  $\displaystyle V_{b,\alpha}(N)=\sum\limits_{(\Delta,\Delta^{\prime})\in\Lambda_{k}^{2}}(e(\alpha\cdot\Delta)+e(\alpha\cdot\Delta^{\prime}))\sum\limits_{\begin{subarray}{c}0\leq u_{i}\leq M\\
+1\leq i\leq k\end{subarray}}e(b\cdot u)\frac{1}{\varphi(2^{u_{i}+2})}\pi(N)+O(1),$
+where we have gathered $\Delta$ and $\Delta^{\prime}$ since the solutions to the congruence system define a residue class with the same modulus by Lemma 3.5 and by Lemma 3.4
+Let $\alpha=(1/2,\ldots,1/2)$ and we will now prove that the systems associated with $\Delta$ and $\Delta^{\prime}$ sum to $0$ in the final sum. Indeed, we have
+$\displaystyle e(\alpha\cdot\Delta)=e\left(\frac{1}{2}\sum\limits_{1\leq j\leq k}\sum\limits_{1\leq r\leq j}\lambda_{r}\right).$
+$\displaystyle e(\alpha\cdot\Delta^{\prime})=e\left(\frac{1}{2}\sum\limits_{1\leq j\leq k}\sum\limits_{1\leq r\leq j}\lambda_{r}+\frac{1}{2}(k-i+1)\right)=-e(\alpha\cdot\Delta),$
+since $k$ and $i$ are odd. Therefore, we have $S_{\alpha}(N)=O(1)$ and the theorem is proved.
+∎
+5.3 Second statement of Theorem 2.1
+In this subsection, we prove (3) for all $k\in\mathbb{N}$. Let $k\in\mathbb{N}$ and $\alpha=(1/2,0,\ldots,0,1/2)$. Therefore, we have $\lVert\tilde{\alpha_{0}}\rVert=0$, whether $k$ is odd or not, and Theorem 2.2 is insufficient.   Proof.
+We have
+$\displaystyle e(\alpha\cdot\Delta)=e\left(\frac{1}{2}(\lambda_{1}+\lambda_{1}+\cdots+\lambda_{k})\right)$
+$\displaystyle e(\alpha\cdot\Delta)=e\left(\frac{1}{2}(\lambda_{1}+\lambda_{1}+\cdots+\lambda_{k}+1)\right)=-e(\alpha\cdot\Delta).$
+Therefore, by (13), we can prove (3) in a similar way as (2) for the odd case. ∎    Remark 3.
+Notice that in the study of $\mathcal{S}_{k}(N)$, it was impossible to gather $k$ odd and $k$ even in the same proof.
+6 Related open problems
+We conclude this paper with two related open problems.   Problem 1.
+Study the correlation of order $k$ of the Rudin–Shapiro sequence in the general case, not only for consecutive terms.
+One can define an extension of the Rudin–Shapiro sequence to any fixed binary word $\omega$ in the following way. Let $e_{\omega}(n)$ be the number of occurrences of the binary $\omega$ in the binary expansion of $n$. Then the sequence $\mathcal{S}_{\omega}=((-1)^{e_{\omega}(n)})_{n\geq 0}$ is a $2$-automatic sequence and generalize the Rudin–Shapiro sequence since $\mathcal{R}=\mathcal{S}_{\mathtt{1}\mathtt{1}}$.   Problem 2.
+Extend Theorem 2.1 to sequence $\mathcal{S}_{\omega}$ for any fixed binary word $\omega$ of length $k\geq 2$.
+References
+[1]  J.-P. Allouche and J. O. Shallit, Complexité des suites de Rudin-Shapiro généralisées, J. Théor. Nombres Bordeaux 5 (1993), no. 2, 283–302.
+[2]  J-P. Allouche and J. O. Shallit, Automatic Sequences : Theory, Applications, Generalizations, Cambridge University Press, Cambridge, 2003.
+[3]  N. Alon, Y. Kohayakawa, C. Mauduit, C. G. Moreira, and V. Rödl, Measures of pseudorandomness for finite sequences: typical values, Proc. Lond. Math. Soc. (3) 95 (2007), no. 3, 778–812.
+[4]  K. Aloui, C. Mauduit, and M. Mkaouar, On the correlation of the sum of digits along prime numbers, Acta Arith. 199 (2021), no. 3, 275–301.
+[5]  T. M Apostol, Introduction to analytic number theory, Springer Science & Business Media, 1998.
+[6]  J. Cassaigne, C. Mauduit, and A. Sárközy, On finite pseudorandom binary sequences. VII. The measures of pseudorandomness, Acta Arith. 103 (2002), no. 2, 97–118.
+[7]  M. Drmota, C. Mauduit, and J. Rivat, Normality along squares, J. Eur. Math. Soc. (JEMS) 21 (2019), no. 2, 507–548.
+[8]  M. J. E. Golay, Static multislit spectrometry and its application to the panoramic display of infrared spectra$\ast$, J. Opt. Soc. Am. 41 (1951), no. 7, 468–472.
+[9]  B. Martin, C. Mauduit, and J. Rivat, Fonctions digitales le long des nombres premiers, Acta Arith. 170 (2015), no. 2, 175–197.
+[10]  C. Mauduit and J. Rivat, Prime numbers along Rudin-Shapiro sequences, J. Eur. Math. Soc. (JEMS) 17 (2015), no. 10, 2595–2642.
+[11]  C. Mauduit and A. Sárközy, On finite pseudorandom binary sequences. II. The Champernowne, Rudin-Shapiro, and Thue-Morse sequences, a further construction, J. Number Theory 73 (1998), no. 2, 256–276.
+[12]  L. Mérai and A. Winterhof, On the pseudorandomness of automatic sequences, Cryptogr. Commun. 10 (2018), no. 6, 1013–1022.
+[13]    , Pseudorandom sequences derived from automatic sequences, Cryptogr. Commun. 14 (2022), no. 4, 783–815.
+[14]  C. Müllner, The Rudin-Shapiro sequence and similar sequences are normal along squares, Canad. J. Math. 70 (2018), no. 5, 1096–1129.
+[15]  OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, 2023, Published electronically at http://oeis.org.
+[16]  W. Rudin, Some theorems on Fourier coefficients, Proc. Amer. Math. Soc. 10 (1959), 855–859.
+[17]  R. Salem and A. Zygmund, Some properties of trigonometric series whose terms have random signs, Acta Mathematica 91 (1954), no. 1, 245–301.
+[18]  H. S. Shapiro, Extremal Problems for Polynomials and Power Series, ProQuest LLC, Ann Arbor, MI, 1953, Thesis (Ph.D.)–Massachusetts Institute of Technology.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

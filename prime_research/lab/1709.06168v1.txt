@@ -1,0 +1,420 @@
+The distribution of consecutive prime biases and sums of sawtooth random variables              Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+2 First steps
+3 A key quantity
+4 The moments of ${\widehat{s}}_{q}(t)$ and $C(k)$
+5 Completing the proof of Theorem : Proof of the lower bound in ()
+6 Proof of Theorem
+7 Proof of Theorem
+References      License: arXiv.org perpetual non-exclusive license   arXiv:1709.06168v1 [math.NT] 18 Sep 2017
+The distribution of consecutive prime biases and sums of sawtooth random variablesThanks: Robert Lemke Oliver was partially supported by NSF grant DMS-1601398. Kannan Soundararajan was partially supported by NSF grant DMS-1500237 and by a Simons Investigator grant from the Simons Foundation.   Robert J. Lemke Oliver  Address: Department of Mathematics, Tufts University  Email address: robert.lemke_oliver@tufts.edu   and  Kannan Soundararajan  Address: Department of Mathematics, Stanford University  Email address: ksound@stanford.edu  Abstract.
+In recent work, we considered the frequencies of patterns of consecutive primes $\,\left(\text{mod }q\right)$ and numerically found biases toward certain patterns and against others. We made a conjecture explaining these biases, the dominant factor in which permits an easy description but fails to distinguish many patterns that have seemingly very different frequencies. There was a secondary factor in our conjecture accounting for this additional variation, but it was given only by a complicated expression whose distribution was not easily understood. Here, we study this term, which proves to be connected to both the Fourier transform of classical Dedekind sums and the error term in the asymptotic formula for the sum of $\phi(n)$.
+1. Introduction
+Let $p_{n}$ denote the sequence of primes in ascending order. Given $q\geq 3$ and $\mathbf{a}=(a_{1},\dots,a_{r})$ satisfying $(a_{i},q)=1$ for all $1\leq i\leq r$, in recent work [7] we studied biases in the occurrence of the pattern $\mathbf{a}$ in strings of $r$ consecutive primes reduced $\,\left(\text{mod }q\right)$. Thus, we defined
+$\pi(x;q,\mathbf{a}):=\#\{p_{n}\leq x:p_{n+i-1}\equiv a_{i}\,\left(\text{mod }q\right)\text{ for }1\leq i\leq r\},$
+and conjectured that
+(1.1)  $\pi(x;q,\mathbf{a})=\frac{\mathrm{li}(x)}{\phi(q)^{r}}\Big(1+c_{1}(q;\mathbf{a})\frac{\log\log x}{\log x}+c_{2}(q;\mathbf{a})\frac{1}{\log x}+O((\log x)^{-7/4})\Big),$
+where $c_{1}(q;\mathbf{a})$ and $c_{2}(q;\mathbf{a})$ are certain explicit constants. The term $c_{1}(q;\mathbf{a})$ is easily described,
+$c_{1}(q;\mathbf{a})=\frac{\phi(q)}{2}\Big(\frac{r-1}{\phi(q)}-\#\{i\leq r-1:a_{i}\equiv a_{i+1}\,\left(\text{mod }q\right)\}\Big),$
+and it acts as a bias against immediate repetitions in the pattern $\mathbf{a}$. The term $c_{2}(q;\mathbf{a})$ is more complicated, and the goal of this paper is to understand its distribution. If $r\geq 3$ then
+$c_{2}(q;\mathbf{a})=\sum_{i=1}^{r-1}c_{2}(q;(a_{i},a_{i+1}))+\frac{\phi(q)}{2}\sum_{j=1}^{r-2}\frac{1}{j}\Big(\frac{r-1-j}{\phi(q)}-\#\{i:a_{i}\equiv a_{i+j+1}\,\left(\text{mod }q\right)\}\Big),$
+so that it is sufficient to understand the case $r=2$; that is, $c_{2}(q;(a,b))$ with $(a,q)=(b,q)=1$.
+For the sake of simplicity, we shall confine ourselves to the case when $q$ is prime. For any character $\chi\,\left(\text{mod }q\right)$ we define
+(1.2)  $A_{q,\chi}=\prod_{p\nmid q}\Big(1-\frac{(1-\chi(p))^{2}}{(p-1)^{2}}\Big).$
+Then the quantity $c_{2}(q;(a,b))$ is given by
+$c_{2}(q;(a,a))=\frac{q-2}{2}\log(q/2\pi),$
+and when $a\not\equiv b\,\left(\text{mod }q\right)$ by
+(1.3)  $c_{2}(q;(a,b))=\frac{1}{2}\log\frac{2\pi}{q}+\frac{q}{\phi(q)}\sum_{\chi\neq\chi_{0}\,\left(\text{mod }q\right)}\Big(\overline{\chi}(b-a)+\frac{1}{\phi(q)}(\overline{\chi}(b)-\overline{\chi}(a))\Big)L(0,\chi)L(1,\chi)A_{q,\chi}.$
+The diagonal term $c_{2}(q;(a,a))$ is thus completely explicit, and of size $q\log q$. Our work here shows that the off-diagonal terms $c_{2}(q;(a,b))$ can also be large; usually they are of size about $q$, occasionally getting to size $q\log\log q$ (attaining both positive and negative values), which we believe is their maximal size.
+Before stating our result, we make one more simplification. Define
+(1.4)  $C(k)=C(k;q)=\frac{1}{\phi(q)}\sum_{\chi\neq\chi_{0}\,\left(\text{mod }q\right)}\overline{\chi(k)}L(0,\chi)L(1,\chi)A_{q,\chi}.$
+Since $A_{q,\chi}\ll 1$, $L(1,\chi)\ll\log q$, and (upon using the functional equation) $L(0,\chi)\ll\sqrt{q}\log q$, from (1.3) it follows that for $a\not\equiv b\,\left(\text{mod }q\right)$
+(1.5)  $\frac{c_{2}(q;(a,b))}{q}=C(b-a)+O\Big(\frac{(\log q)^{2}}{\sqrt{q}}\Big).$
+Thus for large $q$ it is enough to understand the distribution of $C(k)$ as $k$ varies over all non-zero residue classes $\,\left(\text{mod }q\right)$. Since $L(0,\chi)=0$ for even characters $\chi$, in (1.4) only odd characters $\chi$ make a contribution, and therefore $C(k)=-C(-k)$ is an odd function of $k$.   Theorem 1.1.
+(1) As $q\to\infty$ the distribution of $C(k)$ tends to a continuous probability distribution, symmetric around $0$. Precisely, there is a continuous function $\Phi_{C}$ with $\Phi_{C}(-x)+\Phi_{C}(x)=1$ such that uniformly for all $x\in[-X,X]$ one has
+$\frac{1}{q}\#\{k\,\left(\text{mod }q\right):\ C(k)\leq\tfrac{e^{\gamma}}{2}x\}=\Phi_{C}(x)+o(1).$
+(2) Uniformly for all $e\leq x\leq(\frac{1}{2}-\epsilon)\log\log q$ one has
+$\exp(-A_{1}e^{x}/x)\,\,\,\geq\,\,\,\frac{1}{q}\#\{k\,\left(\text{mod }q\right):\ C(k)\geq\tfrac{e^{\gamma}}{2}x\}\,\,\,\geq\,\,\,\exp(-A_{2}e^{x}\log x)$
+for some positive constants $A_{1}$ and $A_{2}$.
+(3) For all large $q$, there exists $k\,\left(\text{mod }q\right)$ with
+$-C(-k)=C(k)\geq\Big(\frac{e^{\gamma}}{4}-\epsilon\Big)\log\log q.$
+(4) For all $k\,\left(\text{mod }q\right)$ we have
+$C(k)\ll(\log q)^{\frac{2}{3}}(\log\log q)^{2}.$
+(5) The values $C(k)$ have an “almost periodic” structure. Precisely, suppose $1\leq m\leq q/4$ is a multiple of every natural number below $B\geq 2$. Then
+$\frac{1}{q}\sum_{k\,\left(\text{mod }q\right)}|C(k)-C(k+m)|^{2}\ll\frac{1}{B^{1-\epsilon}}+\frac{m}{q}\log B.$
+We make a few comments concerning Theorem 1.1 before proceeding to related results. In part 1, we believe that the distribution for $C(k)$ has a density, which is to say that $\Phi_{C}$ is in fact differentiable. Our proof falls just a little short of establishing this. In part 2, there is a gap between the upper and lower bounds for the tail frequencies. With a little more care, we can improve the lower bound there to $\exp(-A_{3}e^{x})$ for a suitable positive constant $A_{3}$, but there still remains a gap between the two bounds. The distribution of $C(k)$, and especially the double exponential decay seen in part 2, are reminiscent of the distribution of values of $L(1,\chi_{d})$ (see [4]). Motivated by this analogy, or by extrapolating the lower bounds in part 2, we believe that in part 3 there should exist values of $C(k)$ as large as $(\frac{e^{\gamma}}{2}-\epsilon)\log\log q$. We also conjecture that $(\frac{e^{\gamma}}{2}+\epsilon)\log\log q$ should be the largest possible value of $C(k)$, which would be a substantial strengthening of part 4. Finally, in addition to the almost periodic structure given in part 5 (where $k$ varies), there should be an almost periodic structure as $q$ varies. That is, if $q_{1}$ and $q_{2}$ are two large random primes with $q_{1}-q_{2}$ being a multiple of the numbers below $B$, then $C(k;q_{1})$ and $C(k;q_{2})$ will be close to each other (on average over $k$). We hope that an interested reader will embrace some of these remaining problems.
+While the quantity $C(k)$ is the main focus of this paper, closely related objects arise in two other seemingly unrelated contexts. The first of these concerns Dedekind sums. Let $\psi(x)$ denote the sawtooth function defined by
+$\psi(x)=\begin{cases}\{x\}-1/2&\text{ if }x\not\in\mathbf{Z},\\
+0&\text{ if }x\in\mathbf{Z},\end{cases}$
+which is an odd function, periodic with period $1$. If $q$ is prime and $a$ is a reduced residue $\,\left(\text{mod }q\right)$, then the Dedekind sum $s_{q}(a)$ is defined by
+(1.6)  $s_{q}(a):=\sum_{x\,\left(\text{mod }q\right)}\psi\Big(\frac{x}{q}\Big)\psi\Big(\frac{ax}{q}\Big).$
+The Dedekind sum arises naturally in number theory when studying the modular transformation properties of the Dedekind $\eta$-function, but it also appears in other contexts and satisfies many interesting properties [1, 11]. We study here the discrete Fourier transform of the Dedekind sum $s_{q}(a)$. Thus for a prime $q$ and residue class $t\,\left(\text{mod }q\right)$ we define
+(1.7)  $\widehat{s}_{q}(t):=\frac{1}{q}\sum_{a\,\left(\text{mod }q\right)}s_{q}(a)e(at/q),$
+where $e(z)=e^{2\pi iz}$ throughout. In Lemma 2.1 we shall see that
+$\widehat{s}_{q}(t)=\frac{-1}{\pi i\phi(q)}\sum_{\chi\neq\chi_{0}\,\left(\text{mod }q\right)}\bar{\chi}(t)L(0,\chi)L(1,\chi),$
+so that $\widehat{s}_{q}(t)$ is indeed a simpler version of $C(k)$. An alternative useful expression is
+(1.8)  $\widehat{s}_{q}(t)=\frac{1}{\pi i}\sum_{\begin{subarray}{c}n=1\\
+(n,q)=1\end{subarray}}^{\infty}\frac{\psi(t\overline{n}/q)}{n},$
+where $\overline{n}$ denotes the multiplicative inverse of the reduced residue class $n\,\left(\text{mod }q\right)$ and the sum converges since the partial sums $\sum_{n\leq x,(n,q)=1}\psi(t\overline{n}/q)$ are bounded.   Theorem 1.2.
+(1) As $q\to\infty$ the distribution of $\pi i\widehat{s}_{q}(t)$ tends to a continuous probability distribution, symmetric around $0$. Precisely, there is a continuous function $\Phi_{s}$ with $\Phi_{s}(-x)+\Phi_{s}(x)=1$ such that uniformly for all $x\in[-X,X]$ one has
+$\frac{1}{q}\#\{t\,\left(\text{mod }q\right):\ \pi i\widehat{s}_{q}(t)\leq\tfrac{e^{\gamma}}{2}x\}=\Phi_{s}(x)+o(1).$
+(2) Uniformly for all $e\leq x\leq(\frac{1}{2}-\epsilon)\log\log q$ one has
+$\exp(-A_{1}e^{x}/x)\,\,\,\geq\,\,\,\frac{1}{q}\#\{t\,\left(\text{mod }q\right):\ \pi i\widehat{s}_{q}(t)\geq\frac{e^{\gamma}}{2}x\}\,\,\,\geq\,\,\,\exp(-A_{2}e^{x}\log x)$
+for some positive constants $A_{1}$ and $A_{2}$.
+(3) For all large $q$, there exists $t\,\left(\text{mod }q\right)$ with
+$-\pi i\widehat{s}_{q}(-t)=\pi i\widehat{s}_{q}(t)\geq\Big(\frac{e^{\gamma}}{4}-\epsilon\Big)\log\log q.$
+(4) For all $t\,\left(\text{mod }q\right)$ we have
+$\widehat{s}_{q}(t)\ll(\log q)^{\frac{2}{3}}(\log\log q)^{2}.$
+(5) The values $\widehat{s}_{q}(t)$ have an “almost periodic” structure. Precisely, suppose $1\leq m\leq q/4$ is a multiple of every natural number below $B\geq 2$. Then
+$\frac{1}{q}\sum_{t\,\left(\text{mod }q\right)}|\widehat{s}_{q}(t)-\widehat{s}_{q}(k+m)|^{2}\ll\frac{1}{B^{1-\epsilon}}+\frac{m}{q}\log B.$
+Theorem 1.2 exactly parallels the results of Theorem 1.1, with the same deficiencies discussed there. The proofs of Theorems 1.1 and 1.2 are nearly identical, and so we give details only for Theorem 1.1.
+Our third topic concerns the remainder term in the asymptotic for the mean value of Euler’s $\phi$-function. Define the quantity $R(x)$ by the relation
+$\sum_{n\leq x}\phi(n)=\frac{3}{\pi^{2}}x^{2}+R(x).$
+Simple arguments show that $R(x)\ll x\log x$, and Walfisz [12] established that $R(x)\ll x(\log x)^{2/3}(\log\log x)^{4/3}$, which is presently the best known estimate. Montgomery [8] conjectured that $R(x)\ll x\log\log x$ and $R(x)=\Omega_{\pm}(x\log\log x)$, and he showed that $R(x)=\Omega_{\pm}(x\sqrt{\log\log x})$. Key to Montgomery’s work is the expression
+$R(x)=\frac{\phi(x)}{2}-x\sum_{n\leq x}\frac{\mu(n)\psi(x/n)}{n}+O\Big(x\exp(-c\sqrt{\log x})\Big)$
+for some positive constant $c$, where $\phi(x)=0$ if $x\not\in\mathbf{Z}$. The sum in this expression is akin to the equation (1.8) for $\widehat{s}_{q}(t)$ with $\overline{n}/q$ replaced by $1/n$ and with the weight $1/n$ replaced with $\mu(n)/n$. Accordingly, many of the techniques used to prove Theorems 1.1 and 1.2 apply to $R(x)$ as well, though unfortunately with less precision owing to the presence of $\mu(n)$. For convenience, we define $\widetilde{R}(x)=R(x)/x-\phi(x)/2x$.   Theorem 1.3.
+As $y\to\infty$ the distribution of $\widetilde{R}(u)$ for real $u\leq y$ tends to a probability distribution, symmetric around $0$. Precisely, there is a function $\Phi_{R}$ with $\Phi_{R}(-x)+\Phi_{R}(x)=1$ such that uniformly for all $x\in[-X,X]$ one has
+$\frac{1}{y}\mathrm{meas}(\{u\leq y:\ \widetilde{R}(u)\leq\tfrac{3e^{\gamma}}{\pi^{2}}x\})=\Phi_{R}(x)+o(1),$
+where $\mathrm{meas}(I)$ denotes the Lebesgue measure of $I\subseteq\mathbf{R}$. Moreover, uniformly for all $e\leq x\leq(\frac{1}{2}-\epsilon)\log\log y$ one has
+$\frac{1}{y}\mathrm{meas}(\{u\leq y:\ \widetilde{R}(u)\geq\tfrac{3e^{\gamma}}{\pi^{2}}x\})\leq\exp(-A_{1}e^{x}/x)$
+for some positive constant $A_{1}$.
+We prove Theorem 1.3 by showing that all positive integral moments of $\widetilde{R}(n)$ exist and are not too large. The moment calculation refines earlier work of Pillai and Chowla [10] and Chowla [3], who computed the mean and variance respectively:
+$\sum_{n\leq x}\widetilde{R}(n)=o(x)\quad\text{and}\quad\frac{1}{y}\int_{0}^{y}\widetilde{R}(u)^{2}\,du\sim\frac{1}{2\pi^{2}}.$
+In Theorem 1.3, using Montgomery’s construction in his $\Omega$-result, we can obtain a lower bound for the frequency of large values of ${\widetilde{R}}(u)$ of the form $\exp(-e^{x^{2+\epsilon}})$, which is very far from the upper bound. We expect that there is a lower bound similar to that in Theorems 1.1 and 1.2 in this situation also, and this would be in keeping with Montgomery’s conjecture on the true size of ${\widetilde{R}}(u)$.
+Organization
+Our main focus is the proofs of Theorems 1.1 and 1.2. We establish preliminary results useful for both in Sections 2 and 3. We then prove Theorem 1.1 in Sections 4-6; since the proof of Theorem 1.2 follows along identical lines, we omit it. In Section 7, we discuss the modifications that lead to Theorem 1.3.
+2. First steps
+Here we establish some formulae for $\widehat{s}_{q}(t)$ and $C(k)$ which will be the basis for our subsequent work.   Lemma 2.1.
+Let $q$ be prime. For any $(t,q)=1$, we have
+$\widehat{s}_{q}(t)=\frac{-1}{\pi i\phi(q)}\sum_{\chi\neq\chi_{0}\,\left(\text{mod }q\right)}\bar{\chi}(t)L(0,\chi)L(1,\chi)=\frac{1}{\pi i}\sum_{\begin{subarray}{c}n=1\\
+(n,q)=1\end{subarray}}^{\infty}\frac{\psi(t\overline{n}/q)}{n}.$
+Moreover, for any $x\geq 1$ we have
+$\widehat{s}_{q}(t)=\frac{1}{\pi i}\sum_{\begin{subarray}{c}n\leq x\\
+(n,q)=1\end{subarray}}\frac{\psi(t\overline{n}/q)}{n}+O\Big(\frac{q}{x}\Big).$      Proof.
+For any non-principal character $\chi\,\left(\text{mod }q\right)$, we have (see, e.g., [13, Theorem 4.2])
+(2.1)  $L(0,\chi)=-\sum_{a\,\left(\text{mod }q\right)}\chi(a)\psi(a/q).$
+Notice that $L(0,\chi)=0$ if $\chi$ is an even character, and that right side of the formula in (2.1) evaluates to 0 if $\chi$ is principal. The functional equation for odd characters gives
+$L(1,\chi)=-\frac{\tau(\chi)\pi i}{q}L(0,\bar{\chi}),$
+where $\tau(\chi)=\sum_{m\,\left(\text{mod }q\right)}\chi(m)e(m/q)$ denotes the Gauss sum. Thus we obtain
+$\displaystyle\sum_{\chi\neq\chi_{0}\,\left(\text{mod }q\right)}\bar{\chi}(t)L(0,\chi)L(1,\chi)$ $\displaystyle=-\frac{\pi i}{q}\sum_{\chi\,\left(\text{mod }q\right)}\tau(\chi)\Big|\sum_{a\,\left(\text{mod }q\right)}\chi(a)\psi\Big(\frac{a}{q}\Big)\Big|^{2}$
+$\displaystyle=-\frac{\pi i}{q}\sum_{a,b,m\,\left(\text{mod }q\right)}e(m/q)\psi\Big(\frac{a}{q}\Big)\psi\Big(\frac{b}{q}\Big)\sum_{\chi\,\left(\text{mod }q\right)}\chi(am)\bar{\chi}(bt)$
+$\displaystyle=-\frac{\phi(q)\pi i}{q}\sum_{a,b\not\equiv 0\,\left(\text{mod }q\right)}e\Big(\frac{tb\overline{a}}{q}\Big)\psi\Big(\frac{a}{q}\Big)\psi\Big(\frac{b}{q}\Big)$
+$\displaystyle=-\phi(q)\pi i\,\widehat{s}_{q}(t).$
+The first identity in the lemma follows.
+To obtain the second identity, note that using (2.1) and the orthogonality relation for characters
+$\displaystyle-\sum_{\chi\neq\chi_{0}\,\left(\text{mod }q\right)}\overline{\chi}(t)L(0,\chi)\sum_{n\leq N}\frac{\chi(n)}{n}$ $\displaystyle=\sum_{\chi\,\left(\text{mod }q\right)}\overline{\chi}(t)\sum_{a\,\left(\text{mod }q\right)}\chi(a)\psi(a/q)\sum_{n\leq N}\frac{\chi(n)}{n}$
+(2.2)   $\displaystyle=\phi(q)\sum_{\begin{subarray}{c}n\leq N\\
+(n,q)=1\end{subarray}}\frac{1}{n}\psi(t\overline{n}/q).$
+Letting $N\to\infty$, the second identity follows.
+To obtain the truncated version, note that
+$\Big|\sum_{\begin{subarray}{c}n\leq x\\
+(n,q)=1\end{subarray}}\psi(t\overline{n}/q)\Big|\leq q$
+trivially, and therefore
+$\sum_{\begin{subarray}{c}n>x\\
+(n,q)=1\end{subarray}}\frac{\psi(t\overline{n}/q)}{n}=\int_{x}^{\infty}\frac{1}{y^{2}}\sum_{x<n\leq y}\psi(t\overline{n}/q)dy\ll\frac{q}{x}.$
+∎
+Recall the definition of $A_{q,\chi}$ from (1.2). Expanding this product out, we find
+(2.3)  $A_{q,\chi}=(2\chi(2)-\chi(2)^{2})\prod_{p\nmid 2q}\Big(1-\frac{1}{(p-1)^{2}}\Big)\Big(1+\frac{2\chi(p)-\chi(p)^{2}}{p^{2}-2p}\Big)=C\sum_{n=1}^{\infty}a(n)\chi(2n).$
+Here
+(2.4)  $C=2\prod_{\begin{subarray}{c}p\geq 3\\
+p\nmid q\end{subarray}}\Big(1-\frac{1}{(p-1)^{2}}\Big),$
+and $a(n)$ is a multiplicative function defined by $a(2)=-1/2$ and $a(2^{v})=0$ for all $v\geq 2$, and for odd primes $p$ we have
+(2.5)  $a(p)=\frac{2}{p(p-2)},\qquad a(p^{2})=-\frac{1}{p(p-2)},\qquad\text{and }\qquad a(p^{v})=0\text{ for all }v\geq 3.$
+From the definition of $a(n)$ it is easy to check that $\sum_{n=1}^{\infty}|a(n)|n^{\sigma}$ converges for all $\sigma<1/2$ so that
+(2.6)  $\sum_{n\geq N}|a(n)|\ll N^{-\frac{1}{2}+\epsilon}\qquad\text{and }\qquad C\sum_{\begin{subarray}{c}n\leq N\\
+(n,q)=1\end{subarray}}a(n)=1+O(N^{-\frac{1}{2}+\epsilon}).$     Lemma 2.2.
+Define the multiplicative function $b(n)$ by setting $b(n)=\sum_{uv=n}a(u)/v$, so that $b(n)=0$ unless $n$ is odd and square-free, and $b(p)=1/(p-2)$ for all odd primes $p$. Then for any natural number $N$ we have
+$C(k)=-C\sum_{\begin{subarray}{c}n\leq N\\
+(n,q)=1\end{subarray}}b(n)\psi(k\overline{2n}/q)+O(q^{\frac{3}{2}+\epsilon}N^{-\frac{1}{4}+\epsilon}).$      Proof.
+Arguing as in (2.2) we find
+(2.7)  $\frac{1}{\phi(q)}\sum_{\chi\neq\chi_{0}\,\left(\text{mod }q\right)}\overline{\chi(k)}L(0,\chi)\sum_{\begin{subarray}{c}n\leq N\\
+(n,q)=1\end{subarray}}b(n)\chi(2n)=-\sum_{\begin{subarray}{c}n\leq N\\
+(n,q)=1\end{subarray}}b(n)\psi(k\overline{2n}/q).$
+Now if $n=uv\leq N$ then either $u\leq\sqrt{N}$ or $v\leq\sqrt{N}$ and $\sqrt{N}<u\leq N/v$. Therefore
+(2.8)  $\sum_{n\leq N}b(n)\chi(2n)=\sum_{u\leq\sqrt{N}}a(u)\chi(2u)\sum_{v\leq N/u}\frac{\chi(v)}{v}+\sum_{v\leq\sqrt{N}}\frac{\chi(v)}{v}\sum_{\sqrt{N}<u\leq N/v}a(u)\chi(2u).$
+Bounding the partial sums of characters trivially, we find
+(2.9)  $L(1,\chi)=\sum_{n\leq x}\frac{\chi(n)}{n}+\int_{x}^{\infty}\sum_{x<n\leq y}\chi(n)\frac{dy}{y^{2}}=\sum_{n\leq x}\frac{\chi(n)}{n}+O\Big(\frac{q}{x}\Big),$
+and so the first term in (2.8) is (using (2.6))
+$\displaystyle\sum_{u\leq\sqrt{N}}a(u)\chi(2u)\Big(L(1,\chi)+O\Big(\frac{qu}{N}\Big)\Big)$
+$\displaystyle=$ $\displaystyle C^{-1}A_{q,\chi}L(1,\chi)+O((\log q)N^{-\frac{1}{4}+\epsilon})+O(qN^{-\frac{1}{2}})$
+$\displaystyle=$ $\displaystyle C^{-1}A_{q,\chi}L(1,\chi)+O(qN^{-\frac{1}{4}+\epsilon}).$
+As for the second term in (2.8), using (2.6) we may bound this by
+$\ll\sum_{v\leq\sqrt{N}}\frac{1}{v}N^{-\frac{1}{4}+\epsilon}\ll N^{-\frac{1}{4}+\epsilon}.$
+We conclude that
+$C\sum_{\begin{subarray}{c}n\leq N\\
+(n,q)=1\end{subarray}}b(n)\psi(k\overline{2n}/q)=-\frac{1}{\phi(q)}\sum_{\chi\neq\chi_{0}\,\left(\text{mod }q\right)}\overline{\chi(k)}L(0,\chi)\Big(A_{q,\chi}L(1,\chi)+O(qN^{-\frac{1}{4}+\epsilon})\Big),$
+and since $L(0,\chi)\ll\sqrt{q}\log q$, the lemma follows. ∎
+Lemmas 2.1 and 2.2 give crude approximations to $\widehat{s}_{q}(t)$ and $C(k)$ by long sums (for example taking $x=q^{2}$ in Lemma 2.1, or taking $N=q^{8}$ in Lemma 2.2). However, on average over $t$ or $k$, it is possible to approximate these quantities by very short sums.   Lemma 2.3.
+Let $1\leq B<q$ be a real number. Then
+$\frac{1}{\phi(q)}\sum_{k\,\left(\text{mod }q\right)}\Big|C(k)+C\sum_{n\leq B}b(n)\psi(k\overline{2n}/q)\Big|^{2}\ll B^{-1+\epsilon},$
+and
+$\frac{1}{\phi(q)}\sum_{t\,\left(\text{mod }q\right)}\Big|\widehat{s}_{q}(t)-\frac{1}{\pi i}\sum_{n\leq B}\frac{\psi(t\overline{n}/q)}{n}\Big|^{2}\ll B^{-1+\epsilon}.$      Proof.
+We shall content ourselves with proving the estimate for $C(k)$, the situation for ${\widehat{s}}_{q}(t)$ being entirely similar. Using (2.7) and Lemma 2.2 we see that
+$\displaystyle\frac{1}{\phi(q)}\sum_{k\,\left(\text{mod }q\right)}\Big|C(k)+C\sum_{n\leq B}b(n)\psi(k\overline{2n}/q)\Big|^{2}$
+$\displaystyle=$ $\displaystyle\frac{1}{\phi(q)}\sum_{k\,\left(\text{mod }q\right)}\Big|\frac{C}{\phi(q)}\sum_{\chi\neq\chi_{0}\,\left(\text{mod }q\right)}\overline{\chi(k)}L(0,\chi)\sum_{\begin{subarray}{c}B<n\leq q^{10}\end{subarray}}b(n)\chi(2n)+O(q^{-1+\epsilon})\Big|^{2}.$
+Using the orthogonality of characters to evaluate the sum over $k$, this is
+$\ll\frac{1}{\phi(q)^{2}}\sum_{\chi\neq\chi_{0}\,\left(\text{mod }q\right)}|L(0,\chi)|^{2}\Big|\sum_{B<n\leq q^{10}}b(n)\chi(n)\Big|^{2}+q^{-2+\epsilon},$
+and using (2.9) and the functional equation this is
+$\ll\frac{1}{q}\sum_{\chi\neq\chi_{0}\,\left(\text{mod }q\right)}\Big|\sum_{m\leq q^{2}}\frac{\chi(m)}{m}\sum_{B<n\leq q^{10}}b(n)\chi(n)\Big|^{2}+q^{-2+\epsilon}.$
+Write temporarily
+$\sum_{m\leq q^{2}}\frac{\chi(m)}{m}\sum_{B<n\leq q^{10}}b(n)\chi(n)=\sum_{B<n\leq q^{12}}\frac{\alpha(n)}{n}\chi(n),$
+for some coefficients $\alpha(n)\ll n^{\epsilon}$. Then (including also the contribution of $\chi_{0}$ below)
+$\frac{1}{q}\sum_{\chi\neq\chi_{0}\,\left(\text{mod }q\right)}\Big|\sum_{B<n\leq q^{12}}\frac{\alpha(n)}{n}\chi(n)\Big|^{2}\ll\sum_{\begin{subarray}{c}B<n_{1},n_{2}\leq q^{12}\\
+n_{1}\equiv n_{2}\,\left(\text{mod }q\right)\end{subarray}}\frac{|\alpha(n_{1})\alpha(n_{2})|}{n_{1}n_{2}}.$
+The terms with $n_{1}$, $n_{2}$ both below $q$ (so that $n_{1}=n_{2}$) contribute
+$\ll\sum_{B<n<q}\frac{n^{\epsilon}}{n^{2}}\ll B^{-1+\epsilon}.$
+The terms with $\max(n_{1},n_{2})\geq q$ contribute (assume without loss of generality that $n_{2}$ is the larger one)
+$\ll q^{\epsilon}\sum_{B<n_{1}\leq q^{12}}\frac{1}{n_{1}}\sum_{\begin{subarray}{c}q<n_{2}\leq q^{12}\\
+n_{2}\equiv n_{1}\,\left(\text{mod }q\right)\end{subarray}}\frac{1}{n_{2}}\ll q^{\epsilon}\log q\frac{\log q}{q}\ll q^{-1+\epsilon}.$
+Assembling these estimates, the lemma follows. ∎
+3. A key quantity
+We shall study ${\widehat{s}}_{q}(t)$ and $C(k)$ by computing their moments, and the following key quantity will arise in this context. Let $\ell$ be a natural number, and suppose $n_{1}$, $\ldots$, $n_{\ell}$ are $\ell$ natural numbers. Then set
+(3.1)  ${\mathcal{B}}(n_{1},\ldots,n_{\ell})=\frac{1}{n_{1}\cdots n_{\ell}}\int_{0}^{n_{1}\cdots n_{\ell}}\prod_{j=1}^{\ell}\psi(x/n_{j})dx.$     Proposition 3.1.
+The quantity $\mathcal{B}(n_{1},\dots,n_{\ell})$ satisfies the following properties.
+(1) If $\ell$ is odd then ${\mathcal{B}}(n_{1},\ldots,n_{\ell})=0$. For even $\ell$ we have
+(3.2)  ${\mathcal{B}}(n_{1},\ldots,n_{\ell})=\Big(\frac{i}{2\pi}\Big)^{\ell}\sum_{\begin{subarray}{c}k_{1},\ldots,k_{\ell}\neq 0\\
+\sum k_{j}/n_{j}=0\end{subarray}}\frac{1}{k_{1}\cdots k_{\ell}},$
+where the sum is over all non-zero integers $k_{j}$, and this sum is absolutely convergent. In the case $\ell=2$ one has
+${\mathcal{B}}(n_{1},n_{2})=\frac{(n_{1},n_{2})^{2}}{12n_{1}n_{2}}.$
+(2) If $p$ is a prime dividing $n_{j}$ and such that $p$ does not divide any other $n_{i}$, then
+${\mathcal{B}}(n_{1},\ldots,n_{j},\ldots,n_{\ell})=\frac{1}{p}{\mathcal{B}}(n_{1},\ldots,n_{j}/p,\ldots,n_{\ell}).$
+(3) If we write $n_{1}\cdots n_{\ell}=rs$ where $r$ and $s$ are coprime and $r$ is square-free while $s$ is square-full then
+$|{\mathcal{B}}(n_{1},\ldots,n_{\ell})|\leq 2^{-\ell}r^{-1}.$
+We begin by recalling the Fourier expansion of the sawtooth function. Note that ${\widehat{\psi}}(0)=0$ and for $k\neq 0$ we have
+(3.3)  ${\widehat{\psi}}(k)=\int_{0}^{1}\psi(x)e(-kx)dx=\frac{1}{-2\pi ik}=\frac{i}{2\pi k},$
+and so
+(3.4)  $\psi(x)=i\sum_{k\neq 0}\frac{e(kx)}{2\pi k}.$
+This series converges conditionally pointwise for each $x\not\in\mathbf{Z}$, and also in the $L^{2}$-sense. For any non-negative integer $N$, recall also the Fejer kernel
+(3.5)  $K_{N}(x)=\sum_{j=-N}^{N}\Big(1-\frac{|j|}{N+1}\Big)e(jx)=\frac{1}{N+1}\Big(\frac{\sin(\pi(N+1)x)}{\sin\pi x}\Big)^{2}.$
+We shall find it convenient to replace $\psi(x)$ by the approximation $\psi_{N}(x)$ defined by
+(3.6)  $\psi_{N}(x)=i\sum_{0<|k|\leq N}\frac{e(kx)}{2\pi k}\Big(1-\frac{|k|}{N+1}\Big).$
+Note that $\psi_{N}$ is the convolution of $\psi$ with the Fejer kernel $K_{N}$
+$\psi_{N}(x)=\int_{0}^{1}\psi(y)K_{N}(x-y)dy,$
+and so
+(3.7)  $|\psi_{N}(x)-\psi(x)|\ll\min\Big(1,\frac{1}{N\|x\|}\Big),$
+which implies that
+(3.8)  $\int_{0}^{1}|\psi_{N}(x)-\psi(x)|dx\ll\frac{1+\log N}{N}.$
+Note also that $|\psi_{N}(x)|\leq 1/2$ always.   Proof of Proposition 3.1: Part 1.
+Since $\psi$ is an odd function, it is clear that ${\mathcal{B}}(n_{1},\ldots,n_{\ell})=0$ for odd $\ell$. Now suppose $\ell$ is even. By Parseval it follows that
+(3.9)  $\frac{1}{n_{1}\cdots n_{\ell}}\int_{0}^{n_{1}\cdots n_{\ell}}\psi_{N}(x/n_{1})\cdots\psi_{N}(x/n_{\ell})dx=\Big(\frac{i}{2\pi}\Big)^{\ell}\sum_{\begin{subarray}{c}0<|k_{j}|\leq N\\
+\sum k_{j}/n_{j}=0\end{subarray}}\frac{1}{k_{1}\cdots k_{\ell}}\prod_{j=1}^{\ell}\Big(1-\frac{|k_{j}|}{N+1}\Big).$
+For any complex numbers $\alpha_{1}$, $\ldots$, $\alpha_{\ell}$ and $\beta_{1}$, $\ldots$, $\beta_{\ell}$ note the simple identity
+(3.10)  $\alpha_{1}\cdots\alpha_{\ell}-\beta_{1}\cdots\beta_{\ell}=(\alpha_{1}-\beta_{1})\alpha_{2}\cdots\alpha_{\ell}+\beta_{1}(\alpha_{2}-\beta_{2})\alpha_{3}\cdots\alpha_{\ell}+\beta_{1}\cdots\beta_{\ell-1}(\alpha_{\ell}-\beta_{\ell}).$
+Applying this, we obtain
+$|\psi(x/n_{1})\cdots\psi(x/n_{\ell})-\psi_{N}(x/n_{1})\cdots\psi_{N}(x/n_{\ell})|\leq\frac{1}{2^{\ell-1}}\sum_{j=1}^{\ell}|\psi(x/n_{j})-\psi_{N}(x/n_{j})|,$
+and so by (3.9) and (3.8) we conclude that
+$\displaystyle{\mathcal{B}}(n_{1},\ldots,n_{\ell})$ $\displaystyle=\frac{1}{n_{1}\cdots n_{\ell}}\int_{0}^{n_{1}\cdots n_{\ell}}\psi(x/n_{1})\cdots\psi(x/n_{\ell})dx$
+(3.11)   $\displaystyle=\Big(\frac{i}{2\pi}\Big)^{\ell}\sum_{\begin{subarray}{c}0<|k_{j}|\leq N\\
+\sum k_{j}/n_{j}=0\end{subarray}}\frac{1}{k_{1}\cdots k_{\ell}}\prod_{j=1}^{\ell}\Big(1-\frac{|k_{j}|}{N+1}\Big)+O\Big(\frac{1+\log N}{N}\Big).$
+We now show that
+$\sum_{\begin{subarray}{c}0<|k_{j}|\leq N\\
+\sum k_{j}/n_{j}=0\end{subarray}}\frac{1}{|k_{1}\cdots k_{\ell}|}$
+is bounded, so that (3.11) will imply (letting $N\to\infty$) the stated formula (3.2) for ${\mathcal{B}}(n_{1},\ldots,n_{\ell})$ and that the sum there converges absolutely. By Parseval
+$\sum_{\begin{subarray}{c}0<|k_{j}|\leq N\\
+\sum k_{j}/n_{j}=0\end{subarray}}\frac{1}{|k_{1}\cdots k_{\ell}|}=\frac{1}{n_{1}\cdots n_{\ell}}\int_{0}^{n_{1}\cdots n_{\ell}}\prod_{j=1}^{\ell}\Big(\sum_{0<|k_{j}|\leq N}\frac{e(k_{j}x/n_{j})}{|k_{j}|}\Big)dx.$
+One may check that (with $\|x\|$ denoting the distance of $x$ from the nearest integer)
+$\sum_{0<|k|\leq N}\frac{e(k\theta)}{|k|}\ll\log\min\Big(N,\frac{1}{\|\theta\|}\Big)\ll\log\frac{N}{1+N\|\theta\|}.$
+Using this and the arithmetic-geometric mean inequality above, we find
+$\displaystyle\sum_{\begin{subarray}{c}0<|k_{j}|\leq N\\
+\sum k_{j}/n_{j}=0\end{subarray}}\frac{1}{|k_{1}\cdots k_{\ell}|}$ $\displaystyle\ll\sum_{j=1}^{\ell}\frac{1}{n_{1}\cdots n_{\ell}}\int_{0}^{n_{1}\cdots n_{\ell}}\Big(\log\frac{N}{1+N\|x/n_{j}\|}\Big)^{\ell}dx$
+$\displaystyle\ll\int_{0}^{1}\Big(\log\frac{N}{1+N\|x\|}\Big)^{\ell}dx\ll 1.$
+This proves our claim, and establishes (3.2).
+If $\ell=2$ then the condition $k_{1}/n_{1}+k_{2}/n_{2}=0$ means that $k_{1}=rn_{1}/(n_{1},n_{2})$ and $k_{2}=-rn_{2}/(n_{1},n_{2})$ for some non-zero integer $r$. Therefore
+${\mathcal{B}}(n_{1},n_{2})=-\frac{1}{4\pi^{2}}\sum_{r\neq 0}\frac{-1}{r^{2}}\frac{(n_{1},n_{2})^{2}}{n_{1}n_{2}}=\frac{(n_{1},n_{2})^{2}}{12n_{1}n_{2}}.$
+∎    Proof of Proposition 3.1: Parts 2 and 3.
+If $p$ divides $n_{j}$ and no other $n_{i}$, then, in (3.2), $k_{j}$ must necessarily be a multiple of $p$. Cancelling $p$ from $k_{j}$ and $n_{j}$, Part 2 follows. Part 3 follows from Part 2, and noting that $|{\mathcal{B}}(n_{1},\ldots,n_{\ell})|\leq 2^{-\ell}$ always. ∎
+For computing the moments of ${\widehat{s}}_{q}(t)$ and $C(k)$ the following proposition, which connects correlations of the sawtooth function with ${\mathcal{B}}$, will be very useful.   Proposition 3.2.
+Let $n_{1}$, $\ldots$, $n_{\ell}$ be positive integers. Define $K=n_{1}\cdots n_{\ell}/\min(n_{1},\ldots,n_{\ell})$. If $K<q/\ell$ then
+$\frac{1}{q}\sum_{k\,\left(\text{mod }q\right)}\psi(k\overline{n_{1}}/q)\cdots\psi(k\overline{n_{\ell}}/q)={\mathcal{B}}(n_{1},\ldots,n_{\ell})+O\Big(\frac{\ell K}{q}\log\Big(\frac{eq}{K}\Big)\Big).$      Proof.
+Take $N=\lfloor q/(\ell K)\rfloor$. The identity (3.10) gives
+$\displaystyle\sum_{k\,\left(\text{mod }q\right)}|\psi(k\overline{n_{1}}/q)\cdots\psi(k\overline{n_{\ell}}/q)$ $\displaystyle-\psi_{N}(k\overline{n_{1}}/q)\cdots\psi_{N}(k\overline{n_{\ell}}/q)|$
+$\displaystyle\leq\frac{1}{2^{\ell-1}}\sum_{j=1}^{\ell}\sum_{k\,\left(\text{mod }q\right)}|\psi(k\overline{n_{j}}/q)-\psi_{N}(k\overline{n_{j}}/q)|.$
+Using now (3.7), the above is
+(3.12)  $\ll\frac{1}{2^{\ell}}\sum_{j=1}^{\ell}\sum_{k\,\left(\text{mod }q\right)}\min\Big(1,\frac{1}{N\|k\overline{n_{j}}/q\|}\Big)\ll\frac{q}{N}\log(eN).$
+By Parseval
+(3.13)  $\frac{1}{q}\sum_{k\,\left(\text{mod }q\right)}\psi_{N}(k\overline{n_{1}}/q)\cdots\psi_{N}(k\overline{n_{\ell}}/q)=\Big(\frac{i}{2\pi}\Big)^{\ell}\sum_{\begin{subarray}{c}0<|k_{j}|\leq N\\
+\sum_{j}k_{j}\overline{n_{j}}\equiv 0\,\left(\text{mod }q\right)\end{subarray}}\frac{1}{k_{1}\cdots k_{\ell}}\prod_{j=1}^{\ell}\Big(1-\frac{|k_{j}|}{N+1}\Big),$
+which bears a striking resemblance to (3.9). With our choice for $N$, we claim that in fact the right side of (3.13) is exactly equal to the expression in (3.9). Multiplying through by $n_{1}\cdots n_{\ell}$, the congruence $\sum k_{j}\overline{n_{j}}\equiv 0\,\left(\text{mod }q\right)$ becomes $\sum_{j}k_{j}(n_{1}\cdots n_{\ell}/n_{j})\equiv 0\,\left(\text{mod }q\right)$. Since $|k_{j}|<q/(\ell K)$ and $(n_{1}\cdots n_{\ell}/n_{j})\leq K$ for all $j$, it follows that $|\sum_{j}k_{j}(n_{1}\cdots n_{\ell}/n_{j})|<q$ so that the congruence becomes the equality $\sum_{j}k_{j}(n_{1}\cdots n_{\ell}/n_{j})=0$, which is the same as the criterion $\sum_{j}k_{j}/n_{j}=0$ of (3.9). Combining this observation with (3.11) and (3.12), our proposition follows. ∎
+4. The moments of ${\widehat{s}}_{q}(t)$ and $C(k)$
+We now state our main result on computing the moments of ${\widehat{s}}_{q}(t)$ and $C(k)$.   Theorem 4.1.
+Let $q$ be a prime, and $\ell$ a natural number. Then, uniformly in the range $\ell\leq\sqrt{\log q}/\log\log q$,
+(4.1)  $\frac{1}{q}\sum_{k\,\left(\text{mod }q\right)}C(k)^{\ell}=M_{C}(\ell)+O(q^{-1/(20\ell\log\ell)}),$
+where
+$M_{C}(\ell)=C^{\ell}\sum_{n_{1},\ldots,n_{\ell}\geq 1}b(n_{1})\cdots b(n_{\ell}){\mathcal{B}}(n_{1},\ldots,n_{\ell}).$
+The quantity $M_{C}(\ell)$ equals zero for all odd $\ell$, and for even $\ell$ satisfies
+(4.2)  $\frac{e^{\gamma}}{2}(\log\ell-\log\log\ell+O(1))\leq M_{C}(\ell)^{\frac{1}{\ell}}\leq\frac{e^{\gamma}}{2}\log\ell+O(1).$      Theorem 4.2.
+Let $q$ be a prime, and $\ell$ a natural number. Then, uniformly in $\ell$,
+$\frac{1}{q}\sum_{t\,\left(\text{mod }q\right)}(\pi i{\widehat{s}}_{q}(t))^{\ell}=M_{s}(\ell)+O(q^{-1/(20\ell\log\ell)}),$
+where
+$M_{s}(\ell)=\sum_{n_{1},\ldots,n_{\ell}\geq 1}\frac{{\mathcal{B}}(n_{1},\ldots,n_{\ell})}{n_{1}\cdots n_{\ell}}.$
+The quantity $M_{s}(\ell)$ equals zero for all odd $\ell$, and for even $\ell$ satisfies
+$\frac{e^{\gamma}}{2}(\log\ell-\log\log\ell+O(1))\leq M_{s}(\ell)^{\frac{1}{\ell}}\leq\frac{e^{\gamma}}{2}\log\ell+O(1).$
+We confine ourselves to proving Theorem 4.1, and the proof of Theorem 4.2 follows along similar lines. In the rest of this section, we establish the asymptotic (4.1) and the upper bound in (4.2); the lower bound in (4.2) needs more work, and will be treated in the next section.   Proof of (4.1).
+Since $C(-k)=-C(k)$ the odd moments of $C(k)$ vanish. When $\ell$ is odd, ${\mathcal{B}}(n_{1},\ldots,n_{\ell})=0$ and so the quantity $M_{C}(\ell)$ is also zero here. In what follows, we may therefore assume that $\ell$ is an even natural number.
+Let $1\leq B\leq q$ be a parameter to be chosen shortly. Note that
+$\displaystyle\Big|C(k)^{\ell}-\Big(-C\sum_{n\leq B}b(n)\psi\Big(\frac{k\overline{2n}}{q}\Big)\Big)^{\ell}\Big|$
+$\displaystyle\leq$ $\displaystyle\Big|C(k)+C\sum_{n\leq B}b(n)\psi\Big(\frac{k\overline{2n}}{q}\Big)\Big|\cdot\sum_{j=0}^{\ell-1}|C(k)|^{j}\Big|C\sum_{n\leq B}b(n)\psi\Big(\frac{k\overline{2n}}{q}\Big)\Big|^{\ell-1-j}$
+$\displaystyle\leq$ $\displaystyle(C_{0}\log q)^{\ell-1}\Big|C(k)+C\sum_{n\leq B}b(n)\psi\Big(\frac{k\overline{2n}}{q}\Big)\Big|,$
+for some absolute constant $C_{0}$. By Cauchy-Schwarz and Lemma 2.3,
+$\frac{1}{q}\sum_{k\,\left(\text{mod }q\right)}\Big|C(k)+C\sum_{n\leq B}b(n)\psi\Big(\frac{k\overline{2n}}{q}\Big)\Big|\ll B^{-\frac{1}{2}+\epsilon}.$
+We choose $B=q^{1/\ell}$, and (in the range $\ell\leq\sqrt{\log q}/\log\log q$) deduce that
+$\frac{1}{q}\sum_{k\,\left(\text{mod }q\right)}C(k)^{\ell}=\frac{1}{q}\sum_{k\,\left(\text{mod }q\right)}\Big(C\sum_{n\leq B}b(n)\psi\Big(\frac{k\overline{2n}}{q}\Big)\Big)^{\ell}+O(q^{-\frac{1}{4\ell}}).$
+Expand out the main term above, replace $k\,\left(\text{mod }q\right)$ by $2k\,\left(\text{mod }q\right)$, and appeal to Proposition 3.2 with $K$ there being $\leq q^{(\ell-1)/\ell}$. It follows that
+(4.3)  $\frac{1}{q}\sum_{k\,\left(\text{mod }q\right)}C(k)^{\ell}=C^{\ell}\sum_{n_{1},\ldots,n_{\ell}\leq q^{1/\ell}}b(n_{1})\cdots b(n_{\ell}){\mathcal{B}}(n_{1},\ldots,n_{\ell})+O(q^{-\frac{1}{4\ell}}).$
+It remains now to bound the difference between the main term in (4.3) and the expression for $M_{C}(\ell)$, which is
+$\leq C^{\ell}\sum_{n>q^{1/\ell}}\sum_{n_{1}\cdots n_{\ell}=n}b(n_{1})\cdots b(n_{\ell})|{\mathcal{B}}(n_{1},\ldots,n_{\ell})|\leq(C/2)^{\ell}\sum_{n>q^{1/\ell}}\sum_{n_{1}\cdots n_{\ell}=n}b(n_{1})\cdots b(n_{\ell})\frac{1}{\mathrm{sf}(n)},$
+where $\mathrm{sf}(n)$ is the largest squarefree divisor $d$ of $n$ that is coprime to $n/d$. We estimate the sum above by Rankin’s trick; with $\alpha=1/(10\log\ell)$ the above is
+$\displaystyle\leq(C/2)^{\ell}q^{-\alpha/\ell}\sum_{n=1}^{\infty}\sum_{n_{1}\cdots n_{\ell}=n}b(n_{1})\cdots b(n_{\ell})\frac{n^{\alpha}}{\mathrm{sf}(n)}$
+$\displaystyle\leq e^{O(\ell)}q^{-\alpha/\ell}\prod_{p\geq 3}\Big(1+\frac{\ell p^{\alpha}}{p(p-2)}+\sum_{j=2}^{\ell}\binom{\ell}{j}\frac{p^{j\alpha}}{(p-2)^{j}}\Big),$
+upon recalling the definition of $b(n)$. The contribution of primes $p\leq\ell$ to the product above is
+$\leq\prod_{3\leq p\leq\ell}\Big(1+\frac{p^{\alpha}}{p-2}\Big)^{\ell}\leq(\log\ell)^{\ell}e^{O(\ell)},$
+while the contribution of primes $p>\ell$ to the product above is
+$\ll\prod_{p>\ell}\exp\Big(O\Big(\frac{\ell^{2}p^{2\alpha}}{p^{2}}\Big)\Big)=e^{O(\ell)}.$
+We conclude that the difference between the main term in (4.3) and the expression for $M_{C}(\ell)$ is
+$\ll(\log\ell)^{\ell}e^{O(\ell)}q^{-\alpha/\ell}\ll q^{-1/(20\ell\log\ell)},$
+completing the proof of (4.1). ∎    Proof of the upper bound in (4.2).
+Note that
+$\displaystyle M_{C}(\ell)$ $\displaystyle\leq C^{\ell}\sum_{n_{1},\ldots,n_{\ell}}b(n_{1})\cdots b(n_{\ell})|{\mathcal{B}}(n_{1},\ldots,n_{\ell})|\leq(C/2)^{\ell}\sum_{n_{1},\ldots,n_{\ell}}\frac{b(n_{1})\cdots b(n_{\ell})}{\mathrm{sf}(n)}$
+$\displaystyle\leq(C/2)^{\ell}\prod_{p\geq 3}\Big(1+\frac{\ell}{p(p-2)}+\sum_{j=2}^{\ell}\binom{\ell}{j}\frac{1}{(p-2)^{j}}\Big).$
+The contribution of primes $p\leq\ell$ is
+$\leq\prod_{3\leq p\leq\ell}\Big(1+\frac{1}{p-2}\Big)^{\ell}=\Big(\prod_{3\leq p\leq\ell}\Big(1-\frac{1}{(p-1)^{2}}\Big)^{-1}\Big(1-\frac{1}{p}\Big)^{-1}\Big)^{\ell}=C^{-\ell}(e^{\gamma}\log\ell+O(1))^{\ell},$
+upon using Mertens’s theorem. The contribution of primes $p>\ell$ is
+$\exp\Big(\sum_{p>\ell}O\Big(\frac{\ell^{2}}{p^{2}}\Big)\Big)=\exp\Big(O\Big(\frac{\ell}{\log\ell}\Big)\Big),$
+and so the upper bound in (4.2) follows. ∎
+5. Completing the proof of Theorem 4.1: Proof of the lower bound in (4.2)
+To obtain the lower bound in (4.2) we take an indirect approach, working with a continuous model that has the same moments as $C(k)$. Let $B$ be a positive integer, and let $L(B)$ denote the least common multiple of the natural numbers $n\leq B$. For a real number $x$, define
+$C(x;B)=C\sum_{n\leq B}b(n)\psi(x/n).$
+It follows readily that
+$\frac{1}{L(B)}\int_{0}^{L(B)}C(x;B)^{\ell}dx=C^{\ell}\sum_{n_{1},\ldots,n_{\ell}\leq B}b(n_{1})\cdots b(n_{\ell}){\mathcal{B}}(n_{1},\ldots,n_{\ell}),$
+so that
+(5.1)  $M_{C}(\ell)=\lim_{B\to\infty}\frac{1}{L(B)}\int_{0}^{L(B)}C(x;B)^{\ell}dx.$
+We shall obtain a lower bound for the right side of (5.1); naturally, we may assume that $\ell$ is even and large.
+Suppose that $B>\ell$, and put $\ell_{0}=\ell/\log\ell$. Let ${\mathcal{I}}$ denote the subset of $[0,L(B)]$ consisting of points $x=kL(\ell_{0})-y$ with $1\leq k\leq L(B)/L(\ell_{0})$, and $0<y\leq 1/10$. Let $\psi^{+}(t)=\psi(t)$ whenever $t$ is not an integer, and $\psi^{+}(t)=1/2$ when $t$ is an integer. Then for $x=kL(\ell_{0})-y\in{\mathcal{I}}$ note that
+$C(x;B)=C\sum_{n\leq B}b(n)\psi((kL(\ell_{0})-y)/n)=C\sum_{n\leq B}b(n)\Big(\psi^{+}(kL(\ell_{0})/n)-y/n\Big).$
+Since, for $n\leq B$,
+$\sum_{k=1}^{L(B)/L(\ell_{0})}\psi^{+}\Big(\frac{kL(\ell_{0})}{n}\Big)=\frac{1}{2}\frac{L(B)}{L(\ell_{0})}\frac{(n,L(\ell_{0}))}{n},$
+it follows that (note $|{\mathcal{I}}|=L(B)/(10L(\ell_{0}))$)
+$\frac{1}{|{\mathcal{I}}|}\int_{\mathcal{I}}C(x;B)dx=\frac{C}{2}\sum_{n\leq B}b(n)\frac{(n,L(\ell_{0}))-1/20}{n},$
+and therefore by Hölder’s inequality that
+$\frac{1}{L(B)}\int_{0}^{B}C(x,B)^{\ell}dx\geq\frac{1}{10L(\ell_{0})}\frac{1}{|{\mathcal{I}}|}\int_{\mathcal{I}}C(x;B)^{\ell}dx\geq\frac{1}{10L(\ell_{0})}\Big(\frac{C}{2}\sum_{n\leq B}b(n)\frac{(n,L(\ell_{0}))-1/20}{n}\Big)^{\ell}.$
+Now letting $B\to\infty$, we find by (5.1) that
+$M_{C}(\ell)\geq\frac{1}{10L(\ell_{0})}\Big(\frac{C}{2}\sum_{n=1}^{\infty}\frac{b(n)(n,L(\ell_{0}))}{n}+O(1)\Big)^{\ell}\geq e^{-O(\ell_{0})}\Big(\frac{C}{2}\prod_{3\leq p\leq\ell_{0}}\Big(1+\frac{1}{p-2}\Big)+O(1)\Big)^{\ell},$
+upon using the prime number theorem to estimate $L(\ell_{0})$, and recalling the definition of $b$. Now
+$\frac{C}{2}\prod_{3\leq p\leq\ell_{0}}\Big(1+\frac{1}{p-2}\Big)=\prod_{3\leq p\leq\ell_{0}}\Big(1-\frac{1}{p}\Big)^{-1}\Big(1+O\Big(\frac{1}{\ell_{0}}\Big)\Big)=\frac{e^{\gamma}}{2}\log\ell_{0}+O(1),$
+and therefore the lower bound in (4.2) follows.
+6. Proof of Theorem 1.1  Proof of Part 1.
+Theorem 4.1 shows that all the moments of $C(k)$ exist, and do not grow too rapidly. The moment generating function $\sum_{\ell=0}^{\infty}x^{\ell}M_{C}(\ell)/\ell!$ converges for all $x$, and therefore the sequence of moments $M_{C}(\ell)$ uniquely determines a distribution, which is the limiting distribution for $C(k)$. Since $C(k)=-C(-k)$, the limiting distribution is clearly symmetric around $0$.
+To gain an understanding of this limiting distribution, and to establish its continuity, it is helpful to think of the continuous model $C(x;B)$ discussed in Section 5. Consider the characteristic function (that is, Fourier transform) of $C(x;B)$; namely
+${\mathbb{E}}(e^{itC(x,B)})=\frac{1}{L(B)}\int_{0}^{L(B)}e^{itC(x,B)}dx.$
+Omit the measure zero set of integers $x$, and write $x=k-y$ with $1\leq k\leq L(B)$ and $0<y<1$. Then, with $\psi^{+}$ as in Section 5 and $C^{+}(x;B)=C\sum_{b\leq B}b(n)\psi^{+}(x/b)$, we have $C(x;B)=C^{+}(k;B)-y\sum_{n\leq B}b(n)/n$, and so
+(6.1)  $\frac{1}{L(B)}\int_{0}^{L(B)}e^{itC(x,B)}dx=\frac{1}{L(B)}\sum_{k=1}^{L(B)}e^{itC^{+}(k,B)}\int_{0}^{1}e^{-ity\sum_{n\leq B}b(n)/n}dy\ll\frac{1}{1+|t|}.$
+Given an interval $I=(\alpha-\epsilon,\alpha+\epsilon)$ with $\epsilon<1/2$, we can readily find a majorant $\Psi(x)$ of the indicator function of $I$, with $|{\widehat{\Psi}}(x)|\ll\epsilon/(1+(\epsilon x)^{2})$. For example take $\Psi(x)=\max(2-|x-\alpha|/\epsilon,0)$, which is a relative of the Fejer kernel. Then by Fourier inversion
+$\displaystyle\frac{1}{L(B)}\int_{\begin{subarray}{c}x\in[0,L(B)]\\
+C(x,B)\in I\end{subarray}}dx$ $\displaystyle\leq\frac{1}{L(B)}\int_{0}^{L(B)}\Psi(C(x,B))dx$
+$\displaystyle=\int_{-\infty}^{\infty}{\widehat{\Psi}}(t){\mathbb{E}}(e^{itC(x,B)})dt\ll\int_{-\infty}^{\infty}\frac{1}{1+|t|}\frac{\epsilon}{1+(\epsilon t)^{2}}dt\ll\epsilon\log(1/\epsilon).$
+Therefore $C(x,B)$ has a continuous distribution, and the continuity is uniform in $B$, so that letting $B\to\infty$, we conclude that the limiting distribution for $C(k)$ is also continuous. ∎    Proof of Parts 2 and 3.
+Since Part 3 follows upon taking $x=(\frac{1}{2}-\epsilon)\log\log q$ in Part 2, it is enough to prove Part 2. For any even $\ell\leq\sqrt{\log q}/\log\log q$, we see using Theorem 4.1 that
+$\frac{1}{q}\#\{k\,\left(\text{mod }q\right):C(k)\geq\frac{e^{\gamma}}{2}x\}\,\,\leq\,\,\Big(\frac{e^{\gamma}}{2}x\Big)^{-\ell}(M_{C}(\ell)+o(1))\,\,\ll\,\,\Big(\frac{\log\ell+O(1)}{x}\Big)^{\ell}.$
+Choosing $\ell$ to be an even integer around $Ae^{x}$ for a suitably small positive constant $A$, the upper bound in Part 2 follows.
+To establish the lower bound in Part 2, note that for even $\ell\leq\sqrt{\log q}/(2\log\log q)$, we have by Theorem 4.1
+(6.2)  $\Big(\frac{e^{\gamma}}{2}(\log\ell-\log\log\ell+O(1))\Big)^{\ell}\ll\frac{1}{q}\sum_{k\,\left(\text{mod }q\right)}C(k)^{\ell}.$
+The contribution from terms $k$ with $|C(k)|\leq\frac{e^{\gamma}}{2}(\log\ell-\log\log\ell-A)$ for a suitably large constant $A$ is clearly negligible compared to the right side of (6.2). The contribution from terms $k$ with $|C(k)|\geq\frac{e^{\gamma}}{2}(\log\ell+\log\log\ell+A)$ for a suitably large constant $A$ is
+$\displaystyle\leq\Big(\frac{e^{\gamma}}{2}(\log\ell+\log\log\ell+A)\Big)^{-\ell}\frac{1}{q}\sum_{k\,\left(\text{mod }q\right)}C(k)^{2\ell}$
+$\displaystyle\ll\Big(\frac{e^{\gamma}}{2}(\log\ell+\log\log\ell+A)\Big)^{-\ell}\Big(\frac{e^{\gamma}}{2}\log\ell+O(1)\Big)^{2\ell},$
+upon using Theorem 4.1 to estimate the $2\ell$-th moment. If $A$ is suitably large, then this too is negligible in comparison to the right side of (6.2). Therefore it is the terms with $|C(k)|$ lying between $\frac{e^{\gamma}}{2}(\log\ell-\log\log\ell-A)$ and $\frac{e^{\gamma}}{2}(\log\ell+\log\log\ell+A)$ that account for the bulk of the contribution to (6.2), and so
+$\displaystyle\Big(\frac{e^{\gamma}}{2}(\log\ell+\log\log\ell+A)\Big)^{\ell}\,\,\frac{1}{q}\#\{k:|C(k)|\geq\tfrac{e^{\gamma}}{2}(\log\ell-\log\log\ell-A)\}$
+$\displaystyle\gg$ $\displaystyle\Big(\frac{e^{\gamma}}{2}(\log\ell-\log\log\ell+O(1))\Big)^{\ell}.$
+Choosing $\ell$ of size $xe^{x}$, the lower bound in Part 2 follows. ∎    Proof of Part 4.
+First suppose that $C(k)$ is negative. From [9] (Chapter 1, page 6) we recall that for each natural number $K$ there is a trigonometric polynomial
+$B_{K}(x)=\frac{1}{2(K+1)}+\sum_{1\leq|j|\leq K}c_{j}e(jx)$
+with $c_{j}\ll 1/j$, such that $B_{K}(x)\geq\psi(x)$ for all $x$. Using Lemma 2.2 with $N=q^{8}$ we obtain
+$0\leq-C(k)=C\sum_{\begin{subarray}{c}n\leq q^{8}\\
+(n,q)=1\end{subarray}}b(n)\psi(k\overline{2n}/q)+O(1)\leq C\sum_{n\leq q^{8}}b(n)B_{K}(k\overline{2n}/q)+O(1).$
+Thus, for some positive constant $A$,
+(6.3)  $-C(k)\leq A\Big(1+\frac{1}{K+1}\sum_{n\leq q^{8}}b(n)+\sum_{1\leq|j|\leq K}\frac{1}{j}\Big|\sum_{\begin{subarray}{c}n\leq q^{8}\\
+(n,q)=1\end{subarray}}b(n)e\Big(\frac{kj\overline{2n}}{q}\Big)\Big|\Big).$
+At this stage, we need the following result which follows from work of Bourgain and Garaev [2] (refining earlier work of Karatsuba [5]; see also Korolev [6]).   Lemma 6.1.
+Let $q$ be a prime, and $a$ be any integer coprime to $q$. Then for all $N\geq 1$
+$\Big|\sum_{\begin{subarray}{c}n\leq N\\
+(n,q)=1\end{subarray}}\frac{1}{n}e\Big(\frac{a\overline{n}}{q}\Big)\Big|\ll(\log q)^{\frac{2}{3}}(\log\log q)^{2}.$      Proof.
+Theorem 16 of Bourgain and Garaev [2] gives
+$\Big|\sum_{n\leq x}e\Big(\frac{a\overline{n}}{q}\Big)\Big|\ll\frac{x}{(\log x)^{\frac{3}{2}}}\log q(\log\log q)^{3}.$
+Partial summation using this bound for $x\geq\exp((\log q)^{\frac{2}{3}}(\log\log q)^{2})$, and the trivial bound (that the sum is at most $x$) for smaller $x$ yields the lemma. ∎
+Returning to (6.3), take there $K=\lfloor\log q\rfloor$. Then the right side of (6.3) is (recalling the definition $b(n)=\sum_{uv=n}a(u)/v$)
+$\ll 1+\sum_{j\leq K}\frac{1}{j}\sum_{\begin{subarray}{c}u\leq q^{8}\\
+(u,q)=1\end{subarray}}|a(u)|\Big|\sum_{\begin{subarray}{c}v\leq q^{8}/u\\
+(v,q)=1\end{subarray}}\frac{1}{v}e\Big(\frac{kj\overline{2uv}}{q}\Big)\Big|\ll(\log q)^{\frac{2}{3}}(\log\log q)^{3},$
+using Lemma 6.1 and since $\sum_{n}|a(n)|\ll 1$. This proves that $-C(k)\leq A(\log q)^{\frac{2}{3}}(\log\log q)^{3}$, which is the desired bound in the case $C(k)$ negative. Arguing similarly with a minorant for $\psi(x)$ instead of a majorant, leads to the same bound for $C(k)$ in the case when it is positive. ∎    Proof of Part 5.
+Applying Lemma 2.3 we find that
+$\frac{1}{q}\sum_{k\,\left(\text{mod }q\right)}|C(k)-C(k+m)|^{2}\ll B^{-1+\epsilon}+\frac{1}{q}\sum_{k\,\left(\text{mod }q\right)}\Big|\sum_{n\leq B}b(n)\Big(\psi\Big(\frac{(k+m)\overline{2n}}{q}\Big)-\psi\Big(\frac{k\overline{2n}}{q}\Big)\Big)\Big|^{2}.$
+Using Cauchy-Schwarz the second term above is
+(6.4)  $\ll\frac{1}{q}\Big(\sum_{n\leq B}b(n)\Big)\sum_{n\leq B}b(n)\sum_{k\,\left(\text{mod }q\right)}\Big(\psi\Big(\frac{k+m\overline{2n}}{q}\Big)-\psi\Big(\frac{k}{q}\Big)\Big)^{2},$
+where in the inner sum we replaced $k$ by $2kn$. Since $|\psi((k+a)/q)-\psi(k/q)|\leq|a|/q$ unless there is an integer between $k/q$ and $(k+a)/q$, we may check that
+$\frac{1}{q}\sum_{k\,\left(\text{mod }q\right)}\Big(\psi\Big(\frac{k+a}{q}\Big)-\psi\Big(\frac{k}{q}\Big)\Big)^{2}\ll\frac{a}{q}.$
+Since $m$ is a multiple of all numbers $B$ (and recalling that $b(n)=0$ unless $n$ is odd), we may write $m\overline{2n}=qr+a$ with $a=m/(2n)$. Therefore the quantity in (6.4) is
+$\ll(\log B)\sum_{n\leq B}\frac{m}{nq}\ll\frac{m}{q}\log B,$
+completing our proof. ∎
+7. Proof of Theorem 1.3
+As in the proofs of Theorems 1.1 and 1.2, the main result is to compute the moments of $\widetilde{R}(u)$. The proof of Theorem 1.3 then follows in exactly the same way as the corresponding parts of Theorem 1.1.   Theorem 7.1.
+There is a positive number $c<1$ such that uniformly for all natural numbers $\ell$ in the range $\ell\leq\frac{c}{9}{\sqrt{\log y}}/{\log\log y}$, we have
+$\frac{1}{y}\int_{0}^{y}\widetilde{R}(u)^{\ell}\,du=M_{R}(\ell)+O\Big(\exp\Big(-\frac{c}{8}\sqrt{\log y}\Big)\Big),$
+where
+$M_{R}(\ell)=\sum_{n_{1},\dots,n_{\ell}}\frac{\mu(n_{1})\dots\mu(n_{\ell})}{n_{1}\dots n_{\ell}}\mathcal{B}(n_{1},\dots,n_{\ell}).$
+For odd $\ell$, $M_{R}(\ell)=0$, while $M_{R}(2)=1/2\pi^{2}$ and for even $\ell\geq 4$ we have
+$M_{R}(\ell)\leq\Big(\frac{3e^{\gamma}}{\pi^{2}}\log\ell+O(1)\Big)^{\ell}.$
+We begin with a lemma, which will allow us to truncate ${\widetilde{R}}(u)$ by a short sum of sawtooth functions.   Lemma 7.2.
+For all $1\leq N\leq y$ we have
+$\sum_{N<n_{1},n_{2}\leq 2N}\Big|\frac{1}{y}\int_{0}^{y}\psi(x/n_{1})\psi(x/n_{2})dx\Big|\ll(\log y)^{2}\Big(N+N^{2}\frac{\sqrt{N}}{\sqrt{y}}\Big).$      Proof.
+Let $K\geq 2$ be a parameter to be chosen shortly, and let $\psi_{K}(x)$ be as in (3.6). First note that
+$\frac{1}{y}\int_{0}^{y}|\psi(x/n_{1})\psi(x/n_{2})-\psi_{K}(x/n_{1})\psi_{K}(x/n_{2})|dx\leq\frac{1}{y}\int_{0}^{y}\sum_{j=1}^{2}|\psi(x/n_{j})-\psi_{K}(x/n_{j})|dx\ll\frac{1}{K},$
+upon using (3.8), and since $n_{1}$ and $n_{2}$ are at most $N\leq y$. Next, from the Fourier expansion of $\psi_{K}$ (see (3.6)) it follows that
+$\displaystyle\frac{1}{y}\Big|\int_{0}^{y}\psi_{K}(x/n_{1})\psi_{K}(x/n_{2})dx\Big|$ $\displaystyle\ll\sum_{0<|k_{1}|,|k_{2}|\leq K}\frac{1}{|k_{1}k_{2}|}\Big|\frac{1}{y}\int_{0}^{y}e\Big(x\Big(\frac{k_{1}}{n_{1}}+\frac{k_{2}}{n_{2}}\Big)\Big)dx\Big|$
+$\displaystyle\ll\sum_{0<|k_{1}|,|k_{2}|\leq K}\frac{1}{|k_{1}k_{2}|}\min\Big(1,\frac{1}{y|k_{1}/n_{1}+k_{2}/n_{2}|}\Big).$
+From these two estimates it follows that the sum to be bounded is
+$\ll\frac{N^{2}}{K}+\sum_{0<|k_{1}|,|k_{2}|\leq K}\frac{1}{|k_{1}k_{2}|}\sum_{N<n_{1},n_{2}\leq 2N}\min\Big(1,\frac{1}{y|k_{1}/n_{1}+k_{2}/n_{2}|}\Big).$
+To estimate the sum above, we split the terms into two groups: those with $|k_{1}/n_{1}+k_{2}/n_{2}|\geq K/y$ and those terms with $|k_{1}/n_{1}+k_{2}/n_{2}|<K/y$. The first group contributes
+$\ll\frac{N^{2}}{K}\sum_{0<|k_{1}|,|k_{2}|\leq K}\frac{1}{|k_{1}k_{2}|}\frac{1}{|k_{1}k_{2}|}\ll\frac{N^{2}}{K}(\log K)^{2}.$
+Terms in the second group only exist for $k_{1}$ and $k_{2}$ of opposite sign, and here $|k_{1}n_{2}+k_{2}n_{1}|\ll KN^{2}/y$, so that if $k_{1}$, $n_{1}$, and $k_{2}$ are fixed, then $n_{2}$ has $\ll 1+KN^{2}/y$ choices. Therefore the second group contributes
+$\ll\Big(1+\frac{KN^{2}}{y}\Big)N\sum_{0<|k_{1}|,|k_{2}|\leq K}\frac{1}{|k_{1}k_{2}|}\ll(\log K)^{2}N\Big(1+\frac{KN^{2}}{y}\Big).$
+Choosing $K=2\lceil\sqrt{y/N}\rceil$, the lemma follows. ∎    Proof of Theorem 7.1.
+From Theorem 1 and Lemma 1 of [8] (but beware of the changes in notation, especially that his saw tooth function differs from ours in sign) it follows that with $N=y\exp(-c\sqrt{\log y})$ for a suitable positive constant $c<1$, one has
+${\widetilde{R}}(u)=-\sum_{n\leq N}\frac{\mu(n)}{n}\psi(u/n)+O(\exp(-c\sqrt{\log y})),$
+for all $N\leq u\leq y$. Since ${\widetilde{R}}(u)$ and the sum over $n$ above are $\ll\log y$, it follows that for $\ell\leq\frac{c}{9}\sqrt{\log y}/\log\log y$
+(7.1)  $\frac{1}{y}\int_{0}^{y}{\widetilde{R}}(u)^{\ell}du=\frac{(-1)^{\ell}}{y}\int_{0}^{y}\Big(\sum_{n\leq N}\frac{\mu(n)}{n}\psi(u/n)\Big)^{\ell}du+O(\exp(-\tfrac{c}{2}\sqrt{\log y})).$
+Now applying (3.10) we see that
+$\displaystyle\frac{1}{y}\int_{0}^{y}\Big(\sum_{n\leq N}\frac{\mu(n)}{n}\psi(u/n)\Big)^{\ell}du$ $\displaystyle=\frac{1}{y}\int_{0}^{y}\Big(\sum_{n\leq y^{1/(2\ell)}}\frac{\mu(n)}{n}\psi(u/n)\Big)^{\ell}du$
+(7.2)   $\displaystyle+O\Big(\frac{\ell(\log y)^{\ell-1}}{y}\int_{0}^{y}\Big|\sum_{y^{1/(2\ell)}\leq n\leq N}\frac{\mu(n)}{n}\psi(u/n)\Big|du\Big).$
+Expanding out, the main term in (7.2) is
+$\displaystyle\sum_{n_{1},\ldots,n_{\ell}\leq y^{1/(2\ell)}}\frac{\mu(n_{1})\cdots\mu(n_{\ell})}{n_{1}\cdots n_{\ell}}\frac{1}{y}\int_{0}^{y}\prod_{j=1}^{\ell}\psi(u/n_{j})du$
+$\displaystyle=$ $\displaystyle\sum_{n_{1},\ldots,n_{\ell}\leq y^{1/(2\ell)}}\frac{\mu(n_{1})\cdots\mu(n_{\ell})}{n_{1}\cdots n_{\ell}}({\mathcal{B}}(n_{1},\ldots,n_{\ell})+O(n_{1}\cdots n_{\ell})).$
+Arguing as in the proof of Theorem 4.1, this may be seen to equal $M_{R}(\ell)+O(y^{-1/(40\ell\log\ell)})$.
+As for the remainder term in (7.2), splitting the terms $y^{1/(2\ell)}\leq n\leq N$ into dyadic blocks, we may bound this by
+$\ll\exp(\tfrac{c}{8}\sqrt{\log y})\max_{\begin{subarray}{c}y^{1/(2\ell)}\leq M\leq N\\
+I\subset[M,2M]\end{subarray}}\frac{1}{y}\int_{0}^{y}\Big|\sum_{n\in I}\frac{\mu(n)}{n}\psi(u/n)\Big|du,$
+where the maximum is over subintervals $I$ of $[M,2M]$. By Cauchy-Schwarz and Lemma 7.2, this is
+$\ll\exp(\tfrac{c}{8}\sqrt{\log y})\max_{\begin{subarray}{c}y^{1/(2\ell)}\leq M\leq N\\
+I\subset[M,2M]\end{subarray}}(\log y)\Big(\frac{1}{M}+\frac{\sqrt{M}}{\sqrt{y}}\Big)^{\frac{1}{2}}\ll\exp(-\tfrac{c}{8}\sqrt{\log y}).$
+This justifies the first claim of the theorem. It is also clear that $M_{R}(\ell)=0$ for odd $\ell$, and the formula for $M_{R}(2)$ follows from our knowledge of ${\mathcal{B}}(n_{1},n_{2})$. Lastly, the claimed upper bound on $M_{R}(\ell)$ follows exactly as the upper bound for $M_{C}(\ell)$ in Theorem 4.1. ∎
+References
+[1]  T. M. Apostol.  Modular functions and Dirichlet series in number theory, volume 41 of Graduate Texts in Mathematics.  Springer-Verlag, New York, second edition, 1990.
+[2]  J. Bourgain and M. Z. Garaev.  Sumsets of reciprocals in prime fields and multilinear Kloosterman sums.  Izv. Ross. Akad. Nauk Ser. Mat., 78(4):19–72, 2014.
+[3]  S. Chowla.  Contributions to the analytic theory of numbers.  Math. Z., 35(1):279–299, 1932.
+[4]  A. Granville and K. Soundararajan.  The distribution of values of $L(1,\chi_{d})$.  Geom. Funct. Anal., 13(5):992–1028, 2003.
+[5]  A. A. Karatsuba.  New estimates for short Kloosterman sums.  Mat. Zametki, 88(3):384–398, 2010.
+[6]  M. A. Korolëv.  On Karatsuba’s method of estimating Kloosterman sums.  Mat. Sb., 207(8):117–134, 2016.
+[7]  R. J. Lemke Oliver and K. Soundararajan.  Unexpected biases in the distribution of consecutive primes.  Proc. Natl. Acad. Sci. USA, 113(31):E4446–E4454, 2016.
+[8]  H. L. Montgomery.  Fluctuations in the mean of Euler’s phi function.  Proc. Indian Acad. Sci. Math. Sci., 97(1-3):239–245 (1988), 1987.
+[9]  H. L. Montgomery.  Ten lectures on the interface between analytic number theory and harmonic analysis, volume 84 of CBMS Regional Conference Series in Mathematics.  Published for the Conference Board of the Mathematical Sciences, Washington, DC; by the American Mathematical Society, Providence, RI, 1994.
+[10]  S. S. Pillai and S. D. Chowla.  On the Error Terms in some Asymptotic Formulae in the Theory of Numbers (1).  J. London Math. Soc., S1-5(2):95.
+[11]  I. Vardi.  Dedekind sums have a limiting distribution.  Internat. Math. Res. Notices, (1):1–12, 1993.
+[12]  A. Walfisz.  Weylsche Exponentialsummen in der neueren Zahlentheorie.  Mathematische Forschungsberichte, XV. VEB Deutscher Verlag der Wissenschaften, Berlin, 1963.
+[13]  L. C. Washington.  Introduction to cyclotomic fields, volume 83 of Graduate Texts in Mathematics.  Springer-Verlag, New York, second edition, 1997.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

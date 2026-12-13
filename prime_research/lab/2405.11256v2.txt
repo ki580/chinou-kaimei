@@ -1,0 +1,288 @@
+On the Euler function of linearly recurrent sequences               Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract
+1 Introduction
+2 Preliminary results
+2.1 Arithmetic functions
+2.2  The subspace theorem and linearly recurrent sequences
+3 The proof of Theorem
+3.1 The case of the Euler $\phi$ function
+3.2 The case of the $\sigma$ function
+References      License: CC BY 4.0   arXiv:2405.11256v2 [math.NT] 06 Jul 2024
+On the Euler function of linearly recurrent sequences   Florian Luca  Note: Mathematics Division, Stellenbosch University, Stellenbosch, South Africa and Centro de Ciencias Matemáticas UNAM, Morelia, Mexico email: florian.luca@wits.ac.za    Makoko Campbell Manape  Note: School of Maths, Wits University, Johannesburg, South Africa  August 24, 2026 Abstract
+In this paper, we show that if $(U_{n})_{n\geq 1}$ is any nondegenerate linearly recurrent sequence of integers whose general term is up to sign not a polynomial in $n$, then the inequality $\phi(|U_{n}|)\geq|U_{\phi(n)}|$ holds on a set of positive integers $n$ of density $1$, where $\phi$ is the Euler function. In fact, we show that the set of $n\leq x$ for which the above inequality fails has counting function $O_{U}(x/\log x)$.
+AMS Subject Classification: 11B39.
+Keywords: Linear recurrence sequences, Euler function
+1 Introduction
+Let $(U_{n})_{n\geq 1}$ be a linearly recurrent sequence of integers. Such a sequence satisfies a recurrence of the form
+$U_{n+k}=a_{1}U_{n+k-1}+\cdots+a_{k}U_{n}\qquad{\text{\rm for~all}}\qquad n\geq 1$  (1)
+with integers $a_{1},\ldots,a_{k}$, where $U_{1},\ldots,U_{k}$ are integers. Assuming $k$ is minimal, $U_{n}$ can be represented as
+$U_{n}=\sum_{i=1}^{s}P_{i}(n)\alpha_{i}^{n},$  (2)
+where
+$\Psi(X):=X^{k}-a_{1}X^{k-1}-\cdots-a_{k}=\prod_{i=1}^{s}(X-\alpha_{i})^{\sigma_{i}}$  (3)
+is the characteristic polynomial of $(U_{n})_{n\geq 1}$, $\alpha_{1},\ldots,\alpha_{s}$ are the distinct roots of $\Psi(X)$ with multiplicities $\sigma_{1},\ldots,\sigma_{s}$, respectively, and $P_{i}(X)$ is a polynomial of degree $\sigma_{i}-1$ with coefficients in ${\mathbb{Q}}(\alpha_{i})$. The sequence is nondegenerate if $\alpha_{i}/\alpha_{j}$ is not a root of $1$ for any $i\neq j$ in $\{1,\ldots,s\}$. A classical example is the Fibonacci sequence $(F_{n})_{n\geq 1}$ which has $k=2$, $\Psi(X)=X^{2}-X-1$ and initial terms $F_{1}=F_{2}=1$. Let $\phi(m)$ and $\sigma(m)$ be the Euler function and sum of divisors function of the positive integer $m$. In [5], the first author proved that the inequalities
+$\phi(F_{n})\geq F_{\phi(n)}\qquad{\text{\rm and}}\qquad\sigma(F_{n})\leq F_{\sigma(n)}$
+hold for all positive integers $n$. It was also remarked that if instead of considering $(F_{n})_{n\geq 1}$ one considers a Lucas sequence with complex conjugated roots; i.e., a nondegenerate binary recurrent sequence $(U_{n})_{n\geq 0}$ with $U_{0}=0,~U_{1}=1$ and $\Psi(X)$ a quadratic polynomial with complex conjugated roots, then the inequality
+$\phi(|U_{n}|)\geq|U_{\phi(n)}|$
+fails infinitely often. In fact, it fails for a positive proportion of prime numbers $n$. Such questions were recently revisited by other authors (see [4] and [7], for example).
+In this paper, we prove the following theorem. Recall that if $f(x)$ and $g(x)$ are functions defined on ${\mathbb{R}}_{+}$ with values in ${\mathbb{R}}_{+}$ we write $f(x)=O(g(x))$ and $f(x)=o(g(x))$ if the inequality $f(x)<Kg(x)$ holds with some constant $K>0$ and all $x>x_{0}$, and $\lim_{x\to\infty}f(x)/g(x)=0$, respectively. Further, the notations $f(x)\ll g(x)$ and $g(x)\gg f(x)$ are equivalent to $f(x)=O(g(x))$. When the implied constant $K$ depends on some other parameters like $U,~\varepsilon$, we indicate this by writing $f(x)=O_{U,\varepsilon}(g(x))$ or $f(x)\ll_{U,\varepsilon}g(x)$.   Theorem 1.
+Let $(U_{n})_{n\geq 1}$ be a nondegenerate linearly recurrent sequence of integers such that $|U_{n}|$ is not a polynomial in $n$ for all large $n$ and let $x$ be a large real number. Then the inequality
+$\phi(|U_{n}|)\geq|U_{\phi(n)}|$  (4)
+fails on a set of positive integers $n\leq x$ of cardinality $O_{U}(x/\log x)$. A similar statement holds for the positive integers $n\leq x$ for which the inequality
+$\sigma(|U_{n}|)\leq|U_{\sigma(n)}|$
+fails.
+The theorem does not hold for sequences for which $U_{n}$ is either $P(n)$ or $(-1)^{n}P(n)$, with some polynomial $P(X)\in{\mathbb{Z}}[X]$, whose characteristic polynomial $\Psi(X)$ is one of $(X-1)^{k}$ or $(X+1)^{k}$, where $k-1$ is the degree of $P(X)$. For example, with $k=3$ and $P(X)=X^{2}+1$, we have that if $n$ is odd then $U_{n}=n^{2}+1$ is even therefore
+$\phi(U_{n})\leq\frac{n^{2}+1}{2}.$
+On the other hand, for a positive proportion of $n$, we have $\phi(n)>n/{\sqrt{2}}$ and all such $n$ are odd. Indeed, if $n$ is even, then $\phi(n)/n\leq 1/2$, so we cannot have $\phi(n)/n>1/{\sqrt{2}}$ for such $n$. To justify why there are a positive proportion of such $n$, recall that Schoenberg [9] proved the existence of a continuous monotone function $f:[0,1]\rightarrow[0,1]$ with $f(0)=0$ and $f(1)=1$ such that
+$\lim_{x\to\infty}\frac{1}{x}\#\left\{n\leq x:\frac{\phi(n)}{n}\leq\alpha\right\}=f(\alpha)\qquad{\text{\rm for}}\qquad\alpha\in[0,1].$
+In particular, the density of the set of $n$ such that $\phi(n)/n>1/{\sqrt{2}}$ equals $1-f(1/{\sqrt{2}})>0$. For such $n$,
+$U_{\phi(n)}=\phi(n)^{2}+1>\frac{n^{2}}{2}+1>\phi(U_{n}).$
+As we said above, the bound $O_{U}(x/\log x)$ from the statement of Theorem 1 is close to the truth in some cases like when $(U_{n})_{n\geq 0}$ is a Lucas sequence with complex conjugated roots. Even more, it is easy to construct binary recurrent sequences $(U_{n})_{n\geq 1}$ with real roots for which inequality (4) fails for a number of positive integers $n\leq x$ which is $\gg_{U}x/(\log x)$. For example, let $q_{1}<\cdots<q_{k}$ be odd primes such that
+$\sum_{i=1}^{k}\frac{1}{q_{i}}>1.$
+Let $a>2$ be a positive integer such that $a\equiv 2\pmod{q_{i}}$ for $i=1,\ldots,k$. Then $2^{p}-a$ is a multiple of $q_{i}$ for all $i=1,\ldots,k$, whenever $p$ is a prime such that $p\equiv 1\pmod{q_{i}-1}$ for all $i=1,\ldots,k$. For such primes $p$ which are sufficiently large, we have
+$\displaystyle\phi(2^{p}-a)$ $\displaystyle=$ $\displaystyle(2^{p}-a)\prod_{q\mid 2^{p}-a}\left(1-\frac{1}{q}\right)\leq(2^{p}-a)\prod_{i=1}^{k}\left(1-\frac{1}{q_{i}}\right)$
+$\displaystyle<$ $\displaystyle(2^{p}-a)\exp\left(-\sum_{i=1}^{k}\frac{1}{q_{i}}\right)<\frac{2^{p}-a}{e}$
+$\displaystyle<$ $\displaystyle 2^{p-1}-a=2^{\phi(p)}-a.$
+Thus, $\phi(U_{n})<U_{\phi(n)}$ for $n=p$ a large prime in the progression
+$p\equiv 1\pmod{{\text{\rm lcm}}[q_{1}-1,\ldots,q_{k}-1]}$
+and $U_{n}:=2^{n}-a$ which is the $n$th term of a binary recurrent sequence of characteristic polynomial $\Psi(X)=X^{2}-3X+2$. In the above, the notation ${\text{\rm lcm}}[q_{1}-1,\ldots,q_{k}-1]$ stands for the least common multiple of $q_{1}-1,\ldots,q_{k}-1$.
+2 Preliminary results
+2.1 Arithmetic functions
+Here, we collect a few facts from the anatomy of integers which come in handy for our proof of Theorem 1. The first result addresses the minimal order of $\phi(n)$ and the maximal order of $\sigma(n)$. It follows from Theorems 323, 328 and 329 in [3].   Lemma 1.
+Let $n\geq 3$. We then have
+$\frac{\phi(n)}{n}\gg\frac{1}{\log\log n}\qquad{\text{\rm and}}\qquad\frac{\sigma(n)}{n}\ll\log\log n.$
+For a positive integer $n$ put $p(n)$ for the smallest prime factor of $n$ with the convention that $p(1)=1$. For $x\geq y\geq 2$ put
+$\Phi(x,y):=\#\{n\leq x:p(n)>y\}.$
+The following inequality is a consequence of the Brun sieve and appears, for example, on page 397 in [10] (see also Exercise on page 11 in [2]).   Lemma 2.
+We have, uniformly for $x\geq y\geq 2$,
+$\Phi(x,y)\ll\frac{x}{\log y}.$
+Let $\Omega(n)$ be the total number of prime factors of $n$ counting multiplicities.   Lemma 3.
+Let $x\geq 10$. The number of positive integers $n\leq x$ such that $\Omega(n)\geq 10\log\log x$ is $O(x/(\log x)^{2})$.    Proof.
+Exercise 05 on page 12 in [2] shows that
+$\#\{n\leq x:\Omega(n)=k\}\ll\frac{xk\log x}{2^{k}}$
+uniformly in $k\geq 1$ and $x\geq 2$. Taking $K:=\lfloor 10\log\log x\rfloor$ and applying the above estimate with $k\geq K$, we get that
+$\displaystyle\#\{n\leq x:\Omega(n)\geq 10\log\log x\}$ $\displaystyle\ll x$ $\displaystyle\log x\sum_{k\geq K}\frac{k}{2^{k}}\ll\frac{xK\log x}{2^{K}}$
+$\displaystyle\ll$ $\displaystyle\frac{x\log x\log\log x}{2^{10\log\log x}}=\frac{x\log x\log\log x}{(\log x)^{10\log 2}}$
+$\displaystyle=$ $\displaystyle O\left(\frac{x}{(\log x)^{2}}\right).$
+∎
+Let $\tau(n)$ be the number of divisors of $n$.   Lemma 4.
+Let $x\geq 10$. The number of positive integers $n\leq x$ such that $\tau(\sigma(n))>\exp({\sqrt{\log x}})$ is $O(x/(\log x)^{2})$.    Proof.
+Theorem 1 in [6] shows that
+$\sum_{n\leq x}\tau(\phi(n))=x\exp\left(c(x)\left(\frac{\log x}{\log\log x}\right)^{1/2}\left(1+O\left(\frac{\log\log\log x}{\log x}\right)\right)\right),$
+where $c(x)\in[e^{-\gamma/2}/7,2{\sqrt{2}}e^{-\gamma/2}]$ and $\gamma=0.577\ldots$ is the Euler-Mascheroni constant. The remarks on page 128 of the same paper show that the above estimate holds with $\phi(n)$ replaced by $\sigma(n)$. In particular,
+$\displaystyle\#\{n\leq x:\tau(\sigma(n))>\exp({\sqrt{\log x}})\}\exp({\sqrt{\log x}})$ $\displaystyle\leq$ $\displaystyle\sum_{n\leq x}\tau(\sigma(n))$
+$\displaystyle<$ $\displaystyle\exp\left(O\left(\frac{\log x}{\log\log x}\right)^{1/2}\right),$
+which gives that
+$\displaystyle\#\{n\leq x:\tau(\sigma(n))>\exp({\sqrt{\log x}})\}$ $\displaystyle<$ $\displaystyle\exp\left(-{\sqrt{\log x}}+O\left(\left(\frac{\log x}{\log\log x}\right)^{1/2}\right)\right)$
+$\displaystyle=$ $\displaystyle O\left(\frac{x}{(\log x)^{2}}\right).$
+∎
+2.2 The subspace theorem and linearly recurrent sequences
+Here, we review a quantitative version of the Subspace theorem due to Evertse from [1] and apply it to nondegenerate linearly recurrent sequences of integers. Let ${\mathbb{K}}$ be an algebraic number field with ring of integers ${\mathcal{O}}_{\mathbb{K}}$ and collection of places (equivalence classes of absolute values) $M_{\mathbb{K}}$. For $v\in M_{\mathbb{K}}$ and $x\in{\mathbb{K}}$, we define the absolute value $|x|_{v}$ as follows
+$|x|_{v}:=\left\{\begin{matrix}|\sigma(x)|^{\frac{1}{[{\mathbb{K}}:{\mathbb{Q}}]}}&{\text{\rm if {\it v} corresponds to}}&\sigma:{\mathbb{K}}\mapsto{\mathbb{R}};\\
+|\sigma(x)|^{\frac{2}{[{\mathbb{K}}:{\mathbb{Q}}]}}&{\text{\rm if {\it v} corresponds to}}&{\text{\rm the pair}}~~\sigma,{\overline{\sigma}}:{\mathbb{K}}\mapsto{\mathbb{C}};\\
+N(\pi)^{-\frac{{\text{\rm ord}}_{\pi}(x)}{[{\mathbb{K}}:{\mathbb{Q}}]}}&{\text{\rm if {\it v} corresponds to}}&{\text{\rm the prime ideal}}~~\pi\subset{\mathcal{O}}_{\mathbb{K}}.\end{matrix}\right.$
+Here, $N(\pi):=\#({\mathcal{O}}_{\mathbb{K}}/\pi)$ is the norm of $\pi$ and ${\text{\rm ord}}_{\pi}(x)$ is the exponent of $\pi$ in the factorization of the principal fractional ideal $(x)$ of ${\mathbb{K}}$ with the convention that ${\text{\rm ord}}_{\pi}(0)=\infty$. In the first two cases above we call $v$ real infinite or complex infinite, respectively, while in the third case we call $v$ finite. These absolute values satisfy the product formula
+$\prod_{v\in M_{\mathbb{K}}}|x|_{v}=1\qquad{\text{\rm for~all}}\qquad x\in{\mathbb{K}}^{*}.$
+Now let $s\geq 2$, ${\bf x}:=(x_{1},\ldots,x_{s})\in{\mathbb{K}}^{s}$ with ${\bf x}\neq 0$ and define
+$|{\bf x}|_{v}:=\left\{\begin{matrix}\left(\sum_{i=1}^{s}x_{i}^{2[{\mathbb{K}}:{\mathbb{Q}}]}\right)^{\frac{1}{2[{\mathbb{K}}:{\mathbb{Q}}]}}&{\text{\rm if {\it v} is real infinite}};\\
+\left(\sum_{i=1}^{s}|x_{i}|^{[{\mathbb{K}}:{\mathbb{Q}}]}\right)^{\frac{1}{[{\mathbb{K}}:{\mathbb{Q}}]}}&{\text{\rm if {\it v} is complex infinite}};\\
+\max\{|x_{1}|_{v},\ldots,|x_{s}|_{v}\}&{\text{\rm if {\it v} is finite}}.\end{matrix}\right.$
+Note that for infinite places $v$, $|\cdot|_{v}$ is a power of the Euclidean norm. Define
+$H({\bf x}):=\prod_{v\in M_{\mathbb{K}}}|{\bf x}|_{v}.$
+In the statement of the next result, the following apply:
+•
+${\mathbb{K}}$ is an algebraic number field;
+•
+${\mathcal{S}}$ is a finite subset of $M_{\mathbb{K}}$ of cardinality $r$ containing all the infinite places;
+•
+$\{l_{1,v},\ldots,l_{s,v})$ for $v\in{\mathcal{S}}$ are linearly independent sets of linear forms with algebraic coefficients in $s$ variables such that
+$H(l_{i,v})\leq H,\qquad[{\mathbb{K}}(l_{i,v)}:{\mathbb{K}}]\leq D,$
+for all $i=1,\ldots,s$ and $v\in{\mathcal{S}}$.
+The following is the main Theorem in [1].   Theorem 2.
+Let $0<\delta<1$. Consider the inequality
+$\prod_{v\in{\mathcal{S}}}\prod_{i=1}^{s}\frac{|l_{i,v}({\bf x})|_{v}}{|{\bf x}|_{v}}<\left(\prod_{v\in{\mathcal{S}}}|{\text{\rm det}}(l_{1,v},\ldots,l_{s,v})|_{v}\right)H({\bf x})^{-s-\delta},\qquad{\bf x}\in{\mathbb{K}}^{s}.$  (5)
+Then
+(i)
+There are proper linear subspaces $T_{1},\ldots,T_{t_{1}}$ with
+$t_{1}\leq(2^{60s^{2}}\delta^{-7s})^{r}\log(4D)\log\log(4D)$
+such that every solution ${\bf x}\in{\mathbb{K}}^{s}$ to (5) with $H({\bf x})\geq H$ satisfies
+${\bf x}\in T_{1}\cup\cdots\cup T_{t_{1}}.$
+(ii)
+There are proper linear subspaces $S_{1},S_{2},\ldots,S_{t_{2}}$ of ${\mathbb{K}}^{s}$ with
+$t_{2}\leq(150s^{4}\delta^{-1})^{sr+1}(2+\log\log(2H))$
+such that every solution ${\bf x}\in{\mathbb{K}}^{s}$ of (5) with $H({\bf x})<H$ satisfies
+${\bf x}\in S_{1}\cup S_{2}\cup\cdots\cup S_{t_{2}}.$
+We present an application to small values of nondegenerate linearly recurrent sequences. But before, let us record the following result of Schmidt [8]. For a nondegenerate linearly recurrent sequence $(U_{n})_{n\geq 1}$ let
+${\mathcal{Z}}_{U}:=\#\{n:U_{n}=0\}.$     Theorem 3.
+If $(U_{n})_{n\geq 1}$ is a nondegenerate linearly recurrent sequence of order $k\geq 2$ whose terms are complex numbers, then
+$\#{\mathcal{Z}}_{U}\leq\exp(\exp(\exp(3k\log k))).$
+Now let $(U_{n})_{n\geq 1}$ be a nondegenerate linearly recurrent sequence of integers given by recurrence (1), whose characteristic polynomial is given by (3) and formula for the general term (2). Assume that $|\alpha_{1}|\geq|\alpha_{2}|\geq\cdots\geq|\alpha_{s}|$ and that $|U_{n}|$ is not a polynomial in $n$ for large $n$. In particular, $|\alpha_{1}|>1$.
+We prove the following lemma.   Lemma 5.
+Let $(U_{n})_{n\geq 1}$ be a nondegenerate linearly recurrent sequence of integers whose general term is given by (2) with $s\geq 2$ and assume that $|\alpha_{1}|=\max\{|\alpha_{j}|:1\leq j\leq s\}$. Then there exists $x_{0}$ and $c:=c(U)\in(0,1/3)$ such that for $x\geq x_{0}$ the number of $n\leq x$ such that
+$|U_{n}|\leq|\alpha_{1}|^{n(1-\delta)},$  (6)
+with $\delta:=x^{-c}$ is of cardinality $O_{U}({\sqrt{x}})$.    Proof.
+We may assume that $n\in(x^{1/2},x]$ since there are only $O(x^{1/2})$ positive integers $n\leq x^{1/2}$. Using (2), inequality (6) becomes
+$|\sum_{i=1}^{s}P_{i}(n)\alpha_{i}^{n}|\leq|\alpha_{1}|^{n(1-\delta)}.$
+Let $L$ be a positive integer which is a common multiple of all the denominators of all the coefficients of $P_{i}(X)$ for $i=1,\ldots,s$. Multiplying across by $L$, we get by setting $Q_{i}(X):=LP_{i}(X)$ that
+$|\sum_{i=1}^{s}Q_{i}(n)\alpha_{i}^{n}|\leq L|\alpha_{1}|^{n(1-\delta)}.$  (7)
+Note now that $Q_{i}(n)\alpha_{i}^{n}\in{\mathcal{O}}_{\mathbb{K}}$, where ${\mathbb{K}}:={\mathbb{Q}}(\alpha_{1},\ldots,\alpha_{s})$ is an algebraic number field. For technical reasons, we would like to get rid of the greatest common divisor of the ideals $(\alpha_{1}),\ldots,(\alpha_{s})$. So, let $I:=\gcd((\alpha_{1}),\ldots,(\alpha_{s}))$. Then $I^{h}$ is principal for some positive integer $h$ which can be taken to be the cardinality of the class group of ${\mathbb{K}}$. Let $\beta$ be a generator of $I^{h}$. Then $\beta$ divides $\alpha_{i}^{h}$ for all $i=1,\ldots,s$, so $(\alpha_{1}^{h}/\beta),\ldots,(\alpha_{s}^{h}/\beta)$ are coprime. Since $I$ is Galois invariant, any conjugate $\beta^{(j)}$ of $\beta$ is also a generator of $I$, so $\beta$ is associated to any of its conjugates. Letting $d$ be the degree of $\beta$, we get that $\alpha_{i}^{h}/\beta^{(j)}$ are all associated for $j=1,\ldots,d$ (and fixed $i\in\{1,\ldots,s\}$) and in particular they are also associated to $\alpha_{i}^{hd}/b$, where we can take $b:=N(\beta)$. Now we replace $(U_{n})_{n\geq 1}$ with any of the $hd$ linearly recurrent sequences $(U_{hdm+\ell})_{m\geq 0}$ and $\ell\in\{0,1,\ldots,hd-1\}$ by fixing $\ell$. Then
+$U_{hdm+\ell}=b^{m}\sum_{i=1}^{s}Q_{i}^{\prime}(m)\alpha_{i}^{\prime m},$
+where $Q_{i}^{\prime}(X):=\alpha_{i}^{\ell}Q_{i}(hdX+\ell)\in{\mathcal{O}}_{\mathbb{K}}[X]$ and $\alpha_{i}^{\prime}:=\alpha_{i}^{hd}/b$ for $i=1,\ldots,s$. Inequality (7) now implies
+$|\sum_{i=1}^{s}Q_{i}^{\prime}(m)\alpha_{i}^{\prime m}|\leq L|\alpha_{1}|^{\ell}\left|\frac{\alpha_{1}^{hd}}{b}\right|^{m}\cdot\alpha_{1}^{-\delta(hdm+\ell)}=L^{\prime}|\alpha_{1}^{\prime}|^{m(1-\delta_{1})},$  (8)
+where $L^{\prime}:=L|\alpha_{1}|^{\ell(1-\delta)}$ and $\delta_{1}:=c_{0}\delta$, with $c_{0}:={\displaystyle{\frac{hd\log|\alpha_{1}|}{hd\log|\alpha_{1}|-\log b}}}$. Note that $|\alpha_{1}^{\prime}|>1$, for if not, then $|\alpha_{i}^{\prime hd}/b|\leq 1$ holds for all $i=1,\ldots,s$. Since $\alpha_{i}^{\prime}$ are algebraic integers having all the conjugates at most $1$, we get that they are in fact roots of unity. Thus, $\alpha_{i}/\alpha_{j}$ is a root of unity for all $i\neq j$, which contradicts the nondegeneracy assumption.
+We now set up the subspace machinery. We let ${\mathcal{S}}$ be the subset of $M_{\mathbb{K}}$ containing all the infinite valuations as well as all the finite ones $v$ such that $|\alpha_{i}^{\prime}|_{v}\neq 1$ for some $i=1,\ldots,s$. We take ${\bf x}=(x_{1},\ldots,x_{s})$ and $l_{i,v}({\bf x})$ given by
+$l_{i,v}({\bf x}):=x_{i}\qquad{\text{\rm for~all}}\qquad(i,v)\in\{1,\ldots,s\}\times{\mathcal{S}}~{\text{\rm with}}~i\geq 2~{\text{\rm or}}~v~{\text{\rm finite}},$
+and take
+$l_{1,v}({\bf x}):=x_{1}+\cdots+x_{s}\qquad{\text{\rm for}}\qquad v~{\text{\rm infinite}}.$
+We evaluate
+$\prod_{i=1}^{s}\prod_{v\in{\mathcal{S}}}|l_{i,v}({\bf x})|_{v}$  (9)
+in ${\bf x}:=(Q_{1}^{\prime}(m)\alpha_{1}^{\prime m},\ldots,Q_{s}^{\prime}(m)\alpha_{s}^{\prime m})$ with some $m$ satisfying inequality (8). For a fixed $i\geq 2$, we have
+$\prod_{v\in{\mathcal{S}}}|l_{i,v}({\bf x})|_{v}=\prod_{v\in{\mathcal{S}}}|Q^{\prime}_{i}(m)\alpha_{i}^{\prime m}|_{v}\leq\prod_{\begin{subarray}{c}v~{\text{\rm infinite}}\end{subarray}}|Q_{i}^{\prime}(m)|_{v}\ll m^{\sigma_{i}-1},$
+where the implied constant depends on the coefficients of $Q_{i}^{\prime}(x)$. The above inequality follows by the product formula for $\alpha_{i}^{\prime m}$ together with the fact that ${\mathcal{S}}$ contains all the places of $M_{\mathbb{K}}$ for which $|\alpha_{i}^{\prime}|_{v}\neq 1$, together with the fact that $Q_{i}^{\prime}(m)$ is an algebraic integer so $|Q_{i}^{\prime}(m)|_{v}\leq 1$ for all finite places $v$. Hence,
+$\prod_{i=2}^{s}\prod_{v\in{\mathcal{S}}}|l_{i,v}({\bf x})|_{v}\ll\prod_{i=2}^{s}m^{\sigma_{i}-1}=m^{\sum_{i=2}^{s}\sigma_{i}-1}.$
+For $i=1$, we have that
+$\displaystyle\prod_{v\in{\mathcal{S}}}|l_{1,v}({\bf x})|_{v}$ $\displaystyle=$ $\displaystyle\prod_{\begin{subarray}{c}v\in{\mathcal{S}}\\
+v~{\text{\rm finite}}\end{subarray}}|Q_{1}(m)^{\prime}\alpha_{1}^{\prime m}|_{v}\prod_{\begin{subarray}{c}v\in{\mathcal{S}}\\
+v~{\text{\rm infinite}}\end{subarray}}|\sum_{i=1}^{s}Q_{i}^{\prime}(m)\alpha_{i}^{\prime m}|_{v}$
+$\displaystyle\ll$ $\displaystyle\prod_{\begin{subarray}{c}v\in{\mathcal{S}}\\
+v~{\text{\rm infinite}}\end{subarray}}|Q_{i}^{\prime}(m)|_{v}\left(\prod_{\begin{subarray}{c}v\in{\mathcal{S}}\\
+v~{\text{\rm finite}}\end{subarray}}|\alpha_{1}^{\prime m}|_{v}\right)|\alpha_{1}^{\prime}|^{m(1-\delta_{1})}.$
+In the above, we used that fact that $\sum_{i=1}^{s}Q_{i}^{\prime}(m)\alpha_{i}^{\prime m}$ is an integer from ${\mathbb{Z}}$ so the product of its valuations over all infinite places $v\in M_{\mathbb{K}}$ is just the regular absolute value of this integer. Using again the product formula, $|\alpha_{1}^{\prime m}|$ is cancelled by the second product above, so we get that
+$\prod_{v\in{\mathcal{S}}}|l_{1,v}({\bf x})|_{v}\ll m^{\sigma_{1}-1}(|\alpha_{1}^{\prime m}|)^{-\delta_{1}}.$
+Collecting everything together we get that the product shown in (9) is bounded as
+$\prod_{i=1}^{s}\prod_{v\in{\mathcal{S}}}|l_{i,v}({\bf x})|_{v}\ll m^{\sum_{i=1}^{s}\sigma_{i}-1}(|\alpha_{1}^{\prime m}|)^{-\delta_{1}}\ll m^{k}|\alpha_{1}^{\prime m}|^{-\delta_{1}}.$  (10)
+To be able to apply Theorem 2, we should compare the above upper bound on our double product with
+$\left(\prod_{v\in{\mathcal{S}}}|{\text{\rm det}}(l_{1,v},l_{2,v},\ldots,l_{s,v})|_{v}\right)\left(\frac{\prod_{v\in{\mathcal{S}}}|{\bf x}|_{v}}{H({\bf x})}\right)^{s}H({\bf x})^{-\delta_{2}},$
+for some suitable $\delta_{2}$. Well, the first factor above is easy since all the involved determinants are equal to $1$. For the second factor above, we have that
+$\displaystyle\frac{\prod_{v\in{\mathcal{S}}}|{\bf x|}_{v}}{H({\bf x})}$ $\displaystyle=$ $\displaystyle\prod_{v\in M_{\mathbb{K}}\backslash{\mathcal{S}}}|{\bf x}|_{v}^{-1}=\prod_{v\in{\mathbb{K}}\backslash{\mathcal{S}}}|Q_{i}^{\prime}(m)\alpha_{i}^{\prime m}|_{v}^{-1}$
+$\displaystyle=$ $\displaystyle\prod_{v\in M_{\mathbb{K}}\backslash{\mathcal{S}}}(\max\{|Q_{i}^{\prime}(m)|_{v})^{-1}\geq 1.$
+In the above, we used the fact that $M_{\mathbb{K}}\backslash{\mathcal{S}}$ consists only of finite valuations $v$ for which $|\alpha_{i}^{\prime m}|_{v}=1$. Finally, for $H({\bf x})$ we use the fact that $x_{i}\in{\mathcal{O}}_{\mathbb{K}}$ to deduce that
+$H({\bf x})\leq\prod_{v~{\text{\rm infinite}}}|{\bf x}|_{v}\leq\left(\sum_{i=1}^{s}|Q_{i}(m)^{\prime 2}\alpha_{i}^{\prime}|^{2m}\right)^{1/2}\ll m^{k}|\alpha_{1}^{\prime}|^{m}.$
+Here, we used the fact that $\sum_{i=1}^{s}Q_{i}^{\prime}(m)^{2}\alpha_{i}^{\prime 2m}$ is an integer as the collection of numbers $\{Q_{1}^{\prime}(m)^{2}\alpha_{1}^{2m},\ldots,Q_{s}^{\prime}(m)\alpha_{s}^{2m}\}$ is Galois stable. In particular, we have that
+$\left(\prod_{v\in{\mathcal{S}}}|{\text{\rm det}}(l_{1,v},l_{2,v},\ldots,l_{s,v})|_{v}\right)\left(\frac{\prod_{v\in{\mathcal{S}}}|{\bf x}|_{v}}{H({\bf x})}\right)^{s}H({\bf x})^{-\delta_{2}}\gg m^{-k\delta_{2}}|\alpha_{1}^{\prime m}|^{-\delta_{2}}.$
+So, the inequality (5) will hold for us assuming that
+$c_{1}m^{k}|\alpha_{1}^{\prime m}|^{-\delta_{1}}\leq c_{2}m^{-k\delta_{2}}|\alpha_{1}^{\prime m}|^{-\delta_{2}}$  (11)
+holds, where $c_{1}$ and $c_{2}$ are the constants implied by the $\ll$ and $\gg$ symbols in (10) and (11), respectively. We take $\delta_{2}:=\delta_{1}/2$ and the above inequalitybecomes equivalent to
+$(c_{1}/c_{2})m^{k(1+\delta_{2})}<|\alpha_{1}^{\prime m}|^{\delta_{1}/2}.$
+Taking logarithms, we get
+$k(1+\delta_{2})\log m+\log(c_{1}/c_{2})\leq(\delta_{1}/2)(\log|\alpha_{1}^{\prime}|)m.$
+Since $n\leq x$, then left–hand side is $O(\log x)$. Since $\delta_{1}=c_{0}\delta\gg x^{-1/3}$, $\log|\alpha_{1}^{\prime}|>0$ and $m\gg n\gg{\sqrt{x}}$, it follows that the right–hand side above is $\gg x^{1/6}$. Thus, the last inequality above holds for $x>x_{0}$, where $x_{0}$ depends on $U$. We conclude that our ${\bf x}$ satisfies inequality (5) with $\delta_{2}:=\delta_{1}/2$ and $x>x_{0}$.
+We take a closer look at $H({\bf x})$. Since $(\alpha_{1}^{\prime}),\ldots,(\alpha_{s}^{\prime})$ are coprime, it follows that for every finite place $v\in M_{\mathbb{K}}$ there is $i\in\{1,\ldots,s\}$ such that $|\alpha_{i}^{\prime}|_{v}=1$. This shows that for finite $v$, we have
+$|{\bf x}|_{v}\gg\min\{|Q_{i}^{\prime}(m)|_{v}\}\gg m^{-k}.$
+Hence,
+$H({\bf x})\gg m^{-rk}\prod_{v~{\text{\rm infinite}}}|Q_{i}(m)^{\prime}\alpha_{i}^{\prime m}|_{v}\gg m^{-rk}|\alpha_{1}^{\prime}|^{m}.$  (12)
+Here, $r$ is the cardinality of ${\mathcal{S}}$. For our set-up the parameter $H$ can be taken to be ${\sqrt{s}}$. Since $m\gg n\gg x^{1/2}$, it follows that for large $x$ the inequality
+$c_{3}m^{-rk}|\alpha_{1}^{\prime}|^{m}\geq{\sqrt{s}},$
+holds, where $c_{3}$ is the constant implied in (12). Thus, for $x>x_{0}$, we have
+$H({\bf x})\geq H.$
+Also, for us $D=1$ since $l_{i,v}({\bf x})$ have coefficients from ${\mathbb{Z}}$. So, by Theorem 2, there are proper subspaces $T_{1},\ldots,T_{t_{1}}$ with
+$t_{1}\leq(2^{60s^{2}}\delta_{2}^{-7s})^{r}\log 4\log\log 4,$
+such that ${\bf x}\in T_{1}\cup T_{2}\cup\cdots\cup T_{t_{1}}$. Each of the containments ${\bf x}\in T_{j}$ leads to an equation of the form
+$\sum_{i=1}^{s}C_{i}^{(j)}Q_{i}^{\prime}(m)\alpha_{i}^{\prime}(m)=0,$
+where ${\bf C}^{(j)}:=(C_{1}^{(j)},\ldots,C_{s}^{(j)})\in{\mathbb{K}}^{s}$ is not the zero vector. Each such equation signals that $m$ is in the set of zeros of a nondegenerate linearly recurrent sequence of order at most $k$ so there are at most $O_{k}(1)$ such values of $m$, where the constant in $O_{k}$ can be taken to be $\exp(\exp(\exp(3k\log k)))$ by Theorem 3. So, it remains to understand the upper bound on $t_{2}$. But this is
+$(2^{60s^{2}+7s}c_{0}^{-7s}x^{7sc})^{r}\log 4\log\log 4.$
+Taking $c:=1/(15sr)$, the above bound becomes
+$2^{(60s^{2}+7s)r}c_{0}^{-7s}x^{7/15}\log 4\log\log 4,$
+and this is smaller than $x^{1/2}$ for $x>x_{0}$. This finishes the proof. ∎
+3 The proof of Theorem 1
+3.1 The case of the Euler $\phi$ function
+Let $p(n)$ be the smallest prime factor of $n$. Let
+${\mathcal{A}}_{1}(x)=\{n\leq x:p(n)>x^{c_{1}}\}$
+where $c_{1}\in(0,1/6)$ is a constant to be determined later. We show first that ${\mathcal{A}}_{1}(x)$ contains $O(x/\log x)$ positive integers $n\leq x$ as $x\to\infty$. Indeed, putting $y:=x^{c_{1}}$, the set ${\mathcal{A}}_{1}(x)$ coincides with the $n\leq x$ which are coprime to all the primes $p\leq y$. The number of such is, by Lemma 2,
+$\Phi(x,y)\ll\frac{x}{\log y}\ll\frac{x}{\log x}.$
+From now on, let $n\leq x$ not in ${\mathcal{A}}_{1}(x)$. We also assume that $n\geq x^{1/2}$, since there are only $O(x^{1/2})=o(x/\log x)$ as $x\to\infty$ positive integers failing this last inequality.
+For such $n$, the interval $[1,n]$ contains at least $n/p(n)$ numbers which are not coprime to $n$, namely all the positive integers which are multiples of $p(n)$. Thus,
+$\phi(n)\leq n-\frac{n}{p(n)}\leq n-n\delta,$
+where $\delta:=1/x^{c_{1}}$. Let
+$U_{n}=\sum_{i=1}^{s}P_{i}(n)\alpha_{i}^{n}.$
+We assume that $|\alpha_{1}|\geq|\alpha_{2}|\geq\cdots\geq|\alpha_{s}|$. Assume first that $s=1$. In this case $\Psi(X)=(X-\alpha_{1})^{k}$, so $\alpha_{1}$ is an integer with $|\alpha_{1}|\geq 2$. Thus,
+$U_{n}=P_{1}(n)\alpha_{1}^{n},$
+where $P_{1}(X)\in{\mathbb{Q}}[X]$. Let $L$ be the least common denominator of all the coefficients of $P_{1}(X)$. Then, for large $n$ (say larger than the maximal real root of $P_{1}(X)$), we have
+$\displaystyle L\phi(|U_{n}|)$ $\displaystyle\geq$ $\displaystyle\phi(L|U_{n}|)\geq\phi(L|P_{1}(n)|)\phi(|\alpha_{1}|^{n}|)\gg\frac{L|P_{1}(n)|}{\log\log(L|P_{1}(n)|)}|\alpha_{1}|^{n}$
+$\displaystyle\gg$ $\displaystyle\frac{Ln^{k-1}}{\log\log n}|\alpha_{1}|^{n}.$
+This gives
+$\phi(|U_{n}|)\gg\frac{n^{k-1}}{\log\log n}|\alpha_{1}|^{n}.$  (13)
+On the other hand
+$|U_{\phi(n)}|=|P_{1}(\phi(n))||\alpha_{1}|^{\phi(n)}\ll\phi(n)^{k-1}|\alpha_{1}|^{n(1-\delta)}\ll n^{k-1}|\alpha_{1}|^{n(1-\delta)}.$  (14)
+By (13) and (14), it follows that if
+$\phi(|U_{n}|)\leq|U_{\phi(n)}|$
+holds, then
+$\frac{n^{k-1}}{\log\log n}|\alpha_{1}|^{n}\leq\phi(|U_{n}|)\leq|U_{\phi(n)}|\ll n^{k-1}|\alpha_{1}|^{n(1-\delta)},$
+This is equivalent to
+$|\alpha_{1}|^{n\delta}\ll\log\log n.$
+Taking logarithms this becomes
+$(n\delta)\log|\alpha_{1}|\leq\log\log\log n+O(1).$
+The right–hand side is $O(\log\log\log x)$. Since $|\alpha_{1}|\geq 2$, $n\delta\geq x^{1/2}/x^{c_{1}}\geq x^{1/3}$, it follows that the above inequality implies that $x$ is bounded. Thus, there are only finitely many such $n$ in case $s=1$.
+From now on, we assume $s\geq 2$. In this case, the inequality
+$|\alpha_{1}|^{n/2}\leq|U_{n}|\ll|\alpha_{1}|^{n}n^{k}$
+holds for all $n\geq n_{0}$. Indeed, the right–hand side is obvious and the left–hand side follows from an application of the subspace theorem similar to Lemma 5 except that now we can take $\delta:=1/2$ fixed (not tending to zero with $x$) and we get only finitely many positive integers $n$ for which the left–hand side inequality above does not hold. Thus, for $n\geq n_{0}$, we have that
+$\log\log|U_{n}|=\log n+O(1).$
+Since $\phi(m)\gg m/\log\log m$ holds for all integers $m\geq 2$ (see Lemma 1), we have that for $n>n_{0}$, the inequality
+$\phi(|U_{n}|)\gg\frac{|U_{n}|}{\log\log|U_{n}|}=\frac{|U_{n}|}{\log n+O(1)}$
+holds. Assume now that
+$\phi(|U_{n}|)\leq|U_{\phi(n)}|.$
+We then get
+$\frac{|U_{n}|}{\log n+O(1)}\ll\phi(|U_{n}|)\leq|U_{\phi(n)}|\leq|\alpha_{1}|^{\phi(n)}\phi(n)^{k}\ll|\alpha_{1}|^{n-n\delta}n^{k}.$
+This gives
+$|U_{n}|\ll|\alpha_{1}|^{n-n\delta}n^{k}(\log n+O(1)).$
+Let $c_{4}$ be the constant implied by the above inequality and $c_{5}$ be the constant implied by the above $O(1)$. We claim that with $\delta_{1}:=1/x^{2c_{1}}$, the inequality
+$c_{4}|\alpha_{1}|^{n(1-\delta)}n^{k}(\log n+c_{5})<|\alpha_{1}|^{n(1-\delta_{1})}$
+holds. Indeed, this is equivalent to
+$k\log n+\log(\log n+c_{5})+\log(c_{4})<n(\delta-\delta_{1})\log|\alpha_{1}|.$  (15)
+Since $n\in({\sqrt{x}},x]$, the left–hand side above is $O(\log x)$. Since $\delta_{1}=1/x^{2c_{1}}$ and $\delta=1/x^{c_{1}}$, it follows that $\delta-\delta_{1}\geq 0.5\delta\geq 0.5x^{-c_{1}}$ for $x\geq x_{0}$. Since $n\geq{\sqrt{x}}$, it follows that the right–hand side above is $\gg x^{1/2-c_{1}}\gg x^{1/3}$ therefore indeed (15) holds for all our $n$ in $({\sqrt{x}},x]$ and $x>x_{0}$. Thus, we get
+$|U_{n}|\leq|\alpha_{1}|^{n(1-\delta_{1})}.$
+By Lemma 5, we can choose $c_{1}:=c/2$, such that the number of $n\leq x$ satisfying the above inequality is $O_{k}({\sqrt{x}})=o(x/\log x)$ as $x\to\infty$, which finishes the argument.
+3.2 The case of the $\sigma$ function
+Assume again that $x$ is large and $n\in({\sqrt{x}},x]$ is divisible by some prime $p\leq x^{c_{1}}$, for some small constant $c_{1}$, since otherwise, like in the case of the Euler function, the set of such $n\leq x$ is $O(x/\log x)$. Then $\sigma(n)\geq n+n\delta$, where $\delta:=1/x^{c_{1}}$, which gives
+$n\leq\frac{\sigma(n)}{1+\delta}\leq\sigma(n)(1-\delta_{1}),$
+where $\delta_{1}:=\delta/2$. Assume now that
+$|U_{\sigma(n)}|\leq\sigma(|U_{n}|).$  (16)
+As in the case of the $\phi$ function, we need to treat the case $s=1$ separately. In this case, $U_{n}=P_{1}(n)\alpha_{1}^{n}$, where $|\alpha_{1}|\geq 2$ is an integer and $P_{1}(X)\in{\mathbb{Q}}[X]$. Let again $L$ be the least common denominator of the coefficients of $P_{1}(X)$ and $n$ be larger than the maximal real zero of $P_{1}(X)$. The right–hand side above is, by Lemma 1.
+$\displaystyle\sigma(|U_{n}|)\leq\sigma(L|U_{n}|)$ $\displaystyle=$ $\displaystyle\sigma(L|P_{1}(n)|)|\alpha_{1}|^{n})\leq\sigma(L|P_{1}(n)|)\sigma(|\alpha_{1}|^{n})$  (17)
+$\displaystyle\ll$ $\displaystyle L|P_{1}(n)|(\log\log(L|P_{1}(n)|))|\alpha_{1}|^{n}$
+$\displaystyle\ll$ $\displaystyle n^{k-1}(\log\log n)|\alpha_{1}|^{\sigma(n)(1-\delta_{1})},$
+while
+$|U_{\sigma(n)}|=|P_{1}(\sigma(n))|\alpha_{1}|^{\sigma(n)}\gg\sigma(n)^{k-1}|\alpha_{1}|^{\sigma(n)}\gg n^{k-1}|\alpha_{1}|^{\sigma(n)}.$  (18)
+Inequality (16) together with (17) and (18) imply
+$n^{k-1}|\alpha_{1}|^{\sigma(n)}\ll|U_{\sigma(n)}|\leq\sigma(|U_{n}|)\ll n^{k-1}(\log\log n)|\alpha_{1}|^{\sigma(n)(1-\delta_{1})}.$
+This leads to
+$|\alpha_{1}|^{\delta_{1}\sigma(n)}\ll\log\log n,$
+and by the argument for the case $s=1$ and the $\phi$ function, this leads to the conclusion that $x$ (so, $n$) is bounded.
+From now on, we assume that $s\geq 2$. The right–hand side is, by Lemma 1 and the calculation done at the case of the Euler $\phi$ function,
+$\displaystyle\sigma(|U_{n}|)$ $\displaystyle\ll$ $\displaystyle|U_{n}|\log\log|U_{n}|\ll|\alpha_{1}|^{n}n^{k}(\log n+O(1))$
+$\displaystyle\leq$ $\displaystyle|\alpha_{1}|^{\sigma(n)(1-\delta_{1})}\sigma(n)^{k}(\log\sigma(n)+O(1)).$
+Let $c_{6}$ and $c_{7}$ be the constants implied by the $\ll$–symbol and $O$–symbol above, respectively. By the argument done in the case of the Euler $\phi$ function, putting $\delta_{2}:=1/x^{2c_{1}}$, the inequality
+$c_{6}|\alpha_{1}|^{m(1-\delta_{1})}m^{k}(\log m+c_{7}))<|\alpha|^{m(1-\delta_{2})}$
+holds for all $m=\sigma(n)$ and $n\in({\sqrt{x}},x]$ for $x>x_{0}$. Thus, putting $m:=\sigma(n)$, we get that
+$|U_{m}|\leq|\alpha_{1}|^{m(1-\delta_{2})}$
+holds when $x\geq x_{0}$. Note that $m\ll x\log\log x$ by Lemma 1. By Lemma 5, we can choose $c_{1}=c/2$ and then the set of $m\ll x\log\log x$ satisfying the above inequality is of cardinality
+$O_{k}({\sqrt{x\log\log x}}).$
+But this is only an upper bound on the number of distinct values of $\sigma(n)$ and we have to get an upper bound on the number of $n$’s themselves. Well, by Lemmas 3 and 4, we may assume that $\Omega(n)\leq 10\log\log x$ and $\tau(\sigma(n))\leq\exp({\sqrt{\log x}})$ since the number of $n\leq x$ for which one of the above inequalities fails if $O(x/(\log x)^{2})$. Well, let us write
+$n=p_{1}^{a_{1}}\cdots p_{\ell}^{a_{\ell}},$
+with distinct primes $p_{1},\ldots,p_{\ell}$ and positive exponents $a_{1},\ldots,a_{\ell}$, so
+$\sigma(n)=\prod_{i=1}^{\ell}\left(\frac{p_{i}^{a_{i}+1}-1}{p_{i}-1}\right).$
+Given $m=\sigma(n)$, each of $(p_{i}^{a_{i}+1}-1)/(p_{i}-1)$ is a divisor $d_{i}$ of $\sigma(n)$. Additionally, given $d_{i}$ and also $a_{i}$, $p_{i}$ is uniquely determined. Thus, since $d_{i}$ can be fixed in at most $\tau(\sigma(n))$ ways and $a_{i}\leq\Omega(n)$ can be fixed in at most $\Omega(n)$ ways, it follows that $p_{i}^{a_{i}}$ can be fixed in at most $\Omega(n)\tau(\sigma(n))$ ways. This is so for a fixed $i$, but $i\leq\ell=\omega(n)\leq\Omega(n)$. Thus, the number of such $n$ when both $\sigma(n)$ and $\Omega(n)$ are given is at most
+$\left((10\log\log x)\exp({\sqrt{\log x}})\right)^{10\log\log x}<\exp\left(20(\log\log x){\sqrt{\log x}}\right)$
+for $x>x_{0}$. Varying $\Omega(n)$ up to $10\log\log x$ as well as the number of possible values of $\sigma(n)$, we get that the number of possible $n\leq x$ is
+$\ll_{k}{\sqrt{x\log\log x}}(\log\log x)\exp\left(20(\log\log x){\sqrt{\log x}}\right)=o(x/\log x)$
+as $x\to\infty$, which finishes the proof of the $\sigma$ case.
+Acknowledgements
+We thank an annonymous referee for constructive criticism which improved the quality of our manuscript.
+References
+[1]  J.–H. Evertse, “An improvement of the quantitative subspace theorem”, Compositio Math. 101 (1996), 225–311.
+[2]  R. Hall and G. Tenenbaum, Divisors, Cambridge Tracts in Mathematics 90, Cambridge University Press, Cambridge, 1988.
+[3]  G. H. Hardy and E. M. Wright, An introduction to the theory of numbers. Sixth edition. Revised by D. R. Heath-Brown and J. H. Silverman. With a foreword by Andrew Wiles. Oxford University Press, Oxford, 2008.
+[4]  M. Jaidee and P. Pongsriiam, “Arithmetic functions of Fibonacci and Lucas numbers”, Fibonacci Quart. 57 (2019), 246–254.
+[5]  F. Luca, “Arithmetic functions of Fibonacci numbers”, Fibonacci Quart. 37 (1999), 265–268.
+[6]  F. Luca and C. Pomerance, “On the average number of divisors of the Euler function”, Publ. Math. Debrecen  70 (2007), 125–148.
+[7]  A. K. Pandey and B. K. Sharma, “On inequalities related to a generalized Euler totient function and Lucas sequences”, J. Integer Seq. 26 (2023), Art. 23.8.6.
+[8]  W. M. Schmidt, “The zero multiplicity of linear recurrence sequences”, Acta Math. 182 (1999), 243–282.
+[9]  I. J. Schoenberg, “Über die asymptotische Verteilung reeler Zahlen mod 1”, Math. Z. 28 (1928) 171–199.
+[10]  G. Tenenbaum, Introduction to Analytic and Probabilistic Number Theory, Cambridge Studies in Advanced Mathematics 46, Cambridge U. Press, 1995.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

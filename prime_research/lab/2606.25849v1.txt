@@ -1,0 +1,674 @@
+A resolution of Erdős Problem 1061 on the sum-of-divisors function
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub     arXiv is now an independent nonprofit! Learn more ×     Back to arXiv     Why HTML?   Report Issue    Back to Abstract     Download PDF
+Abstract.
+1 Introduction
+Use of artificial intelligence tools.
+2 A friendly coefficient triple
+3 The split quadric and its ruling
+3.1 A two-height positive region
+4 Integral points on a rational ruling plane
+5 Many good denominators and ruling planes
+6 Local admissibility
+6.1 Primes away from $Wq$
+6.2 Primes dividing the denominator
+6.3 A uniform singular-series lower bound
+7 Prime points on the planes
+8 Summing the ruling and counting cores
+9 Multiplier amplification and proof of the main theorem
+10 Conclusion
+A Exact algebraic identities
+A.1 The quadric substitution and the expanded sixth form
+A.2 All fifteen determinant factorizations
+A.3 The three zero-form identities
+A.4 The core discrepancy
+References      License: arXiv.org perpetual non-exclusive license   arXiv:2606.25849v1 [math.NT] 24 Jun 2026
+A resolution of Erdős Problem 1061 on the sum-of-divisors functionThanks: Email addresses: el593@cam.ac.uk, contact@ericli.com.   Eric Li  Date: June 24, 2026 Abstract.
+We resolve Erdős Problem 1061, the question whether the number
+$S(x)=\#\{(a,b)\in\mathbb{N}^{2}:a+b\leq x,\ \sigma(a)+\sigma(b)=\sigma(a+b)\}$
+of ordered solutions has a linear asymptotic $S(x)\sim cx$. In fact the opposite extreme holds at every fixed logarithmic scale: for every $R>0$,
+$\lim_{x\to\infty}\frac{S(x)}{x(\log x)^{R}}=+\infty.$
+The construction begins with three integers having the same abundancy index and reduces the divisor-sum identity to two equations in six primes. After a linear change of variables, these equations lie on a split quadric. A three-parameter rational ruling of the quadric supplies many affine systems of six linear forms. An exact lattice-index calculation, an elementary codimension-two parameter sieve, and Bienvenu’s higher-dimensional Siegel–Walfisz theorem give prime points uniformly on these planes. Coprime multiplier amplification then yields the stated resolution.   Key words and phrases: sum-of-divisors function, linear equations in primes, Siegel–Walfisz theorem, split quadric, Erdős problem  2020 Mathematics Subject ClassificationPrimary 11N36; Secondary 11A25, 11D85, 11N13
+1. Introduction
+Let $\sigma(n)=\sum_{e\mid n}e$. Erdős Problem 1061, a question of Erdős reported in Problem B15 of Guy’s collection [8], asks for the order of
+$S(x)=\#\{(a,b)\in\mathbb{N}^{2}:a+b\leq x,\ \sigma(a)+\sigma(b)=\sigma(a+b)\},$
+and in particular whether $S(x)\sim cx$ for some $c>0$. Ordered pairs are counted throughout. The main result of this paper resolves the problem by proving that $S(x)$ is larger than $x$ by every fixed power of $\log x$.   Theorem 1.1.
+For every fixed $R>0$,
+$\lim_{x\to\infty}\frac{S(x)}{x(\log x)^{R}}=+\infty.$
+In particular, $S(x)\not\sim cx$ for every finite $c>0$.    Remark 1.2 (Ordered and unordered conventions).
+There are no diagonal solutions. Indeed, if $a=b=m$ and $m=2^{v}m_{0}$ with $m_{0}$ odd, then multiplicativity at the odd part gives
+$\frac{\sigma(2m)}{\sigma(m)}=\frac{\sigma(2^{v+1})}{\sigma(2^{v})}=\frac{2^{v+2}-1}{2^{v+1}-1}>2.$
+Hence $\sigma(2m)\neq 2\sigma(m)$. Every solution therefore occurs in a pair $(a,b),(b,a)$ with $a\neq b$, so the corresponding unordered counting function is exactly $S(x)/2$. The same evenness is noted for the fixed-sum counts in OEIS A110177 [6].
+Use of artificial intelligence tools.
+Large language models, primarily OpenAI’s ChatGPT, were used extensively throughout the research. The author originated the ideas and research directions, while the models contributed substantially to the technical development of the work: they were used to explore and further develop the ideas, produce technical lemmas and calculations, generate and debug code, and assist in auditing the proof. The author critically evaluated outputs from different model instances, selected and synthesised promising elements, and discarded or corrected unsuccessful or flawed suggestions. All strategic decisions were made by the author, who takes full responsibility for the mathematical correctness of the final results.
+Remark 1.2 continued. The mechanism is quantitative. A reduced core is an ordered coprime pair $(u,v)$. We construct many cores which are not themselves solutions but become solutions after multiplication by the fixed, non-coprime multiplier $3600$.   Theorem 1.3 (Two-height core theorem).
+There is an absolute constant $c_{0}$ with $0<c_{0}<1$ and the following property. For every $\kappa>0$, there exist constants
+$c_{\kappa}>0,\qquad Y_{\kappa}\geq 3,\qquad Q_{\kappa}\geq 1,\qquad Z_{\kappa}\geq 100$
+such that, whenever
+$Y\geq Y_{\kappa},\qquad Q_{\kappa}\leq Q\leq(\log Y)^{\kappa},\qquad Z_{\kappa}\leq Z\leq(\log Y)^{\kappa},$
+there are at least
+$c_{\kappa}\frac{YQ^{2}Z}{(\log Y)^{6}}$
+distinct ordered pairs $(u,v)\in\mathbb{N}^{2}$ satisfying
+$(u,v)=1,\qquad c_{0}Y\leq u+v\leq Y,$
+$\sigma(3600u)+\sigma(3600v)=\sigma(3600(u+v)),$
+but
+$\sigma(u)+\sigma(v)\neq\sigma(u+v).$
+The only deep theorem invoked as a black box is the prime-supported uniform theorem of Bienvenu [1, Proposition 2.1]. Its proof rests on the Green–Tao linear-forms method and the subsequent Möbius–nilsequence and inverse-theorem machinery [3, 4, 5]. We state and establish the precise specialization needed in Section 7. The broader sum-of-divisors context is discussed, for example, by Pollack and Pomerance [7]; fixed-sum data for the present equation are recorded in OEIS A110177 [6]. Every lattice, local, and parameter-sieve calculation used below is proved explicitly; the thresholds inherited from the prime-pattern theorem enter only qualitatively.
+For bibliographic orientation, the Erdős Problems database currently lists Problem 1061 as open and cautions that its literature coverage may be incomplete [2]. The proof below is self-contained apart from the stated prime-pattern input.
+Throughout,
+$\mathbb{N}=\{1,2,3,\ldots\},\qquad\mathbb{P}=\{2,3,5,\ldots\}.$
+We write $\varphi$ for Euler’s totient function, $\mu$ for the Möbius function, $\omega(n)$ for the number of distinct prime divisors of $n$, and $\operatorname{rad}(n)$ for the product of those prime divisors. The scale parameters $Y,Q,Z,T$ are positive real numbers; $q,A,B,C$ and all lattice variables are integers. Half-open intervals are used when integer boxes are counted. Replacing a real endpoint by its floor or ceiling changes the relevant counts only by the boundary terms displayed below.
+The constants are chosen in the following order:
+$W\longrightarrow M_{0}\longrightarrow P\longrightarrow Z_{0}\longrightarrow q_{0}\longrightarrow Q_{\kappa},Z_{\kappa},Y_{\kappa}.$
+Here $W$ is fixed in (4.1), $M_{0}$ comes from Lemma 5.1, $P$ is the fixed small-prime cutoff in the parameter sieve, and $Z_{0},q_{0}$ are then chosen in that order. All later thresholds may depend on the fixed value of $\kappa$, but not on the varying parameters within the stated ranges.
+2. A friendly coefficient triple
+Set
+$(K,M,N)=(54000,111600,1828800)=3600(15,31,508).$
+Write
+$k=15,\qquad m=31,\qquad n=508,\qquad D=n-k-m=462.$
+The factorizations
+$K=2^{4}3^{3}5^{3},\qquad M=2^{4}3^{2}5^{2}\cdot 31,\qquad N=2^{6}3^{2}5^{2}\cdot 127$
+give
+$\sigma(K)=193440,\qquad\sigma(M)=399776,\qquad\sigma(N)=6551168,$
+and hence
+(2.1)  $\frac{\sigma(K)}{K}=\frac{\sigma(M)}{M}=\frac{\sigma(N)}{N}=\frac{806}{225}.$
+Suppose that six pairwise distinct primes $p_{1},\dots,p_{6}>127$ satisfy
+(2.2)  $\displaystyle kp_{1}p_{2}+mp_{3}p_{4}$ $\displaystyle=np_{5}p_{6},$
+(2.3)  $\displaystyle k(p_{1}+p_{2})+m(p_{3}+p_{4})-n(p_{5}+p_{6})$ $\displaystyle=D.$
+Since $k+m-n=-D$, expansion of the shifted products gives
+(2.4)  $k(p_{1}+1)(p_{2}+1)+m(p_{3}+1)(p_{4}+1)=n(p_{5}+1)(p_{6}+1).$
+Consequently, with
+$a=Kp_{1}p_{2},\qquad b=Mp_{3}p_{4},$
+we have $a+b=Np_{5}p_{6}$. The six primes are distinct and avoid the prime divisors of $KMN$, so multiplicativity is applicable to each displayed factorization. Combining (2.1) and (2.4) gives
+$\sigma(a)+\sigma(b)=\sigma(a+b).$
+3. The split quadric and its ruling
+Put $x_{i}=p_{i}$. Eliminate $x_{6}$ by (2.3), and define
+$y_{i}=x_{i}-x_{5}\quad(1\leq i\leq 4),\qquad y_{5}=x_{5},\qquad\zeta=x_{5}+1.$
+A direct substitution shows that (2.2)–(2.3) are equivalent to
+(3.1)  $15y_{1}y_{2}+31y_{3}y_{4}+462y_{5}\zeta=0.$
+Let
+$U=(15y_{1},31y_{3},462y_{5}),\qquad V=(y_{2},y_{4},\zeta).$
+Then (3.1) is $U\cdot V=0$.
+For $\theta=(\alpha,\beta,\gamma)\in\mathbb{R}^{3}$, put
+$A_{\theta}=\begin{pmatrix}0&\alpha&\beta\\
+-\alpha&0&\gamma\\
+-\beta&-\gamma&0\end{pmatrix}.$
+The graph $V=A_{\theta}U$ is isotropic because $A_{\theta}$ is skew-symmetric. Intersect it with $\zeta-y_{5}=1$, and set
+$r=U_{1}=15y_{1},\qquad s=U_{2}=31y_{3}.$
+The resulting affine plane is parametrized by
+(3.2)  $\displaystyle x_{1}$ $\displaystyle=-1+(1/15-\beta)r-\gamma s,$
+(3.3)  $\displaystyle x_{2}$ $\displaystyle=-1-462\beta+(-462\beta^{2}-\beta)r+(\alpha-462\beta\gamma-\gamma)s,$
+(3.4)  $\displaystyle x_{3}$ $\displaystyle=-1-\beta r+(1/31-\gamma)s,$
+(3.5)  $\displaystyle x_{4}$ $\displaystyle=-1-462\gamma+(-\alpha-462\beta\gamma-\beta)r+(-462\gamma^{2}-\gamma)s,$
+(3.6)  $\displaystyle x_{5}$ $\displaystyle=-1-\beta r-\gamma s,$
+(3.7)  $\displaystyle x_{6}$ $\displaystyle=\frac{15(x_{1}+x_{2})+31(x_{3}+x_{4})-508x_{5}-462}{508}.$
+Substitution into $U\cdot V=0$ proves (2.2); the definition of $x_{6}$ proves (2.3). Thus both equations hold identically on every plane in this ruling.
+3.1. A two-height positive region
+Fix
+$\varepsilon=10^{-5}.$
+For $Z\geq 100$, impose
+(3.8)  $Z^{2}\leq\alpha\leq 2Z^{2},\qquad Z\leq\beta,\gamma\leq 2Z,$
+and let
+(3.9)  $\mathcal{R}_{T}=\{(r,s):-2T\leq r\leq-T,\ |s|\leq\varepsilon|r|\}.$     Lemma 3.1 (Uniform archimedean bounds).
+There are absolute constants $0<c<C$ such that, for every $Z\geq 100$ and $T\geq 10$, every point satisfying (3.8) and $(r,s)\in\mathcal{R}_{T}$ satisfies
+$cZT\leq x_{1},x_{3},x_{5}\leq CZT,$
+$cZ^{2}T\leq x_{2},x_{4},x_{6}\leq CZ^{2}T.$
+Consequently,
+(3.10)  $cZ^{3}T^{2}\leq 508x_{5}x_{6}\leq CZ^{3}T^{2}.$      Proof.
+Write $\rho=-r\in[T,2T]$. In each of $x_{1},x_{3},x_{5}$, the coefficient of $\rho$ after allowing the worst sign of $s$ is at least
+$Z-\frac{1}{15}-2\varepsilon Z>0.99Z.$
+The corresponding upper bounds are immediate, and the constant $-1$ is absorbed for $T\geq 10$.
+For $x_{2}$, the coefficient of $\rho$ after allowing the worst sign of $s$ is at least
+$462Z^{2}+Z-\varepsilon(1850Z^{2}+2Z)>461Z^{2}.$
+Its constant term has absolute value at most $1+924Z$, so $x_{2}\asymp Z^{2}T$ uniformly. Similarly, the coefficient of $\rho$ in $x_{4}$ is bounded below by
+$\alpha+462\beta\gamma+\beta-\varepsilon(462\gamma^{2}+\gamma)\geq 463Z^{2}+Z-\varepsilon(1848Z^{2}+2Z)>462Z^{2},$
+and its constant term has absolute value at most $1+924Z$. Hence $x_{4}\asymp Z^{2}T$ uniformly. Finally, (2.2), which holds identically on the plane, gives
+$x_{6}=\frac{15x_{1}x_{2}+31x_{3}x_{4}}{508x_{5}}\asymp Z^{2}T.$
+All implied constants above are absolute, and (3.10) follows. ∎
+Let $\ell_{i}=(\partial_{r}x_{i},\partial_{s}x_{i})$ denote the linear part of $x_{i}$.   Lemma 3.2 (Finite complexity).
+For $Z\geq 100$, the six affine forms in (3.2)–(3.7) have pairwise nonproportional linear parts.    Proof.
+The following table records the nonconstant numerator of each determinant $\det(\ell_{i},\ell_{j})$ after removal of its displayed nonzero rational constant. The exact constants are listed in Appendix A.
+pair determinant factor pair determinant factor
+$1,2$ $15\alpha\beta-\alpha+462\beta\gamma+\gamma$ $1,3$ $15\beta+31\gamma-1$
+$2,3$ $\beta(31\alpha-462\beta-1)$ $1,4$ $\gamma(15\alpha+462\gamma+1)$
+$2,4$ $\alpha(\alpha+\beta-\gamma)$ $3,4$ $31\alpha\gamma-\alpha-462\beta\gamma-\beta$
+$1,5$ $\gamma$ $2,5$ $\alpha\beta$
+$3,5$ $\beta$ $4,5$ $\alpha\gamma$
+$1,6$ $(15\alpha+462\gamma+1)(15\beta+31\gamma-1)$ $2,6$ $(\alpha+\beta-\gamma)(31\alpha-462\beta-1)$
+$3,6$ $(31\alpha-462\beta-1)(15\beta+31\gamma-1)$ $4,6$ $(\alpha+\beta-\gamma)(15\alpha+462\gamma+1)$
+$5,6$ $15\alpha\beta+31\alpha\gamma+\beta-\gamma$
+Every factor is nonzero in (3.8). For example,
+$31\alpha-462\beta-1\geq 31Z^{2}-924Z-1>0,$
+$\alpha+\beta-\gamma\geq Z^{2}-Z>0,$
+and, minimizing successively in $\alpha,\beta,\gamma$,
+$31\alpha\gamma-\alpha-462\beta\gamma-\beta\geq 31Z^{3}-925Z^{2}-2Z>0.$
+The remaining factors are immediately positive from (3.8). Hence no determinant vanishes. Since two affine forms are affinely related precisely when their linear parts are proportional, this is finite complexity in the sense of Bienvenu’s Definition 1.1. ∎
+4. Integral points on a rational ruling plane
+Let
+(4.1)  $P_{0}=2\cdot 3\cdot 5\cdot 7\cdot 11\cdot 31\cdot 127,\qquad W=508P_{0}=4619990760.$
+Take a squarefree integer $q\equiv 1\pmod{W}$ and integers $A,B,C\in W\mathbb{Z}$ satisfying
+(4.2)  $qZ^{2}\leq A<2qZ^{2},\qquad qZ\leq B,C<2qZ.$
+Put
+$\alpha=A/q,\qquad\beta=B/q,\qquad\gamma=C/q.$
+Write $t=x_{5}$ and consider the conditions
+(4.3)  $\displaystyle 15By_{1}+31Cy_{3}+qt$ $\displaystyle=-q,$
+(4.4)  $\displaystyle 31Ay_{3}+462Bt$ $\displaystyle\equiv 0\pmod{q},$
+(4.5)  $\displaystyle-15Ay_{1}+462Ct$ $\displaystyle\equiv 0\pmod{q}.$
+We impose
+(4.6)  $(ABC,q)=1.$     Lemma 4.1 (Exact integral lift).
+An integer triple $(y_{1},y_{3},t)$ corresponds to an integral point of the rational ruling plane if and only if (4.3)–(4.5) hold and, after defining
+(4.7)  $y_{2}=\frac{31Ay_{3}+462Bt}{q},\qquad y_{4}=\frac{-15Ay_{1}+462Ct}{q},$
+the integer
+(4.8)  $\nu_{6}=15(x_{1}+x_{2})+31(x_{3}+x_{4})-508x_{5}-462,$
+where
+(4.9)  $x_{i}=y_{i}+t\quad(1\leq i\leq 4),\qquad x_{5}=t,$
+is divisible by $508$. In that case the lift is unique and
+(4.10)  $x_{6}=\nu_{6}/508.$      Proof.
+If an integral point lies on the ruling plane, the graph relation $V=A_{\theta}U$ gives (4.7) and
+$t+1=-\frac{15By_{1}+31Cy_{3}}{q}.$
+The latter identity is (4.3); integrality of $y_{2},y_{4}$ gives (4.4)–(4.5); and integrality of $x_{6}$ is precisely $508\mid\nu_{6}$.
+Conversely, the two congruences make the quantities in (4.7) integers, while (4.3) gives the third graph relation. Thus, with
+$U=(15y_{1},31y_{3},462t),\qquad V=(y_{2},y_{4},t+1),$
+we have $V=A_{\theta}U$. Equations (4.9) therefore recover $x_{1},\ldots,x_{5}$ on the affine ruling plane, and the divisibility condition makes (4.10) an integer satisfying the defining linear equation. All coordinates are forced by the triple, so the lift is unique. ∎    Lemma 4.2 (Exact projected index).
+Suppose (4.6) holds. The set of projected integral points $(y_{1},y_{3})$ is either empty or an affine translate of a rank-two sublattice $\Gamma\subset\mathbb{Z}^{2}$ satisfying
+(4.11)  $[\mathbb{Z}^{2}:\Gamma]=q^{2}\delta\qquad\text{for some }\delta\mid 508.$      Proof.
+First omit the final congruence modulo $508$. On the homogeneous kernel of (4.3), the two congruences (4.4) and (4.5) are equivalent, because
+$B(-15Ay_{1}+462Ct)-C(31Ay_{3}+462Bt)=-A(15By_{1}+31Cy_{3}).$
+Set $b_{1}=15B$ and $b_{2}=31C$. Since $(b_{1},q)=1$, choose integers $c,k_{0}$ with
+$b_{1}c+b_{2}=qk_{0}.$
+Then
+$v_{1}=(c,1,-k_{0}),\qquad v_{2}=(q,0,-b_{1})$
+form a basis of the primitive kernel of $b_{1}y_{1}+b_{2}y_{3}+qt=0$, since
+$v_{1}\times v_{2}=-(b_{1},b_{2},q).$
+Define the integer-valued linear form
+$\widetilde{\phi}(y_{1},y_{3},t)=31Ay_{3}+462Bt$
+and let $\phi$ be its reduction modulo $q$. We have
+$\widetilde{\phi}(v_{2})=-6930B^{2}.$
+Every prime divisor of $6930$ divides $W$, while $(B,q)=1$ and $(q,W)=1$. Thus this value is a unit modulo $q$, so $\phi$ is surjective and $\ker\phi$ has exact index $q$ in the primitive hyperplane kernel.
+Projection of the primitive hyperplane kernel to the $(y_{1},y_{3})$-plane has image
+$\{(y_{1},y_{3}):b_{1}y_{1}+b_{2}y_{3}\equiv 0\pmod{q}\},$
+which has exact index $q$ in $\mathbb{Z}^{2}$. Projection is injective, because $t$ is then uniquely determined. Hence the projected lattice before the $x_{6}$ condition has exact index $q^{2}$. The condition that the numerator in (3.7) be divisible by $508$ is one affine congruence on this lattice. If soluble, its direction kernel has index equal to the order of a subgroup of $\mathbb{Z}/508\mathbb{Z}$, and therefore index $\delta$ for some $\delta\mid 508$. This proves (4.11). ∎    Lemma 4.3 (Nonemptiness and a fixed local witness).
+Assume $(C,q)=1$. The affine lattice in Lemma 4.2 is nonempty. Moreover, for every prime $p\mid W$ it contains a point at which all six coordinates $x_{i}$ are nonzero modulo $p$.    Proof.
+Put
+$s_{*}=3918=362+508\cdot 7.$
+Choose $s$ by the Chinese remainder theorem so that
+(4.12)  $s\equiv s_{*}\pmod{W},\qquad 31Cs\equiv-1\pmod{q}.$
+Set
+$y_{1}=0,\qquad y_{3}=qs,\qquad t=-1-31Cs.$
+The second congruence in (4.12) gives $q\mid t$. Equations (4.3)–(4.5) hold, and the exact graph relations give
+$y_{2}=31As+462B(t/q),\qquad y_{4}=462C(t/q),$
+so $y_{2},y_{4}$ are integers. Since $A,B,C\in W\mathbb{Z}$, $q\equiv 1\pmod{W}$, $s\equiv 3918\pmod{W}$, and $t\equiv-1\pmod{W}$, we obtain
+$(x_{1},x_{2},x_{3},x_{4},x_{5})\equiv(-1,-1,3917,-1,-1)\pmod{W}.$
+Let $\nu$ be the numerator in (3.7). Then
+$\nu\equiv 15(-2)+31(3917-1)-508(-1)-462=508\cdot 239\pmod{W}.$
+As $W=508P_{0}$, it follows that
+$x_{6}=239+P_{0}m$
+for some integer $m$. Every prime divisor of $W$ also divides $P_{0}$, so for every $p\mid W$,
+(4.13)  $(x_{1},\dots,x_{6})\equiv(-1,-1,3917,-1,-1,239)\pmod{p}.$
+Indeed,
+$\gcd(3917\cdot 239,W)=1,$
+so each displayed coordinate is a unit modulo every prime divisor of $W$. ∎    Lemma 4.4 (Uniform lattice coordinates).
+Let the affine lattice be nonempty, and put $\Delta=[\mathbb{Z}^{2}:\Gamma]$. There are absolute constants $C_{0},C_{1}$ such that, if $T\geq C_{0}\Delta$, the affine lattice admits a bijective parametrization by $n\in\mathbb{Z}^{2}$ with the following properties:
+(i)
+the pullback $\mathcal{K}$ of $\mathcal{R}_{T}$ is a convex body contained in $[-C_{1}T,C_{1}T]^{2}$;
+(ii)
+(4.14)  $\operatorname{Vol}(\mathcal{K})=\frac{\operatorname{area}(\mathcal{R}_{T})}{15\cdot 31\cdot\Delta}\asymp\frac{T^{2}}{\Delta}\asymp\frac{T^{2}}{q^{2}};$
+(iii)
+each $x_{i}$ becomes an integer affine-linear form in $n$, with every linear coefficient and constant term bounded by
+(4.15)  $O(Z^{2}\Delta)=O(Z^{2}q^{2}).$
+The determinant of the linear map $n\mapsto(r,s)$ has absolute value $15\cdot 31\cdot\Delta$. All implied constants are absolute.    Proof.
+Let $\widetilde{\Gamma}$ denote the full homogeneous direction lattice, written in the coordinate space
+$(y_{1},y_{2},y_{3},y_{4},t,x_{6}),$
+after every integrality congruence has been imposed. Projection to $(y_{1},y_{3})$ is a bijection
+$\pi:\widetilde{\Gamma}\longrightarrow\Gamma.$
+Indeed, the homogeneous version of (4.3) determines $t$ uniquely from $(y_{1},y_{3})$; the two exact graph equations then determine $y_{2},y_{4}$; and $x_{6}$ is determined by (3.7). Existence of a lift is part of the definition of $\Gamma$, and these uniqueness statements show that it is unique.
+Choose a Gauss-reduced basis $g_{1},g_{2}$ of $\Gamma$. Thus
+$|g_{1}|\leq|g_{2}|,\qquad|\det(g_{1},g_{2})|=\Delta,\qquad|\sin\angle(g_{1},g_{2})|\geq\frac{\sqrt{3}}{2}.$
+Since $g_{1}$ is a nonzero integer vector, $|g_{1}|\geq 1$, and hence
+$|g_{2}|\leq\frac{2\Delta}{\sqrt{3}\,|g_{1}|}\leq\frac{2\Delta}{\sqrt{3}}.$
+If $G$ is the matrix with columns $g_{1},g_{2}$, then its largest singular value is $O(\Delta)$, whereas
+$\sigma_{\min}(G)=\frac{|\det G|}{\sigma_{\max}(G)}\gg 1.$
+Let $\widetilde{g}_{i}$ be the unique lift of $g_{i}$ to $\widetilde{\Gamma}$. Choose a point $z_{0}$ of the affine lattice whose projection lies in the centered fundamental parallelogram
+$\left\{t_{1}g_{1}+t_{2}g_{2}:-\tfrac{1}{2}\leq t_{1},t_{2}<\tfrac{1}{2}\right\}.$
+Then its projected norm is at most $(|g_{1}|+|g_{2}|)/2=O(\Delta)$. The map
+$n=(n_{1},n_{2})\longmapsto z_{0}+n_{1}\widetilde{g}_{1}+n_{2}\widetilde{g}_{2}$
+is a bijection from $\mathbb{Z}^{2}$ to the full affine lattice.
+The region $\mathcal{R}_{T}$ is expressed in
+$(r,s)=(15y_{1},31y_{3}).$
+The linear part of the map $n\mapsto(r,s)$ is $\operatorname{diag}(15,31)G$, whose determinant has absolute value $15\cdot 31\cdot\Delta$. The singular-value bounds above and the estimate for the affine representative imply, when $T\geq C_{0}\Delta$, that the inverse image $\mathcal{K}$ is contained in $[-C_{1}T,C_{1}T]^{2}$. It is convex because $\mathcal{R}_{T}$ is convex. Change of variables gives the exact area identity in (4.14).
+Writing $\alpha=A/q$, $\beta=B/q$, and $\gamma=C/q$, the exact graph equations, now expanded as affine functions of $(y_{1},y_{3})$, are
+(4.16)  $\displaystyle t$ $\displaystyle=-1-15\beta y_{1}-31\gamma y_{3},$
+(4.17)  $\displaystyle y_{2}$ $\displaystyle=-462\beta-6930\beta^{2}y_{1}+(31\alpha-14322\beta\gamma)y_{3},$
+(4.18)  $\displaystyle y_{4}$ $\displaystyle=-462\gamma+(-15\alpha-6930\beta\gamma)y_{1}-14322\gamma^{2}y_{3}.$
+Since $x_{i}=y_{i}+t$ for $1\leq i\leq 4$, $x_{5}=t$, and $x_{6}$ is the fixed linear combination in (3.7), every coefficient and every constant term of
+$t,\ y_{2},\ y_{4},\ x_{1},\ldots,x_{6}$
+as an affine function of $(y_{1},y_{3})$ is $O(Z^{2})$. The projected basis vectors and the centered affine representative have norm $O(\Delta)$, so composition with the preceding parametrization gives (4.15), for both the linear coefficients and the affine constants. These pulled-back coefficients are integers: the value at $n=0$ is integral, and the coefficient in the $e_{j}$ direction is the difference of the same integer coordinate at two points of the full integral lattice. ∎
+5. Many good denominators and ruling planes
+For every positive integer $q$ coprime to $W$, put
+$H(q)=\sum_{p\mid q}\frac{1}{p}.$     Lemma 5.1 (Positive-density denominators).
+There are constants $M_{0},c_{W}>0$ and $Q_{0}\geq 1$ such that, for every $Q\geq Q_{0}$,
+(5.1)  $\#\{q\in[Q,2Q]:q\equiv 1\pmod{W},\ \mu^{2}(q)=1,\ H(q)\leq M_{0}\}\geq c_{W}Q.$      Proof.
+Using $\mu^{2}(q)=\sum_{e^{2}\mid q}\mu(e)$ and observing that $q\equiv 1\pmod{W}$ forces $(q,W)=1$, the Chinese remainder theorem gives
+$\displaystyle\#\{q\in[Q,2Q]:q\equiv 1\pmod{W},\ \mu^{2}(q)=1\}$
+$\displaystyle\quad=\sum_{\begin{subarray}{c}e\leq\sqrt{2Q}\\
+(e,W)=1\end{subarray}}\mu(e)\left(\frac{Q}{We^{2}}+O(1)\right).$
+The main term is
+$\displaystyle\frac{Q}{W}\sum_{\begin{subarray}{c}e\leq\sqrt{2Q}\\
+(e,W)=1\end{subarray}}\frac{\mu(e)}{e^{2}}$ $\displaystyle=\frac{Q}{W}\prod_{p\nmid W}(1-p^{-2})+O_{W}\left(Q\sum_{e>\sqrt{2Q}}\frac{1}{e^{2}}\right)$
+$\displaystyle=\frac{Q}{W}\prod_{p\nmid W}(1-p^{-2})+O_{W}(Q^{1/2}),$
+and the accumulated $O(1)$ errors also contribute $O(Q^{1/2})$. Therefore
+(5.2)   $\displaystyle\#\{q\in[Q,2Q]:q\equiv 1\pmod{W},\ \mu^{2}(q)=1\}$
+$\displaystyle=\frac{Q}{W}\prod_{p\nmid W}(1-p^{-2})+O_{W}(Q^{1/2}).$
+Also there is a constant $C_{H}=C_{H}(W)>0$ such that, for all sufficiently large $Q$,
+$\sum_{\begin{subarray}{c}Q\leq q\leq 2Q\\
+q\equiv 1\ (W)\end{subarray}}H(q)\leq\sum_{\begin{subarray}{c}p\leq 2Q\\
+p\nmid W\end{subarray}}\frac{1}{p}\left(\frac{Q}{Wp}+1\right)\leq C_{H}Q.$
+By (5.2), there is a constant $c_{\rm sf}=c_{\rm sf}(W)>0$ such that the squarefree progression contains at least $c_{\rm sf}Q$ integers for all sufficiently large $Q$. Choose
+$M_{0}=\frac{4C_{H}}{c_{\rm sf}}.$
+Since $H(q)\geq 0$, Markov’s inequality gives
+$\#\{q\in[Q,2Q]:q\equiv 1\pmod{W},\ H(q)>M_{0}\}\leq\frac{C_{H}Q}{M_{0}}=\frac{c_{\rm sf}Q}{4}.$
+This upper bound remains valid after restricting to squarefree $q$. Consequently at least $3c_{\rm sf}Q/4$ squarefree denominators satisfy $H(q)\leq M_{0}$. Taking $c_{W}=c_{\rm sf}/2$ and enlarging $Q_{0}$ proves (5.1). ∎
+For $p\mid q$, impose
+(5.3)  $ABC(462C+15A)(31A-462B)(15B+31C)\not\equiv 0\pmod{p}.$
+For $p\nmid Wq$, define the three bad systems
+(5.4)  $\displaystyle A$ $\displaystyle\equiv 0,$ $\displaystyle 462B+q$ $\displaystyle\equiv 0\pmod{p},$
+(5.5)  $\displaystyle A$ $\displaystyle\equiv 0,$ $\displaystyle 462C+q$ $\displaystyle\equiv 0\pmod{p},$
+(5.6)  $\displaystyle 31A-462B-q$ $\displaystyle\equiv 0,$ $\displaystyle 15A+462C+q$ $\displaystyle\equiv 0\pmod{p}.$     Lemma 5.2 (Complete residue blocks).
+Let $I_{1},I_{2},I_{3}$ be finite intervals of consecutive integers, with $L_{i}=|I_{i}|$, and let
+$\mathcal{B}=I_{1}\times I_{2}\times I_{3}.$
+For an integer $m\geq 1$ and a set $\Omega\subseteq(\mathbb{Z}/m\mathbb{Z})^{3}$,
+(5.7)  $\#\{x\in\mathcal{B}:x\bmod m\in\Omega\}\geq|\Omega|\prod_{i=1}^{3}\max\left\{\left\lfloor\frac{L_{i}}{m}\right\rfloor-1,0\right\}.$
+In particular, if $L_{i}\geq 4m$ for all $i$, then
+(5.8)  $\#\{x\in\mathcal{B}:x\bmod m\in\Omega\}\geq\frac{|\Omega|}{8m^{3}}L_{1}L_{2}L_{3}.$      Proof.
+In any interval of $L_{i}$ consecutive integers there are at least
+$\max\{\lfloor L_{i}/m\rfloor-1,0\}$
+disjoint complete blocks of $m$ consecutive integers whose initial points are multiples of $m$. Every Cartesian product of three such blocks contains each residue triple modulo $m$ exactly once, proving (5.7). If $L_{i}/m\geq 4$, then $\lfloor L_{i}/m\rfloor-1\geq L_{i}/(2m)$, which gives (5.8). ∎    Proposition 5.3 (Quantitative parameter sieve).
+There are absolute constants $P>127$, $Z_{0}\geq 100$, $q_{0}\geq 1$, and $c_{2}>0$ with the following property. Suppose that $q$ is squarefree,
+$q\equiv 1\pmod{W},\qquad H(q)\leq M_{0},\qquad q\geq q_{0},$
+and $Z\geq Z_{0}$. Then the box (4.2) contains at least
+(5.9)  $c_{2}q^{3}Z^{4}$
+triples $(A,B,C)\in(W\mathbb{Z})^{3}$ satisfying (5.3) for every $p\mid q$ and avoiding (5.4)–(5.6) for every $p\nmid Wq$.    Proof.
+Write $A=Wa$, $B=Wb$, and $C=Wc$. The three intervals for $(a,b,c)$ have cardinalities
+(5.10)  $L_{A}\asymp_{W}qZ^{2},\qquad L_{B}\asymp_{W}qZ,\qquad L_{C}\asymp_{W}qZ,$
+with absolute endpoint errors at most $2$. Since $(W,q)=1$, all congruence conditions may be transferred between $(A,B,C)$ and $(a,b,c)$ without changing their ranks or densities.
+For a prime $p\mid q$, the forbidden set in (5.3) is a union of six affine hyperplanes in $\mathbb{F}_{p}^{3}$. Hence at least $p^{3}-6p^{2}$ residue triples survive. Every such $p$ is at least $13$. Since $6/p<1/2$ and $\log(1-x)\geq-2x$ for $0\leq x\leq 1/2$, we have
+(5.11)  $\prod_{p\mid q}(1-6/p)\geq\exp\left(-12\sum_{p\mid q}\frac{1}{p}\right)\geq e^{-12M_{0}}.$
+We next impose the bad-system exclusions at a fixed set of small primes. For the moment let $P>127$ be fixed, and define
+$M_{P}=\prod_{\begin{subarray}{c}p\leq P\\
+p\nmid Wq\end{subarray}}p,\qquad M_{*}=\prod_{\begin{subarray}{c}p\leq P\\
+p\nmid W\end{subarray}}p.$
+Then $M_{P}\mid M_{*}$ and $(q,M_{P})=1$. Each system (5.4)–(5.6) has rank two over $\mathbb{F}_{p}$ whenever $p\nmid Wq$. For (5.4) and (5.5), the two coefficient rows are respectively
+$(1,0,0),(0,462,0)\quad\hbox{and}\quad(1,0,0),(0,0,462),$
+which are independent because $p\nmid 462$. For (5.6), the rows
+$(31,-462,0),\qquad(15,0,462)$
+are independent because $p\nmid 31\cdot 462$. Thus each bad system contains exactly $p$ of the $p^{3}$ residue triples, and their union contains at most $3p$. By the Chinese remainder theorem, the set $\Omega_{P}$ of residue triples modulo $qM_{P}$ surviving both the denominator-prime conditions and all small-prime bad-system exclusions has density
+$\displaystyle\frac{|\Omega_{P}|}{(qM_{P})^{3}}$ $\displaystyle\geq\prod_{p\mid q}(1-6/p)\prod_{\begin{subarray}{c}p\leq P\\
+p\nmid Wq\end{subarray}}(1-3/p^{2})$
+(5.12)   $\displaystyle\geq e^{-12M_{0}}\prod_{p\nmid W}(1-3/p^{2})=:\vartheta>0.$
+The infinite product is positive, since all primes outside $W$ exceed $11$ and $\sum_{p}p^{-2}<\infty$.
+Choose
+(5.13)  $Z_{0}\geq\max\{100,10WM_{*}\}.$
+For $Z\geq Z_{0}$, the endpoint errors in (5.10) give, for example,
+$L_{B},L_{C}\geq qZ/W-1\geq 4qM_{P},\qquad L_{A}\geq qZ^{2}/W-1\geq 4qM_{P}.$
+Thus all three sides contain at least four complete blocks modulo $qM_{P}$, uniformly in $q$. Lemma 5.2, applied with $m=qM_{P}$, now gives at least
+(5.14)  $\frac{\vartheta}{8}L_{A}L_{B}L_{C}\geq\vartheta_{0}q^{3}Z^{4}$
+triples surviving every condition at primes $p\leq P$ and at primes $p\mid q$, where $\vartheta_{0}>0$ depends only on the fixed $W$ and $M_{0}$. This is a complete-block lower bound; no unquantified CRT boundary term remains.
+It remains to discard triples for which one of the bad systems occurs at a prime $p>P$. For this upper bound we discard the restrictions $A,B,C\in W\mathbb{Z}$ and count all integer triples in the surrounding intervals; this can only increase the number of bad triples. The resulting side lengths satisfy
+$L_{A}^{\prime}\asymp qZ^{2},\qquad L_{B}^{\prime},L_{C}^{\prime}\asymp qZ.$
+For (5.4), the number of triples associated with a fixed prime is at most
+$\displaystyle(L_{A}^{\prime}/p+1)(L_{B}^{\prime}/p+1)L_{C}^{\prime}$ $\displaystyle\leq\frac{L_{A}^{\prime}L_{B}^{\prime}L_{C}^{\prime}}{p^{2}}+\frac{L_{A}^{\prime}L_{C}^{\prime}+L_{B}^{\prime}L_{C}^{\prime}}{p}+L_{C}^{\prime}$
+$\displaystyle\ll\frac{q^{3}Z^{4}}{p^{2}}+\frac{q^{2}Z^{3}}{p}+qZ^{2}.$
+For (5.5) one analogously obtains
+$\displaystyle(L_{A}^{\prime}/p+1)L_{B}^{\prime}(L_{C}^{\prime}/p+1)$ $\displaystyle\leq\frac{L_{A}^{\prime}L_{B}^{\prime}L_{C}^{\prime}}{p^{2}}+\frac{L_{A}^{\prime}L_{B}^{\prime}+L_{B}^{\prime}L_{C}^{\prime}}{p}+L_{B}^{\prime}$
+$\displaystyle\ll\frac{q^{3}Z^{4}}{p^{2}}+\frac{q^{2}Z^{3}}{p}+qZ^{2}.$
+For (5.6), choose $A$ first. The two equations then prescribe one residue class of $B$ and one residue class of $C$, so the count is at most
+$\displaystyle L_{A}^{\prime}(L_{B}^{\prime}/p+1)(L_{C}^{\prime}/p+1)$ $\displaystyle\leq\frac{L_{A}^{\prime}L_{B}^{\prime}L_{C}^{\prime}}{p^{2}}+\frac{L_{A}^{\prime}(L_{B}^{\prime}+L_{C}^{\prime})}{p}+L_{A}^{\prime}$
+$\displaystyle\ll\frac{q^{3}Z^{4}}{p^{2}}+\frac{q^{2}Z^{3}}{p}+qZ^{2}.$
+Only primes $p\ll qZ^{2}$ can occur. Indeed, each bad pair contains a nonzero integer of size $O(qZ^{2})$ that must be divisible by $p$. For (5.4) and (5.5) this integer is $A>0$. For (5.6) it is the first expression, which is strictly positive for $Z\geq 100$:
+$31A-462B-q\geq q(31Z^{2}-924Z-1)>0.$
+Summing over all three systems, using
+$\sum_{p>P}p^{-2}\ll P^{-1},\qquad\sum_{p\leq X}p^{-1}\ll\log X,\qquad\pi(X)\leq X,$
+and noting that $\log(qZ^{2})\leq 2\log(qZ)$ for $q,Z\geq 2$, shows that, if $E_{\rm tail}$ denotes the number discarded at primes $p>P$, then
+(5.15)  $E_{\rm tail}\ll\frac{q^{3}Z^{4}}{P}+q^{2}Z^{3}\log(qZ)+q^{2}Z^{4}.$
+After division by $q^{3}Z^{4}$, (5.15) becomes
+(5.16)  $\frac{E_{\rm tail}}{q^{3}Z^{4}}\leq C\left(\frac{1}{P}+\frac{\log(qZ)}{qZ}+\frac{1}{q}\right)$
+for an absolute constant $C$. We now fix the constants in the announced order. First choose $P>127$ so large that the first term in (5.16) is at most $\vartheta_{0}/4$. Next choose $Z_{0}$ as in (5.13), using this value of $P$. Finally choose $q_{0}$ so large that $q_{0}Z_{0}>\mathrm{e}$ and, for all $q\geq q_{0}$ and $Z\geq Z_{0}$,
+$C\left(\frac{\log(qZ)}{qZ}+\frac{1}{q}\right)\leq\frac{\vartheta_{0}}{4}.$
+This is uniform because $u\mapsto(\log u)/u$ is decreasing for $u>\mathrm{e}$. Subtracting the large-prime tail from (5.14) leaves at least $(\vartheta_{0}/2)q^{3}Z^{4}$ triples. This proves the proposition with $c_{2}=\vartheta_{0}/2$. ∎    Definition 5.4.
+A retained denominator at scale $Q$ is an integer $q\in[Q,2Q]$ counted by Lemma 5.1 and satisfying $q\geq q_{0}$. A retained parameter triple over such a denominator is a triple $(A,B,C)$ counted by Proposition 5.3. A retained plane is the ruling plane associated with a retained denominator and a retained parameter triple.    Lemma 5.5 (Distinct retained planes).
+Distinct retained quadruples determine distinct affine ruling planes.    Proof.
+The conditions at every prime divisor of $q$ give $(A,q)=(B,q)=(C,q)=1$. Thus $q$ is the reduced denominator of each of the three fractions $A/q,B/q,C/q$. Equality of two rational parameter triples therefore forces equality of their denominators and then of all three numerators. Hence distinct retained quadruples give distinct skew matrices and distinct homogeneous graph subspaces.
+It remains to pass from graph subspaces to their affine slices. The difference space of such a slice is the two-dimensional kernel of $\zeta-y_{5}$ inside the graph subspace. Adjoining any point of the slice, which has $\zeta-y_{5}=1$, recovers the whole three-dimensional graph subspace. Thus equality of two affine slices would imply equality of their graph subspaces and hence of their skew matrices. The retained planes are therefore distinct. ∎
+6. Local admissibility
+Fix a retained plane and a lattice-coordinate system from Lemma 4.4. Let $\Psi=(\psi_{1},\dots,\psi_{6}):\mathbb{Z}^{2}\to\mathbb{Z}^{6}$ be the six integer affine forms obtained from $x_{1},\dots,x_{6}$. For a prime $p$, define
+(6.1)  $\Lambda_{p}(m)=\frac{p}{p-1}\mathbf{1}_{p\nmid m},\qquad\beta_{p}=p^{-2}\sum_{n\in\mathbb{F}_{p}^{2}}\prod_{i=1}^{6}\Lambda_{p}(\psi_{i}(n)).$
+We use Bienvenu’s terminology: a system is admissible if it has finite complexity and $\beta_{p}>0$ for every prime $p$. Finite complexity is preserved by the invertible affine reparametrization of the lattice, so Lemma 3.2 applies to $\Psi$.
+6.1. Primes away from $Wq$
+If $p\nmid Wq$, then $p\nmid\Delta=q^{2}\delta$. Applying Lemma 6.2 to $\Gamma\subseteq\mathbb{Z}^{2}$ shows that the reduction of the projected lattice is all of $\mathbb{F}_{p}^{2}$. The lattice-coordinate map is therefore an affine isomorphism modulo $p$ onto the full projected plane; multiplication by the units $15$ and $31$ then identifies it with the full $(r,s)$-plane modulo $p$.   Lemma 6.1 (Zero-form criteria).
+For $p\nmid Wq$, the forms $x_{1},x_{3},x_{5}$ are never zero affine forms modulo $p$. The remaining forms are zero affine forms precisely in the following cases:
+$\displaystyle x_{2}\equiv 0$ $\displaystyle\iff A\equiv 0,\quad 462B+q\equiv 0\pmod{p},$
+$\displaystyle x_{4}\equiv 0$ $\displaystyle\iff A\equiv 0,\quad 462C+q\equiv 0\pmod{p},$
+$\displaystyle x_{6}\equiv 0$ $\displaystyle\iff 31A-462B-q\equiv 0,\quad 15A+462C+q\equiv 0\pmod{p}.$      Proof.
+The constants of $x_{1},x_{3},x_{5}$ are $-1$. For $x_{2}$, its constant vanishes exactly when $462\beta+1=0$; under that condition its $r$-coefficient vanishes automatically and its $s$-coefficient equals $\alpha$. This proves the first criterion. The argument for $x_{4}$ is identical.
+For $x_{6}$, put
+$E=462(15\beta+31\gamma)+46.$
+Direct expansion of (3.7) gives
+$508x_{6}(0,0)=-E,$
+$508\,\partial_{r}x_{6}+\beta E=-(31\alpha-462\beta-1),$
+$508\,\partial_{s}x_{6}+\gamma E=15\alpha+462\gamma+1.$
+Thus all three affine coefficients vanish exactly under the two congruences in the statement; conversely, those two congruences imply $E=0$. ∎
+The parameter sieve excludes all three zero-form possibilities.
+6.2. Primes dividing the denominator
+Let $p\mid q$. Because $q$ is squarefree and $q\equiv 1\pmod{W}$, the constants $15,31,462,508$ are units modulo $p$. Reducing (4.3)–(4.5) gives
+(6.2)  $U=\lambda(C,-B,A).$
+The exact graph equations also give
+(6.3)  $Cy_{2}-By_{4}+A(t+1)=0.$
+Taking $w=y_{2}$, the restrictions of the first five coordinates to this special plane are
+$\displaystyle x_{1}$ $\displaystyle=\lambda\left(\frac{C}{15}+\frac{A}{462}\right),$
+$\displaystyle x_{2}$ $\displaystyle=w+\frac{A\lambda}{462},$
+$\displaystyle x_{3}$ $\displaystyle=\lambda\left(-\frac{B}{31}+\frac{A}{462}\right),$
+$\displaystyle x_{4}$ $\displaystyle=\frac{Cw+A(1+A\lambda/462)}{B}+\frac{A\lambda}{462},$
+$\displaystyle x_{5}$ $\displaystyle=\frac{A\lambda}{462},$
+and the coefficient of $w$ in $x_{6}$ is
+(6.4)  $\frac{15B+31C}{508B}.$
+The denominator-prime conditions certify nonvanishing coordinate by coordinate:
+coordinate nonzero affine coefficient modulo $p$
+$x_{1}$ $(462C+15A)/(15\cdot 462)$ in the $\lambda$ direction
+$x_{2}$ $1$ in the $w$ direction
+$x_{3}$ $(31A-462B)/(31\cdot 462)$ in the $\lambda$ direction
+$x_{4}$ $C/B$ in the $w$ direction
+$x_{5}$ $A/462$ in the $\lambda$ direction
+$x_{6}$ $(15B+31C)/(508B)$ in the $w$ direction
+Every denominator in this table is a unit modulo $p$, and every displayed numerator is nonzero by (5.3). Thus no coordinate is the zero affine form on the special plane.   Lemma 6.2 (Reduction of a prime-to-$p$ sublattice).
+Let $L^{\prime}\subseteq L$ be rank-$r$ lattices of finite index $\iota=[L:L^{\prime}]$. If $p\nmid\iota$, then inclusion induces an isomorphism
+$L^{\prime}/pL^{\prime}\longrightarrow L/pL.$
+More generally, if a nonempty affine coset $z^{\prime}+L^{\prime}$ is contained in a nonempty affine coset $z+L$, then the two affine cosets have the same reduction modulo $p$.    Proof.
+Since $\iota L\subseteq L^{\prime}$, choose $a,b\in\mathbb{Z}$ with $a\iota=1+bp$. For any $x\in L$, the element $a\iota x\in L^{\prime}$ is congruent to $x$ modulo $pL$, proving surjectivity. If $x\in L^{\prime}$ and $x=py$ with $y\in L$, then
+$y=a\iota y-bpy=a\iota y-bx\in L^{\prime},$
+so $x\in pL^{\prime}$, proving injectivity. For the affine statement, choose a common point $z_{c}\in z^{\prime}+L^{\prime}$. Since $z^{\prime}+L^{\prime}\subseteq z+L$, one has $z^{\prime}+L^{\prime}=z_{c}+L^{\prime}$ and $z+L=z_{c}+L$. Translating the lattice isomorphism by the reduction of $z_{c}$ proves equality of the two affine reductions. ∎    Lemma 6.3 (Full special fibre).
+Let
+$\mathcal{A}_{0}=z_{0}+L_{0}$
+be the affine lattice of integer triples $(y_{1},y_{3},t)$ satisfying (4.3)–(4.5), before the final $x_{6}$-condition, and let
+$\mathcal{A}=z_{*}+L\subseteq\mathcal{A}_{0}$
+be the full affine lattice after that condition is imposed. Then $L\subseteq L_{0}$ and
+$[L_{0}:L]=\delta\qquad\text{for some }\delta\mid 508.$
+For every prime $p\mid q$, the reduction modulo $p$ of $\mathcal{A}$, after the exact lift of Lemma 4.1, is the entire affine plane described by (6.2)–(6.3).    Proof.
+The index assertion is the last step of Lemma 4.2. The formulas in Lemma 4.1 define on $\mathcal{A}_{0}$ an affine coordinate map
+$\iota_{0}:\mathcal{A}_{0}\longrightarrow\mathbb{Z}[1/508]^{6};$
+its restriction to $\mathcal{A}$ takes values in $\mathbb{Z}^{6}$. Since $p\mid q$ and $(q,508)=1$, reduction of $\iota_{0}$ modulo $p$ is well defined. We first work with $\mathcal{A}_{0}$. Use the basis $v_{1},v_{2}$ of the primitive homogeneous hyperplane kernel from Lemma 4.2, and retain the integer-valued form $\widetilde{\phi}$. Put
+$a_{0}=\widetilde{\phi}(v_{1}),\qquad u_{0}=\widetilde{\phi}(v_{2})=-6930B^{2}.$
+The integer $u_{0}$ is a unit modulo $q$. Choose $z\in\mathbb{Z}$ with $a_{0}+zu_{0}\equiv 0\pmod{q}$, and set
+$w_{1}=v_{1}+zv_{2},\qquad w_{2}=qv_{2}.$
+Both vectors lie in $L_{0}$. Relative to $(v_{1},v_{2})$ their coordinate matrix is
+$\begin{pmatrix}1&0\\
+z&q\end{pmatrix},$
+whose determinant is $q$. Since $L_{0}$ has exact index $q$ in the primitive hyperplane kernel, $(w_{1},w_{2})$ is a basis of $L_{0}$.
+Apply the linear part $D\iota_{0}$ of this affine coordinate map and use $(\lambda,w)$ as coordinates on the direction space of the special plane, where $U=\lambda(C,-B,A)$ and $w=y_{2}$. Modulo $p$, the image of $w_{1}$ has $y_{3}=1$, so $-B\lambda=31$. The vector $w_{2}$ has $U\equiv 0$, while its lifted change in $y_{2}$ is
+$\frac{\widetilde{\phi}(qv_{2})}{q}=\widetilde{\phi}(v_{2})=-6930B^{2}.$
+Thus the two reduced direction vectors have the triangular coordinate matrix
+(6.5)  $D\iota_{0}(w_{1})\longmapsto\left(-\frac{31}{B},\,*\right),\qquad D\iota_{0}(w_{2})\longmapsto\left(0,-6930B^{2}\right).$
+Both diagonal entries are units modulo $p$: $B$ is a unit by (5.3), and every prime divisor of $6930$ divides $W$. Hence the determinant of this coordinate matrix is nonzero modulo $p$, and the reductions of the lifted vectors $w_{1},w_{2}$ form a basis of the complete two-dimensional direction space of the special plane.
+Now $z_{*}\in\mathcal{A}\subseteq\mathcal{A}_{0}$. Reducing the exact affine relations at its lift gives
+$U(z_{*})=\lambda_{*}(C,-B,A),\qquad Cy_{2}(z_{*})-By_{4}(z_{*})+A(t(z_{*})+1)=0$
+for some $\lambda_{*}\in\mathbb{F}_{p}$. Hence the reduction of $z_{*}+L_{0}$ is the entire special affine plane. Since $z_{*}\in z_{0}+L_{0}$, the precondition coset may indeed be written with the common base point as $\mathcal{A}_{0}=z_{*}+L_{0}$.
+Finally, $p\nmid\delta$ because $p\mid q$, $(q,508)=1$, and $\delta\mid 508$. Lemma 6.2 gives an isomorphism $L/pL\to L_{0}/pL_{0}$ and equality of the reductions of the common-base-point cosets $z_{*}+L$ and $z_{*}+L_{0}$. The direction map $D\iota_{0}:L_{0}\to\mathbb{Z}[1/508]^{6}$ is a homomorphism, and $508$ is a unit modulo $p$, so congruent lattice directions have congruent coordinate images. Therefore $\mathcal{A}=z_{*}+L$ also reduces onto the entire affine special plane. ∎    Corollary 6.4 (Special fibre in lattice coordinates).
+Let $p\mid q$, and use any lattice-coordinate parametrization from Lemma 4.4. The reduction of the resulting affine map
+$\overline{\Psi}:\mathbb{F}_{p}^{2}\longrightarrow\mathbb{F}_{p}^{6}$
+has image equal to the complete affine special plane described by (6.2)–(6.3).    Proof.
+The parametrization in Lemma 4.4 is obtained from a basis of the full homogeneous direction lattice $L$ and a base point $z_{*}$ of the full affine lattice $z_{*}+L$. Consequently reduction of its two standard coordinate vectors identifies $\mathbb{F}_{p}^{2}$ with $L/pL$, and its affine image is exactly the reduction of $z_{*}+L$ followed by the exact coordinate lift. The remaining integrality index is $\delta\mid 508$, which is prime to $p\mid q$; this is already incorporated in the isomorphism $L/pL\simeq L_{0}/pL_{0}$ in Lemma 6.3. That lemma therefore identifies the image of $\overline{\Psi}$ with the entire special affine plane. ∎
+6.3. A uniform singular-series lower bound
+For $p\mid W$, Lemma 4.3 supplies one simultaneous unit point in $\mathbb{F}_{p}^{2}$, and therefore
+(6.6)  $\beta_{p}\geq p^{-2}\left(\frac{p}{p-1}\right)^{6}>0.$
+Now let $p\nmid W$; in particular $p\geq 13$. If $p\mid q$, Corollary 6.4 identifies the lattice-coordinate reduction with the complete special affine plane. If $p\nmid q$, then $p\nmid\Delta=q^{2}\delta$ and Lemma 6.2 identifies the lattice-coordinate fibre with the complete $(r,s)$-plane. In the denominator-prime case nonvanishing follows from (5.3); away from the denominator it follows from the parameter sieve and Lemma 6.1. Thus every coordinate is a nonzero affine form on $\mathbb{F}_{p}^{2}$. Each has at most $p$ zeros, so at least $p^{2}-6p>0$ points avoid all six zero sets. This proves admissibility and gives
+(6.7)  $\beta_{p}\geq a_{p}:=(1-6/p)(1-1/p)^{-6}\qquad(p\nmid W).$
+Furthermore,
+$\log a_{p}=-\frac{15}{p^{2}}+O(p^{-3}),$
+so
+$\sum_{p\nmid W}|\log a_{p}|<\infty,\qquad\prod_{p\nmid W}a_{p}>0.$
+The preceding positivity at every prime, together with finite complexity, shows that each retained system is admissible in the sense of Bienvenu’s Definition 1.1 [1, Definition 1.1]. By Bienvenu’s Lemma 1.2, its singular series $\prod_{p}\beta_{p}$ converges and is nonzero [1, Lemma 1.2]. For every $X$, the finite partial product over $p\leq X$ is bounded below by the corresponding product of (6.6) for $p\mid W$ and (6.7) for $p\nmid W$. Passing to the limit gives an absolute constant
+(6.8)  $c_{*}:=\prod_{p\mid W}p^{-2}\left(\frac{p}{p-1}\right)^{6}\prod_{p\nmid W}a_{p}>0$
+such that
+(6.9)  $\prod_{p}\beta_{p}\geq c_{*}$
+uniformly over all retained planes.
+7. Prime points on the planes
+For an affine form $\psi$, write $\dot{\psi}$ for its linear part. If the ambient dimension is $d_{0}$, let $e_{1},\dots,e_{d_{0}}$ be the standard basis of $\mathbb{Z}^{d_{0}}$. Following Bienvenu, define
+$\|\Psi\|_{N,B}=\frac{1}{(\log N)^{B}}\left(\sum_{i=1}^{t}\frac{|\psi_{i}(0)|}{N}+\sum_{i=1}^{t}\sum_{j=1}^{d_{0}}|\dot{\psi}_{i}(e_{j})|\right).$     Proposition 7.1 (Bienvenu’s prime-supported theorem, uniform form).
+Fix positive integers $d_{0},t$ and positive constants $A_{0},B_{0},L_{0},c_{V}$. For every $\epsilon>0$, there is a threshold
+$N_{0}=N_{0}(d_{0},t,A_{0},B_{0},L_{0},c_{V},\epsilon)$
+with the following property. Whenever $N\geq N_{0}$, $\Psi=(\psi_{1},\ldots,\psi_{t}):\mathbb{Z}^{d_{0}}\to\mathbb{Z}^{t}$ is admissible,
+$\|\Psi\|_{N,B_{0}}\leq L_{0},$
+and $\mathcal{K}\subset[-N,N]^{d_{0}}$ is convex with
+$\operatorname{Vol}(\mathcal{K})\geq c_{V}N^{d_{0}}(\log N)^{-A_{0}},\qquad\Psi(\mathcal{K})\subset[N^{9/10},\infty)^{t},$
+one has, for $\Lambda^{\prime}(m)=\mathbf{1}_{m\in\mathbb{P}}\log m$,
+(7.1)  $\left|\frac{\displaystyle\sum_{n\in\mathcal{K}\cap\mathbb{Z}^{d_{0}}}\prod_{i=1}^{t}\Lambda^{\prime}(\psi_{i}(n))}{\displaystyle\beta_{\infty}\prod_{p}\beta_{p}}-1\right|\leq\epsilon,$
+where
+$\beta_{\infty}=\operatorname{Vol}\bigl(\mathcal{K}\cap\Psi^{-1}(\mathbb{R}_{>0}^{t})\bigr)=\operatorname{Vol}(\mathcal{K}).$      Proof.
+For $N$ sufficiently large in terms of $c_{V}$, the inequality $c_{V}\log N\geq 1$ holds, and therefore
+$\operatorname{Vol}(\mathcal{K})\geq N^{d_{0}}(\log N)^{-(A_{0}+1)}.$
+Bienvenu’s Proposition 2.1, applied in ambient dimension $d_{0}$ with
+$A=A_{0}+1,\qquad B=B_{0},\qquad L=L_{0},$
+gives the prime-supported relative asymptotic
+$\sum_{n\in\mathcal{K}\cap\mathbb{Z}^{d_{0}}}\prod_{i=1}^{t}\Lambda^{\prime}(\psi_{i}(n))=\beta_{\infty}\prod_{p}\beta_{p}\bigl(1+o_{d_{0},t,A_{0}+1,B_{0},L_{0}}(1)\bigr)$
+uniformly over all admissible systems and convex bodies satisfying those fixed bounds [1, Proposition 2.1]. Written with explicit quantifiers, this uniform $o(1)$ says that for every $\epsilon>0$ there is a single threshold, depending only on the displayed fixed parameters and $\epsilon$, beyond which the absolute value of every individual relative error is at most $\epsilon$. Enlarging that threshold to include $c_{V}\log N\geq 1$ proves (7.1). Finally, the lower-value hypothesis makes every form positive on $\mathcal{K}$, so Bienvenu’s archimedean factor is exactly $\operatorname{Vol}(\mathcal{K})$. ∎    Proposition 7.2 (Uniform prime count on one plane).
+Fix $\tau>0$. There are $T_{0}(\tau)$ and $c_{3}(\tau)>0$ such that the following holds. Suppose $T\geq T_{0}(\tau)$,
+$q,Z\leq(\log T)^{\tau},$
+$q$ is a retained denominator, and $(A,B,C)$ is a retained parameter triple over $q$. Then the corresponding plane contains at least
+(7.2)  $c_{3}(\tau)\frac{T^{2}}{q^{2}(\log T)^{6}}$
+lattice points at which $x_{1},\ldots,x_{6}$ are pairwise distinct primes.    Proof.
+Because $q$ is polylogarithmic in $T$, one has $T\geq C_{0}q^{2}\delta$ for all sufficiently large $T$, uniformly in $\delta\mid 508$. Lemma 4.4 therefore applies. Set
+(7.3)  $N=\lceil C_{1}T\rceil,\qquad A_{\rm vol}=2\tau+2,\qquad B_{0}=4\tau+2,$
+where $C_{1}$ is enlarged once, if necessary, so that $\mathcal{K}\subset[-N,N]^{2}$.
+We now check the hypotheses of Bienvenu’s Definition 1.1, Lemma 1.2, and Proposition 2.1 [1, Definition 1.1, Lemma 1.2, Proposition 2.1]. First, (4.14) and $q\leq(\log T)^{\tau}$ give
+(7.4)  $\operatorname{Vol}(\mathcal{K})\gg\frac{T^{2}}{q^{2}}\geq c_{V}(\tau)N^{2}(\log N)^{-A_{\rm vol}}$
+for all sufficiently large $T$. Second, by (4.15),
+$\displaystyle\sum_{i=1}^{6}\frac{|\psi_{i}(0)|}{N}+\sum_{i=1}^{6}\sum_{j=1}^{2}|\dot{\psi}_{i}(e_{j})|$
+(7.5)   $\displaystyle\qquad\ll Z^{2}q^{2}\left(1+\frac{1}{T}\right)\ll_{\tau}(\log N)^{4\tau}.$
+After division by $(\log N)^{B_{0}}$ this is at most a fixed $L_{0}(\tau)$. Third, Lemma 3.1 gives
+$\min_{i}\psi_{i}(n)\gg T\qquad(n\in\mathcal{K}).$
+Since $N\asymp T$, this implies
+(7.6)  $\Psi(\mathcal{K})\subset[N^{9/10},\infty)^{6}$
+for all sufficiently large $T$.
+The exact fixed parameters in Bienvenu’s Proposition 2.1 are
+(7.7)  $\displaystyle d_{0}$ $\displaystyle=2,\qquad t=6,\qquad A=A_{\rm vol}+1=2\tau+3,$
+$\displaystyle B$ $\displaystyle=B_{0}=4\tau+2,\qquad L=L_{0}(\tau).$
+The black-box hypotheses are therefore accounted for as follows.
+Bienvenu hypothesis    Present check
+$d_{0}=2$, $t=6$    Fixed throughout this section.
+$\mathcal{K}\subset[-N,N]^{2}$    Lemma 4.4 and the choice of $N$.
+$\operatorname{Vol}(\mathcal{K})\gg N^{2}(\log N)^{-A_{\rm vol}}$    Equation (7.4).
+$\|\Psi\|_{N,B_{0}}\leq L_{0}$    Equation (7.5), with $B_{0}=4\tau+2$.
+$\Psi(\mathcal{K})\subset[N^{9/10},\infty)^{6}$    Equation (7.6).
+Finite complexity    Lemma 3.2, preserved by the invertible lattice reparametrization.
+$\beta_{p}>0$ for every $p$    The cases $p\mid W$, $p\mid q$, and $p\nmid Wq$ in Section 6.
+$\prod_{p}\beta_{p}\geq c_{*}$    Equation (6.9), with convergence from Bienvenu’s Lemma 1.2.
+Indeed, the lattice-coordinate map has invertible linear part over $\mathbb{R}$, so two pulled-back linear parts are proportional only if the original ones are. Thus finite complexity is preserved. Apply Proposition 7.1 with
+$\displaystyle d_{0}$ $\displaystyle=2,$ $\displaystyle t$ $\displaystyle=6,$ $\displaystyle A_{0}$ $\displaystyle=A_{\rm vol},$
+$\displaystyle B_{0}$ $\displaystyle=4\tau+2,$ $\displaystyle L_{0}$ $\displaystyle=L_{0}(\tau),$ $\displaystyle c_{V}$ $\displaystyle=c_{V}(\tau),\qquad\epsilon=\tfrac{1}{2}.$
+Equivalently, Bienvenu’s source proposition is used with the fixed tuple in (7.7). Increase $T_{0}(\tau)$ so that $N=\lceil C_{1}T\rceil$ exceeds the single threshold supplied by Proposition 7.1 for these parameters. Then every retained plane satisfies the same relative-error bound $1/2$, and therefore
+(7.8)  $\sum_{n\in\mathcal{K}\cap\mathbb{Z}^{2}}\prod_{i=1}^{6}\Lambda^{\prime}(\psi_{i}(n))\geq\frac{c_{*}}{2}\operatorname{Vol}(\mathcal{K})\gg_{\tau}\frac{T^{2}}{q^{2}}.$
+Every prime value is $O(Z^{2}T)$, and therefore its logarithm is $O_{\tau}(\log T)$. Dividing (7.8) by the maximum possible product of the six logarithmic weights gives (7.2) before coordinate collisions are removed.
+For $i\neq j$, the equation $\psi_{i}(n)=\psi_{j}(n)$ is a genuine affine line, because the two linear parts are nonproportional. Distinct integer points on a line have Euclidean separation at least $1$, while its intersection with $[-C_{1}T,C_{1}T]^{2}$ has length $O(T)$. Thus every collision line contains $O(T)$ integer points, uniformly in its coefficients. Since
+$\frac{T}{T^{2}/(q^{2}(\log T)^{6})}=\frac{q^{2}(\log T)^{6}}{T}\longrightarrow 0$
+uniformly for $q\leq(\log T)^{\tau}$, deleting all fifteen collision lines preserves a fixed proportion of the lower bound. ∎
+Intersection accounting. Let two retained planes have parameter triples $\theta\neq\theta^{\prime}$. By Lemma 5.5, their skew matrices are distinct. The matrix $A_{\theta}-A_{\theta^{\prime}}$ is a nonzero $3\times 3$ skew-symmetric matrix, and hence has rank two. Thus the corresponding homogeneous graph spaces meet in the line
+$\{(U,A_{\theta}U):U\in\ker(A_{\theta}-A_{\theta^{\prime}})\}$
+through the origin. The retained affine planes are their intersections with $\zeta-y_{5}=1$. Since a line through the origin cannot be contained in that affine hyperplane, two distinct retained planes meet in at most one point.
+More generally, let $\mathcal{P}_{\rm pl}$ be a finite family of retained planes and let $m(z)$ be the number of its members containing $z$. Then
+(7.9)  $\sum_{z}(m(z)-1)\leq\sum_{z}\binom{m(z)}{2}\leq\binom{\#\mathcal{P}_{\rm pl}}{2},$
+because a point on $m(z)$ planes determines $\binom{m(z)}{2}$ unordered pairs of planes and each pair has at most one common point.
+8. Summing the ruling and counting cores
+Choose absolute constants $0<c_{h}<C_{h}$ for which Lemma 3.1 gives
+(8.1)  $c_{h}Z^{3}T^{2}\leq 508x_{5}x_{6}\leq C_{h}Z^{3}T^{2}$
+throughout the positive region, and put
+$c_{0}=\frac{c_{h}}{C_{h}}\in(0,1).$     Lemma 8.1 (Uniform polylogarithmic thresholds).
+Fix $\kappa>0$. Suppose
+$1\leq Q,Z\leq(\log Y)^{\kappa},\qquad q\in[Q,2Q].$
+Put
+(8.2)  $T=\left(\frac{Y}{C_{h}Z^{3}}\right)^{1/2}.$
+As $Y\to\infty$, the following statements hold uniformly in all such $Q,Z,q$:
+(8.3)  $\displaystyle\log T$ $\displaystyle\asymp_{\kappa}\log Y,$
+(8.4)  $\displaystyle q,Z$ $\displaystyle\leq(\log T)^{\kappa+1},$
+(8.5)  $\displaystyle\frac{T}{q^{2}}$ $\displaystyle\longrightarrow\infty,$ $\displaystyle\frac{T}{q^{2}(\log T)^{6}}$ $\displaystyle\longrightarrow\infty,$
+(8.6)  $\displaystyle\frac{Q^{8}Z^{8}}{T^{2}Q^{2}Z^{4}/(\log T)^{6}}$ $\displaystyle\longrightarrow 0.$
+In addition, $ZT\to\infty$ uniformly.    Proof.
+From (8.2),
+$\log T=\frac{1}{2}\log Y-\frac{3}{2}\log Z-\frac{1}{2}\log C_{h}.$
+Since $\log Z\leq\kappa\log\log Y$, we have, for all sufficiently large $Y$,
+$\frac{1}{3}\log Y\leq\log T\leq\log Y,$
+which proves (8.3). It also gives
+$q\leq 2(\log Y)^{\kappa}\leq 2\cdot 3^{\kappa}(\log T)^{\kappa}\leq(\log T)^{\kappa+1}$
+for large $Y$, and the same argument applies to $Z$; this proves (8.4).
+Uniformly in the stated range,
+$\frac{T}{q^{2}}\gg_{\kappa}\frac{Y^{1/2}}{Z^{3/2}(\log Y)^{2\kappa}}\geq\frac{Y^{1/2}}{(\log Y)^{7\kappa/2}},$
+which tends to infinity. Division by an additional factor $(\log T)^{6}\ll(\log Y)^{6}$ still leaves a quantity tending to infinity, proving (8.5). Finally,
+$\displaystyle\frac{Q^{8}Z^{8}}{T^{2}Q^{2}Z^{4}/(\log T)^{6}}$ $\displaystyle=\frac{Q^{6}Z^{4}(\log T)^{6}}{T^{2}}$
+$\displaystyle=\frac{C_{h}Q^{6}Z^{7}(\log T)^{6}}{Y}$
+$\displaystyle\ll_{\kappa}\frac{(\log Y)^{13\kappa+6}}{Y}\longrightarrow 0,$
+which is (8.6). The lower bound for $T$ above also implies $ZT\to\infty$. ∎
+We now prove Theorem 1.3. Fix $\kappa>0$, and choose
+$Q_{\kappa}\geq\max\{Q_{0},q_{0},3\},\qquad Z_{\kappa}\geq\max\{Z_{0},100\}.$
+For given $Y,Q,Z$ in the ranges of Theorem 1.3, define $T$ by (8.2). By Lemma 8.1, after choosing $Y_{\kappa}$ sufficiently large, all of the following hold simultaneously and uniformly: Proposition 7.2 applies with $\tau=\kappa+1$; the lattice requirement $T\geq C_{0}\Delta$ holds; coordinate collisions and plane overlaps are negligible; every prime value exceeds $127$; and $ZT$ is large enough for the discrepancy estimate below.
+Lemma 5.1 supplies $\gg Q$ retained denominators $q\in[Q,2Q]$. Proposition 5.3 supplies $\gg q^{3}Z^{4}$ retained planes over each such $q$, while Proposition 7.2 supplies $\gg_{\kappa}T^{2}/(q^{2}(\log T)^{6})$ pairwise-distinct prime points on each plane. The total incidence count is therefore
+(8.7)  $I(T;Q,Z)\gg_{\kappa}\frac{T^{2}Z^{4}}{(\log T)^{6}}\sum_{q}q\gg_{\kappa}\frac{T^{2}Q^{2}Z^{4}}{(\log T)^{6}}.$
+Let $m(z)$ denote the number of retained planes contributing the prime point $z$. Then
+(8.8)  $\#\{z:m(z)\geq 1\}=\sum_{z}m(z)-\sum_{z}(m(z)-1)=I(T;Q,Z)-\sum_{z}(m(z)-1).$
+Let $\mathcal{P}_{\rm pl}$ be the family of retained planes used in (8.7). For a fixed $q$, the total number of candidate parameter triples is at most
+$O\left(\frac{qZ^{2}}{W}+1\right)O\left(\frac{qZ}{W}+1\right)^{2}.$
+Therefore, since $Q,Z\geq 1$,
+(8.9)  $\#\mathcal{P}_{\rm pl}\leq\sum_{Q\leq q\leq 2Q}O\left(\left(\frac{qZ^{2}}{W}+1\right)\left(\frac{qZ}{W}+1\right)^{2}\right)=O_{W}(Q^{4}Z^{4}).$
+Equation (7.9) consequently gives
+$\sum_{z}(m(z)-1)\leq\binom{\#\mathcal{P}_{\rm pl}}{2}=O_{W}(Q^{8}Z^{8}).$
+Moreover,
+(8.10)  $\frac{Q^{8}Z^{8}}{T^{2}Q^{2}Z^{4}/(\log T)^{6}}=\frac{Q^{6}Z^{4}(\log T)^{6}}{T^{2}}=o(1)$
+by (8.6). Hence the second term in (8.8) is $o(I(T;Q,Z))$, and (8.7) gives the same order of magnitude of distinct ordered prime sextuples.
+For each such sextuple, define
+$u=15p_{1}p_{2},\qquad v=31p_{3}p_{4},\qquad h=508p_{5}p_{6}.$
+Equation (2.2) gives $u+v=h$. The six primes are pairwise distinct, exceed $127$, and avoid all fixed prime divisors, so $(u,v)=1$. By (8.1) and (8.2),
+$c_{0}Y\leq h\leq Y.$
+Given one ordered core $(u,v)$, the perimeter $h=u+v$ is also fixed. Since all six variable primes exceed $127$ and are pairwise distinct, none divides $15\cdot 31\cdot 508$, and unique factorization gives the three unordered prime pairs exactly:
+$\{p_{1},p_{2}\}\ \text{from }u/15,\qquad\{p_{3},p_{4}\}\ \text{from }v/31,\qquad\{p_{5},p_{6}\}\ \text{from }h/508.$
+The only remaining ambiguity is the order within each of these three pairs. Thus at most $2^{3}=8$ ordered prime sextuples yield the same ordered core. Since $T^{2}=Y/(C_{h}Z^{3})$ and $\log T\asymp_{\kappa}\log Y$, the number of distinct generated cores is at least
+(8.11)  $c_{\kappa}\frac{YQ^{2}Z}{(\log Y)^{6}}.$
+The following final clause is not needed for the superlinear lower bound; it records the additional structural fact that the fixed non-coprime multiplier $3600$ is genuinely essential for the generated cores. Since
+$\sigma(15)=24,\qquad\sigma(31)=32,\qquad\sigma(508)=896,$
+the quadratic contribution is exactly
+(8.12)  $24p_{1}p_{2}+32p_{3}p_{4}-896p_{5}p_{6}=-\frac{88}{5}p_{3}p_{4}-\frac{416}{5}p_{5}p_{6}.$
+Consequently the complete discrepancy is
+$\displaystyle\sigma(u)+\sigma(v)-\sigma(h)={}$ $\displaystyle-\frac{88}{5}p_{3}p_{4}-\frac{416}{5}p_{5}p_{6}$
+$\displaystyle+24(p_{1}+p_{2}+1)+32(p_{3}+p_{4}+1)$
+(8.13)   $\displaystyle-896(p_{5}+p_{6}+1).$
+The exact derivation of (8.12) from (2.2) is recorded again in Appendix A. Lemma 3.1 gives absolute constants $c_{4},C_{4}>0$ for which
+$p_{3}p_{4},p_{5}p_{6}\geq c_{4}Z^{3}T^{2},\qquad p_{1}+\cdots+p_{6}\leq C_{4}Z^{2}T.$
+It follows from (8.13) that, after changing the absolute constants if necessary,
+$\sigma(u)+\sigma(v)-\sigma(h)\leq-c_{4}Z^{3}T^{2}+C_{4}Z^{2}T<0$
+whenever $ZT>C_{4}/c_{4}$. This is uniform by Lemma 8.1. Hence the reduced core is not itself a solution. On the other hand, Section 2 proves
+$\sigma(3600u)+\sigma(3600v)=\sigma(3600h).$
+For completeness, the single uniform threshold $Y_{\kappa}$ is chosen only after every fixed constant above, and large enough that for all admissible $Q,Z$ and every $q\in[Q,2Q]$ one has simultaneously
+(8.14)  $\displaystyle T\geq T_{0}(\kappa+1),\qquad T\geq C_{0}\cdot 508(2Q)^{2},\qquad ZT\geq\max\{128/c,\ C_{4}/c_{4}\},$
+(8.15)  $\displaystyle\frac{(2Q)^{2}(\log T)^{6}}{T}\leq\varepsilon_{\rm coll},\qquad\frac{Q^{6}Z^{4}(\log T)^{6}}{T^{2}}\leq\varepsilon_{\rm ov}.$
+Here $c$ is the lower constant in Lemma 3.1, while the fixed positive constants $\varepsilon_{\rm coll}$ and $\varepsilon_{\rm ov}$ are chosen small enough for the collision and overlap deletions to retain, say, half of their respective main terms. The first inequality in (8.14) invokes the per-plane theorem; the second follows from $\Delta=q^{2}\delta\leq 508(2Q)^{2}$ and invokes the lattice-coordinate lemma; the third ensures both $p_{i}>127$ and the strict negativity of the core discrepancy. Lemma 8.1 proves that one $Y_{\kappa}$ enforces all these inequalities uniformly. This completes the proof of Theorem 1.3.
+9. Multiplier amplification and proof of the main theorem
+For one generated core, put
+$\mathfrak{P}=\operatorname{rad}(3600uvh).$
+Besides the fixed primes $2,3,5,31,127$, the prime divisors of $\mathfrak{P}$ are exactly $p_{1},\dots,p_{6}$. Consequently there is an absolute $c_{5}>0$ such that
+(9.1)  $\frac{\varphi(\mathfrak{P})}{\mathfrak{P}}\geq c_{5},\qquad 2^{\omega(\mathfrak{P})}\leq 2^{11}.$
+Every $g$ with $(g,\mathfrak{P})=1$ gives another ordered solution
+$(3600gu,3600gv),$
+because $g$ is coprime to each of $3600u,3600v,3600h$, so the common factor $\sigma(g)$ may be extracted from all three divisor sums. Inclusion– exclusion and (9.1) give absolute constants $c_{6},X_{0}>0$ such that
+(9.2)  $\#\{g\leq X:(g,\mathfrak{P})=1\}=\frac{\varphi(\mathfrak{P})}{\mathfrak{P}}X+O(2^{\omega(\mathfrak{P})})\geq c_{6}X\qquad(X\geq X_{0}).$
+Multiplier families belonging to different ordered cores are disjoint. Indeed, suppose
+$(3600gu,3600gv)=(3600g^{\prime}u^{\prime},3600g^{\prime}v^{\prime}),$
+where $(u,v)$ and $(u^{\prime},v^{\prime})$ are coprime cores. Then
+$3600g=\gcd(3600gu,3600gv)=\gcd(3600g^{\prime}u^{\prime},3600g^{\prime}v^{\prime})=3600g^{\prime}.$
+Thus $g=g^{\prime}$, and division by $3600g$ gives $(u,v)=(u^{\prime},v^{\prime})$.
+Fix $\kappa>0$. Choose $\chi>1/c_{0}$, and take geometrically spaced scales $Y_{j}=\chi^{j}$ in the range
+$x^{1/2}\leq Y_{j}\leq\frac{x}{3600X_{0}}.$
+The shells $[c_{0}Y_{j},Y_{j}]$ are disjoint and their number is $\asymp\log x$. For each shell put
+$Q_{j}=Z_{j}=\left\lfloor\frac{1}{3}(\log Y_{j})^{\kappa}\right\rfloor.$
+For sufficiently large $x$, these are above all lower thresholds in Theorem 1.3; moreover
+$2Q_{j}\leq(\log Y_{j})^{\kappa},\qquad Z_{j}\leq(\log Y_{j})^{\kappa},$
+so every selected denominator $q\in[Q_{j},2Q_{j}]$ remains in the required polylogarithmic coefficient range. By (8.11), the $j$th shell contains
+$\gg_{\kappa}Y_{j}(\log Y_{j})^{3\kappa-6}$
+cores. For a core of perimeter $h\leq Y_{j}$, take $X=x/(3600h)$. The upper restriction on $Y_{j}$ ensures $X\geq X_{0}$, and (9.2) supplies $\gg x/Y_{j}$ admissible multipliers $g$ for which $3600gh\leq x$. Hence each shell contributes
+$\gg_{\kappa}x(\log Y_{j})^{3\kappa-6}$
+ordered solutions. Since $\log Y_{j}\asymp\log x$ throughout the chosen range, summing the disjoint shells gives
+(9.3)  $S(x)\gg_{\kappa}x(\log x)^{3\kappa-5}.$
+Given $R>0$, choose a fixed $\kappa>(R+5)/3$. Then
+$\frac{S(x)}{x(\log x)^{R}}\gg_{\kappa}(\log x)^{3\kappa-5-R}\longrightarrow+\infty.$
+This proves Theorem 1.1.
+10. Conclusion
+We have proved that the counting function in Erdős Problem 1061 satisfies
+$S(x)\gg_{\kappa}x(\log x)^{3\kappa-5}$
+for every fixed $\kappa>0$. Since $\kappa$ is arbitrary, this gives
+$\lim_{x\to\infty}\frac{S(x)}{x(\log x)^{R}}=+\infty\qquad(R>0),$
+and hence resolves the question by ruling out every linear asymptotic $S(x)\sim cx$.
+The construction has two structural ingredients. First, a fixed equal- abundancy triple reduces the divisor-sum equation to a prime-point problem on a split quadric. Second, a three-parameter rational ruling of that quadric, a lattice-index computation, a codimension-two parameter sieve, and Bienvenu’s uniform theorem for prime-supported affine systems produce enough prime points that coprime multiplier amplification exceeds all fixed logarithmic scales. The multiplier $3600$ is not incidental: the reduced cores produced above are not themselves solutions, but become solutions after this fixed non-coprime activation.
+Appendix A Exact algebraic identities
+This appendix records the finite algebra used in the proof.
+A.1. The quadric substitution and the expanded sixth form
+Solving (2.3) after writing $x_{i}=y_{i}+y_{5}$ for $1\leq i\leq 4$ and $x_{5}=y_{5}$ gives
+(A.1)  $508x_{6}=15(y_{1}+y_{2})+31(y_{3}+y_{4})-416y_{5}-462.$
+A direct expansion then yields the exact identity
+$\displaystyle 15x_{1}x_{2}+31x_{3}x_{4}-508x_{5}x_{6}$
+(A.2)   $\displaystyle\qquad=15y_{1}y_{2}+31y_{3}y_{4}+462y_{5}(y_{5}+1),$
+which proves the passage to (3.1) after putting $\zeta=y_{5}+1$.
+For the ruling coordinates (3.2)–(3.7), define
+$\displaystyle E$ $\displaystyle=6930\beta+14322\gamma+46,$
+$\displaystyle E_{r}$ $\displaystyle=-31\alpha-6930\beta^{2}-14322\beta\gamma+416\beta+1,$
+$\displaystyle E_{s}$ $\displaystyle=15\alpha-6930\beta\gamma-14322\gamma^{2}+416\gamma+1.$
+Then the fully expanded sixth form is
+(A.3)  $508x_{6}=-E+E_{r}r+E_{s}s.$
+Substituting (3.2)–(3.6) and (A.3) gives identically
+$15x_{1}x_{2}+31x_{3}x_{4}=508x_{5}x_{6}$
+and
+$15(x_{1}+x_{2})+31(x_{3}+x_{4})-508(x_{5}+x_{6})=462.$
+A.2. All fifteen determinant factorizations
+With $\ell_{i}=(\partial_{r}x_{i},\partial_{s}x_{i})$, the exact determinants are
+pair $\det(\ell_{i},\ell_{j})$
+$1,2$ $-\bigl(15\alpha\beta-\alpha+462\beta\gamma+\gamma\bigr)/15$
+$1,3$ $-\bigl(15\beta+31\gamma-1\bigr)/465$
+$1,4$ $-\gamma(15\alpha+462\gamma+1)/15$
+$1,5$ $-\gamma/15$
+$1,6$ $-(15\alpha+462\gamma+1)(15\beta+31\gamma-1)/7620$
+$2,3$ $\beta(31\alpha-462\beta-1)/31$
+$2,4$ $\alpha(\alpha+\beta-\gamma)$
+$2,5$ $\alpha\beta$
+$2,6$ $(\alpha+\beta-\gamma)(31\alpha-462\beta-1)/508$
+$3,4$ $-(31\alpha\gamma-\alpha-462\beta\gamma-\beta)/31$
+$3,5$ $\beta/31$
+$3,6$ $-(31\alpha-462\beta-1)(15\beta+31\gamma-1)/15748$
+$4,5$ $\alpha\gamma$
+$4,6$ $-(\alpha+\beta-\gamma)(15\alpha+462\gamma+1)/508$
+$5,6$ $-(15\alpha\beta+31\alpha\gamma+\beta-\gamma)/508$
+These identities justify the numerator table in Lemma 3.2 without suppressing any parameter-dependent factor.
+A.3. The three zero-form identities
+The first two criteria in Lemma 6.1 follow from
+(A.4)  $x_{2}\big|_{\beta=-1/462}=\alpha s,\qquad x_{4}\big|_{\gamma=-1/462}=-\alpha r.$
+For $x_{6}$, the quantities in (A.3) satisfy
+(A.5)  $\displaystyle 508x_{6}(0,0)$ $\displaystyle=-E,$
+(A.6)  $\displaystyle E_{r}+\beta E$ $\displaystyle=-(31\alpha-462\beta-1),$
+(A.7)  $\displaystyle E_{s}+\gamma E$ $\displaystyle=15\alpha+462\gamma+1.$
+If the right sides of (A.6) and (A.7) vanish, then
+$\beta=\frac{31\alpha-1}{462},\qquad\gamma=-\frac{15\alpha+1}{462},$
+which gives $E=0$. Equations (A.5)–(A.7) then prove both directions of the $x_{6}$ criterion.
+A.4. The core discrepancy
+Using (2.2),
+$\displaystyle 24p_{1}p_{2}+32p_{3}p_{4}-896p_{5}p_{6}$
+$\displaystyle\quad=\frac{24}{15}(508p_{5}p_{6}-31p_{3}p_{4})+32p_{3}p_{4}-896p_{5}p_{6}$
+$\displaystyle\quad=-\frac{88}{5}p_{3}p_{4}-\frac{416}{5}p_{5}p_{6},$
+which is the quadratic identity used in (8.13).
+References
+[1]  P.-Y. Bienvenu, A higher-dimensional Siegel–Walfisz theorem, Acta Arith. 179 (2017), no. 1, 79–100. https://doi.org/10.4064/aa8600-10-2016.
+[2]  T. F. Bloom, Erdős Problem #1061, Erdős Problems database, accessed June 24, 2026. https://www.erdosproblems.com/1061.
+[3]  B. Green and T. Tao, Linear equations in primes, Ann. of Math. (2) 171 (2010), no. 3, 1753–1850. https://doi.org/10.4007/annals.2010.171.1753.
+[4]  B. Green and T. Tao, The Möbius function is strongly orthogonal to nilsequences, Ann. of Math. (2) 175 (2012), no. 2, 541–566. https://doi.org/10.4007/annals.2012.175.2.3.
+[5]  B. Green, T. Tao and T. Ziegler, An inverse theorem for the Gowers $U^{s+1}[N]$-norm, Ann. of Math. (2) 176 (2012), no. 2, 1231–1372. https://doi.org/10.4007/annals.2012.176.2.11.
+[6]  OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, A110177, accessed June 24, 2026. https://oeis.org/A110177.
+[7]  P. Pollack and C. Pomerance, Some problems of Erdős on the sum-of-divisors function, Trans. Amer. Math. Soc. Ser. B 3 (2016), 1–26. https://doi.org/10.1090/btran/10.
+[8]  R. K. Guy, Unsolved Problems in Number Theory, 3rd ed., Problem Books in Mathematics, Springer, New York, 2004; Problem B15.          Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)    Major funding support from

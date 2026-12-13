@@ -1,0 +1,266 @@
+Fixed-endpoint triple singular series along a dyadic family              Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract
+1 Introduction and main result
+2 Arithmetic preliminaries and the dyadic difference
+3 Two divisor scales
+4 Reciprocal energies of two primes
+5 A second moment at fixed divisor product
+6 The tail in the shorter divisor
+7 Bounds for the centered convolutions
+8 Restoring the singular series
+References      License: arXiv.org perpetual non-exclusive license   arXiv:2611.37224v1 [math.NT] 27 Nov 2026
+Fixed-endpoint triple singular series along a dyadic family   Bahar Uğurdoğan  Abstract
+Let $\mathfrak{S}$ denote the Hardy–Littlewood singular series. We determine the logarithmic term in the sum over triples with endpoints $0$ and $h=3\cdot 2^{k}$. As $k\to\infty$, for each fixed $0<\varepsilon<1/9$ we have
+$\sum_{1\leq a<h}\mathfrak{S}(\{0,a,h\})=\mathfrak{S}(\{0,h\})(h-\log h)+O_{\varepsilon}((\log h)^{8/9+\varepsilon}).$
+After removing the local factors at $2$ and $3$, the triple sum splits into two additive convolutions. We estimate their centered parts using reciprocal exponential sums and a second moment over products of divisors.
+1 Introduction and main result
+For a set $\mathcal{H}$ of distinct integers put
+$\mathfrak{S}(\mathcal{H})=\prod_{p}\left(1-\frac{\nu_{p}(\mathcal{H})}{p}\right)\left(1-\frac{1}{p}\right)^{-\#\mathcal{H}},$
+where $\nu_{p}(\mathcal{H})$ is the number of residue classes occupied by $\mathcal{H}$ modulo $p$. This singular series is the familiar local factor in the Hardy–Littlewood prime-tuples problem [1]. For even $h$, write $\Sigma(h)=\mathfrak{S}(\{0,h\})$ and
+$A_{3}(h)=\sum_{1\leq a<h}\mathfrak{S}(\{0,a,h\}).$
+Odlyzko, Rubinstein and Wolf [2, Theorem 3] obtained the leading term $h\Sigma(h)$ in their work on jumping champions. Goldston and Ledoan [3, §5] write $A_{3}(h)=h\Sigma(h)+R_{3}(h)$ and report the bound $R_{3}(h)\ll_{\varepsilon}h^{\varepsilon}$. They also discuss numerical evidence for a remainder of order at most $\Sigma(h)\log h$. Feng and Wu [4, Lemma 3.1] give a uniform leading-term estimate when the interior shift ranges over a shorter interval.
+Here we determine the coefficient of $\log h$ for endpoints whose separation is three times a power of two. Related averages with congruence restrictions or smooth weights are studied by Kuperberg [15]. De la Bretèche [16] studies the modified triple singular series averaged over all three shifts. The pair factor $\Sigma(h)$ also appears in the endpoint-conditioned sieve model for rough numbers in prime gaps [5, §1.1].
+Let $N=2^{j}$, $j\geq 1$, $h=6N$, and $L=\log(2N)$. The implied constants below are absolute unless a dependence is indicated. Define
+$\mathcal{E}(x)=x^{8/9}(\log(2x))^{5/2},\qquad x\geq 1.$     Theorem 1.1.
+For $h=6\cdot 2^{j}$, as $j\to\infty$,
+$\sum_{1\leq a<h}\mathfrak{S}(\{0,a,h\})=\Sigma(h)(h-\log h)+O(\mathcal{E}(L)).$  (1.1)
+In particular, for every fixed $0<\varepsilon<1/9$ the error is $O_{\varepsilon}((\log h)^{8/9+\varepsilon})$.
+On this family $\Sigma(h)=\Sigma(6)>0$, since the primes dividing $h$ are exactly $2$ and $3$. Thus $R_{3}(h)/(\Sigma(h)\log h)\to-1$. In the notation of [2, (2–7)], $A_{d,1}=\Sigma(2d)$ and $A_{d,2}=-A_{3}(2d)$. Only even interior shifts contribute to $A_{3}(2d)$. Theorem 7.1 bounds the centered convolution at each of the two arguments $N$ and $3N$. The estimates use Suzuki’s short reciprocal sum [7], the Weil bound for complete Kloosterman sums [9], and a bilinear moment inequality of the type used by Bourgain and Garaev [10].
+2 Arithmetic preliminaries and the dyadic difference
+Let $\mathcal{Q}$ be the set of positive squarefree integers coprime to $6$. Put
+$\lambda(1)=1,\quad\lambda(d)=\prod_{p\mid d}(p-3)^{-1}\ (d\in\mathcal{Q}),\quad\lambda(d)=0\ (d\notin\mathcal{Q}),$
+$f(n)=\sum_{d\mid n}\lambda(d),\qquad g(n)=f(n)-1,\qquad C_{b}(M)=\sum_{1\leq n<M}b(n)b(M-n).$
+A divisor is called supported if it belongs to $\mathcal{Q}$. With $t_{p}=1/[p(p-3)]$ for primes $p\geq 5$, set
+$K=\prod_{p\geq 5}(1+t_{p}),\qquad P=\prod_{p\geq 5}(1+2t_{p}),\qquad\mu_{\infty}=P-2K+1.$
+These products converge absolutely. For $M$ with no prime factor outside $\{2,3\}$ write $Z(M)=C_{g}(M)-M\mu_{\infty}$. Write $\mathrm{e}(t)=\exp(2\pi it)$ and $\mathrm{e}_{m}(b)=\mathrm{e}(b/m)$, including $\mathrm{e}_{1}(b)=1$ for integral $b$. For each positive integer $M$ define
+$\delta(M)=C_{g}(2M)-2C_{g}(M).$     Lemma 2.1.
+For $M=N$ and $M=3N$ we have
+$Z(M)=-\sum_{i\geq 0}2^{-i-1}\delta(2^{i}M),$  (2.1)
+with absolute convergence. Moreover $Z(M)\ll\log^{2}(2M)$.    Proof.
+Since $g(2n)=g(n)$, separating even and odd indices gives
+$\delta(M)=\sum_{1\leq n<2M}(-1)^{n+1}g(n)g(2M-n).$
+The sums $\sum_{d\leq x}\lambda(d)\ll\log(2x)$ and $\sum_{d>x}\lambda(d)/d\ll 1/x$ for $x\geq 1$ follow by dyadic summation from (2.3) below. Expand $C_{g}(M)$ over $d,e>1$. If $M$ has only $2,3$ as prime factors, a nonzero congruence count requires $(d,e)=1$. The Chinese remainder theorem gives $M/(de)+O(1)$ solutions in the interior interval. Summing the errors over $d,e<M$ costs $O(\log^{2}(2M))$. Extending the main term to all $d,e>1$ costs $O(1)$, since $\sum_{d}\lambda(d)/d=K$. The Euler product for the extended coefficient is $\mu_{\infty}$. Iterating $\delta(M)=Z(2M)-2Z(M)$ and using the growth estimate gives (2.1). ∎
+We use half-open dyadic ranges $d\sim D$ to mean $D<d\leq 2D$ and $\mathcal{D}=\{2^{i}:0\leq i\leq j+2\}$. Put
+$s(x)=2\mathbf{1}_{[1/2,1)}(\{x\})-1,\qquad U_{D,E}(M)=\sum_{\begin{subarray}{c}d\sim D,e\sim E\\
+(d,e)=1\end{subarray}}\lambda(d)\lambda(e)s(M\overline{e}/d).$
+The multiplicative inverse $\overline{e}$ in this expression is taken modulo $d$. Set $\mathcal{B}_{D,E}(M)=\tfrac{1}{2}(U_{D,E}(M)+U_{E,D}(M))$.   Lemma 2.2.
+For $M=N$ or $M=3N$,
+$\delta(M)=\sum_{D,E\in\mathcal{D}}U_{D,E}(M)=\sum_{D,E\in\mathcal{D}}\mathcal{B}_{D,E}(M).$  (2.2)     Proof.
+For coprime odd $d,e>1$ with $(M,de)=1$, let $V_{d,e}(2M)$ be the alternating sign sum over positive $n<2M$ with $d\mid n$ and $e\mid 2M-n$. Let $B(t)$ count the positive solutions of $dx+ey=t$. For $t=M,2M$ coprimality excludes solutions on the axes, and Popoviciu’s formula [6] gives
+$B(t)=1+\frac{t}{de}-\{t\overline{e}/d\}-\{t\overline{d}/e\}.$
+At $t=2M$, $x$ and $y$ have the same parity, and the solutions with both even are counted by $B(M)$. Thus
+$V_{d,e}(2M)=B(2M)-2B(M)=\frac{1}{2}\left\{s(M\overline{e}/d)+s(M\overline{d}/e)\right\}.$
+Here $2\{x\}-\{2x\}=\mathbf{1}_{[1/2,1)}(\{x\})$. In the divisor expansion of $g(n)g(2M-n)$ a common divisor of $d$ and $e$ divides $2M$. Since $d,e$ are coprime to $6$, they must be coprime to one another. Every pair with a solution has $d,e<2M\leq 6N$. We may extend the symmetrized sum to the square $1<d,e\leq 8N$ since each added pair has $B(2M)=B(M)=0$. Transposing the two variables in this square gives (2.2). ∎
+Let $\ell(n)=1/n$ and let $*$ denote Dirichlet convolution. Then $\lambda=v*\ell$, where $v$ is multiplicative, with
+$v(2)=-\frac{1}{2},\quad v(3)=-\frac{1}{3},\quad v(p)=\frac{3}{p(p-3)},\quad v(p^{2})=-\frac{1}{p(p-3)}\quad(p\geq 5),$
+all unlisted prime-power values being zero. The absolute local factors imply
+$\sum_{n\geq 1}|v(n)|n^{1/4}<\infty,\quad\sum_{d\sim D}\lambda(d)\ll 1,\quad\sum_{d\leq x}\lambda(d)\ll\log(2x).$  (2.3)
+The second bound follows by substituting $d=ak$ and summing $1/k$ over a dyadic interval. Summing over such intervals gives the third bound.
+3 Two divisor scales
+In this section $M$ is either $N$ or $3N$. For large $N$ put
+$X=\exp\!\big(L^{2/3}\sqrt{\log L}\big).$
+We partition the ordered dyadic pairs into the three disjoint sets
+$\displaystyle\mathcal{I}$ $\displaystyle=\{(D,E):E\geq D^{3/4}\},$
+$\displaystyle\mathcal{J}$ $\displaystyle=\{(D,E):E<D^{3/4},\ DE\leq N^{9/10}\},$
+$\displaystyle\mathcal{K}$ $\displaystyle=\{(D,E):E<D^{3/4},\ DE>N^{9/10}\}.$     Lemma 3.1.
+For every $\epsilon>0$,
+$|U_{D,E}(M)|\ll_{\epsilon}\min\{1,(D^{1/2+\epsilon}/E)^{1/4}\}.$      Proof.
+Fix a supported modulus $q=d>1$ and a unit $b$ modulo $q$. On the units put $f(k)=s(b\bar{k}/q)$ and extend by zero elsewhere. Its period sum vanishes by $k\mapsto-k$, since $q$ is odd and $b$ is a unit. We claim that every interval sum of $f$ is $O_{\epsilon}(q^{1/2+\epsilon})$. Remove full periods, leaving a cyclic interval $I$. On residues $y\neq 0$ set $s_{q}(y)=s(y/q)$ and set $s_{q}(0)=0$. For normalized Fourier coefficients the geometric sum formula gives
+$\sum_{m}|\widehat{\mathbf{1}_{I}}(m)|\ll\log(2q),\quad\widehat{s_{q}}(0)=0,\quad|\widehat{s_{q}}(n)|\ll 1/|n|\quad(0<|n|\leq q/2).$
+Indeed $s_{q}$ is a difference of two interval indicators. Expanding both factors in $\sum_{k\bmod q}^{*}\mathbf{1}_{I}(k)s_{q}(b\bar{k})$ leaves complete Kloosterman sums $S(m,nb;q)$. The Weil bound [9, Appendix, (6.3)] gives
+$|S(m,nb;q)|\leq\tau(q)\sqrt{q}\,(n,q)^{1/2},$
+where $\tau$ counts divisors. For squarefree $q$ this also follows by multiplying the prime-modulus bounds, with the local factor $p-1$ if both coefficients vanish. Since $\sum_{1\leq n\leq q}(n,q)^{1/2}/n\ll\log(2q)\sum_{r\mid q}r^{-1/2}$, the standard elementary bound $\tau(q)\ll_{\epsilon}q^{\epsilon}$ proves the claim.
+Expand $e=ak$ with $\lambda=v*\ell$, keeping $(a,q)=1$. In the $k$-sum use the claim with $b=M\bar{a}$, a unit since $(M,q)=1$. Partial summation and the trivial harmonic estimate bound the sum weighted by $1/k$ by $O_{\epsilon}(\min\{1,q^{1/2+\epsilon}a/E\})$. Use $\min(1,x)\leq x^{1/4}$ and (2.3), then sum over $d$. The trivial bound follows separately from (2.3). ∎    Lemma 3.2.
+For $R,F\geq 4$, $R\leq A\leq B\leq 2R$ and $0\leq\theta<1$, one has
+$\left|\sum_{A<n+\theta\leq B}\mathrm{e}\!\left(\frac{F}{n+\theta}\right)\right|\ll R\exp\!\left(-c\frac{(\log R)^{3}}{(\log F)^{2}}\right)+R^{2}/F$
+with absolute constants.    Proof.
+By differencing two prefixes it suffices to take $A=R$, $B=R^{\prime}$. Put $P=\lfloor R\rfloor$, $X=\lfloor R-\theta\rfloor+1$ and $H=\lfloor R^{\prime}-\theta\rfloor-\lfloor R-\theta\rfloor$. The sum begins at $X$ if $H>0$, and $0\leq H\leq\lceil R\rceil\leq P+1$. If $P<3^{12}$, use the trivial bound $R+1$. For $F\leq R$ the term $R^{2}/F$ suffices, and for $F>R$ the exponential on the right is at least $\exp(-c\log R)$, bounded below on this range of $R$. Henceforth let $P\geq 3^{12}$.
+First assume $3P\leq F^{2/3}$. We use Karatsuba’s derivative estimate [8, Theorem 1] with the constants and normalization of [7, Lemma 1 and Remark 7]. Its integer interval is $[X,X+P]$, and its prefix length is $P_{1}=\min(H,P)$. We may assume $P_{1}>0$. Dropping a possible last term costs at most one. On the whole interval,
+$P\leq R<x+\theta\leq R+1+P\leq 3P,\qquad D_{m}(x):=\frac{|f^{(m)}(x)|}{m!}=\frac{F}{(x+\theta)^{m+1}},\qquad f(x)=\frac{F}{x+\theta}.$
+In particular $f$ is real and smooth there. Write
+$a=\frac{\log F}{\log P},\quad\rho=\frac{2a}{3}>1,\quad K=\lfloor 26a\rfloor,\quad\mathcal{J}=\mathbb{Z}\cap(2\rho,4\rho].$
+Take $(c_{0},c_{1},c_{2},c_{3})=(1/39,25/26,23/24,1/4)$, and in the original formulation take $c_{4}=(c_{1}-c_{2})/2=1/624$. These satisfy $0<c_{0}<1$, $0<c_{3}\leq c_{2}<c_{2}+c_{4}<c_{1}<1$. We have $K\geq 2$ and
+$|\mathcal{J}|=\lfloor 4\rho\rfloor-\lfloor 2\rho\rfloor\geq 2\rho-1\geq\rho\geq K/39.$
+Each $m\in\mathcal{J}$ satisfies $2\leq m\leq 4\rho\leq K$. For condition (A), $a<(K+1)/26$ gives $D_{K+1}(x)\leq P^{a-K-2}\leq P^{-25(K+1)/26}$. For condition (B), $m>4a/3$ gives $D_{m}(x)\leq P^{a-m-1}\leq P^{-m/4}$. For the lower bound, $F/(3P)\geq F^{1/3}$, $3P\leq P^{13/12}$ and $m\leq 8a/3$ give
+$D_{m}(x)\geq\frac{F}{3P}(3P)^{-m}\geq P^{a/3-13m/12}\geq P^{-23m/24}.$
+All the derivative bounds hold on the same interval for each prefix. The derivative estimate gives $O(P^{1-\gamma/K^{2}})$ with $0<\gamma\leq 1$ and an implied constant depending only on the fixed $c_{i}$. For $\log P\leq CK^{2}$ with fixed $C$, the trivial $O(P)$ bound already suffices since $P^{\gamma/K^{2}}\leq e^{C\gamma}$. Either convention for including the ends of the integer sum changes it by at most two terms, absorbed since $P^{1-\gamma/K^{2}}\geq 1$. As $K\leq 26\log F/\log P$ and $\log P\geq\tfrac{1}{2}\log R$, this yields the asserted exponential term with $c=\gamma/(8\cdot 26^{2})$.
+If $3P>F^{2/3}$, work on the real prefix $[R-\theta,R^{\prime}-\theta]$. The derivative of $f$ is monotone there. For $\lambda_{0}=F/(8R^{2})$ we have
+$0<\lambda_{0}<F/(4R^{2})\leq|f^{\prime}(x)|\leq F/R^{2}<3^{3/2}/\sqrt{R}<1/2<1-\lambda_{0}.$
+For $R^{\prime}-R\geq 1$ the Kusmin–Landau inequality [7, Lemma 2] gives $O(\lambda_{0}^{-1})=O(R^{2}/F)$. A shorter prefix contains at most one integer and $R^{2}/F>2$. ∎    Lemma 3.3.
+For $(D,E)\in\mathcal{J}$, with absolute $c>0$,
+$|U_{D,E}(M)|\ll\exp\!\left(-c\,\frac{(\log(2D))^{3}}{L^{2}}\right).$  (3.1)     Proof.
+Fix a supported $e\sim E$. By $e\bar{e}+d\bar{d}\equiv 1\bmod de$,
+$s(M\bar{e}/d)=s\!\left(M/(de)-M\bar{d}/e\right).$
+Expand $d=ak$ using $\lambda=v*\ell$, keeping $(a,e)=(k,e)=1$. Reciprocity continues to hold for every such $d>1$, including terms of the expansion for which $(d,M)>1$. The terms with $a>D^{1/8}$ contribute $O(D^{-1/32})$ per $e$ by (2.3). For the other terms write $k=en+r$ with $1\leq r<e$ and $(r,e)=1$, and put
+$\theta=r/e,\quad R=D/(ae),\quad F=\nu M/(ae^{2}),\quad W=(\log(2D))^{3}/L^{2}.$
+Then $R<n+\theta\leq 2R$, and the phase multiplied by the positive integer $\nu$ is $F/(n+\theta)$ plus a constant on this class. Since $e<2D^{3/4}$, we have $R>D^{1/8}/2$. Bounded $D$ follows from (2.3). For sufficiently large $D$, $\log R\gg\log(2D)$. We have
+$F/R=\nu M/(eD)\geq\tfrac{1}{2}N^{1/10}.$
+Take $H_{0}=\lceil\exp(W)\rceil$. Since $D\leq 4N$, $W\ll L$, and $\log F\ll L$ uniformly for $1\leq\nu\leq H_{0}$. Thus $R,F\geq 4$ for sufficiently large $D$. Uniformly in the residue $r$ and in $\nu\leq H_{0}$, $(\log R)^{3}/(\log F)^{2}\gg W$ and $R/F\leq 2N^{-1/10}$. Lemma 3.2 bounds each partial exponential sum divided by $R$ by $O(\exp(-c_{1}W)+N^{-1/10})$.
+Use the Erdős–Turán inequality [11, Ch. 2, Th. 2.5] for the half-open interval $[1/2,1)$, on each initial segment of the class. There are at most $R+1$ points. The absolute sign sum divided by $R$ is
+$\ll H_{0}^{-1}+(1+\log H_{0})(\exp(-c_{1}W)+N^{-1/10})\ll\exp(-c_{2}W).$
+The last inequality uses $W\ll L$ and a sufficiently small fixed $c_{2}>0$. Partial summation against $1/k\leq a/D$ costs at most a constant times $a/D$. The sum over the at most $e$ unit classes therefore costs $O(1)$ in the normalization, since $eRa/D=1$. Sum with $|v(a)|$ and restore the tail, which is $O(\exp(-c_{3}W))$ since $W\ll\log(2D)$. Finally sum over $e$ by (2.3). All constants are independent of $e,a,D,E,N$. ∎
+Let $\mu$ be the Möbius function. For supported $e>1$ set
+$\displaystyle b_{e}$ $\displaystyle=\sum_{(a,e)=1}v(a)=\frac{1}{3}\prod_{\begin{subarray}{c}p\geq 5\\
+p\nmid e\end{subarray}}(1+2t_{p}),$
+$\displaystyle m_{e}(u)$ $\displaystyle=\frac{1}{e}\sum_{b\mid e}\mu(b)s(u/b),\qquad J_{e}(D;M)=\int_{D}^{2D}m_{e}(M/x)\,\frac{dx}{x}.$  (3.2)
+The product for $b_{e}$ follows from (2.3) and $(1-1/2)(1-1/3)=1/3$.   Lemma 3.4.
+For each such $e$ and every $D\in\mathcal{D}$,
+$\sum_{\begin{subarray}{c}d\sim D\\
+(d,e)=1\end{subarray}}\lambda(d)s(M\bar{e}/d)=b_{e}J_{e}(D;M)+O\!\left((e/D+M/D^{2})^{1/4}\right).$      Proof.
+Use the same expansion $d=ak$ and reciprocity as in Lemma 3.3, now for every $a$ coprime to $e$. On each unit class $k\equiv r\bmod e$, write $z_{r}\equiv M\overline{ar}\pmod{e}$. Replace the sum over $k$ on $D/a<k\leq 2D/a$ by
+$\frac{1}{e}\int_{D/a}^{2D/a}s\!\left(\frac{M}{eat}-\frac{z_{r}}{e}\right)\frac{dt}{t}.$
+The sign has $O(1+M/(eD))$ constant pieces because its argument is monotone and its jumps are spaced by $1/2$. On each piece the number of progression points differs from the length divided by $e$ by $O(1)$ for either endpoint convention. Partial summation against $1/t$ gives an error $O(a/D)$ per piece, including possible endpoint terms. The sum of the errors over the classes is $O(a(e/D+M/D^{2}))$. It is also $O(1)$ by the dyadic harmonic bound and the integral bound $\log 2$.
+The $z_{r}$ permute the units because $(Ma,e)=1$. For odd $q$ one has $\sum_{r=0}^{q-1}s((w-r)/q)=s(w)$. The sum is periodic of period one in $w$, and on $0\leq w<1$ the number of positive signs increases from $(q-1)/2$ to $(q+1)/2$ at $w=1/2$, including that point. Using $\mathbf{1}_{(r,e)=1}=\sum_{b\mid(r,e)}\mu(b)$ gives exactly
+$\frac{1}{e}\sum_{r\bmod e}^{*}s((u-r)/e)=m_{e}(u).$
+Thus the sum of the integrals, after $x=at$, is $J_{e}(D;M)$. Sum with $v(a)$, bounding the error by $\min(1,y)\leq y^{1/4}$ and (2.3). This also handles $a>2D$, when the discrete sum is empty. ∎    Lemma 3.5.
+For each $M=N,3N$,
+$\sum_{(D,E)\in\mathcal{K}}|U_{D,E}(M)|\ll 1.$      Proof.
+If $(D,E)\in\mathcal{K}$, then $D^{7/4}>N^{9/10}$ and $D>N^{18/35}$. For $e\sim E$ the quantities $e/D$ and $M/D^{2}$ are $O(N^{-1/35})$. Lemma 3.4 replaces each $U_{D,E}$ by $\sum_{e\sim E}\lambda(e)b_{e}J_{e}(D;M)$ with $O(N^{-1/140})$ error per block. Because $s$ has mean zero and a bounded primitive, a change of variable and integration by parts give
+$\left|\int_{D}^{2D}s(M/(bx))\,\frac{dx}{x}\right|\ll\min(1,bD/M).$
+Summation over dyadic $D\leq 4N\leq 4M$ yields
+$\sum_{D\in\mathcal{D}}|J_{e}(D;M)|\ll\tau(e)\log(2e)/e.$
+The weighted sum of the right-hand side over $e>1$ is absolutely bounded. Indeed $\tau(e)\leq 2\sqrt{e}$, and the dyadic bound in (2.3) gives convergence. There are $O(L^{2})$ dyadic pairs, so their total replacement error is $O(1)$. ∎    Proposition 3.6.
+For $M=N,3N$,
+$\delta(M)=\sum_{\begin{subarray}{c}D,E\in\mathcal{D}\\
+D<X,\ E<D^{3/4}\end{subarray}}U_{D,E}(M)+O(1).$  (3.3)     Proof.
+In $\mathcal{I}$, Lemma 3.1 with $\epsilon=1/8$ gives $O(D^{-1/32})$ after summing in $E$ by a geometric series. This is summable over dyadic $D$. In $\mathcal{K}$ apply Lemma 3.5. For $(D,E)\in\mathcal{J}$ with $D\geq X$, Lemma 3.3 gives $\exp(-c(\log L)^{3/2})$ per block, and there are $O(L^{2})$ blocks. For $D<X$, $E<D^{3/4}$ we have $DE<X^{2}<N^{9/10}$ for sufficiently large $N$, so no further region remains. ∎
+4 Reciprocal energies of two primes
+Let $P^{+}(r)$ denote the largest prime factor of $r$, with $P^{+}(1)=1$. For $u=\log D$ and a dyadic prime interval $(P,2P]$ write $t=\log(2P)$. We shall use
+$\sum_{P^{+}(r)\leq z}\lambda(r)\ll\log(2z),\qquad\sum_{P^{+}(r)\leq z}\lambda(r)\log r\ll(\log(2z))^{2}.$  (4.1)
+The first estimate follows from Mertens’ theorem applied to $\prod_{5\leq p\leq z}(1+\lambda(p))$. For the second, multiply this product by $\sum_{5\leq p\leq z}\lambda(p)\log p/(1+\lambda(p))\ll\log(2z)$. Throughout the prime estimates below, $u$ is sufficiently large and
+$1000\log u\leq t\leq 0.76u.$  (4.2)
+Put $n_{P}=4P/t$ and $k=k(P)=\lfloor 0.96u/t\rfloor$. In what follows we may take $u\geq 1000$. By the Brun–Titchmarsh inequality with modulus one [13, Theorem 2, (1.12)], the prime count in $(P,2P]$ is at most $2P/\log P\leq n_{P}$. Also $n_{P}=2e^{t}/t\leq e^{t}$ and $P\geq u^{1000}/2>k\geq 1$. Let $J_{k}(P;d)$ count ordered $2k$-tuples of primes in $(P,2P]$, all coprime to $d$, for which the first and last $k$ inverses have the same sum modulo $d$.   Lemma 4.1.
+For each dyadic $D$ there is a set $\mathcal{X}_{D}$ of moduli $d\sim D$ with $\sum_{d\in\mathcal{X}_{D}}\lambda(d)\ll D^{-1/50}$, outside which, simultaneously for every dyadic $P$ satisfying (4.2),
+$J_{k(P)}(P;d)\leq(k(P)!+1)n_{P}^{\,k(P)}.$
+The implied constant is absolute.    Proof.
+If two reciprocal sums are equal over the rationals, multiply their difference by the product of the distinct primes in the tuple. Reducing modulo each such prime shows that it divides its multiplicity difference. Since all primes exceed $k$, these differences vanish. The number of these tuples is at most $k!n_{P}^{k}$, including repetitions.
+For every other tuple multiply the difference by the product of all $2k$ entries. The resulting nonzero integer $T$ satisfies
+$|T|\leq 2k(2P)^{2k}\leq 2uD^{1.92}\leq D^{2}.$
+Every modulus counted for this tuple divides $|T|$. Fix $\epsilon=1/400$. On the support of $\lambda$, $\prod_{p\mid d}p/(p-3)\ll_{\epsilon}d^{\epsilon}$, since all sufficiently large $p$ satisfy $p/(p-3)\leq p^{\epsilon}$ and the small primes occur at most once. The divisor bound now gives
+$\sum_{\begin{subarray}{c}d\sim D\\
+d\mid T\end{subarray}}\lambda(d)\ll_{\epsilon}D^{-1+\epsilon}|T|^{\epsilon}\ll D^{-397/400}.$
+The total weighted off-diagonal count is thus $O(D^{-397/400}n_{P}^{2k})$. The moduli where that count per modulus exceeds $n_{P}^{k}$ have total weight $O(D^{-397/400}n_{P}^{k})$ by Markov’s inequality. As $n_{P}^{k}\leq e^{kt}\leq D^{384/400}$, this is $O(D^{-13/400})$. Take the union over at most $1+0.76u/\log 2$ dyadic intervals. The asserted bound follows from $(1+u)e^{-u/80}\ll 1$. The only divisor estimate used a fixed $\epsilon$. ∎    Lemma 4.2.
+Suppose $d\sim D$, $d\notin\mathcal{X}_{D}$, and $(b_{0},d)=1$. Let $P,Q$ satisfy (4.2), with $t_{1}=\log(2P)$, $t_{2}=\log(2Q)$, $t_{2}\leq t_{1}$ and $t_{1}+t_{2}\leq 0.76u$. Put $v_{0}=t_{1}t_{2}/u$, $J=\lceil e^{v_{0}/1000}\rceil$. For every integer $1\leq\nu\leq J$ and all $|\alpha_{p}|,|\beta_{q}|\leq 1$,
+$\left|\sum_{p\sim P,\ q\sim Q}^{*}\alpha_{p}\beta_{q}\mathrm{e}_{d}(\nu b_{0}\bar{p}\bar{q})\right|\leq n_{P}n_{Q}e^{-v_{0}/50}.$  (4.3)
+Here the variables are primes and the star imposes coprimality with $d$.    Proof.
+Write $k=k(P)$, $l=k(Q)$, $h_{0}=\nu b_{0}$, $g_{0}=(h_{0},d)=(\nu,d)$. Let $A_{P,k}(x)$ count the ordered $k$-tuples in the starred $p$-sum with inverse sum $x\bmod d$. Define $A_{Q,l}(y)$ similarly. Then $\sum_{x}A_{P,k}(x)^{2}=J_{k}(P;d)$, and the analogous identity holds for $Q,l$.
+We give the moment argument of [10, §4, (5)] allowing $g_{0}>1$. Call the sum in (4.3) $S$ and write $B_{p}=\sum_{q}^{*}\beta_{q}\mathrm{e}_{d}(h_{0}\bar{p}\bar{q})$. Hölder gives $|S|^{l}\leq n_{P}^{l-1}\sum_{p}^{*}|B_{p}|^{l}$. Choose $|c_{p}|=1$ so that $c_{p}B_{p}^{l}=|B_{p}|^{l}$. Expanding the powers, grouping the $q$-tuples by $y$, and using $|\beta_{q}|\leq 1$ gives
+$|S|^{l}\leq n_{P}^{l-1}\sum_{y}A_{Q,l}(y)|B(y)|,\qquad B(y)=\sum_{p}^{*}c_{p}\mathrm{e}_{d}(h_{0}\bar{p}y).$
+Weighted Hölder with exponent $k$, followed by Cauchy–Schwarz and $\sum_{y}A_{Q,l}(y)\leq n_{Q}^{l}$, gives
+$|S|^{2kl}\leq n_{P}^{2k(l-1)}n_{Q}^{2l(k-1)}J_{l}(Q;d)\sum_{y\bmod d}|B(y)|^{2k}.$
+Let $C_{k}(x)$ be the sum of $\prod_{i}c_{p_{i}}$ over the tuples counted by $A_{P,k}(x)$. Orthogonality and Cauchy–Schwarz give
+$\sum_{y\bmod d}|B(y)|^{2k}=d\sum_{w\bmod d/g_{0}}\left|\sum_{\begin{subarray}{c}x\bmod d\\
+x\equiv w\bmod d/g_{0}\end{subarray}}C_{k}(x)\right|^{2}\leq dg_{0}\sum_{x\bmod d}A_{P,k}(x)^{2}.$
+Indeed, each class modulo $d/g_{0}$ contains exactly $g_{0}$ classes modulo $d$. Thus, with constant one for every $k,l\geq 1$,
+$|S|^{2kl}\leq dg_{0}\,n_{P}^{\,2kl-2k}n_{Q}^{\,2kl-2l}J_{k}(P;d)J_{l}(Q;d).$  (4.4)
+After Lemma 4.1 and division by $(n_{P}n_{Q})^{2kl}$, the upper bound is $\Delta=dg_{0}(k!+1)(l!+1)/(n_{P}^{k}n_{Q}^{l})$. The inequality $\lfloor z\rfloor\geq z/2$ for $z\geq 1$ gives $kt_{1}\geq 0.48u$. Since $t_{2}\leq 0.38u$, we have $lt_{2}\geq 0.96u-t_{2}\geq 0.58u$. Hence $kt_{1}+lt_{2}\geq 1.06u$. For $(m,t)=(k,t_{1}),(l,t_{2})$,
+$m\log t\leq u/1000,\qquad\log(m!+1)\leq\log 2+m\log m\leq\log 2+u/1000.$
+Here $m\leq u/t$, $t\geq 1000\log u$, and both $m,t\leq u$. Using $\log n_{P}\geq t_{1}-\log t_{1}$ and its analogue for $Q$, $d\leq 2e^{u}$, $g_{0}\leq J\leq 2e^{v_{0}/1000}$, and $v_{0}\leq u$, we get
+$\log\Delta\leq 4\log 2+u+v_{0}/1000+4u/1000-1.06u\leq 4\log 2-0.055u\leq-u/25.$
+Taking the $2kl$-th root and using $kl\leq u^{2}/(t_{1}t_{2})=u/v_{0}$ proves (4.3). ∎    Lemma 4.3.
+Under the hypotheses on $d,b_{0},P,Q$ of Lemma 4.2, give each $p\sim P$ any interval $I(p)$ of $q$-values, possibly empty. With $v_{0}=t_{1}t_{2}/u$,
+$\left|\sum_{\begin{subarray}{c}p\sim P,\ q\sim Q\\
+q\in I(p)\end{subarray}}^{*}\lambda(p)\lambda(q)s(b_{0}\bar{p}\bar{q}/d)\right|\ll\frac{e^{-v_{0}/2000}}{t_{1}t_{2}}$
+with an absolute constant independent of the intervals.    Proof.
+On the integer lattice an interval indicator is a difference of two prefix indicators. Consider one prefix $q\leq y_{p}$, clipping each threshold to $[Q,2Q]$. Set $x_{j}=Q+jQ/J$ for $0\leq j\leq J$, with $J$ from Lemma 4.2. Group the $p$’s by $j=\max\{i:x_{i}\leq y_{p}\}$. The complete part of a group has the common prefix $q\leq x_{j}$; at most $J$ such parts are nonempty. Since $\lambda(p)\leq 2/P$, $\lambda(q)\leq 2/Q$, their combined contribution at each frequency $1\leq\nu\leq J$ is bounded by $64Je^{-v_{0}/50}/(t_{1}t_{2})$ by (4.3).
+For each $p$ the incomplete part, if present, lies in one entire bin $(x_{j},x_{j+1}]$ of length $Y=Q/J$. As $v_{0}\leq 0.76t_{2}$, $\log J\leq\log 2+0.76t_{2}/1000\leq\tfrac{1}{2}\log Q$. Thus $Y\geq\sqrt{Q}>1$ and $\log Y\geq t_{2}/4$. By [13, Theorem 2, (1.12)], every entire bin contains at most $2Y/\log Y\leq 8Q/(Jt_{2})$ primes. Multiplying by $2/Q$ and $\sum_{p}^{*}\lambda(p)\leq 8/t_{1}$ bounds the combined incomplete parts by $128/(Jt_{1}t_{2})$. These estimates also cover strict endpoints by choosing the integer prefix thresholds before clipping.
+The total weight is at most $64/(t_{1}t_{2})$. Apply Erdős–Turán [11, Ch. 2, Th. 2.5] to the points $b_{0}\bar{p}\bar{q}/d\bmod 1$ with $q\in I(p)$, height $J$, and test interval $[1/2,1)$. If $K_{0}$ is a common denominator, replace each point of weight $w$ by $K_{0}w$ copies and divide the unnormalized inequality by $K_{0}$. The zero-mass case is immediate. The constant part in $s$ cancels since the interval has length $1/2$. After multiplication by $t_{1}t_{2}$ the bound is
+$\ll J^{-1}+(1+\log J)(Je^{-v_{0}/50}+J^{-1})\ll(1+v_{0}/1000)e^{-v_{0}/1000}\ll e^{-v_{0}/2000},$
+using $e^{v_{0}/1000}\leq J\leq 2e^{v_{0}/1000}$. All constants here are absolute, including when $0<v_{0}<1$. ∎
+5 A second moment at fixed divisor product  Lemma 5.1.
+Let $R\geq 2$, $W\geq R^{8}$ and $M=2^{\alpha}3^{\beta}$ with integers $\alpha,\beta\geq 0$. For each supported $1<e\leq R$ fix an interval $J_{e}\subset(W,2W]$ of the form $(x_{e},y_{e}]$, possibly empty. Then
+$\left|\sum_{\begin{subarray}{c}1<e\leq R,\ e\in\mathcal{Q},\ d\geq 1\\
+de\in J_{e},\ (d,e)=1\end{subarray}}\lambda(d)\lambda(e)s(M\bar{e}/d)\right|\ll\sqrt{\log(2R)}\,\bigl[\log(2+\log(2R))\bigr]^{2}$  (5.1)
+with an absolute constant independent of $M,R,W$ and of the intervals.    Proof.
+Write $n=de$. On the support, $\lambda(d)\lambda(e)=\lambda(n)$ and the supported factorizations are precisely the divisors of a supported $n$. Here $d>1$ since $W\geq R^{8}$. The reciprocity congruence $\bar{e}/d+\bar{d}/e\equiv 1/n\pmod{1}$ gives, for every frequency $\nu\geq 1$,
+$\displaystyle S_{\nu}$ $\displaystyle=\sum_{\begin{subarray}{c}1<e\leq R,\ e\in\mathcal{Q},\ de\in J_{e}\\
+(d,e)=1\end{subarray}}\lambda(d)\lambda(e)\mathrm{e}_{d}(\nu M\bar{e})=\sum_{n\sim W}\lambda(n)\mathrm{e}(\nu M/n)F_{\nu}(n),$
+$\displaystyle F_{\nu}(n)$ $\displaystyle=\sum_{\begin{subarray}{c}1<e\leq R,\ e\mid n\\
+n\in J_{e}\end{subarray}}\mathrm{e}_{e}(-\nu M\overline{n/e}).$
+$F_{\nu}$ is needed only on the support of $\lambda$. By (2.3), the square of the absolute value of this sum is $\ll\sum_{n\sim W}\lambda(n)|F_{\nu}(n)|^{2}$.
+For two divisors in the expansion put $e_{1}=ba,\ e_{2}=bc$, where $b=(e_{1},e_{2})$, and let $m=bac$. The factors $b,a,c$ are pairwise coprime and squarefree. The admissible products are $n=mt$ with $(t,m)=1$, weighted by $\lambda(m)\lambda(t)$. If $ac>1$, the phase of the first divisor times the conjugate of the second is
+$\mathrm{e}_{ba}(-\nu M\overline{ct})\,\mathrm{e}_{bc}(\nu M\overline{at})=\mathrm{e}_{ac}(A\bar{t}),\quad A\equiv-\nu M\bar{b}\pmod{a},\quad A\equiv\nu M\bar{b}\pmod{c}.$  (5.2)
+Indeed its numerator over $m$, before multiplication by $\bar{t}$, is $\nu M(-c\bar{c}_{ba}+a\bar{a}_{bc})$, where the subscripts specify the moduli. This numerator is zero modulo $b$ and is congruent to $-\nu M$ modulo $a$ and to $\nu M$ modulo $c$. Since $(M,ac)=(b,ac)=1$, we have $(A,ac)=(\nu,ac)$. This includes the cases $a=1$ and $c=1$ under the convention that a congruence modulo one is vacuous. On the diagonal $a=c=1$ the phase is one.
+Average this periodic function in $t$, extended by zero off the units modulo $m$. Its mean equals
+$\frac{\varphi(b)}{m}c_{ac}(\nu),\qquad c_{q}(v)=\sum_{x\bmod q}^{*}\mathrm{e}_{q}(vx).$  (5.3)
+Inversion permutes the units, and the Chinese remainder theorem separates $b$ from $ac$. For squarefree $q$ the local factors of $c_{q}(v)$ are $p-1$ if $p\mid v$ and $-1$ otherwise, as follows by summing the nonzero residues modulo each prime [14, Sec. 8.3]. This also proves $|c_{q}(v)|\leq(q,v)$, including $q=1$.
+For an interval $(A_{0},B_{0}]\subset(W/m,2W/m]$ we claim
+$\left|\sum_{\begin{subarray}{c}A_{0}<t\leq B_{0}\\
+(t,m)=1\end{subarray}}\lambda(t)\mathrm{e}_{ac}(A\bar{t})\right|\ll\frac{(\nu,ac)}{ac}+\left(\frac{m^{2}}{W}\right)^{1/4}.$  (5.4)
+Expand $\lambda(t)$ by (2.3), writing $t=iy$ with weight $v(i)/y$. Only $(i,m)=1$ occurs. The periodic function of $y$ has the same mean $\alpha$ as in (5.3) since multiplication by $\bar{i}$ permutes the units. Its partial sums on any interval differ from length times $\alpha$ by $O(m)$, by whole periods and two end pieces. Partial summation with $1/y$ gives the integral $\alpha\log(B_{0}/A_{0})$ with error $O(m^{2}i/W)$. Both the integral and the harmonic sum are $O(1)$ even when $i>W/m$, so the error is $O(\min(1,m^{2}i/W))$. Summing with $|v(i)|$, using $\min(1,z)\leq z^{1/4}$, proves (5.4), since $|\alpha|\leq\varphi(b)(\nu,ac)/m\leq(\nu,ac)/(ac)$ and $\log(B_{0}/A_{0})\leq\log 2$. An empty interval contributes zero. In the second moment the required interval is $(J_{e_{1}}\cap J_{e_{2}})/m$, so the same estimate applies.
+Since $m\leq R^{2}$ and $W\geq R^{8}$, the total completion error is
+$\ll(R^{4}/W)^{1/4}\left(\sum_{i\leq R}\lambda(i)\right)^{3}\ll R^{-1}(\log(2R))^{3}\ll 1.$
+The three separate sums over $b,a,c\leq R$ dominate the sum of $\lambda(m)$. The contribution of the first term in (5.4) is at most a constant times
+$\sum_{b\leq R}\lambda(b)\left(\sum_{a\geq 1}\frac{\lambda(a)(\nu,a)}{a}\right)^{2}\ll\log(2R)\,(\log(2\nu))^{2}.$
+For the last inequality, the Euler factors with $p\nmid\nu$ have bounded product, and the others are $1+1/(p-3)$. For $p\geq 5$, the ratio of $1+1/(p-3)$ to $(1-1/p)^{-1}$ is $1+O(p^{-2})$. Enlarging the product over $p\mid\nu$ to all primes $5\leq p\leq\nu$ and applying Mertens’ theorem [12, Th. 3.4] gives $O(\log(2\nu))$, also when $\nu=1$. We have proved, uniformly for every $\nu\geq 1$,
+$\sum_{n\sim W}\lambda(n)|F_{\nu}(n)|^{2}\ll\log(2R)[\log(2\nu)]^{2}.$
+Consequently the original exponential sum $S_{\nu}$ satisfies $|S_{\nu}|\ll\sqrt{\log(2R)}\log(2\nu)$.
+Put $T=\log(2R)$. The mass of the nonnegative weights is $O(T)$, since for each $e$, the allowed $d$’s lie in $(W/e,2W/e]$, to which (2.3) applies. Erdős–Turán with $H=\lceil\sqrt{T}\rceil$ now bounds the sign sum in (5.1) by
+$\ll\frac{T}{H+1}+\sqrt{T}\sum_{\nu=1}^{H}\frac{\log(2\nu)}{\nu}\ll\sqrt{T}\,[\log(2+T)]^{2}.$
+The half-open interval $[1/2,1)$ has length $1/2$, so its constant term cancels in $s$. All bounds above are uniform for the prescribed intervals, including their intersections in (5.4). ∎
+6 The tail in the shorter divisor
+For a dyadic row $D$, put $u=\log D$ and let $I_{D}=\bigcup_{E\in\mathcal{D},\ E<D^{3/4}}(E,2E]$. It is a single interval when nonempty.   Lemma 6.1.
+Let $M\in\{N,3N\}$. Uniformly for $u$ sufficiently large and $V\geq 1$,
+$\left|\sum_{d\sim D}\lambda(d)\sum_{\begin{subarray}{c}e\in I_{D},\ \log e>V\\
+(e,d)=1\end{subarray}}\lambda(e)s(M\bar{e}/d)\right|\ll(\log(2u))^{2}+\frac{u\log(2u)}{V}.$      Proof.
+Put $z_{0}=u^{1000}$. The supported $e\leq 2D^{3/4}$ with at most one prime factor above $z_{0}$ have total weight at most
+$\prod_{5\leq p\leq z_{0}}(1+\lambda(p))\left(1+\sum_{z_{0}<p\leq 2D^{3/4}}\lambda(p)\right)\ll(\log(2u))^{2}.$
+Mertens’ estimate gives this bound, and the sum of $\lambda(d)$ on the row is bounded. For other $e$, write $e=pqr$ uniquely with $p>q>z_{0}$ its two largest primes, and $P^{+}(r)<q$, where $P^{+}(1)=1$. Take dyadic $p\sim P_{1},\ q\sim P_{2}$, and set $t_{i}=\log(2P_{i})$. Thus $t_{2}\leq t_{1}$ and $t_{1}+t_{2}\leq(3/4)u+\log 8\leq 0.76u$ for large $u$.
+For fixed $D,r,P_{1},P_{2}$, the sum over $d,p,q$, with the factor $\lambda(r)$ omitted, is
+$\ll(t_{1}t_{2})^{-1}\exp(-ct_{1}t_{2}/u)$  (6.1)
+in absolute value. Indeed, for fixed $p,r$ the conditions $pqr\in I_{D}$, $pqr>\exp V$, $P^{+}(r)<q<p$, $q>z_{0}$ select an interval in $q$. These conditions are independent of $d$. They define an allowed interval in Lemma 4.3, also when $P_{1}=P_{2}$. The lower size requirement $t_{i}\geq 1000\log u$ holds because both primes exceed $z_{0}$. For $(r,d)>1$ the contribution is zero. At every other supported $d$, $b_{0}=M\bar{r}$ is a unit. Sum Lemma 4.3 over the nonexceptional $d$ with (2.3). On the exceptional set use the trivial prime bound $O(1/(t_{1}t_{2}))$ and the total $\lambda$-weight $O(D^{-1/50})$ from Lemma 4.1. The same $\mathcal{X}_{D}$ works for all $P_{1},P_{2},r$. Since $v_{0}=t_{1}t_{2}/u\leq 0.76^{2}u/4$, one has $D^{-1/50}=e^{-u/50}\leq e^{-v_{0}/2000}$. Thus one may take $c=1/2000$ in (6.1).
+A nonempty box has $P^{+}(r)\leq 2P_{2}$ and $V<t_{1}+t_{2}+\log r$. In (4.1) take $z=2P_{2}$. Hence the total $\lambda(r)$ for the nonempty boxes with fixed $P_{1},P_{2}$ is $\ll((t_{1}+t_{2})t_{2}+t_{2}^{2})/V\ll t_{1}t_{2}/V$. This restriction is applied after (6.1). The $t_{i}$ have spacing $\log 2$. For each $t_{1}$, the sum of $\exp(-ct_{1}t_{2}/u)$ over $t_{2}\leq t_{1}$ is $O(\min(t_{1},u/t_{1}))$, by counting or a geometric series. Summing to $t_{1}\leq 0.76u$, splitting at $\sqrt{u}$, costs $O(u\log(2u))$. This proves the lemma. ∎
+7 Bounds for the centered convolutions  Theorem 7.1.
+For each $M=N,3N$,
+$|C_{g}(2M)-2C_{g}(M)|+|Z(M)|\ll\mathcal{E}(L).$      Proof.
+Set $V=L^{4/9}$ and $R=\exp V$. In (3.3) all rows $D<R^{10}$ together cost $O(V^{2})$ by (2.3), since there are $O((1+\log R)^{2})$ ordered dyadic blocks. Restrict the remaining rows to $R^{10}\leq D<X$. For $e\leq R$, partition the products $n=de$ into dyadic intervals $(W,2W]$. For each nonempty interval, $W>R^{10}/2\geq R^{8}$ and $W<2XR$ for sufficiently large $N$. For each fixed $e$ let $E$ be its unique dyadic scale. The allowed $D$’s satisfy $R^{10}\leq D<X,\ E<D^{3/4}$, hence form a consecutive set of dyadic scales. Their $d$-intervals form a single half-open interval. Multiplication by $e$ and intersection with $(W,2W]$ gives exactly an interval $J_{e}$ as in Lemma 5.1. In particular the product grouping precedes taking absolute values. There are $O(\log X)$ product intervals for large $N$. This part is
+$\ll(\log X)\sqrt{V}\,[\log(2V)]^{2}\ll L^{8/9}(\log(2L))^{5/2}.$
+For $e>R$ sum Lemma 6.1 over the remaining $D$. Writing $U=\log X=L^{2/3}\sqrt{\log L}$, the resulting bound is
+$\ll U[\log(2U)]^{2}+\frac{U^{2}\log(2U)}{V}\ll L^{2/3}(\log(2L))^{5/2}+L^{8/9}(\log(2L))^{2}.$
+Since $V^{2}=L^{8/9}$, we have proved $\delta(M)\ll\mathcal{E}(L)$.
+Apply (2.1). Replacing $N$ by $2^{i}N$ preserves both endpoint families and replaces $L$ by $L+i\log 2$. The implied constant in the bound for $\delta(2^{i}M)$ is unchanged, and $\mathcal{E}(L+i\log 2)\ll(1+i)^{4}\mathcal{E}(L)$ for $L\geq 1$. Absolute summation proves the assertion about $Z(M)$.
+∎
+8 Restoring the singular series
+To recover the linear terms in $f=1+g$, put $\sigma_{-1}(n)=\sum_{d\mid n}d^{-1}$. For $x\geq 2$,
+$\sum_{n\leq x}\sigma_{-1}(n)=\zeta(2)x-\tfrac{1}{2}\log x+O((\log(2x))^{2/3}).$  (8.1)
+Indeed, expand $\sum_{t\leq x}t^{-1}\lfloor x/t\rfloor$ and write $\psi(y)=\{y\}-1/2$. Extending $x\sum_{t\leq x}t^{-2}$ costs $O(1)$, and $\sum_{t\leq x}1/t=\log x+O(1)$, so it remains to bound $\sum_{t\leq x}\psi(x/t)/t$. For dyadic $4\leq A\leq x$, put $W_{0}=(\log A)^{3}/(\log(2x))^{2}$ and $H=\lceil\exp(W_{0})\rceil$. On every prefix $A<t\leq A^{\prime}\leq\min(2A,x)$, Suzuki’s reciprocal estimate [7, Lemma 3] gives, for $1\leq\nu\leq H$,
+$\frac{1}{A}\left|\sum_{A<t\leq A^{\prime}}\mathrm{e}(\nu x/t)\right|\ll\exp(-cW_{0})+\frac{A}{\nu x}.$
+Here $\log(\nu x)\ll\log(2x)$. Erdős–Turán, followed by integration using $\psi(y)=\int_{0}^{1}(\mathbf{1}_{[t,1)}(\{y\})-(1-t))\,dt$, bounds the corresponding $\psi$-sum divided by $A$ by $O(\exp(-c^{\prime}W_{0})+A/x)$. In the frequency sum the second term uses $\sum_{\nu\leq H}\nu^{-2}\ll 1$. Partial summation with $1/t$ preserves this last bound on the weighted row. The dyadic $A/x$ sum is bounded, and the exponential terms sum to $O((\log(2x))^{2/3})$ by integral comparison on the $\log A$ grid. The finitely many terms with $t\leq 4$ cost $O(1)$. This proves (8.1).
+Now $f=v*\sigma_{-1}$, $\sum_{i}v(i)=P/3$, and $\zeta(2)\sum_{i}v(i)/i=K$ by the local Euler factors of $v$. Convolving (8.1) gives
+$\sum_{n\leq x}g(n)=(K-1)x-\frac{P}{6}\log x+O((\log(2x))^{2/3}).$
+Extending the linear coefficient costs $O(x^{-1/4})$, since $x\sum_{i>x}|v(i)|/i\leq x^{-1/4}\sum_{i}|v(i)|i^{1/4}$. The series $\sum|v(i)|\log(2i)$ converges, so the other endpoint and coefficient extensions cost $O(1)$. The estimate in (8.1) extends over $1\leq x<2$ by an absolute constant. Both endpoints $M=N,3N$ satisfy $g(M)=0$, so the upper endpoint may be omitted in the last sum. In $C_{f}(M)=M-1+2\sum_{0<n<M}g(n)+M\mu_{\infty}+Z(M)$, the coefficient of $M$ is $1+2(K-1)+\mu_{\infty}=P$. Theorem 7.1 gives
+$C_{f}(M)=PM-\frac{P}{3}\log M+O(\mathcal{E}(L)).$  (8.2)
+To evaluate the original triple sum, set
+$C_{*}=\prod_{p\geq 5}\frac{p^{2}(p-3)}{(p-1)^{3}}.$
+The product converges absolutely to a positive value. An odd $a$ gives zero at $p=2$. For $a=2n$ the factors at $2$ and $3$ are $4$ and $(9/8)(1+\mathbf{1}_{3\mid n})$. For $p\geq 5$ the two endpoints are distinct modulo $p$. Relative to the generic factor in $C_{*}$, the correction is $1+1/(p-3)$ if $p\mid n(3N-n)$. Such a prime cannot divide both factors. Hence, using $f(3n)=f(n)$,
+$\sum_{1\leq a<h}\mathfrak{S}(\{0,a,h\})=\frac{9}{2}C_{*}\big(C_{f}(3N)+C_{f}(N)\big).$
+The pair factors at $2$ and $3$ are $2$ and $3/2$, respectively. For $p\geq 5$ one has
+$\frac{p^{2}(p-3)}{(p-1)^{3}}\left(1+\frac{2}{p(p-3)}\right)=\frac{p(p-2)}{(p-1)^{2}}.$
+Thus $\Sigma(h)=3C_{*}P$. By (8.2),
+$A_{3}(h)=\frac{9}{2}C_{*}P\left(4N-\frac{\log N+\log(3N)}{3}\right)+O(\mathcal{E}(L)).$
+Substitution of $4N=2h/3$ and $\log N+\log(3N)=2\log h-\log 12$ yields (1.1), since the resulting constant $\tfrac{1}{2}\Sigma(6)\log 12$ is absorbed by $O(\mathcal{E}(L))$.
+References
+[1]  G. H. Hardy and J. E. Littlewood, Some problems of Partitio numerorum, III: On the expression of a number as a sum of primes, Acta Math. 44 (1923), 1–70.
+[2]  A. Odlyzko, M. Rubinstein and M. Wolf, Jumping champions, Experiment. Math. 8 (1999), 107–118.
+[3]  D. A. Goldston and A. H. Ledoan, The jumping champion conjecture, Mathematika 61 (2015), 719–740.
+[4]  S. Feng and X. Wu, The $k$-tuple jumping champions among consecutive primes, Acta Arith. 156 (2012), 325–339.
+[5]  B. Uğurdoğan, Multiplicity constants for rough numbers in prime gaps, arXiv:2610.10582 (2026).
+[6]  M. Beck and S. Robins, Computing the Continuous Discretely, 2nd ed., Springer, 2015, Chapter 1 (Popoviciu’s formula).
+[7]  Y. Suzuki, On error term estimates à la Walfisz for mean values of arithmetic functions, arXiv:1811.02556v2 (2018), Lemmas 1–3. https://arxiv.org/abs/1811.02556.
+[8]  A. A. Karatsuba, Estimates for trigonometric sums by Vinogradov’s method and some applications, Trudy Mat. Inst. Steklov. 112 (1971), 241–255.
+[9]  W. Duke, J. B. Friedlander and H. Iwaniec, Bilinear forms with Kloosterman fractions, Invent. Math. 128 (1997), 23–43.
+[10]  J. Bourgain and M. Z. Garaev, Kloosterman sums in residue rings, Acta Arith. 164 (2014), 43–64. https://doi.org/10.4064/aa164-1-4.
+[11]  L. Kuipers and H. Niederreiter, Uniform Distribution of Sequences, Wiley, 1974.
+[12]  D. Koukoulopoulos, The Distribution of Prime Numbers, Graduate Studies in Mathematics 203, AMS, 2019.
+[13]  H. L. Montgomery and R. C. Vaughan, The large sieve, Mathematika 20 (1973), 119–134.
+[14]  T. M. Apostol, Introduction to Analytic Number Theory, Springer, 1976.
+[15]  V. Kuperberg, Sums of singular series along arithmetic progressions and with smooth weights, Int. J. Number Theory 21 (2025), 53–74.
+[16]  R. de la Bretèche, Répartition conjointe de trois nombres premiers et applications, arXiv:2410.02480 (2024, revised 2026).         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

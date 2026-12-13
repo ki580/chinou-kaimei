@@ -1,0 +1,446 @@
+Sur les occurrences des mots dans les nombres premiers               Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Résumé.
+1 Introduction
+2 Notations et définitions
+3 Résultats principaux
+4 Petite propagation
+5 Généalogie des fonctions
+6 Preuve du Théorème
+6.1 Sommes de type I
+6.2 Sommes de type II
+7 Applications
+7.1 Nombre d’occurences
+7.2 Polynômes sur les chiffres
+Références      License: arXiv.org perpetual non-exclusive license   arXiv:1511.02068v1 [math.NT] 06 Nov 2015
+Sur les occurrences des mots dans les nombres premiers   Gautier Hanna  Address: 1. Université de Lorraine, Institut Elie Cartan de Lorraine, UMR 7502, Vandoeuvre-lès-Nancy, F-54506, France; 2. CNRS, Institut Elie Cartan de Lorraine, UMR 7502, Vandoeuvre-lès-Nancy, F-54506, France  Email address: gautier.hanna@univ-lorraine.fr  Résumé.
+In this paper, we generalize Mauduit and Rivat’s theorem on the Rudin-Shapiro sequence. Weakening the hypothesis needed in their theorem, we prove a prime number theorem for a large class of functions defined on the digits. Our result covers the case of generalized Rudin-Shapiro sequences as well as bloc-additive sequences on finite and infinite expansions. We also give a partial answer to a question posed by Kalai.   Key words and phrases: nombres premiers, sommes d’exponentielles, chiffres  2010 Mathematics Subject ClassificationPrimary 11A63; Secondary 11B85, 11N05, 11L20
+1. Introduction
+Mauduit et Rivat ont démontré dans [14] une conjecture vieille de 40 ans due à A.Gelfond [7]. Elle stipulait en particulier que la moitié des nombres premiers avaient un nombre de $1$ pair dans l’écriture en base $2$. Cette question est reliée à l’étude des fonctions définies sur les chiffres en base $q$ (ici la fonction $s_{2}(n)$, la somme des chiffres en base $2$) et des sous-suites de suites automatiques [2] (la suite de Thue-Morse). La recherche d’un théorème des nombres premiers pour des fonctions définies sur les chiffres, voire l’étude des sous-suites de suites automatiques, est un problème ardu. La méthode développée dans [14] a permis ces dernières années des progrès significatifs dans ce domaine [5, 6, 13, 15].
+Parallèlement, Kalai [11] s’est intéressé au problème suivant. Étant donné $S$ un sous-ensemble de $\{1,\ldots,n\}$, $\mu(n)$ la fonction de Möbius, et $\Omega_{n}$ l’espace de tous les $x=(x_{1},\ldots,x_{n})$ de $\{0,1\}^{n}$, a-t-on pour tout $A>0$,
+$\hat{\mu}(S):=\displaystyle\frac{1}{2^{n}}\displaystyle\sum_{x\in\Omega_{n}}\mu(x_{1}+2x_{2}+\ldots+2^{n-1}x_{n})(-1)^{\sum_{i\in S}x_{i}}=O(n^{-A})\;?$
+Bourgain [3] a répondu positivement, montrant notamment un principe d’aléa de Möbius pour toutes les fonctions linéaires sur $\mathbb{Z}/2\mathbb{Z}$. Suite à ce travail, Kalai a demandé dans [12] d’étudier le cas des polynômes de plus haut degré, notamment le cas de la suite de Rudin-Shapiro [18, 19]. Étudier la suite de Rudin-Shapiro est naturel puisqu’il s’agit du cas le plus simple de polynôme de degré plus grand que $1$. Si
+(1)  $n=\displaystyle\sum_{i\geq 0}\epsilon_{i}(n)q^{i}$
+est l’écriture de $n$ en base $q$, en utilisant (1) avec $q=2$, on pose
+$a(n)=\displaystyle\sum_{i\geq 0}\epsilon_{i}(n)\epsilon_{i+1}(n)$
+alors $(a(n)\bmod 2)_{n\geq 0}$ désigne la suite de Rudin–Shapiro. Tao [12] a donné une preuve d’un principe d’aléa de Möbius dans ce cas particulier, et Mauduit et Rivat [15] ont donné une formule asymptotique avec un terme d’erreur explicite et ont également obtenu un théorème des nombres premiers dans ce cas. Ils ont formulé deux conditions suffisantes sur une suite $(f(n))_{n\in\mathbb{N}}$ de module $1$ pour estimer de manière non triviale la somme $\sum_{n<N}\Lambda(n)f(n)$, où $\Lambda$ désigne la fonction de von Mangoldt. Pour notre part, nous allons altérer légèrement une de ces conditions.
+Notons $\mathbb{U}$ le cercle unité, $f^{(\lambda)}$ une troncation de la fonction $f$ (nous donnerons la définition précise dans la partie 3) et $e(x)=\exp(2{\rm i}\pi x)$.   Définition 1.1 (Faible propriété de petite propagation).
+On dit qu’une application $f:\mathbb{N}\rightarrow\mathbb{U}$ a la faible propriété de petite propagation si, uniformément pour $(\lambda,\kappa,\rho)\in\mathbb{N}^{3}$ avec $\rho<\lambda$, le nombre d’entiers $l$ satisfaisant $0\leq l<q^{\lambda}$ tels qu’il existe $(k_{1},k_{2})\in\{0,\ldots,q^{\kappa}-1\}^{2}$ avec
+(2)  $f(lq^{\kappa}+k_{1}+k_{2})\overline{f(lq^{\kappa}+k_{1})}\neq f^{(\kappa+\rho)}(lq^{\kappa}+k_{1}+k_{2})\overline{f^{(\kappa+\rho)}(lq^{\kappa}+k_{1})}$
+est $O\left(q^{\lambda-\rho+\log\rho}\right)$, la constante ne dépendant que de $q$ et $f$.    Définition 1.2 (Propriété de Fourier).
+On dit qu’une application $f:\mathbb{N}\rightarrow\mathbb{U}$ a la propriété de Fourier s’il existe une fonction $\gamma$ croissante, avec $\lim_{\lambda\rightarrow+\infty}\gamma(\lambda)=+\infty$ et une constante absolue $c>0$ tels que pour tous entiers positifs $\lambda,\kappa$, avec $\kappa\leq c\lambda$ et tout réel $t$, on ait :
+$\left|\frac{1}{q^{\lambda}}\displaystyle\sum_{0\leq n<q^{\lambda}}f(q^{\kappa}n)e(-nt)\right|\leq q^{-\gamma(\lambda)}.$
+Nous avons alors le   Théorème 1.3.
+Soit $f$ une application vérifiant les définitions 1.1 et 1.2. Alors $f$ vérifie uniformément en $\vartheta\in\mathbb{R}$ :
+(3)  $\left|\displaystyle\sum_{n\leq x}\Lambda(n)f(n)e(\vartheta n)\right|\ll c_{1}(q)(\log x)^{c_{2}(q)}xq^{-\gamma(2\lfloor(\log x)/80\log q\rfloor)/20+\log(\gamma(2\lfloor(\log x)/80\log q\rfloor)/20)},$
+avec
+$\displaystyle c_{1}(q)$ $\displaystyle=\max(\tau(q)\log q,\log^{10}q)^{1/4}(\log q)^{2-2c_{2}(q)},$
+$\displaystyle c_{2}(q)$ $\displaystyle=4+\frac{\log q}{4}+\frac{1}{4}\max(\omega(q),2).$
+Ces énoncés diffèrent de [15] par une altération dans définition 1.1 de $O(q^{\lambda-\rho})$ en $O(q^{\lambda-\rho+\log\rho})$ et par l’altération des constantes $c_{1}(q)$ et $c_{2}(q)$.   Remarque 1.4.
+La démonstration du Théorème 1.3 repose sur l’estimation de sommes de type I et de type II et en l’application du Lemme $1$ de [14]. En particulier les techniques utilisées permettent d’avoir l’estimation (3) avec $\mu$ la fonction de Möbius à la place de $\Lambda$ en utilisant l’équation $13.40$ de [10].
+Dans [15], Mauduit et Rivat utilisent leur théorème avec $f(n)=e(\alpha a(n))$ et $(a(n))_{n\in\mathbb{N}}$ une suite de Rudin–Shapiro généralisée, ils traitent les deux cas suivants :
+(4)  $\beta_{\delta}(n)=\displaystyle\sum_{l\geq 0}\epsilon_{l}(n)\epsilon_{l+\delta}(n)$
+et
+(5)  $b_{d}(n)=\displaystyle\sum_{l\geq 0}\epsilon_{l}(n)\epsilon_{l+1}(n)\cdots\epsilon_{l+d}(n).$
+Notons que la suite $\beta_{\delta}(n)$ a été introduite par Allouche et Liardet dans [1]. Le Théorème 1.3 implique que ces suites sont uniformément distribuées et possèdent un théorème des nombres premiers (pour les énoncés exacts, voir les corollaires 3.2, 3.3 et 3.4).
+Dans cet article nous généralisons les résultats de [15] à
+$a(n)=a(\lfloor n/q^{T_{q}(n)-\beta}\rfloor)+\displaystyle\sum_{0\leq l\leq T_{q}(n)-\beta}h(\epsilon_{l}(n),\epsilon_{l+1}(n),\ldots,\epsilon_{l+\beta-1}(n)),$
+où $h$ est une fonction à $\beta$ variables où $\beta$ est un entier $\geq 2$ et $T_{q}(n)=\lfloor\log n/\log q\rfloor$ est la taille de $n$ en base $q$. La forme de ces suites, que nous nommons $\beta$-récursives, généralise (4) et (5), mais également le cas des suites digitales, parfois nommées bloc additives, qu’on peut trouver dans [4]. La recherche d’un principe d’aléa de Möbius pour les suites bloc additives a été traitée par Müllner [16]. Du fait de leur forme, les suites $\beta$-récursives permettent de mieux répondre que les fonctions digitales à la question de Kalai (Théorème 3.5).
+Le lecteur trouvera dans la partie 2 une introduction aux suites $\beta$-récursives et aux différentes notations qui seront utilisées dans l’article. Dans la partie 3 nous développons plus précisément les conséquences du théorème principal (Théorème 1.3). La condition de faible propagation obtenue, et l’explication de l’altération de la condition initiale sont situées dans la partie 4 de ce travail. Comme nous altérons les définitions de [15], nous sommes obligés de reprendre partiellement cet article. C’est ce qui est fait dans la partie 6. Pour terminer l’étude des suites $\beta$-récursives, la condition de Fourier est vérifiée dans la partie 5. Pour se faire, nous sommes amenés à contrôler la norme infinie d’une matrice reliée à la suite $\beta$ récursive. Nous donnons la formule exacte de la norme infinie de cette matrice (Proposition 5.6) en exhibant un graphe. La partie 7 est dévouée à la collecte de résultats.
+2. Notations et définitions
+Soit $q$ un entier supérieur ou égal à $2$. On note $\mathcal{A}$ l’alphabet $\mathcal{A}:=\{0,\ldots,q-1\}$. On note $\Sigma$ l’ensemble des mots sur $\mathcal{A}$, $\Sigma^{*}$ l’ensemble des mots finis, $\Sigma_{k}$ l’ensemble des mots de taille $k$, $\Sigma_{k}^{*}$ l’ensemble des mots de taille au plus $k$, et $\epsilon$ le mot de taille $0$. Ainsi $\Sigma_{0}=\{\epsilon\}$, $\Sigma_{1}=\{0,\ldots,q-1\}$, $\Sigma_{1}^{*}=\{\epsilon,0,\ldots,q-1\}$, etc. Soient $\omega,\omega^{\prime}\in\Sigma$. On note $\omega\cdot\omega^{\prime}$ leur concaténation et $|\omega|$ la taille de $\omega$ (on omettra parfois le symbole $\cdot$, toutefois sans risque de confusion). Pour un entier $k\geq 0$, on note $\overline{\omega}^{k}$, le préfixe de $\omega$ de taille $k$, et $\underline{\omega}_{k}$ son suffixe de taille $k$. On a par convention $\overline{\omega}^{0}=\underline{\omega}_{0}=\epsilon$. Ainsi, pour tout entier $k$ entre $0$ et $|\omega|$, on a la décomposition $\omega=\overline{\omega}^{|\omega|-k}\cdot\underline{\omega}_{k}$. On note $\epsilon_{i}(\omega)$ la $i$-ième lettre de $\omega$, lu de droite à gauche, donc $\omega=\epsilon_{|\omega|-1}(\omega)\cdots\epsilon_{0}(\omega)$.
+On définit l’application $\varphi:\Sigma^{*}\rightarrow\mathbb{N}$ par $\varphi(\omega)=\displaystyle\sum_{i=0}^{|\omega|-1}\epsilon_{i}(\omega)q^{i}$. Pour $r\in\mathcal{A}$, on utilisera la notation $\hat{r}$ pour l’entier $\varphi(r)$. Pour un entier $x$ compris entre $0$ et $q-1$, on note $\dot{x}=\varphi^{-1}(x)$ pour désigner la lettre correspondante. Par exemple, pour $\omega=280163$, on a $|\omega|=6,\,\overline{\omega}^{2}=28,\,\underline{\omega}_{3}=163$, et pour la base $q=11$,
+$\varphi(\omega)=2*11^{5}+8*11^{4}+0*11^{3}+1*11^{2}+6*11^{1}+3*11^{0}=439420.$
+Enfin, soit $\omega^{\prime}\in\Sigma^{*}$, nous notons $\mathds{1}_{\omega^{\prime}}:\Sigma^{*}\rightarrow\{0,1\}$ avec
+$\mathds{1}_{\omega^{\prime}}(\omega)=\begin{cases}1&\mbox{si }\omega=\omega^{\prime};\\
+0&\mbox{sinon. }\end{cases}$
+Nous introduisons maintenant l’objet central de l’étude de cet article.   Définition 2.1.
+Soient $(a(n))_{n\in\mathbb{N}}$ une suite à valeurs dans $\mathbb{Z}$ et $\beta$ un entier supérieur ou égal à $2$. On dit que $(a(n))_{n\in\mathbb{N}}$ est $\beta$-récursive s’il existe une application $g:\Sigma_{\beta}\rightarrow\mathbb{N}$ telle que pour tout $n\geq 1$ et pour tout $\omega$ dans $\Sigma_{\beta}$, on ait :
+(6)  $a(q^{\beta}n+\varphi(\omega))=a(q^{\beta-1}n+\varphi(\overline{\omega}^{|\omega|-1}))+g(\omega),$
+et telle que si $\overline{\omega}^{1}\neq 0$ :
+(7)  $a(\varphi(\omega))=a(\varphi(\overline{\omega}^{|\omega|-1}))+g(\omega).$
+Nous dirons que $g$ est la fonction de propagation de $a$.
+Comme $\omega$ est un élément de $\Sigma_{\beta}$, si $\overline{\omega}^{1}=0$ il existe $\tilde{\omega}$ dans $\Sigma_{\beta-1}^{*}$ tel que
+$\varphi(\omega)=\varphi(\tilde{\omega})=\displaystyle\sum_{i=0}^{\beta-2}\epsilon_{i}(\omega)q^{i}<q^{\beta-1}.$
+Ainsi la notion de $\beta$-récursivité n’impose de contrainte que pour les entiers au moins égaux à $q^{\beta-1}$.
+Citons ici trois exemples de suites $\beta$-récursives :
+(E1)
+Suites de Rudin–Shapiro généralisées. Les suites de type Rudin-Shapiro, constituées des généralisations proposées par M. Queffélec [17], par Grant, Shallit et Stoll [8], ou encore Allouche et Liardet [1] sont des suites $\beta$-récursives.
+(E2)
+Suites bloc additives. Les suites digitales, parfois nommées blocs additives [2, 4] définies par : $a(n)=\displaystyle\sum_{i\geq 0}g(\epsilon_{i+\beta-1}(n)\cdot\ldots\cdot\epsilon_{i}(n))$ avec $g(0\cdot\ldots\cdot 0)=0$ et (1) sont des suites $\beta$-récursives.
+(E3)
+Suites bloc additives finies. On peut se passer de la condition $g(0\cdot\ldots\cdot 0)=0$ et prendre la suite $a(n)=\displaystyle\sum_{i=0}^{T_{q}(n)-r}g(\epsilon_{i+\beta-1}(n),\ldots,\epsilon_{i}(n))$, ce qui est fondamental si on veut compter les blocs de chiffres en écriture finie (par exemple la suite bloc-additive qui compte le nombre de $01$ vaudra $2$ pour $101$, ce qui est contraire à l’intuition). Cette suite est également une suite $\beta$-récursive.
+L’objet de la proposition suivante est de faire le lien entre la définition 2.1 et les trois exemples précités :   Proposition 2.2.
+Soient un entier $\beta\geq 2$ et $(a(n))_{n\in\mathbb{N}}$ une suite $\beta$-récursive. Soit $n$ un entier, nous considérons sa décomposition en base $q$,
+$n=\displaystyle\sum_{i=0}^{N}\epsilon_{i}(n)q^{i}=\varphi\Big(\epsilon_{N}(n)\cdot\ldots\cdot\epsilon_{1}(n)\cdot\epsilon_{0}(n)\Big),$
+où $N=T_{q}(n)$. Alors, si $n\geq q^{\beta-1}$, on a $N\geq\beta-1$ et
+$a(n)=a\bigg(\varphi\Big(\epsilon_{N}(n)\cdot\epsilon_{N-1}(n)\cdot\ldots\cdot\epsilon_{N-\beta+2}(n)\Big)\bigg)+\displaystyle\sum_{l=0}^{N-\beta+1}g\Big(\epsilon_{l+\beta-1}(n)\cdot\ldots\cdot\epsilon_{l+1}(n)\cdot\epsilon_{l}(n)\Big).$
+Remarquons que $|\epsilon_{N}(n)\cdot\epsilon_{N-1}(n)\cdot\ldots\cdot\epsilon_{N-\beta+2}(n)|=\beta-1$ et que $\epsilon_{N}(n)\neq 0$.    Démonstration.
+Le cas $N=\beta-1$ est immédiat, nous pouvons désormais supposer $N>\beta-1$. Nous allons montrer par récurrence sur $r$ que pour tout entier $r$ compris entre $0$ et $N-\beta$,
+$\displaystyle a\left(\displaystyle\sum_{i=0}^{N}\epsilon_{i}(n)q^{i}\right)$ $\displaystyle=a\bigg(q^{\beta-1}\displaystyle\sum_{i=\beta+r}^{N}\epsilon_{i}(n)q^{i-\beta-r}+\varphi\Big(\epsilon_{\beta-1+r}(n)\cdot\ldots\cdot\epsilon_{r+1}(n)\Big)\bigg)$
+(8)   $\displaystyle\qquad\qquad+\displaystyle\sum_{l=0}^{r}g(\epsilon_{l+\beta-1}(n)\cdot\ldots\cdot\epsilon_{l}(n)).$
+Pour $r=0$, on a par (6) :
+$\displaystyle a\left(\displaystyle\sum_{i=0}^{N}\epsilon_{i}(n)q^{i}\right)$ $\displaystyle=a\bigg(q^{\beta}\displaystyle\sum_{i=\beta}^{N}\epsilon_{i}(n)q^{i-\beta}+\varphi\Big(\epsilon_{\beta-1}(n)\cdot\ldots\cdot\epsilon_{1}(n)\cdot\epsilon_{0}(n)\Big)\bigg)$
+$\displaystyle=a\bigg(q^{\beta-1}\displaystyle\sum_{i=\beta}^{N}\epsilon_{i}(n)q^{i-\beta}+\varphi\Big(\epsilon_{\beta-1}(n)\cdot\ldots\cdot\epsilon_{1}(n)\Big)\bigg)+g(\epsilon_{\beta-1}(n)\cdot\ldots\cdot\epsilon_{0}(n)).$
+Supposons l’hypothèse de récurrence (8) satisfaite pour un certain $r\leq N-\beta-1$ et montrons (8) pour $r+1$. Comme $\beta+r+1\leq N$,
+$\displaystyle\sum_{i=\beta+r+1}^{N}\epsilon_{i}(n)q^{i-\beta-r-1}\geq 1.$
+Alors, en utilisant (8) puis (6) pour $r>0$ on obtient :
+$\displaystyle a\left(\displaystyle\sum_{i=0}^{N}\epsilon_{i}(n)q^{i}\right)$ $\displaystyle=a\bigg(q^{\beta-1}\displaystyle\sum_{i=\beta+r}^{N}\epsilon_{i}(n)q^{i-\beta-r}+\varphi\Big(\epsilon_{\beta-1+r}(n)\cdot\ldots\cdot\epsilon_{r+1}(n)\Big)\bigg)$
+$\displaystyle\qquad\qquad+\displaystyle\sum_{l=0}^{r}g(\epsilon_{l+\beta-1}(n)\cdot\ldots\cdot\epsilon_{l}(n))$
+$\displaystyle=a\bigg(q^{\beta-1}\displaystyle\sum_{i=\beta+r+1}^{N}\epsilon_{i}(n)q^{i-\beta-r-1}+\varphi\Big(\epsilon_{\beta+r}(n)\cdot\epsilon_{\beta-1+r}(n)\cdot\ldots\cdot\epsilon_{r+2}(n)\Big)\bigg)$
+$\displaystyle\qquad\qquad+\displaystyle\sum_{l=0}^{r+1}g(\epsilon_{l+\beta-1}(n)\cdot\ldots\cdot\epsilon_{l}(n)),$
+ce qui conclut la récurrence. En appliquant (8) à $r=N-\beta$, on obtient :
+$\displaystyle a(n)$ $\displaystyle=a\bigg(q^{\beta-1}\epsilon_{N}(n)+\varphi\Big(\epsilon_{N-1}(n)\cdot\ldots\cdot\epsilon_{N-\beta+1}(n)\Big)\bigg)+\displaystyle\sum_{l=0}^{N-\beta}g(\epsilon_{l+\beta-1}(n)\cdot\ldots\cdot\epsilon_{l}(n))$
+$\displaystyle=a\bigg(\varphi\Big(\epsilon_{N}(n)\cdot\epsilon_{N-1}(n)\cdot\ldots\cdot\epsilon_{N-\beta+1}(n)\Big)\bigg)+\displaystyle\sum_{l=0}^{N-\beta}g(\epsilon_{l+\beta-1}(n)\cdot\ldots\cdot\epsilon_{l}(n)),$
+et on conclut par (7), parce que $N$ désigne l’indice du dernier terme non nul dans la décomposition de $n$, ce qui veut dire $\epsilon_{N}(n)\neq 0$, et enfin $\epsilon_{N}(n)\cdot\epsilon_{N-1}(n)\cdots\epsilon_{N-\beta+1}(n)\in\Sigma_{\beta}$. ∎    Remarque 2.3.
+Avec l’écriture de la proposition précédente, il suffit pour avoir les exemples de (E1) de prendre la fonction $g$ correspondante. Par exemple pour retrouver $a(n)=\displaystyle\sum_{i\geq 0}\epsilon_{i+\delta}(n)\epsilon_{i}(n)=\beta_{\delta}(n)$ (suite d’Allouche et Liardet), on pose
+$g(\omega)=\displaystyle\sum_{(i_{1},\ldots,i_{\delta-1})\in\{0,\ldots,q-1\}^{\delta-1}}\displaystyle\widehat{\epsilon_{\delta}(\omega)}\mathds{1}_{\widehat{\epsilon_{\delta-1}(\omega)}=i_{\delta-1}}\ldots\mathds{1}_{\widehat{\epsilon_{1}(\omega)}=i_{1}}\widehat{\epsilon_{0}(\omega)}.$
+Quant à l’exemple (E2) il suffit de prendre
+(9)  $a(\varphi(\omega))=\displaystyle\sum_{i=1}^{\beta-1}g(0^{\beta-i}\cdot\overline{\omega}^{i})$
+si $\overline{\omega}^{1}\neq 0$ et $a(\varphi(\omega))=0$ si $\overline{\omega}^{1}=0$.
+3. Résultats principaux
+Pour cette partie nous rappelons que $\tau(n)$ désigne le nombre de diviseurs de $n$, et $\omega(n)$ le nombre de facteurs premiers dans la décomposition de $n$ (ainsi $\omega(2^{2}*3)=2$). Les deux notations $\omega$ pour désigner un mot et la suite arithmétique $\omega(n)$ ne se recoupent pas dans l’article, et nous pouvons utiliser conjointement ces deux notations sans risque de confusion. De plus nous notons $\pi(x;a,m):=\#\{p\leq x:p\equiv a\bmod m\}$.
+Il nous est nécessaire par la suite de définir des fonctions tronquées et de travailler sur le cercle unité $\mathbb{U}$. En effet, notre article repose sur les résultats de [15] qui utilisent des sommes d’exponentielles, et où le principe de troncation est essentiel.   Définition 3.1.
+Soit $(a(n))_{n\in\mathbb{N}}$ une suite $\beta$-récursive, et soit $\lambda$ un entier naturel. On définit $(a^{(\lambda)}(n))_{n\in\mathbb{N}}$, la suite tronquée en $\lambda$, par
+$a^{(\lambda)}(n)=a(n\,\text{mod}\,q^{\lambda}),$
+où $n\,\text{mod}\,q^{\lambda}$ désigne le reste de la division euclidienne de $n$ par $q^{\lambda}$. Soit $\alpha$ un nombre réel. On définit les applications $f:\mathbb{N}\rightarrow\mathbb{U}$ et $f^{(\lambda)}:\mathbb{N}\rightarrow\mathbb{U}$ par
+$f(n)=e\big(\alpha a(n)\big)\quad\text{et}\quad f^{(\lambda)}(n)=e\big(\alpha a^{(\lambda)}(n)\big).$
+On dit qu’elles sont associées aux suites $(a(n))_{n\in\mathbb{N}}$ et $(a^{(\lambda)}(n))_{n\in\mathbb{N}}$.
+Les définitions 1.1 et 1.2 ainsi que le Théorème 1.3 prennent ici un sens rigoureux. Tout comme Mauduit et Rivat, nous déduisons de ce théorème trois corollaires, dont les preuves sont identiques à [15, Corollary 1–3] :   Corollaire 3.2.
+Soit $b:\mathbb{N}\rightarrow\mathbb{N}$ telle que pour tout $\alpha$ irrationnel, la fonction $f(n)=e(\alpha b(n))$ vérifie les définitions 1.1 et 1.2. Alors pour tout entier relatif $a$ et tout entier naturel $m$ premier avec $a$, la suite $(\alpha b(p))_{p\in\mathcal{P}(a,m)}$ est uniformément distribuée si et seulement si $\alpha$ est irrationnel.    Corollaire 3.3.
+Soit $b:\mathbb{N}\rightarrow\mathbb{N}$ et $m$ et $m^{\prime}$ des entiers plus grands que $1$, tels que pour tout $1\leq j^{\prime}<m^{\prime}$, la fonction $f(n)=e\left(\frac{j^{\prime}}{m^{\prime}}b(n)\right)$ vérifie les définitions 1.1 et 1.2. Alors, pour tous $a$ et $a^{\prime}$ tel que $a$ soit premier avec $m$, on a, lorsque $x$ tend vers l’infini :
+$\#\{p\leq x,\;p\in\mathcal{P}(a,m),\;b(p)\equiv a^{\prime}\bmod m^{\prime}\}=(1+o(1))\frac{\pi(x;a,m)}{m^{\prime}}.$      Corollaire 3.4.
+Soit $b:\mathbb{N}\rightarrow\mathbb{N}$ et $m$ et $m^{\prime}$ des entiers plus grands que $1$, tels que pour tout $1\leq j^{\prime}<m^{\prime}$, la fonction $f(n)=e\left(\frac{j^{\prime}}{m^{\prime}}b(n)\right)$ vérifie les définitions 1.1 et 1.2. Alors, pour tout $a$ et $a^{\prime}$ tel que $a$ soit premier avec $m$, la suite ($\vartheta p)_{\{p\in\mathcal{P}(a,m),\;b(p)\equiv a^{\prime}\bmod m^{\prime}\}}$ est uniformément distribuée si et seulement si $\vartheta$ est irrationnel.
+La particularité des suites $\beta$-récursives permet de plus d’avoir le résultat suivant, qui répond partiellement à la question de Kalai (nous généralisons directement en base $q$ arbitraire) :   Théorème 3.5.
+Soit $k\geq 1$ et
+$a(n)=\displaystyle\sum_{i=0}^{T_{q}(n)-k}P(\epsilon_{i+k}(n),\ldots,\epsilon_{i}(n)),$
+où $\epsilon_{0}(n),\ldots,\epsilon_{T_{q}(n)}(n)$ sont les chiffres de $n$ en base $q$, et $P\in\mathbb{Z}[X_{k},\ldots,X_{0}]$ est un polynôme de degré $d\leq k+1$ de la forme
+$P(X_{k},\ldots,X_{0})=X_{k}X_{0}P_{1}(X_{k},\ldots,X_{0})+P_{2}(X_{k},\ldots,X_{0}),$
+où $P_{1},P_{2}\in\mathbb{Z}[X_{k},\ldots,X_{0}]$ sont tels que l’équation $P_{1}(1,X_{k-1},\ldots,X_{1},1)=1$ possède une solution $(X_{k-1},\ldots,X_{1})\in\{0,1,\ldots,q-1\}^{k-1}$, et il n’y a pas de monôme non nul divisible par $X_{k}X_{0}$ dans $P_{2}$. Alors
+(10)  $\lim_{N\rightarrow\infty}\displaystyle\frac{1}{N}\displaystyle\sum_{n\leq N}\mu(n)(-1)^{a(n)}=0.$
+On remarque que $P(X_{k},\ldots,X_{0})=\displaystyle\prod_{i=0}^{k}X_{i}$ ainsi que $P(X_{k},\ldots,X_{0})=\displaystyle\prod_{i=0}^{k}(1-X_{i})$ vérifient les conditions du théorème, a contrario de $P(X_{k},\ldots,X_{0})=X_{k}+X_{0}$. Plus généralement, notons que les méthodes développées dans le présent article ne permettent pas de traiter le cas où le polynôme est bilinéaire en $X_{0},X_{k}$, ni le cas $a(n)=\epsilon_{T_{q}(n)-2}(n)\epsilon_{2}(n)$, où l’indice dépend également de $n$.
+4. Petite propagation
+Ici, et désormais, nous fixons $q$ et $\beta$ des entiers supérieurs ou égaux à $2$. Le but de cette partie est de démontrer que les fonctions associées aux suites $\beta$-récursives vérifient la faible propriété de petite propagation. L’idée principale consiste à exploiter la Proposition 2.2 pour dire que sous certaines conditions, il n’y a pas de différence entre $f(n)$ et $f^{(\lambda)}(n)$.   Proposition 4.1.
+Soit $(a(n))_{n\in\mathbb{N}}$ une suite $\beta$-récursive, et $f$ sa fonction associée. Alors $f$ a la faible propriété de petite propagation.
+Nous allons tout d’abord démontrer un résultat intermédiaire :   Proposition 4.2.
+Soient $(a(n))_{n\in\mathbb{N}}$ une suite $\beta$-récursive, et $f$ sa fonction associée. Soient $(\lambda,\kappa,\rho)\in\mathbb{N}^{3}$ avec $\rho<\lambda$ et $\kappa\geq 1$. Soient des entiers $l>q^{\rho}$ et $k_{1}<q^{\kappa}$. Supposons qu’il existe un entier $m$ tel que $0\leq m<\rho-\beta+2$ avec $\epsilon_{\kappa+m}(lq^{\kappa}+k_{1})\neq q-1$ et que, si on note $i$ le plus petit de ces $m$, il existe un entier $j$ vérifiant $i+\beta-2<j<\rho$ et $\epsilon_{\kappa+j}(lq^{\kappa}+k_{1})\neq 0$. Alors pour tout entier $k_{2}<q^{\kappa}$ :
+$f(lq^{\kappa}+k_{1}+k_{2})\overline{f(lq^{\kappa}+k_{1})}=f^{(\kappa+\rho)}(lq^{\kappa}+k_{1}+k_{2})\overline{f^{(\kappa+\rho)}(lq^{\kappa}+k_{1})}.$      Démonstration.
+On note $n_{1}=lq^{\kappa}+k_{1}$, $n_{1}^{\prime}=n_{1}\,\text{mod}\,q^{\kappa+\rho},N_{1}=T_{q}(n_{1})$ et $N_{1}^{\prime}=T_{q}(n_{1}^{\prime})$, autrement dit $N_{1}$ (respectivement $N_{1}^{\prime}$) est l’emplacement du dernier chiffre non nul de $n_{1}$ (respectivement $n_{1}^{\prime}$).
+On remarque que pour tout $0\leq k<\kappa+\rho$ : $\epsilon_{k}(n_{1})=\epsilon_{k}(n_{1}^{\prime})$. Comme il existe un entier $j$ tel que $\beta-2<j<\rho$ et $\epsilon_{\kappa+j}(n_{1})\neq 0$ (car $i\geq 0$), on obtient $N_{1}\geq N_{1}^{\prime}\geq\kappa+j>\kappa+\beta-2\geq\beta-2$. Donc $N_{1}\geq N_{1}^{\prime}\geq\beta-1$, et la Proposition 2.2 s’applique, si bien que : ​
+(11)  $\displaystyle a(n_{1})=$ $\displaystyle a\bigg(\varphi\Big(\epsilon_{N_{1}}(n_{1})\cdot\epsilon_{N_{1}-1}(n_{1})\cdot\ldots\cdot\epsilon_{N_{1}-\beta+2}(n_{1})\Big)\bigg)$
+$\displaystyle+\displaystyle\sum_{l=0}^{N_{1}-\beta+1}g\Big(\epsilon_{l+\beta-1}(n_{1})\cdot\ldots\cdot\epsilon_{l+1}(n_{1})\cdot\epsilon_{l}(n_{1})\Big),$
+et on a une formule similaire pour $n_{1}^{\prime}$ (avec $N_{1}^{\prime}$ au lieu de $N_{1}$). On pose à présent $n_{2}=n_{1}+k_{2}$, $n_{2}^{\prime}=n_{2}\,\text{mod}\,q^{\kappa+\rho}$ et $N_{2}=T_{q}(n_{2})$ et $N_{2}^{\prime}=T_{q}(n_{2}^{\prime})$ leurs tailles respectives. Alors pour tout $k>i$,
+(12)  $\epsilon_{\kappa+k}(n_{1})=\epsilon_{\kappa+k}(n_{2}).$
+En effet, il ne peut y avoir de différence dans les chiffres d’indices supérieurs ou égaux à $k$ de $n_{1}$ et $n_{2}$ que dans le cas d’une propagation sur les chiffres de $n_{1}$. Or, si on veut une propagation jusqu’au chiffre $\kappa+r$, il faut que les chiffres compris entre $\kappa$ et $\kappa+r-1$ de $n_{1}$ soient tous égaux à $q-1$. Ainsi, par hypothèse, une propagation éventuelle s’arrête à $\kappa+i$.
+Comme $N_{1},N_{1}^{\prime}\geq\kappa+j>\kappa+i+\beta-2\geq\kappa+i$, on a $N_{1}^{\prime}=N_{2}^{\prime}$ et $N_{1}=N_{2}$, et finalement on a une formule similaire à (11) pour $n_{2}$ et $n_{2}^{\prime}$.
+En rassemblant ces différentes formes, on obtient :
+(13)  $\displaystyle f(n_{1})\overline{f(n_{2})f(n_{1}^{\prime})}f(n_{2}^{\prime})=e\Bigg(\alpha\Bigg($ $\displaystyle a\bigg(\varphi\Big(\epsilon_{N_{1}}(n_{1})\cdot\epsilon_{N_{1}-1}(n_{1})\cdot\ldots\cdot\epsilon_{N_{1}-\beta+2}(n_{1})\Big)\bigg)\Bigg.\Bigg.$
+(14)   $\displaystyle\Bigg.-a\bigg(\varphi\Big(\epsilon_{N_{1}}(n_{2})\cdot\epsilon_{N_{1}-1}(n_{2})\cdot\ldots\cdot\epsilon_{N_{1}-\beta+2}(n_{2})\Big)\bigg)\Bigg.$
+(15)   $\displaystyle\Bigg.-a\bigg(\varphi\Big(\epsilon_{N_{1}^{\prime}}(n_{1}^{\prime})\cdot\epsilon_{N_{1}^{\prime}-1}(n_{1}^{\prime})\cdot\ldots\cdot\epsilon_{N_{1}^{\prime}-\beta+2}(n_{1}^{\prime})\Big)\bigg)\Bigg.$
+(16)   $\displaystyle+\Bigg.a\bigg(\varphi\Big(\epsilon_{N_{1}^{\prime}}(n_{2}^{\prime})\cdot\epsilon_{N_{1}^{\prime}-1}(n_{2}^{\prime})\cdot\ldots\cdot\epsilon_{N_{1}^{\prime}-\beta+2}(n_{2}^{\prime})\Big)\bigg)\Bigg.$
+(17)   $\displaystyle+\displaystyle\sum_{l=N_{1}^{\prime}-\beta+2}^{N_{1}-\beta+1}\left[g\Big(\epsilon_{l+\beta-1}(n_{1})\cdot\ldots\cdot\epsilon_{l+1}(n_{1})\cdot\epsilon_{l}(n_{1})\Big)\right.$
+$\displaystyle\quad\quad\quad\quad\quad\quad\Bigg.\Bigg.\left.-g\Big(\epsilon_{l+\beta-1}(n_{2})\cdot\ldots\cdot\epsilon_{l+1}(n_{2})\cdot\epsilon_{l}(n_{2})\Big)\right]\Bigg)\Bigg).$
+Cependant, comme $N_{1}^{\prime}\geq\kappa+j>\kappa+i+\beta-2$, on a $N_{1}^{\prime}-\beta+2>\kappa+i$, et donc, pour tout $N_{1}^{\prime}-\beta+2\leq l\leq N_{1}$, par (12), $\epsilon_{l}(n_{1})=\epsilon_{l}(n_{2})$, et donc :
+$\displaystyle\sum_{l=N_{1}^{\prime}-\beta+2}^{N_{1}-\beta+1}\left[g\Big(\epsilon_{l+\beta-1}(n_{1})\cdot\ldots\cdot\epsilon_{l+1}(n_{1})\cdot\epsilon_{l}(n_{1})\Big)-g\Big(\epsilon_{l+\beta-1}(n_{2})\cdot\ldots\cdot\epsilon_{l+1}(n_{2})\cdot\epsilon_{l}(n_{2})\Big)\right]=0.$
+En appliquant le même raisonnement pour $(\ref{estim a(k) 1})$ à $(\ref{estim a(k) 4})$, on trouve $f(n_{1})\overline{f(n_{2})f(n_{1}^{\prime})}f(n_{2}^{\prime})=1,$ ce qui est bien le résultat voulu. ∎    Preuve de la Proposition 4.1.
+Pour commencer, on remarque que si $lq^{\kappa}+2(q^{\kappa}-1)<q^{\kappa+\rho}$, on a toujours $f(lq^{\kappa}+k_{1}+k_{2})\overline{f(lq^{\kappa}+k_{1})}=f^{(\kappa+\rho)}(lq^{\kappa}+k_{1}+k_{2})\overline{f^{(\kappa+\rho)}(lq^{\kappa}+k_{1})}.$ En effet, comme $k_{1},k_{2}\in\{0,\ldots,q^{\kappa}-1\}$, on a toujours $lq^{\kappa}+k_{1}+k_{2}<q^{\kappa+\rho}$ et donc $lq^{\kappa}+k_{1}+k_{2}=lq^{\kappa}+k_{1}+k_{2}\,\text{mod}\,q^{\kappa+\rho}$.
+Soit maintenant $l\geq q^{\rho}$. La Proposition 4.2 donne des conditions à vérifier pour que (2) ne soit pas réalisée. On peut donc écrire que l’ensemble
+$\displaystyle\left\{0\leq l<q^{\lambda}:\exists\,0\leq k_{1},k_{2}<q^{\kappa}:\right.$
+$\displaystyle\left.\quad f(lq^{\kappa}+k_{1}+k_{2})\overline{f(lq^{\kappa}+k_{1})}\neq f^{(\kappa+\rho)}(lq^{\kappa}+k_{1}+k_{2})\overline{f^{(\kappa+\rho)}(lq^{\kappa}+k_{1})}\right\}$
+est inclus dans l’union $A\cup B\cup C$ avec
+$\displaystyle A:=$ $\displaystyle\left\{q^{\rho}\leq l<q^{\lambda}:\;\exists\,0\leq k_{1}<q^{\kappa}:\forall\,0\leq i<\rho-\beta+2,\,\epsilon_{\kappa+i}(lq^{\kappa}+k_{1})=q-1\right\},$
+$\displaystyle B:=$ $\displaystyle\left\{q^{\rho}\leq l<q^{\lambda}:\;\exists\,0\leq k_{1}<q^{\kappa}:\exists\,0\leq i<\rho-\beta+2,\,\epsilon_{\kappa+i}(lq^{\kappa}+k_{1})\neq q-1,\right.$
+$\displaystyle\left.\quad\forall m<i,\epsilon_{\kappa+m}(lq^{\kappa}+k_{1})=q-1,\quad\forall j\,:\,i+\beta-2<j<\rho,\quad\epsilon_{\kappa+j}(lq^{\kappa}+k_{1})=0\right\},$
+$\displaystyle C:=$ $\displaystyle\left\{l:\;lq^{\kappa}+2\left(q^{\kappa}-1\right)\geq q^{\kappa+\rho},\quad lq^{\kappa}\leq q^{\kappa+\rho}\right\}.$
+Cependant $lq^{\kappa}\leq q^{\kappa+\rho}$ implique $l\leq q^{\rho}$, et $(q^{\rho}-2)q^{\kappa}+2(q^{\kappa}-1)=q^{\kappa+\rho}-2<q^{\kappa+\rho}$ implique $l\geq q^{\rho}-1$. On en déduit que $C=\{q^{\rho}-1,q^{\rho}\}$. Il nous reste donc à évaluer les cardinaux de $A$ et $B$. Pour ce faire on remarque que, quel que soit $k_{1}<q^{\kappa},\epsilon_{\kappa+i}(lq^{\kappa}+k_{1})=\epsilon_{i}(l)$, ce qui nous permet de dire que :
+$\displaystyle A$ $\displaystyle=\{q^{\rho}\leq l<q^{\lambda}:\;\exists\,0\leq k_{1}<q^{\kappa}:\;\forall\,0\leq i<\rho-\beta+2,\;\epsilon_{\kappa+i}(lq^{\kappa}+k_{1})=q-1\}$
+$\displaystyle=\{q^{\rho}\leq l<q^{\lambda}:\;\forall\,0\leq i<\rho-\beta+2,\;\epsilon_{i}(l)=q-1\},$
+donc
+$\#A=\frac{q^{\lambda}-q^{\rho}}{q^{\rho-\beta+2}}=q^{\beta-2}\left(q^{\lambda-\rho}-1\right).$
+On peut d’autre part écrire $B=\cup_{i=0}^{\rho-\beta+1}B_{i}$ avec
+$\displaystyle B_{i}$ $\displaystyle=\left\{q^{\rho}\leq l<q^{\lambda}:\;\exists\,0\leq k_{1}<q^{\kappa}:\;\epsilon_{\kappa+i}(lq^{\kappa}+k_{1})\neq q-1,\quad\forall m<i,\epsilon_{\kappa+m}(lq^{\kappa}+k_{1})=q-1,\right.$
+$\displaystyle\quad\quad\quad\quad\left.\text{et pour tout}\;j\;\text{tel que}\;i+\beta-2<j<\rho,\;\epsilon_{\kappa+j}(lq^{\kappa}+k_{1})=0\right\}.$
+Mais comme tous les $B_{i}$ sont en bijection entre eux, on a $\#B=(\rho-\beta+2)\#B_{0}$. Enfin, on a
+$\#B_{0}=\#\{q^{\rho}\leq l<q^{\lambda}:\forall j:\,\beta-2<j<\rho,\,\epsilon_{j}(l)=0\}=\frac{q^{\lambda}-q^{\rho}}{q^{\rho-\beta+1}}=q^{\beta-1}\left(q^{\lambda-\rho}-1\right).$
+En mettant les trois estimations ensemble, on trouve :
+$\displaystyle\#$ $\displaystyle\left\{0\leq l<q^{\lambda}:\exists\,0\leq k_{1},k_{2}<q^{\kappa}:\right.$
+$\displaystyle\quad\left.f(lq^{\kappa}+k_{1}+k_{2})\overline{f(lq^{\kappa}+k_{1})}\neq f^{(\kappa+\rho)}(lq^{\kappa}+k_{1}+k_{2})\overline{f^{(\kappa+\rho)}(lq^{\kappa}+k_{1})}\right\}$
+$\displaystyle\leq q^{\beta-2}\left(q^{\lambda-\rho}-1\right)+(\rho-\beta+2)q^{\beta-1}\left(q^{\lambda-\rho}-1\right)+2\ll q^{\beta}(q^{\lambda-\rho+\log\rho}).$
+Comme $q^{\beta}$ est une constante ne dépendant que de $q$, la fonction est bien de faible petite propagation.
+∎    Remarque 4.3.
+Dans [15], Mauduit et Rivat regardent le cas particulier de la suite Rudin-Shapiro. Pour cette suite, la décomposition de la Proposition 2.2 se fait automatiquement car
+(A)
+$a(k)=0$ pour tout $0\leq k<q$ ;
+(B)
+$g(a\cdot b)\neq 0\Leftrightarrow a=b=1$.
+Ainsi on peut écrire, en notant $N=T_{q}(n)$ et $N_{\lambda}=T_{q}(n\,\bmod q^{\lambda})$ :
+$a(n)-a^{(\lambda)}(n)=a(\epsilon_{N}(n))-a(\epsilon_{N_{\lambda}}(n))+\displaystyle\sum_{i=N_{\lambda}}^{N-1}g(\epsilon_{i+1}(n)\cdot\epsilon_{i}(n))=\displaystyle\sum_{i=\lambda}^{N-1}g(\epsilon_{i+1}(n)\cdot\epsilon_{i}(n))$
+car on sait qu’alors, pour tout $N_{\lambda}<i<\lambda,\,\epsilon_{i}(n)=0$, et donc $g(\epsilon_{i+1}(n)\cdot\epsilon_{i}(n))=0$, en vertu de (B). Ceci permet alors de dire, en reprenant les notations de la démonstration de la Proposition 4.2, que
+(18)  $a(n_{1})-a(n_{2})-a(n_{1}^{\prime})+a(n_{2}^{\prime})=\displaystyle\sum_{i=\lambda}^{N-1}g(\epsilon_{i+1}(n_{1})\cdot\epsilon_{i}(n_{1}))-\displaystyle\sum_{i=\lambda}^{N-1}g(\epsilon_{i+1}(n_{2})\cdot\epsilon_{i}(n_{2})),$
+et pour s’assurer de la nullité de (18), il suffit de s’assurer que $\epsilon_{i}(n_{1})=\epsilon_{i}(n_{2})$ dès que $i$ dépasse $\lambda$. Si on suppose uniquement l’existence d’un chiffre d’indice $m<\lambda$, $\epsilon_{m}(n_{1})\neq q-1$, alors cette condition est assurée (car la propagation ne pourra se faire au delà du $m$, et on a effectivement $\lambda>m$).
+Dans le cas général, ce raisonnement ne tient plus, et nous sommes obligés d’introduire une fenêtre de sécurité. Il s’agit de la condition sur $j$ dans la Proposition 4.2. Cette condition dans la preuve de la Proposition 4.1 entraîne la création de l’ensemble $B$ (l’ensemble $A$ est la contraposée de la condition sur $m$, et l’ensemble $C$, lui, est un ensemble exceptionnel). Enfin, c’est cet ensemble $B$ qui donne la majoration en $q^{\log\rho}$.
+Il convient désormais de considérer que les fonctions associées aux suites $\beta$-récursives vérifient l’équation
+(19)  $\left|\displaystyle\frac{1}{q^{N}}\displaystyle\sum_{n<q^{N}}f(n)e(nt)\right|\leq q^{-\gamma(N)},$
+avec $\gamma(N)\rightarrow\infty$ de manière croissante. La partie suivante sert à introduire des notions qui permettent ce genre de contrôle.
+5. Généalogie des fonctions
+Nous commençons par une définition générale.   Définition 5.1.
+Soient une application $f:\mathbb{N}\rightarrow\mathbb{U}$ et $\omega$ un mot. On pose
+(20)  $f_{\omega}(n):=f\big(q^{|\omega|}n+\varphi(\omega)\big).$
+Le lemme suivant permet de donner une formule de récurrence pour $f_{\omega}(n)$ si $f$ est associée à une suite $\beta$-récursive.   Lemme 5.2.
+On a
+$f_{\omega}(qn+r)=\left\{\begin{array}[]{ccc}f_{\hat{r}\cdot\omega}(n)&\text{si}&|\omega|<\beta-1;\\
+f_{\hat{r}\cdot\overline{\omega}^{|\omega|-1}}(n)e\big(\alpha g(\hat{r}\cdot\omega)\big)&\text{si}&|\omega|=\beta-1.\\
+\end{array}\right.$      Démonstration.
+Par l’équation (20) :
+$\displaystyle f_{\omega}(qn+r)$ $\displaystyle=f\big(q^{|\omega|}(qn+r)+\varphi(\omega)\big)$
+$\displaystyle=f\big(q^{|\omega|+1}n+q^{|\omega|}r+\varphi(\omega)\big)$
+$\displaystyle=f\big(q^{|\hat{r}\cdot\omega|}n+\varphi(\hat{r}\cdot\omega)\big).$
+Rappelons que $f(n)=e(\alpha a(n))$, on conclut en utilisant (20) si $|\omega|<\beta-1$ (donc $|\hat{r}\cdot\omega|<\beta$), et en utilisant (6) ainsi que (20) si $|\omega|=\beta-1$, donc $|\hat{r}\cdot\omega|=\beta$ . ∎    Définition 5.3.
+On munit $\Sigma^{*}$ de l’ordre $\preceq$ suivant. Si $|\omega|\leq|\omega^{\prime}|$, alors $\omega\preceq\omega^{\prime}$. Si les deux tailles sont égales, on compare les deux mots par leur ordre lexicographique lu de gauche à droite.** * Ainsi $00\preceq 01\preceq 10\preceq 000$.  Si $\psi$ désigne la fonction qui énumère $\Sigma^{*}$, alors on définit $\phi:\mathbb{N}\rightarrow\Sigma^{*}$ par $\phi=\psi^{-1}$.
+Le but de cette partie est d’exploiter la structure des suites $\beta$-récursives afin de montrer qu’elles satisfont la définition 1.2. Pour ce faire, nous exploitons le Lemme 5.2.   Définition 5.4.
+On définit le vecteur $V_{n}$ de taille $(q^{\beta}-1)/(q-1)$ par
+$V_{n}[l]=f_{\phi(l)}(n),\qquad 0\leq l\leq(q^{\beta}-1)/(q-1)-1.$
+On dira que $V_{n}$ est le $n$-ième vecteur généalogique de $f$.
+Par le Lemme 5.2, il existe une matrice $M_{l}(\alpha,t)$ telle que $V_{qn+l}e((qn+l)t)=M_{l}(\alpha,t)V_{n}e(qnt),$ et donc si on note $S(N,t):=\displaystyle\sum_{n<q^{N}}V_{n}e(nt),$ on peut alors écrire :
+$S(N,t)=\sum_{0\leq n<q^{N-1}}\sum_{0\leq l<q}V_{qn+l}e((qn+l)t)=\sum_{0\leq n<q^{N-1}}\sum_{0\leq l<q}M_{l}(\alpha,t)V_{n}e(qnt)=M(\alpha,t)S(N-1,qt),$
+où on a posé $M(\alpha,t)=\displaystyle\sum_{0\leq l<q}M_{l}(\alpha,t)$. En itérant $\beta$ fois et en posant $\widetilde{M}(\alpha,t)=\displaystyle\prod_{0\leq k<\beta}M(\alpha,q^{k}t)$, on obtient $S(N,t)=\widetilde{M}(\alpha,t)S(N-\beta,q^{\beta}t)$. On dit que $\widetilde{M}(\alpha,t)$ est la matrice généalogique de $f$. En continuant le raisonnement ci-dessus, on obtient :
+(21)  $\displaystyle\left|\!\left|\sum_{0\leq n<q^{N}}V_{n}e(nt)\right|\!\right|_{\infty}$ $\displaystyle\leq\displaystyle\prod_{i=0}^{\lfloor N/\beta\rfloor-1}\left|\!\left|\widetilde{M}(\alpha,q^{i\beta}t)\right|\!\right|_{\infty}\displaystyle\sum_{n<q^{N\text{mod}\beta}}\left|\!\left|V_{n}e(q^{\beta\lfloor N/\beta\rfloor}nt)\right|\!\right|_{\infty}$
+$\displaystyle\leq\displaystyle\prod_{i=0}^{\lfloor N/\beta\rfloor-1}\left|\!\left|\widetilde{M}(\alpha,q^{i\beta}t)\right|\!\right|_{\infty}q^{N\,\text{mod}\,\beta},$
+où $N\bmod\beta$ désigne le reste de la division euclidienne de $N$ par $\beta$.
+La proposition suivante est destinée à faire le lien entre la matrice généalogique et l’estimation (19).   Proposition 5.5.
+Pour tout entier $\kappa\geq 0$, on a :
+$\left|\displaystyle\frac{1}{q^{N}}\displaystyle\sum_{0\leq n<q^{N}}f(q^{\kappa}n)e(-nt)\right|\leq\displaystyle\frac{1}{q^{\beta\lfloor N/\beta\rfloor}}\displaystyle\prod_{i=0}^{\lfloor N/\beta\rfloor-1}\left|\!\left|\widetilde{M}(\alpha,q^{i\beta}t)\right|\!\right|_{\infty}.$      Démonstration.
+Pour tout entier $\kappa\geq\beta$ , on a
+$\left|\displaystyle\sum_{n<q^{N}}f(q^{\kappa}n)e(nt)\right|=\left|\displaystyle\sum_{n<q^{N}}f(q^{\beta-1}n)e(-nt)\right|.$
+En effet, une récurrence montre que, pour tout $0\leq r\leq\kappa-\beta+1:a(q^{\kappa}n)=a(q^{\kappa-r}n)+rg(0\cdot 0\cdot\ldots\cdot 0)$ où $0\cdot 0\cdot\ldots\cdot 0$ est de taille $\beta$.
+Plus précisément, si $a(q^{\kappa}n)=a(q^{\kappa-r}n)+rg(0\cdot\ldots\cdot 0)$ , alors
+$\displaystyle a(q^{\kappa}n)$ $\displaystyle=a(q^{\kappa-r}n+\varphi(0\cdot 0\cdot\ldots\cdot 0))+rg(0\cdots 0)$
+$\displaystyle=a(q^{\kappa-r-1}n+\varphi(0\cdots 0))+(r+1)g(0\cdots 0)$
+$\displaystyle=a(q^{\kappa-r-1}n)+(r+1)g(0\cdots 0).$
+En particulier $a(q^{\kappa}n)=a(q^{\beta-1}n)+(\kappa-\beta+1)g(0\cdots 0)$. De plus, si $\kappa<\beta$, $f(q^{\kappa}n)$ est la $(q^{\kappa}-1)/(q-1)$-ième coordonnée de $V_{n}$ . Nous concluons la preuve par l’équation (21) en observant que $N-N\bmod\beta=\beta\lfloor N/\beta\rfloor$.
+∎
+D’après la Proposition 5.5, il est désormais important d’avoir un contrôle sur la norme infini de la matrice $\widetilde{M}(\alpha,t)$. C’est l’objet du résultat suivant.   Proposition 5.6.
+(22)  $|\!|\widetilde{M}(\alpha,t)|\!|_{\infty}=\displaystyle\sup_{\gamma\in\Sigma_{\beta\!-\!1}^{*}}\,\displaystyle\sum_{\omega\,\in\,\Sigma_{\beta\!-\!1}}\left|\displaystyle\sum_{k\in\Sigma_{1}}e\left(t(\hat{k}+q\varphi(\omega))+\alpha\left(\displaystyle\sum_{m\leq|\gamma|}g(\underline{\omega}_{|\omega|-m}\cdot k\cdot\overline{\gamma}^{m})\right)\right)\right|.$      Démonstration.
+Soit $\mathbb{G}$ le graphe suivant :
+$\mathbb{G}$ représente la manière dont peut évoluer en $k$ étapes ($k$ arbitraire) un mot $\gamma$ donné selon le Lemme 5.2, décrivons le.
+$\mathbb{G}$ est un graphe descendant qui possède $\beta$ lignes. À chaque flèche correspond une altération de l’argument. Chaque élément donne $q$ descendants, et donc le graphe possède $\frac{q^{\beta}-1}{q-1}$ sommets. Si on se trouve sur la dernière ligne, avec un mot $\gamma$, un descendant $\gamma^{\prime}$ de $\gamma$ sera donné par $\gamma^{\prime}=\overline{\gamma^{\prime}}^{1}\cdot\overline{\gamma}^{|\gamma|-1}$. On se promène sur le graphe en respectant les règles suivantes.
+(i)
+On suit le sens des flèches.
+(ii)
+Si à la $k$-ième étape, on passe d’un mot $\gamma$ à un mot $\gamma^{\prime}$, avec la taille de $\gamma$ strictement plus petite que $\beta-1$, on ajoute $q^{k-1}\overline{\gamma^{\prime}}^{1}t$ à l’argument.
+(iii)
+Si à la $k$-ième étape, on passe d’un mot $\gamma$ à un mot $\gamma^{\prime}$, avec la taille de $\gamma$ égale à $\beta-1$, on ajoute $q^{k-1}\overline{\gamma^{\prime}}^{1}t+\alpha g(\overline{\gamma^{\prime}}^{1}\cdot\gamma)$ à l’argument.
+Désormais, nous appelons encodage d’un chemin la valeur $e(x)$, où $x$ est l’argument total du chemin lorsque ce dernier est soumis aux règles ci-dessus.
+Soit à présent $\text{Enc}_{k}(\gamma,\omega)$, la somme des encodages concernant tous les chemins possibles en $k$ étapes reliant $\gamma$ à $\omega$.   Exemple 5.7.
+Le graphe suivant correspond au cas $q=2$, $\beta=3$.
+Dans ce graphe, qui correspond à $q=2,\beta=3$, il y a deux manières d’aller du mot $\epsilon$ au mot $00$ en trois étapes : en faisant le chemin
+$\epsilon\underset{0}{\rightarrow}0\underset{0}{\rightarrow}00\underset{0}{\rightarrow}00$
+et en faisant le chemin
+$\epsilon\underset{1}{\rightarrow}1\underset{0}{\rightarrow}01\underset{0}{\rightarrow}00.$
+Ceci nous donne donc :
+$\text{Enc}_{3}(\epsilon,00)=e(\alpha g(000))+e(t+\alpha g(001)).$
+Comme $M_{l}(\alpha,t)$ est la matrice de passage de $V_{n}$ à $V_{qn+l}$, sommer sur $l$ (c’est à dire regarder $M(\alpha,t)$) revient alors à déterminer tous les chemins à une étape possible. Et comme $\widetilde{M}(\alpha,t)=\displaystyle\prod_{i<\beta}M(\alpha,q^{i}t),\widetilde{M}(\alpha,t)[i,j]$ correspond à la somme des encodages concernant tous les chemins possibles en $\beta$ étapes reliant $\phi(i)$ à $\phi(j)$. .
+Nous avons donc :
+(23)  $|\!|\widetilde{M}(\alpha,t)|\!|_{\infty}=\sup_{i}\,\displaystyle\sum_{j}\left|\text{Enc}_{\beta}(\phi(i),\phi(j))\right|.$
+Cependant $\phi(i)$ et $\phi(j)$ parcourent l’ensemble des mots de taille au plus $\beta-1$. Ainsi (23) se transforme en :
+(24)  $|\!|\widetilde{M}(\alpha,t)|\!|_{\infty}=\displaystyle\sup_{\gamma\in\Sigma_{\beta\!-\!1}^{*}}\,\displaystyle\sum_{\omega\,\in\,\Sigma_{\beta\!-\!1}^{*}}\left|\text{Enc}_{\beta}(\gamma,\omega)\right|.$
+Cependant, par le Lemme 5.2, pour tout $\gamma$, un descendant de $\gamma$ à la $\beta$-ieme génération est forcément de taille $\beta-1$. En effet : la taille du mot va en croissant, strictement si la taille est strictement plus petite que $\beta-1$, et devient constante dès que cette taille est atteinte. Or cette taille est atteinte, au pire, au bout de la $\beta-1$ ième étape. Donc (24) se transforme en :
+(25)  $|\!|\widetilde{M}(\alpha,t)|\!|_{\infty}=\displaystyle\sup_{\gamma\in\Sigma_{\beta\!-\!1}^{*}}\,\displaystyle\sum_{\omega\,\in\,\Sigma_{\beta\!-\!1}}\left|\text{Enc}_{\beta}(\gamma,\omega)\right|.$
+Il reste donc à comprendre $\text{Enc}_{\beta}(\gamma,\omega)$.
+Soit $\gamma\in\Sigma_{\beta-1}^{*}$. On pose $R\in\Sigma_{\beta-1-|\gamma|}$ et $S\in\Sigma_{|\gamma|+1}$. Les mots $R$ et $S$ interviendront dans le processus pour aller de $\gamma$ à $\omega$ et seront déterminés ultérieurement. Arriver à un mot de taille $\beta-1$ se fait en $\beta-1-|\gamma|$ étapes, c’est à dire par l’adjonction de $R$. Nous avons donc, en suivant (ii), le chemin suivant :
+(26)  $\gamma\,\underset{\epsilon_{0}(R)t}{\longrightarrow}\,\underline{R}_{1}\cdot\gamma\rightarrow\quad\ldots\quad\rightarrow\underline{R}_{i-1}\cdot\gamma\,\underset{\epsilon_{i-1}(R)q^{i-1}t}{\longrightarrow}\,\underline{R}_{i}\cdot\gamma\rightarrow\quad\ldots\quad\rightarrow\underline{R}_{|R|-1}\cdot\gamma\,\underset{\epsilon_{|R|-1}(R)q^{|R|-1}t}{\longrightarrow}\,R\cdot\gamma.$
+Il nous reste $\beta-(\beta-1-|\gamma|)=|\gamma|+1$ étapes à parcourir. C’est à dire à concaténer $S$. Cependant comme on a atteint un mot de taille $\beta-1$, la fonction de propagation $g$ s’adjoint à l’argument (il s’agit de la règle (iii)). Nous avons donc, en suivant (iii), la chaîne suivante (on ajoute à l’argument ce qui est en bas de la flèche) :
+(27)   $\displaystyle R\cdot\gamma\,\underset{\epsilon_{0}(S)q^{|R|}t+\alpha g(\underline{S}_{1}\cdot\overline{R\cdot\gamma}^{|R\cdot\gamma|})}{\longrightarrow}\,\underline{S}_{1}\cdot\overline{R\cdot\gamma}^{|R\cdot\gamma|-1}$
+$\displaystyle\ldots$
+$\displaystyle\underline{S}_{i}\cdot\overline{R\cdot\gamma}^{|R\cdot\gamma|-i}\,\underset{\epsilon_{i}(S)q^{i+|R|}t+\alpha g(\underline{S}_{i+1}\cdot\overline{R\cdot\gamma}^{|R\cdot\gamma|-i})}{\longrightarrow}\,\underline{S}_{i+1}\cdot\overline{R\cdot\gamma}^{|R\cdot\gamma|-i-1}$
+$\displaystyle\ldots$
+$\displaystyle\underline{S}_{|\gamma|}\cdot\overline{R\cdot\gamma}^{|R\cdot\gamma|-|\gamma|}\,\underset{\epsilon_{|\gamma|}(S)q^{|\gamma|+|R|}t+\alpha g(\underline{S}_{|\gamma|+1}\cdot\overline{R\cdot\gamma}^{|R\cdot\gamma|-|\gamma|})}{\longrightarrow}\,S\cdot\overline{R\cdot\gamma}^{|R\cdot\gamma|-|\gamma|-1}=S\cdot\overline{R}^{|R|-1}=\omega.$
+De la dernière ligne on conclut que $S\cdot R=\omega\cdot k$, avec $k$ un mot de taille $1$. Il suit donc que :
+$\displaystyle\underline{S}_{i+1}\cdot\overline{R\cdot\gamma}^{|R\cdot\gamma|-i}$ $\displaystyle=\underline{S}_{i+1}\cdot R\cdot\overline{\gamma}^{|\gamma|-i}$
+$\displaystyle=\underline{S\cdot R}_{|R|+i+1}\cdot\overline{\gamma}^{|\gamma|-i}$
+$\displaystyle=\underline{\omega\cdot k}_{\beta-(|\gamma|+1)+i+1}\cdot\overline{\gamma}^{|\gamma|-i}$
+$\displaystyle=\underline{\omega\cdot k}_{|\omega|+1-(|\gamma|+1)+i+1}\cdot\overline{\gamma}^{|\gamma|-i}$
+$\displaystyle=\underline{\omega}_{|\omega|-|\gamma|+i}\cdot k\cdot\overline{\gamma}^{|\gamma|-i}.$
+Comme $0\leq i\leq|\gamma|$, on a
+$\displaystyle\{\underline{S}_{i+1}\cdot\overline{R\cdot\gamma}^{|R\cdot\gamma|-i},\,0\leq i\leq|\gamma|\}$ $\displaystyle=\{\underline{\omega}_{|\omega|-|\gamma|+i}\cdot k\cdot\overline{\gamma}^{|\gamma|-i},\,0\leq i\leq|\gamma|\}$
+(28)   $\displaystyle=\{\underline{\omega}_{|\omega|-i}\cdot k\cdot\overline{\gamma}^{i},\,0\leq i\leq|\gamma|\}.$
+En réunissant (26) et (27), et en utilisant (28), nous obtenons qu’un encodage, suivant le chemin $S\cdot R$ est égal à
+$\displaystyle e\left(t\left(\displaystyle\sum_{i=0}^{|R|-1}\epsilon_{i}(R)q^{i}+q^{|R|}\right.\right.$ $\displaystyle\left.\left.\displaystyle\sum_{i=0}^{|S|-1}\epsilon_{i}(S)q^{i}\right)+\alpha\displaystyle\sum_{m=0}^{|\gamma|}g\left(\underline{S}_{m+1}\cdot\overline{R\cdot\gamma}^{|R\cdot\gamma|-m}\right)\right)$
+$\displaystyle=e\left(t\varphi(S\cdot R)+\alpha\displaystyle\sum_{m=0}^{|\gamma|}g\left(\underline{S}_{m+1}\cdot\overline{R\cdot\gamma}^{|R\cdot\gamma|-m}\right)\right)$
+$\displaystyle=e\left(t\varphi(\omega\cdot k)+\alpha\displaystyle\sum_{m=0}^{|\gamma|}g\left(\underline{\omega}_{|\omega|-m}\cdot k\cdot\overline{\gamma}^{m}\right)\right)$
+$\displaystyle=e\left(t\left(\hat{k}+q\varphi(\omega)\right)+\alpha\displaystyle\sum_{m\leq|\gamma|}g\left(\underline{\omega}_{|\omega|-m}\cdot k\cdot\overline{\gamma}^{m}\right)\right).$
+En utilisant (25) et le fait que $k$ prend toutes les valeurs de $\Sigma_{1}$, on obtient bien (22) . ∎
+Nous utilisons à présent cette estimation pour obtenir un contrôle uniforme en $t$ de la norme infini de $\widetilde{M}(\alpha,t)$.   Corollaire 5.8.
+Soient $\omega_{1},\omega_{2}\in\Sigma_{\beta-1}$, tels que $\underline{\omega_{1}}_{(\beta-2)}=\underline{\omega_{2}}_{(\beta-2)}$ mais $\omega_{1}\neq\omega_{2}$†† † Les mots $\omega_{1}$ et $\omega_{2}$ diffèrent de $\epsilon_{\beta-2}$, par exemple $\omega_{1}=10000000$ et $\omega_{2}=00000000$. et $k_{1},k_{2}\in\Sigma_{1}:k_{1}\neq k_{2}$. Alors
+(29)  $|\!|\widetilde{M}(\alpha,t)|\!|_{\infty}\leq q^{\beta}-8\left(\sin\displaystyle\frac{\pi|\!|\alpha\left(g(\omega_{1}\cdot k_{1})-g(\omega_{1}\cdot k_{2})-g(\omega_{2}\cdot k_{1})+g(\omega_{2}\cdot k_{2})\right)|\!|_{\mathbb{Z}}}{4}\right)^{2}.$
+Tout d’abord, présentons un lemme trigonométrique, dont on peut retrouver la démonstration dans [15]. Nous rappelons que $|\!|x|\!|_{\mathbb{Z}}$ représente la distance du réel $x$ au plus proche entier.   Lemme 5.9.
+Soient $x,x^{\prime},\xi,\alpha$ des nombres réels. Alors :
+(30)  $\left|e(x+\alpha^{\prime})+e(x)\right|+\left|e(x^{\prime}+\xi)+e(x^{\prime})\right|\leq 4-8\left(\sin\displaystyle\frac{\pi|\!|\xi-\alpha^{\prime}|\!|_{\mathbb{Z}}}{4}\right)^{2}.$      Démonstration du Corollaire 5.8.
+En majorant trivialement (22), dans les cas où on a $\omega\neq\omega_{1},\omega_{2}$, $k\neq k_{1},k_{2}$, nous obtenons :
+$|\!|\widetilde{M}(\alpha,t)|\!|_{\infty}=\displaystyle\sup_{\gamma\in\Sigma_{\beta\!-\!1}^{*}}q^{\beta}-4+\displaystyle\sum_{i=1,2}\left|\displaystyle\sum_{j=1,2}e\left(t(\hat{k_{j}}+q\varphi(\omega_{i}))+\alpha\left(\displaystyle\sum_{m\leq|\gamma|}g(\underline{\omega_{i}}_{|\omega_{i}|-m}\cdot k_{j}\cdot\overline{\gamma}^{m})\right)\right)\right|.$
+On pose alors
+(31)  $\displaystyle\begin{aligned} x&=t(\hat{k_{1}}+q\varphi(\omega_{1}))+\alpha\displaystyle\sum_{m\leq|\gamma|}g(\underline{\omega_{1}}_{|\omega_{1}|-m}\cdot k_{1}\cdot\overline{\gamma}^{m}),\\
+\alpha^{\prime}&=t(\hat{k_{2}}-\hat{k_{1}})+\alpha\displaystyle\sum_{m\leq|\gamma|}\left(g(\underline{\omega_{1}}_{|\omega_{1}|-m}\cdot k_{2}\cdot\overline{\gamma}^{m})-g(\underline{\omega_{1}}_{|\omega_{1}|-m}\cdot k_{1}\cdot\overline{\gamma}^{m})\right),\\
+x^{\prime}&=t(\hat{k_{1}}+q\varphi(\omega_{2}))+\alpha\displaystyle\sum_{m\leq|\gamma|}g(\underline{\omega_{2}}_{|\omega_{2}|-m}\cdot k_{1}\cdot\overline{\gamma}^{m})\\
+\text{et}\quad\xi&=t(\hat{k_{2}}-\hat{k_{1}})+\alpha\displaystyle\sum_{m\leq|\gamma|}\left(g(\underline{\omega_{2}}_{|\omega_{2}|-m}\cdot k_{2}\cdot\overline{\gamma}^{m})-g(\underline{\omega_{2}}_{|\omega_{2}|-m}\cdot k_{1}\cdot\overline{\gamma}^{m})\right).\end{aligned}$
+si bien que
+(32)  $|\!|\widetilde{M}(\alpha,t)|\!|_{\infty}=\displaystyle\sup_{\gamma\in\Sigma_{\beta\!-\!1}^{*}}\left(q^{\beta}-4+|e(x)+e(\alpha^{\prime}+x)|+|e(x^{\prime})+e(x^{\prime}+\xi)|\right).$
+Or
+(33)  $\displaystyle\xi-\alpha^{\prime}=\alpha\left(\displaystyle\sum_{m\leq|\gamma|}\right.$ $\displaystyle\left.\left(g(\underline{\omega_{2}}_{|\omega_{2}|-m}\cdot k_{2}\cdot\overline{\gamma}^{m})-g(\underline{\omega_{2}}_{|\omega_{2}|-m}\cdot k_{1}\cdot\overline{\gamma}^{m})\right)\right.$
+$\displaystyle\left.-\displaystyle\sum_{l\leq|\gamma|}\left(g(\underline{\omega_{1}}_{|\omega_{1}|-l}\cdot k_{2}\cdot\overline{\gamma}^{l})-g(\underline{\omega_{1}}_{|\omega_{1}|-l}\cdot k_{1}\cdot\overline{\gamma}^{l})\right)\right).$
+Et comme pour tout $1\leq m\leq|\omega_{1}|$, $\underline{\omega_{1}}_{|\omega_{1}|-m}=\underline{\omega_{2}}_{|\omega_{1}|-m}$, le seul terme non nul dans (33) est $m=0$, et donc :
+(34)  $\xi-\alpha^{\prime}=\alpha\left(g(\omega_{1}\cdot k_{1})-g(\omega_{1}\cdot k_{2})-g(\omega_{2}\cdot k_{1})+g(\omega_{2}\cdot k_{2})\right),$
+ce qui conclut nôtre preuve. ∎
+6. Preuve du Théorème 1.3
+La preuve du théorème 1.3 suit de près la preuve très technique du résultat de Mauduit et Rivat dans [15]. Nous ne présentons pas ici toute la preuve, mais seulement les éléments modifiés. Nous conseillons donc au lecteur de suivre notre raisonnement en ayant [15] sous les yeux.
+Classiquement, Mauduit et Rivat utilisent d’abord une identité de Vaughan pour ramener l’estimation de la somme impliquant la fonction de von Mangoldt à l’évaluation de sommes de type $I$ ($S_{I}(\vartheta)$) et de type $II$ ($S_{II}(\vartheta)$). Chacune de ces sommes est ensuite séparée en deux parties. Dans la première partie, on a remplacé la fonction basée sur les chiffres qui intervient par une version tronquée de cette fonction. La troncation permet d’obtenir des fonctions périodiques et d’utiliser l’analyse de Fourier pour évaluer ces premières sommes. Ces estimations ne sont pas altérées par nos modifications. Dans la seconde partie en revanche, on estime la contribution de l’erreur commise lors du remplacement des fonctions par leurs versions tronquées. Pour cette seconde partie, Mauduit et Rivat utilisent les propriétés de petite propagation des fonctions qu’ils considèrent. Nous avons introduit à la définition 1.1 une propriété alternative plus faible qui sera vérifiée par les fonctions que nous considérons. L’affaiblissement de cette propriété amènera des modifications dans l’estimations de ces secondes sommes.
+Pour cette partie, nous notons $y\sim q^{k}$ pour $q^{k-1}\leq y<q^{k}$.
+6.1. Sommes de type I
+Soient $M$ et $N$ des entiers, avec $1\leq M\leq N$ et $M\leq(MN)^{1/3}$. Nous notons $\mu$ et $\nu$ les entiers tels que $T_{q}(M)+1=\mu$ et $T_{q}(N)+1=\nu$. Soit $f$ une application vérifiant les définitions 1.1 et 1.2. Soit $\vartheta\in\mathbb{R}$, $I(M,N)\subset[0,MN]$ un intervalle. Nous cherchons à estimer
+$S_{I}(\vartheta):=\displaystyle\sum_{M/q\leq m<M}\left|\displaystyle\sum_{n:mn\in I(M,N)}f(mn)e(\vartheta mn)\right|.$
+Comme expliqué précédemment, la somme $S_{I}(\theta)$ est séparée en deux parties, nommées $S_{I,1}^{\prime}(\vartheta^{\prime})$ et $S_{I,2}^{\prime}(\vartheta^{\prime})$ (voir equations $(30),(31)$ et $(35)$ de [15]). Dans la première somme, la fonction $f$ est remplacée par sa fonction tronquée, la seconde somme prend en compte l’erreur engendrée par cette substitution. L’estimation de la première somme reste inchangée et on a donc comme Mauduit et Rivat
+(35)  $S_{I}(\theta)\ll q^{\mu+\nu}(\log q^{\mu+\nu})(S_{I,1}^{\prime}(\theta^{\prime})+S_{I,2}^{\prime}(\theta^{\prime}))\ll q^{\mu+\nu}(\log q^{\mu+\nu})\left(\mu(\log q)^{3/2}q^{\frac{\rho_{1}}{2}-\gamma(\frac{\mu+\nu}{3})}+S_{I,2}^{\prime}(\theta^{\prime})\right),$
+où $\rho_{1}$ est un entier vérifiant $1\leq\rho_{1}\leq\mu+\nu-\kappa$ avec $\kappa$ un entier tel que $1\leq\kappa\leq\frac{\mu+\nu}{3}$, paramètres que l’on optimisera ultérieurement.
+Pour estimer $S_{I,2}^{\prime}(\vartheta^{\prime})$, on a comme Mauduit et Rivat
+(36)  $S_{I,2}^{\prime}(\vartheta^{\prime})\ll\displaystyle\sum_{1\leq d\leq M}\displaystyle\frac{1}{d}\left(\frac{\log{q}}{q^{\mu+\nu}}\sum_{\omega\in\mathcal{W}_{\kappa_{d}}}2^{2}\right)^{1/2}\displaystyle,$
+où $\kappa_{d}$ est choisi de sorte que $M^{2}/d^{2}\sim q^{\kappa_{d}}$, $\mathcal{W}_{\kappa}=\{u+vq^{\kappa},(u,v)\in\widetilde{\mathcal{W}_{\kappa}}\}$ et $\widetilde{\mathcal{W}_{\kappa}}$ désigne l’ensemble des paires d’entiers $(u,v)\in\{0,\ldots,q^{\kappa}-1\}\times\{0,\ldots,q^{\mu+\nu-\kappa}-1\}$ pour lesquelles
+$f(u+vq^{\kappa})\overline{f(vq^{\kappa})}\neq f^{(\kappa+\rho_{1})}(u+vq^{\kappa})\overline{f^{(\kappa+\rho_{1})}(vq^{\kappa})}.$
+Il n’est pas étonnnant de voir apparaître ici une somme sur $\mathcal{W}_{\kappa}$ puisque cette partie de la somme mesure l’erreur commise en remplaçant une fonction par sa troncature. C’est dans l’estimation du cardinal de $\widetilde{\mathcal{W}_{\kappa}}$ qu’un changement apparait. En utilisant la définition 1.1, nous obtenons
+(37)  $\text{card}\,\widetilde{\mathcal{W}_{\kappa}}\ll q^{\mu+\nu-\rho_{1}+\log\rho_{1}},$
+alors que Mauduit et Rivat avaient $\text{card}\,\widetilde{\mathcal{W}_{\kappa}}\ll q^{\mu+\nu-\rho_{1}}.$
+Finalement en combinant (35), (36) et (37) avec le choix $\rho_{1}=\gamma((\mu+\nu)/3)$, nous obtenons :
+(38)  $S_{I}(\vartheta)\ll(\log q)^{5/2}(\mu+\nu)^{2}q^{\mu+\nu-\frac{\gamma((\mu+\nu)/3)}{2}+\frac{\log(\gamma((\mu+\nu)/3))}{2}},$
+ce qui, en utilisant le fait que $\gamma(\lambda)\leq\lambda/2$ (équation ($26$) dans [15]), donne
+$S_{I}(\vartheta)\ll(\log q)^{5/2}(\mu+\nu)^{2+\log q}q^{\mu+\nu-\frac{\gamma((\mu+\nu)/3))}{2}}.$
+6.2. Sommes de type II
+Nous reprenons les notations introduites pour les sommes de type $I$ ; nous supposons de plus
+$\frac{1}{4}(\mu+\nu)\leq\mu\leq\nu\leq\frac{3}{4}(\mu+\nu).$
+Nous introduisons $a_{m}\in\mathbb{C}$ et $b_{n}\in\mathbb{C}$ avec $|a_{m}|,|b_{n}|\leq 1$. Les sommes de type II sont définies par
+$S_{II}(\vartheta):=\displaystyle\sum_{M/q\leq m<M}\displaystyle\sum_{N/q\leq n<N}a_{m}b_{n}f(mn)e(\vartheta mn).$
+Dès le début de l’estimation de cette somme dans [15], une première troncation est introduite. On est alors amené à majorer le nombre de paires $(m,n)\in\{q^{\mu-1},\ldots,q^{\mu}-1\}\times\{q^{\nu-1},\ldots,q^{\nu}-1\}$ telles qu’il existe $k<q^{\mu+\rho}$ avec $f(mn+k)\overline{f(mn)}\neq f^{(\mu+2\rho)}(mn+k)\overline{f^{(\mu+2\rho)}(mn)}$ où $\rho\leq\mu/7$ est un paramètre que l’on choisira ultérieurement. Avec la faible propriété de petite propagation, nous obtenons que ce nombre est un $O\left((\log q)q^{\mu+\nu-\rho+\log\rho}\right)$ au lieu de $O(q^{\mu+\nu-\rho})$ dans [15] (Lemma 8 de [15]). Ceci conduit à la majoration
+(39)  $|S_{II}(\vartheta)|^{4}\ll q^{4(\mu+\nu)-2\rho+2\log\rho}+q^{3(\mu+\nu-\rho)}\displaystyle\sum_{1\leq r<q^{\rho}}\displaystyle\sum_{1\leq s<q^{2\rho}}|S_{2}^{\prime}(r,s)|,$
+où $S_{2}^{\prime}(r,s)$ est une somme faisant intervenir la fonction doublement tronquée $f^{(\mu_{1},\mu_{2})}(n):=f^{(\mu_{2})}(n)\overline{f^{(\mu_{1})}(n)}$ avec $\mu_{1}=\mu-2\rho$ et $\mu_{2}=\mu+2\rho$.
+Dans la somme $S_{2}^{\prime}(r,s)$, Mauduit et Rivat remplacent la fonction $f^{(\mu_{1},\mu_{2})}(n)$ par la quantité $f^{(\mu_{1},\mu_{2})}(r_{\mu_{0},\mu_{2}}(n))$, où $\mu_{0}=\mu-2\rho-2\rho^{\prime}$ avec $0\leq\rho^{\prime}\leq\rho$ et $r_{\mu_{0},\mu_{2}}(n)$ est l’entier $u_{1}$ dans l’écriture unique
+$n=u_{2}q^{\mu_{2}}+u_{1}q^{\mu_{0}}+u_{0},\quad 0\leq u_{1}<q^{\mu_{2}-\mu_{0}},\quad u_{2}\geq 0,\quad 0\leq u_{0}<q^{\mu_{0}}.$
+L’erreur engendrée par cette substitution est contrôlée par le cardinal de $\mathcal{E}_{\mu_{0},\mu_{1},\mu_{2}}(r,s)$, l’ensemble des paires $(m,n)$, avec $M/q<m\leq M$ et $N/q<n\leq N$ (où $M\sim q^{\mu},N\sim q^{\nu}$) pour lesquelles
+$f^{(\mu_{1},\mu_{2})}(mn+q^{\mu_{1}}sn+q^{\mu_{1}}sr)\neq f^{(\mu_{1},\mu_{2})}(q^{\mu_{0}}r_{\mu_{0},\mu_{2}}(mn+q^{\mu_{1}}sn+q^{\mu_{1}}sr)).$
+L’estimation de ce cardinal fait appel à la propriété de petite propagation et en utilisant notre propriété plus faible, on obtient
+(40)  $\text{card}\,\mathcal{E}_{\mu_{0},\mu_{1},\mu_{2}}(r,s)\ll\max(\tau(q),\log q)(\mu+\nu)^{\omega(q)}q^{\mu+\nu-2\rho^{\prime}+\log\mu_{1}},$
+ce qui implique
+(41)  $\displaystyle|S_{II}(\vartheta)|^{4}$ $\displaystyle\ll q^{4(\mu+\nu)-2\rho+2\log\rho}+\max(\tau(q),\log q)(\mu+\nu)^{\omega(q)}q^{4(\mu+\nu)-2\rho^{\prime}+\log(\mu-2\rho)}$
+$\displaystyle\quad+q^{3(\mu+\nu-\rho)}\displaystyle\sum_{1\leq r<q^{\rho}}\displaystyle\sum_{1\leq s<q^{2\rho}}|S_{3}(r,s)|,$
+où $S_{3}(r,s)$ est une somme dans laquelle la fonction $f^{(\mu_{1},\mu_{2})}(r_{\mu_{0},\mu_{2}}(n))$ intervient.
+De manière à introduire des transformées de Fourier de $f^{(\mu_{1},\mu_{2})}$, Mauduit et Rivat identifient la décomposition en base $q$ avec un sous ensemble de l’intervalle $[0,1)$ translaté sur l’ensemble des entiers ($r_{\mu_{0},\mu_{2}}(n)=u\Leftrightarrow\frac{n}{q^{\mu_{2}}}\in[\frac{u}{q^{\mu_{2}-\mu_{1}}},\frac{u+1}{q^{\mu_{2}-\mu_{1}}})+\mathbb{Z})$). Ils introduisent alors des fonctions indicatrice d’intervalles qu’ils contrôlent à l’aide des polynômes de Vaaler. Ils trouvent une nouvelle décomposition de $S_{3}(r,s)$ constituée du terme principal des polynômes, qu’ils nomment $S_{4}(r,s)$ et des termes d’erreurs qui sont contrôlés par les méthodes usuelles et ne sont pas affectés par notre modification. Ainsi, nous pouvons écrire
+(42)  $S_{3}(r,s)=S_{4}(r,s)+O(\max(\log q^{\mu-2(\rho+\rho^{\prime})},\tau(q^{\mu-2(\rho+\rho^{\prime})}))q^{\mu+\nu-2\rho}).$
+Le fait d’avoir introduit les polynômes de Vaaler permet de travailler sur les transformées de Fourier de $g(n)=f^{(\mu_{1},\mu_{2})}(q^{\mu_{0}}n)$, si bien que $S_{4}(r,s)$ s’écrit :
+$\displaystyle S_{4}(r,s)=q^{2(\mu_{2}-\mu_{0})}$ $\displaystyle\displaystyle\sum_{|h_{0}|,|h_{1}|\leq H}a_{h_{0}}(q^{\mu_{0}-\mu_{2}},H)a_{h_{1}}(q^{\mu_{0}-\mu_{2}},H)\displaystyle\sum_{0\leq h_{2},h_{3}<q^{\mu_{2}-\mu_{0}}}e\left(\frac{h_{3}sr}{q^{\mu_{2}-\mu_{1}}}\right)$
+$\displaystyle\times\hat{g}(h_{0}-h_{2})\overline{\hat{g}(h_{3}-h_{1})\hat{g}(-h_{2})}\hat{g}(h_{3})$
+$\displaystyle\times\displaystyle\sum_{m,n}e\left(\displaystyle\frac{(h_{0}+h_{1})mn+h_{1}mr+(h_{2}+h_{3})q^{\mu_{1}}sn}{q^{\mu_{2}}}\right),$
+où $a_{0}(\alpha,H)=\alpha$, $|a_{h}(\alpha,H)|\leq\min\left(\alpha,\frac{1}{\pi|h|}\right)$, selon le lemme de Vaaler (Lemme $1$ de [15]). Dans la somme $\sum_{1\leq s<q^{2\rho}}|S_{4}(r,s)|$, seule l’estimation des termes diagonaux ($h_{0}+h_{1}=0$) pour les petites valeurs de $|h_{1}|$ ($|h_{1}|\leq q^{2\rho}$) sera affectée par nos changements. Pour les autres quantités, l’estimation $\sum_{0\leq h<q^{\mu_{2}-\mu_{0}}}|\hat{g}(h)|^{2}=1$ suffit. Ainsi, comme dans [15], on se ramène à une estimation de
+(43)  $S_{8}(r)=q^{2(\mu_{2}-\mu_{0})}\displaystyle\sum_{|h_{1}|\leq q^{2\rho}}|a_{h_{1}}(q^{\mu_{0}-\mu_{2}},H)|^{2}\min\left(q^{\mu},\displaystyle\frac{q^{\mu_{2}}}{r|h_{1}|}\right)\displaystyle\sum_{0\leq h^{\prime}<q^{\mu_{2}-\mu_{0}}}|\hat{g}(h^{\prime}-h_{1})\hat{g}(h^{\prime})|^{2}.$
+Le Lemme $11$ de [15] permet ensuite à Mauduit et Rivat de majorer la somme des coefficients de Fourier en moyenne. Son analogue dans notre cas est l’estimation suivante :   Lemme 6.1.
+Soient $\mu$ et $\rho$ des entiers tels que $\mu\leq(2+4c/3)\rho$, où $c$ est la constante introduite dans la définition 1.2. Alors, uniformément pour $\lambda$ entier compris entre $(\mu_{2}-\mu_{0})/3$ et $4(\mu_{2}-\mu_{0})/5$ et $t$ réel, on a
+$\displaystyle\sum_{0\leq k<q^{\mu_{2}-\mu_{0}-\lambda}}|\hat{g}(k+t)|^{2}\ll(\gamma(\lambda)-\mu_{1}+\mu_{0})\,q^{(\mu_{1}-\mu_{0}-\gamma(\lambda))/2}(\log q^{\mu_{2}-\mu_{1}})^{2}.$
+Ce lemme permet de dire que
+$\displaystyle\sum_{|h_{1}|\leq q^{2\rho}}\sum_{0\leq h^{\prime}<q^{\mu_{2}-\mu_{0}}}|\hat{g}(h^{\prime}-h_{1})\hat{g}(h^{\prime})|^{2}\ll(\gamma(\mu_{2}-\mu_{0}-2\rho)-\mu_{1}+\mu_{0})\,q^{-\frac{\gamma(\mu_{2}-\mu_{0}-2\rho)-\mu_{1}+\mu_{0}}{2}}$
+ce qui conduit à
+$\displaystyle\frac{1}{q^{2\rho}}\displaystyle\sum_{1\leq r<q^{2\rho}}S_{8}(r)\ll(\gamma(\mu_{2}-\mu_{0}-2\rho)-\mu_{1}+\mu_{0})\,q^{\mu-\frac{\gamma(\mu_{2}-\mu_{0}-2\rho)-\mu_{1}+\mu_{0}}{2}}+q^{\mu-\rho}\log q^{\rho},$
+puis à
+(44)  $\displaystyle\displaystyle\frac{1}{q^{3\rho}}$ $\displaystyle\displaystyle\sum_{1\leq r<q^{\rho}}\displaystyle\sum_{1\leq s<q^{2\rho}}|S_{4}(r,s)|\ll(\log q)^{3}(\mu+\nu)^{3}q^{\mu+\nu+3(\mu_{2}-\mu_{0})+2\rho}(q^{-\nu}+q^{-\mu_{2}})$
+$\displaystyle+q^{\mu+\nu+\mu_{1}-\mu_{0}}\Big(\big(\gamma(\mu_{2}-\mu_{0}-2\rho)-\mu_{1}+\mu_{0}\big)\,q^{-\frac{\gamma(\mu_{2}-\mu_{0}-2\rho)-\mu_{1}+\mu_{0}}{2}}+q^{-\rho}\log q^{\rho}\Big)$
+$\displaystyle\quad\quad\quad(\tau(q^{\mu_{2}-\mu_{1}})+q^{\mu_{2}-\mu_{1}-\nu}\log q^{\mu_{2}-\mu_{1}}).$
+Attelons-nous à démontrer le Lemme 6.1.   Preuve du Lemme 6.1 .
+On a par hypothèse $\mu_{1}-\mu_{0}\leq\lambda\leq\mu_{2}-\mu_{0}$, donc, en séparant la somme définissant $\hat{g}(t)$ selon les restes de la division euclidienne par $q^{\lambda}$, on obtient
+$\displaystyle\hat{g}(t)$ $\displaystyle=\displaystyle\frac{1}{q^{\mu_{2}-\mu_{0}-\lambda}}\displaystyle\sum_{0\leq v<q^{\mu_{2}-\mu_{0}-\lambda}}f(vq^{\mu_{0}+\lambda})e\left(-\displaystyle\frac{vt}{q^{\mu_{2}-\mu_{0}-\lambda}}\right)$
+$\displaystyle\quad\quad\times\displaystyle\frac{1}{q^{\lambda}}\displaystyle\sum_{0\leq u<q^{\lambda}}f(uq^{\mu_{0}}+vq^{\mu_{0}+\lambda})\overline{f(vq^{\mu_{0}+\lambda})f^{(\mu_{1})}(uq^{\mu_{0}})}e\left(-\displaystyle\frac{ut}{q^{\mu_{2}-\mu_{0}}}\right).$
+Dans la ligne du bas, Mauduit et Rivat remplacent $f$ par la fonction tronquée $f^{(\mu_{0}+\lambda+\rho_{3})}$ associée, où $\rho_{3}$ est un paramètre qui sera optimisé. À nouveau, le traitement de la partie correspondant à la fonction tronquée est inchangé. Dans le traitement de l’erreur en revanche, on est amené à majorer le cardinal de l’ensemble $\mathcal{W}_{\lambda}$ des entiers $w=u+vq^{\lambda}$ tels que
+$f(uq^{\mu_{0}}+vq^{\mu_{0}+\lambda})\overline{f(vq^{\mu_{0}+\lambda})}\neq f^{(\mu_{0}+\lambda+\rho_{3})}(uq^{\mu_{0}}+vq^{\mu_{0}+\lambda})\overline{f^{(\mu_{0}+\lambda+\rho_{3})}(vq^{\mu_{0}+\lambda})}.$
+La faible propriété de petite propagation (2) donne alors $|\mathcal{W}_{\lambda}|\ll q^{\mu_{2}-\mu_{0}-\rho_{3}+\log(\rho_{3})}$ et permet de démontrer le lemme. ∎
+Nous n’avons plus qu’à réunir les équations (41), (42) et (44) et à utiliser $\mu_{2}=\mu+2\rho$, $\mu_{1}=\mu-2\rho$ et $\mu_{0}=\mu_{1}-2\rho^{\prime}$ pour obtenir :
+$\displaystyle|S_{II}(\vartheta)|^{4}$ $\displaystyle\ll\max(\log(q^{\mu-2(\rho+\rho^{\prime})}),\tau(q^{\mu-2(\rho+\rho^{\prime})}))q^{4(\mu+\nu)-2\rho+2\log\rho}$
+(45)   $\displaystyle\quad+\max(\tau(q),\log q)(\mu+\nu)^{\omega(q)}q^{4(\mu+\nu)-2\rho^{\prime}+\log(\mu-2\rho)}$
+(46)   $\displaystyle\quad+q^{3(\mu+\nu)}(\log q)^{3}(\mu+\nu)^{3}q^{\mu+\nu+3(2(\rho+\rho^{\prime}))+2\rho}(q^{-\nu}+q^{-\mu_{2}})$
+(47)   $\displaystyle\quad+q^{3\mu+3\nu}\Big[q^{\mu+\nu+2\rho^{\prime}}(\gamma(2\rho+2\rho^{\prime})-2\rho^{\prime})\,q^{-\frac{\gamma(2\rho+2\rho^{\prime})-2\rho^{\prime}}{2}}+q^{-\rho}\log q^{\rho})\Big.$
+$\displaystyle\quad\quad\quad\Big.(\tau(q^{4\rho})+q^{4\rho-\nu}\log q^{4\rho})\Big]$
+En utilisant $\gamma(x)\leq x/2$ (($26$) de [15]) et $\nu\geq 6\rho$, on obtient
+$\eqref{grosse equa SII rose}\ll q^{4(\mu+\nu)+3/2(\mu_{1}-\mu_{0})-\gamma(2\rho)}\log(q^{\rho})\tau(q)(\mu_{2}-\mu_{1})^{\omega(q)}.$
+Notre estimation de $|S_{II}|^{4}$ devient de la même forme que celle trouvée dans [15], on peut alors déduire, en faisant les mêmes choix qu’eux :
+(48)  $|S_{II}(\vartheta)|^{4}\ll\max(\tau(q)\log q,(\log q)^{3})(\mu+\nu)^{2+\log q+\max(\omega(q),2)}q^{4\mu+4\nu-\gamma(2\lfloor\mu/15\rfloor)}.$
+En rappelant $q^{\mu+\nu-1}\leq x<q^{\mu+\nu}$, en utilisant le Lemme $1$ de [14] avec les estimations (38) et (48), nous obtenons :
+$\left|\displaystyle\sum_{x/q<n\leq x}\Lambda(n)f(n)e(\vartheta n)\right|\ll\left(\log x\right)^{2}\left(S_{I}+S_{II}\right),$
+or par l’estimation (38)
+$S_{I}(\vartheta)\ll(\log q)^{5/2}(\mu+\nu)^{2+\log q}q^{\mu+\nu-\frac{\gamma((\mu+\nu)/3))}{2}}$
+et par l’estimation (48)
+$|S_{II}(\vartheta)|\ll\max(\tau(q)\log q,(\log q)^{3})^{1/4}(\mu+\nu)^{1/2+\log q/4+\max(\omega(q),2)/4}q^{\mu+\nu-\gamma(2\lfloor\mu/15\rfloor)/20},$
+nous pouvons conclure la preuve de ce théorème comme le font Mauduit et Rivat.
+7. Applications
+Dans cette partie nous appliquons les résultats des parties 4 et 5 pour obtenir une large classe de fonctions qui vérifient un théorème des nombres premiers.
+Nous avons vu que si une fonction vérifiait la faible propriété de petite propagation et la propriété de Fourier (19), alors elle vérifiait la majoration (3). De plus, nous avons vu dans la partie 4 que les fonctions associées aux suites $\beta$-récursives vérifiaient la faible propriété de petite propagation (Proposition 4.1). Enfin, nous avons vu dans la partie 5, que, pour une fonction associée à une suite $\beta$-récursive, vérifier la propriété de Fourier (19) revenait à trouver $\alpha$ réel et $\omega_{1}$, $\omega_{2}$ de taille $\beta-1$ de même suffixes, et $k_{1}$ et $k_{2}$ de telle sorte que
+(49)  $\alpha\left(g(\omega_{1}\cdot k_{1})-g(\omega_{1}\cdot k_{2})-g(\omega_{2}\cdot k_{1})+g(\omega_{2}\cdot k_{2})\right)\notin\mathbb{Z}.$
+Nous notons $K=K(g,\omega_{1},\omega_{2},k_{1},k_{2})=g(\omega_{1}\cdot k_{1})-g(\omega_{1}\cdot k_{2})-g(\omega_{2}\cdot k_{1})+g(\omega_{2}\cdot k_{2})$.
+Nous allons ici donner des exemples de suites $\beta$-récursives, et montrer que pour certains $k_{1},k_{2},\omega_{1},\omega_{2}$ leurs fonctions de propagations vérifient (49) si et seulement si $\alpha$ n’est pas un entier. Il y a deux grandes classes de fonctions, que nous traitons séparément :
+7.1. Nombre d’occurences  Proposition 7.1.
+Soit $k\geq 2$, et soit $B\subset\Sigma_{k}$ tel que $\exists\,\omega\in B$ de sorte que
+(50)  $\exists\,l_{1}:l_{1}\cdot\underline{\omega}_{(k-1)}\notin B,$
+(51)  $\exists\,l_{2}:\overline{\omega}^{(k-1)}\cdot l_{2}\notin B,$
+et
+(52)  $l_{1}\cdot\epsilon_{k-2}(\omega)\ldots\cdot\epsilon_{1}(\omega)\cdot l_{2}\notin B.$
+Soit $(a(n))_{n\in\mathbb{N}}$ une suite $k$-récursive de fonction de propagation $g=\displaystyle\sum_{\chi\in B}\mathds{1}_{\chi}.$ Alors $K=1$ et $(a_{n})_{n\in\mathbb{N}}$ vérifie un théorème des nombres premiers.    Démonstration.
+En choisissant $\omega_{1}=\overline{\omega}^{(k-1)}$, $\omega_{2}=l_{1}\cdot\epsilon_{k-2}(\omega)\ldots\cdot\epsilon_{1}(\omega)$, $k_{1}=\epsilon_{0}(\omega)$, $k_{2}=l_{2}$ , on a $\omega_{1}\cdot k_{1}=\omega$ et donc :
+$K=g(\omega)-g(\overline{\omega}^{(k-1)}\cdot l_{2})-g(l_{1}\cdot\underline{\omega}_{(k-1)})+g(l_{1}\cdot\epsilon_{k-2}(\omega)\ldots\cdot\epsilon_{1}(\omega)\cdot l_{2})=1.$
+∎
+De ce résultat a priori tautologique, on tire de nombreuses conséquences. Le fait que $K$ soit égal à $1$ implique que (49) est équivalente à $\alpha$ non entier, ou encore que les suites $\beta$-récursives ayant une fonction de propagation correspondant aux conditions de la Proposition 7.1 vérifient la propriété de Fourier (19) si et seulement si $\alpha$ n’est pas un entier.
+Or ce type de fonction recouvre de nombreux cas classiques. Par exemple :
+(I)
+Si on prend $B=\{\omega\}$, alors il est clair qu’il existe $\omega\in B$ vérifiant (50), (51) et (52), et si on pose $a(k)=0$ pour tout $k<q^{|\omega|}$, on trouve les suites qui comptent le nombre d’occurrences d’un mot quelconque de taille supérieure ou égale à $2$.
+(II)
+Soit $k\geq 1$. Si on prend $B=\{a\cdot\gamma\cdot b,\gamma\in\Sigma_{k}\}$, on trouve alors que $g=\mathds{1}_{a\cdot z\cdot b}$, et donc le nombre d’occurrences des mots de la forme $aZb$ où $Z$ est un mot arbitraire. En particulier $q=2,a=1,b=1$ donne la suite introduite par Allouche et Liardet dans [1]. On peut l’améliorer de sorte à assigner des lettres fixes entre les deux extremités en posant $B=\{a_{0}\cdot\gamma_{0}\cdot a_{1}\cdots\gamma_{k}\cdot a_{k+1},\,\gamma_{i}\in\Sigma_{\zeta(i)}\,\forall 0\leq i\leq k\}$, où $\zeta$ est une fonction de $\mathbb{N}$ dans $\mathbb{N}$ arbitraire.
+(III)
+Si on suppose qu’on n’est pas dans le cas $q=\beta=2$, on peut prendre $B=\displaystyle\bigcup_{a\in\Sigma_{1}}\{a\cdot\ldots\cdot a\}$ pour compter le nombre d’occurence des mots de même taille et ayant une seule lettre, comme $000$, $111$ et $222$ pour $q=3$ et $k=3$ .
+Notre condition (49) permet de traiter de nombreux cas classiques. En revanche la suite $(a(n))_{n\in\mathbb{N}}$ qui compte le nombre de mots $00$ et $11$ dans l’écriture de $n$ en base $2$ n’entre pas dans ce cadre. En effet, sous ces conditions, la fonction de propagation $g(a\cdot b)$ vaut $1$ si et seulement si $a=b=0$ ou $a=b=1$ et alors quels que soient $\omega_{1}$, $\omega_{2}$ de taille $1$ et $k_{1},k_{2}$ de taille $1$, on a
+$\displaystyle|K|$ $\displaystyle=|g(\omega_{1}\cdot k_{1})-g(\omega_{2}\cdot k_{1})-g(\omega_{1}\cdot k_{2})+g(\omega_{2}\cdot k_{2})|$
+$\displaystyle=|g(00)-g(01)-g(10)+g(11)|$
+$\displaystyle=2\equiv 0\bmod 2,$
+et $\alpha=1/2$ est également une valeur proscrite.
+7.2. Polynômes sur les chiffres
+Dans cette sous-partie, nous résolvons partiellement la question posée par Kalai [12] à travers la démonstration du Théorème 3.5.   Demonstration du Théorème 3.5.
+Soit $(x_{k-1},\ldots,x_{1})\in\{0,1,\ldots,q-1\}^{k-1}$ tel que
+$P_{1}(1,x_{k-1},\ldots,x_{1},1)=1.$
+On pose $g(\omega)=P(\epsilon_{i+k}(n),\ldots,\epsilon_{i}(n))$ et $\omega_{1}=1\cdot x_{k-1}\cdot x_{k-2}\cdots x_{1}$, $\omega_{2}=0\cdot x_{k-1}\cdot x_{k-2}\cdots x_{1}$, $k_{1}=1$ et $k_{2}=0$. Alors
+$\displaystyle K$ $\displaystyle=g(1\cdot x_{k-1}\cdot x_{k-2}\cdots x_{1}\cdot 1)-g(1\cdot x_{k-1}\cdot x_{k-2}\cdots x_{1}\cdot 0)$
+$\displaystyle\quad-g(0\cdot x_{k-1}\cdot x_{k-2}\cdots x_{1}\cdot 1)+g(0\cdot x_{k-1}\cdot x_{k-2}\cdots x_{1}\cdot 0)$
+$\displaystyle=P_{1}(1,x_{k-1},\ldots,x_{1},1)=1,$
+et donc $\eqref{equa pour tout appliquer}\Leftrightarrow\alpha\notin\mathbb{Z}$. Par la Remarque 1.4, le Théorème 3.5 est démontré. ∎
+Le fait qu’on ne puisse pas traiter le cas $P(X_{1},X_{0})=X_{1}+X_{0}$ vient du fait que dans ce cas, quels que soient $x_{0},x_{0}^{\prime},x_{1},x_{1}^{\prime}$
+$\displaystyle|K|$ $\displaystyle=|P(x_{1},x_{0})-P(x_{1}^{\prime},x_{0})-P(x_{1},x_{0}^{\prime})+P(x_{1}^{\prime},x_{0}^{\prime})|$
+$\displaystyle=|x_{1}+x_{0}-x_{1}^{\prime}-x_{0}-x_{1}-x_{0}^{\prime}+x_{1}^{\prime}+x_{0}^{\prime}|$
+$\displaystyle=0$
+et cette remarque vaut pour tout polynôme $P(X_{k},\ldots,X_{0})$ bilinéaire en $X_{k}$ et $X_{0}$.
+Références
+[1]  J.-P. Allouche et P. Liardet, Generalized Rudin–Shapiro sequences, Acta Arith. 60 (1991), 1–27.
+[2]  J.-P. Allouche et J. Shallit, Automatic sequences. Theory, applications, generalizations. Cambridge University Press, Cambridge, 2004.
+[3]  J. Bourgain, Möbius–Walsh correlation bounds and an estimate of Mauduit and Rivat, J. Anal. Math. 119 (2013), 147–163.
+[4]  E. Cateland, Suites digitales et suites $k$-régulières, Ph.D. thesis, Université Bordeaux I, 1992.
+[5]  M. Drmota, C. Mauduit et J. Rivat, The sum-of-digits function of polynomial sequences, J. London Math. Soc. 84 (2011), 81–102.
+[6]  M. Drmota, C. Mauduit et J. Rivat, The Thue–Morse sequence along squares is normal, http ://www.dmg.tuwien.ac.at/drmota/alongsquares.pdf (2015), manuscript.
+[7]  A. O. Gelfond, Sur les nombres qui ont des propriétés additives et multiplicatives données, Acta Arith. 13 (1967/1968), 259–265.
+[8]  E. Grant, J. Shallit et T. Stoll, Bounds for the discrete correlation of infinite sequences on $k$ symbols and generalized Rudin–Shapiro sequences, Acta Arith. 140 (2009), 345–368.
+[9]  B. Green, On (not) computing the Mobius function using bounded depth circuit, Combinatorics, Probability and Computing 21 (2012), 942–951
+[10]  H.Iwaniec, E.Kowalski, Analytic number theory, American Mathematical Society, Colloquium Publications Volume 53
+[11]  G. Kalai, Walsh Fourier Transform of the Möbius function, http ://mathoverflow.net/questions/57543/walsh- fourier-transform-of-the-mobius-function (2011).
+[12]  G. Kalai, Möbius Randomness of the Rudin–Shapiro Sequence,  http ://mathoverflow.net/questions/97261/mobius- randomness-of-the-rudin-shapiro-sequence (2012).
+[13]  B. Martin, C. Mauduit et J. Rivat, Théorème des nombres premiers pour les fonctions digitales, Acta Arith. 165 (2014), 11–45.
+[14]  C. Mauduit et J. Rivat, Sur un problème de Gelfond : la somme des chiffres des nombres premiers, Ann. of Math. (2) 171 (2010), 1591–1646.
+[15]  C. Mauduit et J. Rivat, Prime numbers along Rudin–Shapiro sequences, J. Eur. Math. Soc. 17 (2015), 2595–2642.
+[16]  C. Müllner, communication personnelle.
+[17]  M. Queffelec, Une nouvelle propriété des suites de Rudin–Shapiro, Ann. Inst. Fourier (Grenoble) 37 (1987), no. 2, 115–138.
+[18]  W. Rudin, Some theorems on Fourier coefficients, Proc. Amer. Math. Soc. 10 (1959), 855–859.
+[19]  H. S. Shapiro, Extremal Problems for Polynomials and Power Series, PhD thesis, M.I.T., 1951.
+[20]  J. Vaaler, Some extremal functions in Fourier analysis, Bull. Amer. Math. Soc. 12 (1985), 183–216.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

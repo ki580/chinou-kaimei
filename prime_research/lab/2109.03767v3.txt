@@ -1,0 +1,1199 @@
+Odd moments in the distribution of primes              Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+2 Three-term integer sums: Proof of Theorem
+2.1 Preparing for the proof of Theorem
+2.2 Bounding $T_{1}$: terms with $gx\geq h$
+2.3 Bounding $T_{2}$: terms with $gx,gy,gz$ small and $a_{2},a_{3}$ large
+2.4 Bounding $T_{3}$: terms with $gx,gy,gz$ small and each $a_{i}$ small
+3 Function Field Analogues: Proof of Theorem
+3.1 The analog of [14] in the function field setting
+4 The fifth moment of reduced residues in the function field setting
+4.1 Proof of Theorem
+4.2 Proof of Corollary : Bounds on $R_{k}(q^{h})$
+5 Numerical Evidence for Odd Moments
+6 Toy Models and Open Problems
+References      License: CC BY 4.0   arXiv:2109.03767v3 [math.NT] 29 Jul 2024
+Odd moments in the distribution of primesThanks: The author is supported by NSF GRFP grant DGE-1656518, and would like to thank Kannan Soundararajan for many helpful comments and discussions, as well as Régis de la Bretèche, Alexandra Florea, Andrew Granville, Zeev Rudnick, Yuval Wigderson, and the anonymous referee for helpful feedback.   Vivian Kuperberg  Address: Department of Mathematics, Stanford University, Stanford, CA, USA  Email address: viviank@stanford.edu  Abstract.
+Montgomery and Soundararajan showed that the distribution of $\psi(x+H)-\psi(x)$, for $0\leq x\leq N$, is approximately normal with mean $\sim H$ and variance $\sim H\log(N/H)$, when $N^{\delta}\leq H\leq N^{1-\delta}$. Their work depends on showing that sums $R_{k}(h)$ of $k$-term singular series are $\mu_{k}(-h\log h+Ah)^{k/2}+O_{k}(h^{k/2-1/(7k)+\varepsilon})$, where $A$ is a constant and $\mu_{k}$ are the Gaussian moment constants. We study lower-order terms in the size of these moments. We conjecture that when $k$ is odd, $R_{k}(h)\asymp h^{(k-1)/2}(\log h)^{(k+1)/2}$. We prove an upper bound with the correct power of $h$ when $k=3$, and prove analogous upper bounds in the function field setting when $k=3$ and $k=5$. We provide further evidence for this conjecture in the form of numerical computations.
+1. Introduction
+What is the distribution of primes in short intervals? Cramér [2] modeled the indicator function of the sequence of primes by independent random variables $X_{n}$, for $n\geq 3$, which are $1$ (“$n$ is prime”) with probability $\frac{1}{\log n}$, and $0$ (“$n$ is composite”) with probability $1-\frac{1}{\log n}$. Cramér’s model predicts that the distribution of $\psi(n+h)-\psi(n)$, a weighted count of the number of primes in an interval of size $h$ starting at $n$, follows a Poisson distribution when $n$ varies in $[1,N]$ and when $h\asymp\log N$. Gallagher [6] proved that this follows from a quantitative version of the Hardy-Littlewood prime $k$-tuple conjecture: namely, that if $\mathcal{D}=\{d_{1},d_{2},\dots,d_{k}\}$ is a set of $k$ distinct integers, then
+$\sum_{n\leq N}\prod_{i=1}^{k}\Lambda(n+d_{i})=(\mathfrak{S}(\mathcal{D})+o(1))N,$
+where $\mathfrak{S}(\mathcal{D})$ is the singular series, a constant dependent on $\mathcal{D}$ given by
+$\mathfrak{S}(\mathcal{D})=\prod_{p}\left(1-\frac{1}{p}\right)^{-k}\left(1-\frac{\nu_{p}(\mathcal{D})}{p}\right),$
+where $\nu_{p}(\mathcal{D})$ denotes the number of distinct residue classes modulo $p$ among the elements of $\mathcal{D}$. The singular series is also given by the formula
+(1)  $\mathfrak{S}(\mathcal{D})=\sum_{\begin{subarray}{c}q_{1},\dots,q_{k}\\
+1\leq q_{i}<\infty\end{subarray}}\left(\prod_{i=1}^{k}\frac{\mu(q_{i})}{\phi(q_{i})}\right)\sum_{\begin{subarray}{c}a_{1},\dots,a_{k}\\
+1\leq a_{i}\leq q_{i}\\
+(a_{i},q_{i})=1\\
+\sum a_{i}/q_{i}\in{\mathbb{Z}}\end{subarray}}e\left(\sum_{i=1}^{k}\frac{a_{i}d_{i}}{q_{i}}\right).$
+The Hardy-Littlewood prime $k$-tuple conjectures give us a better lens through which to understand the distribution of primes: by understanding sums of singular series. For example, Gallagher used the estimate that
+$\sum_{\mathcal{D}\subset[1,h]}\mathfrak{S}(\mathcal{D})\sim\sum_{\mathcal{D}\subset[1,h]}1$
+to prove that the Hardy-Littlewood conjectures imply Poisson behavior in intervals of logarithmic length. Our concern is the distribution of primes in somewhat longer intervals; namely, those of size $H$ where $H=o(N)$ and $H/\log N\to\infty$ as $N\to\infty$. In this setting, the Cramér model would predict that the distribution of $\psi(n+H)-\psi(n)$ for $n\leq N$ is approximately normal, with mean $\sim H$ and variance $\sim H\log N$. However, the Hardy-Littlewood prime $k$-tuple conjecture gives a different answer in this case. In [13], Montgomery and Soundararajan provide evidence based on the Hardy-Littlewood prime $k$-tuple conjectures that the distribution ought to be approximately normal with variance $\sim H\log\frac{N}{H}$. They consider the $K$th moment $M_{K}(N;H)$ of the distribution of primes in an interval of size $H$, given by
+$M_{K}(N;H)=\sum_{n=1}^{N}(\psi(n+H)-\psi(n)-H)^{K}.$
+They conjecture that these moments should be given by the Gaussian moments
+$M_{K}(N;H)=(\mu_{K}+o(1))N\left(H\log\frac{N}{H}\right)^{K/2},$
+where $\mu_{K}=1\cdot 3\cdots(K-1)$ if $K$ is even and $0$ if $K$ is odd, uniformly for $(\log N)^{1+\delta}\leq H\leq N^{1-\delta}$. Their technique relies on more refined estimates of sums of the singular series constants $\mathfrak{S}(\mathcal{D})$. Instead of the von Mangoldt function $\Lambda(n)$, they consider sums of $\Lambda_{0}(n)=\Lambda(n)-1$, where the main term has been subtracted from the beginning. The corresponding form of the Hardy-Littlewood conjecture states that
+$\sum_{n\leq N}\prod_{i=1}^{k}\Lambda_{0}(n+d_{i})=(\mathfrak{S}_{0}(\mathcal{D})+o(1))N$
+as $N\to\infty$, where $\mathfrak{S}_{0}(\mathcal{D})$ is given by
+$\mathfrak{S}_{0}(\mathcal{D})=\sum_{\mathcal{J}\subseteq\mathcal{D}}(-1)^{|\mathcal{D}\setminus\mathcal{J}|}\mathfrak{S}(\mathcal{J}),$
+and in turn
+$\mathfrak{S}(\mathcal{D})=\sum_{\mathcal{J}\subseteq\mathcal{D}}\mathfrak{S}_{0}(\mathcal{J}).$
+We can combine this with Equation 1 to see that
+(2)  $\mathfrak{S}_{0}(\mathcal{D})=\sum_{\begin{subarray}{c}q_{1},\dots,q_{k}\\
+1<q_{i}<\infty\end{subarray}}\left(\prod_{i=1}^{k}\frac{\mu(q_{i})}{\phi(q_{i})}\right)\sum_{\begin{subarray}{c}a_{1},\dots,a_{k}\\
+1\leq a_{i}\leq q_{i}\\
+(a_{i},q_{i})=1\\
+\sum a_{i}/q_{i}\in{\mathbb{Z}}\end{subarray}}e\left(\sum_{i=1}^{k}\frac{a_{i}d_{i}}{q_{i}}\right).$
+Montgomery and Soundararajan considered the sum
+(3)  $R_{k}(h):=\sum_{\begin{subarray}{c}d_{1},\dots,d_{k}\\
+1\leq d_{i}\leq h\\
+d_{i}\text{ distinct}\end{subarray}}\mathfrak{S}_{0}(\mathcal{D}),$
+showing that for any nonnegative integer $k$, for any $h>1$, and for any $\varepsilon>0$,
+(4)  $R_{k}(h)=\mu_{k}(-h\log h+Ah)^{k/2}+O_{k}(h^{k/2-1/(7k)+\varepsilon}),$
+where $A=2-\gamma-\log 2\pi$. Their estimate on $R_{k}(h)$ implies their bound on the moments. For more on the distribution of primes in short intervals, see for example [1] and [7], as well as [13].
+For all $k$, the optimal error term in (4) is expected to be smaller. In the case of the variance, this was studied in [12]. In this paper, we restrict our attention to the cases when $k$ is odd. We conjecture the following, which was mentioned by Lemke Oliver and Soundararajan in [11].   Conjecture 1.1.
+Let $k\geq 3$ be an odd integer, and let $h>1$. With $R_{k}(h)$ defined as above,
+$R_{k}(h)\asymp h^{(k-1)/2}(\log h)^{(k+1)/2}.$
+The conjectured power of $\log h$ here comes from numerical evidence, which we present in Section 5. For $k$ odd, we do not know, even heuristically, which terms contribute to the main term in $R_{k}(h)$; for this reason, we do not know what the constant should be in front of the asymptotic in Conjecture 1.1. Nevertheless, our goal in this paper is to provide evidence for Conjecture 1.1. When $k=3$, we can show an upper bound with the correct power of $h$.   Theorem 1.2.
+For $h\geq 4$ and $R_{3}$ defined in (3),
+$R_{3}(h)\ll h(\log h)^{5}.$
+Another source of evidence for Conjecture 1.1 is the analog of this problem in the function field setting, which is also studied in [10]. As we discuss in Section 3, we can consider analogous questions over ${\mathbb{F}}[T]$ where ${\mathbb{F}}$ is a finite field, instead of over ${\mathbb{Z}}$. To state the analog, we first revisit the techniques of Montgomery and Soundararajan in the integer case. Upon expanding Equation 3 using Equation 2, we get
+$\displaystyle R_{k}(h)$ $\displaystyle=\sum_{\begin{subarray}{c}d_{1},\dots,d_{k}\\
+1\leq d_{i}\leq h\\
+d_{i}\text{ distinct}\end{subarray}}\sum_{\begin{subarray}{c}q_{1},\dots,q_{k}\\
+1<q_{i}<\infty\end{subarray}}\left(\prod_{i=1}^{k}\frac{\mu(q_{i})}{\phi(q_{i})}\right)\sum_{\begin{subarray}{c}a_{1},\dots,a_{k}\\
+1\leq a_{i}\leq q_{i}\\
+(a_{i},q_{i})=1\\
+\sum a_{i}/q_{i}\in{\mathbb{Z}}\end{subarray}}e\left(\sum_{i=1}^{k}\frac{a_{i}d_{i}}{q_{i}}\right)$
+$\displaystyle=\sum_{\begin{subarray}{c}q_{1},\dots,q_{k}\\
+1<q_{i}<\infty\end{subarray}}\left(\prod_{i=1}^{k}\frac{\mu(q_{i})}{\phi(q_{i})}\right)\sum_{\begin{subarray}{c}a_{1},\dots,a_{k}\\
+1\leq a_{i}\leq q_{i}\\
+(a_{i},q_{i})=1\\
+\sum a_{i}/q_{i}\in{\mathbb{Z}}\end{subarray}}\prod_{i=1}^{k}E\left(\frac{a_{i}}{q_{i}}\right),$
+where $E(\alpha)=\sum_{m=1}^{h}e(m\alpha)$. The sums $E(\alpha)$ approximately detect when $\|\alpha\|\leq\frac{1}{h}$.
+This expression for $R_{k}(h)$ is closely related to a quantity studied by Montgomery and Vaughan in [14]. They considered the related problem of the $k$th moment of reduced residues modulo a fixed $q$, given by
+$m_{k}(q;h)=\sum_{n=1}^{q}\Big(\sum_{\begin{subarray}{c}1\leq m\leq h\\
+(m+n,q)=1\end{subarray}}1-h\frac{\phi(q)}{q}\Big)^{k}.$
+The moment $m_{k}$ satisfies $m_{k}(q;h)=q\left(\frac{\phi(q)}{q}\right)^{k}V_{k}(q;h)$, where $V_{k}(q;h)$ is the “singular series sum,”
+$V_{k}(q;h)=\sum_{\begin{subarray}{c}d_{1},\dots,d_{k}\\
+1\leq d_{i}\leq h\end{subarray}}\sum_{\begin{subarray}{c}q_{1},\dots,q_{k}\\
+1<q_{i}|q\end{subarray}}\left(\prod_{i=1}^{k}\frac{\mu(q_{i})}{\phi(q_{i})}\right)\sum_{\begin{subarray}{c}a_{1},\dots,a_{k}\\
+1\leq a_{i}\leq q_{i}\\
+(a_{i},q_{i})=1\\
+\sum a_{i}/q_{i}\in{\mathbb{Z}}\end{subarray}}e\left(\sum_{i=1}^{k}\frac{a_{i}d_{i}}{q_{i}}\right),$
+which differs from $R_{k}(h)$ only in that the $q_{i}$ are now constrained to divide a fixed $q$. In this paper as well as in the work of Montgomery and Soundararajan, estimating $V_{k}(q;h)$ when $q$ is a product of primes $p\leq h^{k+1}$ is a key step towards estimating $R_{k}(h)$. Similarly, understanding $m_{k}(q;h)$ is closely related to understanding $R_{k}(h)$. For example, Conjecture 1.1 predicts that $R_{k}(h)\asymp h^{(k-1)/2}(\log h)^{(k+1)/2}$ when $k$ is odd; this conjecture is closely related to the prediction that when $q$ is a product of primes $p\leq h^{A}$ for a fixed power $A$, and when $k$ is odd, then we should have $m_{k}(q;h)\asymp q(h/(\log h))^{(k-1)/2}$. In [14], Montgomery and Vaughan predict that $m_{k}(q;h)\ll q(h/(\log h))^{(k-1)/2}$ in this setting. In the function field setting, we study an analog of the moments $m_{k}(q;h)$.
+Let ${\mathbb{F}}_{q}$ be a finite field with $q$ elements, and let $Q$ be a fixed monic polynomial in ${\mathbb{F}}_{q}[t]$. Note that $Q$ in the function field case serves the same role as $q$ in the integer case, since $q$ now represents the size of the field. The moment $m_{k}(Q;h)$, an analog of the $k$th moment of reduced residues in short intervals which is defined precisely in (15), is the $k$th moment of the distribution of polynomials that are relatively prime to $Q$ lying in intervals of size $q^{h}$ in the function field $\mathbb{F}_{q}[t]$. In this case an “interval” of size $q^{h}$ centered at a polynomial $G(t)$ consists of all polynomials $F(t)$ such that $F(t)\equiv G(t)\bmod t^{h}$. We can adapt the methods of Montgomery–Vaughan to prove a bound on $m_{k}(Q;h)$ that has the same shape as the bounds of Montgomery–Vaughan and Montgomery–Soundararajan.   Theorem 1.3.
+For any fixed $k\geq 3$ and for $Q\in{\mathbb{F}}_{q}[t]$ squarefree, for $h\geq 2$,
+$m_{k}(Q;h)\ll\begin{cases}|Q|(q^{h})^{k/2}\left(\frac{\phi(Q)}{|Q|}\right)^{k/2}\left(1+(q^{h})^{-1/(k-2)}\left(\frac{\phi(Q)}{|Q|}\right)^{-2^{k}+k/2}\right)&\text{ if }k\text{ is even}\\
+|Q|((q^{h})^{k/2-1/2}+(q^{h})^{k/2-1/(k-2)})\left(\frac{\phi(Q)}{|Q|}\right)^{-2^{k}+k/2}&\text{ if }k\text{ is odd}.\end{cases}$
+The function field exponential sums are cleaner than their integer analogs, making this proof more streamlined than the proof of Montgomery–Vaughan. As a result, the bound is tighter; in fact, for $k=3$, Theorem 1.3 already yields a bound where the exponent of $q^{h}$ is $1$. This is of the same shape as Theorem 1.2, where the exponent of $h$ is $1$.
+Using a more involved argument we can achieve a bound on the fifth moment of reduced residues in short intervals.   Theorem 1.4.
+Let $h\geq 2$ and let $Q=\prod_{\begin{subarray}{c}P\text{irred.}\\
+|P|\leq q^{6h}\end{subarray}}P$. For all $\varepsilon>0$,
+$m_{5}(Q;h)\ll|Q|q^{2h+\varepsilon}.$
+As discussed above, Conjecture 1.1 would predict in the integer case that for $k$ odd and $q=\prod_{p\leq h^{A}}p$, we have $m_{k}(q;h)\asymp q(h/(\log h))^{(k-1)/2}$. In the function field case, we have a polynomial $Q(t)$ in place of the modulus $q$, and an interval of size $q^{h}$ instead of one of size $h$, so the analog of Conjecture 1.1 would predict that $m_{5}(Q;h)\asymp|Q|q^{2h}(\log q^{h})^{-2}$. In particular, Theorem 1.4 matches the exponent of $q^{h}$ in this prediction. Our techniques do not quite succeed in proving such a bound for any higher odd moments, as we note in Section 4. However, we do get as a corollary the following bound on sums of singular series in function fields. The sum $R_{k}(q^{h})$ of singular series in function fields is defined very analogously to the sum $R_{k}(h)$ in the integer setting; a precise definition is given in (19).   Corollary 1.5.
+Let $h\geq 2$ and let $Q=\prod_{\begin{subarray}{c}P\text{ irred.}\\
+|P|\leq q^{6h}\end{subarray}}P$. Then
+$R_{3}(q^{h})\ll V_{3}(Q;h)+q^{h}\left(\frac{|Q|}{\phi(Q)}\right)^{2}\ll q^{h}\left(\frac{|Q|}{\phi(Q)}\right)^{8},$
+and for all $\varepsilon>0$,
+$R_{5}(q^{h})\ll V_{5}(Q;h)+\left(\frac{|Q|}{\phi(Q)}\right)^{21/2}q^{2h}\ll q^{(2+\varepsilon)h}.$
+This paper is organized as follows. In Section 2 we prove Theorem 1.2. In Section 3, we discuss the analogous problem in $\mathbb{F}_{q}[T]$, and adapt the framework of Montgomery and Vaughan to the function field setting to prove Theorem 1.3. In Section 4 we prove Theorem 1.4. Finally, in Section 5 we provide numerical evidence for Conjecture 1.1, and in Section 6 we discuss toy problems, further directions of inquiry, and possible applications of these questions.
+2. Three-term integer sums: Proof of Theorem 1.2
+Our goal is to bound
+$R_{3}(h)=\sum_{\begin{subarray}{c}d_{1},d_{2},d_{3}\\
+1\leq d_{i}\leq h\\
+d_{i}\text{ distinct}\end{subarray}}\mathfrak{S}_{0}(\mathcal{D}).$
+Expanding $\mathfrak{S}_{0}(\mathcal{D})$ as an exponential sum yields
+$R_{3}(h)=\sum_{\begin{subarray}{c}d_{1},d_{2},d_{3}\\
+1\leq d_{i}\leq h\\
+d_{i}\text{ distinct}\end{subarray}}\sum_{\begin{subarray}{c}q_{1},q_{2},q_{3}\\
+1<q_{i}<\infty\end{subarray}}\left(\prod_{i=1}^{3}\frac{\mu(q_{i})}{\phi(q_{i})}\right)\sum_{\begin{subarray}{c}a_{1},a_{2},a_{3}\\
+1\leq a_{i}\leq q_{i}\\
+(a_{i},q_{i})=1\\
+\sum a_{i}/q_{i}\in{\mathbb{Z}}\end{subarray}}e\left(\sum_{i=1}^{3}\frac{a_{i}d_{i}}{q_{i}}\right).$
+Our argument will follow the same thread as that of Montgomery and Soundararajan [13], which in turn relies on the analysis of Montgomery and Vaughan [14] of the distribution of reduced residues. To that end, we consider $V_{3}(q;h)$, which is approximately the third centered moment of the number of reduced residues mod $q$ in an interval of length $h$. Precisely, $V_{3}(q;h)$ is given by
+(5)  $V_{3}(q;h)=\sum_{\begin{subarray}{c}d_{1},d_{2},d_{3}\\
+1\leq d_{i}\leq h\end{subarray}}\sum_{\begin{subarray}{c}q_{1},q_{2},q_{3}\\
+1<q_{i}|q\end{subarray}}\left(\prod_{i=1}^{3}\frac{\mu(q_{i})}{\phi(q_{i})}\right)\sum_{\begin{subarray}{c}a_{1},a_{2},a_{3}\\
+1\leq a_{i}\leq q_{i}\\
+(a_{i},q_{i})=1\\
+\sum a_{i}/q_{i}\in{\mathbb{Z}}\end{subarray}}e\left(\sum_{i=1}^{3}\frac{a_{i}d_{i}}{q_{i}}\right).$
+This is very similar to the above expression for $R_{3}(h)$; the two differences are that the outer sum in $R_{3}(h)$ is taken over distinct $d_{i}$’s, whereas the outer sum for $V_{3}(q;h)$ is not, and that the summands $q_{i}$ range over all integers for $R_{3}(h)$, but are restricted to factors of $q$ for $V_{3}(q;h)$.   Theorem 2.1.
+Let $h\geq 4$ and let $q$ be the product of primes $p\leq h^{4}$. Then
+$V_{3}(q;h)\ll h\left(\log h\right)^{5}.$
+We use Theorem 2.1 to establish Theorem 1.2. In order to derive Theorem 1.2, it suffices to show that terms arising from transforming $V_{3}(q;h)$ into $R_{3}(h)$ do not contribute more than $O(h(\log h)^{5})$; in fact they contribute on the order of $h(\log h)^{2}$, which is the conjectured asymptotic size of $R_{3}(h)$. We begin with this derivation of Theorem 1.2 from Theorem 2.1.
+In order to account for terms where $d_{1},d_{2},d_{3}$ are not necessarily distinct, we make the following definition.   Definition 2.2.
+Let $k\geq 2$, and let $\mathcal{D}=\{d_{1},\dots,d_{k}\}$ be a $k$-tuple of not necessarily distinct integers, and fix $q$ a squarefree integer. Then the singular series at $\mathcal{D}$ with respect to $q$ is given by
+$\mathfrak{S}(\mathcal{D};q):=\sum_{q_{1},\dots,q_{k}|q}\left(\prod_{i=1}^{k}\frac{\mu(q_{i})}{\phi(q_{i})}\right)\sum_{\begin{subarray}{c}a_{1},\dots,a_{k}\\
+1\leq a_{i}\leq q_{i}\\
+(a_{i},q_{i})=1\\
+\sum a_{i}/q_{i}\in{\mathbb{Z}}\end{subarray}}e\left(\sum_{i=1}^{k}\frac{a_{i}d_{i}}{q_{i}}\right).$
+Just as for $\mathfrak{S}(\mathcal{D})$, one can subtract off the main term of $\mathfrak{S}(\mathcal{D};q)$ to define
+$\mathfrak{S}_{0}(\mathcal{D};q):=\sum_{\mathcal{J}\subset\mathcal{D}}(-1)^{|\mathcal{D}\setminus\mathcal{J}|}\mathfrak{S}(\mathcal{J};q).$
+Combining this with the definition for $\mathfrak{S}(\mathcal{D};q)$ yields the formula
+(6)  $\mathfrak{S}_{0}(\mathcal{D};q)=\sum_{1<q_{1},\dots,q_{k}|q}\left(\prod_{i=1}^{k}\frac{\mu(q_{i})}{\phi(q_{i})}\right)\sum_{\begin{subarray}{c}a_{1},\dots,a_{k}\\
+1\leq a_{i}\leq q_{i}\\
+(a_{i},q_{i})=1\\
+\sum a_{i}/q_{i}\in{\mathbb{Z}}\end{subarray}}e\left(\sum_{i=1}^{k}\frac{a_{i}d_{i}}{q_{i}}\right).$
+If the $d_{i}$ are not all distinct, this expression converges for any fixed $q$ but not in the $q\to\infty$ limit. The singular series at $\mathcal{D}$ with respect to $q$ is equal to a finite Euler product.   Lemma 2.3.
+Let $k\geq 2$, and let $\mathcal{D}=\{d_{1},\dots,d_{k}\}$ be a $k$-tuple of not necessarily distinct integers, and fix $q$ a squarefree integer. Then
+$\mathfrak{S}(\mathcal{D};q)=\prod_{p|q}\left(1-\frac{1}{p}\right)^{-k}\left(1-\frac{\nu_{p}(\mathcal{D})}{p}\right),$
+where $\nu_{p}(\mathcal{D})$ is the number of distinct residue classes mod $p$ occupied by elements of $\mathcal{D}$.
+This lemma is proven in [13, Lemma 3]; it is stated there for sets with distinct elements, but their proof holds in this setting as well. They note first that $\mathfrak{S}(\mathcal{D};q)$ is multiplicative in $q$, so that it suffices to check the lemma for primes $p$. For a given prime $p$, they express the condition that $\sum_{i=1}^{k}\frac{a_{i}}{q_{i}}\in{\mathbb{Z}}$ in terms of additive characters mod $p$, and then rearrange to get the result.
+Consider the following expression for $\mathfrak{S}_{0}$, which is [13, Equation (45)]. For all $y\geq h$,
+$\mathfrak{S}_{0}(\mathcal{D})=\sum_{\begin{subarray}{c}q_{1},q_{2},q_{3}\\
+q_{i}>1\\
+p|q_{i}\Rightarrow p\leq y\end{subarray}}\prod_{i=1}^{3}\frac{\mu(q_{i})}{\phi(q_{i})}A(q_{1},q_{2},q_{3};\mathcal{D})+O\left(\frac{(\log y)}{y}\right),$
+where
+$A(q_{1},q_{2},q_{3};\mathcal{D})=\sum_{\begin{subarray}{c}a_{1},a_{2},a_{3}\\
+1\leq a_{i}\leq q_{i}\\
+(a_{i},q_{i})=1\\
+\sum a_{i}/q_{i}\in{\mathbb{Z}}\end{subarray}}e\left(\sum_{i=1}^{3}\frac{d_{i}a_{i}}{q_{i}}\right).$
+Apply this to $R_{3}(h)$ with $y=h^{4}$ and $q=\prod_{p\leq y}p$ to get
+$\displaystyle R_{3}(h)$ $\displaystyle=\sum_{\begin{subarray}{c}q_{1},q_{2},q_{3}\\
+q_{i}>1\\
+q_{i}|q\end{subarray}}\prod_{i=1}^{3}\frac{\mu(q_{i})}{\phi(q_{i})}S(q_{1},q_{2},q_{3};h)+O(1),$
+where
+$S(q_{1},q_{2},q_{3};h):=\sum_{\begin{subarray}{c}d_{1},d_{2},d_{3}\\
+1\leq d_{i}\leq h\\
+d_{i}\text{ distinct}\end{subarray}}A(q_{1},q_{2},q_{3};\{d_{1},d_{2},d_{3}\})=\sum_{\begin{subarray}{c}d_{1},d_{2},d_{3}\\
+1\leq d_{i}\leq h\\
+d_{i}\text{ distinct}\end{subarray}}\sum_{\begin{subarray}{c}a_{1},a_{2},a_{3}\\
+1\leq a_{i}\leq q_{i}\\
+(a_{i},q_{i})=1\\
+\sum a_{i}/q_{i}\in{\mathbb{Z}}\end{subarray}}e\left(\sum_{i=1}^{3}\frac{d_{i}a_{i}}{q_{i}}\right).$
+If the condition that the $d_{i}$ should be distinct were omitted, then the main term in $R_{3}(h)$ would be exactly $V_{3}(q;h)$. So, it suffices to remove this condition.
+Put $\delta_{i,j}=1$ if $d_{i}=d_{j}$ and $0$ otherwise, so that
+$\prod_{1\leq i<j\leq 3}(1-\delta_{i,j})=\begin{cases}1&\text{ if the $d_{i}$ are all pairwise distinct}\\
+0&\text{ otherwise},\end{cases}$
+and
+$S(q_{1},q_{2},q_{3};h)=\sum_{\begin{subarray}{c}d_{1},d_{2},d_{3}\\
+1\leq d_{i}\leq h\end{subarray}}\left(\prod_{1\leq i<j\leq 3}(1-\delta_{i,j})\right)\sum_{\begin{subarray}{c}a_{1},a_{2},a_{3}\\
+1\leq a_{i}\leq q_{i}\\
+(a_{i},q_{i})=1\\
+\sum a_{i}/q_{i}\in{\mathbb{Z}}\end{subarray}}e\left(\sum_{i=1}^{3}\frac{d_{i}a_{i}}{q_{i}}\right).$
+Expanding the product over the $\delta_{i,j}$ yields
+$1-\delta_{1,2}-\delta_{1,3}-\delta_{2,3}+\delta_{1,2}\delta_{2,3}+\delta_{1,3}\delta_{1,2}+\delta_{2,3}\delta_{1,3}-\delta_{1,2}\delta_{2,3}\delta_{1,3}.$
+Note that the last four terms each require precisely that $d_{1}=d_{2}=d_{3}$ in order to be nonzero; each of these can be written as $\delta_{1,2,3}$, so that their sum is $2\delta_{1,2,3}$. The following lemma addresses the contribution of these last four terms.   Lemma 2.4.
+Let $h\geq 4$ be an integer. Then
+$2\sum_{d\leq h}\sum_{\begin{subarray}{c}q_{1},q_{2},q_{3}\\
+q_{i}>1\\
+q_{i}|q\end{subarray}}\prod_{i=1}^{3}\frac{\mu(q_{i})}{\phi(q_{i})}\sum_{\begin{subarray}{c}a_{1},a_{2},a_{3}\\
+1\leq a_{i}\leq q_{i}\\
+(a_{i},q_{i})=1\\
+\sum a_{i}/q_{i}\in{\mathbb{Z}}\end{subarray}}e\left(\sum_{i=1}^{3}\frac{da_{i}}{q_{i}}\right)=2h\left(\frac{q}{\phi(q)}\right)^{2}-6h\frac{q}{\phi(q)}+4h.$      Proof.
+Note that the left-hand expression is precisely $2\sum_{d\leq h}\mathfrak{S}_{0}(\{d,d,d\};q)$. Expanding $\mathfrak{S}_{0}$ and applying Lemma 2.3 yields
+$\displaystyle 2\sum_{d\leq h}\mathfrak{S}_{0}(\{d,d,d\};q)$ $\displaystyle=2\sum_{d\leq h}(\mathfrak{S}(\{d,d,d\};q)-3\mathfrak{S}(\{d,d\};q)+3\mathfrak{S}(\{d\};q)-1)$
+$\displaystyle=2\sum_{d\leq h}\left(\prod_{p|q}\left(1-\frac{1}{p}\right)^{-2}-3\prod_{p|q}\left(1-\frac{1}{p}\right)^{-1}+2\right)$
+$\displaystyle=2h\frac{q^{2}}{\phi(q)^{2}}-6h\frac{q}{\phi(q)}+4h,$
+as desired. ∎
+Now consider the contribution to $R_{3}(h)$ from the terms $-\delta_{1,2}$, $-\delta_{1,3}$, and $-\delta_{2,3}$. Via relabeling, it suffices to only consider the term with $-\delta_{1,2}$, which is nonzero when $d_{1}=d_{2}$ and otherwise $0$.   Lemma 2.5.
+Let $h\geq 4$ be an integer. Then
+$\displaystyle\sum_{d,d_{3}\leq h}\sum_{\begin{subarray}{c}q_{1},q_{2},q_{3}\\
+q_{i}>1\\
+q_{i}|q\end{subarray}}\prod_{i=1}^{3}\frac{\mu(q_{i})}{\phi(q_{i})}$ $\displaystyle\sum_{\begin{subarray}{c}a_{1},a_{2},a_{3}\\
+1\leq a_{i}\leq q_{i}\\
+(a_{i},q_{i})=1\\
+\sum a_{i}/q_{i}\in{\mathbb{Z}}\end{subarray}}e\left(d\left(\frac{a_{1}}{q_{1}}+\frac{a_{2}}{q_{2}}\right)\right)e\left(\frac{d_{3}a_{3}}{q_{3}}\right)$
+$\displaystyle=\left(\frac{q}{\phi(q)}-2\right)\left(h\frac{q}{\phi(q)}-h\log h+Bh+O(h^{1/2+\varepsilon})\right)$      Proof.
+As in the previous lemma, we note that the left-hand side is $\sum_{d,d_{3}\leq h}\mathfrak{S}_{0}(\{d,d,d_{3}\};q)$. We again expand and apply Lemma 2.3, to get
+$\displaystyle\sum_{d,d_{3}\leq h}\mathfrak{S}_{0}(\{d,d,d_{3}\};q)$ $\displaystyle=\sum_{d,d_{3}\leq h}(\mathfrak{S}(\{d,d,d_{3}\};q)-2\mathfrak{S}(\{d,d_{3}\};q)-\mathfrak{S}(\{d,d\};q)+2)$
+$\displaystyle=\left(\frac{q}{\phi(q)}-2\right)\left(\sum_{d,d_{3}\leq h}\mathfrak{S}(\{d,d_{3}\};q)-h^{2}\right).$
+By [13, Lemma 4],
+$\sum_{d,d_{3}\leq h}\mathfrak{S}(\{d,d_{3}\};q)=\sum_{q_{1}|q}\frac{\mu(q_{1})^{2}}{\phi(q_{1})^{2}}\sum_{\begin{subarray}{c}1\leq a\leq q_{1}\\
+(a,q_{1})=1\end{subarray}}\left|E\left(\frac{a}{q_{1}}\right)\right|^{2}=h\frac{q}{\phi(q)}+h^{2}-h\log h+Bh+O(h^{1/2+\varepsilon}),$
+with $B=1-\gamma-\log 2\pi$. Thus our expression becomes
+$=\left(\frac{q}{\phi(q)}-2\right)\left(h\frac{q}{\phi(q)}-h\log h+Bh+O(h^{1/2+\varepsilon})\right),$
+as desired. ∎
+Combining these computations yields
+$\displaystyle R_{3}(h)=V_{3}(q;h)$ $\displaystyle+2h\left(\frac{q}{\phi(q)}\right)^{2}-6h\frac{q}{\phi(q)}+4h$
+$\displaystyle-3\left(\frac{q}{\phi(q)}-2\right)\left(h\frac{q}{\phi(q)}-h\log h+Bh+O(h^{1/2+\varepsilon})\right)$
+$\displaystyle=V_{3}(q;h)$ $\displaystyle-h\left(\frac{q}{\phi(q)}\right)^{2}+3h\log h\frac{q}{\phi(q)}-3Bh\frac{q}{\phi(q)}$
+$\displaystyle-6h\log h+6Bh+4h+O\left(h^{1/2+\varepsilon}\frac{q}{\phi(q)}\right)$
+By Theorem 2.1, $V_{3}(q;h)\ll h(\log h)^{5},$ so $R_{3}(h)\ll h(\log h)^{5}$, which completes the proof of Theorem 1.2.
+2.1. Preparing for the proof of Theorem 2.1
+The rest of this section will be devoted to the proof of Theorem 2.1; here we begin by fixing some notation and proving several preparatory lemmas. Specifically, Lemmas 2.8, 2.9, 2.11, and 2.10 are general results on adding integer reciprocals along hyperplanes. Lemmas 2.12, 2.13, and 2.14 rely on these general results to prove bounds on specific sums that will appear in the proof of Theorem 2.1.
+We begin with a reparametrization of variables into a system of common divisors. Let $(q_{1},q_{2},q_{3})$ be a triple in the sum in (5) defining $V_{3}(q;h)$. The contribution of the $(q_{1},q_{2},q_{3})$ term to $V_{3}(q;h)$ is zero unless there are nontrivial solutions to
+$\frac{a_{1}}{q_{1}}+\frac{a_{2}}{q_{2}}+\frac{a_{3}}{q_{3}}\in\mathbb{Z},$
+or equivalently
+$a_{1}q_{2}q_{3}+a_{2}q_{1}q_{3}+a_{3}q_{1}q_{2}\equiv 0\bmod q_{1}q_{2}q_{3},$
+where $(a_{i},q_{i})=1$ for all $i$. This implies that $q_{1}|q_{2}q_{3}$ (and likewise $q_{2}|q_{1}q_{3}$ and $q_{3}|q_{1}q_{2}$), since reducing mod $q_{1}$ shows that $a_{1}q_{2}q_{3}\equiv 0\bmod q_{1}$, and by assumption $(a_{1},q_{1})=1$. Since $q$ is squarefree, so are $q_{1},q_{2},$ and $q_{3}$, so we can reparametrize as follows. Let $g=\gcd(q_{1},q_{2},q_{3})$ be the product of all primes dividing all three $q_{i}$’s. Define $x=\gcd(q_{2}/g,q_{3}/g)$, $y=\gcd(q_{1}/g,q_{3}/g)$, and $z=\gcd(q_{1}/g,q_{2}/g)$. Then $q_{1}=gyz$, $q_{2}=gxz$, and $q_{3}=gxy$, with $g,x,y,z$ pairwise coprime and squarefree. This reparametrization is the same as writing the system of relative greatest common divisors for $q_{1},q_{2}$, and $q_{3}$; see for example [3] for more details.
+Then
+$V_{3}(q;h)=\sum_{\begin{subarray}{c}g,x,y,z|q\\
+gxy,gxz,gyz>1\end{subarray}}\frac{\mu(g)\mu(gxyz)^{2}}{\phi(g)\phi(gxyz)^{2}}\sum_{\begin{subarray}{c}a_{1},a_{2},a_{3}\\
+0\leq a_{1}<gyz,\dots\\
+(a_{1},gyz)=\cdots=1\\
+\tfrac{a_{1}}{gyz}+\tfrac{a_{2}}{gxz}+\tfrac{a_{3}}{gxy}\in{\mathbb{Z}}\end{subarray}}E\left(\frac{a_{1}}{gyz}\right)E\left(\frac{a_{2}}{gxz}\right)E\left(\frac{a_{3}}{gxy}\right).$
+We start by taking absolute values, using the bound that for all $0\leq\alpha<1$, $|E(\alpha)|\leq F(\alpha)$, where
+(7)  $F(\alpha):=\min\{h,\|\alpha\|^{-1}\},$
+so that
+(8)  $V_{3}(q;h)\leq\sum_{\begin{subarray}{c}g,x,y,z|q\\
+gxy,gxz,gyz>1\end{subarray}}\frac{\mu(gxyz)^{2}}{\phi(g)\phi(gxyz)^{2}}\sum_{\begin{subarray}{c}a_{1},a_{2},a_{3}\\
+0\leq a_{1}<gyz,\dots\\
+(a_{1},gyz)=\cdots=1\\
+\sum a_{1}/gyz\in{\mathbb{Z}}\end{subarray}}F\left(\frac{a_{1}}{gyz}\right)F\left(\frac{a_{2}}{gxz}\right)F\left(\frac{a_{3}}{gxy}\right).$
+We now split the sum $V_{3}(q;h)$ into three different sums, addressed separately. Let $T_{1}$ consist of all terms $g,x,y,z$ in (8) with $gx\geq h$. Let $T_{2}$ consist of all terms $g,x,y,z$ in (8) with $gx<h$, $gy<h$, and $gz<h$, and $\left\|\frac{a_{2}}{q_{2}}\right\|,\left\|\frac{a_{3}}{q_{3}}\right\|>\frac{1}{h}$. Finally, let $T_{3}$ consist of all terms $g,x,y,z$ in (8) with $gx<h$, $gy<h$, and $gz<h$ as well as the constraints that $\left\|\frac{a_{1}}{gyz}\right\|\leq\frac{2}{h}$, $\left\|\frac{a_{2}}{gxz}\right\|\leq\frac{2}{h}$, and $\left\|\frac{a_{3}}{gxy}\right\|\leq\frac{2}{h}$.
+We claim that, after permuting the names of the variables as necessary, each term $g,x,y,z,a_{1},a_{2},a_{3}$ is contained in sums for $T_{1}$, $T_{2}$, or $T_{3}$. Terms where any of $gx$, $gy$, or $gz$ are $\geq h$ are included in a copy of $T_{1}$. For remaining terms we have $gx<h$, $gy<h$, and $gz<h$. If two of the three fractions $\frac{a_{i}}{q_{i}}$ satisfy $\left\|\frac{a_{i}}{q_{i}}\right\|\leq\frac{1}{h}$ (say $i=1,2$), then the third one must satisfy $\left\|\frac{a_{3}}{q_{3}}\right\|\leq\frac{2}{h}$ because $\frac{a_{1}}{q_{1}}+\frac{a_{2}}{q_{2}}+\frac{a_{3}}{q_{3}}\in\mathbb{Z}$; therefore, these terms are included up to permutation of indices in $T_{3}$. The remaining terms must be included, up to permuting the indices, in $T_{2}$. This implies in particular that
+$V_{3}(q;h)\ll T_{1}+T_{2}+T_{3}.$
+We will show in Lemmas 2.15, 2.16, and 2.17 respectively that $T_{1}\ll h(\log h)^{5}$, that $T_{2}\ll h(\log h)^{4}(\log\log h)^{2}$, and that $T_{3}\ll h(\log h)^{4}(\log\log h)^{2}$, which completes the proof of Theorem 2.1.
+In what follows, it will be helpful for us to approximate fractions $\frac{a}{q}$ by a nearby multiple of $\frac{1}{h}$; to do so, we make the following definition.   Definition 2.6.
+Fix $h\geq 4$. Let $q>1$ and let $1\leq a<q$ with $(a,q)=1$. If $q>h$, the $h$-approximate numerator $n(a,q)$ is defined to as
+$n(a,q)=\left\lceil h\|a/q\|\right\rceil=\begin{cases}\left\lceil\frac{ha}{q}\right\rceil&\text{ if }\frac{a}{q}\leq\frac{1}{2}\\
+\\
+h-\left\lfloor\frac{ha}{q}\right\rfloor&\text{ if }\frac{a}{q}>\frac{1}{2}.\end{cases}$
+Meanwhile, if $q\leq h$, the $h$-approximate numerator $n(a,q)$ is defined to be $a$ itself.
+For example, if $q>h$ and $\frac{1}{h}<\frac{a}{q}\leq\frac{2}{h}$, say, then the $h$-approximate numerator $n(a,q)=2$, so that $\frac{1}{2}\frac{n(a,q)}{h}\leq\frac{a}{q}\leq\frac{n(a,q)}{h}$. The definition is arranged so that $n(a,q)$ is never zero when $(a,q)=1$; if $0<\frac{a}{q}\leq\frac{1}{h}$, then $n(a,q)=1$. The key consequence of this definition is the following property.   Claim 2.7.
+Let $h\geq 4$. For $F(\alpha)$ defined in (7), we have
+(9)  $F\left(\frac{a}{q}\right)\leq 2\left\|\frac{n(a,q)}{\min\{q,h\}}\right\|^{-1}.$      Proof.
+If $q\leq h$, then (9) states that $\|a/q\|^{-1}\leq 2\|a/q\|^{-1},$ which is true.
+For $q>h$, we restrict to considering the case when $\frac{a}{q}\in(0,\tfrac{1}{2}]$, so that $\left\|\frac{a}{q}\right\|=\frac{a}{q}$; the case when $\frac{a}{q}\in(\tfrac{1}{2},1)$ is analogous. Assume first that $0<\frac{a}{q}\leq\frac{1}{h}$. Then $F(a/q)=h$ and $n(a,q)=1$, so that (9) states that $h\leq 2h$, which is true. Finally assume that $\frac{1}{h}<\frac{a}{q}$. By definition, $n(a,q)=\left\lceil ha/q\right\rceil=ha/q+e$, where $0\leq e<1$. For any such $e$,
+$\left\|\frac{a}{q}+\frac{e}{h}\right\|\leq\left\|\frac{a}{q}\right\|+\frac{1}{h}\leq 2\frac{a}{q}.$
+Thus
+$\displaystyle\left(\frac{a}{q}\right)^{-1}$ $\displaystyle\leq 2\left\|\frac{a}{q}+\frac{e}{h}\right\|^{-1}=2\left\|\frac{\lceil h\tfrac{a}{q}\rceil}{h}\right\|^{-1},$
+which is precisely (9) in this case. ∎
+We write $\widetilde{q}:=\min\{q,h\}$, so that $F(a/q)\leq 2\|n(a,q)/\widetilde{q}\|^{-1}$. For any fraction $\frac{a}{q}$, we then have that $\frac{a}{q}\approx\frac{n(a,q)}{\widetilde{q}}$ in the sense that $\left|\frac{a}{q}-\frac{n(a,q)}{\widetilde{q}}\right|<\frac{1}{h}$, since if $q\leq h$ then $\frac{a}{q}=\frac{n(a,q)}{\widetilde{q}}$, and if $q>h$ then this follows from the definition of $n(a,q)$.
+We are now ready to proceed with several lemmas concerning sums of fractions, sums over quantities $\Big\|\frac{a}{q}\Big\|^{-1}$, and sums of $F(\alpha)$. The following four lemmas are general results on adding integer reciprocals of points lying close to certain hyperplanes. Loosely speaking, these lemmas will appear in our argument in the following way. For each of $T_{1}$, $T_{2}$, and $T_{3}$, we will have to evaluate a sum of the form
+$\sum_{\begin{subarray}{c}a_{1},a_{2},a_{3}\\
+\tfrac{a_{1}}{q_{1}}+\tfrac{a_{2}}{q_{2}}+\tfrac{a_{3}}{q_{3}}\in\mathbb{Z}\end{subarray}}F\left(\frac{a_{1}}{q_{1}}\right)F\left(\frac{a_{2}}{q_{2}}\right)F\left(\frac{a_{3}}{q_{3}}\right),$
+where in practice there will be further constraints on the terms $a_{i}$ and $q_{i}$. After applying (9) and the observation that $\frac{a}{q}\approx\frac{n(a,q)}{\widetilde{q}}$, and dealing with a little casework on the sign of $n(a_{i},q_{i})$, we arrive at a sum that is roughly of the form
+$8\prod_{i=1}^{3}\min\{q_{i},h\}\sum_{\begin{subarray}{c}a_{1},a_{2},a_{3}\\
+\left\|\tfrac{n(a_{1},q_{1})}{\widetilde{q_{1}}}+\tfrac{n(a_{2},q_{2})}{\widetilde{q_{2}}}+\tfrac{n(a_{3},q_{3})}{\widetilde{q_{3}}}\right\|\approx 0\end{subarray}}\frac{1}{n(a_{1},q_{1})n(a_{2},q_{2})n(a_{3},q_{3})}.$
+In particular, in order to analyze $T_{1}$, $T_{2}$, $T_{3}$, we will have to understand sums of reciprocals of lattice points. Understanding the precise sums requires some amount of casework, largely coming from the cases $q_{i}<h$ versus $q_{i}\geq h$ and the cases $\tfrac{a_{i}}{q_{i}}\leq\tfrac{1}{2}$ versus $\tfrac{a_{i}}{q_{i}}>\tfrac{1}{2}$. This casework is accomplished by the Lemmas 2.8, 2.11, and 2.10.   Lemma 2.8.
+Let $\nu_{2}\geq\nu_{1}$ and $\alpha_{1}\geq 1$ be real numbers, and let $h\in{\mathbb{N}}$ with $h\geq 4$. Then
+$\sum_{\begin{subarray}{c}1\leq n_{1}\leq h/(2\alpha_{1})\\
+1\leq n_{2}\leq h/2\\
+1\leq n_{3}\leq h/2\\
+-\alpha_{1}n_{1}+n_{2}+n_{3}\in[\nu_{1},\nu_{2}]\end{subarray}}\frac{1}{\alpha_{1}n_{1}n_{2}n_{3}}\ll\begin{cases}(\nu_{2}-\nu_{1}+1)\frac{\log h}{\alpha_{1}}\left(\frac{2-\nu_{1}}{\alpha_{1}}+1\right)&\text{ if $\nu_{1}<0$}\\
+(\nu_{2}-\nu_{1}+1)\frac{\log h}{\alpha_{1}^{2}}&\text{ if $\nu_{1}\geq 0$},\end{cases}$
+where $n_{1},n_{2},$ and $n_{3}$ range over integers.    Proof.
+Since $n_{2}+n_{3}\geq\nu_{1}+\alpha_{1}n_{1}$ and $n_{2}+n_{3}\geq 2$,
+$\frac{1}{\alpha_{1}n_{1}n_{2}n_{3}}=\frac{1}{\alpha_{1}n_{1}(n_{2}+n_{3})}\left(\frac{1}{n_{2}}+\frac{1}{n_{3}}\right)\leq\frac{1}{\alpha_{1}n_{1}\max\{2,\nu_{1}+\alpha_{1}n_{1}\}}\left(\frac{1}{n_{2}}+\frac{1}{n_{3}}\right).$
+The sum is then bounded by
+$\displaystyle\sum_{\begin{subarray}{c}1\leq n_{1}\leq h/(2\alpha_{1})\\
+1\leq n_{2}\leq h/2\\
+1\leq n_{3}\leq h/2\\
+-\alpha_{1}n_{1}+n_{2}+n_{3}\in[\nu_{1},\nu_{2}]\end{subarray}}\frac{1}{\alpha_{1}n_{1}n_{2}n_{3}}$ $\displaystyle\leq\sum_{1\leq n_{1}\leq h/(2\alpha_{1})}\frac{1}{\alpha_{1}n_{1}\max\{\nu_{1}+\alpha_{1}n_{1},2\}}\sum_{\begin{subarray}{c}1\leq n_{2}\leq h/2\\
+1\leq n_{3}\leq h/2\\
+-\alpha_{1}n_{1}+n_{2}+n_{3}\in[\nu_{1},\nu_{2}]\end{subarray}}\frac{1}{n_{2}}+\frac{1}{n_{3}}$
+$\displaystyle=\sum_{1\leq n_{1}\leq h/(2\alpha_{1})}\frac{1}{\alpha_{1}n_{1}\max\{\nu_{1}+\alpha_{1}n_{1},2\}}\sum_{\begin{subarray}{c}1\leq n_{2}\leq h/2\\
+1\leq n_{3}\leq h/2\\
+-\alpha_{1}n_{1}+n_{2}+n_{3}\in[\nu_{1},\nu_{2}]\end{subarray}}\frac{2}{n_{2}},$
+where equality follows because the roles of $n_{2}$ and $n_{3}$ are symmetric. For fixed values of $n_{1}$ and $n_{2}$, the integer $n_{3}$ must satisfy $1\leq n_{3}\leq h/2$ and $n_{3}\in[\nu_{1}+\alpha_{1}n_{1}-n_{2},\nu_{2}+\alpha_{1}n_{1}-n_{2}]$; the number of valid choices of $n_{3}$ is $\ll\nu_{2}-\nu_{1}+O(1)$. Thus the sum is
+$\displaystyle\ll(\nu_{2}-\nu_{1}+1)\sum_{\begin{subarray}{c}1\leq n_{1}\leq h/(2\alpha_{1})\end{subarray}}\frac{1}{\alpha_{1}n_{1}\max\{\nu_{1}+\alpha_{1}n_{1},2\}}\sum_{\begin{subarray}{c}1\leq n_{2}\leq h/2\end{subarray}}\frac{1}{n_{2}}$
+$\displaystyle\ll(\nu_{2}-\nu_{1}+1)\log h\sum_{1\leq n_{1}\leq h/(2\alpha_{1})}\frac{1}{\alpha_{1}n_{1}\max\{\nu_{1}+\alpha_{1}n_{1},2\}}.$
+If $\nu_{1}\geq 0$, then $\frac{\nu_{1}}{\alpha_{1}}+n_{1}\geq 1$ and the sum is
+$\displaystyle\ll(\nu_{2}-\nu_{1}+1)\log h\sum_{1\leq n_{1}\leq h/(2\alpha_{1})}\frac{1}{\alpha_{1}n_{1}(\nu_{1}+\alpha_{1}n_{1})}$
+$\displaystyle\ll(\nu_{2}-\nu_{1}+1)\frac{\log h}{\alpha_{1}^{2}}\sum_{1\leq n_{1}\leq h/(2\alpha_{1})}\frac{1}{n_{1}(\tfrac{\nu_{1}}{\alpha_{1}}+n_{1})}\ll(\nu_{2}-\nu_{1}+1)\frac{\log h}{\alpha_{1}^{2}},$
+since the sum over $n_{1}$ is bounded by $\sum_{n=1}^{\infty}\frac{1}{n^{2}}$, and thus by a constant. This completes the proof for this case.
+On the other hand, if $\nu_{1}<0$, then the sum is
+$\displaystyle\ll(\nu_{2}-\nu_{1}+1)\log h\Big(\sum_{\begin{subarray}{c}1\leq n_{1}\leq h/(2\alpha_{1})\\
+n_{1}<\tfrac{2-\nu_{1}}{\alpha_{1}}+1\end{subarray}}\frac{1}{\alpha_{1}n_{1}}+\sum_{\begin{subarray}{c}1\leq n_{1}\leq h/(2\alpha_{1})\\
+\nu_{1}+\alpha_{1}n_{1}\geq 2+\alpha_{1}\end{subarray}}\frac{1}{\alpha_{1}n_{1}(\nu_{1}+\alpha_{1}n_{1})}\Big)$
+$\displaystyle\ll(\nu_{2}-\nu_{1}+1)\log h\Big(\frac{1}{\alpha_{1}}\Big(\frac{2-\nu_{1}}{\alpha_{1}}+1\Big)+\frac{1}{\alpha_{1}^{2}}\sum_{\begin{subarray}{c}1\leq n_{1}\leq h/(2\alpha_{1})\\
+\tfrac{\nu_{1}}{\alpha_{1}}+n_{1}\geq\tfrac{2}{\alpha_{1}}+1\end{subarray}}\frac{1}{n_{1}(\tfrac{\nu_{1}}{\alpha_{1}}+n_{1})}\Big).$
+The final sum is bounded by $\sum_{n=1}^{\infty}\frac{1}{n^{2}}$, and thus by a constant. This completes the proof. ∎    Lemma 2.9.
+Let $\nu_{2}\geq\nu_{1}\geq 3$ and $\alpha_{1}\geq 1$ be real numbers, and let $h\in{\mathbb{N}}$ with $h\geq 4$. Then
+$\sum_{\begin{subarray}{c}1\leq n_{1}\leq h/(2\alpha_{1})\\
+1\leq n_{2}\leq h/2\\
+1\leq n_{3}\leq h/2\\
+\alpha_{1}n_{1}+n_{2}+n_{3}\in[\nu_{1},\nu_{2}]\end{subarray}}\frac{1}{\alpha_{1}n_{1}n_{2}n_{3}}\ll\frac{(\nu_{2}-\nu_{1}+1)}{\nu_{1}}\log\min\{\nu_{2},h\}\left(\nu_{2}-\nu_{1}+1+\frac{1}{\alpha_{1}}\log\min\{\nu_{1},h\}\right),$
+where $n_{1},n_{2},$ and $n_{3}$ range over integers.    Proof.
+The first part of this proof follows along identical lines to that of Lemma 2.8, but with $\alpha_{1}$ having opposite signs. By following the first part of the argument of Lemma 2.8, we get that the sum we want to bound is
+$\displaystyle\ll(\nu_{2}-\nu_{1}+1)\sum_{\begin{subarray}{c}1\leq n_{1}\leq h/(2\alpha_{1})\\
+n_{1}\leq(\nu_{2}-2)/\alpha_{1}\end{subarray}}\frac{1}{\alpha_{1}n_{1}\max\{\nu_{1}-\alpha_{1}n_{1},2\}}\sum_{\begin{subarray}{c}1\leq n_{2}\leq h/2\\
+n_{2}\leq\nu_{2}-\alpha_{1}n_{1}\end{subarray}}\frac{1}{n_{2}}$
+$\displaystyle\ll(\nu_{2}-\nu_{1}+1)\log\min\{\nu_{2},h\}\sum_{\begin{subarray}{c}1\leq n_{1}\leq h/(2\alpha_{1})\\
+n_{1}\leq(\nu_{2}-2)/\alpha_{1}\end{subarray}}\frac{1}{\alpha_{1}n_{1}\max\{\nu_{1}-\alpha_{1}n_{1},2\}}.$
+If $\max\{\nu_{1}-\alpha_{1}n_{1},2\}=2$, then $\nu_{1}-2<\alpha_{1}n_{1}\leq\nu_{2}-2$. The number of such terms is $\ll\nu_{2}-\nu_{1}$, and for these terms the summand is $\frac{1}{2\alpha_{1}n_{1}}\ll\frac{1}{\nu_{1}}$, so these terms provide an overall contribution of size $\ll(\nu_{2}-\nu_{1}+1)\log\min\{\nu_{2},h\}\frac{\nu_{2}-\nu_{1}}{\nu_{1}}$. For the remaining terms, $\alpha_{1}n_{1}\leq\nu_{1}-2$.
+We rewrite $\frac{1}{\alpha_{1}n_{1}(\nu_{1}-\alpha_{1}n_{1})}=\frac{1}{\nu_{1}\alpha_{1}n_{1}}+\frac{1}{\nu_{1}(\nu_{1}-\alpha_{1}n_{1})}$, so that for the remaining terms we have
+$\displaystyle\sum_{\begin{subarray}{c}1\leq n_{1}\leq h/(2\alpha_{1})\\
+n_{1}\leq(\nu_{1}-2)/\alpha_{1}\end{subarray}}\frac{1}{\alpha_{1}n_{1}\max\{\nu_{1}-\alpha_{1}n_{1},2\}}$ $\displaystyle=\sum_{\begin{subarray}{c}1\leq n_{1}\leq h/(2\alpha_{1})\\
+n_{1}\leq(\nu_{1}-2)/\alpha_{1}\end{subarray}}\left(\frac{1}{\nu_{1}\alpha_{1}n_{1}}+\frac{1}{\nu_{1}(\nu_{1}-\alpha_{1}n_{1})}\right)$
+$\displaystyle\ll\frac{1}{\nu_{1}\alpha_{1}}\log\min\{\nu_{1},h\}+\frac{1}{\nu_{1}}\left(1+\frac{1}{\alpha_{1}}\log\min\{\nu_{1},h\}\right).$
+This completes the proof. ∎    Lemma 2.10.
+Let $\alpha_{1}\geq 1$ and $\nu_{2}\geq\nu_{1}$ be (possibly negative) real numbers, and let $h\in{\mathbb{N}}$ with $h\geq 4$. Then
+$\sum_{\begin{subarray}{c}1\leq n_{1}\leq h/(2\alpha_{1})\\
+1\leq n_{2}\leq h/2\\
+1\leq n_{3}\leq h/2\\
+\alpha_{1}n_{1}-n_{2}+n_{3}\in[\nu_{1},\nu_{2}]\end{subarray}}\frac{1}{\alpha_{1}n_{1}n_{2}n_{3}}\ll(\nu_{2}-\nu_{1}+1)\left(\frac{\log h}{\alpha_{1}}+1\right)\frac{\log\max\{\nu_{1},\alpha_{1}+1\}+1}{\max\{\nu_{1},\alpha_{1}\}+1},$
+where $n_{1},n_{2},$ and $n_{3}$ range over integers.    Proof.
+Since $\alpha_{1}n_{1}+n_{3}\geq\nu_{1}+n_{2}$ and $\alpha_{1}n_{1}+n_{3}\geq\alpha_{1}+1$, we have
+$\frac{1}{\alpha_{1}n_{1}n_{2}n_{3}}=\frac{1}{n_{2}(\alpha_{1}n_{1}+n_{3})}\left(\frac{1}{\alpha_{1}n_{1}}+\frac{1}{n_{3}}\right)\leq\frac{1}{n_{2}\max\{\nu_{1}+n_{2},\alpha_{1}+1\}}\left(\frac{1}{\alpha_{1}n_{1}}+\frac{1}{n_{3}}\right).$
+The sum is then bounded by
+$\displaystyle\sum_{\begin{subarray}{c}1\leq n_{1}\leq h/(2\alpha_{1})\\
+1\leq n_{2}\leq h/2\\
+1\leq n_{3}\leq h/2\\
+\alpha_{1}n_{1}-n_{2}+n_{3}\in[\nu_{1},\nu_{2}]\end{subarray}}\frac{1}{\alpha_{1}n_{1}n_{2}n_{3}}$ $\displaystyle\leq\sum_{1\leq n_{2}\leq h/2}\frac{1}{n_{2}\max\{\nu_{1}+n_{2},\alpha_{1}+1\}}\sum_{\begin{subarray}{c}1\leq n_{1}\leq h/(2\alpha_{1})\\
+1\leq n_{3}\leq h/2\\
+\alpha_{1}n_{1}-n_{2}+n_{3}\in[\nu_{1},\nu_{2}]\end{subarray}}\left(\frac{1}{\alpha_{1}n_{1}}+\frac{1}{n_{3}}\right).$
+For fixed values of $n_{1}$ and $n_{2}$, the integer $n_{3}$ must satisfy $1\leq n_{3}\leq h/2$ and $n_{3}\in[\nu_{1}-\alpha_{1}n_{1}+n_{2},\nu_{2}-\alpha_{1}n_{1}+n_{2}]$; the number of valid choices of $n_{3}$ is $\ll\nu_{2}-\nu_{1}+O(1)$. Thus
+$\displaystyle\sum_{1\leq n_{2}\leq h/2}\frac{1}{n_{2}\max\{\nu_{1}+n_{2},\alpha_{1}+1\}}\sum_{\begin{subarray}{c}1\leq n_{1}\leq h/(2\alpha_{1})\\
+1\leq n_{3}\leq h/2\\
+\alpha_{1}n_{1}-n_{2}+n_{3}\in[\nu_{1},\nu_{2}]\end{subarray}}\frac{1}{\alpha_{1}n_{1}}$
+$\displaystyle\ll\frac{(\nu_{2}-\nu_{1}+1)}{\alpha_{1}}\log h\sum_{1\leq n_{2}\leq h/2}\frac{1}{n_{2}\max\{\nu_{1}+n_{2},\alpha_{1}+1\}}$
+$\displaystyle\ll(\nu_{2}-\nu_{1}+1)\frac{\log h}{\alpha_{1}}\frac{\log\max\{\nu_{1},\alpha_{1}+1\}+1}{\max\{\nu_{1},\alpha_{1}\}+1}.$
+It remains to evaluate the $\frac{1}{n_{3}}$ term in the sum. Since $n_{3}\geq\nu_{1}-\alpha_{1}n_{1}+n_{2}$, we have
+$\displaystyle\sum_{1\leq n_{2}\leq h/2}\frac{1}{n_{2}\max\{\nu_{1}+n_{2},\alpha_{1}+1\}}\sum_{\begin{subarray}{c}1\leq n_{1}\leq h/(2\alpha_{1})\\
+1\leq n_{3}\leq h/2\\
+\alpha_{1}n_{1}-n_{2}+n_{3}\in[\nu_{1},\nu_{2}]\end{subarray}}\frac{1}{n_{3}}$
+$\displaystyle\ll\sum_{1\leq n_{2}\leq h/2}\frac{1}{n_{2}\max\{\nu_{1}+n_{2},\alpha_{1}+1\}}\sum_{\begin{subarray}{c}1\leq n_{1}\leq h/(2\alpha_{1})\end{subarray}}\frac{\nu_{2}-\nu_{1}+1}{\lceil\nu_{1}-\alpha_{1}n_{1}+n_{2}\rceil}$
+$\displaystyle\ll\sum_{1\leq n_{2}\leq h/2}\frac{\nu_{2}-\nu_{1}+1}{n_{2}\max\{\nu_{1}+n_{2},\alpha_{1}+1\}}\left(\frac{\log h}{\alpha_{1}}+1\right)$
+$\displaystyle\ll(\nu_{2}-\nu_{1}+1)\left(\frac{\log h}{\alpha_{1}}+1\right)\frac{\log\max\{\nu_{1},\alpha_{1}+1\}+1}{\max\{\nu_{1},\alpha_{1}\}+1}.$
+This completes the proof. ∎
+If $\alpha_{1}=1$, we have the following stronger bound.   Lemma 2.11.
+There exist absolute constants $C$ and $D$ such that for all integers $\nu\geq 3$ and $h\geq 4$,
+$\sum_{\begin{subarray}{c}1\leq n_{1}\leq\nu-2\\
+1\leq n_{2}\leq\nu-2\\
+1\leq n_{3}\leq\nu-2\\
+n_{1}+n_{2}+n_{3}=\nu\end{subarray}}\frac{1}{n_{1}n_{2}n_{3}}\leq C\qquad\text{and}\qquad\sum_{\begin{subarray}{c}1\leq n_{1}\leq h\\
+1\leq n_{2}\leq\nu+h\\
+1\leq n_{3}\leq\nu+h\\
+n_{2}+n_{3}=\nu+n_{1}\end{subarray}}\frac{1}{n_{1}n_{2}n_{3}}\leq D$
+where the sum ranges over integer values of $n_{1},n_{2},n_{3}$.    Proof.
+For real numbers $x,x^{\prime}\geq 1$ with $|x-x^{\prime}|\leq 1$, we have $\left|\frac{1}{x}-\frac{1}{x^{\prime}}\right|\leq\frac{2}{x}$. Thus
+$\displaystyle\sum_{\begin{subarray}{c}1\leq n_{1}\leq h/2\\
+1\leq n_{2}\leq h/2\\
+1\leq n_{3}\leq h/2\\
+n_{1}+n_{2}+n_{3}=\nu\end{subarray}}\frac{1}{n_{1}n_{2}n_{3}}$ $\displaystyle\leq 8\int_{1}^{\nu-2}\int_{1}^{\nu-x_{1}-1}\frac{1}{x_{1}x_{2}(\nu-x_{1}-x_{2})}\mathrm{d}x_{2}\mathrm{d}x_{1}$
+$\displaystyle=8\int_{1}^{\nu-2}\frac{2\ln(\nu-x_{1}-1)}{x_{1}(\nu-x_{1})}\mathrm{d}x_{1}$
+$\displaystyle\leq 16\ln\nu\int_{1}^{\nu-2}\frac{1}{x_{1}(\nu-x_{1})}\mathrm{d}x_{1}$
+$\displaystyle=16\ln\nu\frac{2\ln(\nu-1)}{\nu}=32\frac{(\ln\nu)(\ln(\nu-1))}{\nu}.$
+The function $\frac{(\ln\nu)(\ln(\nu-1))}{\nu}$ has a global maximum $M$; setting $C=16M$ completes the proof of the first claim.
+For the second claim, we similarly have
+$\displaystyle\sum_{\begin{subarray}{c}1\leq n_{1}\leq h\\
+1\leq n_{2}\leq\nu+h\\
+1\leq n_{3}\leq\nu+h\\
+n_{2}+n_{3}=\nu+n_{1}\end{subarray}}\frac{1}{n_{1}n_{2}n_{3}}$ $\displaystyle\leq 8\int_{1}^{h}\int_{1}^{\nu+x_{1}-1}\frac{1}{x_{1}x_{2}(\nu+x_{1}-x_{2})}\mathrm{d}x_{2}\mathrm{d}x_{1}$
+$\displaystyle=16\int_{1}^{h}\frac{\ln(\nu+x_{1}-1)}{x_{1}(\nu+x_{1})}\mathrm{d}x_{1}$
+$\displaystyle\leq 16D_{1}+16\int_{10}^{h}\frac{\ln(x_{1}-1)}{x_{1}^{2}}\mathrm{d}x_{1},$
+for some constant $D_{1}$, since $\frac{\ln(x-1)}{x}$ is decreasing for $x\geq 10$. The integral converges to a constant as $h\to\infty$, so setting $D=16D_{1}+16\int_{10}^{\infty}\frac{\ln(x_{1}-1)}{x_{1}^{2}}\mathrm{d}x_{1}$ completes the proof. ∎
+The next two lemmas concern triple sums over $\left\|\frac{a}{q}\right\|^{-1}$, which arise because of their role in the definition of $F(\alpha)$ and make use of the previous four lemmas.   Lemma 2.12.
+Fix an integer $h\geq 4$. Then
+$\sum_{\begin{subarray}{c}1\leq n_{i}\leq h-1\\
+\left\|\sum_{i}n_{i}/h\right\|\leq 3/h\end{subarray}}\left\|\frac{n_{1}}{h}\right\|^{-1}\left\|\frac{n_{2}}{h}\right\|^{-1}\left\|\frac{n_{3}}{h}\right\|^{-1}\ll h^{3},$
+where $n_{1},n_{2},$ and $n_{3}$ range over integers.    Proof.
+We will split into cases based on whether $n_{i}\leq h/2$ or $n_{i}>h/2$, i.e. based on the value of $\left\|\frac{n_{i}}{h}\right\|$.
+Assume first that $1\leq n_{i}\leq h/2$ for all $i=1,2,3$. Then $\left\|\frac{n_{i}}{h}\right\|=\frac{n_{i}}{h}$, so we have
+$\displaystyle\sum_{\begin{subarray}{c}1\leq n_{i}\leq h/2\\
+\left\|\sum_{i}n_{i}/h\right\|\leq 3/h\end{subarray}}\left\|\frac{n_{1}}{h}\right\|^{-1}\left\|\frac{n_{2}}{h}\right\|^{-1}\left\|\frac{n_{3}}{h}\right\|^{-1}$ $\displaystyle=h^{3}\sum_{\begin{subarray}{c}1\leq n_{i}\leq h/2\\
+\left\|\sum_{i}n_{i}/h\right\|\leq 3/h\end{subarray}}\frac{1}{n_{1}n_{2}n_{3}}.$
+In order to satisfy $\left\|\sum_{i}n_{i}/h\right\|\leq 3/h$, we must have $n_{1}+n_{2}+n_{3}\in\{3\}\cup[h-3,h+3]\cup[2h-3,2h+3]\cup\{3h-3\}$. There are finitely many possible integer values for $n_{1}+n_{2}+n_{3}$; for each one, by Lemma 2.11, the sum over $\frac{1}{n_{1}n_{2}n_{3}}$ is bounded by an absolute constant. Thus the lemma holds in this case.
+Now consider terms where $h/2<n_{i}\leq h-1$ for all $i$. For each $i$, define $m_{i}=h-n_{i}$, so that $1\leq m_{i}\leq h/2$. Then $\left\|\frac{n_{i}}{h}\right\|=\frac{m_{i}}{h}$, and $\left\|\sum_{i}\frac{n_{i}}{h}\right\|=\left\|3h-\sum_{i}\frac{m_{i}}{h}\right\|=\left\|\sum_{i}\frac{m_{i}}{h}\right\|$. Then
+$\sum_{\begin{subarray}{c}h/2<n_{i}\leq h-1\\
+\left\|\sum_{i}n_{i}/h\right\|\leq 3/h\end{subarray}}\left\|\frac{n_{1}}{h}\right\|^{-1}\left\|\frac{n_{2}}{h}\right\|^{-1}\left\|\frac{n_{3}}{h}\right\|^{-1}\ll\sum_{\begin{subarray}{c}1\leq m_{i}\leq h/2\\
+\left\|\sum_{i}m_{i}/h\right\|\leq 3/h\end{subarray}}\left\|\frac{m_{1}}{h}\right\|^{-1}\left\|\frac{m_{2}}{h}\right\|^{-1}\left\|\frac{m_{3}}{h}\right\|^{-1},$
+which is precisely the previous case, since $1\leq m_{i}\leq h/2$ for all $i$. Thus this case is also $\ll h^{3}$.
+Finally consider terms where for some $i$, $n_{i}\in[1,h/2]$, whereas for others $n_{i}\in(h/2,h-1]$. As in the previous paragraph, we can always flip all three $n_{i}$’s with $h-n_{i}$. Moreover, the roles of $n_{1},n_{2},$ and $n_{3}$ are entirely symmetric. Thus it suffices to bound those terms where $n_{2},n_{3}\in[1,h/2]$ and $n_{1}\in(h/2,h-1]$. Set $m_{1}=h-n_{1}$. Then
+$\displaystyle\sum_{\begin{subarray}{c}h/2<n_{1}\leq h-1\\
+1\leq n_{2},n_{3}\leq h-1\\
+\left\|\sum_{i}n_{i}/h\right\|\leq 3/h\end{subarray}}\left\|\frac{n_{1}}{h}\right\|^{-1}\left\|\frac{n_{2}}{h}\right\|^{-1}\left\|\frac{n_{3}}{h}\right\|^{-1}$ $\displaystyle=h^{3}\sum_{\begin{subarray}{c}1\leq m_{1}\leq h/2\\
+1\leq n_{2},n_{3}\leq h/2\\
+\left\|-m_{1}/h+n_{2}/h+n_{3}/h\right\|\leq 3/h\end{subarray}}\frac{1}{m_{1}n_{2}n_{3}}.$
+Just as before, there are finitely many possible integer values for $-m_{1}+n_{2}+n_{3}$ satisfying the constraint that $\left\|\sum_{i}n_{i}/h\right\|\leq 3/h$. For each value $\nu$, by Lemma 2.11, the sum
+$\sum_{\begin{subarray}{c}1\leq m_{1}\leq h/2\\
+1\leq n_{2},n_{3}\leq h/2\\
+-m_{1}+n_{2}+n_{3}=\nu\end{subarray}}\frac{1}{m_{1}n_{2}n_{3}}$
+is bounded by a constant, which completes the proof. ∎    Lemma 2.13.
+Let $h\geq 4$ and $1\leq q_{1}<h$ be integers. Then
+$\displaystyle\sum_{\begin{subarray}{c}1\leq n_{1}\leq q_{1}-1\\
+1\leq n_{2},n_{3}\leq h-1\\
+\left\|n_{1}/q_{1}+n_{2}/h+n_{3}/h\right\|\leq 3/h\end{subarray}}\left\|\frac{n_{1}}{q_{1}}\right\|^{-1}\left\|\frac{n_{2}}{h}\right\|^{-1}\left\|\frac{n_{3}}{h}\right\|^{-1}\ll h^{2}q_{1}(\log h),$
+where $n_{1},n_{2},$ and $n_{3}$ range over integers.    Proof.
+We will split into cases based on whether each of $\frac{n_{1}}{q_{1}},\frac{n_{2}}{h}$, and $\frac{n_{3}}{h}$ lie in $(0,1/2]$ or $(1/2,1)$; for each cases, we will show that the bound holds. Assume first that all three of $\frac{n_{1}}{q_{1}}$, $\frac{n_{2}}{h}$, and $\frac{n_{3}}{h}$ lie in $(0,1/2]$. Note that $\tfrac{n_{1}}{q_{1}}+\tfrac{n_{2}}{h}+\tfrac{n_{3}}{h}\geq\tfrac{1}{q_{1}}+\tfrac{2}{h}>\tfrac{3}{h}$, so the constraint that $\left\|n_{1}/q_{1}+n_{2}/h+n_{3}/h\right\|\leq 3/h$ is equivalent to the constraint that
+$\displaystyle\frac{n_{1}}{q_{1}}+\frac{n_{2}}{h}+\frac{n_{3}}{h}$ $\displaystyle\in[1-\tfrac{3}{h},1+\tfrac{3}{h}]\cup[2-\tfrac{3}{h},2+\tfrac{3}{h}]\cup[3-\tfrac{3}{h},3]$
+$\displaystyle\Leftrightarrow\frac{h}{\widetilde{q}_{1}}n_{1}+n_{2}+n_{3}$ $\displaystyle\in[h-3,h+3]\cup[2h-3,2h+3]\cup[3h-3,3h].$
+These are finitely many intervals, each of bounded size. Thus these terms are given by
+$\displaystyle\sum_{\begin{subarray}{c}1\leq n_{1}\leq q_{1}/2\\
+1\leq n_{2},n_{3}\leq h/2\\
+\left\|n_{1}/q_{1}+n_{2}/h+n_{3}/h\right\|\leq 3/h\end{subarray}}\frac{q_{1}h^{2}}{n_{1}n_{2}n_{3}}$ $\displaystyle=\sum_{\begin{subarray}{c}[\nu_{1},\nu_{2}]\in\{[h-3,h+3],\\
+[2h-3,2h+3],[3h-3,3h]\}\end{subarray}}\sum_{\begin{subarray}{c}1\leq n_{1}\leq q_{1}/2\\
+1\leq n_{2},n_{3}\leq h/2\\
+\tfrac{h}{q_{1}}n_{1}+n_{2}+n_{3}\in[h-3,h+3]\end{subarray}}\frac{h^{3}}{\tfrac{h}{q_{1}}n_{1}n_{2}n_{3}}.$
+We apply Lemma 2.9, with $\alpha_{1}=h/q_{1}$ and $[\nu_{1},\nu_{2}]=[h-3,h+3],[2h-3,2h+3],$ or $[3h-3,3h]$, respectively. By Lemma 2.9, each of these three terms is
+$\displaystyle\ll h^{3}\frac{1}{h}\log h\Big(1+\frac{\log h}{\alpha_{1}}\Big)\ll h^{2}\log h\Big(1+\frac{q_{1}\log h}{h}\Big),$
+which is $\ll h^{2}q_{1}\log h$, as desired.
+Now assume that all three of $\frac{n_{1}}{q_{1}}$, $\frac{n_{2}}{h}$, and $\frac{n_{3}}{h}$ lie in $(1/2,1)$. Define $m_{1}=q_{1}-n_{1}$, $m_{2}=h-n_{2}$, and $m_{3}=h-n_{3}$, so that
+$\sum_{\begin{subarray}{c}q_{1}/2<n_{1}\leq q_{1}-1\\
+h/2<n_{2},n_{3}\leq h-1\\
+\left\|\tfrac{n_{1}}{q_{1}}+\tfrac{n_{2}}{h}+\tfrac{n_{3}}{h}\right\|\leq\tfrac{3}{h}\end{subarray}}\left\|\frac{n_{1}}{q_{1}}\right\|^{-1}\left\|\frac{n_{2}}{h}\right\|^{-1}\left\|\frac{n_{3}}{h}\right\|^{-1}=\sum_{\begin{subarray}{c}1\leq m_{1}\leq q_{1}/2\\
+1\leq m_{2},m_{3}\leq h/2\\
+\left\|\tfrac{m_{1}}{q_{1}}+\tfrac{m_{2}}{h}+\tfrac{m_{3}}{h}\right\|\leq\tfrac{3}{h}\end{subarray}}\frac{h^{3}}{\tfrac{h}{q_{1}}m_{1}m_{2}m_{3}}.$
+This is identical to the previous case, which we have already shown to be $\ll h^{2}q_{1}\log h$.
+We now tackle the cases where not all fractions lie in the same half of $(0,1)$. Assume that $\frac{n_{1}}{q_{1}}\in(1/2,1)$ but $\frac{n_{2}}{h},\frac{n_{3}}{h}\in(0,1/2]$. Define $m_{1}=q_{1}-n_{1}$, so that
+$\displaystyle\sum_{\begin{subarray}{c}q_{1}/2<n_{1}\leq q_{1}-1\\
+1\leq n_{2},n_{3}\leq h/2\\
+\left\|\tfrac{n_{1}}{q_{1}}+\tfrac{n_{2}}{h}+\tfrac{n_{3}}{h}\right\|\leq\tfrac{3}{h}\end{subarray}}\left\|\frac{n_{1}}{q_{1}}\right\|^{-1}\left\|\frac{n_{2}}{h}\right\|^{-1}\left\|\frac{n_{3}}{h}\right\|^{-1}$ $\displaystyle=\sum_{\begin{subarray}{c}1\leq m_{1}\leq q_{1}/2\\
+1\leq n_{2},n_{3}\leq h/2\\
+\left\|-\tfrac{m_{1}}{q_{1}}+\tfrac{n_{2}}{h}+\tfrac{n_{3}}{h}\right\|\leq\tfrac{3}{h}\end{subarray}}\frac{h^{3}}{\tfrac{h}{q_{1}}m_{1}n_{2}n_{3}}.$
+The constraint that $\left\|-\tfrac{m_{1}}{q_{1}}+\tfrac{n_{2}}{h}+\tfrac{n_{3}}{h}\right\|\leq\tfrac{3}{h}$ is equivalent to the constraint that $-\tfrac{h}{q_{1}}m_{1}+n_{2}+n_{3}$ lies in one of the intervals $[-3,3]$ or $[h-3,h+3]$. Applying Lemma 2.8 to the sum over $m_{1},n_{2},n_{3}$, with $\alpha_{1}=\frac{h}{q_{1}}$ and $[\nu_{1},\nu_{2}]$ equal to each of these intervals respectively, we get that
+$\sum_{\begin{subarray}{c}q_{1}/2<n_{1}\leq q_{1}-1\\
+1\leq n_{2},n_{3}\leq h/2\\
+\left\|\tfrac{n_{1}}{q_{1}}+\tfrac{n_{2}}{h}+\tfrac{n_{3}}{h}\right\|\leq\tfrac{3}{h}\end{subarray}}\left\|\frac{n_{1}}{q_{1}}\right\|^{-1}\left\|\frac{n_{2}}{h}\right\|^{-1}\left\|\frac{n_{3}}{h}\right\|^{-1}\ll h^{3}\frac{\log h}{(h/q_{1})}\left(1+\frac{1}{(h/q_{1})}\right)\ll h^{2}q_{1}\log h.$
+If $\frac{n_{1}}{q_{1}}\in(0,1/2]$ but $\frac{n_{2}}{h},\frac{n_{3}}{h}\in(1/2,1)$, then we can once again replace $n_{1}$ by $m_{1}=q_{1}-n_{1}$, $n_{2}$ by $m_{2}=h-n_{2}$, and $n_{3}$ by $m_{3}=h-n_{3}$ to revert to the previous case.
+Finally assume that $\frac{n_{1}}{q_{1}}\in(0,1/2]$, $\frac{n_{2}}{h}\in(1/2,1)$, and $\frac{n_{3}}{h}\in(0,1/2]$. The roles of $n_{2}$ and $n_{3}$ are symmetric, and we can always replace all three $n_{i}$’s by the corresponding $m_{i}$ value, so this is the only remaining case.
+Define $m_{2}=h-n_{2}$, so that
+$\displaystyle\sum_{\begin{subarray}{c}1\leq n_{1}\leq q_{1}/2\\
+h/2<n_{2}\leq h-1\\
+1\leq n_{3}\leq h/2\\
+\left\|\tfrac{n_{1}}{q_{1}}+\tfrac{n_{2}}{h}+\tfrac{n_{3}}{h}\right\|\leq\tfrac{3}{h}\end{subarray}}\left\|\frac{n_{1}}{q_{1}}\right\|^{-1}\left\|\frac{n_{2}}{h}\right\|^{-1}\left\|\frac{n_{3}}{h}\right\|^{-1}$ $\displaystyle=\sum_{\begin{subarray}{c}1\leq n_{1}\leq q_{1}/2\\
+1\leq m_{2}\leq h/2\\
+1\leq n_{3}\leq h/2\\
+\left\|\tfrac{n_{1}}{q_{1}}-\tfrac{m_{2}}{h}+\tfrac{n_{3}}{h}\right\|\leq\tfrac{3}{h}\end{subarray}}\frac{h^{3}}{\tfrac{h}{q_{1}}n_{1}m_{2}n_{3}}.$
+The constraint that $\left\|\tfrac{n_{1}}{q_{1}}-\tfrac{m_{2}}{h}+\tfrac{n_{3}}{h}\right\|\leq 3h$ is equivalent to the constraint that $-\tfrac{h}{q_{1}}n_{1}-m_{2}+m_{3}$ lies in one of the intervals $[-3,3]$ or $[h-3,h+3]$. Applying Lemma 2.10 to the sum over $n_{1},m_{2},n_{3}$ with $\alpha_{1}=\frac{h}{q_{1}}$ and $[\nu_{1},\nu_{2}]$ equal to each of these intervals respectively, we get that
+$\displaystyle\sum_{\begin{subarray}{c}1\leq n_{1}\leq q_{1}/2\\
+h/2<n_{2}\leq h-1\\
+1\leq n_{3}\leq h/2\\
+\left\|\tfrac{n_{1}}{q_{1}}+\tfrac{n_{2}}{h}+\tfrac{n_{3}}{h}\right\|\leq\tfrac{3}{h}\end{subarray}}\left\|\frac{n_{1}}{q_{1}}\right\|^{-1}\left\|\frac{n_{2}}{h}\right\|^{-1}\left\|\frac{n_{3}}{h}\right\|^{-1}$ $\displaystyle\ll h^{3}\left(\frac{q_{1}\log h}{h}+1\right)\frac{q_{1}\log(h/q_{1}+1)}{h}.$
+Since $\tfrac{\log x}{x}$ is uniformly bounded for $x\geq 1$, we have $\tfrac{q_{1}}{h}\log\tfrac{h}{q_{1}}\ll 1$, so these terms are also $\ll h^{2}q_{1}\log h$, which completes the proof.
+∎
+Finally, the following lemma directly bounds a sum over triple products of $F(a_{i}/q_{i})$.   Lemma 2.14.
+Let $h\in{\mathbb{N}}$ with $h\geq 4$ and let $d_{1}\geq 1$ and $d_{2}\geq 2$ be positive integers with $d_{1}|d_{2}$ and $d_{2}<h$. Then
+$\sum_{\begin{subarray}{c}1\leq n_{1}<d_{1}\\
+1\leq n_{2}<d_{2}\end{subarray}}F\left(\frac{n_{1}}{d_{1}}\right)F\left(\frac{n_{2}}{d_{2}}\right)F\left(\frac{n_{1}}{d_{1}}-\frac{n_{2}}{d_{2}}\right)\ll hd_{1}^{2}+d_{1}^{2}d_{2}\log d_{2},$
+where $n_{1}$ and $n_{2}$ range over integers.    Proof.
+Write $f:=\frac{d_{2}}{d_{1}}$. Then $\frac{n_{1}}{d_{1}}-\frac{n_{2}}{d_{2}}=\frac{fn_{1}-n_{2}}{d_{2}}$. Since $d_{2}<h$, $F\left(\frac{fn_{1}-n_{2}}{d_{2}}\right)=\left\|\frac{fn_{1}-n_{2}}{d_{2}}\right\|^{-1}$ unless $fn_{1}-n_{2}=0$. Moreover, in the range where $1\leq n_{1}<d_{1}$ and $1\leq n_{2}<d_{2}$, $F\left(\frac{n_{1}}{d_{1}}\right)=\left\|\frac{n_{1}}{d_{1}}\right\|^{-1}$ and $F\left(\frac{n_{2}}{d_{2}}\right)=\left\|\frac{n_{2}}{d_{2}}\right\|^{-1}$. Thus
+$\sum_{\begin{subarray}{c}1\leq n_{1}<d_{1}\\
+1\leq n_{2}<d_{2}\end{subarray}}F\left(\frac{n_{1}}{d_{1}}\right)F\left(\frac{n_{2}}{d_{2}}\right)F\left(\frac{n_{1}}{d_{1}}-\frac{n_{2}}{d_{2}}\right)\\
+=\sum_{\begin{subarray}{c}1\leq n_{1}<d_{1}\\
+1\leq n_{2}<d_{2}\\
+fn_{1}=n_{2}\end{subarray}}h\left\|\frac{n_{1}}{d_{1}}\right\|^{-1}\left\|\frac{n_{2}}{d_{2}}\right\|^{-1}+\sum_{\begin{subarray}{c}1\leq n_{1}<d_{1}\\
+1\leq n_{2}<d_{2}\\
+fn_{1}\neq n_{2}\end{subarray}}\left\|\frac{n_{1}}{d_{1}}\right\|^{-1}\left\|\frac{n_{2}}{d_{2}}\right\|^{-1}\left\|\frac{fn_{1}-n_{2}}{d_{2}}\right\|^{-1}.\\
+$
+The first sum is bounded by
+$\sum_{\begin{subarray}{c}1\leq n_{1}<d_{1}\\
+1\leq n_{2}<d_{2}\\
+fn_{1}=n_{2}\end{subarray}}h\left\|\frac{n_{1}}{d_{1}}\right\|^{-1}\left\|\frac{n_{2}}{d_{2}}\right\|^{-1}=h\sum_{1\leq n_{1}<d_{1}}\left\|\frac{n_{1}}{d_{1}}\right\|^{-2}\leq 2hd_{1}^{2}\sum_{1\leq n_{1}\leq d_{1}/2}\frac{1}{n_{1}^{2}}\ll hd_{1}^{2}.$
+It remains to bound the second sum. As in the proofs of Lemmas 2.12 and 2.13, we will split into cases based on whether $\tfrac{n_{1}}{d_{1}}$ and $\tfrac{n_{2}}{d_{2}}$ are in $(0,1/2]$ or $(1/2,1)$.
+Assume first that both $n_{1}/d_{1},n_{2}/d_{2}\in(0,1/2]$, or that both $n_{1}/d_{1}$ and $n_{2}/d_{2}$ are in $(1/2,1)$. In the latter case, we can substitute $m_{1}=d_{1}-n_{1}$ and $m_{2}=d_{2}-n_{2}$ to revert precisely to the former case, so it suffices to assume that both $n_{1}/d_{1}$ and $n_{2}/d_{2}$ are in $(0,1/2]$. Then
+$\displaystyle\sum_{\begin{subarray}{c}1\leq n_{1}\leq d_{1}/2\\
+1\leq n_{2}\leq d_{2}/2\\
+fn_{1}\neq n_{2}\end{subarray}}\frac{d_{1}d_{2}}{n_{1}n_{2}}\left\|\frac{fn_{1}-n_{2}}{d_{2}}\right\|^{-1}$ $\displaystyle=\sum_{\begin{subarray}{c}1\leq n_{1}\leq d_{1}/2\\
+1\leq n_{2}\leq d_{2}/2\\
+fn_{1}>n_{2}\end{subarray}}\frac{d_{1}d_{2}^{2}}{n_{1}n_{2}(fn_{1}-n_{2})}+\sum_{\begin{subarray}{c}1\leq n_{1}\leq d_{1}/2\\
+1\leq n_{2}\leq d_{2}/2\\
+fn_{1}<n_{2}\end{subarray}}\frac{d_{1}d_{2}^{2}}{n_{1}n_{2}(n_{2}-fn_{1})}.$
+By applying Lemma 2.8 with $\alpha_{1}=f$ and $\nu_{1}=\nu_{2}=0$, the first sum is bounded by $\ll d_{2}^{3}\frac{\log d_{2}}{f^{2}}=d_{1}^{2}d_{2}\log d_{2}$. For the second sum, we can achieve a bound that is somewhat stronger than the bound furnished by Lemma 2.10 in this special case. Specifically we have, writing $n_{3}=n_{2}-fn_{1}$,
+$\displaystyle d_{2}^{3}\sum_{\begin{subarray}{c}1\leq n_{1}\leq d_{1}/2\\
+1\leq n_{2}\leq d_{2}/2\\
+1\leq n_{3}\leq d_{2}/2\\
+fn_{1}-n_{2}+n_{3}=0\end{subarray}}\frac{1}{fn_{1}n_{2}n_{3}}$ $\displaystyle=d_{2}^{3}\sum_{1\leq n_{1}\leq d_{1}/2}\frac{1}{fn_{1}}\sum_{\begin{subarray}{c}fn_{1}\leq n_{2}\leq d_{2}/2\\
+1\leq n_{3}\leq d_{2}/2\\
+fn_{1}+n_{3}=n_{2}\end{subarray}}\frac{1}{n_{2}-n_{3}}\left(\frac{1}{n_{3}}-\frac{1}{n_{2}}\right)$
+$\displaystyle=d_{2}^{3}\sum_{1\leq n_{1}\leq d_{1}/2}\frac{1}{(fn_{1})^{2}}\sum_{1\leq n_{3}\leq d_{2}/2-fn_{1}}\left(\frac{1}{n_{3}}-\frac{1}{n_{3}+fn_{1}}\right)$
+$\displaystyle\ll d_{2}^{3}\sum_{1\leq n_{1}\leq d_{1}/2}\frac{1}{(fn_{1})^{2}}\log d_{2}$
+$\displaystyle\ll d_{2}^{3}\frac{\log d_{2}}{f^{2}}=d_{1}^{2}d_{2}\log d_{2}.$
+Thus in this case, the second sum is $\ll d_{1}^{2}d_{2}\log d_{2}$.
+Now assume that $n_{1}/d_{1}\in(1/2,1)$ but $n_{2}/d_{2}\in(0,1/2]$; by swapping both $n_{i}$’s with $m_{i}=d_{i}-n_{i}$, this is the same as the case that $n_{1}/d_{1}\in(0,1/2]$ but $n_{2}/d_{2}\in(1/2,1)$, so it is our only remaining case.
+On substituting $m_{1}=d_{1}-n_{1}$, the sum in this case becomes
+$\displaystyle\sum_{\begin{subarray}{c}1\leq m_{1}\leq d_{1}/2\\
+1\leq n_{2}\leq d_{2}/2\\
+fm_{1}+n_{2}<d_{2}\end{subarray}}\frac{d_{1}d_{2}}{m_{1}n_{2}}\left\|\frac{fm_{1}+n_{2}}{d_{2}}\right\|^{-1}$ $\displaystyle=\sum_{\begin{subarray}{c}1\leq m_{1}\leq d_{1}/2\\
+1\leq n_{2}\leq d_{2}/2\\
+fm_{1}+n_{2}\leq d_{2}/2\end{subarray}}\frac{d_{1}d_{2}^{2}}{m_{1}n_{2}(fm_{1}+n_{2})}+\sum_{\begin{subarray}{c}1\leq m_{1}\leq d_{1}/2\\
+1\leq n_{2}\leq d_{2}/2\\
+d_{2}/2<fm_{1}+n_{2}<d_{2}\end{subarray}}\frac{d_{1}d_{2}^{2}}{m_{1}n_{2}(d_{2}-n_{2}-fm_{1})}.$
+The first sum is
+$\leq d_{1}d_{2}^{2}\sum_{\begin{subarray}{c}1\leq m_{1}\leq d_{1}/2\\
+1\leq n_{2}\leq d_{2}/2\\
+fm_{1}+n_{2}<d_{2}\end{subarray}}\frac{1}{fm_{1}^{2}n_{2}}\ll\frac{d_{1}d_{2}^{2}}{f}\log d_{2}=d_{1}^{2}d_{2}\log d_{2}.$
+As for the second sum, setting $n_{3}=d_{2}-n_{2}-fm_{1}$, we can bound it by applying Lemma 2.9 where $\alpha_{1}=f$ and $\nu_{1}=\nu_{2}=d_{2}$ to get that
+$\displaystyle d_{2}^{3}\sum_{\begin{subarray}{c}1\leq m_{1}\leq d_{1}/2\\
+1\leq n_{2}\leq d_{2}/2\\
+1\leq n_{3}\leq d_{2}/2\\
+fm_{1}+n_{2}+n_{3}=d_{2}\end{subarray}}\frac{1}{fm_{1}n_{2}n_{3}}$ $\displaystyle\ll d_{2}^{3}\frac{1}{d_{2}}\log d_{2}\left(1+\frac{\log d_{2}}{f}\right)$
+$\displaystyle\ll d_{2}^{2}\log d_{2}+d_{1}d_{2}\log d_{2},$
+both of which are $\ll d_{1}^{2}d_{2}\log d_{2}.$ This completes the proof. ∎
+2.2. Bounding $T_{1}$: terms with $gx\geq h$
+Define
+(10)  $T_{1}=\sum_{\begin{subarray}{c}g,x,y,z|q\\
+gx\geq h\end{subarray}}\frac{\mu(gxyz)^{2}}{\phi(g)^{3}\phi(xyz)^{2}}\sum_{\begin{subarray}{c}a_{1},a_{2},a_{3}\\
+(a_{1},gyz)=\cdots=1\\
+a_{1}/gyz+\cdots\in{\mathbb{Z}}\end{subarray}}F\left(\frac{a_{1}}{gyz}\right)F\left(\frac{a_{2}}{gxz}\right)F\left(\frac{a_{3}}{gxy}\right).$
+For these terms, the rough argument that “the probability that each of $\tfrac{a_{2}}{q_{2}}$ and $\tfrac{a_{3}}{q_{3}}$ are sufficiently small is about $\tfrac{1}{h}$, making the size of the sum $h^{1+\varepsilon}$ instead of $h^{3+\varepsilon}$” can be made precise, although some of the counting arguments are rather involved, and rely on the lemmas of the previous section. Nevertheless, we will use this basic idea to prove the following bound.   Lemma 2.15.
+Let $h\geq 4$, let $q$ be the product of primes $p\leq h^{4}$, and define $T_{1}$ by (10). Then
+$T_{1}\ll h(\log h)^{5}.$      Proof.
+Recall that $q_{1}=gyz$, $q_{2}=gxz$, and $q_{3}=gxy$. Since $gx\geq h$, $gxy$ and $gxz$ (i.e., $q_{2}$ and $q_{3}$) must also both be $\geq h$. Recall the notation that $\widetilde{q}_{i}=\min\{q_{i},h\}$, so that $\widetilde{q}_{2}=\widetilde{q}_{3}=h$.
+Since $\frac{a_{1}}{q_{1}}+\frac{a_{2}}{q_{2}}+\frac{a_{3}}{q_{3}}\in{\mathbb{Z}}$, the sum $\frac{n(a_{1},q_{1})}{\widetilde{q}_{1}}+\frac{n(a_{2},q_{2})}{\widetilde{q}_{2}}+\frac{n(a_{3},q_{3})}{\widetilde{q}_{3}}$ satisfies
+$\displaystyle\left\|\frac{n(a_{1},q_{1})}{\widetilde{q}_{1}}+\frac{n(a_{2},q_{2})}{\widetilde{q}_{2}}+\frac{n(a_{3},q_{3})}{\widetilde{q}_{3}}\right\|\leq\left\|\frac{a_{1}}{q_{1}}+\frac{a_{2}}{q_{2}}+\frac{a_{3}}{q_{3}}\right\|+\sum_{i=1}^{3}\left\|\frac{n(a_{i},q_{i})}{\widetilde{q}_{i}}-\frac{a_{i}}{q_{i}}\right\|\leq\frac{3}{h},$
+since $\left|\frac{a}{q}-\frac{n(a,q)}{\widetilde{q}}\right|<\frac{1}{h}$ always. We can then bound the sum by replacing the fractions $\frac{a_{i}}{q_{i}}$ by their $h$-approximations $\tfrac{n(a_{i},q_{i})}{q_{i}}$. Precisely, we have
+$\displaystyle T_{1}$ $\displaystyle=\sum_{\begin{subarray}{c}g,x,y,z|q\\
+gx\geq h\end{subarray}}\frac{\mu(gxyz)^{2}}{\phi(g)^{3}\phi(xyz)^{2}}\sum_{\begin{subarray}{c}a_{1},a_{2},a_{3}\\
+(a_{i},q_{i})=1\\
+\sum_{i}a_{i}/q_{i}\in\mathbb{Z}\end{subarray}}F\left(\frac{a_{1}}{q_{1}}\right)F\left(\frac{a_{2}}{q_{2}}\right)F\left(\frac{a_{3}}{q_{3}}\right)$
+$\displaystyle\ll\sum_{\begin{subarray}{c}g,x,y,z|q\\
+gx\geq h\end{subarray}}\frac{\mu(gxyz)^{2}}{\phi(g)^{3}\phi(xyz)^{2}}\sum_{\begin{subarray}{c}a_{1},a_{2},a_{3}\\
+(a_{i},q_{i})=1\\
+\sum_{i}a_{i}/q_{i}\in\mathbb{Z}\end{subarray}}\left\|\frac{n(a_{1},q_{1})}{\widetilde{q}_{1}}\right\|^{-1}\left\|\frac{n(a_{2},q_{2})}{\widetilde{q}_{2}}\right\|^{-1}\left\|\frac{n(a_{3},q_{3})}{\widetilde{q}_{3}}\right\|^{-1}$
+$\displaystyle\ll\sum_{\begin{subarray}{c}g,x,y,z|q\\
+gx\geq h\end{subarray}}\frac{\mu(gxyz)^{2}}{\phi(g)^{3}\phi(xyz)^{2}}\sum_{\begin{subarray}{c}1\leq n_{1},n_{2},n_{3}\leq\widetilde{q}_{i}-1\\
+\left\|\sum_{i}n_{i}/\widetilde{q}_{i}\right\|\leq 3/h\end{subarray}}\left\|\frac{n_{1}}{\widetilde{q}_{1}}\right\|^{-1}\left\|\frac{n_{2}}{\widetilde{q}_{2}}\right\|^{-1}\left\|\frac{n_{3}}{\widetilde{q}_{3}}\right\|^{-1}\sum_{\begin{subarray}{c}a_{1},a_{2},a_{3}\\
+(a_{i},q_{i})=1\\
+\sum_{i}a_{i}/q_{i}\in\mathbb{Z}\\
+n(a_{i},q_{i})=n_{i}\end{subarray}}1.$
+The inside sum is the number of triplets $a_{1},a_{2},a_{3}$ with $n(a_{i},q_{i})=n_{i}$ for all $i$, $(a_{i},q_{i})=1$, and $\sum_{i}\tfrac{a_{i}}{q_{i}}\in{\mathbb{Z}}$. The constraint that $n(a_{i},q_{i})=n_{i}$ implies that each $a_{i}$ lies in an interval of length $\ll\frac{q_{i}}{h}+1$; that is, for $q_{i}\geq h$, $\tfrac{q_{i}}{h}n_{i}\leq a_{i}\leq\tfrac{q_{i}}{h}(n_{i}+1)$.
+The constraint that $\sum_{i}\frac{a_{i}}{q_{i}}\in{\mathbb{Z}}$, after multiplying out denominators, is equivalent to the constraint that
+(11)  $a_{1}x+a_{2}y+a_{3}z\equiv 0\bmod{gxyz}.$
+Once the $q_{i}$’s (or equivalently $g,x,y,$ and $z$) are fixed, there are $\ll\frac{q_{1}}{h}+1$ choices of $a_{1}$ such that $n(a_{1},q_{1})=n_{1}$. Once $a_{1}$ is fixed, $a_{2}$ is determined mod $z$ by (11). Since $1\leq a_{2}\leq gxz$, fixing $a_{2}$ is equivalent to choosing a congruence class mod $gx$ for $a_{2}$; there are $\ll\frac{gx}{h}+1$ choices of this congruence class such that $a_{2}$ lies within the interval where $n(a_{2},q_{2})=n_{2}$. Since $gx\geq h$ by assumption, $\frac{gx}{h}+1\ll\frac{gx}{h}$. Once $a_{1}$ and $a_{2}$ have been fixed, $a_{3}$ is entirely determined by (11). Thus the total number of triplets $a_{1},a_{2},a_{3}$ satisfying all constraints is $\ll\left(\frac{q_{1}}{h}+1\right)\frac{gx}{h}$.
+Thus $T_{1}$ is bounded by
+$\displaystyle T_{1}$ $\displaystyle\ll\sum_{\begin{subarray}{c}g,x,y,z|q\\
+gx\geq h\end{subarray}}\frac{\mu(gxyz)^{2}}{\phi(g)^{3}\phi(xyz)^{2}}\left(\frac{q_{1}}{h}+1\right)\frac{gx}{h}\sum_{\begin{subarray}{c}1\leq n_{i}\leq\widetilde{q}_{i}-1\\
+\left\|\sum_{i}n_{i}/\widetilde{q}_{i}\right\|\leq 3/h\end{subarray}}\left\|\frac{n_{1}}{\widetilde{q}_{1}}\right\|^{-1}\left\|\frac{n_{2}}{h}\right\|^{-1}\left\|\frac{n_{3}}{h}\right\|^{-1}.$
+Consider first those terms where $\widetilde{q}_{1}=h$. Thus $\tfrac{q_{1}}{h}\gg 1$, and by Lemma 2.12, the inside sum is $\ll h^{3}$. This implies that the terms with $\widetilde{q}_{1}=h$ are bounded by
+$\displaystyle\ll\sum_{\begin{subarray}{c}g,x,y,z|q\\
+gx\geq h\end{subarray}}\frac{\mu(gxyz)^{2}}{\phi(g)^{3}\phi(xyz)^{2}}\frac{q_{1}}{h}\frac{gx}{h}h^{3}$
+$\displaystyle\ll h\sum_{\begin{subarray}{c}g,x,y,z,|q\\
+gx\geq h\end{subarray}}\frac{\mu(gxyz)^{2}}{\phi(g)^{3}\phi(xyz)^{2}}g^{2}xyz\text{, since $q_{1}=gyz$}.$
+Recalling that $q$ is the product of all primes $p\leq h^{4}$, this sum is
+$\displaystyle\ll h\prod_{p\leq h^{4}}\left(1+\frac{p^{2}}{(p-1)^{3}}+\frac{3p}{(p-1)^{2}}\right)\ll h(\log h)^{4}.$
+The remaining terms are those where $\widetilde{q}_{1}=q_{1}<h$. By applying Lemma 2.13 to the inside sum, the terms with $\widetilde{q}_{1}=q_{1}<h$ are bounded by
+$\displaystyle\ll\sum_{\begin{subarray}{c}g,x,y,z|q\\
+gx\geq h\end{subarray}}\frac{\mu(gxyz)^{2}}{\phi(g)^{3}\phi(xyz)^{2}}\frac{gx}{h}\left(h^{2}q_{1}\log h\right)$
+$\displaystyle\ll h\log h\sum_{\begin{subarray}{c}g,x,y,z|q\\
+gx\geq h\end{subarray}}\frac{\mu(gxyz)^{2}g^{2}xyz}{\phi(g)^{3}\phi(xyz)^{2}}\text{, since $q_{1}=gyz$},$
+$\displaystyle\ll h(\log h)\prod_{p\leq h^{4}}\left(1+\frac{p^{2}}{(p-1)^{3}}+\frac{3p}{(p-1)^{2}}\right)\ll h(\log h)^{5}.$
+Thus $T_{1}\ll h(\log h)^{4}+h(\log h)^{5}\ll h(\log h)^{5}$, as desired. ∎
+2.3. Bounding $T_{2}$: terms with $gx,gy,gz$ small and $a_{2},a_{3}$ large
+We now consider $T_{2}$, which is the sum of terms in (8) where $gx$, $gy,$ and $gz$ are all $<h$ and $\left\|\frac{a_{2}}{gxz}\right\|\geq\frac{1}{h},$ and $\left\|\frac{a_{3}}{gxy}\right\|\geq\frac{1}{h}$. That is, define
+(12)  $T_{2}:=\sum_{\begin{subarray}{c}g,x,y,z|q\\
+x,y,z<h/g\end{subarray}}\frac{\mu(gxyz)^{2}}{\phi(g)^{3}\phi(xyz)^{2}}\sum_{\begin{subarray}{c}a_{1},a_{2},a_{3}\\
+(a_{1},gyz)=\cdots=1\\
+a_{1}/gyz+\cdots\in{\mathbb{Z}}\\
+\|a_{2}/gxz\|\geq 1/h\\
+\|a_{3}/gxy\|\geq 1/h\end{subarray}}F\left(\frac{a_{1}}{gyz}\right)F\left(\frac{a_{2}}{gxz}\right)F\left(\frac{a_{3}}{gxy}\right).$
+The strategy for bounding $T_{2}$ is very different from that used to bound $T_{1}$. Intuitively, since the fractions $\tfrac{a_{2}}{gxz}$ and $\tfrac{a_{3}}{gxy}$ are far from an integer, we are now considering terms where the values of $F\left(\tfrac{a_{2}}{gxz}\right)$ and $F\left(\frac{a_{3}}{gxy}\right)$ are relatively small, except perhaps at the boundary where $\tfrac{a_{2}}{gxz}$ and $\tfrac{a_{3}}{gxy}$ are very close to $\tfrac{1}{h}$. Since the denominators are loosely constrainted to be small, there cannot be too many points on this boundary. We will prove a precise bound in the following lemma.   Lemma 2.16.
+Let $h\geq 4$, let $q$ be the product of primes $p\leq h^{4}$, and let $T_{2}$ be defined as in (12). Then
+$T_{2}\ll h(\log h)^{4}(\log\log h)^{2}.$      Proof.
+We begin by reparametrizing the sum in (12) over $a_{1},a_{2},a_{3}$. For fixed $g,x,y,z$ and fixed $a_{1},a_{2},a_{3}$ satisfying the constraints of the sums in (12), we will fix parameters $a,b,c$ as follows. By the Chinese Remainder theorem, and since $g,x,$ and $y$ are pairwise relatively prime, there exist unique values $1\leq a\leq x$ and $1\leq b\leq gy$ such that $\frac{a_{3}}{gxy}\equiv\frac{a}{x}-\frac{b}{gy}\bmod 1$. Similarly, there exist unique values $1\leq a^{\prime}\leq x$ and $1\leq c\leq gz$ such that $\frac{a_{2}}{gxz}\equiv\frac{c}{gz}-\frac{a^{\prime}}{x}\bmod 1$. Since $\frac{a_{1}}{gyz}+\frac{a_{2}}{gxz}+\frac{a_{3}}{gxy}\in\mathbb{Z}$, we have
+$gyz\left(\frac{a_{2}}{gxz}+\frac{a_{3}}{gxy}\right)\in\mathbb{Z}\quad{\Rightarrow}\quad gyz\left(\frac{a}{x}-\frac{b}{gy}+\frac{c}{gz}-\frac{a^{\prime}}{x}\right)\in\mathbb{Z}\quad{\Rightarrow}\quad gyz\frac{(a-a^{\prime})}{x}\in\mathbb{Z}.$
+Since $(gyz,x)=1$, this implies that $x|(a-a^{\prime})$, and thus $a=a^{\prime}$. Finally, the fact that $\frac{a_{1}}{gyz}+\frac{a_{2}}{gxz}+\frac{a_{3}}{gxy}\in\mathbb{Z}$ implies that $\frac{a_{1}}{gyz}\equiv-\frac{a_{2}}{gxz}-\frac{a_{3}}{gxy}\equiv\frac{b}{gy}-\frac{c}{gz}\bmod 1$, so that the triple $a_{1},a_{2},a_{3}$ uniquely determines (and is uniquely determined by) a triple $a,b,c$ with $1\leq a\leq x$, $1\leq b\leq gy$, and $1\leq c\leq gz$ such that
+$\frac{a_{1}}{gyz}\equiv\frac{b}{gy}-\frac{c}{gz}\bmod 1,\frac{a_{2}}{gxz}\equiv\frac{c}{gz}-\frac{a}{x}\bmod 1,\text{ and }\frac{a_{3}}{gxy}\equiv\frac{a}{x}-\frac{b}{gy}\bmod 1.$
+Upon moving the sums over $y$ and $z$ in (12) inside, we get
+$T_{2}=\sum_{\begin{subarray}{c}g,x|q\\
+x<h/g\end{subarray}}\frac{\mu(gx)^{2}}{\phi(g)^{3}\phi(x)^{2}}\sum_{\begin{subarray}{c}a\\
+(a,x)=1\end{subarray}}S_{2}(g,x,a),$
+where $S_{2}(g,x,a)$ denotes the sum
+(13)  $S_{2}(g,x,a)=\sum_{\begin{subarray}{c}y,z|q\\
+y,z<h/g\end{subarray}}\frac{\mu(gxyz)^{2}}{\phi(yz)^{2}}\sum_{\begin{subarray}{c}b,c\\
+(b,gy)=(c,gz)=1\\
+\\
+\left\|\frac{c}{gz}-\frac{a}{x}\right\|\geq\frac{1}{h}\\
+\left\|\frac{a}{x}-\frac{b}{gy}\right\|\geq\frac{1}{h}\end{subarray}}F\left(\frac{a}{x}-\frac{b}{gy}\right)F\left(\frac{b}{gy}-\frac{c}{gz}\right)F\left(\frac{c}{gz}-\frac{a}{x}\right).$
+Since $gy<h$ and $gz<h$, the product $yz$ is less than $h^{2}$, so that
+$\frac{yz}{\phi(yz)}\ll\log\log(h^{2})\ll\log\log h.$
+Thus we can replace the expression $\tfrac{1}{\phi(yz)^{2}}$ in (13) with $\tfrac{(\log\log h)^{2}}{y^{2}z^{2}}$.
+Let $\ell$ and $m$ be such that $2^{\ell}<y\leq 2^{\ell+1}$ and $2^{m}<z\leq 2^{m+1}$, and further define $n_{\ell}$ and $n_{m}$ to be variables ranging from $1$ to $g2^{\ell}$ and $1$ to $g2^{m}$ respectively.
+If $\frac{n_{\ell}}{g2^{\ell+1}}\leq\left\|\frac{a}{x}-\frac{b}{gy}\right\|\leq\frac{n_{\ell}+1}{g2^{\ell+1}}$, then $F\left(\frac{a}{x}-\frac{b}{gy}\right)\ll F\left(\frac{n_{\ell}}{g2^{\ell+1}}\right)$; crucially, this upper bound depends only on $\ell$ and $n_{\ell}$, and does not depend on $b$ or $y$. Similarly, if $\frac{n_{m}}{g2^{m+1}}\leq\left\|\frac{c}{gz}-\frac{a}{x}\right\|\leq\frac{n_{m}+1}{g2^{m+1}}$, then $F\left(\frac{c}{gz}-\frac{a}{x}\right)\ll F\left(\frac{n_{m}}{g2^{m+1}}\right)$. Because of the assumption that $\left\|\frac{a}{x}-\frac{b}{gy}\right\|\geq\frac{1}{h}$, the constraint $\frac{n_{\ell}}{g2^{\ell+1}}\leq\left\|\frac{a}{x}-\frac{b}{gy}\right\|\leq\frac{n_{\ell}+1}{g2^{\ell+1}}$ is satisfied for some $n_{\ell}$ with $1\leq n_{\ell}\leq g2^{\ell}$; in particular, the case that $n_{\ell}=0$ is ruled out. Similarly, the case that $n_{m}=0$ is ruled out by our assumptions on $\frac{c}{gz}-\frac{a}{x}$.
+Thus
+$\displaystyle S_{2}(g,x,a)\ll$ $\displaystyle(\log\log h)^{2}\sum_{\ell,m=1}^{\log_{2}\tfrac{h}{g}}\sum_{n_{\ell}=1}^{g2^{\ell+1}-1}\sum_{n_{m}=1}^{g2^{m+1}-1}\frac{1}{2^{2\ell+2m}}$
+$\displaystyle\times F\left(\frac{n_{\ell}}{g2^{\ell+1}}\right)F\left(\frac{n_{m}}{g2^{m+1}}\right)F\left(\frac{n_{\ell}2^{m}-n_{m}2^{\ell}}{g2^{\ell+m+1}}\right)\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\sum_{\begin{subarray}{c}2^{\ell}<y\leq 2^{\ell+1}\\
+2^{m}<z\leq 2^{m+1}\\
+n_{\ell}\leq g2^{\ell+1}\|a/x-b/(gy)\|\leq n_{\ell}+1\\
+n_{m}\leq g2^{m+1}\|c/(gz)-a/x\|\leq n_{m}+1\end{subarray}}\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!1.$
+Define
+$\displaystyle C_{\ell,n_{\ell}}$ $\displaystyle=\#\left\{b,y:\tfrac{b}{y}\in\left(\tfrac{ga}{x}-\tfrac{n_{\ell}+1}{y},\tfrac{ga}{x}-\tfrac{n_{\ell}}{y}\right)\cup\left(\tfrac{ga}{x}+\tfrac{n_{\ell}}{y},\tfrac{ga}{x}+\tfrac{n_{\ell}+1}{y}\right),1\leq b<g2^{\ell+1},2^{\ell}<y\leq 2^{\ell+1}\right\},$
+and define $C_{m,n_{m}}$ in the same way, so that the inside sum of $S_{2}(g,x,a)$ is $C_{\ell,n_{\ell}}C_{m,n_{m}}$. The minimum spacing of two distinct points $\frac{b_{1}}{y_{1}}$ and $\frac{b_{2}}{y_{2}}$ with denominators $y_{i}\leq 2^{\ell+1}$ is $O(2^{-2\ell})$, so
+$C_{\ell,n_{\ell}}\ll\frac{2^{2\ell}}{2^{\ell}}\ll 2^{\ell},$
+and similarly $C_{m,n_{m}}\ll 2^{m}$. This implies that
+$\displaystyle S_{2}(g,x,a)\ll$ $\displaystyle(\log\log h)^{2}\sum_{\ell,m=1}^{\log_{2}\tfrac{h}{g}}\frac{2^{\ell+m}}{2^{2\ell+2m}}\sum_{n_{\ell}=1}^{g2^{\ell+1}}\sum_{n_{m}=1}^{g2^{m+1}}F\left(\frac{n_{\ell}}{g2^{\ell+1}}\right)F\left(\frac{n_{m}}{g2^{m+1}}\right)F\left(\frac{n_{\ell}2^{m}-n_{m}2^{\ell}}{g2^{\ell+m+1}}\right).$
+By the symmetry of $\ell$ and $m$, we can restrict the sum to the terms where $\ell\leq m$. Applying Lemma 2.14 to the sums over $n_{\ell},n_{m}$ with $d_{1}=g2^{\ell}$ and $d_{2}=g2^{m}$ gives
+$\displaystyle S_{2}(g,x,a)\ll$ $\displaystyle(\log\log h)^{2}\sum_{\begin{subarray}{c}\ell,m=1\\
+\ell\leq m\end{subarray}}^{\log_{2}\tfrac{h}{g}}\frac{1}{2^{\ell+m}}\left(hg^{2}2^{2\ell}+g^{3}2^{2\ell+m}m\right)$
+$\displaystyle\ll$ $\displaystyle h(\log\log h)^{2}g^{2}\sum_{\begin{subarray}{c}\ell,m=1\\
+\ell\leq m\end{subarray}}^{\log_{2}\tfrac{h}{g}}\frac{1}{2^{m-\ell}}+(\log\log h)^{2}g^{3}\sum_{\begin{subarray}{c}\ell,m=1\\
+\ell\leq m\end{subarray}}^{\log_{2}\tfrac{h}{g}}m2^{\ell}$
+$\displaystyle\ll$ $\displaystyle h(\log\log h)^{2}g^{2}\left(\log\frac{h}{g}\right)^{2},$
+and thus
+$\displaystyle T_{2}$ $\displaystyle\ll h(\log\log h)^{2}\sum_{\begin{subarray}{c}g,x|q\\
+x<h/g\end{subarray}}\frac{\mu(gx)^{2}}{\phi(g)^{3}\phi(x)^{2}}\sum_{\begin{subarray}{c}a\\
+(a,x)=1\end{subarray}}g^{2}\left(\log\frac{h}{g}\right)^{2}$
+$\displaystyle\ll h(\log h)^{2}(\log\log h)^{2}\sum_{\begin{subarray}{c}g,x|q\\
+x<h/g\end{subarray}}\frac{\mu(gx)^{2}g^{2}}{\phi(g)^{3}\phi(x)}$
+$\displaystyle\ll h(\log h)^{2}(\log\log h)^{2}\prod_{p\leq h^{4}}\left(1+\frac{p^{2}}{(p-1)^{3}}+\frac{1}{p-1}\right)\text{, since $q=\prod_{p\leq h^{4}}p$}$
+$\displaystyle\ll h(\log h)^{4}(\log\log h)^{2}.$
+∎
+2.4. Bounding $T_{3}$: terms with $gx,gy,gz$ small and each $a_{i}$ small
+All that remains is to analyze the sum $T_{3}$, which consists of the terms in (8) where $gx,gy,$ and $gz<h$, and for each $i$, $\left\|\frac{a_{i}}{q_{i}}\right\|\leq\frac{2}{h}$. Precisely, we define
+(14)  $T_{3}:=\sum_{\begin{subarray}{c}g,x,y,z|q\\
+x,y,z<h/g\end{subarray}}\frac{\mu(gxyz)^{2}}{\phi(g)^{3}\phi(xyz)^{2}}\sum_{\begin{subarray}{c}a_{1},a_{2},a_{3}\\
+(a_{1},gyz)=\cdots=1\\
+a_{1}/gyz+\cdots\in{\mathbb{Z}}\\
+\|a_{1}/gyz\|<2/h\\
+\|a_{2}/gxz\|<2/h\\
+\|a_{3}/gxy\|<2/h\end{subarray}}F\left(\frac{a_{1}}{gyz}\right)F\left(\frac{a_{2}}{gxz}\right)F\left(\frac{a_{3}}{gxy}\right).$
+Intuitively, there are simply not many triples of fractions $\tfrac{a_{i}}{q_{i}}$ where the denominators are not too big, each fraction is close to an integer, and the sum of all three is in $\mathbb{Z}$. We will make this precise in the following lemma bounding $T_{3}$, where the key savings come from bounding the number of satisfactory triples.   Lemma 2.17.
+Let $h\geq 4$, let $q$ be the product of all primes $p\leq h^{4}$ and define $T_{3}$ by (14). Then
+$T_{3}\ll h(\log h)^{4}(\log\log h)^{2}.$      Proof.
+Since $\left\|\frac{a_{3}}{gxy}\right\|<\frac{2}{h}$, we must have $\tfrac{1}{gxy}<\tfrac{2}{h},$ so if $y<\sqrt{\tfrac{h}{2g}}$, then $x>\sqrt{\tfrac{h}{2g}}$. By the same logic with $a_{1}$ and $a_{2}$, at most one of $x,y,z$ can be $<\sqrt{\tfrac{h}{2g}}$. By relabeling if necessary, we get that
+$T_{3}\ll\sum_{\begin{subarray}{c}g,x,y,z|q\\
+x,y,z<h/g\\
+y,z\geq\sqrt{h/(2g)}\end{subarray}}\frac{\mu(gxyz)^{2}}{\phi(g)^{3}\phi(xyz)^{2}}\sum_{\begin{subarray}{c}a_{1},a_{2},a_{3}\\
+(a_{1},gyz)=\cdots=1\\
+a_{1}/gyz+\cdots\in{\mathbb{Z}}\\
+\|a_{1}/gyz\|<2/h\\
+\|a_{2}/gxz\|<2/h\\
+\|a_{3}/gxy\|<2/h\end{subarray}}F\left(\frac{a_{1}}{gyz}\right)F\left(\frac{a_{2}}{gxz}\right)F\left(\frac{a_{3}}{gxy}\right).$
+As in the proof of Lemma 2.16, there are unique values $a,b,c$ with
+$\frac{a_{1}}{gyz}\equiv\frac{b}{gy}-\frac{c}{gz}\bmod 1,\frac{a_{2}}{gxz}\equiv\frac{c}{gz}-\frac{a}{x}\bmod 1,\text{ and }\frac{a_{3}}{gxy}\equiv\frac{a}{x}-\frac{b}{gy}\bmod 1,$
+and we can reparametrize $T_{3}$ in terms of sums over $a,b,c$ instead of $a_{1},a_{2},a_{3}$. Doing so, and moving the sums over $b,y,c,$ and $z$ inside, we get that
+$T_{3}\ll h^{3}\sum_{\begin{subarray}{c}g,x|q\\
+gx\leq h\end{subarray}}\frac{\mu(gx)^{2}}{\phi(g)^{3}\phi(x)^{2}}\sum_{\begin{subarray}{c}a\leq x\\
+(a,x)=1\end{subarray}}S_{3}(g,x,a),$
+where
+$S_{3}(g,x,a):=\sum_{\begin{subarray}{c}\sqrt{h/(2g)}\leq y\leq h/(2g)\\
+\sqrt{h/(2g)}\leq z\leq h/(2g)\end{subarray}}\frac{\mu(yz)^{2}}{\phi(yz)^{2}}\#\left\{b,c:\frac{b}{gy},\frac{c}{gz}\in\left(\frac{a}{x}-\frac{2}{h},\frac{a}{x}+\frac{2}{h}\right)\right\}.$
+Since $y,z\leq h$, the product $yz$ is $\leq h^{2}$, and thus $\frac{1}{\phi(yz)^{2}}\ll\frac{(\log\log h)^{2}}{y^{2}z^{2}}$, when this term appears in $S_{3}(g,x,a)$. In order to bound $S_{3}(g,x,a)$, we split the sums over $y$ and $z$ dyadically, defining $\ell$ such that $2^{\ell}<y\leq 2^{\ell+1}$ and $2^{m}<z\leq 2^{m+1}$.
+Then
+$\displaystyle S_{3}(g,x,a)$ $\displaystyle\ll(\log\log h)^{2}\sum_{\ell,m=\tfrac{1}{2}(\log_{2}(h/g))}^{\log_{2}(h/g)}\frac{C_{\ell}C_{m}}{2^{2\ell}2^{2m}},$
+where
+$C_{\ell}:=\#\left\{b,y:\frac{b}{y}\in\left(\frac{ga}{x}-\frac{2g}{h},\frac{ga}{x}+\frac{2g}{h}\right),1\leq b<y,y\leq 2^{\ell+1}\right\},$
+and $C_{m}$ is defined identically, with $m$ in place of $\ell$. The minimum spacing of two distinct points $\frac{b_{1}}{y_{1}}$ and $\frac{b_{2}}{y_{2}}$ with denominators at most $2^{\ell+1}$ is $O\left(\tfrac{1}{2^{2\ell}}\right)$, so $C_{\ell}\ll 2^{2\ell}\frac{g}{h}+1.$ Since $\ell\geq\tfrac{1}{2}(\log_{2}(h/g))$, $2^{2\ell}\frac{g}{h}\geq 1$, so in particular $C_{\ell}\ll 2^{2\ell}\frac{g}{h},$ and similarly $C_{m}\ll 2^{2m}\frac{g}{h}$.
+Plugging this in gives
+$\displaystyle S_{3}(g,x,a)$ $\displaystyle\ll(\log\log h)^{2}\sum_{\ell,m=\tfrac{1}{2}(\log_{2}(h/g))}^{\log_{2}(h/g)}\frac{2^{2\ell}2^{2m}}{2^{2\ell}2^{2m}}\frac{g^{2}}{h^{2}}\ll\frac{g^{2}}{h^{2}}(\log(h/g))^{2}(\log\log h)^{2},$
+so that
+$\displaystyle T_{3}$ $\displaystyle\ll h(\log\log h)^{2}\sum_{\begin{subarray}{c}g,x|q\\
+gx\leq h\end{subarray}}\frac{\mu(gx)^{2}g^{2}}{\phi(g)^{3}\phi(x)^{2}}\sum_{\begin{subarray}{c}a\leq x\\
+(a,x)=1\end{subarray}}(\log(h/g))^{2}$
+$\displaystyle\ll h(\log h)^{2}(\log\log h)^{2}\sum_{\begin{subarray}{c}g,x|q\\
+gx\leq h\end{subarray}}\frac{\mu(gx)^{2}g^{2}}{\phi(g)^{3}\phi(x)}$
+$\displaystyle\ll h(\log h)^{2}(\log\log h)^{2}\prod_{p\leq h^{4}}\left(1+\frac{p^{2}}{(p-1)^{3}}+\frac{1}{p-1}\right),$
+recalling that $q=\prod_{p\leq h^{4}}p$. Thus $T_{3}\ll h(\log h)^{4}(\log\log h)^{2}$. ∎
+Putting Lemmas 2.15, 2.16, and 2.17 together completes the proof of Theorem 2.1.
+3. Function Field Analogues: Proof of Theorem 1.3
+We now turn to considering analogous questions when working in ${\mathbb{F}}_{q}[t]$ rather than in ${\mathbb{Z}}$. To begin with, let’s set up the situation in the function field case. Fix a finite field ${\mathbb{F}}_{q}$. Rather than primes in ${\mathbb{N}}$, consider monic irreducible polynomials in ${\mathbb{F}}_{q}[t]$.
+The norm of a polynomial $F\in{\mathbb{F}}_{q}[t]$ is given by $|F|=q^{\deg F}$. We consider intervals in norm, where the interval $I(F,h)$ of degree $h$ is defined as
+$I(F,h):=\{G\in{\mathbb{F}}_{q}[t]:|F-G|<q^{h}\}.$
+For a fixed monic polynomial $Q$, we denote
+$\displaystyle\mathcal{C}(Q)$ $\displaystyle:=\left\{\frac{A}{Q}\in{\mathbb{F}}_{q}[t]:|A|<|Q|\right\},$
+$\displaystyle\mathcal{R}(Q)$ $\displaystyle:=\left\{\frac{A}{Q}\in{\mathbb{F}}_{q}[t]:|A|<|Q|,(A,Q)=1\right\}.$
+For $Q=1$, we instead for convenience define $\mathcal{C}(Q)=\{1\}=\mathcal{R}(Q)$. If $\deg Q>0$, the set of polynomials $F$ with $\deg F<\deg Q$ is a canonical set of representatives of ${\mathbb{F}}_{q}[t]/(Q)$; in what follows, we will identify $\{F\in{\mathbb{F}}_{q}[t]:\deg F<\deg Q\}$ with ${\mathbb{F}}_{q}[t]/(Q)$. If $Q=1$, we will take $1$ to represent the unique equivalence class of ${\mathbb{F}}_{q}[t]/(Q)$.
+We consider the $k$th moment of the distribution of irreducible polynomials in intervals $I(F,h)$. As in the integer case, we begin by considering the related quantity of the distribution of reduced residues modulo a squarefree monic polynomial $Q$. That is, for $Q$ a fixed squarefree monic polynomial, we consider
+(15)  $m_{k}(Q;h)=\sum_{F\in\mathcal{C}(Q)}\Big(\Big(\sum_{\begin{subarray}{c}G\in I(F,h)\\
+(G,Q)=1\end{subarray}}1\Big)-\frac{q^{h}\phi(Q)}{|Q|}\Big)^{k}.$
+Here we are taking the centered moment $m_{k}(Q;h)$ by subtracting $\frac{q^{h}\phi(Q)}{|Q|}$, which is the mean value of $\sum_{\begin{subarray}{c}G\in I(F,h)\\
+(G,Q)=1\end{subarray}}1$.
+As in the integer case, we can express the moment $m_{k}(Q;h)$ in terms of exponential sums. For $\alpha=\frac{F}{G}\in{\mathbb{F}}_{q}(t)$ a rational function, let $\mathrm{res}(\alpha)$ denote the coefficient of $\frac{1}{t}$ when $\alpha$ is written as a Laurent series with finitely many positive terms. Then define
+$e(\alpha):=e_{q}(\mathrm{res}(\alpha))=\mathrm{exp}(2\pi i\cdot\mathrm{tr}(\mathrm{res}(\alpha))/p),$
+where $q$ is a power of the prime $p$ and $\mathrm{tr}:{\mathbb{F}}_{q}\to{\mathbb{F}}_{p}$ is the trace function. This exponential function, like its integer analog, satisfies the crucial property that for a monic polynomial $F\in{\mathbb{F}}_{q}[t],$
+$\sum_{\alpha\in\mathcal{C}(F)}e\left(\alpha\right)=\begin{cases}1&\text{ if }F=1\\
+0&\text{ otherwise}.\end{cases}$
+We then have the following lemma, analogous to [14, Lemma 2].   Lemma 3.1.
+Let $Q\in{\mathbb{F}}_{q}[t]$ be squarefree and let $h\in{\mathbb{N}}_{\geq 1}$. Define $m_{k}(Q;h)$ by (15). Then
+$m_{k}(Q;h)=|Q|\left(\frac{\phi(Q)}{|Q|}\right)^{k}V_{k}(Q;h),$
+where
+$V_{k}(Q;h):=\sum_{\begin{subarray}{c}R_{1},\dots R_{k}|Q\\
+|R_{i}|>1\\
+R_{i}\text{ monic}\end{subarray}}\prod_{i=1}^{k}\frac{\mu(R_{i})}{\phi(R_{i})}\sum_{\begin{subarray}{c}\rho_{1},\dots,\rho_{k}\\
+\rho_{i}\in\mathcal{R}(R_{i})\\
+\sum_{i}\rho_{i}/R_{i}=0\end{subarray}}E\left(\frac{\rho_{1}}{R_{1}}\right)\cdots E\left(\frac{\rho_{k}}{R_{k}}\right),$
+and where, for $\alpha\in{\mathbb{F}}_{q}(t)$ a rational function,
+$E(\alpha):=\sum_{M\in I(0,h)}e(M\alpha).$
+The proof follows that of [14, Lemma 2] very closely.   Proof.
+Let $\kappa(R)=1$ when $(R,Q)=1$, $\kappa(R)=0$ otherwise. Then
+$\displaystyle\kappa(R)=\sum_{S|(R,Q)}\mu(S)$ $\displaystyle=\sum_{S|Q}\frac{\mu(S)}{|S|}\sum_{\sigma\in\mathcal{C}(S)}e(R\sigma)$
+$\displaystyle=\sum_{T|Q}\Big(\sum_{\begin{subarray}{c}A\in\mathcal{C}(T)\\
+(A,T)=1\end{subarray}}e(RA)\Big)\Big(\sum_{T|S|Q}\frac{\mu(S)}{|S|}\Big).$
+Here the second factor is $\frac{\phi(Q)}{|Q|}\frac{\mu(T)}{|T|}.$ The function $\kappa(R)$ has mean value $\frac{\phi(Q)}{|Q|}$, so we subtract $\frac{\phi(Q)}{|Q|}$ from both sides, which removes the term when $T=1$. We then substitute $R=M+N$, and sum over $M$ to see that
+$\sum_{\begin{subarray}{c}|M|<q^{h}\\
+(M+N,Q)=1\end{subarray}}1-h\frac{\phi(Q)}{|Q|}=\frac{\phi(Q)}{|Q|}\sum_{\begin{subarray}{c}R|Q\\
+|R|>1\end{subarray}}\frac{\mu(R)}{\phi(R)}\sum_{\begin{subarray}{c}A\in\mathcal{C}(R)\\
+(A,R)=1\end{subarray}}E\left(\frac{A}{R}\right)e(NA/R).$
+The argument is completed upon raising both sides to the $k$th power, summing over $N$, multiplying out the right hand side, and appealing to the fact that
+$\sum_{|N|<q^{d}}e(N(\alpha_{1}+\cdots+\alpha_{k}))=\begin{cases}q^{d}&\text{ if }\sum\alpha_{i}\in{\mathbb{Z}}\\
+0&\text{ else}.\end{cases}$
+∎
+One important difference between the integer setting and the function field setting is the behavior of the sums $E(\alpha)$, which are particularly well-behaved in ${\mathbb{F}}_{q}[t]$. These sums have also been studied by Hayes in [9, Theorem 3.5].   Lemma 3.2.
+Let $\alpha\in{\mathbb{F}}_{q}(t)$ be a rational function with $\deg\alpha\leq-1$. Then
+$E(\alpha)=\begin{cases}q^{h}&\text{ if }\deg\alpha<-h\\
+0&\text{ if }\deg\alpha\geq h.\end{cases}$      Proof.
+Let $\mathcal{P}_{h}\subseteq{\mathbb{F}}_{q}[t]$ be the set of polynomials of degree less than $h$. Assume first that $\deg\alpha<-h$. Then for all $M\in\mathcal{P}_{h}$, $\deg M\alpha=\deg M+\deg\alpha\leq h-1-h-1=-2$, so the Laurent series for $M\alpha$ has no $\frac{1}{t}$ term, and thus $\mathrm{res}(M\alpha)=0$. But then
+$E(\alpha)=\sum_{M\in\mathcal{P}_{h}}e(M\alpha)=\sum_{M\in\mathcal{P}_{h}}e_{q}(\mathrm{res}(M\alpha))=\sum_{M\in\mathcal{P}_{h}}1=q^{h}.$
+Now assume that $\deg\alpha\geq-h$. Consider the map $\mathrm{res}_{\alpha}:\mathcal{P}_{h}\to{\mathbb{F}}_{q}$ which at a polynomial $M$ returns the residue of $M\alpha$. This map is linear over ${\mathbb{F}}_{q}$, so its image is either $0$ or all of ${\mathbb{F}}_{q}$. Let $M=t^{-\deg\alpha-1}$. Since $-h\leq\deg\alpha\leq-1$, we have $0\leq-\deg\alpha-1\leq h-1$, so $M$ indeed is a polynomial in $\mathcal{P}_{h}$. On the other hand, $\mathrm{res}(M\alpha)$ is precisely the leading coefficient of $\alpha$, which must be nonzero. Thus the image of $\mathrm{res}_{\alpha}$ is nonzero, so it is all of ${\mathbb{F}}_{q}$. In particular, $\mathrm{res}_{\alpha}(M)$ takes each value in ${\mathbb{F}}_{q}$ equally often. Thus
+$E(\alpha)=\sum_{M\in\mathcal{P}_{h}}e_{q}(\mathrm{res}(M\alpha))$
+is a balanced exponential sum, which has sum $0$. ∎
+This fact and other properties of the sums $E(\alpha)$ mean that the analysis of Montgomery and Vaughan in [14] in the function field setting is more streamlined. In fact, their work automatically gives the analog of our desired bound for the third moment in the function field case.
+3.1. The analog of [14] in the function field setting
+We begin with the following fundamental lemma, with an identical proof to the integer case.   Lemma 3.3 (Fundamental Lemma).
+Let $R_{1},\dots,R_{k}\in{\mathbb{F}}_{q}[t]$ be squarefree monic polynomials with $R=[R_{1},\dots,R_{k}]$. Suppose for all irreducible $P|R$, $P$ divides at least two $R_{i}$’s. Let $G_{i}$ be positive real-valued function defined on $\mathcal{C}(R_{i})$. Then
+$\left|\sum_{\begin{subarray}{c}A_{i}\in\mathcal{C}(R_{i})\\
+\sum_{i}A_{i}/R_{i}=0\end{subarray}}G_{1}\left(\frac{A_{1}}{R_{1}}\right)\cdots G_{k}\left(\frac{A_{k}}{R_{k}}\right)\right|\leq\frac{1}{|R|}\prod_{i=1}^{k}\left(|R_{i}|\sum_{\begin{subarray}{c}A_{i}\in\mathcal{C}(R_{i})\end{subarray}}\left|G_{i}\left(\frac{A_{i}}{R_{i}}\right)\right|^{2}\right)^{1/2}.$
+The proof follows Montgomery-Vaughan very closely.   Proof.
+We proceed by induction on $k$.
+Assume first that $k=2$. Then we must have $R_{1}=R_{2}=R$. By Cauchy-Schwarz,
+$\left|\sum_{\begin{subarray}{c}|A|<|R|\end{subarray}}G_{1}\left(\frac{A}{R}\right)G_{2}\left(\frac{A}{R}\right)\right|\leq\left(\sum_{\begin{subarray}{c}|A|<|R|\end{subarray}}\left|G_{1}\left(\frac{A}{R}\right)\right|^{2}\right)^{1/2}\left(\sum_{\begin{subarray}{c}|A|<|R|\end{subarray}}\left|G_{2}\left(\frac{A}{R}\right)\right|^{2}\right)^{1/2},$
+which after a bit of rearranging gives the desired result.
+Now assume by induction that the result holds for $j\leq k-1$. For arbitrary $k$, set $D=(R_{1},R_{2})$, and write $D=ST$ with $S|R_{3}\cdots R_{k}$ and $(T,R_{3}\cdots R_{k})=1$. Furthermore, write $R_{1}=DR_{1}^{\prime}$ and $R_{2}=DR_{2}^{\prime}$. Consider any term in the sum. Since $\sum_{i}\frac{A_{i}}{R_{i}}=0,$ we have $T|\left(\frac{A_{1}}{R_{1}}+\frac{A_{2}}{R_{2}}\right)$. Thus $\frac{A_{1}}{STR_{1}^{\prime}}+\frac{A_{2}}{STR_{2}^{\prime}}$ can be expressed as a fraction $\frac{A}{R_{1}^{\prime}R_{2}^{\prime}S}$.
+By the Chinese Remainder theorem, $\frac{A_{1}}{STR_{1}^{\prime}}=\frac{\alpha_{1}}{R_{1}^{\prime}}+\frac{\beta_{1}}{ST}$ and $\frac{A_{2}}{STR_{2}^{\prime}}=\frac{\alpha_{2}}{R_{2}^{\prime}}+\frac{\beta_{2}}{ST},$ where $\frac{\beta_{2}}{ST}=-\frac{\beta_{1}}{ST}+\frac{\gamma}{S}$ because $T|\left(\frac{A_{1}}{R_{1}}+\frac{A_{2}}{R_{2}}\right)$. Thus $\frac{A_{1}}{R_{1}}$ and $\frac{A_{2}}{R_{2}}$ can be written as $\frac{A_{1}}{R_{1}}=\frac{A_{1}^{\prime}}{R_{1}^{\prime}}+\frac{\delta}{D}$ and $\frac{A_{2}}{R_{2}}=\frac{A_{2}^{\prime}}{R_{2}^{\prime}}+\frac{\sigma}{S}-\frac{\delta}{D},$ with each rational function of degree less than $0$.
+Let $R^{*}=R_{1}^{\prime}R_{2}^{\prime}S$. For each $A^{*}$ with $|A^{*}|<|R^{*}|$, $\frac{A^{*}}{R^{*}}$ is uniquely of the form $\frac{A^{*}}{R^{*}}=\frac{A_{1}^{\prime}}{R_{1}^{\prime}}+\frac{A_{2}^{\prime}}{R_{2}^{\prime}}+\frac{\sigma}{S}.$ Define
+$G^{*}\left(\frac{A^{*}}{R^{*}}\right)=\sum_{\begin{subarray}{c}\delta\in\mathcal{C}(D)\end{subarray}}G_{1}\left(\frac{A_{1}^{\prime}}{R_{1}^{\prime}}+\frac{\delta}{D}\right)G_{2}\left(\frac{A_{2}^{\prime}}{R_{2}^{\prime}}+\frac{\sigma}{S}-\frac{\delta}{D}\right).$
+Then the sum in question is
+$\sum_{\begin{subarray}{c}A^{*}\in\mathcal{C}(R^{*})\\
+A_{i}\in\mathcal{C}(R_{i})\\
+A^{*}/R^{*}+\sum_{i=3}^{k}A_{i}/R_{i}=0\end{subarray}}G^{*}\left(\frac{A^{*}}{R^{*}}\right)G_{3}\left(\frac{A_{3}}{R_{3}}\right)\cdots G_{k}\left(\frac{A_{k}}{R_{k}}\right).$
+Via Cauchy-Schwarz as well as the induction hypothesis, the above is
+$\leq\frac{|T|}{|R|}\left(|R^{*}|\sum_{\begin{subarray}{c}A^{*}\in\mathcal{C}(R^{*})\end{subarray}}G^{*}\left(\frac{A^{*}}{R^{*}}\right)^{2}\right)^{1/2}\prod_{i=3}^{k}\left(|R_{i}|\sum_{\begin{subarray}{c}A_{i}\in\mathcal{C}(R_{i})\end{subarray}}G_{i}\left(\frac{A_{i}}{R_{i}}\right)^{2}\right)^{1/2}.$
+It remains to bound the sum over $G^{*}$ in terms of $G_{1}$ and $G_{2}$. By Cauchy-Schwarz,
+$G^{*}\left(\frac{A^{*}}{R^{*}}\right)^{2}\leq\left(\sum_{\delta\in\mathcal{C}(D)}G_{1}\left(\frac{A_{1}^{\prime}}{R_{1}^{\prime}}+\frac{\delta}{D}\right)^{2}\right)\left(\sum_{\delta\in\mathcal{C}(D)}G_{2}\left(\frac{A_{2}^{\prime}}{R_{2}^{\prime}}+\frac{\sigma}{S}-\frac{\delta}{D}\right)^{2}\right),$
+so summing over $A^{*}$ gives
+$\sum_{A^{*}\in\mathcal{C}(R^{*})}G^{*}\left(\frac{A^{*}}{R^{*}}\right)^{2}\leq|S|\left(\sum_{A_{1}\in\mathcal{C}(R_{1})}G_{1}\left(\frac{A_{1}}{R_{1}}\right)^{2}\right)\left(\sum_{A_{2}\in\mathcal{C}(R_{2})}G_{2}\left(\frac{A_{2}}{R_{2}}\right)^{2}\right).$
+∎
+We now present several preliminary lemmas about the sums $E(\alpha)$. The following lemma is analogous to [14, Lemma 4].   Lemma 3.4.
+For any polynomial $R\in{\mathbb{F}}_{q}[t]$,
+$\sum_{\begin{subarray}{c}S\in\mathcal{C}(R)\end{subarray}}E\left(\frac{S}{R}\right)^{2}=\max\{q^{2h},|R|q^{h}\}.$
+Moreover, for any polynomial $R\in{\mathbb{F}}_{q}[t]$ and any rational function $\alpha\in{\mathbb{F}}_{q}(t)$,
+$\sum_{\begin{subarray}{c}S\in\mathcal{C}(R)\end{subarray}}E\left(\frac{S}{R}+\alpha\right)^{2}\begin{cases}=\max\{q^{2h},|R|q^{h}\}&\text{ if }|\alpha|<q^{-h}\\
+\leq|R|q^{h-1}&\text{ if }|\alpha|\geq q^{-h}.\end{cases}$      Proof.
+If $\deg R\leq h$, then for all $S$ with $0\neq|S|<|R|$, $h\geq\deg R-\deg S$, and thus $E\left(\frac{S}{R}\right)^{2}=0$. Meanwhile, $E(0)^{2}=q^{2h}$, so in this case $\sum_{S\in\mathcal{C}(R)}E\left(\tfrac{S}{R}\right)^{2}=q^{2h}$.
+Now suppose $\deg R>h$. Then $E\left(\frac{S}{R}\right)$ is nonzero if and only if $\deg S<\deg R-h$. Thus
+$\sum_{\begin{subarray}{c}S\in\mathcal{C}(R)\end{subarray}}E\left(\frac{S}{R}\right)^{2}=\sum_{\begin{subarray}{c}S\in\mathcal{C}(R)\\
+|S|<|R|/q^{h}\end{subarray}}E\left(\frac{S}{R}\right)^{2}=\sum_{\begin{subarray}{c}S\in\mathcal{C}(R)\\
+|S|<|R|/q^{h}\end{subarray}}q^{2h}=|R|q^{h},$
+which completes the first portion.
+Fix a rational function $\alpha$. For all $\frac{S}{R}$, $E\left(\frac{S}{R}+\alpha\right)$ is unchanged by replacing $\alpha$ with its fractional part; i.e, subtracting off the polynomial portion of $\alpha$ so that $|\alpha|<1$, including the possibility that $\alpha=0$.
+If a term $E\left(\frac{S}{R}+\alpha\right)$ is nonzero, then $\left|\frac{S}{R}+\alpha\right|<q^{-h}$. We’ll split into two cases, when $|\alpha|<q^{-h}$ and when $|\alpha|\geq q^{h}$. First, if $|\alpha|<q^{-h}$, then $\left|\frac{S}{R}+\alpha\right|<q^{-h}$ if and only if $\left|\frac{S}{R}\right|<q^{-h}$. If $|R|\geq q^{h}$, there are $|R|/q^{h}$ values of $S$ satisfying this; if not, there is $1$ value. Thus if $|\alpha|<q^{-h}$, we have $\sum_{\begin{subarray}{c}S\in\mathcal{C}(R)\end{subarray}}E\left(\frac{S}{R}+\alpha\right)^{2}E\left(\frac{S}{R}+\alpha\right)=\mathrm{max}(q^{2h},|R|q^{h})$.
+Now assume $|\alpha|\geq q^{-h}$. If $\left|\frac{S}{R}+\alpha\right|<q^{-h}$, we must have $\left|\frac{S}{R}\right|=|\alpha|\geq q^{-h}$. Also, the first $\deg\alpha+h+1$ terms of $\frac{S}{R}$ are fixed, because they must cancel with the corresponding terms of $\alpha$ to yield a rational function of small enough degree. Correspondingly, the first $\deg\alpha+h+1$ terms of $S$ are determined. Since $|S|=|R\alpha|$, there are at most $|R\alpha|\cdot\frac{1}{|\alpha|\cdot|q^{h+1}|}=|R|q^{-h-1}$ nonzero choices of $S$. Thus in this case, $\sum_{\begin{subarray}{c}S\in\mathcal{C}(R)\end{subarray}}E\left(\frac{S}{R}+\alpha\right)^{2}\leq|R|q^{h-1}$. ∎
+The following lemma corresponds to Lemma 6 of Montgomery-Vaughan.   Lemma 3.5.
+Let $R\in{\mathbb{F}}_{q}[t]$ be a polynomial, and let $\alpha,\beta\in{\mathbb{F}}_{q}(t)$ be rational functions. Then
+$\sum_{S\in\mathcal{C}(R)}E\left(\frac{S}{R}+\alpha\right)E\left(\frac{S}{R}+\beta\right)\ll E(\alpha-\beta)q^{-h}\sum_{S\in\mathcal{C}(R)}E\left(\frac{S}{R}+\alpha\right)^{2}$      Proof.
+Again, we split into two cases. Assume first that $|\alpha-\beta|\geq q^{-h},$ so $E(\alpha-\beta)=0$. Then either $\left|\frac{S}{R}+\beta\right|\geq q^{-h}$, or $\left|\frac{S}{R}+\alpha\right|\geq q^{-h}.$ Thus for each $\frac{S}{R}$, either $E\left(\frac{S}{R}+\alpha\right)=0$ or $E\left(\frac{S}{R}+\beta\right)=0$, so the product must be $0$, and thus the sum is $0$.
+Now assume that $|\alpha-\beta|<q^{-h}$, so $E(\alpha-\beta)=q^{h}$. By Lemma 3.2, if $|\alpha-\beta|<q^{-h}$, then $E\left(\frac{S}{R}+\alpha\right)=E\left(\frac{S}{R}+\beta\right)$ for all $S$. This gives the result. ∎
+We are now ready to prove the following lemma, which is analogous to [14, Lemma 7].   Lemma 3.6.
+Let $k\geq 3$, and let $R_{1},\dots,R_{k}\in{\mathbb{F}}_{q}[t]$ be squarefree polynomials with $|R_{i}|>1$ for all $i$. Let $R=[R_{1},\dots,R_{k}]$. Let $D=(R_{1},R_{2})$ and $D=ST$ with $S|R_{3}\cdots R_{k}$ and $(T,R_{3}\cdots R_{k})=1$. Write $R_{1}=DR_{1}^{\prime}$, $R_{2}=DR_{2}^{\prime}$, and $R^{*}=R_{1}^{\prime}R_{2}^{\prime}S$. Define
+$S(R_{1},\dots,R_{k}):=\sum_{\begin{subarray}{c}A_{i}\in\mathcal{R}(R_{i})\\
+\sum_{i}A_{i}/R_{i}=0\end{subarray}}\prod_{i=1}^{k}E\left(\frac{A_{i}}{R_{i}}\right).$
+If for some $i$, $|R_{i}|\leq q^{h}$, then $S(R_{1},\dots,R_{k})=0$. Otherwise,
+$S(R_{1},\dots,R_{k})\ll|R_{1}\cdots R_{k}|\cdot|R|^{-1}(q^{h})^{k/2}(X_{1}+X_{2}+X_{3}),$
+where
+$\displaystyle X_{1}$ $\displaystyle=q^{-h/2},$
+$\displaystyle X_{2}$ $\displaystyle=\begin{cases}|D|^{-1}&\text{ if }|R_{1}^{\prime}|>q^{h}\\
+0&\text{ otherwise, }\end{cases}$
+$\displaystyle X_{3}$ $\displaystyle=\begin{cases}|S|^{-1/2}&\text{ if }R_{1}=R_{2}\\
+0&\text{ otherwise. }\end{cases}$      Proof.
+Assume first that for some $i$, $|R_{i}|\leq q^{h}$. Then $E(A_{i}/R_{i})=0$ whenever $A_{i}\neq 0$, so in particular for all $A_{i}$ with $(A_{i},R_{i})=1$, so the sum is $0$. Assume from now on that $|R_{i}|>q^{h}$ for all $i$.
+We now return to the proof of the Fundamental Lemma. For $\frac{A^{*}}{R^{*}}=\frac{A_{1}^{\prime}}{R_{1}^{\prime}}+\frac{A_{2}^{\prime}}{R_{2}^{\prime}}+\frac{\sigma}{S}$, define
+$G^{*}\left(\frac{A^{*}}{R^{*}}\right)=\sum_{\begin{subarray}{c}\delta\in\mathcal{C}(D)\\
+(DA_{1}^{\prime}+\delta R_{1}^{\prime},R_{1})=1\\
+(DA_{2}^{\prime}+R_{2}^{\prime}T\sigma-R_{2}^{\prime}\delta,R_{2})=1\end{subarray}}E\left(\frac{A_{1}^{\prime}}{R_{1}^{\prime}}+\frac{\delta}{D}\right)E\left(\frac{A_{2}^{\prime}}{R_{2}^{\prime}}+\frac{\sigma}{S}-\frac{\delta}{D}\right).$
+For this sum to be nonempty, $(A_{1}^{\prime},R_{1}^{\prime})=(A_{2}^{\prime},R_{2}^{\prime})=1$. Then
+$S(R_{1},\dots,R_{k})\leq\frac{|T|}{|R|}\Big(|R^{*}|\sum_{A^{*}\in\mathcal{C}(R^{*})}G^{*}\Big(\frac{A^{*}}{R^{*}}\Big)^{2}\Big)^{1/2}\prod_{i=3}^{k}\Big(|R_{i}|\sum_{\begin{subarray}{c}A_{i}\in\mathcal{R}(R_{i})\\
+|A_{i}|<|R_{i}|/q^{h}\end{subarray}}1\Big)^{1/2}$
+By Lemma 3.4, the product is $\ll|R_{3}\cdots R_{k}|q^{hk/2-h}.$ Thus it suffices to show that
+$\sum_{A^{*}\in\mathcal{C}(R^{*})}G^{*}\left(\frac{A^{*}}{R^{*}}\right)^{2}\ll|R_{1}|\cdot|R_{2}|\cdot|S|q^{2h}(X_{1}^{2}+X_{2}^{2}+X_{3}^{2}).$
+By Lemma 3.5,
+$G^{*}\left(\frac{A^{*}}{R^{*}}\right)\ll E\left(\frac{A^{*}}{R^{*}}\right)q^{-h}\sum_{\delta\in\mathcal{C}(D)}E\left(\frac{\delta}{D}+\frac{A_{1}^{\prime}}{R_{1}^{\prime}}\right),$
+so by Lemma 3.4,
+$G^{*}\left(\frac{A^{*}}{R^{*}}\right)\ll\begin{cases}E\left(\frac{A^{*}}{R^{*}}\right)\max\{q^{h},|D|\}&\text{ if }\left|\frac{A_{1}^{\prime}}{R_{1}^{\prime}}\right|<q^{-h}\\
+E\left(\frac{A^{*}}{R^{*}}\right)|D|q^{-1}&\text{ if }\left|\frac{A_{1}^{\prime}}{R_{1}^{\prime}}\right|\geq q^{-h}.\end{cases}$
+Summing over $A^{*}$ then gives
+(16)  $\sum_{\begin{subarray}{c}A^{*}\in\mathcal{C}(R^{*})\end{subarray}}G^{*}\left(\frac{A^{*}}{R^{*}}\right)^{2}\ll\sum_{\begin{subarray}{c}A^{*}\in\mathcal{C}(R^{*})\\
+|A^{*}/R^{*}|<q^{-h}\\
+|A_{1}^{\prime}/R_{1}^{\prime}|<q^{-h}\end{subarray}}E\left(\frac{A^{*}}{R^{*}}\right)^{2}\max\{q^{2h},|D|^{2}\}+\sum_{\begin{subarray}{c}A^{*}\in\mathcal{C}(R^{*})\\
+|A^{*}/R^{*}|<q^{-h}\\
+|A_{1}^{\prime}/R_{1}^{\prime}|\geq q^{-h}\end{subarray}}E\left(\frac{A^{*}}{R^{*}}\right)^{2}|D|^{2}.$
+Here as in the definition of $G^{*}$, for any nonzero term we must have $(A_{1}^{\prime},R_{1}^{\prime})=(A_{2}^{\prime},R_{2}^{\prime})=1$. In particular, $A_{1}^{\prime}\equiv 0\bmod R_{1}^{\prime}$ only if $R_{1}^{\prime}=1$. We now split into cases based on whether or not $|R^{*}|>q^{h}$ and whether or not $|R_{1}^{\prime}|>q^{h}$.
+First assume that $|R^{*}|>q^{h}$ and $|R_{1}^{\prime}|>q^{h}$. Then
+$\displaystyle\sum_{\begin{subarray}{c}A^{*}\in\mathcal{C}(R^{*})\end{subarray}}G^{*}\left(\frac{A^{*}}{R^{*}}\right)^{2}$ $\displaystyle\ll\max\{q^{2h},|D|^{2}\}q^{2h}\frac{|R_{1}^{\prime}|}{q^{h}}\frac{|R_{2}^{\prime}S|}{q^{h}}+|D|^{2}\sum_{\begin{subarray}{c}A^{*}\in\mathcal{C}(R^{*})\\
+|A^{*}/R^{*}|<q^{-h}\\
+|A_{1}^{\prime}/R_{1}^{\prime}|\geq q^{h}\end{subarray}}E\left(\frac{A^{*}}{R^{*}}\right)^{2}$
+$\displaystyle\ll\max\{q^{2h},|D|^{2}\}|R^{*}|+|D|^{2}|R^{*}|q^{h}$
+$\displaystyle\ll|R_{1}|\cdot|R_{2}|\cdot|S|q^{2h}(X_{1}^{2}+X_{2}^{2}).$
+Now assume that $|R^{*}|>q^{h}$ but $|R_{1}^{\prime}|\leq q^{h}$. The first sum in (16) is empty unless $R_{1}^{\prime}=1$ (and $A_{1}^{\prime}=0$). If $R_{1}^{\prime}=1$, then $R_{1}=D$, so $|D|>q^{h}$. Equation (16) then becomes
+$\sum_{\begin{subarray}{c}A^{*}\in\mathcal{C}(R^{*})\end{subarray}}G^{*}\left(\frac{A^{*}}{R^{*}}\right)^{2}\ll q^{2h}|D|^{2}+\frac{|R^{*}|}{q^{h}}q^{2h}|D|^{2}=|R_{1}R_{2}S|q^{2h}\left(\frac{1}{|R^{*}|}+q^{-h}\right)\ll|R_{1}R_{2}S|q^{2h}(X_{1}^{2}).$
+If $R_{1}^{\prime}\neq 1$, then the first sum is empty, so (16) becomes
+$\sum_{\begin{subarray}{c}A^{*}\in\mathcal{C}(R^{*})\end{subarray}}G^{*}\left(\frac{A^{*}}{R^{*}}\right)^{2}\ll\frac{|R^{*}|}{q^{h}}q^{2h}|D|^{2}=|R_{1}R_{2}S|q^{2h}(X_{1}^{2}).$
+Finally, assume that $|R^{*}|\leq q^{h}$ and thus $|R_{1}^{\prime}|\leq q^{h}$. In this case the only nonzero term in (16) in either sum is when $A^{*}=0$, which forces $A_{1}^{\prime}=A_{2}^{\prime}=\sigma=0$. But then since $(A_{1}^{\prime},R_{1}^{\prime})=(A_{2}^{\prime},R_{2}^{\prime})=1$, we also have $R_{1}^{\prime}=R_{2}^{\prime}=1$, and thus $R_{1}=R_{2}=D$, which has magnitude $>q^{h}$. Thus
+$\sum_{\begin{subarray}{c}A^{*}\in\mathcal{C}(R^{*})\end{subarray}}G^{*}\left(\frac{A^{*}}{R^{*}}\right)^{2}\ll q^{2h}|D|^{2}=|R_{1}R_{2}S|q^{2h}\cdot|S|^{-1}=|R_{1}R_{2}S|q^{2h}X_{3}^{2}.$
+∎
+We now turn to the proof of Theorem 1.3, which corresponds to [14, Lemma 8]. The main strategy here is a careful application of Lemma 3.6, keeping in mind that we can choose which variables play the roles of $R_{1}$ and $R_{2}$.   Lemma 3.7.
+For any fixed $k\geq 3$, for $Q\in{\mathbb{F}}_{q}[t]$ squarefree, for $h\geq 1$ and $m_{k}(Q;h)$ defined by 15,
+$m_{k}(Q;h)\ll|Q|(q^{h})^{k/2}\left(\frac{\phi(Q)}{|Q|}\right)^{k/2}\left(1+\left((q^{h})^{-1/2}+(q^{h})^{-1/(k-2)}\right)\left(\frac{\phi(Q)}{|Q|}\right)^{-2^{k}+k/2}\right).$      Proof.
+We begin with the bound that
+$m_{k}(Q;h)\ll|Q|\left(\frac{\phi(Q)}{|Q|}\right)^{k}\sum_{\begin{subarray}{c}R|Q\\
+R\text{ monic}\end{subarray}}\sum_{\begin{subarray}{c}R_{i}|Q\\
+R_{i}\text{ monic}\\
+|R_{i}|>1\\
+[R_{1},\dots,R_{k}]=R\end{subarray}}\frac{S(R_{1},\dots,R_{k})}{\phi(R_{1})\cdots\phi(R_{k})},$
+where $S(R_{1},\dots,R_{k})=\sum_{\begin{subarray}{c}A_{i}\in\mathcal{R}(R_{i})\\
+\sum_{i}A_{i}/R_{i}=0\end{subarray}}\prod_{i=1}^{k}E\left(\frac{A_{i}}{R_{i}}\right).$ We apply Lemma 3.6, but while using the fact that we have flexibility in how we label $R_{1},\dots,R_{k}$ in our application of Lemma 3.6. For clarity, we will write $\widetilde{R_{1}}$ and $\widetilde{R_{2}}$ to be the $R_{i}$’s that serve as the first two in our application of Lemma 3.6. Choose $\widetilde{R_{1}}$ and $\widetilde{R_{2}}$ as follows.
+If for any $i$, $|R_{i}|<q^{h}$, then $S(R_{1},\dots,R_{k})$ must be $0$, so assume that $|R_{i}|\geq q^{h}$ for all $i$. Let $R_{ij}=(R_{i},R_{j})$. For all $i$, since $R_{i}|\prod_{i\neq j}R_{j}$, $R_{i}|\prod_{i\neq j}R_{ij}$ as well. Thus for all $i$, there exists $j\neq i$ such that $|R_{ij}|\geq|R_{i}|^{1/(k-1)}$. If for some $i,j$, $|R_{ij}|\geq|R_{i}|^{1/(k-1)}$ but $R_{i}\neq R_{j}$, then pick $\widetilde{R_{1}}$ and $\widetilde{R_{2}}$ to be $R_{i}$ and $R_{j}$, respectively.
+If no such $i$ exists, then for each $i$, there is some $j\neq i$ with $R_{i}=R_{j}$. If there exists any triple $R_{i}=R_{j}=R_{l}$, then pick $\widetilde{R_{1}}=R_{i}$, $\widetilde{R_{2}}=R_{j}$. If not, then the $R_{i}$’s must be equal in pairs and otherwise disjoint, and $k$ must be even. Without loss of generality, say that $R_{1}=R_{2},R_{3}=R_{4},\dots,R_{k-1}=R_{k}$. Write $R=UV$, where $V$ is the product of all primes dividing at least two $R_{2i}$’s, and $U$ is the product of all primes dividing exactly one $R_{2i}$. Then
+$V^{2}|\prod_{i=1}^{k/2}\Big(R_{2i},\prod_{j\neq i}R_{2j}\Big),$
+so there exists some $i$ with $\left|\left(R_{2i},\prod_{j\neq i}R_{2j}\right)\right|\geq|V|^{4/k}$. Take $\widetilde{R_{1}}$ and $\widetilde{R_{2}}$ to be $R_{2i}$ and $R_{2i-1}$.
+Now we return to our bound on $m_{k}(Q;h)$. We have
+$m_{k}(Q;h)\ll|Q|\left(\frac{\phi(Q)}{|Q|}\right)^{k}(q^{h})^{k/2}\sum_{\begin{subarray}{c}R|Q\\
+R\text{ monic}\end{subarray}}\frac{1}{|R|}\sum_{\begin{subarray}{c}R_{i}|Q\\
+R_{i}\text{ monic}\\
+|R_{i}|>1\\
+[R_{1},\dots,R_{k}]=R\end{subarray}}\frac{|R_{1}\cdots R_{k}|}{\phi(R_{1})\cdots\phi(R_{k})}(X_{1}+X_{2}+X_{3}),$
+where the $X_{i}$ arise by use of Lemma 3.6 as described above.
+Consider the contribution from each $X_{i}$. Since $X_{1}=q^{-h/2}$, the $X_{1}$ terms contribute
+$\displaystyle\ll|Q|\left(\frac{\phi(Q)}{|Q|}\right)^{k}(q^{h})^{k/2-1/2}\sum_{\begin{subarray}{c}R|Q\\
+R\text{ monic}\end{subarray}}\frac{1}{|R|}\sum_{\begin{subarray}{c}R_{i}|Q\\
+R_{i}\text{ monic}\\
+|R_{i}|\geq q^{h}\\
+[R_{1},\dots,R_{k}]=R\end{subarray}}\frac{|R_{1}\cdots R_{k}|}{\phi(R_{1})\cdots\phi(R_{k})}$
+$\displaystyle\ll|Q|\left(\frac{\phi(Q)}{|Q|}\right)^{k}(q^{h})^{k/2-1/2}\prod_{P|Q}\left(1+\frac{1}{|P|}\left(2+\frac{1}{|P|-1}\right)^{k}\right)$
+$\displaystyle\ll|Q|(q^{h})^{k/2-1/2}\left(\frac{\phi(Q)}{|Q|}\right)^{-2^{k}+k}.$
+Now consider the $X_{2}$ contribution. If $X_{2}\neq 0$, then $|R_{1}^{\prime}|>q^{h}$, and by our choice of $R_{1},R_{2}$, $|D|\geq|R_{1}|^{1/(k-1)}=|R_{1}^{\prime}\cdot D|^{1/(k-1)}$. But then $|D|^{-1}\leq q^{-h/(k-2)}$, so in turn $X_{2}\leq q^{-h/(k-2)}$. By the same logic as for the $X_{1}$ terms, the $X_{2}$ terms contribute $\ll|Q|(q^{h})^{k/2-1/(k-2)}\left(\frac{\phi(Q)}{|Q|}\right)^{-2^{k}+k}.$
+Finally, consider $X_{3}$. If $X_{3}\neq 0$, then $R_{1}=R_{2}$. By our choice of $R_{1}$ and $R_{2}$ for the application of Lemma 3.6, in this case each $R_{i}$ is equal to some $R_{j}$. If there exists some $R_{i}=R_{1}=R_{2}$, with $i\geq 3$, then $S=R_{1}=R_{2}$, so $|S|>q^{h}$, and thus for these terms we get a saving of $q^{-h/2}$ and the bound for $X_{1}$ applies. If not, then $k$ is even and the $R_{i}$’s must be equal in pairs. Let $R=UV$ as above, where $U$ is the product of irreducibles $P$ dividing exactly one pair of $R_{i}$’s, and $V$ is the product of all other irreducibles $P$ dividing $R$. Write $R_{i}=U_{i}V_{i}$, where $U_{i}=(R_{i},U)$ and $V_{i}=(R_{i},V)$. For fixed $U,V$, let $C(U,V)$ be the set of $k$-tuples $(R_{1},\dots,R_{k})$ yielding $U$ and $V$. There are at most $\tau_{k/2}(U)$ choices for $U_{2},U_{4},\dots,U_{k},$ where $\tau_{k/2}$ is the $\frac{k}{2}$-fold divisor function. Since $V_{i}|V$, there are at most $\tau(V)^{k/2}$ choices for $V_{2},V_{4},\dots,V_{k}$. Thus $\#|C(U,V)|\leq\tau_{k/2}(U)d(V)^{k/2}$. In our application of Lemma 3.6 we have $|S|\geq|V|^{4/k},$ so
+$\displaystyle\sum_{\begin{subarray}{c}UV|Q\\
+\text{monic}\end{subarray}}\frac{1}{|UV|}\sum_{(R_{1},\dots,R_{k})\in C(U,V)}\left(\prod_{i=1}^{k}\frac{|R_{i}|}{\phi(R_{i})}\right)X_{3}$ $\displaystyle\ll\sum_{\begin{subarray}{c}UV|Q\\
+\text{monic}\end{subarray}}\frac{\tau_{k/2}(U)(|U|/\phi(U))^{2}\tau(V)^{k/2}(|V|/\phi(V))^{k}}{|U|\cdot|V|^{1+2/k}}$
+$\displaystyle=\prod_{P|Q}\left(1+\frac{k|P|}{2(|P|-1)^{2}}+\frac{2^{k/2}(|P|/(|P|-1))^{k}}{|P|^{1+2/k}}\right)$
+$\displaystyle\ll\left(\frac{\phi(Q)}{|Q|}\right)^{-k/2},$
+so the $X_{3}$ terms contribute $\ll|Q|(q^{h})^{k/2}\left(\frac{\phi(Q)}{|Q|}\right)^{k/2}$, which completes the proof. ∎
+The final contribution of $X_{3}$ only arises when $k$ is even, so when $k$ is odd we have the estimate
+$m_{k}(Q;h)\ll|Q|((q^{h})^{k/2-1/2}+(q^{h})^{k/2-1/(k-2)})\left(\frac{\phi(Q)}{|Q|}\right)^{k-2^{k}}.$
+For $k=3$ this implies that
+$m_{3}(Q;h)\ll|Q|q^{h}\left(\frac{\phi(Q)}{|Q|}\right)^{-5}.$
+In the case when $k=5$, we can bound $m_{5}(Q;h)$ via a more involved argument.
+4. The fifth moment of reduced residues in the function field setting
+Our goal in this section is to prove Theorem 1.4, which is a stronger bound on $m_{5}(Q;h)$ when $Q=\prod_{|P|\leq q^{6h}}P$. We will also prove Corollary 1.5, bounding $R_{3}(q^{h})$ and $R_{5}(q^{h})$ in the ring ${\mathbb{F}}_{q}[t]$.
+Lemma 3.7 already implies a bound on $m_{5}(Q;h)$, showing that $m_{5}(Q:h)\ll|Q|(q^{h})^{13/6}\left(\frac{\phi(Q)}{|Q|}\right)^{-27}$. Our goal is a bound where the power of $q^{h}$ is $2+\varepsilon$ for all $\varepsilon>0$; note that Conjecture 1.1 would predict a bound where the power of $q^{h}$ is $2$. In turn, this will allow us to prove Corollary 1.5, that $R_{5}(q^{h})\ll q^{(2+\varepsilon)h}$.
+4.1. Proof of Theorem 1.4
+As in the proof of Lemma 3.7, we begin by bounding
+$m_{5}(Q;h)\ll|Q|\left(\frac{\phi(Q)}{Q}\right)^{5}\sum_{\begin{subarray}{c}R|Q\\
+R\text{ monic}\end{subarray}}\sum_{\begin{subarray}{c}R_{i}|Q\\
+R_{i}\text{ monic}\\
+|R_{i}|>1\\
+[R_{1},\dots,R_{5}]=R\end{subarray}}\frac{S(R_{1},\dots,R_{5})}{\phi(R_{1})\cdots\phi(R_{5})},$
+where $S(R_{1},\dots,R_{5})=\sum_{\begin{subarray}{c}A_{i}\in\mathcal{R}(R_{i})\\
+\sum_{i}A_{i}/R_{i}=0\end{subarray}}\prod_{i=1}^{5}E\left(\frac{A_{i}}{R_{i}}\right)$.
+Our goal is to apply Lemma 3.6 to bound the size of $S(R_{1},\dots,R_{5})$. But, when applying this lemma, we can freely choose which of the $R_{i}$’s plays the roles of $R_{1}$ and $R_{2}$. As in the previous section, we will denote our choice by $\widetilde{R_{1}}$ and $\widetilde{R_{2}}$. If any $R_{i}$ satisfies $|R_{i}|<q^{h}$, the choice is immaterial, so assume that $|R_{i}|\geq q^{h}$ for all $i$. If there is any triple $R_{i},R_{j},R_{\ell}$ with $R_{i}=R_{j}=R_{\ell}$, pick $\widetilde{R_{1}}=R_{i}$ and $\widetilde{R_{2}}=R_{j}$. In this case $X_{2}$ will have no contribution, and $X_{3}$ and $X_{1}$ will each be $\ll q^{-h/2}$, for a total contribution to $m_{5}(Q;h)$ from these terms (as in the proof of Lemma 3.7) of $\ll|Q|q^{2h}\left(\frac{\phi(Q)}{|Q|}\right)^{-27}$. If there is no such triple, but there exists $R_{i}\neq R_{j}$ with either $\left|\frac{R_{i}}{(R_{i},R_{j})}\right|<q^{h}$, or $\left|\frac{R_{i}}{(R_{i},R_{j})}\right|\geq q^{h}$ and $|(R_{i},R_{j})|\geq q^{h/2}$, then we choose $\widetilde{R_{1}}=R_{i}$ and $\widetilde{R_{2}}=R_{j}$. In this case we have $X_{3}=0$ and $X_{1},X_{2}$ each contributing $\ll q^{-h/2}$, and again the total contribution to $m_{5}(Q;h)$ from these terms is $\ll|Q|q^{2h}\left(\frac{\phi(Q)}{|Q|}\right)^{-27}$. So, it remains to bound what happens in the remaining cases. We first show that in the remaining cases, up to some reordering, certain factors of $R_{2}$ and $R_{3}$ are bounded.   Lemma 4.1.
+For fixed squarefree $Q\in{\mathbb{F}}_{q}[t]$, let $(R_{1},\dots,R_{5})$ be a tuple of divisors of $Q$ such that
+•
+$|R_{i}|\geq q^{h}$ for all $i$,
+•
+no three $R_{i}$’s are equal,
+•
+for any $R_{i}$, $R_{j}$, either $R_{i}=R_{j}$, or $\left|\frac{R_{i}}{(R_{i},R_{j})}\right|\geq q^{h}$ and $|(R_{i},R_{j})|<q^{h/2}$, and
+•
+$R_{1}$, $R_{2}$, and $R_{3}$ are all distinct.
+Then
+•
+$\left|\frac{R_{2}}{(R_{1},R_{2})}\right|\geq q^{h}$, and
+•
+$\left|\frac{R_{3}}{(R_{3},R_{1}R_{2})}\right|\geq q^{h/2}$.
+Loosely, this lemma states that in the cases that we cannot already bound by the tools of the previous section, prime factors must “spread out” among the first three $R_{i}$’s.   Remark.
+The bound on $\left|\frac{R_{3}}{(R_{3},R_{1}R_{2})}\right|$ above is worse than the bound on $\left|\frac{R_{2}}{(R_{1},R_{2})}\right|$. In order to apply Lemma 4.3 below, we will need both of them to be at least of size $q^{h/2}$, so the bound on $\left|\frac{R_{2}}{(R_{1},R_{2})}\right|$ is better than necessary.
+However, the fact that these bounds get worse is precisely what prevents us from applying our technique to bound higher moments. If instead we applied the same argument to a $7$-tuple $(R_{1},\dots,R_{7})$ of divisors of $Q$, we would not be able to guarantee that $\left|\frac{R_{4}}{(R_{4},R_{1}R_{2}R_{3})}\right|\geq q^{h/2}$, even if we weaken the conditions to allow reordering. This threshold is crucial for our argument, which does not generalize to $7$-tuples.    Proof.
+The fact that $\left|\frac{R_{2}}{(R_{1},R_{2})}\right|\geq q^{h}$, follows directly from the third assumption, since $R_{1}\neq R_{2}$.
+For the second conclusion, let $R_{123}=\gcd(R_{1},R_{2},R_{3})$ and let $R_{13}=\frac{(R_{1},R_{3})}{\gcd(R_{1},R_{2},R_{3})}$ and $R_{23}=\frac{(R_{2},R_{3})}{(R_{1},R_{2},R_{3})}$, so that $R_{13}$ is the product of all primes dividing $R_{1}$ and $R_{3}$ but not $R_{2}$, and vice versa. Then $(R_{3},R_{1}R_{2})=R_{13}R_{23}R_{123}$. By assumption, $|(R_{2},R_{3})|<q^{h/2}$, so $|R_{23}R_{123}|<q^{h/2}$, and in particular $|R_{23}|<q^{h/2}$. Now assume by contradiction that $\left|\frac{R_{3}}{(R_{3},R_{1}R_{2})}\right|<q^{h/2}$. Then
+$\displaystyle\left|\frac{R_{3}}{(R_{1},R_{3})}\right|$ $\displaystyle=\left|\frac{R_{3}}{R_{13}R_{123}}\right|=\left|\frac{R_{3}}{R_{13}R_{23}R_{123}}\right|\cdot|R_{23}|<q^{h/2}\cdot q^{h/2}=q^{h},$
+which contradicts the third assumption because $R_{1}\neq R_{3}$. ∎
+The following auxiliary lemma provides a standard bound on $\tau_{k}$, the $k$-fold divisor function, in the function field setting. We will also use that $\phi(F)\gg\frac{|F|}{\log\log|F|}$ for all $F\in{\mathbb{F}}_{q}[t]$.   Lemma 4.2.
+Fix $k\geq 1$. Let $M=\max_{b\geq 1}(\tau_{k}(t^{b}))^{1/b}$. Then
+$\limsup_{\deg F\to\infty}\frac{\log\tau_{k}(F)\log\log|F|}{\log|F|}=\log M,$
+and thus for all $\varepsilon>0$, $\tau_{k}(F)\ll_{\varepsilon}|F|^{\varepsilon}$.    Proof.
+The proof of the above lemma follows closely along the lines of Shiu [15]. We will show one direction of the statement, adapted to our setting; the other direction also follows very closely, so we omit it. Note first that
+$1\leq(\tau_{k}(t^{b}))^{1/b}=\binom{b+k-1}{b}^{1/b}<\left(\frac{(b+k-1)e}{k-1}\right)^{(k-1)/b}\to 1$
+as $b\to\infty$, so $M$ exists.
+We now show that $\limsup_{\deg F\to\infty}\frac{\log\tau_{k}(F)\log\log|F|}{\log|F|}\geq\log M$. Fix $b$ such that $\tau_{k}(t^{b})=M^{b}$. Let
+$F=\prod_{\begin{subarray}{c}\deg P=d\\
+P\text{ irred.}\end{subarray}}P^{b},$
+so that $\tau_{k}(F)=\prod_{\deg P=d}\tau_{k}(P^{b})=(\tau_{k}(t^{b}))^{\pi(d;\mathbb{F}_{q})}=M^{b\pi(d;\mathbb{F}_{q})}$. We have that $\pi(d;{\mathbb{F}}_{q})\sim\frac{q^{d}}{d}$ as $d\to\infty$, so that
+$\log|F|=bd\log q\pi(d;{\mathbb{F}}_{q})\sim bq^{d}\log q,$
+and
+$\log\log|F|=d\log q+O(1).$
+Thus as $d\to\infty$,
+$\displaystyle\log\tau_{k}(F)$ $\displaystyle=b\pi(d;{\mathbb{F}}_{q})\log M$
+$\displaystyle\sim b\log M\cdot\frac{q^{d}}{d}\sim\frac{\log M\log|F|}{\log\log|F|},$
+so $\limsup_{\deg F\to\infty}\frac{\log\tau_{k}(F)\log\log|F|}{\log|F|}\geq\log M$.
+As mentioned above, the proof that $\limsup_{\deg F\to\infty}\frac{\log\tau_{k}(F)\log\log|F|}{\log|F|}\leq\log M$ also follows Shiu’s proof in [15] closely, so we omit it. ∎
+The above bound implies that for all $\varepsilon>0$, $\tau_{k}(F)=|F|^{O(1/\log\log|F|)}=O_{\varepsilon}(|F|^{\varepsilon})$.
+Here we have a final preparatory lemma before the main proposition leading to the bound on $m_{5}(Q;h)$. In what follows, our main strategy will be carefully isolating factors of the $R_{i}$’s in order to bound the number of terms in our sum. In doing so, we will make use of the following bound.   Lemma 4.3.
+Let $Q\in{\mathbb{F}}_{q}[t]$ be a squarefree polynomial, and let $n\in{\mathbb{N}}_{\geq 2}$. Let $\mathcal{I}\subseteq{\mathbb{F}}_{q}(t)$ be an interval of size $q^{-h}$. That is to say, for some rational function $\alpha\in{\mathbb{F}}_{q}(t)$, let $\mathcal{I}:=\{\beta\in{\mathbb{F}}_{q}(t):|\alpha-\beta|<q^{-h}\}$. Assume in the following that $X_{i},Y_{i}\in{\mathbb{F}}_{q}[t]$ for all $i$. Then for any $\varepsilon>0$,
+$\sum_{\begin{subarray}{c}Y_{1},\dots,Y_{n}|Q\\
+X_{i}\in\mathcal{R}(Y_{i})\\
+\sum_{i}X_{i}/Y_{i}\in\mathcal{I}\\
+q^{h/2}\leq\left|\prod_{i}Y_{i}\right|\leq q^{2h}\end{subarray}}\frac{\mu\left(\prod_{i}Y_{i}\right)^{2}}{\prod_{i}\phi(Y_{i})^{2}}\ll_{n,\varepsilon}q^{-h(1-\varepsilon)}.$      Proof.
+For given $X_{1},\dots,X_{n}$ and $Y_{1},\dots,Y_{n}$, let $X$ and $Y$ be defined so that $Y=\prod_{i}Y_{i}$ and $\frac{X}{Y}=\sum_{i}\frac{X_{i}}{Y_{i}}$. Then for all tuples considered in the sum, $\frac{X}{Y}\in\mathcal{I}$ and $q^{h/2}\leq|Y|\leq q^{2h}$. Proceed by counting the number of possibilities for $\frac{X}{Y}$ satisfying this constraint, which is bounded above by the number of points in $\mathcal{I}$ with denominator smaller than $q^{2h}$, and finally count the number of ways of splitting $Y$ up into $Y_{1},\dots,Y_{n}$. However, we want to also consider the weighting in the sum of $\frac{1}{\phi(Y)^{2}}$, so we start by splitting the sum up into different sizes of $Y$, and then applying bounds on $\phi(Y)$.
+To begin with, we rewrite the sum in terms of $X$ and $Y$. Note that all $Y_{i}$ in our sum are relatively prime, because of the Möbius factor. Thus $Y$ is squarefree and $\phi(Y)=\prod_{i}\phi(Y_{i})$. Moreover, a choice of $X$, $Y$, and a decomposition $Y=Y_{1}\cdots Y_{n}$ determines $X_{i}$ for each $i$ by the Chinese Remainder Theorem. Our sum is thus equal to
+$\sum_{\begin{subarray}{c}Y|Q\\
+q^{h/2}\leq|Y|\leq q^{2h}\end{subarray}}\sum_{\begin{subarray}{c}X\in\mathcal{R}(Y)\\
+X/Y\in\mathcal{I}\end{subarray}}\frac{\mu(Y)^{2}}{\phi(Y)^{2}}\#\{Y_{1},\dots,Y_{n}:Y_{1}\cdots Y_{n}=Y\}.$
+Now split the sum up according to $|Y|$, defining $m:=\deg Y$. The sum is then equal to
+$\displaystyle\sum_{m=h/2}^{2h}\sum_{\begin{subarray}{c}Y|Q\\
+|Y|=q^{m}\end{subarray}}\sum_{\begin{subarray}{c}X\in\mathcal{R}(Y)\\
+X/Y\in\mathcal{I}\end{subarray}}\frac{\mu(Y)^{2}}{\phi(Y)^{2}}\tau_{n}(Y)$
+$\displaystyle\ll_{n,\varepsilon}\sum_{m=h/2}^{2h}(q^{m})^{\varepsilon/3}\sum_{\begin{subarray}{c}Y|Q\\
+|Y|=q^{m}\end{subarray}}\sum_{\begin{subarray}{c}X\in\mathcal{R}(Y)\\
+X/Y\in\mathcal{I}\end{subarray}}\frac{\mu(Y)^{2}(\log\log|Y|)^{2}}{|Y|^{2}},$
+by Lemma 4.2 and the fact that $\phi(Y)^{-2}\ll\left(\frac{|Y|}{\log\log|Y|}\right)^{-2}$. We can further relax the condition that $|Y|=q^{m}$ to the condition that $|Y|\leq q^{m}$. The number of $X/Y$ with $|Y|\leq q^{m}$ in the interval $\mathcal{I}$ is $q^{2m-h}+O(1)$; since $m\geq h/2$, this is $\ll q^{2m-h}$. Thus the sum is
+$\displaystyle\ll_{n,\varepsilon}\sum_{m=h/2}^{2h}q^{m(\varepsilon/3)}\frac{(\log\log(q^{m}))^{2}}{q^{2m}}q^{2m-h}\ll q^{-h}\sum_{m=h/2}^{2h}q^{m(2\varepsilon/3)}\ll q^{-h(1-\varepsilon)},$
+as desired. ∎
+We now turn to bounding the contribution to the fifth moment $m_{5}(Q;h)$ coming from tuples $(R_{1},\dots,R_{5})$ satisfying the conclusions of Lemma 4.1.   Proposition 4.4.
+Fix $h\geq 1$ and let $Q\in{\mathbb{F}}_{q}[t]$ be squarefree. Let $\mathcal{S}$ be the set of tuples $(R_{1},\dots,R_{5})$ such that
+•
+$R_{i}|Q$ for all $i$,
+•
+$q^{h}\leq|R_{i}|\leq q^{2h}$ for all $i$,
+•
+$\left|\frac{R_{2}}{(R_{1},R_{2})}\right|\geq q^{h/2}$, and
+•
+$\left|\frac{R_{3}}{(R_{3},R_{1}R_{2})}\right|\geq q^{h/2}$.
+Then for all $\varepsilon>0$,
+$\sum_{\begin{subarray}{c}(R_{1},\dots,R_{5})\in\mathcal{S}\end{subarray}}\prod_{i=1}^{5}\frac{1}{\phi(R_{i})}\sum_{\begin{subarray}{c}A_{i}\in\mathcal{R}(R_{i})\\
+|A_{i}/R_{i}|<q^{-h}\\
+\sum A_{i}/R_{i}=0\\
+1\leq i\leq 5\end{subarray}}q^{5h}\ll q^{(2+\varepsilon)h}\frac{|Q|}{\phi(Q)}.$      Proof.
+We begin by sketching an overview of the strategy. For each subset $I\subseteq[5]$, let $R_{I}=\prod_{\begin{subarray}{c}P|R_{i}\forall i\in I\\
+P\nmid R_{i}\forall i\not\in I\end{subarray}}P$ be the product of the irreducible factors dividing $R_{i}$ if and only if $i\in I$. Note that these $R_{I}$’s must be pairwise relatively prime.
+We start by using the constraint that $\left|\frac{A_{1}}{R_{1}}\right|<q^{-h}$. We will count the total number of rational functions in this interval with denominator of degree at most $2h$. For each option of $\frac{A_{1}}{R_{1}}$, we can decompose $R_{1}=\prod_{I\ni 1}R_{I}$, so the number of ways to decompose $R_{1}$ into these $R_{I}$ factors is $\tau_{2^{k-1}-1}(R_{1})$, which we can bound based on the degree of $R_{1}$. We then also get $\frac{A_{1}}{R_{1}}=\sum_{I\ni 1}\frac{A_{I}}{R_{I}}$, where the $A_{I}$’s are determined by the Chinese Remainder Theorem.
+We will then focus on the constraint that $\left|\frac{A_{2}}{R_{2}}\right|<q^{-h}$. However, $(R_{1},R_{2})=\prod_{1,2\in I}R_{I}$ has already been fixed, so the same analysis as used for $R_{1}$ applies to the remaining factors of $R_{2}$. Crucially, $\frac{R_{2}}{(R_{1},R_{2})}$ remains relatively large by assumption, which will ensure that we save enough by doing this. Finally, the constraint on $\frac{A_{3}}{R_{3}}$, using our assumption that $\frac{R_{3}}{(R_{3},R_{1}R_{2})}$ is large enough, yields savings in the same way.
+We begin by rewriting our sum in terms of the $R_{I}$. For each subset $I\subseteq[5]$, and for a fixed $R_{1},\dots,R_{5}$, we again define $R_{I}$ to be the product of all primes $P$ so that $P$ divides $R_{i}$ for each $i\in I$ and $P$ does not divide $R_{j}$ for all $j\not\in I$. The $R_{I}$ are a system of relative greatest common divisors; see [3] for details. For example, $R_{\{1,2\}}$ is the product of all primes dividing $R_{1}$ and $R_{2}$, but $(R_{\{1,2\}},R_{j})=1$ for $j=3,4,5$. The polynomials $R_{I}$ must satisfy the following properties, implied by the constraints on the $R_{i}$’s:
+•
+Each $R_{I}$ divides $Q$, and for each $I\neq J\subseteq[5]$, $(R_{I},R_{J})=1$.
+•
+Each irreducible polynomial dividing an $R_{i}$ must divide at least two of them in order for the sum over $A_{i}$ to be nonempty, so $R_{I}=1$ unless $|I|\geq 2$. We will always assume that $|I|\geq 2$.
+•
+Each choice of $A_{i}$ is equivalent to a choice of $A_{i,I}$ for all subsets $I$ containing $i$, that is, $\frac{A_{i}}{R_{i}}=\sum_{I\ni i}\frac{A_{i,I}}{R_{I}}.$
+•
+The quantity $(A_{i},R_{i})=1$ for all $i$ if and only if $(A_{i,I},R_{I})=1$ for all $I,i$.
+•
+The constraint that for all $i$, $|A_{i}/R_{i}|<q^{-h}$, implies that for each index $i$,
+$\left|\sum_{I\ni i}\frac{A_{i,I}}{R_{I}}\right|<q^{-h}.$
+•
+The constraint that $\sum_{i=1}^{5}A_{i}/R_{i}=0$ implies that for each subset $I$,
+$\sum_{i\in I}A_{i,I}=0.$
+Finally, define $\ell_{I}$ to be the minimum element of a subset $I\subseteq[5]$. The requirement that $(R_{1},\dots,R_{5})\in\mathcal{S}$ implies the following:
+•
+For all $i$,
+$q^{h}\leq\left|\prod_{I\ni i}R_{I}\right|\leq q^{2h}.$
+•
+Since $\frac{R_{2}}{(R_{1},R_{2})}=\prod_{\ell_{I}=2}R_{I}$, and $\frac{R_{3}}{(R_{1},R_{2},R_{3})}=\prod_{\ell_{I}=3}R_{I}$,
+$\left|\prod_{\ell_{I}=2}R_{I}\right|\geq q^{h/2}\quad\text{ and }\quad\left|\prod_{\ell_{I}=3}R_{I}\right|\geq q^{h/2}.$
+The sum under consideration is then
+$\ll q^{5h}\sum_{\begin{subarray}{c}R_{I}|Q\\
+I\subseteq[5]\\
+q^{h}\leq\left|\prod_{I\ni i}R_{I}\right|\leq q^{2h}\\
+\left|\prod_{\ell_{I}=2}R_{I}\right|\geq q^{h/2}\\
+\left|\prod_{\ell_{I}=3}R_{I}\right|\geq q^{h/2}\end{subarray}}\frac{\mu\left(\prod_{I}R_{I}\right)^{2}}{\prod_{I}\phi(R_{I})^{|I|}}\sum_{\begin{subarray}{c}I,i\in I\\
+A_{i,I}\in\mathcal{R}(R_{I})\\
+\forall i,\left|\sum_{I\ni i}A_{i,I}/R_{I}\right|<q^{-h}\\
+\forall I,\sum_{i\in I}A_{i,I}=0\end{subarray}}1.$
+Note first that if $m_{i}$ is the maximum element of a subset $I$, then $A_{m_{i},I}$ is fully determined by the other $A_{i,I}$ and the fact that $\sum_{i\in I}A_{i,I}=0$. Then for $i\in I$ with $\ell_{I}<i<m_{I}$, we will use the trivial bound on the number of options for $A_{i,I}$; namely that there are at most $R_{I}$ choices for $A_{i,I}$. For the rest of this bound, we treat $A_{i,I}$ as fixed when $\ell_{I}<i<m_{I}$.
+We finally consider the number of options for the remaining $A_{\ell_{I},I}$, where $\ell_{I}$ is the smallest element in $I$, which is where the savings in the argument will come from. We will proceed by ordering the intervals $I$ in our sum by $\ell_{I}$; we will first sum over options for $A_{I}$ when $I=\{4,5\}$, with $\ell_{I}=4$, and then over $A_{i,I}$ for all $I$ with $\ell_{I}=3$, and so on. As we do this, we will need at each step to satisfy the constraints that for each $i$,
+(17)  $\left|\sum_{I\ni i}\frac{A_{i,I}}{R_{I}}\right|<q^{-h},$
+where as we split up the sums over different $A_{i,I}$’s, some of the values in this sum will be fixed and others will still be free to vary in our sum. But even if some of the terms in the sum above are fixed, the remaining terms are still constrained to lie in some interval of size $q^{-h}$, possibly an interval centered at a non-zero rational function. In particular, the constraints in (17) are equivalent to the constraints that for all $i$,
+$\Big|F_{i}+\sum_{\begin{subarray}{c}I\subseteq[5]\\
+\ell_{I}=i\end{subarray}}\frac{A_{i,I}}{R_{I}}\Big|<q^{-h},$
+where $F_{i}$ is a fixed rational function determined by the values of $A_{i,I}$ when $\ell_{I}<i<m_{I}$. The bounds we use are independent $F_{i}$, only requiring that the size of the interval is $q^{-h}$, so we can replace $F_{i}$ by $0$. This yields the following sum.
+(18)  $\ll q^{5h}\sum_{\begin{subarray}{c}R_{I}|Q\\
+I\subseteq[5]\\
+q^{h}\leq\left|\prod_{I\ni i}R_{I}\right|\leq q^{2h}\\
+\left|\prod_{\ell_{I}=2}R_{I}\right|\geq q^{h/2}\\
+\left|\prod_{\ell_{I}=3}R_{I}\right|\geq q^{h/2}\end{subarray}}\frac{\mu\left(\prod_{I}R_{I}\right)^{2}}{\prod_{I}\phi(R_{I})^{|I|}}\prod_{I}\phi(R_{I})^{|I|-2}\sum_{\begin{subarray}{c}A_{\ell_{I},I}\in\mathcal{R}(R_{I})\\
+I\subseteq[5]\\
+\forall i,\left|\sum_{\ell_{J}=i}A_{i,J}/R_{J}\right|<q^{-h}\end{subarray}}1.$
+The only terms $A_{i,I}$ that remain in (18) are of the form $A_{\ell_{I},I}$, there is only one term for each subset $I$, so to simplify our notation we will write $A_{I}:=A_{\ell_{I},I}$ from now on.
+Consider subsets $I$ with $\ell_{I}=4$. There is only one of these, namely $\{4,5\}$, so we rewrite the sum as follows:
+$\ll q^{5h}\sum_{\begin{subarray}{c}R_{I}|Q\\
+I\subseteq[5],I\neq\{4,5\}\\
+q^{h}\leq\left|\prod_{I\ni i}R_{I}\right|\leq q^{2h}\\
+\left|\prod_{\ell_{I}=2}R_{I}\right|\geq q^{h/2}\\
+\left|\prod_{\ell_{I}=3}R_{I}\right|\geq q^{h/2}\end{subarray}}\frac{\mu\left(\prod_{I}R_{I}\right)^{2}}{\prod_{I}\phi(R_{I})^{2}}\sum_{\begin{subarray}{c}A_{I}\in\mathcal{R}(R_{I})\\
+I\subseteq[5],I\neq\{4,5\}\\
+\forall i,\left|\sum_{\ell_{J}=i}A_{J}/R_{J}\right|<q^{-h}\end{subarray}}\sum_{\begin{subarray}{c}R_{\{4,5\}}|Q\\
+A_{\{4,5\}}\in\mathcal{R}(R_{\{4,5\}})\end{subarray}}\frac{1}{\phi(R_{\{4,5\}})^{2}}.$
+In the inside sum, we have dropped the additional constraint that $\frac{A_{\{4,5\}}}{R_{\{4,5\}}}$ must lie in an interval of size $q^{-h}$, since ignoring it only increases the size of the sum. For each $R_{\{4,5\}}$, there are $\phi(R_{\{4,5\}})$ choices of $A_{\{4,5\}}$, so the inner sum becomes
+$\sum_{\begin{subarray}{c}R_{\{4,5\}}|Q\end{subarray}}\frac{1}{\phi(R_{\{4,5\}})}=\frac{|Q|}{\phi(Q)},$
+since $Q$ is squarefree.
+Now consider subsets $I$ with $\ell_{I}=3$, i.e. $\{3,4\}$, $\{3,4,5\}$, and $\{3,5\}$. We first bookkeep by isolating these terms in the sum, yielding
+$\ll q^{5h}\frac{|Q|}{\phi(Q)}\sum_{\begin{subarray}{c}R_{I}|Q\\
+I\subseteq[5],\ell_{I}<3\\
+q^{h}\leq\left|\prod_{\ell_{I}=1}R_{I}\right|\leq q^{2h}\\
+q^{h/2}\leq\left|\prod_{\begin{subarray}{c}\ell_{I}=2\end{subarray}}R_{I}\right|\leq q^{2h}\end{subarray}}\frac{\mu\left(\prod_{I}R_{I}\right)^{2}}{\prod_{I}\phi(R_{I})^{2}}\sum_{\begin{subarray}{c}A_{I}\in\mathcal{R}(R_{I})\\
+I\subseteq[5],\ell_{I}<3\\
+\forall i,\left|\sum_{\ell_{J}=i}A_{J}/R_{J}\right|<q^{-h}\end{subarray}}\sum_{\begin{subarray}{c}\ell_{I}=3\\
+R_{I}|Q\\
+A_{I}\in\mathcal{R}(R_{I})\\
+q^{h/2}\leq\left|\prod_{\begin{subarray}{c}\ell_{I}=3\end{subarray}}R_{I}\right|\leq q^{2h}\\
+\left|\sum_{\ell_{I}=3}A_{I}/R_{I}\right|<q^{-h}\end{subarray}}\frac{\mu\left(\prod_{\ell_{I}=3}R_{I}\right)^{2}}{\prod_{\ell_{I}=3}\phi(R_{I})^{2}}.$
+We now bound the inner sum using Lemma 4.3. The inner sum comprises three terms $R_{I}$, so apply the lemma with $n=3$, to get that the inner sum is $\ll q^{-h(1+\varepsilon)}$.
+We repeat the process, now considering subsets $I$ with $\ell_{I}=2$. Isolating these terms yields
+$\ll q^{4h+\varepsilon h}\frac{|Q|}{\phi(Q)}\sum_{\begin{subarray}{c}R_{I}|Q\\
+I\subseteq[5],\ell_{I}=1\\
+q^{h}\leq\left|\prod_{\ell_{I}=1}R_{I}\right|\leq q^{2h}\end{subarray}}\frac{\mu\left(\prod_{\ell_{I}=1}R_{I}\right)^{2}}{\prod_{\ell_{I}=1}\phi(R_{I})^{2}}\sum_{\begin{subarray}{c}A_{I}\in\mathcal{R}(R_{I})\\
+I\subseteq[5],\ell_{I}=1\\
+\left|\sum_{\ell_{I}=1}A_{I}/R_{I}\right|<q^{-h}\end{subarray}}\sum_{\begin{subarray}{c}\ell_{I}=2\\
+R_{I}|Q\\
+A_{I}\in\mathcal{R}(R_{I})\\
+q^{h/2}\leq\left|\prod_{\begin{subarray}{c}\ell_{I}=2\end{subarray}}R_{I}\right|\leq q^{2h}\\
+\left|\sum_{\ell_{I}=2}A_{I}/R_{I}\right|<q^{-h}\end{subarray}}\frac{\mu\left(\prod_{\ell_{I}=2}R_{I}\right)^{2}}{\prod_{\ell_{I}=2}\phi(R_{I})^{2}}.$
+Here there are seven $R_{I}$ terms and seven $A_{I}$ terms in the inner sum, so, again applying Lemma 4.3, the inner sum is $\ll q^{-h+\varepsilon h}$. Lastly, we address the terms with $\ell_{I}=1$:
+$\ll q^{3h}q^{2\varepsilon h}\frac{|Q|}{\phi(Q)}\sum_{\begin{subarray}{c}R_{I}|Q\\
+I\subseteq[5],\ell_{I}=1\\
+q^{h}\leq\left|\prod_{\ell_{I}=1}R_{I}\right|\leq q^{2h}\end{subarray}}\frac{\mu\left(\prod_{\ell_{I}=1}R_{I}\right)^{2}}{\prod_{\ell_{I}=1}\phi(R_{I})^{2}}\sum_{\begin{subarray}{c}A_{I}\in\mathcal{R}(R_{I})\\
+I\subseteq[5],\ell_{I}=1\\
+\left|\sum_{\ell_{I}=1}A_{I}/R_{I}\right|<q^{-h}\end{subarray}}1.$
+We apply Lemma 4.3 one final time, this time with $n=15$, since there are $15$ sets $I\subseteq[5]$ with $|I|\geq 2$ and $\ell_{I}=1$. This yields
+$\ll q^{2h+3\varepsilon h}\frac{|Q|}{\phi(Q)},$
+as desired. ∎
+We are now ready to prove a general bound on $m_{5}(Q;h)$.   Theorem 4.5.
+Fix $\varepsilon>0$ and let $Q\in{\mathbb{F}}_{q}[t]$ be squarefree. Define $m_{5}(Q;h)$ by (15). Then
+$m_{5}(Q;h)\ll|Q|q^{2h+\varepsilon}\left(\frac{|Q|}{\phi(Q)}\right)^{-4}+|Q|q^{2h}\left(\frac{|Q|}{\phi(Q)}\right)^{27}.$      Proof.
+Using Lemma 3.1, we can express
+$m_{5}(Q;h)=|Q|\left(\frac{\phi(Q)}{|Q|}\right)^{5}V_{5}(Q;h),$
+where
+$V_{5}(Q;h)=\sum_{\begin{subarray}{c}R_{1},\dots R_{5}|Q\\
+|R_{i}|>1\\
+R_{i}\text{ monic}\end{subarray}}\prod_{i=1}^{5}\frac{\mu(R_{i})}{\phi(R_{i})}\sum_{\begin{subarray}{c}A_{1},\dots,A_{5}\in\mathcal{R}(R_{i})\\
+\sum_{i}A_{i}/R_{i}=0\end{subarray}}E\left(\frac{A_{1}}{R_{1}}\right)\cdots E\left(\frac{A_{5}}{R_{5}}\right).$
+Now apply Lemma 3.6 to bound the contribution to $V_{5}(Q;h)$ from many tuples $R_{1},\dots,R_{5}$. If $|R_{i}|<q^{h}$ for any $i$, then these terms contribute $0$; assume from now on that $|R_{i}|\geq q^{h}$. If for any triple $i,j,k$ we apply Lemma 3.6 with $R_{1}=R_{i}$ and $R_{2}=R_{j}$; in this case $X_{2}=0$ and $X_{1}$ and $X_{3}$ are $O(q^{-h/2})$, so these terms contribute $O\left(q^{2h}\left(\frac{|Q|}{\phi(Q)}\right)^{32}\right)$. If there exist $R_{i}\neq R_{j}$ such that either $\left|\frac{R_{i}}{(R_{i},R_{j})}\right|<q^{h}$ or $|(R_{i},R_{j})|\geq q^{h/2}$; in this case, $X_{3}=0$, and $X_{1}$ and $X_{2}$ are each $O(q^{-h/2})$, so these terms contribute $O\left(q^{2h}\left(\frac{|Q|}{\phi(Q)}\right)^{32}\right)$ as well.
+Assume now that $(R_{1},R_{2},R_{3},R_{4},R_{5})$ does not fall into either of the above cases. Then for all $i$, $|R_{i}|<q^{2h}$. To see this, assume that $(R_{1},R_{2},R_{3},R_{4},R_{5})$ has no $i,j,k$ with $R_{i}=R_{j}=R_{k}$, and that for all $R_{i}\neq R_{j}$, $\left|\frac{R_{i}}{(R_{i},R_{j})}\right|\geq q^{h}$ and $|(R_{i},R_{j})|<q^{h/2}$. Assume, relabeling if necessary, that $R_{1}\geq q^{2h}$. Since $R_{1}|\prod_{j\neq 1}(R_{1},R_{j})$, we must have $|(R_{1},R_{j})|\geq q^{h/2}$ for some $j\neq 1$. This cannot be true for some $j$ with $R_{j}\neq R_{1}$, so we have $R_{j}=R_{1}$. At the same time, there can only be one $j\neq 1$ with $R_{j}=R_{1}$, so without loss of generality our tuple must be of the form $(R_{1},R_{1},R_{3},R_{4},R_{5})$. There cannot be an additional equal pair among $R_{3},R_{4},$ and $R_{5}$; if there is (without loss of generality $R_{3}=R_{4}$), then $R_{5}|(R_{1},R_{5})(R_{3},R_{5})$, so since $|R_{5}|\geq q^{h}$ either $|(R_{1},R_{5})|\geq q^{h/2}$ or $|(R_{3},R_{5})|\geq q^{h/2}$, which along with the lack of equal triples yields a contradiction. Now consider $R_{3}$. Note that $R_{3}|(R_{1},R_{3})(R_{4},R_{3})(R_{5},R_{3})$, and that $\frac{R_{3}}{(R_{1},R_{3})}|(R_{4},R_{3})(R_{5},R_{3})$. But by assumption, $\left|\frac{R_{3}}{(R_{1},R_{3})}\right|\geq q^{h}$ and $|(R_{4},R_{3})(R_{5},R_{3})|<(q^{h/2})^{2}=q^{h}$, which yields a contradiction.
+So, the only terms remaining are those with $|R_{i}|<q^{2h}$ for all $i$, no equal triple, and either $\left|\frac{R_{i}}{(R_{i},R_{j})}\right|<q^{h}$ or $|(R_{i},R_{j})|\geq q^{h/2}$ whenever $R_{i}\neq R_{j}$. By Lemma 4.1, $(R_{1},\dots,R_{5})$ satisfies the constraints of Proposition 4.4. By Proposition 4.4, these terms contribute $O\left(q^{(2+\varepsilon)h}\frac{|Q|}{\phi(Q)}\right)$ to $V_{5}(Q;h)$ for all $\varepsilon>0$. Thus for all $\varepsilon>0$,
+$V_{5}(Q;h)\ll q^{(2+\varepsilon)h}\frac{|Q|}{\phi(Q)}+q^{2h}\left(\frac{|Q|}{\phi(Q)}\right)^{32},$
+so $m_{5}(Q;h)\ll|Q|q^{(2+\varepsilon)h}\left(\frac{|Q|}{\phi(Q)}\right)^{-4}+|Q|q^{2h}\left(\frac{|Q|}{\phi(Q)}\right)^{27}$. ∎
+As in the integer case, we particularly want to consider $Q$ to be the product of irreducible polynomials $P$ with $|P|\leq q^{2h}$. In this case, $\frac{|Q|}{\phi(Q)}\ll h$, so that we get the following corollary.   Corollary 4.6.
+Fix $\varepsilon>0$ and let $Q\in{\mathbb{F}}_{q}[t]$ be given by $Q=\prod_{\begin{subarray}{c}P\text{irred.}\\
+|P|\leq q^{2h}\end{subarray}}P$. Then
+$m_{5}(Q;h)\ll_{\varepsilon}|Q|q^{(2+\varepsilon)h}.$
+4.2. Proof of Corollary 1.5: Bounds on $R_{k}(q^{h})$
+In this subsection, we discuss the transition from bounds on $V_{k}(Q;h)$, from Theorem 1.4 and Lemma 3.7, to bounds on sums of singular series in function fields, in order to prove Corollary 1.5. Much of this is similar to the integer case discussion in Section 2.
+As in the integer case, for $\mathcal{D}=\{D_{1},\dots,D_{k}\}$ a set of distinct polynomials in $\mathbb{F}_{q}[T]$, we define the singular series
+$\mathfrak{S}(\mathcal{D}):=\prod_{P\text{ monic, irred.}}\frac{(1-\nu_{P}(\mathcal{D})/|P|)}{(1-1/|P|)^{k}}=\sum_{\begin{subarray}{c}R_{1},\dots,R_{k}\\
+1\leq|R_{i}|\end{subarray}}\left(\prod_{i=1}^{k}\frac{\mu(R_{i})}{\phi(R_{i})}\right)\sum_{\begin{subarray}{c}A_{1},\dots,A_{k}\\
+A_{i}\in\mathcal{R}(R_{i})\\
+\sum_{i}A_{i}/R_{i}=0\end{subarray}}e\left(\sum_{i=1}^{k}\frac{A_{i}D_{i}}{R_{i}}\right),$
+where $\nu_{P}(\mathcal{D})$ is the number of equivalence classes of $\mathbb{F}_{q}[T]/(P)$ occupied by elements of $\mathcal{D}$. We also define $\mathfrak{S}_{0}(\mathcal{D})$, given by $\mathfrak{S}_{0}(\mathcal{D}):=\sum_{\mathcal{J}\subseteq\mathcal{D}}(-1)^{|\mathcal{D}\setminus\mathcal{J}|}\mathfrak{S}(\mathcal{J})$, and consider
+(19)  $R_{k}(q^{h}):=\sum_{\begin{subarray}{c}D_{1},\dots,D_{k}\\
+D_{i}\text{ distinct}\\
+|D_{i}|\leq q^{h}\end{subarray}}\mathfrak{S}_{0}(\{D_{1},\dots,D_{k}\}).$
+Our results on $m_{k}(Q;h)$ (and equivalently $V_{k}(Q;h)$) imply bounds on these sums of $k$-fold singular series, just as in the integer case in Section 2. We set $Q$ to be the product of all monic irreducible polynomials of degree at most $2h$, so that $\frac{|Q|}{\phi(Q)}\ll_{q}h$. Just as in the integer case, we can truncate the expression for $\mathfrak{S}_{0}(\mathcal{D})$ to only contain terms dividing $Q$, with an acceptable error term. In particular, we get
+$R_{k}(h)=\sum_{\begin{subarray}{c}D_{1},\dots,D_{k}\\
+D_{i}\text{ distinct}\\
+|D_{i}|\leq q^{h}\end{subarray}}\sum_{\begin{subarray}{c}R_{1},\dots,R_{k}\\
+|R_{i}|>1\\
+R_{i}|Q\end{subarray}}\prod_{i=1}^{k}\frac{\mu(R_{i})}{\phi(R_{i})}\sum_{\begin{subarray}{c}A_{1},\dots,A_{k}\\
+A_{i}\in\mathcal{R}(R_{i})\\
+\sum_{i}A_{i}/R_{i}=0\end{subarray}}e\left(\sum_{i=1}^{k}\frac{D_{i}A_{i}}{R_{i}}\right)+O(1).$
+It will again be helpful for us to define the singular series of a $k$-tuple $\mathcal{D}=(D_{1},\dots,D_{k})$ relative to the modulus $Q$. Here the $k$-tuple can have repeated elements; since the Euler product is finite, convergence is not a concern. We define
+$\mathfrak{S}(\mathcal{D};Q):=\prod_{\begin{subarray}{c}P|Q\\
+P\text{ monic}\end{subarray}}\frac{(1-\nu_{P}(\mathcal{D})/|P|)}{(1-1/|P|)^{k}}=\sum_{\begin{subarray}{c}R_{1},\dots,R_{k}|Q\\
+R_{i}\text{ monic}\end{subarray}}\left(\prod_{i=1}^{k}\frac{\mu(R_{i})}{\phi(R_{i})}\right)\sum_{\begin{subarray}{c}A_{1},\dots,A_{k}\\
+A_{i}\in\mathcal{R}(R_{i})\\
+\sum_{i}A_{i}/R_{i}=0\end{subarray}}e\left(\sum_{i=1}^{k}\frac{A_{i}D_{i}}{R_{i}}\right).$
+If $\mathcal{D}$ has a repeated element, so that $\mathcal{D}=\{D,D,D_{3},\dots,D_{k}\}$, then $\mathfrak{S}(\mathcal{D};Q)=\frac{|Q|}{\phi(Q)}\mathfrak{S}(\{D,D_{3},\dots,D_{k}\};Q)$, so we can remove repeated elements from $\mathcal{D}$ at the expense of a factor of $\frac{|Q|}{\phi(Q)}$. We define $\mathfrak{S}_{0}(\mathcal{D};Q)$ to be the alternating sum $\sum_{\mathcal{J}\subset\mathcal{D}}(-1)^{|\mathcal{D}\setminus\mathcal{J}|}\mathfrak{S}(\mathcal{J};Q),$ so we have
+$R_{k}(q^{h})=\sum_{\begin{subarray}{c}D_{1},\dots,D_{k}\\
+D_{i}\text{ distinct}\\
+|D_{i}|\leq q^{h}\end{subarray}}\mathfrak{S}_{0}(\{D_{1},\dots,D_{k}\};Q)+O(1).$
+This is quite close to the quantity $V_{k}(Q;h)$, except with the added constraint that the $D_{i}$’s must be distinct. It suffices to remove this condition. To do so, we put $\delta_{ij}=1$ if $D_{i}=D_{j}$ and $0$ otherwise, so that
+$\sum_{\begin{subarray}{c}D_{1},\dots,D_{k}\\
+D_{i}\text{ distinct}\\
+|D_{i}|\leq q^{h}\end{subarray}}\mathfrak{S}_{0}(\{D_{1},\dots,D_{k}\};Q)=\sum_{\begin{subarray}{c}D_{1},\dots,D_{k}\\
+|D_{i}|\leq q^{h}\end{subarray}}\left(\prod_{1\leq i<j\leq k}(1-\delta_{ij})\right)\mathfrak{S}_{0}(\{D_{1},\dots,D_{k}\};Q).$
+We can expand the product and group terms according to which $D_{i}$’s are required to be equal, noting that, for example, $\delta_{12}\delta_{23}=\delta_{13}\delta_{23}$. We can also combine terms according to symmetry; the term $\delta_{12}$ and the term $\delta_{34}$ will have identical contributions in the final sum.
+Let us now proceed with analyzing $R_{5}(q^{h})$. After some counting, we get that
+$\sum_{\begin{subarray}{c}D_{1},\dots,D_{5}\\
+D_{i}\text{ distinct}\\
+|D_{i}|\leq q^{h}\end{subarray}}\mathfrak{S}_{0}(\{D_{1},\dots,D_{5}\};Q)=\sum_{\begin{subarray}{c}D_{1},\dots,D_{5}\\
+|D_{i}|\leq q^{h}\end{subarray}}f((\delta_{i,j})_{i,j\in[5]})\mathfrak{S}_{0}(\{D_{1},\dots,D_{5}\};Q),$
+where
+$f((d_{i,j})_{i,j\in[5]})=1-10\delta_{12}+20\delta_{12}\delta_{13}+15\delta_{12}\delta_{34}-20\delta_{12}\delta_{13}\delta_{45}-30\delta_{12}\delta_{13}\delta_{14}+24\delta_{12}\delta_{13}\delta_{14}\delta_{15}.$
+We will consider the contribution from each term in $f$. The term $1$ gives us precisely $V_{5}(Q;h)$, which we have already analyzed. We can then bound each of the remaining six terms by expanding $\mathfrak{S}_{0}$ into a sum of $\mathfrak{S}$, removing any repeated terms in the appropriate tuple, and applying Lemma 3.7 to bound $V_{k}(Q;h)$ for some $k<5$. These computations are summarized in the following lemma.   Lemma 4.7.
+Using the notation of this section,
+(a)
+$\sum_{\begin{subarray}{c}D_{1},D_{3},D_{4},D_{5}\\
+|D_{i}|\leq q^{h}\end{subarray}}\mathfrak{S}_{0}(\{D_{1},D_{1},D_{3},D_{4},D_{5}\};Q)\ll q^{2h}\left(\frac{|Q|}{\phi(Q)}\right)^{9},$
+(b)
+$\sum_{\begin{subarray}{c}D_{1},D_{4},D_{5}\\
+|D_{i}|\leq q^{h}\end{subarray}}\mathfrak{S}_{0}(\{D_{1},D_{1},D_{1},D_{4},D_{5}\};Q)\ll q^{2h}\left(\frac{|Q|}{\phi(Q)}\right)^{3}+q^{h}\left(\frac{|Q|}{\phi(Q)}\right)^{10},$
+(c)
+$\sum_{\begin{subarray}{c}D_{1},D_{3},D_{5}\\
+|D_{i}|\leq q^{h}\end{subarray}}\mathfrak{S}_{0}(\{D_{1},D_{1},D_{3},D_{3},D_{5}\};Q)\ll q^{2h}\left(\frac{|Q|}{\phi(Q)}\right)^{3}+q^{h}\left(\frac{|Q|}{\phi(Q)}\right)^{10},$
+(d)
+$\sum_{\begin{subarray}{c}D_{1},D_{4}\\
+|D_{i}|\leq q^{h}\end{subarray}}\mathfrak{S}_{0}(\{D_{1},D_{1},D_{1},D_{4},D_{4}\};Q)\ll q^{2h}\left(\frac{|Q|}{\phi(Q)}\right)^{3}+q^{h}\left(\frac{|Q|}{\phi(Q)}\right)^{4},$
+(e)
+$\sum_{\begin{subarray}{c}D_{1},D_{5}\\
+|D_{i}|\leq q^{h}\end{subarray}}\mathfrak{S}_{0}(\{D_{1},D_{1},D_{1},D_{1},D_{5}\};Q)\ll q^{h}\left(\frac{|Q|}{\phi(Q)}\right)^{4},$
+(f)
+$\sum_{\begin{subarray}{c}D_{1}\\
+|D_{1}|\leq q^{h}\end{subarray}}\mathfrak{S}_{0}(\{D_{1},D_{1},D_{1},D_{1},D_{1}\};Q)\ll q^{h}\left(\frac{|Q|}{\phi(Q)}\right)^{4}.$      Proof.
+For the sake of brevity we omit most of these computations, which are very similar, but we will show that the term corresponding to $\delta_{12}$, in part (a), is $\ll q^{2h}\left(\frac{|Q|}{\phi(Q)}\right)^{9}$.
+Assume we have a tuple $\mathcal{D}=\{D_{1},D_{1},D_{3},D_{4},D_{5}\}$, with one repeated term. As mentioned above, $\mathfrak{S}(\mathcal{D};Q)=\frac{|Q|}{\phi(Q)}\mathfrak{S}(\{D_{1},D_{3},D_{4},D_{5}\};Q)$. Expanding $\mathfrak{S}_{0}$ and applying this relation shows that
+$\mathfrak{S}_{0}(\mathcal{D};Q)=\left(\frac{|Q|}{\phi(Q)}-2\right)\mathfrak{S}_{0}(\{D_{1},D_{3},D_{4},D_{5}\};Q)+\left(\frac{|Q|}{\phi(Q)}-1\right)\mathfrak{S}_{0}(\{D_{3},D_{4},D_{5}\};Q),$
+so in this way we can remove repeated elements from our sum. The term we want to bound is
+$\displaystyle\sum_{\begin{subarray}{c}D_{1},D_{3},D_{4},D_{5}\\
+|D_{i}|\leq q^{h}\end{subarray}}\mathfrak{S}_{0}(\{D_{1},D_{1},D_{3},D_{4},D_{5}\};Q)$
+$\displaystyle=\sum_{\begin{subarray}{c}D_{1},D_{3},D_{4},D_{5}\\
+|D_{i}|\leq q^{h}\end{subarray}}\left(\frac{|Q|}{\phi(Q)}-2\right)\mathfrak{S}_{0}(\{D_{1},D_{3},D_{4},D_{5}\};Q)+\left(\frac{|Q|}{\phi(Q)}-1\right)\mathfrak{S}_{0}(\{D_{3},D_{4},D_{5}\};Q)$
+$\displaystyle=\left(\left(\frac{|Q|}{\phi(Q)}-2\right)V_{4}(Q;h)+q^{h}\left(\frac{|Q|}{\phi(Q)}-1\right)V_{3}(Q;h)\right)$
+$\displaystyle\ll\left(\frac{|Q|}{\phi(Q)}\right)^{3}q^{2h}+\left(\frac{|Q|}{\phi(Q)}\right)^{9}q^{2h},$
+where in the last step the bounds follow from Lemma 3.7. ∎
+This lemma gives the following corollary.   Corollary 4.8.
+Let $Q=\prod_{\begin{subarray}{c}P\text{ irred.}\\
+|P|\leq q^{6h}\end{subarray}}P$. For all $\varepsilon>0$,
+$R_{5}(q^{h})\ll V_{5}(Q;h)+q^{2h}\left(\frac{|Q|}{\phi(Q)}\right)^{9}\ll q^{(2+\varepsilon)h}.$
+Performing the same analysis when $k=3$ yields the bound   Corollary 4.9.
+Let $Q=\prod_{\begin{subarray}{c}P\text{ irred.}\\
+|P|\leq q^{6h}\end{subarray}}P$. Then
+$R_{3}(q^{h})\ll V_{3}(Q;h)+q^{h}\left(\frac{|Q|}{\phi(Q)}\right)^{2}\ll q^{h}\left(\frac{|Q|}{\phi(Q)}\right)^{8}.$
+5. Numerical Evidence for Odd Moments
+Here we present several charts supporting our conjectures on the sizes of the odd moments. To begin with, we have computed $\frac{1}{6}R_{3}(h)=\sum_{1\leq d_{1}<d_{2}<d_{3}\leq h}\mathfrak{S}_{0}(\{d_{1},d_{2},d_{3}\})$. Below, $\frac{1}{6}R_{3}(h)$ is plotted in black. We expect $R_{3}(h)$, and thus also $\frac{1}{6}R_{3}(h)$, to be of the shape $Ah(\log h)^{2}$, for some constant $A$. We found an experimental best fit value of $A=0.373727$, and for this $A$ have plotted $Ah(\log h)^{2}$ alongside $\frac{1}{6}R_{3}(h)$, as a dashed red line.
+The fit of the theoretical red dashed curve is quite close, but there are lower-order fluctuations; below we plot the difference between $\frac{1}{6}R_{3}(h)$ and $Ah(\log h)^{2}$.
+Our analysis above includes relatively little discussion about the moments of the distribution of primes themselves. We have computed several third, fifth, and seventh moments of the distribution of primes. Specifically, we have computed $\widetilde{M}_{k}(N;N^{\delta})=\frac{1}{N}\sum_{n=N}^{2N}(\psi(n+N^{\delta})-\psi(n)-N^{\delta})^{k}$, for each of $\delta=0.25,0.5$ and $0.75$, and for each of $k=3,5,7$. For a fixed $\delta$ and $k$, we plot $\widetilde{M}_{k}(N;N^{\delta})$ for values of $N$ ranging from $1$ to $10^{7}$, and growing exponentially.
+Each of the plots below is drawn with both $x$- and $y$-axes on a logarithmic scale. We expect the $k$th moment to be of size approximately $O(H^{(k-1)/2}(\log\frac{N}{H})^{(k+1)/2}$, where $H=N^{\delta}$, so to give a sense of size, for each plot, $N^{\delta(k-1)/2}(\log N^{1-\delta})^{(k+1)/2}$ is plotted in dashed red. We have also plotted the reflection of the red dashed curve across the $x$-axis, since the odd moments are frequently negative.
+The fit of the red line is reasonably good in all cases, but not perfect. In every case here we seem to see that the odd moments are more frequently positive than negative, but still take on negative values. For $\delta=0.25$, the odd moments seem to be positive for sufficiently large $N$; it is possible that this effect occurs for all sufficiently large $N$, where the threshold depends on $k$ and $\delta$.
+6. Toy Models and Open Problems
+Throughout, we have studied the sum
+$R_{k}(h)=\sum_{\begin{subarray}{c}q_{1},\dots,q_{k}\\
+1<q_{i}\end{subarray}}\left(\prod_{i=1}^{k}\frac{\mu(q_{i})}{\phi(q_{i})}\right)\sum_{\begin{subarray}{c}a_{1},\dots,a_{k}\\
+1\leq a_{i}\leq q_{i}\\
+(a_{i},q_{i})=1\\
+\sum a_{i}/q_{i}\in{\mathbb{Z}}\end{subarray}}\prod_{i=1}^{k}E\left(\frac{a_{i}}{q_{i}}\right),$
+where $E(\alpha)=\sum_{m=1}^{h}e(m\alpha)$. The sums $E(\alpha)$ approximately detect when $\|\alpha\|\leq\frac{1}{h}$; the analogous sum in the function field case precisely detects when $\alpha$ has small degree. As a result, much of our understanding boils down to answering the following key question.   Question 6.1.
+Let $\delta>0$ and let $Q>1/\delta$. What is
+$\#\left\{q_{1},\dots,q_{k}\in[Q,2Q],a_{i}\bmod{q_{i}}:\left\|\frac{a_{i}}{q_{i}}\right\|\leq\delta,\sum_{i}\frac{a_{i}}{q_{i}}\in{\mathbb{Z}}\right\}?$
+We conjecture that the answer to this question is as follows.   Conjecture 6.2.
+Let $\delta>0$ and let $Q>1/\delta$. Let $S$ be the size of the set in Question 6.1. Then for any $\varepsilon>0$,
+$S\ll\begin{cases}Q^{k+\varepsilon}\delta^{k/2}&k\text{ even}\\
+Q^{k+\varepsilon}\delta^{(k+1)/2}&k\text{ odd}.\end{cases}$
+As we discussed in the introduction, Montgomery and Vaughan [14] considered the related problem of moments of reduced residues modulo $q$. Their work depends on the following answer to Question 6.1 above.   Theorem 6.3.
+Let $S$ be the size of the set in Question 6.1. Then
+$S\ll\begin{cases}\delta^{k/2}\sum_{\begin{subarray}{c}Q\leq r_{i}\leq 2Q\\
+1\leq i\leq k/2\end{subarray}}\frac{r_{1}^{2}\cdots r_{k/2}^{2}}{{\mathrm{lcm}}(r_{i})}+\delta^{k/2-1/7k}\sum_{\begin{subarray}{c}Q\leq r_{i}\leq 2Q\\
+1\leq i\leq k\end{subarray}}\frac{r_{1}\cdots r_{k}}{{\mathrm{lcm}}(r_{i})}&k\text{ even}\\
+\delta^{k/2-1/7k}\sum_{\begin{subarray}{c}Q\leq r_{i}\leq 2Q\\
+1\leq i\leq k\end{subarray}}\frac{r_{1}\cdots r_{k}}{{\mathrm{lcm}}(r_{i})}&k\text{ odd}\end{cases}$
+The proof of the above theorem is identical to the proof in [14]. This agrees with Conjecture 6.2 for the case when $k$ is even, but gives a weaker bound when $k$ is odd.
+We can also consider generalizations of Question 6.1. For example, instead of specifying that $\left\|\frac{a_{i}}{q_{i}}\right\|\leq\delta$, we may ask that it lie in any specified interval.   Question 6.4.
+Let $Q>1/\delta$ and let $I_{1},\dots,I_{k}$ be $k$ intervals in $[0,1]$ with $|I_{j}|\geq\delta$ for all $j$. What is
+$\#\left\{q_{1},\dots,q_{k}\in[Q,2Q],a_{i}\bmod{q_{i}}:\left\|\frac{a_{i}}{q_{i}}\right\|\in I_{i},\sum_{i}\frac{a_{i}}{q_{i}}\in{\mathbb{Z}}\right\}?$
+Answers to these questions would give us more refined understanding of sums of singular series. The conjectures above are related to sums over $\mathfrak{S}(\{h_{1},\dots,h_{k}\})$, where each $h_{i}$ lies in the same interval $[0,h]$. We can instead ask about sums of singular series restricted to arbitrary intervals, or along arithmetic progressions. We state the following questions using smooth cutoff functions as opposed to intervals.   Question 6.5.
+Let $\Phi_{1},\dots,\Phi_{k}$ be smooth functions with compact support on ${\mathbb{R}}$, and let $H\in{\mathbb{R}}_{>0}$. What is
+$\sum_{h_{1},\dots,h_{k}\in{\mathbb{Z}}}\mathfrak{S}_{0}(\{h_{1},\dots,h_{k}\})\Phi_{1}\left(\frac{h_{1}}{H}\right)\cdots\Phi_{k}\left(\frac{h_{k}}{H}\right)?$      Question 6.6.
+Let $\Phi_{1},\dots,\Phi_{k}$ be smooth functions with compact support on ${\mathbb{R}}$, and let $H\in{\mathbb{R}}_{>0}$. For arithmetic progressions $a_{1}\bmod{q_{1}},\dots,a_{k}\bmod{q_{k}}$, what is
+$\sum_{\begin{subarray}{c}h_{1},\dots,h_{k}\in{\mathbb{Z}}\\
+h_{i}\equiv a_{i}\bmod{q_{i}}\end{subarray}}\mathfrak{S}_{0}(\{h_{1},\dots,h_{k}\})\Phi_{1}\left(\frac{h_{1}}{H}\right)\cdots\Phi_{k}\left(\frac{h_{k}}{H}\right)?$
+Question 6.5 addresses the correlations of $\psi(x+h)-\psi(x)$ and $\psi(x+h_{1}+h)-\psi(x+h_{1})$; in other words, the correlations of the number of primes in intervals in different places. Question 6.6 addresses the correlations of the number of primes in distinct arithmetic progressions. For both of these questions, the main term ought to come from diagonal terms where $h_{1}=h_{2}$, for example, thus collapsing the weight function, whereas the error term ought to arise from off-diagonal contributions.
+In the case when $k=2$, Question 6.6 has been widely studied in the context of prime number races. The “Shanks-Rényi prime number race” is the following problem: let $\pi(x;q,a)$ denote the number of primes $p\leq x$ with $p\equiv a\bmod q$. Then for any $n$-tuple $(a_{1},\dots,a_{n})$ of equivalence classes mod $q$ that are relatively prime to $q$, will we have the ordering
+$\pi(x;q,a_{1})>\pi(x;q,a_{2})>\cdots>\pi(x;q,a_{n})$
+for infinitely many integers $x$? Many aspects of this question have been studied; see for example the expositions of Granville and Martin [8], and Ford and Konyagin [5].
+In [4], Ford, Harper, and Lamzouri show that, although any ordering appears infinitely often, for $n$ large with respect to $q$, the prime number races among orderings can exhibit large biases. They rely on the fact that counts of primes in distinct progressions have negative correlations, which they arrange to produce a bias. This analysis is also connected to the work of Lemke Oliver and Soundararajan in [11], who use averages of two-term singular series in arithmetic progressions to show bias in the distribution of consecutive primes. It is plausible that a more precise understanding of the questions above would lead to an extension of the work of Lemke Oliver and Soundararajan.
+References
+[1]  T. H. Chan, A note on primes in short intervals, Int. J. Number Theory 2 (2006), no. 1, 105–110. MR 2217796
+[2]  H. Cramér, On the order of magnitude of the difference between consecutive prime numbers, Acta Arithmetica 2 (1936), no. 1, 23–46.
+[3]  C. Elsholtz and S. Planitzer, The number of solutions of the Erdős-Straus equation and sums of $k$ unit fractions, Proc. Roy. Soc. Edinburgh Sect. A 150 (2020), no. 3, 1401–1427. MR 4091066
+[4]  K. Ford, A. J. Harper, and Y. Lamzouri, Extreme biases in prime number races with many contestants, Math. Ann. 374 (2019), no. 1-2, 517–551. MR 3961320
+[5]  K. Ford and S. Konyagin, Chebyshev’s conjecture and the prime number race, IV International Conference “Modern Problems of Number Theory and its Applications”: Current Problems, Part II (Russian) (Tula, 2001), Mosk. Gos. Univ. im. Lomonosova, Mekh.-Mat. Fak., Moscow, 2002, pp. 67–91. MR 1985941
+[6]  P. X. Gallagher, On the distribution of primes in short intervals, Mathematika 23 (1976), no. 1, 4–9. MR 409385
+[7]  A. Granville and A. Lumley, Primes in short intervals: Heuristics and calculations, arXiv:2009.05000, 2020.
+[8]  A. Granville and G. Martin, Prime number races, Amer. Math. Monthly 113 (2006), no. 1, 1–33. MR 2202918
+[9]  D. Hayes, The expression of a polynomial as a sum of three irreducibles, Acta Arithmetica 11 (1966), no. 4, 461–488.
+[10]  J. P. Keating and Z. Rudnick, The variance of the number of prime polynomials in short intervals and in residue classes, Int. Math. Res. Not. IMRN (2014), no. 1, 259–288. MR 3158533
+[11]  R. J. Lemke Oliver and K. Soundararajan, Unexpected biases in the distribution of consecutive primes, Proc. Natl. Acad. Sci. USA 113 (2016), no. 31, E4446–E4454. MR 3624386
+[12]  H. L. Montgomery and K. Soundararajan, Beyond pair correlation, Paul Erdős and his mathematics, I (Budapest, 1999), Bolyai Soc. Math. Stud., vol. 11, János Bolyai Math. Soc., Budapest, 2002, pp. 507–514. MR 1954710
+[13]  by same author, Primes in short intervals, Comm. Math. Phys. 252 (2004), no. 1-3, 589–617. MR 2104891
+[14]  H. L. Montgomery and R. C. Vaughan, On the distribution of reduced residues, Ann. of Math. (2) 123 (1986), no. 2, 311–333. MR 835765
+[15]  P. Shiu, The maximum orders of multiplicative functions, Quart. J. Math. Oxford Ser. (2) 31 (1980), no. 122, 247–252. MR 576341         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

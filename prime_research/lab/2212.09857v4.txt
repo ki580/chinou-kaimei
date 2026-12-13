@@ -1,0 +1,1002 @@
+Computing 𝜋(𝑁): An elementary approach in 𝑂̃⁢(√𝑁) time               Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract
+1 Introduction to prime counting
+1.1 The combinatorial method
+1.2 The analytic method
+1.3 Our contribution
+1.4 Notations and preliminaries
+2 Basic Algorithm
+2.1 The smooth Möbius function
+2.2 Segmentation
+2.2.1 Exponential segmentation and convolution
+2.2.2 Example: Counting odd numbers
+2.2.3 Segmentation errors
+2.3 Computing the smooth Möbius function
+2.3.1 The approximated smooth Möbius function
+2.3.2 Applying Newton identities
+2.4 Error correction
+2.4.1 Sieve
+2.4.2 Divisor iteration
+2.5 Complexity analysis
+2.6 Basic algorithm summary
+3 Time Improvements
+3.1 Applying Newton’s identities in the Fourier space
+3.2 Newton’s identities via Newton iteration
+3.3 Partitioning primes to reduce padding
+3.4 Shrinking the critical interval
+3.5 Useful bounds on number-theoretic functions
+3.6 Testing fewer divisors
+3.7 Reducing the sieve work
+3.7.1 Numbers with many divisors are rare
+3.7.2 Sieving a small interval
+3.7.3 Sieve restrictions
+3.8 Accounting for divisors with a look-up table
+3.8.1 Simplified error-correction condition
+3.8.2 Look-up tables
+3.8.3 Work on numbers missing from table
+3.9 Optimized complexity
+3.10 Algorithm summary
+4 Space Improvements
+4.1 Using fewer exact primes
+4.2 Working only in Fourier space
+4.3 Smaller FFTs for Möbius
+4.4 Handling the ${\bar{{\mathbbold{1}}}}$ array
+4.5 Sieving small segments
+4.6 Complexity analysis
+5 Computing other number-theoretic functions
+5.1 Sum of multiplicative function evaluated at primes
+5.2 Sum of primes
+5.3 Counting primes in residue classes
+5.4 Mertens function
+5.4.1 A naive extension of our $\pi(N)$ method
+5.4.2 An improved algorithm
+5.4.3 Further improvement using subset convolution
+5.4.4 Further improvement using tables
+5.5 Counting square-free numbers
+5.6 Totient summatory function
+6 Implementation considerations
+6.1 Avoiding rounding and floating-point errors
+6.2 Implementation speed-ups
+6.2.1 Smaller modulus in NTT
+6.2.2 Assuming the Riemann Hypothesis
+6.2.3 Convolving separately with small primes
+6.2.4 Discarding small primes
+6.3 Integration with the combinatorial method
+6.4 Parallelization
+7 Relations to the analytic method
+7.1 Blurring instead of segmentation
+7.2 Advantages of our approach
+7.3 Advantages of the analytic method
+References
+A Sketched details of space improvements
+A.1 Smaller FFTs for the ${\bar{{\mathbbold{1}}}}$ array
+A.2 Perturbed ${\bar{{\mathbbold{1}}}}$
+A.2.1 Sparse part of ${\bar{{\mathbbold{1}}}}$
+A.2.2 Dense part of ${\bar{{\mathbbold{1}}}}$
+A.2.3 Middle part of ${\bar{{\mathbbold{1}}}}$
+A.3 Updating an arithmetic progression symbolically
+A.4 Complexity analysis       License: arXiv.org perpetual non-exclusive license   arXiv:2212.09857v4 [math.NT] 12 Aug 2023
+Computing $\pi(N)$: An elementary approach in $\tilde{O}(\sqrt{N})$ time   Dean Hirsch    Ido Kessler    Uri Mendlovic  Email: primecounting@gmail.com  December 2022 Abstract
+We present an efficient and elementary algorithm for computing the number of primes up to $N$ in $\tilde{O}(\sqrt{N})$ time, improving upon the existing combinatorial methods that require $\tilde{O}(N^{2/3})$ time. Our method has a similar time complexity to the analytical approach to prime counting, while avoiding complex analysis and the use of arbitrary precision complex numbers. While the most time-efficient version of our algorithm requires $\tilde{O}(\sqrt{N})$ space, we present a continuous space-time trade-off, showing, e.g., how to reduce the space complexity to $\tilde{O}(\sqrt[3]{N})$ while slightly increasing the time complexity to $\tilde{O}(N^{8/15})$. We apply our techniques to improve the state-of-the-art complexity of elementary algorithms for computing other number-theoretic functions, such as the the Mertens function (in $\tilde{O}(\sqrt{N})$ time compared to the known $\tilde{O}(N^{0.6})$), summing Euler’s totient function, counting square-free numbers and summing primes. Implementation code is provided.
+1 Introduction to prime counting
+Our goal is to compute $\pi(N)$, the number of primes not larger than $N$. This problem has a long history. Eratosthenes invented his famous sieve to find all such primes in $\tilde{O}(N)$, that is, linear time up to logarithmic factors. We briefly discuss here the two existing methods to improve this complexity. A comprehensive discussion of both approaches can be found in [3, Chapter 3.7].
+1.1 The combinatorial method
+Legendre [12] was the first to develop a method to count primes without actually finding them. In the 20-th century his method was used to establish the so-called combinatorial method for counting primes [13]. This method requires $\tilde{O}(N^{2/3})$ time and $\tilde{O}(\sqrt[3]{N})$ space. Later improvements by logarithmic factors [4][5] resulted in the current state-of-the-art algorithm for counting primes [18].
+Even though a complete explanation of the combinatorial methods may be found in the above reference, we give here a quick intuition for this method, as it will be helpful for understanding our method.
+The core idea of the combinatorial method is to simulate a sieve algorithm without actually maintaining the state of every single number. Instead, it stores the number of positive integers up to thresholds of the form $\frac{N}{k}$ that are coprime to primes ”sieved” so far. We call these numbers counters. Simulating the sieve for a single prime can be done in $O(1)$ work per counter using other counters. Further optimizations reduce the number of thresholds and updates, obtaining the mentioned complexity.
+1.2 The analytic method
+An alternative approach to counting primes called the analytic method uses complex integration of the logarithm of the Riemann zeta function $\zeta(s)$ to obtain the number of primes up to $N$. [14] was the first successful algorithm. To the best of our knowledge, later improvements did not change the time complexity of $O(N^{1/2+\epsilon})$ with space complexity $O(N^{1/4+\epsilon})$ [7][16][2].
+We note that even though the analytical approach has the best asymptotic time complexity, the combinatorial approach holds the current record for counting primes. The analytical approach should win for larger $N$, and there are hints that the tipping point is not much farther than the current record $N$. Nevertheless, it is hard to conduct a direct comparison between the approaches because the analytical approach was never analyzed for its exact complexity, to the best of our knowledge.
+Another drawback of the analytical approach is the use of arbitrary precision numbers to evaluate a complex integral. These types are very inefficient and incur numerical errors that have to be tracked and bounded.
+1.3 Our contribution
+In this work we present a novel approach for counting primes not larger than $N$. Our approach is elementary in the sense that it does not use the Riemann zeta function or complex analysis. As in the combinatorial approach, our algorithm counts primes in intervals that we call segments. However, unlike existing algorithms, we do not maintain the number of primes in each segment manually. Instead, we do that efficiently using FFT-based convolutions. This improves the time complexity to $\tilde{O}(\sqrt{N})$, which is better than $\tilde{O}(N^{2/3})$ achieved by the combinatorial approach.
+Similar to the analytical method, our method has an error-correction phase, where numbers at a distance of up to $\tilde{O}(\sqrt{N})$ from $N$ are analyzed and their erroneous contribution to the result is removed. We believe this resemblance is not a coincidence, and that our approach can be seen as an elementary version of the analytical approach. Unlike the analytical approach, our approach does not require working with high precision complex numbers. Instead, we can run our entire computation using integers. More specifically, we can use finite-field FFT (also known as NTT, number theoretic transform) instead of its complex version. This allows for faster calculation and eliminates the need to track and bound numerical errors. We note that our algorithm indeed avoids using real numbers except for one simple step that is robust to numerical errors.
+In Section 3 we improve the time complexity of the basic version of our algorithm, reducing it to $O\left(\sqrt{N}\log N(\log\log N)^{3/2}\right)$, while using $O\left(\sqrt{N\log N}\right)$ space (Theorem 2). In Section 4 we improve the space complexity used in our algorithms, introducing a continuous trade-off between the space and time complexities (Theorem 3), achieving, for instance, space complexity of $\tilde{O}\left(N^{1/3}\right)$ at the expense of increasing the time complexity to $\tilde{O}\left(N^{8/15}\right)$. An extreme case of $O\left(N^{2/9+\epsilon}\right)$ space is also introduced, with time complexity of $O\left(N^{5/9+\epsilon}\right)$, showing that our algorithm asymptotically dominates the combinatorial method in both time and space requirements.
+In Section 5 we extend our method to other number-theoretical functions. For example, we show how to compute:
+•
+Theorem 7: The Mertens function (sum over the Möbius function) in time
+$O\left(\sqrt{N}\log N\sqrt{\log\log N}\right).$
+•
+Corollary 1: The sum of primes up to $N$ in time $\tilde{O}\left(\sqrt{N}\right)$.
+•
+Corollary 2: The number of primes $p\equiv r\pmod{m}$ up to $N$ for any $r,m$ with $m=\tilde{O}(\sqrt{N})$, in time $\tilde{O}(\sqrt{N})$.
+•
+Theorem 8: The number of square-free numbers up to $N$ in time $\tilde{O}\left(\sqrt[3]{N}\right)$.
+•
+Theorem 9: The sum of Euler’s totient function up to $N$ in time $\tilde{O}\left(\sqrt{N}\right)$.
+For all these problems, our algorithm improves the time complexity of the state-of-the-art elementary algorithms.
+An implementation of the presented algorithm is available at [9].
+1.4 Notations and preliminaries
+We denote the number of prime numbers up to (and including) $n$ by $\pi(n)$.
+Much of this work is concerned with functions from the set ${\mathbb{N}}$ of natural numbers ($0\not\in{\mathbb{N}}$) to some ring $R$, usually ${\mathbb{Z}}$. Convolution of functions over ${\mathbb{N}}$ is understood as Dirichlet convolution: given two functions $f,g:{\mathbb{N}}\to R$, their Dirichlet convolution $f\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}g:{\mathbb{N}}\to R$ is defined by
+$(f\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}g)(n)=\sum_{d|n}f(d)\cdot g(n/d)$
+In Section 2.2 we transform any function $f$ over ${\mathbb{N}}$ into an array $\bar{f}$ of values starting at index $n=0$. Convolution of such arrays is understood as regular convolution:
+$(\bar{f}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\bar{g})[n]=\sum_{m=0}^{n}\bar{f}[m]\cdot\bar{g}[n-m]$
+We denote by ${\mathbbold{1}}:{\mathbb{N}}\to R$ the constant function ${\mathbbold{1}}(n)=1$.
+We denote by $\omega(n)$ the number of distinct primes dividing $n$, by $\tau(n)$ the number of divisors of $n$, by $\mu(n)$ the Möbius function, by ${p_{\mathrm{max}}}(n)$ the largest prime dividing $n$, and we set ${p_{\mathrm{max}}}(1)=1$.
+We use the notation $\tilde{O}(f(n))$ to hide factors of $\log n$. That is, $\tilde{O}(f(n))$ is any function that is bounded above by $O(f(n)\log^{c}n)$ for some constant $c$.
+We assume a word-RAM model of computation with $w$-bit words for $w=\Theta(\log N)$.   Contents
+1 Introduction to prime counting
+1.1 The combinatorial method
+1.2 The analytic method
+1.3 Our contribution
+1.4 Notations and preliminaries
+2 Basic Algorithm
+2.1 The smooth Möbius function
+2.2 Segmentation
+2.3 Computing the smooth Möbius function
+2.4 Error correction
+2.5 Complexity analysis
+2.6 Basic algorithm summary
+3 Time Improvements
+3.1 Applying Newton’s identities in the Fourier space
+3.2 Newton’s identities via Newton iteration
+3.3 Partitioning primes to reduce padding
+3.4 Shrinking the critical interval
+3.5 Useful bounds on number-theoretic functions
+3.6 Testing fewer divisors
+3.7 Reducing the sieve work
+3.8 Accounting for divisors with a look-up table
+3.9 Optimized complexity
+3.10 Algorithm summary
+4 Space Improvements
+4.1 Using fewer exact primes
+4.2 Working only in Fourier space
+4.3 Smaller FFTs for Möbius
+4.4 Handling the ${\bar{{\mathbbold{1}}}}$ array
+4.5 Sieving small segments
+4.6 Complexity analysis
+5 Computing other number-theoretic functions
+5.1 Sum of multiplicative function evaluated at primes
+5.2 Sum of primes
+5.3 Counting primes in residue classes
+5.4 Mertens function
+5.5 Counting square-free numbers
+5.6 Totient summatory function
+6 Implementation considerations
+6.1 Avoiding rounding and floating-point errors
+6.2 Implementation speed-ups
+6.3 Integration with the combinatorial method
+6.4 Parallelization
+7 Relations to the analytic method
+7.1 Blurring instead of segmentation
+7.2 Advantages of our approach
+7.3 Advantages of the analytic method
+References
+A Sketched details of space improvements
+A.1 Smaller FFTs for the ${\bar{{\mathbbold{1}}}}$ array
+A.2 Perturbed ${\bar{{\mathbbold{1}}}}$
+A.3 Updating an arithmetic progression symbolically
+A.4 Complexity analysis
+2 Basic Algorithm
+In this section we present the essentials of our algorithm. This already achieves $\tilde{O}(\sqrt{N})$ time and space complexity. In Section 3 we improve the time complexity by logarithmic factors and in Section 4 we introduce a space-time trade-off.
+Our algorithm consists of two phases. The first phase approximately counts primes up to $N$ using convolutions. For this purpose we introduce the concept of smooth Möbius function and log-scale segmentation. The second phase computes the error term in this approximation, recovering the exact value of $\pi(N)$.
+2.1 The smooth Möbius function
+As in the elementary approach we start with the set of all numbers up to $N$, represented by ${\mathbbold{1}}$, and then remove from it numbers divisible by primes up to $\sqrt{N}$. The elementary approach iterates over primes (up to $\sqrt{N}$), and for each prime $p$ removes the numbers divisible by $p$. What remains is the set of numbers up to $N$ not divisible by any prime up to $\sqrt{N}$, that is, the primes between $\sqrt{N}$ and $N$, as well as the number $1$.
+Each iteration of removing multiples of a prime $p$ can be viewed as Dirichlet convolution with the function:
+$\mu_{p}(n)=\begin{cases}1,&n=1\\
+-1,&n=p\\
+0,&\text{otherwise}\end{cases}$
+Indeed, $(\mu_{p}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}{\mathbbold{1}})(n)=\sum_{d|n}\mu_{p}(d){\mathbbold{1}}(n/d)$, which is ${\mathbbold{1}}(n)=1$ if $p\nmid n$ and ${\mathbbold{1}}(n)-{\mathbbold{1}}(n/p)=0$ if $p\mid n$. This logic continues to apply when we iteratively convolve with $\mu_{p}$ for different primes $p$.
+In our approach we would like to remove numbers divisible by any prime up to $\sqrt{N}$ using a single convolution. We do this by computing the convolution of all $\mu_{p}$ for primes up to $\sqrt{N}$. The resulting function is equal to the Möbius function $\mu(n)$ for numbers that are $\sqrt{N}$-smooth and $f(n)=0$ otherwise. We denote this function by $\mu_{\leq\sqrt{N}}$:
+$\mu_{\leq\sqrt{N}}(n)=\begin{cases}(-1)^{\omega(n)},&n\text{ is square-free and }{p_{\mathrm{max}}}(n)\leq\sqrt{N}\\
+0,&\text{otherwise}\end{cases}$
+Here $\omega(n)$ is the number of distinct prime divisors of $n$, and ${p_{\mathrm{max}}}(n)$ is the largest prime dividing $n$ (and we set ${p_{\mathrm{max}}}(1)=1$).
+Convolving $\mu_{\leq\sqrt{N}}$ and ${\mathbbold{1}}$, we get the set of all numbers satisfying ${p_{\mathrm{min}}}(n)>\sqrt{N}$. Since we are interested only in numbers not larger than $N$, we may discard (or equivalently, set to 0) values of inputs greater than $N$ in the computed functions $\mu_{\leq\sqrt{N}}$ and ${\mathbbold{1}}$. The resulting function corresponds to the set of prime numbers in the interval $(\sqrt{N},N]$ together with the number $1$, since all other numbers have a divisor $\leq\sqrt{N}$ and thus have been removed by the convolution with $\mu_{\leq\sqrt{N}}(n)$. This result is summarized in the following lemma:   Lemma 1.
+$\sum_{n=1}^{N}({\mathbbold{1}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\mu_{\leq\sqrt{N}})(n)=\pi(N)-\pi(\sqrt{N})+1$
+The $+1$ in Lemma 1 comes from the fact that in addition to primes between $\sqrt{N}$ and $N$, the left-hand side also counts the number 1.
+In our algorithm we compute the left-hand side of Lemma 1 in $\tilde{O}(\sqrt{N})$ time, compute $\pi(\sqrt{N})$ directly in $\tilde{O}(\sqrt{N})$ time, and combine them to get the value of $\pi(N)$.
+2.2 Segmentation
+2.2.1 Exponential segmentation and convolution
+The key idea of our method is to manipulate sets of numbers using fast convolution. As in the classic elementary approach, we simulate sieving using Dirichlet convolution that filters numbers divisible by small primes. As in existing methods we reduce the number of convolution cells by summing up the function over a range of values. However, while past methods used thresholds of the form $N/k$, we use a geometric progression as thresholds: $2^{k\Delta}$ where $\Delta$ is a real parameter that controls the segmentation precision and $k=0,1,2,...$ is a running index. The above segmentation is useful because it approximately translates Dirichlet convolution into sequence convolution that can be carried out using FFT. We now explain how this can be done.
+Simply put, we map all the integers in the interval $[2^{k\Delta},2^{(k+1)\Delta})$ to the $k$-th cell in an array. This way any function $f$ on ${\mathbb{N}}$ gives rise to an infinite array where the $k$-th cell is the sum of the function over integers in the corresponding interval. As the logarithmic precision $\Delta$ gets smaller, the resulting array retains more information of the original function. We denote the array that corresponds to $f$ by $\bar{f}$, called the segmentation of $f$. So:
+$\bar{f}[k]=\sum_{2^{k\Delta}\leq n<2^{(k+1)\Delta}}f(n)$
+We further denote by $\bar{k}(n)$ the index in the array to which $f(n)$ is mapped, that is:
+$\bar{k}(n)=\left\lfloor\frac{\log_{2}n}{\Delta}\right\rfloor$
+In our algorithms, larger values of $\Delta$ allow for faster computations of convolutions, by reducing the lengths of the relevant arrays, at the cost of introducing segmentation errors. We introduce an error correction procedure (discussed in Section 2.4), necessary for obtaining an exact result, that will take more time as $\Delta$ increases. Thus, ultimately $\Delta$ balances the convolutions time with the error correction time. The optimal value for $\Delta$ will be a function of $N$, and a good value to keep in mind for the basic version of the algorithm is $\Delta\approx\frac{1}{\sqrt{N}}$.
+2.2.2 Example: Counting odd numbers
+The function ${\mathbbold{1}}$ can be seen as the indicator function of ${\mathbb{N}}$. In order to construct the indicator function of the odd numbers we can use the Dirichlet convolution with the function:
+$\mu_{2}(n)=\begin{cases}1,&n=1\\
+-1,&n=2\\
+0,&\text{otherwise}\end{cases}$
+Letting $f={\mathbbold{1}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\mu_{2}$, we get $f(n)=1$ if $n$ is odd and zero otherwise. That is, $f$ is the indicator function of the odd numbers.
+To compute this convolution efficiently, we use exponential segmentation where the thresholds are power of two, so the resolution parameter is $\Delta=1$ and we get ${\bar{{\mathbbold{1}}}}[k]=2^{k}$ while
+$\bar{\mu}_{2}[k]=\begin{cases}1,&k=0\\
+-1,&k=1\\
+0,&\text{otherwise}\end{cases}$
+By convolving the array ${\bar{{\mathbbold{1}}}}$ and $\bar{\mu}_{2}$ we get that $\bar{f}[k]=2^{k-1}$ everywhere except for $\bar{f}[0]=1$, which is indeed the number of odd numbers in the corresponding intervals.
+2.2.3 Segmentation errors
+The result of the above example was accurate. This was true only due to choosing $\Delta$ such that all the nonzero values of $\mu_{2}$ fall exclusively on segment boundaries. In the general case we cannot satisfy this requirement. Values in the array convolution might miss their correct target cell. For example choosing $\Delta=1$, and trying to convolve two functions $f$ and $g$, the value of $f(3)\cdot g(3)$ should be accumulated into $\bar{k}(9)=\left\lfloor\log_{2}9\right\rfloor=3$. In practice $f(3)$ was represented in $\bar{f}[1]$ since $\bar{k}(3)=\left\lfloor\log_{2}3\right\rfloor=1$ and similarly for $g(3)$, so $f(3)\cdot g(3)$ is wrongly accumulated into $\hat{k}=2\cdot\left\lfloor\log_{2}3\right\rfloor=2$.
+We define a new function $\hat{k}(n)$ as the sum of the indices that correspond to the prime factorization of $n$.   Definition 1.
+For $n=\prod_{i}p_{i}^{e_{i}}$, we define $\hat{k}(n)$ as
+$\hat{k}(n)=\sum_{i}e_{i}\bar{k}(p_{i})=\sum_{i}e_{i}\left\lfloor\frac{\log_{2}p_{i}}{\Delta}\right\rfloor$  (1)
+For prime numbers we have $\hat{k}(p)=\bar{k}(p)$ but in general $\hat{k}(n)$ may be unequal to $\bar{k}(n)$. In the above example choosing $n=9$ and $\Delta=1$ gave:
+$3=\bar{k}(9)\neq\hat{k}(9)=2$
+We now state a few simple properties of $\bar{k}$ and $\hat{k}$.   Claim 1 (Properties of $\bar{k}$, $\hat{k}$).
+For any $n_{1},n_{2}\in{\mathbb{N}}$, the following hold:
+$\bar{k}(n_{1}n_{2})-1\leq\bar{k}(n_{1})+\bar{k}(n_{2})\leq\bar{k}(n_{1}n_{2})$  (2)
+$\hat{k}(n_{1}n_{2})=\hat{k}(n_{1})+\hat{k}(n_{2})$  (3)
+Furthermore, for any $n\in{\mathbb{N}}$, it holds that
+$\bar{k}(n)-\log_{2}n\leq\hat{k}(n)\leq\bar{k}(n)$  (4)     Proof.
+Equation 2 follows from the fact that $\left\lfloor x+y\right\rfloor-1\leq\left\lfloor x\right\rfloor+\left\lfloor y\right\rfloor\leq\left\lfloor x+y\right\rfloor$ for any $x,y\in{\mathbb{R}}$. Equation 3 follows from the definition of $\hat{k}$. Equation 4 then follows by noting that a number $n$ has at most $\log_{2}n$ prime factors, including multiplicity. ∎
+2.3 Computing the smooth Möbius function
+2.3.1 The approximated smooth Möbius function
+In order to compute the convolution ${\bar{{\mathbbold{1}}}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}{\bar{\mu}_{\leq\sqrt{N}}}$, we need ${\bar{\mu}_{\leq\sqrt{N}}}$. Computing it directly from $\mu_{\leq\sqrt{N}}$ requires iterating over the $\Theta(N)$ nonzero values of $\mu_{\leq\sqrt{N}}$. Instead, we approximate it as ${\hat{\mu}_{\leq\sqrt{N}}}$, defined as
+${\hat{\mu}_{\leq\sqrt{N}}}=\bar{\mu}_{2}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\bar{\mu}_{3}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\ldots\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\bar{\mu}_{p}$
+convolving $\bar{\mu}_{p}$ over all primes $p\leq\sqrt{N}$. The notation ${\hat{\mu}_{\leq\sqrt{N}}}$ is chosen to distinguish it from ${\bar{\mu}_{\leq\sqrt{N}}}$, that is reserved for the segmentation of the function $\mu_{\leq\sqrt{N}}$. We call ${\hat{\mu}_{\leq\sqrt{N}}}$ the approximated smooth Möbius function.
+We further note that since we wish to count primes not larger than $N$, the convolution ${\bar{{\mathbbold{1}}}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}{\bar{\mu}_{\leq\sqrt{N}}}$ is only of interest for segments not larger than $\bar{k}(N)=\left\lfloor\frac{\log_{2}N}{\Delta}\right\rfloor$. Therefore the computation is restricted to convolutions of arrays with $O\left(\frac{\log N}{\Delta}\right)$ cells.
+Naively, computing ${\hat{\mu}_{\leq\sqrt{N}}}$ can be done with $\tilde{O}(\sqrt{N})$ convolutions on arrays of size $\frac{\log N}{\Delta}$, totalling $\tilde{O}\left(\frac{\sqrt{N}}{\Delta}\right)$ time. This is too much, because we would like $\Delta$ to be very small (as will become clearer when discussing the error-correcting phase in Section 2.4). Instead, we introduce here an alternative derivation that allows for faster computation of ${\hat{\mu}_{\leq\sqrt{N}}}$.
+Let $\delta_{k}$ be an array of zeros everywhere except for a single $1$ at the $k$-th index. Using this notation $\bar{\mu}_{p}=\delta_{0}-\delta_{\bar{k}(p)}$ where $\bar{k}(p)$ is the array index that corresponds to $p$ and
+${\hat{\mu}_{\leq\sqrt{N}}}=\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}_{p\leq\sqrt{N}}\bar{\mu}_{p}=\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}_{p\leq\sqrt{N}}\left(\delta_{0}-\delta_{\bar{k}(p)}\right)$  (5)
+where $\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}_{p\leq\sqrt{N}}$ should be interpreted as the convolution of all the arrays that correspond to primes not larger than $\sqrt{N}$. We next use associativity of convolution and the fact that $\delta_{n_{0}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\delta_{n_{1}}=\delta_{n_{0}+n_{1}}$ to rewrite the convolutions as a sum of delta functions over ordered $r$-tuples of primes:
+${\hat{\mu}_{\leq\sqrt{N}}}=\sum_{r}(-1)^{r}\sum_{p_{1}<p_{2}<...<p_{r}\leq\sqrt{N}}\delta_{\bar{k}(p_{1})+...+\bar{k}(p_{r})}$
+Using this notation we see that indeed:
+${\hat{\mu}_{\leq\sqrt{N}}}=\sum_{n}\mu_{\leq\sqrt{N}}(n)\delta_{\hat{k}(n)}$
+which approximates the original:
+${\bar{\mu}_{\leq\sqrt{N}}}=\sum_{n}\mu_{\leq\sqrt{N}}(n)\delta_{\bar{k}(n)}.$
+We summarize the above in the following form, that will be useful later:   Claim 2.
+${\hat{\mu}_{\leq\sqrt{N}}}[k]=\sum_{n:\,\hat{k}(n)=k}\mu_{\leq\sqrt{N}}(n)$  (6)
+Intuitively, ${\hat{\mu}_{\leq\sqrt{N}}}$ is equal to ${\bar{\mu}_{\leq\sqrt{N}}}$ in a world where each prime $p$ is replaced by its approximation $2^{\bar{k}(p)\Delta}$, which may not be an integer.
+For example, choosing $\Delta=1$ we get $\bar{k}(2)=\bar{k}(3)=1$ and $\bar{k}(5)=2$, so the primes $2,3$ and $5$ corresponds to $2^{1},2^{1}$ and $2^{2}$ respectively. Note that this map is not one-to-one, we now have two ”primes” with the value of $2$. Further note that in general we result in non-integer values rather than whole numbers.
+In this alternative world natural numbers are replaced by multiplying their modified prime factors. The number $42=2\times 3\times 7$ is replaced by $2^{1}\times 2^{1}\times 2^{2}=2^{4}=16$. We ended up representing $42$ as $16$, even though $42$ falls between $32$ and $64$. This is an example of segmentation error.
+Taking into account the fact that many numbers may be mapped to the same segment, we must map sets of whole numbers to multi-sets of segmented numbers. The advantage of this alternative world is that we can use fast convolution of arrays in order to convolve sets or functions of numbers.
+2.3.2 Applying Newton identities
+We rewrite ${\hat{\mu}_{\leq\sqrt{N}}}$ as
+${\hat{\mu}_{\leq\sqrt{N}}}=\sum_{r}(-1)^{r}C_{r}$  (7)
+where $C_{r}$ is an array such that $C_{r}[k]$ counts the numbers $n$ whose $\hat{k}(n)$ falls into segment $k$, that are the product of exactly $r$ different primes not larger than $\sqrt{N}$. Formally, we define $C_{r}[k]$ as
+$\big|\{n\in{\mathbb{N}}:\hat{k}(n)=k\text{ and }\omega(n)=r\text{ and }{p_{\mathrm{max}}}(n)\leq\sqrt{N}\text{ and $n$ is square-free}\}\big|$
+This is the ”indicator” function for the set of numbers $n$ for which $\omega(n)=r$ and ${p_{\mathrm{max}}}(n)\leq\sqrt{N}$, in our alternate number system where there can be multiplicities. We also denote this by $C_{r}=\{\{\hat{k}(p_{1}\cdot\ldots\cdot p_{r})\}\}$ where it is implied that we compute the multi-set of values of the form $\hat{k}(p_{1}\cdot\ldots\cdot p_{r})$ where $p_{1}<p_{2}<...<p_{r}$ are prime numbers not larger than $\sqrt{N}$. In general we denote by $\{\{x_{i}\}\}$ the array whose $k$-th index is the number of occurrences of $k$ in the implied sequence $x_{i}$ (hence, this is just a short-hand for a sum of indicators). The relevant sequence is understood from the context.
+Our approach is to compute the arrays $C_{r}$ efficiently and then to construct ${\hat{\mu}_{\leq\sqrt{N}}}$ from them. Note that Equation 7 includes all multiplicities $r$, but we are only interested in numbers not larger than $N$, so values with $r>\log_{2}N$ can be discarded. In other words, we sum up for $r$ from $0$ to $r_{\text{max}}=\lfloor\log_{2}N\rfloor$.
+We now present a method of computing the $C_{r}$ arrays using $O\left(\log^{2}N\right)$ convolutions, improving the naive method of computing ${\hat{\mu}_{\leq\sqrt{N}}}$ by convolving individual primes which requires $\tilde{O}\left(\sqrt{N}\right)$ convolutions. Each convolution is of arrays of size $\frac{\log N}{\Delta}$ requiring $\frac{\log N}{\Delta}\log\left(\frac{\log N}{\Delta}\right)$ time using FFT. Since $1/\Delta$ will end up being $N^{O(1)}$, this is $O\left(\frac{\log^{2}N}{\Delta}\right)$ time per convolution. Hence ${\hat{\mu}_{\leq\sqrt{N}}}$ can be computed in $O\left(\frac{\log^{4}N}{\Delta}\right)$ time.   Lemma 2.
+${\hat{\mu}_{\leq\sqrt{N}}}$, and hence also ${\bar{{\mathbbold{1}}}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}{\hat{\mu}_{\leq\sqrt{N}}}$, can be computed in time complexity $O\left(\sqrt{N}\log\log N+\frac{\log^{4}N}{\Delta}\right)$.    Proof.
+We define arrays $E_{r}$ similarly to $C_{r}$, that constitute only the $r$-th powers of primes. We denote this by $E_{r}=\{\{\hat{k}(p^{r})\}\}=\{\{r\hat{k}(p)\}\}$.
+We begin by finding all primes up to $\sqrt{N}$ in $O(\sqrt{N}\log\log N)$ time and constructing the array $C_{1}=E_{1}$ that sums their indicator function. To compute $C_{2}$, we then note that $C_{1}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}C_{1}$ (convolving as arrays but discarding cells that corresponds to numbers larger than $N$) almost computes $C_{2}$, with the caveats being that squares of primes are also counted, and that products of different primes $p_{1}\cdot p_{2}$ are counted exactly twice. Hence, $2C_{2}=C_{1}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}C_{1}-E_{2}$. To then compute $C_{3}$, we start by computing $C_{2}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}C_{1}$, counting each intended $p_{1}\cdot p_{2}\cdot p_{3}$ exactly 3 times, but this also counts numbers of the form $p_{1}\cdot p_{2}^{2}$. We address this by removing $E_{2}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}C_{1}$ from the result. However, we have then removed numbers of the form $p^{3}$ too many times, and we counter this by adding $E_{3}$ to the result. In total, we obtain $3C_{3}=C_{2}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}C_{1}-C_{1}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}E_{2}+E_{3}$. These resemble the famous Newton identities, applied for convolutions. Recalling that $C_{1}=E_{1}$ and $C_{0}=\{\{\hat{k}(1)\}\}=\{\{0\}\}=\delta_{0}$, we obtain
+$rC_{r}=\sum_{r^{\prime}=1}^{r}(-1)^{r^{\prime}-1}C_{r-r^{\prime}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}E_{r^{\prime}}$  (8)
+The arrays $E_{r}$ can be computed efficiently from $E_{1}$ by copying values from index $i$ in $E_{1}$ to index $r\cdot i$ in $E_{r}$ and discarding numbers larger than $N$. Computation of $C_{r}$ by Equation 8 requires $r-1$ convolutions, assuming $C_{<r}$ have been computed. We can therefore compute ${\hat{\mu}_{\leq\sqrt{N}}}$ by Equation 7 using $O\left(\log^{2}N\right)$ convolutions, as promised. ∎
+This section introduced the essential ideas for computing ${\hat{\mu}_{\leq\sqrt{N}}}$. A better algorithm is described in Section 3.1.
+2.4 Error correction
+As mentioned, convolving ${\bar{{\mathbbold{1}}}}$ with ${\hat{\mu}_{\leq\sqrt{N}}}$ can produce erroneous values in each segment due to rounding errors. We now explain how to mitigate this problem.
+The problem, put differently, is that $\overline{f\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}g}\neq\bar{f}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\bar{g}$ (note that on each side we use a different type of convolution – on the left-hand side we use Dirichlet convolution, and on the right-hand side we use a simple convolution of two arrays).
+While this problem potentially affects all cells in the resulting array $\bar{f}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\bar{g}$, we are not actually interested in their raw value, but rather in their sum: in our setting, we compute ${\mathbbold{1}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\mu_{\leq\sqrt{N}}$ up to $N$ in order to discard numbers divisible by primes $\leq\sqrt{N}$, and the sum of the convolution will be 1 plus the number of primes between $\sqrt{N}$ and $N$ (Lemma 1).
+We now describe the error in our approximation. Using Claim 2, the value of segment $k$ in ${\bar{{\mathbbold{1}}}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}{\hat{\mu}_{\leq\sqrt{N}}}$ is
+$\displaystyle({\bar{{\mathbbold{1}}}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}{\hat{\mu}_{\leq\sqrt{N}}})[k]$ $\displaystyle=\sum_{k_{1}+k_{2}=k}{\bar{{\mathbbold{1}}}}[k_{1}]\cdot{\hat{\mu}_{\leq\sqrt{N}}}[k_{2}]$
+$\displaystyle=\sum_{k_{1}+k_{2}=k}\left(\sum_{d_{1}:\bar{k}(d_{1})=k_{1}}{\mathbbold{1}}(d_{1})\right)\cdot\left(\sum_{d_{2}:\hat{k}(d_{2})=k_{2}}\mu_{\leq\sqrt{N}}(d_{2})\right)$
+$\displaystyle=\sum_{d_{1},d_{2}:\bar{k}(d_{1})+\hat{k}(d_{2})=k}{\mathbbold{1}}(d_{1})\cdot\mu_{\leq\sqrt{N}}(d_{2})$
+Using $\bar{k}(d_{1})+\hat{k}(d_{2})\leq\bar{k}(d_{1}d_{2})$ (which readily follows from Claim 1), we can split the above sum into two parts:
+$\displaystyle\sum_{k=0}^{\bar{k}(N)}($ $\displaystyle{\bar{{\mathbbold{1}}}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}{\hat{\mu}_{\leq\sqrt{N}}})[k]$
+$\displaystyle=\sum_{\bar{k}(d_{1})+\hat{k}(d_{2})\leq\bar{k}(N)}{\mathbbold{1}}(d_{1})\cdot\mu_{\leq\sqrt{N}}(d_{2})$
+$\displaystyle=\sum_{\begin{subarray}{c}d_{1}d_{2}\leq N\\
+\bar{k}(d_{1})+\hat{k}(d_{2})\leq\bar{k}(N)\end{subarray}}{\mathbbold{1}}(d_{1})\cdot\mu_{\leq\sqrt{N}}(d_{2})+\sum_{\begin{subarray}{c}d_{1}d_{2}>N\\
+\bar{k}(d_{1})+\hat{k}(d_{2})\leq\bar{k}(N)\end{subarray}}{\mathbbold{1}}(d_{1})\cdot\mu_{\leq\sqrt{N}}(d_{2})$
+$\displaystyle=\sum_{d_{1}d_{2}\leq N}{\mathbbold{1}}(d_{1})\cdot\mu_{\leq\sqrt{N}}(d_{2})+\sum_{\begin{subarray}{c}d_{1}d_{2}>N\\
+\bar{k}(d_{1})+\hat{k}(d_{2})\leq\bar{k}(N)\end{subarray}}{\mathbbold{1}}(d_{1})\cdot\mu_{\leq\sqrt{N}}(d_{2})$
+$\displaystyle=\sum_{n=1}^{N}({\mathbbold{1}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\mu_{\leq\sqrt{N}})(n)+\sum_{\begin{subarray}{c}d_{1}d_{2}>N\\
+\bar{k}(d_{1})+\hat{k}(d_{2})\leq\bar{k}(N)\end{subarray}}{\mathbbold{1}}(d_{1})\cdot\mu_{\leq\sqrt{N}}(d_{2})$
+Summarizing, we have shown that the error term is   Lemma 3 (Error term).
+$\sum_{k=0}^{\bar{k}(N)}({\bar{{\mathbbold{1}}}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}{\hat{\mu}_{\leq\sqrt{N}}})[k]-\sum_{n=1}^{N}({\mathbbold{1}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\mu_{\leq\sqrt{N}})(n)=\sum_{\begin{subarray}{c}d_{1}d_{2}>N\\
+\bar{k}(d_{1})+\hat{k}(d_{2})\leq\bar{k}(N)\end{subarray}}{\mathbbold{1}}(d_{1})\cdot\mu_{\leq\sqrt{N}}(d_{2})$  (9)
+Using Claim 1 we now find that
+$\bar{k}(d_{1})+\hat{k}(d_{2})\geq\bar{k}(d_{1})+\bar{k}(d_{2})-\log_{2}(d_{2})\geq\bar{k}(d_{1}d_{2})-1-\log_{2}(d_{1}d_{2})$
+Therefore, for $n=d_{1}\cdot d_{2}$ to contribute to the error term we must have $n>N$ and yet
+$\left\lfloor\frac{\log_{2}(n)}{\Delta}\right\rfloor-1-\log_{2}(n)\leq\left\lfloor\frac{\log_{2}N}{\Delta}\right\rfloor$
+This already fails to hold for $\log_{2}(n)>\frac{2\Delta+\log_{2}N}{1-\Delta}$. The number of possible values for $d_{1}\cdot d_{2}$ is thus at most
+$2^{\frac{2\Delta+\log_{2}N}{1-\Delta}}-N=N\left(2^{\frac{\Delta(2+\log_{2}N)}{1-\Delta}}-1\right)=O\left(\Delta N\log N\right)$
+where to justify the approximation $2^{x}-1=O(x)$ we used the fact that $\Delta$ will end up being much smaller than $\frac{1}{\log N}$. We have proved the following:   Lemma 4.
+Assuming $\Delta=o\left(\frac{1}{\log N}\right)$, the pairs $(d_{1},d_{2})$ contributing to the error term satisfy $d_{1}\cdot d_{2}\in(N,N+S]$ where
+$S=N\left(2^{\frac{\Delta(2+\log_{2}N)}{1-\Delta}}-1\right)=O\left(\Delta N\log N\right)$
+We call $(N,N+S]$ the critical interval.
+To compute the error correction, we first factorize all numbers in the critical interval. Then we iterate over the divisors $d_{1}$ of each $n$ in the critical interval and compute the error terms. We now describe these two steps in more detail.
+2.4.1 Sieve
+We sieve over $(N,N+S]$ with primes up to $\sqrt{N+S}$ to find the complete factorization of each number in this interval. This can be done using the famous sieve of Eratosthenes: we iterate over primes $p\leq\sqrt{N+S}$ and mark all numbers divisible by powers of $p$. This requires finding the first point in the interval divisible by $p$, then marking jumps of $p$. For any number in the interval that was not fully factored in this way, the unfactored part must be a prime, for otherwise it would have been divisible by a prime below $\sqrt{N+S}$.
+The time spent on each prime $p$ is $O\left(1+\frac{S}{p}\right)$, so the total time required for sieving is the sum of this over $p\leq\sqrt{N+S}$. Recalling that $S=O\left(\Delta N\log N\right)$ and that $\sum_{p\leq N}\frac{1}{p}=\ln\ln N+O(1)$ (Mertens’ second theorem) we have shown the following:   Lemma 5.
+Fully factoring all numbers in the critical interval can be done in $O\left(\sqrt{N}+\Delta N\log N\log\log N\right)$ time.
+2.4.2 Divisor iteration
+For each number $n$ in the critical interval we may need to correct contributions of the form ${\mathbbold{1}}(d_{1})\cdot\mu_{\leq\sqrt{N}}(d_{2})$ given $d_{1}d_{2}=n$. We iterate over all $n$’s square-free divisors $d_{2}$ with ${p_{\mathrm{max}}}(d_{2})\leq\sqrt{N}$, and remove the contribution of $\mu(d_{2})$ (which is easily computable since we know the factorization of $d_{2}$) if and only if $\bar{k}(n/d_{2})+\hat{k}(d_{2})\leq\bar{k}(N)$, and otherwise do nothing.   Lemma 6.
+Divisor iteration can be done in $O\left(\sqrt{N}+\Delta N\log^{2}N\right)$ time.    Proof.
+We bound the time spent iterating over the divisors of all numbers in the critical interval by counting the time spent on each value of the divisor $d_{2}$. Divisors larger than $\sqrt{N+S}$ can be paired with divisors smaller than that bound, doubling their work. Moreover, each value of $d_{2}$ may divide no more than $\left\lceil S/d_{2}\right\rceil$ values in an interval of size $S$.
+Recalling that $S=O\left(\Delta N\log N\right)$ the correction time complexity is bounded by
+$2\sum_{d\leq\sqrt{N+S}}\left(1+\frac{S}{d}\right)=O\left(\sqrt{N}+\Delta N\log^{2}N\right)$
+∎
+Lemma 6 is improved upon in Section 3.6.
+2.5 Complexity analysis
+Combining the above results, we have the following   Theorem 1.
+$\pi(N)$ can be computed in $O\left(\sqrt{N}\log^{3}N\right)$ time.    Proof.
+Combining Lemma 1, Lemma 2, Lemma 5 and Lemma 6, the total time of the algorithm is bounded above by
+$O\left(\sqrt{N}\log\log N+\Delta N\log N\log\log N+\Delta N\log^{2}N+\frac{\log^{4}N}{\Delta}\right)$
+This is minimized for $\Delta=\Theta\left(\frac{\log N}{\sqrt{N}}\right)$ obtaining the required total time complexity. ∎
+2.6 Basic algorithm summary
+The high-level algorithm is summarized in the following pseudocode:
+The subroutines are described in Algorithm 2.
+Schematically, the algorithm flow is as follows:
+3 Time Improvements
+In this section we describe time improvements to the basic prime-counting algorithm. These improvements reduce the time complexity from $O\left(\sqrt{N}\log^{3}N\right)$ down to $O\left(\sqrt{N}\log N(\log\log N)^{3/2}\right)$.
+3.1 Applying Newton’s identities in the Fourier space
+We prove a better version of Lemma 2:   Lemma 7.
+${\hat{\mu}_{\leq\sqrt{N}}}$, and hence also ${\bar{{\mathbbold{1}}}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}{\hat{\mu}_{\leq\sqrt{N}}}$, can be computed in $O\left(\frac{\log^{3}N}{\Delta}\right)$ time.
+Note that this lemma improves upon the previous complexity of $O\left(\frac{\log^{4}N}{\Delta}\right)$. Before proving Lemma 7, let us first prove a lemma that will be useful.
+Recall that we use $E_{r}$ to denote the array corresponding to the $r$-th power of primes, that is $E_{r}=\{\{\hat{k}(p^{r})\}\}=\{\{r\hat{k}(p)\}\}$. We denote by $\widetilde{E_{r}}$ the Fourier transform of the array $E_{r}$.   Lemma 8.
+Given $\widetilde{E_{1}}$ it is possible to produce each $\widetilde{E_{r}}$ for any $r$ in linear time (that is, $O(1)$ time per entry). This assumes the arrays $E_{1}$ and $E_{r}$ are truncated to the same length which is large enough to contain all nonzero entries of the infinite array $E_{r}$, that is, assuming FFT size is at least $\bar{k}(N^{r/2})$ elements.    Proof.
+Note that, when the $E_{r}$ array is interpreted as a polynomial (by $E_{r}(x)=\sum_{k}E_{r}[k]x^{k}$), we have $E_{r}(x)=E_{1}(x^{r})$ by definition. Since FFT essentially evaluates $E_{r}(x)$ on enough roots of unity, we can read them off from $\widetilde{E_{1}}$, noting that $x^{r}$ is also one of the roots of unity evaluated by the FFT of $E_{1}$.
+Note that this fails when the maximal prime power represented in $E_{r}$ is larger than the array size, which is fixed by FFT size. The maximal prime we use in ${\hat{\mu}_{\leq\sqrt{N}}}$ is $\leq\sqrt{N}$ so this power is $\leq N^{r/2}$ and it is mapped to the cell $\bar{k}(N^{r/2})$. ∎    Proof of Lemma 7.
+Recall Equation 8:
+$rC_{r}=\sum_{r^{\prime}=1}^{r}(-1)^{r^{\prime}-1}C_{r-r^{\prime}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}E_{r^{\prime}}$  (8)
+Earlier we assumed each convolution is done individually using FFT. Nevertheless, Equation 8 may be applied directly in Fourier space:
+$r\widetilde{C_{r}}=\sum_{r^{\prime}=1}^{r}(-1)^{r^{\prime}-1}\widetilde{C_{r-r^{\prime}}}\cdot\widetilde{E_{r^{\prime}}}$  (10)
+Here the product is a pointwise product of the two Fourier arrays $\widetilde{C_{r-r^{\prime}}}$ and $\widetilde{E_{r^{\prime}}}$. Using Lemma 8 we can compute all $\widetilde{E_{r}}$’s with one application of FFT, then keep all the $\widetilde{C_{r}}$ and $\widetilde{E_{r}}$ arrays in Fourier space, use them to compute the Fourier transform of ${\hat{\mu}_{\leq\sqrt{N}}}$, and then translate back using a single inverse Fourier transform. This reduces the number of FFTs to 2.
+However, Lemma 8 has a different problem. Even though we are interested in numbers up to $N$, the arrays we compute correspond to numbers larger than that: the largest prime below $\sqrt{N}$ to the power of the maximal $r$ used in Newton’s identities, that is $N^{r_{\text{max}}/2}$. To avoid cyclic overlap, we must keep the arrays long enough to contain the segments corresponding to any product of primes we are using, that is $\bar{k}(N^{r_{\text{max}}/2})\approx\frac{r_{\text{max}}}{2\Delta}\log_{2}N$, otherwise we end with a meaningless cyclic overlap. Since $r_{\text{max}}=\left\lfloor\log_{2}N\right\rfloor$, the length of the array is $\Theta\left(\frac{r_{\text{max}}}{\Delta}\log N\right)=\Theta\left(\frac{\log^{2}N}{\Delta}\right)$. We call this the problem of padding.
+Since $1/\Delta$ will be $N^{O(1)}$, each FFT will require $\Theta\left(\frac{\log^{3}N}{\Delta}\right)$ time to compute.
+Nevertheless, the FFTs are no longer the bottleneck: applying Equation 10 takes $O(r_{\text{max}}^{2})$ time for each of the $\Theta\left(\frac{\log^{2}N}{\Delta}\right)$ Fourier coefficients, or in total $O\left(\frac{\log^{2}N}{\Delta}\cdot\log^{2}N\right)$, that is $O\left(\frac{\log^{4}N}{\Delta}\right)$.
+To avoid the padding, we note that after applying Equation 10 for each $r$ we can apply inverse FFT and discard values larger than $\bar{k}(N)$. We keep all $\widetilde{C_{r}}$ and $\widetilde{E_{r}}$ arrays such that the original $C_{r}$ and $E_{r}$ arrays were truncated at $\bar{k}(N)$, and padded with zeros up to the total length of $2\bar{k}(N)$. This means we cannot use Lemma 8 at this point, but we will employ it again in a better optimization later (see Section 3.2). Rather, we compute all $\widetilde{E_{r}}$ with $O\left(\frac{\log^{2}N}{\Delta}\right)$ time each, totalling at $O\left(\frac{\log^{3}N}{\Delta}\right)$.
+Now for each $r$ we use Equation 10 to compute $\widetilde{C_{r}}$ where the underlying $C_{r}$ is not truncated at $\bar{k}(N)$. Then, to fix this, we perform an inverse FFT, zero-out all entries after $\bar{k}(N)$, then perform FFT again to obtain the version of $\widetilde{C_{r}}$ to be used by future Newton’s identities. The number of extra convolutions introduced here is of the same order as done for the $\widetilde{E_{r}}$’s. Now we still need $O(r)$ operations for each Fourier coefficient in the computation of Equation 10, but there are just $O\left(\frac{\log N}{\Delta}\right)$ Fourier coefficients. This brings the substitution time to $O\left(\frac{\log^{3}N}{\Delta}\right)$, and this is dominated by the time for the FFTs. Overall we obtain the running time of $O\left(\frac{\log^{3}N}{\Delta}\right)$. ∎
+In the same way we proved Theorem 1, and combining with the above results, we have the following:   Proposition 1.
+$\pi(N)$ can be computed in $O\left(\sqrt{N}(\log N)^{5/2}\right)$ time.
+3.2 Newton’s identities via Newton iteration
+We follow the steps of the proof of Lemma 7. We note that in Equation 10, each coordinate is independent of the others, the $\widetilde{E_{r^{\prime}}}$ arrays are known in advance, and we only need to determine the values of $\widetilde{C_{r}}$. We therefore want to quickly compute the values of a sequence $(c_{r})_{r=0}^{r_{\text{max}}}$ defined by
+$rc_{r}=\sum_{r^{\prime}=1}^{r}c_{r-r^{\prime}}e_{r^{\prime}}$  (11)
+where $e_{r^{\prime}}$ are known constants (for simplicity, we merged the $(-1)^{r^{\prime}-1}$ coefficients with the Fourier coefficients of $E_{r^{\prime}}$). Furthermore, we assume $c_{0}=1$ (recall $\widetilde{C_{0}}$ is the Fourier transform of $C_{0}=\delta_{0}$, and hence is an array with a known constant value). We define $e_{0}=0$, and can then write Equation 11 as
+$rc_{r}=\sum_{r^{\prime}=0}^{r}c_{r-r^{\prime}}e_{r^{\prime}}$  (12)
+Define the formal series $c(x)=\sum_{r=0}^{\infty}c_{r}x^{r}$ and $e(x)=\sum_{r=0}^{\infty}e_{r}x^{r}$. Then Equation 12 is equivalent to $xc^{\prime}(x)=e(x)\cdot c(x)$, so $c(x)=c(0)\exp(\int_{0}^{x}\frac{e(t)}{t}dt)$. For ease of notation, we let $f(x)=\int_{0}^{x}\frac{e(t)}{t}dt$ (note that $\frac{e(t)}{t}$ does not have a $t^{-1}$ coefficient, since $e(0)=0$). We have $c(0)=c_{0}=1$, so we finally get
+$c(x)=\exp(f(x))$  (13)
+We are now able to compute the first $r_{\text{max}}$ coefficients of $c(x)$ in time $O\left(r_{\text{max}}\log r_{\text{max}}\right)=O(\log N\log\log N)$, since $f(x)$ is computable in linear time, and exponentiation can be done with the asymptotic complexity of $O(1)$ FFTs [11].
+If we choose to carry all computations in Fourier space without needing to truncate the arrays, there are $O\left(\frac{\log^{2}N}{\Delta}\right)$ entries in the arrays, bringing the time down to $O\left(\frac{\log^{3}N\log\log N}{\Delta}\right)$. While this has recovered almost the same complexity of Lemma 7, doing so without truncating the arrays enables the further optimization described in the following section.
+3.3 Partitioning primes to reduce padding
+We incurred a $\log N$ factor in the convolutions complexity due to the extra padding needed for the $\widetilde{C_{r}}$ arrays. This was needed because we included products of primes much larger than $N$. Here we propose to apply Newton’s identities for primes of different sizes separately, allowing for better control over the required padding. Of course, at the end we have to combine all results to obtain the required ${\hat{\mu}_{\leq\sqrt{N}}}$.
+For a prime interval $[p_{\text{min}},p_{\text{max}}]$, let us analyze the complexity of computing the convolutions only on these primes. Here we only need to consider $r$ up to $r_{\text{max}}=\frac{\log_{2}N}{\log_{2}p_{\text{min}}}$, since multiplying more primes will certainly produce numbers greater than $N$. This requires arrays of size $r_{\text{max}}\cdot\log_{2}p_{\text{max}}/\Delta$ in order to have enough padding. Using the techniques of Section 3.2, each entry’s $C_{r}$ can be computed in $O\left(r_{\text{max}}\log r_{\text{max}}\right)$ time. In total the time required for evaluating the Newton identities then is the product of the FFT size with this number.
+In addition, we also need to compute $\widetilde{E_{1}}$ by a single FFT on the $E_{1}$ arrays, requiring an additional $O\left(r_{\text{max}}\cdot\log_{2}p_{\text{max}}/\Delta\cdot\log N\right)$ time for each such prime interval.
+Together, these give a total time of
+$O\left(\frac{r_{\text{max}}\log p_{\text{max}}}{\Delta}\left(\log N+r_{\text{max}}\log r_{\text{max}}\right)\right)$  (14)
+for each prime interval.
+We choose to partition the primes at $\log_{2}p=\frac{\log_{2}N}{2^{m}}$ for $1\leq m\leq\log_{2}\log_{2}N$. Using Equation 14 with $\log_{2}p_{\text{max}}=\frac{\log_{2}N}{2^{m}}$ and $\log_{2}p_{\text{min}}=\frac{\log_{2}N}{2^{m+1}}$ (and hence $r_{\text{max}}=2^{m+1})$, implies running time of $O\left(\frac{\log N}{\Delta}\left(\log N+m2^{m}\right)\right)$. Summing over the values of $m$ up to $\log_{2}\log_{2}N$, we obtain a time bound of $O\left(\frac{\log^{2}N\log\log N}{\Delta}\right)$.
+This is summarized in the following improvement of Lemma 7.   Lemma 9.
+${\hat{\mu}_{\leq\sqrt{N}}}$, and hence also ${\bar{{\mathbbold{1}}}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}{\hat{\mu}_{\leq\sqrt{N}}}$, can be computed in time
+$O\left(\sqrt{N}\log\log N+\frac{\log^{2}N\log\log N}{\Delta}\right)$
+3.4 Shrinking the critical interval
+We explain why the size $S=O\left(\Delta N\log N\right)$ of the critical interval described in Lemma 4 can be reduced.   Lemma 10.
+The size $S$ of the critical interval can be taken as
+$S=O\left(\Delta N\frac{\log N}{\log\log N}\right)$      Proof.
+Indeed, to get there we used the bound $\bar{k}(d_{1})+\hat{k}(d_{2})\geq\bar{k}(d_{1}d_{2})-1-\log_{2}(d_{1}d_{2})$, arising from the fact that $d_{2}$ can have at most $\log_{2}d_{2}$ divisors. However, since we only care about square-free values of $d_{2}$, the largest number of primes dividing $d_{2}$ can be at most $O\left(\frac{\log d_{2}}{\log\log d_{2}}\right)$, since the product of the first $m$ primes behaves like $\exp(\Theta(m\log m))$ (this follows from classical bounds on the first Chebyshev function). Therefore, the inequality is changed to
+$\bar{k}(d_{1})+\hat{k}(d_{2})\geq\bar{k}(d_{1}d_{2})-1-O\left(\frac{\log(d_{1}d_{2})}{\log\log(d_{1}d_{2})}\right)$  (15)
+and thus we can take $S=O\left(\Delta N\frac{\log N}{\log\log N}\right)$.∎
+3.5 Useful bounds on number-theoretic functions
+Before discussing additional improvements, we present here several bounds for later use.
+We first cite a weaker version of a theorem of Shiu [17], from which other results will readily follow.   Lemma 11 ([17]).
+Let $f$ be a multiplicative function (that is, $f(ab)=f(a)f(b)$ whenever $\gcd(a,b)=1$).
+If there exist $c,d$ such that $f(p^{\ell})\leq c\cdot\ell^{d}$ for all $\ell\geq 1$ and prime $p$, then for any $\epsilon>0$, if $N^{\epsilon}<S<N$, the following holds
+$\sum_{n=N}^{N+S}f(n)=O\left(\frac{S}{\log N}\exp\left(\sum_{p\leq 2N}\frac{f(p)}{p}\right)\right)$      Proof.
+This directly follow from [17, Theorem 1], where the sufficiency of the condition $f(p^{\ell})\leq c\cdot\ell^{d}$ is also explained there, in the remark immediately following the theorem statement. ∎    Lemma 12.
+Let $\tau(n)$ be the number of divisors of $n\in{\mathbb{N}}$. For any $\epsilon>0$, if $N^{\epsilon}<S<N$, then
+$\sum_{n=N+1}^{N+S}\tau(n)=O(S\log N)$      Proof.
+We apply Lemma 11 to the function $f=\tau$. This is easily seen to be a multiplicative function. Also, $\tau(p^{\ell})=\ell+1$ satisfies the condition in the theorem. Hence:
+$\displaystyle\sum_{n=N+1}^{N+S}\tau(n)$ $\displaystyle=O\left(\frac{S}{\log N}\exp\left(\sum_{p\leq 2N}\frac{2}{p}\right)\right)$
+$\displaystyle=O\left(\frac{S}{\log N}\exp\left(2\ln\ln(2N)+O(1)\right)\right)$
+$\displaystyle=O\left(S\log N\right)$
+∎    Lemma 13.
+For any $\epsilon>0$, if $N^{\epsilon}<S<N$, then
+$\sum_{n=N+1}^{N+S}\omega(n)=O(S\log\log N)$      Proof.
+Each $n\in(N,N+S]$ can be divisible by at most $1/\epsilon+1$ primes larger than $S>N^{\epsilon}$, so these primes contribute at most $O(S)$ to the sum. Primes $\leq S$ contribute at most
+$\sum_{p\leq S}\left\lceil\frac{S}{p}\right\rceil<\sum_{p\leq S}\left(1+\frac{S}{p}\right)=O(S+S\log\log S)=O(S\log\log N)$
+∎    Lemma 14.
+For any $\epsilon>0$, if $N^{\epsilon}<S<N$, then for any $k$, let $\mathcal{S}_{k}$ be the set of integers in $(N,N+S]$ having at least $k$ distinct prime factors. Then summing up the number of square-free divisors $2^{\omega(n)}$ for all $n\in\mathcal{S}_{k}$ satisfies
+$\sum_{n\in\mathcal{S}_{k}}2^{\omega(n)}=\sum_{\begin{subarray}{c}n\in(N,N+S]\\
+\omega(n)\geq k\end{subarray}}2^{\omega(n)}=O\left(\frac{S\log^{3}N}{2^{k}}\right)$      Proof.
+We argue that:
+$\sum_{n\in\mathcal{S}_{k}}2^{\omega(n)}\leq\sum_{n=N+1}^{N+S}2^{2\omega(n)-k}$
+Since if $\omega(n)<k$, then $n$ contributes 0 to the left hand side, and otherwise we have $2^{\omega(n)}\leq 2^{2\omega(n)-k}$.
+We apply Lemma 11 to the function $4^{\omega(n)}$ on the interval, giving
+$\displaystyle\sum_{n}4^{\omega(n)}$ $\displaystyle=O\left(\frac{S}{\log N}\exp\left(\sum_{p\leq 2N}\frac{4}{p}\right)\right)$
+$\displaystyle=O\left(\frac{S}{\log N}\exp\left(4\ln\ln(2N)+O(1)\right)\right)$
+$\displaystyle=O\left(S\log^{3}N\right)$
+We divide by $2^{k}$ to obtain the desired bound. ∎
+3.6 Testing fewer divisors
+We now revisit the divisor iteration and improve upon the bound given in Lemma 6. The idea is that for a given $n$ in the critical interval $(N,N+S]$, we only need to iterate over square-free divisors $d$ with ${p_{\mathrm{max}}}(d)\leq\sqrt{N}$ for which $\bar{k}(n/d)+\hat{k}(d)\leq\bar{k}(N)$. Since $\bar{k}(n/d)+\hat{k}(d)\geq\bar{k}(n)-1-\omega(d)$, for each $n$ we only need to iterate over divisors $d$ with $\omega(d)\geq\bar{k}(n)-\bar{k}(N)-1$.   Definition 2 (critical divisor).
+For $n$ in the critical interval $(N,N+S]$, a divisor $d$ of $n$ is called a critical divisor if it is square-free and
+$\omega(d)\geq\bar{k}(n)-\bar{k}(N)-1$
+Rephrasing the previous logic, we have shown that only critical divisors of $n$ can contribute to the error correction.
+This section has two main goals. The first is to show that we can efficiently iterate over only the critical divisors of each $n$ in the critical interval. The second is to tightly bound the number of critical divisors to produce better running-time guarantees.
+Denote by $D(n)$ the number of critical divisors of $n$.   Lemma 15.
+For each $n$, we can iterate all critical divisors of $n$ in $O(\omega(n)+D(n))$ time.    Proof.
+In the sieving phase we find the prime factors of each $n\in(N,N+S]$. Then, given $n$, we can iterate over square-free divisors $d$ of $n$, starting with the square-free part of $n$, then recursively finding primes to remove from $d$ as long as the number of remaining primes is at least $\bar{k}(n)-\bar{k}(N)-1$, essentially iterating a binary tree of square-free divisors in a depth-first search. ∎
+Combining Lemma 10 and Lemma 13 bounds the first part of the total work:
+$\sum_{n=N+1}^{N+S}\omega(n)=O(\Delta N\log N)$  (16)
+It remains to tightly bound the number of critical divisors $D(n)$, which is then a bound on the total work done when iterating the critical divisors in the manner described in Lemma 15.   Lemma 16.
+$\sum_{n=N+1}^{N+S}D(n)=O(\Delta N\log N\log\log N)$      Proof.
+Recall that the critical interval $(N,N+S]$ consists of segments of size $O(\Delta N)$, where in each segment the value of $\bar{k}(n)$ is constant. On the $k$-th segment we have $\bar{k}(n)-\bar{k}(N)-1=k$, so in this segment the critical divisors are square-free $d$’s that satisfy:
+$\omega(d)\geq\bar{k}(n)-\bar{k}(N)-1=k$
+For $k<3\log_{2}\log_{2}N$, we pessimistically assume all the divisors are critical. The amount of numbers in those segments is $O(\Delta N\log\log N)$. The total number of divisors of those numbers is bounded by $O(\Delta N\log N\log\log N)$ using Lemma 12. This already gives us the desired bound, and we argue that the contribution of the rest of the segments is negligible.
+We now wish to bound the total number of square-free divisors with $\omega(d)\geq k$ in the $k$-th interval, for $k\geq 3\log_{2}\log_{2}N$. Lemma 14 gives a bound of $O\left(\frac{\Delta N\log^{3}N}{2^{k}}\right)$, which diminishes exponentially with $k$, so the total number of critical divisors for segments $k\geq 3\log_{2}\log_{2}N$ is bounded by
+$O\left(\frac{\Delta N\log^{3}N}{2^{3\log_{2}\log N}}\right)=O\left(\Delta N\right)$
+The bound we obtained for the contribution of segments $k\geq 3\log\log N$ is much smaller than the desired bound, so the result follows. ∎    Lemma 17.
+Error correction can be done in $O(\Delta N\log N\log\log N)$ time.    Proof.
+By combining Lemma 15 with Lemma 16 and Equation 16. ∎
+3.7 Reducing the sieve work
+Here we follow a path similar to Section 3.6, aiming at reducing the sieve work. We start by noting that we only need to factorize all numbers in the first $O(\log\log N)$ segments of the critical interval. In the remaining segments we ideally only need to factorize a small portion of the numbers – only those with critical divisors. We find and factorize those numbers by restricting the sieve to numbers that have a divisor with many prime factors. We give the full details in the rest of this section.
+3.7.1 Numbers with many divisors are rare
+We provide the following lemma, that will be useful later.   Lemma 18.
+For any $\epsilon>0$, if $N^{\epsilon}<S<N$, then amount of numbers in $(N,N+S]$ having at least $k$ distinct prime factors is $O\left(\frac{S\log N}{2^{k}}\right)$    Proof.
+We apply Lemma 11 to the function $2^{\omega(n)}$. We obtain:
+$\displaystyle\sum_{n=N+1}^{N+S}2^{\omega(n)}$ $\displaystyle=O\left(\frac{S}{\log N}\exp\left(\sum_{p\leq 2N}\frac{2}{p}\right)\right)$
+$\displaystyle=O\left(\frac{S}{\log N}\exp\left(2\ln\ln(2N)+O(1)\right)\right)$
+$\displaystyle=O\left(S\log N\right)$
+We note that the indicator for $n$ having at least $k$ distinct prime factors is bounded by $2^{\omega(n)-k}$. The desired bound is obtained by combining the above results. ∎
+3.7.2 Sieving a small interval
+The sieve of Eratosthenes can be improved to efficiently factorize numbers in a given range $[N,N+A]$ assuming $A=\Omega(\sqrt[3]{N})$. The algorithm is described in [8] and is based on an earlier algorithm by [6] that implements a similar idea for the sieve of Atkin. Note that this sieve requires $O(A\log N)$ time rather than the $O(A\log\log N)$ time required by the classical sieve of Eratosthenes.
+3.7.3 Sieve restrictions
+Recall that the critical interval $(N,N+S]$ consists of segments of size $O(\Delta N)$, where in each segment the value of $\bar{k}(n)$ is constant. In the $k$-th segment, only numbers with $\omega(n)\geq k$ can contribute to error correction.
+For $k<18\log_{2}\log_{2}N$, we use a regular sieve to factorize all numbers. This takes $O\left(\Delta N(\log\log N)^{2}\right)$ time, since factorization sieve costs $\log\log N$ per element.
+For the remaining segments $k\geq 18\log_{2}\log_{2}N$, we note that only numbers with $\omega(n)\geq k$ may have critical divisors. For such numbers, multiplying their smallest $k/6$ distinct prime factors yields a divisor which is not larger than $N^{1/6}$. Therefore, we can find all these numbers by restricting our sieve to numbers of the form $n=md$, where $m\in{\mathbb{N}}$ and $d$ iterates over all $d\leq N^{1/6}$ with $\omega(d)\geq k/6$. We note that this method might recover the same number more than once. We can use a hash-table to remove duplicates, or we can just use the factorization obtained by the sieve in order to discard numbers obtained from $d$ which is not the product of the smallest $k/6$ distinct prime factors of the number (this product is unique per number).
+For each segment of size $s$ and for each $d$ we have to sieve an interval of size $\left\lceil\frac{s}{d}\right\rceil$. Since $s=\Theta(\Delta N)=\tilde{\Theta}(\sqrt{N})$ and $d\leq N^{1/6}$, the sieve interval will be at least $\tilde{\Omega}(\sqrt[3]{N})$, large enough to satisfy the requirement of Section 3.7.2.
+The cost of sieving a single such $d$ using Section 3.7.2 is $O\left(\frac{\Delta N}{d}\log N\right)$. Omitting the big-$O$ notation and keeping the constraint $\omega(d)\geq k/6$ implicit to ease notation, we wish to bound:
+$\displaystyle\sum_{d=1}^{N^{1/6}}\frac{\Delta N}{d}\log N$ $\displaystyle\leq\sum_{m=0}^{\left\lfloor\frac{1}{6}\log_{2}N\right\rfloor}\sum_{d=2^{m}}^{2^{m+1}-1}\frac{\Delta N}{d}\log N$
+$\displaystyle\leq\sum_{m=0}^{\left\lfloor\frac{1}{6}\log_{2}N\right\rfloor}\sum_{d=2^{m}}^{2^{m+1}-1}\frac{\Delta N}{2^{m}}\log N$  (17)
+According to Lemma 18, the amount of $d\in[2^{m},2^{m+1}-1)$ with $\omega(d)\geq k/6$ is $O\left(\frac{2^{m}\log N}{2^{k/6}}\right)$. Substituting into Equation 17 we obtain a bound on the work of the $k$-th segment:
+$\displaystyle\sum_{m=0}^{\left\lfloor\frac{1}{6}\log_{2}N\right\rfloor}\frac{\Delta N\log N}{2^{k/6}}\log N=\frac{\Delta N\log^{3}N}{2^{k/6}}$
+Thus the sieving work diminishes exponentially with the segment index $k$. We recall that we only apply a restricted sieve for segments with $k\geq 18\log_{2}\log_{2}N$, thus bounding the sieve time by $O\left(\Delta N\right)$. This bound is already smaller than the time invested for sieving the first $18\log_{2}\log_{2}N$ segments, which was $O\left(\Delta N(\log\log N)^{2}\right)$.
+This proves:   Lemma 19.
+Sieving can be done in $O\left(\Delta N(\log\log N)^{2}\right)$ time.
+3.8 Accounting for divisors with a look-up table
+3.8.1 Simplified error-correction condition
+In this section we present an improvement that further reduces the time complexity of the error correction phase by a logarithmic factor. We are able to prove this improvement only assuming a randomized algorithm. We believe that in practice this assumption should work even without randomization, though we cannot prove it to work for a deterministic algorithm.
+Recall that a divisor $d$ of $n\in(N,N+S]$ is relevant for error correction only if $\bar{k}(n/d)+\hat{k}(d)\leq\bar{k}(N)$ and $d$ a square-free with ${p_{\mathrm{max}}}(d)\leq\sqrt{N}$, and in this case we accumulate $(-1)^{\omega(d)}$ into the error term.
+Denote by $\{x\}=x-\left\lfloor x\right\rfloor$ the fractional part of $x$.
+Setting $d=\prod_{i}p_{i}$, we can rewrite the inequality $\bar{k}(n/d)+\hat{k}(d)\leq\bar{k}(N)$ as
+$\left\lfloor\frac{\log_{2}(n/d)}{\Delta}\right\rfloor+\sum_{i}\left\lfloor\frac{\log_{2}p_{i}}{\Delta}\right\rfloor\leq\bar{k}(N)$
+which in turn is equivalent to
+$\frac{\log_{2}(n/d)}{\Delta}-\left\{\frac{\log_{2}(n/d)}{\Delta}\right\}+\sum_{i}\frac{\log_{2}p_{i}}{\Delta}-\sum_{i}\left\{\frac{\log_{2}p_{i}}{\Delta}\right\}\leq\bar{k}(N)$
+or:
+$\left\{\frac{\log_{2}(n/d)}{\Delta}\right\}+\sum_{i}\left\{\frac{\log_{2}p_{i}}{\Delta}\right\}\geq\frac{\log_{2}n}{\Delta}-\bar{k}(N)$
+which is equivalent to:
+$-\left\{\frac{\log_{2}n}{\Delta}\right\}+\left\{\frac{\log_{2}(n/d)}{\Delta}\right\}+\sum_{i}\left\{\frac{\log_{2}p_{i}}{\Delta}\right\}\geq\bar{k}(n)-\bar{k}(N)$
+The left-hand side is an integer, being the sum of fractional parts of numbers whose sum is an integer. Since the right-hand side is an integer, and since $\left\{\frac{\log_{2}(n/d)}{\Delta}\right\}$ is in $[0,1)$, this inequality is equivalent to
+$-\left\{\frac{\log_{2}n}{\Delta}\right\}+\sum_{i}\left\{\frac{\log_{2}p_{i}}{\Delta}\right\}>\bar{k}(n)-\bar{k}(N)-1$  (18)
+The crux of this inequality is that it depends on $n$ only through $\bar{k}(n)$, $\left\{\frac{\log_{2}n}{\Delta}\right\}$ and the fractional values of the $\frac{\log_{2}p}{\Delta}$ for primes $p$ in $n$’s factorization. Since we only need to iterate over square-free divisors of $n$, we only need to keep these fractional values for the distinct primes in $n$. We observe that the correction terms are $(-1)^{\omega(d)}$ for the $d$’s satisfying the inequality, and hence also does not depend on the exact values of the primes.
+3.8.2 Look-up tables
+Based on Equation 18, the idea is to construct a look-up table based on approximations of the prime divisors.
+More concretely, we set some new precision parameter $\epsilon$, and compute $\left\lfloor\frac{1}{\epsilon}\left\{\frac{\log_{2}n}{\Delta}\right\}\right\rfloor$ and the multi-set $\left\{\left\lfloor\frac{1}{\epsilon}\left\{\frac{\log_{2}p}{\Delta}\right\}\right\rfloor:p\mid n\right\}$ of each $n$ in the critical interval, where each prime factor is taken once, ignoring multiplicities. The total time required for this operation is that of iterating through the factorization of each number in the critical interval. This costs $\omega(n)$ per number, and thus it is on par with the sieve work, already bounded in the previous section. The goal is to use these rounded values as the key to the look-up table.
+For each segment in the critical interval we construct a different look-up table that will be shortly described. The important idea is to restrict the number of factors: for each segment, we only create a table for numbers $n$ with up to $4\log_{2}\log_{2}N$ prime factors including multiplicity, since these numbers are the majority. This also means there is no use for constructing these tables for more than the first $\approx 4\log_{2}\log_{2}N$ segments, as the critical divisors for numbers in these segments will not be accounted for.
+Hence, for each such segment, there are
+$\text{Table size}=\binom{4\log_{2}\log_{2}N+\left\lfloor 1/\epsilon\right\rfloor+1}{4\log_{2}\log_{2}N}\cdot\left(\left\lfloor 1/\epsilon\right\rfloor+1\right)$  (19)
+possible entries to be computed in the table – the number of ways to distribute up to $4\log_{2}\log_{2}N$ balls (the factors) to the $\left\lfloor 1/\epsilon\right\rfloor+1$ cells (according to the values taken by $\left\lfloor\frac{1}{\epsilon}\left\{\frac{\log_{2}p}{\Delta}\right\}\right\rfloor$. The number of entries is multiplied by $\left\lfloor 1/\epsilon\right\rfloor+1$ in order to take into account the value of $\left\lfloor\frac{1}{\epsilon}\left\{\frac{\log_{2}n}{\Delta}\right\}\right\rfloor$).
+In each entry in the table, we add all error-terms corresponding to divisors for which the approximated factorization is enough to determine. We additionally store the description of any divisor not entirely determined by the given approximation, as an additional list in the look-up table entry. We will choose $\epsilon$ to make this list short enough in expectation.
+For each specific pair $(n,d)$ where $d$ is a square-free divisor of $n$, let us inspect Equation 18 again, and note that each summand has an additive uncertainty of at most $\epsilon$, and hence the left-hand side has an uncertainty bounded by $4\epsilon\log_{2}\log_{2}N$. We now analyze the probability of the inequality not being fully determined by the given approximation, when $\frac{1}{\Delta}$ is chosen uniformly at random from some range $\left[X,X+1\right]$ for some $X$ (since we will eventually choose $\frac{1}{\Delta}=\tilde{O}(\sqrt{N})$ in order to balance the two parts of our algorithm, we are free to randomize it in this way).
+Since the right-hand side of Equation 18 is an integer, if the left-hand side is far enough from an integer we can check if the inequality holds given the approximated values. The fractional value of the left-hand side is (using the general $\{\{x\}\pm\{y\}\}=\{x\pm y\}$):
+$\left\{-\frac{\log_{2}n}{\Delta}+\sum_{i}\frac{\log_{2}p_{i}}{\Delta}\right\}=\left\{\frac{1}{\Delta}\left(-\log_{2}n+\sum_{i}\log_{2}p_{i}\right)\right\}$
+We now observe that, if $\Delta$ is randomly chosen such that $\frac{1}{\Delta}$ is uniformly distributed in $[X,X+1]$, the value of $\frac{1}{\Delta}\left(-\log_{2}n+\sum_{i}\log_{2}p_{i}\right)$ is uniformly distributed in $\left[-(X+1)\log_{2}\frac{n}{d},-X\log_{2}\frac{n}{d}\right]$, which is an interval of length at least $1$ as long as $d<n$, since then $n/d\geq 2$. Therefore, the probability of the fractional value being at most $\epsilon\cdot 4\log_{2}\log_{2}N$ from an integer is bounded by $O\left(\epsilon\log\log N\right)$. The special case of $d=n$, to which the above logic does not apply, can be checked without using the table.
+In total, then, using Lemma 11 once again, we can bound the expected number of divisors (of numbers $n$ with at most $\omega(n)\leq 4\log_{2}\log_{2}N$ divisors) not being accounted for in each segment (of size $O(\Delta N)$) by
+$O\left(\epsilon\log\log N\cdot\sum_{n\text{ in segment}}2^{\omega(n)}\right)=O\left(\epsilon\Delta N\log N\log\log N\right)$
+If we set $\epsilon=O\left(\frac{1}{\log^{2}N\log\log N}\right)$, the total work done accessing the remaining undetermined divisors will be negligible compared to accessing the entry of each number.
+Using Equation 19 with the general estimation $\binom{n}{k}=\left(\Theta\left(\frac{n}{k}\right)\right)^{k}$, this implies a table of size $\exp(O(\log^{2}\log N))$. This is sub-polynomial in $N$, and therefore is asymptotically negligible.
+3.8.3 Work on numbers missing from table
+We use Lemma 14 to bound the work on numbers missing the table, that is, $n$ with $\omega(n)>4\log_{2}\log_{2}N$. The total extra work is then bounded by the work needed to iterate over all square-free divisors of numbers $n$ with $\omega(n)>\log\log N$, which by Lemma 14 is bounded by
+$O\left(2^{-4\log_{2}\log_{2}N}S\log^{3}N\right)=O\left(\frac{S}{\log N}\right).$
+Using Lemma 10, this is bounded by $O\left(\Delta N\right)$ which is indeed negligible compared to the rest of the error correction phase work.   Lemma 20.
+Error correction can be done in $O\left(\Delta N(\log\log N)^{2}\right)$ time in expectation.    Proof.
+We construct a look-up table for numbers $n$ with $\omega(n)\leq 4\log_{2}\log_{2}N$, as described. We have seen that the total work for creating the table is negligible, since its size is sub-polynomial (and hence the table can be created by a simple brute-force). We iterate only on numbers obtained by the sieve, which in Section 3.7 was bounded by $O(\Delta N\log\log N)$, and for each such number we use inspect the relevant entry in the look-up table in $O(\log\log N)$ time (the time required for computing the corresponding key). We have already seen that the remaining work on the undetermined divisors is negligible, as well as the work on numbers with more than $4\log_{2}\log_{2}N$ prime factors, and hence the total error correction time is dominated by $O\left(\Delta N\log\log N)\right)\cdot O\left(\log\log N\right)$. ∎
+3.9 Optimized complexity  Theorem 2.
+$\pi(N)$ can be computed in $O\left(\sqrt{N}\log N(\log\log N)^{3/2}\right)$ time in expectation.    Proof.
+We gather the FFT time given in Lemma 9, the divisor iteration time of Lemma 20 and the sieving time of Lemma 19 to obtain the total time complexity of
+$O\left(\sqrt{N}\log\log N+\frac{\log^{2}N\log\log N}{\Delta}+\Delta N(\log\log N)^{2}\right)$  (20)
+This is minimized for $\Delta=\Theta\left(\frac{\log N}{\sqrt{N\log\log N}}\right)$ obtaining the required total time complexity. ∎
+Note that the randomness needed for the guarantees of Lemma 20 for using the look-up tables may be avoided by using Lemma 17 instead for divisor iteration. This yields a deterministic time complexity of $O\left(\Delta N(\log N)^{3/2}\log\log N\right)$.
+3.10 Algorithm summary
+We summarize here the algorithm described up to this point. We first find the primes up to $\sqrt{N}$ using a sieve, and then partition them into $\log\log N$ disjoint subsets according to their size, such that the $m$-th subset ($1\leq m\leq\log_{2}\log_{2}N$) includes primes $p$ with $\frac{\log_{2}N}{2^{m+1}}\leq\log_{2}p<\frac{\log_{2}N}{2^{m}}$ (see Section 3.3). In each subset, we round all primes in log-scale to multiples of $\Delta=\Theta\left(\frac{\log N}{\sqrt{N\log\log N}}\right)$ (which was chosen as the inverse of a number drawn uniformly from an interval of length 1, to enjoy the proven guarantees of Section 3.8.2), and count the number of primes in each such logarithmic interval to form an array of size $O\left(\frac{r_{\text{max}}\log p_{\text{max}}}{\Delta}\right)=O\left(\sqrt{N\log\log N}\right)$. We apply FFT to each of these $\log\log N$ arrays, and from there we are able to compute, one Fourier coefficient at at time, the $\widetilde{C_{r}}$ arrays for all relevant values of $r$. This is done by the exponentiation-of-power-series method as described in Section 3.2.
+For each subset of primes, we combine its $\widetilde{C_{r}}$’s with alternating signs (using Equation 7) to form a partial $\hat{\mu}$ for these primes.
+We then perform an inverse FFT on each of these $\log_{2}\log_{2}N$ results, truncate the resulting arrays at $\bar{k}(N)=O\left(\sqrt{N\log\log N}\right)$, and convolve to obtain ${\hat{\mu}_{\leq\sqrt{N}}}$.
+We then convolve ${\hat{\mu}_{\leq\sqrt{N}}}$ and ${\bar{{\mathbbold{1}}}}$ (the array that counts the number of integers in each segment), and sum the entries of the resulting array up to $\bar{k}(N)$. We now almost have our result, and only need to cancel out the error term described in Lemma 3.
+Before proceeding to the error correction phase we construct a table of size $\exp(O((\log\log N)^{2}))$ for each segment (construction time is similar to the size of the table), accounting for all divisors of numbers $n$ with $\omega(n)\leq 4\log_{2}\log_{2}N$ (Section 3.8). We then sieve numbers $n$ in the first $18\log_{2}\log_{2}N$ segments: $\bar{k}(n)\in[\bar{k}(N),\bar{k}(N)+18\log_{2}\log_{2}N$]. The rest of the critical interval is sieved segment-by-segment, where in each segment the value of $k=\bar{k}(n)-\bar{k}(N)$ is constant. In each such segment we sieve numbers that are multiples of $d$ for all $d\leq N^{1/6}$ with $\omega(d)\geq k/6$. We thus obtained the factorization of all numbers that may contribute to the error term.
+For each number with $\omega(n)\leq 4\log_{2}\log_{2}N$, we query the look-up table using its factorization, remove the output value from the result, and iterate over the remaining undetermined divisors (which are also part of the table’s output). For each such undetermined divisor $d$ of $n$, we check if $\bar{k}(n/d)+\hat{k}(d)\leq\bar{k}(N)$, if ${p_{\mathrm{max}}}(d)\leq\sqrt{N}$, and if $d$ is square-free. If all these conditions are satisfied, we remove $\mu_{\leq\sqrt{N}}(d)=(-1)^{\omega(d)}$ from the result. For numbers with $\omega(n)>4\log_{2}\log_{2}N$ we skip the table and treat all divisors as undetermined.
+Finally, we add $\pi(\sqrt{N})-1$ to obtain $\pi(N)$ according to Lemma 1.
+4 Space Improvements
+The space complexity of the algorithm described so far is $\tilde{O}(\sqrt{N})$. There are two such memory requirements:
+1.
+We apply FFT on arrays of size $O\left(\frac{\log N}{\Delta}\right)=\tilde{O}\left(\sqrt{N}\right)$.
+2.
+We sieve a segment of size $S=O\left(\Delta N\frac{\log N}{\log\log N}\right)=\tilde{O}\left(\sqrt{N}\right)$.
+In this section we explain how to reduce the space complexity from $\tilde{O}(\sqrt{N})$ to $\tilde{O}(\sqrt[3]{N})$ by addressing each of the above issues. We are aware that some of the improvements presented in this section may be incompatible with time improvements presented in Section 3. However, for larger values of $N$ we assume that the reduction in memory will be preferable even at the cost of logarithmic factors in time. Thus, we ignore logarithmic factors in this section.
+4.1 Using fewer exact primes
+Convolving huge arrays is essential to our algorithm. Our idea on how to avoid storing those huge arrays starts with replacing ${\hat{\mu}_{\leq\sqrt{N}}}$ with ${\hat{\mu}_{\leq\sqrt[3]{N}}}$. We will explain in the next subsection how this improves memory. Before that, let us explain how we can obtain the desired result using ${\hat{\mu}_{\leq\sqrt[3]{N}}}$ rather than ${\hat{\mu}_{\leq\sqrt{N}}}$.
+Originally, we used ${\bar{{\mathbbold{1}}}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}{\hat{\mu}_{\leq\sqrt{N}}}$ to count numbers $\leq N$ with no prime factors smaller than $\sqrt{N}$, up to segmentation errors. Instead, ${\bar{{\mathbbold{1}}}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}{\hat{\mu}_{\leq\sqrt[3]{N}}}$ corresponds to numbers with no prime factors smaller than $\sqrt[3]{N}$. These include the desired prime numbers up to $N$, but also products of two prime numbers larger than $\sqrt[3]{N}$, as well as the number $1$. The number $1$ is easy to remove by computing $A={\bar{{\mathbbold{1}}}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}{\hat{\mu}_{\leq\sqrt[3]{N}}}-\delta_{0}$ (recall that $\delta_{k}$ is the array with zeros everywhere except for a single $1$ at the $k$-th cell). We are left with the task of removing products of two primes from $A$.
+The trick is to convolve $A$ with itself, truncating at $\bar{k}(N)$. We obtain the multiset of products $\{\{\bar{k}(p_{i}p_{j})\}\}$ for $p_{i}$ and $p_{j}$ larger than $\sqrt[3]{N}$. Thus $A\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}A$ counts twice each product of two different primes, and once each square of a prime. By computing $A-\frac{1}{2}(A\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}A)$ and summing up to $\bar{k}(N)$ we obtain the following contributions:
+1.
+Prime numbers in $\left(\sqrt[3]{N},N\right]$, each contributing $1$ to the sum. This is the desired result, up to primes $\leq\sqrt[3]{N}$ that were already found.
+2.
+Squares of primes in $\left(\sqrt[3]{N},\sqrt{N}\right]$, each contributing $1$ to $A$ and $1$ to $A\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}A$, totaling for $\frac{1}{2}$ the number of primes in this range. This contribution should be canceled by counting the number of primes up to $\sqrt{N}$.
+3.
+Segmentation errors, since we use our approximate array convolution technique rather than the accurate Dirichlet convolution.
+We note that as before, we need an error correction phase where wrongly accumulated contributions are canceled. Since we now have a term
+${\bar{{\mathbbold{1}}}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}{\bar{{\mathbbold{1}}}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}{\hat{\mu}_{\leq\sqrt[3]{N}}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}{\hat{\mu}_{\leq\sqrt[3]{N}}},$
+we will have to iterate through factorization of each number $n=d_{1}d_{2}d_{3}d_{4}$ and subtract ${\mathbbold{1}}(d_{1}){\mathbbold{1}}(d_{2})\mu_{\leq\sqrt[3]{N}}(d_{3})\mu_{\leq\sqrt[3]{N}}(d_{4})$ if it was accumulated, that is if $\bar{k}(d_{1})+\bar{k}(d_{2})+\hat{k}(d_{3})+\hat{k}(d_{4})\leq\bar{k}(N)$. This can be done without actually iterating all factorizations, but as mentioned, we ignore factors of $\log N$ in the complexity at this point. Hence, a direct application of Lemma 11 is enough to bound the required time.
+Generalizing, we have the following identity, which we will later use to compute $\pi(N)$ with space complexity $\tilde{O}(N^{1/4})$.   Lemma 21.
+Let $t\geq 1$ be a natural number, and let $f=({\mathbbold{1}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\mu_{\leq N^{1/t}})-\delta_{1}$. Denote by $f^{\mathop{\scalebox{1.5}{\raisebox{-0.60275pt}{$\ast$}}}k}$ the $k$-th Dirichlet convolution of $f$ with itself. That is, $f^{\mathop{\scalebox{1.5}{\raisebox{-0.60275pt}{$\ast$}}}1}=f$ and $f^{\mathop{\scalebox{1.5}{\raisebox{-0.60275pt}{$\ast$}}}(k+1)}=f^{\mathop{\scalebox{1.5}{\raisebox{-0.60275pt}{$\ast$}}}k}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}f$. Then:
+$\pi(N)=\sum_{n=1}^{N}\sum_{k=1}^{t-1}\frac{(-1)^{k-1}}{k}f^{\mathop{\scalebox{1.5}{\raisebox{-0.60275pt}{$\ast$}}}k}(n)+\pi(N^{1/t})-\sum_{k=2}^{t-1}\frac{1}{k}\left(\pi(N^{1/k})-\pi(N^{1/t})\right)$      Proof.
+The function $f$ is the indicator function of integers $>1$ whose prime factorization contains only primes larger than $N^{1/t}$.
+For a function $g$ we denote by $D_{g}$ the Dirichlet series of $g$:
+$D_{g}(s)=\sum_{n=1}^{\infty}\frac{g(n)}{n^{s}}$
+Recall that $D_{g_{1}\mathop{\scalebox{1.5}{\raisebox{-0.60275pt}{$\ast$}}}g_{2}}=D_{g_{1}}\cdot D_{g_{2}}$ for any two functions $g_{1},g_{2}$.
+For our $f$, we have $D_{f}(s)=\sum_{n>1}\frac{1}{n^{s}}$, where $n$ iterates over numbers divisible only by primes above $N^{1/t}$. Observe that
+$D_{f}(s)=-1+\prod_{p>N^{1/t}}\frac{1}{1-p^{-s}}$
+Let $g=\sum_{k=1}^{\infty}\frac{(-1)^{k-1}}{k}f^{\mathop{\scalebox{1.5}{\raisebox{-0.60275pt}{$\ast$}}}k}$. For $n\leq N$ it coincides with $\sum_{k=1}^{t-1}\frac{(-1)^{k-1}}{k}f^{\mathop{\scalebox{1.5}{\raisebox{-0.60275pt}{$\ast$}}}k}$, since $f^{\mathop{\scalebox{1.5}{\raisebox{-0.60275pt}{$\ast$}}}t}$ is zero at all integers $\leq N$. We have:
+$\displaystyle D_{g}(s)$ $\displaystyle=\sum_{k=1}^{\infty}\frac{(-1)^{k-1}}{k}D_{f}(s)^{k}=\ln\left(1+D_{f}\right)=\ln\left(\prod_{p>N^{1/t}}\frac{1}{1-p^{-s}}\right)$
+$\displaystyle=-\sum_{p>N^{1/t}}\ln(1-p^{-s})=\sum_{p>N^{1/t}}\sum_{k=1}^{\infty}\frac{1}{k}p^{-sk}$
+That is, $g$ is supported on prime powers of all primes above $N^{1/t}$, with $g(p^{k})=\frac{1}{k}$ on such prime powers.
+Hence,
+$\sum_{n=1}^{N}g(n)=\sum_{k=1}^{\infty}\frac{1}{k}\sum_{N^{1/t}<p\leq N^{1/k}}1=\sum_{k=1}^{t-1}\frac{\pi(N^{1/k})-\pi(N^{1/t})}{k}$
+The lemma’s statement readily follows. ∎
+As a side note, observe that in the limit of $t\to\infty$, Lemma 21 gives:
+$\sum_{n=1}^{N}\left(\sum_{k=1}^{\infty}\frac{(-1)^{k-1}}{k}({\mathbbold{1}}-\delta_{1})^{\mathop{\scalebox{1.5}{\raisebox{-0.60275pt}{$\ast$}}}k}\right)(n)=\sum_{k=1}^{\infty}\frac{\pi(N^{1/k})}{k}.$  (21)
+This is equivalent (after a Mellin transform) to Riemann’s identity $\frac{\ln\zeta(s)}{s}=\int_{0}^{\infty}\pi^{*}(x)x^{-s-1}dx$ with $\pi^{*}(x)$ defined as $\pi^{*}(x)=\sum_{k=1}^{\infty}\frac{\pi(x^{1/k})}{k}$.
+4.2 Working only in Fourier space
+As described, the general idea is to compute $\sum_{k=0}^{\bar{k}(N)}(A-\frac{1}{2}(A*A))[k]$, then combine with knowledge on primes $\leq\sqrt{N}$ and an error correction phase, to finally obtain $\pi(N)$. But we still need to explain how to compute this sum without storing the whole array $A$ in memory at once.
+The idea is to work only in Fourier space. Denote by $\zeta_{L}$ a primitive root of unity of order $L$. For an array $B$ of length $L$, we have its Fourier transform $\tilde{B}$. Instead of computing the inverse Fourier transform
+$B[k]=\frac{1}{L}\sum_{\ell=0}^{L-1}\tilde{B}[\ell]\zeta_{L}^{k\ell}$
+we compute the output sum directly
+$L\sum_{k=0}^{n}B[k]=\sum_{k=0}^{n}\sum_{\ell=0}^{L-1}\tilde{B}[\ell]\zeta_{L}^{k\ell}$
+$=\sum_{\ell=0}^{L-1}\tilde{B}[\ell]\sum_{k=0}^{n}\zeta_{L}^{k\ell}=(n+1)\tilde{B}[0]+\sum_{\ell=1}^{L-1}\frac{\zeta_{L}^{(n+1)\ell}-1}{\zeta_{L}^{\ell}-1}\tilde{B}[\ell].$
+That is, we have shown:   Lemma 22.
+For an array $B$ of length $L$ and its Fourier transform $\tilde{B}$, the following holds:
+$L\sum_{k=0}^{n}B[k]=(n+1)\tilde{B}[0]+\sum_{\ell=1}^{L-1}\frac{\zeta_{L}^{(n+1)\ell}-1}{\zeta_{L}^{\ell}-1}\tilde{B}[\ell].$
+We can apply this lemma for any convolution we want to sum up to $\bar{k}(N)$, for example:
+$\displaystyle L\sum_{k=0}^{\bar{k}(N)}\left(A-\frac{1}{2}(A*A)\right)[k]$
+$\displaystyle=(\bar{k}(N)+1)\left(\tilde{A}[0]-\frac{1}{2}\tilde{A}[0]^{2}\right)+\sum_{\ell=1}^{L-1}\frac{\zeta_{L}^{(\bar{k}(N)+1)\ell}-1}{\zeta_{L}^{\ell}-1}\left(\tilde{A}[\ell]-\frac{1}{2}\tilde{A}[\ell]^{2}\right),$
+where $L$ is the size of the arrays used.
+Thus, as long as we are able to compute all Fourier coefficients $\tilde{A}[\ell]$ without much memory (which necessarily means not storing them all at once), we are still able to compute the approximate count, and in the same time and space complexity as for computing the $\tilde{A}[\ell]$ values.
+Recall that $A={\bar{{\mathbbold{1}}}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\hat{\mu}_{\leq N^{1/t}}-\delta_{0}$. Since $\tilde{\delta}_{0}$ is a constant array (evaluations of a constant polynomial), in order to compute $\tilde{A}[\ell]$ we only need to compute $\tilde{{\bar{{\mathbbold{1}}}}}[\ell]$ and $\tilde{\hat{\mu}}_{\leq N^{1/t}}[\ell]$ in the same index $\ell$.
+As it turns out, we are able to compute the entries $\tilde{\hat{\mu}}_{\leq N^{1/t}}[\ell]$ in $\tilde{O}(N^{1/t})$ space and $\tilde{O}(\sqrt{N})$ time. However, reducing the space consumption of computing the entries $\tilde{{\bar{{\mathbbold{1}}}}}[\ell]$ is more challenging, and is the reason we are not able to retain the $\tilde{O}(\sqrt{N})$ time complexity for lower space complexities.
+4.3 Smaller FFTs for Möbius
+The previous subsections showed that $\hat{\mu}_{\leq N^{1/t}}$ suffices for our purposes. We now explain how we can compute it as well as the desired result with $\tilde{O}(N^{1/t})$ space.
+We would like to work with the approach of a single FFT. That is, we do not use the prime partitioning improvement, and we pad the FFT arrays enough so we can apply Newton’s identities entirely in the Fourier space. This way, the entire computation can be carried on each Fourier coefficient independently with $O(r_{\text{max}})$ memory. We are left with the problem of entering the Fourier space, which naively requires storing the entire array.
+Our algorithm requires the Fourier transform of the array that corresponds to primes $\leq N^{1/t}$. In line with the previous sections, we denote this array and its Fourier transform by $E_{1}$ and $\widetilde{E_{1}}$. We note that by definition:
+$E_{1}=\sum_{p\leq N^{1/t}}\delta_{\bar{k}(p)}$
+Observe that this array is very sparse. We now explain how to sequentially compute the Fourier transform of an array using memory proportional to its sparsity.
+First, we let $L$ be the size of the array (which, as we recall, is on the order of $\tilde{\Theta}(\sqrt{N})$). Write $L=L_{0}L_{1}$ where $L_{1}$ is approximately equal to the sparsity of the input array, that is $L_{1}$ is approximately the number of primes $\leq N^{1/t}$. Note that for FFT $L$ is usually a power of two, so such $L_{1}$ can be chosen up to a factor of two. Hence, we assume we can take $L_{1}=\tilde{\Theta}(N^{1/t})$.   Lemma 23.
+Given $L=L_{0}L_{1}$ where $L_{1}=\tilde{\Theta}(N^{1/t})$, and a value $0\leq\ell_{0}\leq L_{0}-1$, it is possible to compute all values $\widetilde{E_{1}}[\ell]$ satisfying $\ell\equiv\ell_{0}\pmod{L_{0}}$, in $\tilde{O}(N^{1/t})$ time and $\tilde{O}(N^{1/t})$ space.    Proof.
+Let $\zeta_{L}$ be the fundamental root of unity of order $L$ used for FFT. The value of the Fourier transform at index $\ell$ is:
+$\widetilde{E_{1}}[\ell]=\sum_{k}E_{1}[k]\zeta_{L}^{\ell k}=\sum_{p}\zeta_{L}^{\ell\bar{k}(p)}$
+Now write the index in the Fourier space as $\ell=\ell_{0}+L_{0}\ell_{1}$ where $\ell,\ell_{0},\ell_{1}$ are all non-negative integers and in addition $\ell<L,\ell_{0}<L_{0}$ and $\ell_{1}<L_{1}$. We argue that we can compute the Fourier coefficient at all indices with the same $\ell_{0}$ using an FFT of size $L_{1}$. To do so, fix $\ell_{0}$ and notice:
+$\widetilde{E_{1}}[\ell_{0}+L_{0}\ell_{1}]=\sum_{p}\zeta_{L}^{(\ell_{0}+L_{0}\ell_{1})\bar{k}(p)}=\sum_{p}\zeta_{L}^{\ell_{0}\bar{k}(p)}\left(\zeta_{L}^{L_{0}}\right)^{\ell_{1}\bar{k}(p)}$
+Since $\ell_{0}$ is fixed, the final summation has the form of a Fourier transform of size $L_{1}$, since $\zeta_{L}^{L_{0}}$ is a root of unity of order $L_{1}$. Explicitly:
+$\widetilde{E_{1}}[\ell_{0}+L_{0}\ell_{1}]=\sum_{m_{1}=0}^{L_{1}-1}\left(\zeta_{L}^{L_{0}}\right)^{\ell_{1}m_{1}}\sum_{\bar{k}(p)\equiv m_{1}(\text{mod }L_{1})}\zeta_{L}^{\ell_{0}\bar{k}(p)}$  (22)
+Hence, the algorithm is as follows. We partition the primes $\leq N^{1/t}$ by the value of $\bar{k}(p)\bmod L_{1}$ and compute $\zeta_{L}^{\bar{k}(p)}$ for each prime. Then, for each $\ell_{0}$ up to $L_{0}$ construct an array of size $L_{1}$ where the $\ell_{1}$-th cell equals $\sum\zeta_{L}^{\ell_{0}\bar{k}(p)}$, summing over primes with $\ell_{1}\equiv\bar{k}(p)\pmod{L_{1}}$. This array can be constructed with time and space proportional to the number of primes. Then, apply FFT of size $L_{1}$ on this array. The result is the Fourier transform at indices $\ell\equiv\ell_{0}\pmod{L_{0}}$. ∎
+As a corollary, we have:   Lemma 24.
+Given $L=L_{0}L_{1}$ where $L_{1}=\tilde{\Theta}(N^{1/t})$, and a value $0\leq\ell_{0}\leq L_{0}-1$, it is possible to compute all values $\widetilde{\hat{\mu}}_{\leq N^{1/t}}[\ell]$ for $\ell\equiv\ell_{0}\pmod{L_{0}}$, in $\tilde{O}(N^{1/t})$ time and $\tilde{O}(N^{1/t})$ space.    Proof.
+As was done in Section 3.1 use Equation 10 to compute all values of $\widetilde{C_{r}}$ in the relevant indices by first computing them for $\widetilde{E_{r}}$. Since all computations are element-wise in the Fourier space, it is indeed enough to compute only the subset of values for the $\widetilde{E_{r}}$ arrays. We can compute all $\widetilde{E_{r}}$ in a similar way to Lemma 23 for the $O(\log N)$ relevant values of $r$. ∎
+Next, we show that given $\ell_{0}$, we are also able to efficiently compute the values of $\widetilde{{\bar{{\mathbbold{1}}}}}[\ell]$ in the same indices with low memory.
+4.4 Handling the ${\bar{{\mathbbold{1}}}}$ array  Lemma 25 (informal).
+Given space $M=\tilde{\Omega}(1/{\sqrt{\Delta}})$ such that $M\leq\sqrt{N}$, the Fourier transform $\tilde{{\bar{{\mathbbold{1}}}}}$ of ${\bar{{\mathbbold{1}}}}$ can be computed (in batches) in time complexity
+$\tilde{O}\left(\frac{1}{\Delta^{3/2}M^{1/2}}\right)$
+In Appendix A we sketch a proof of this lemma.
+4.5 Sieving small segments
+For the error correction phase, we need to factorize the numbers in the interval $(N,N+S]$. Segmented sieve is usually used to reduce memory footprint, but since we must sieve primes up to $\sqrt{N+S}$, reducing the segment size below $\tilde{O}(\sqrt{N})$ will affect time complexity.
+We already mention in Section 3.7.2 that [8] offers an improved sieve algorithm that works with smaller segments, We apply this algorithm in order to factorize the numbers in the critical interval $(N,N+S]$ by iterating segments of size $\sqrt[3]{N}$. Note that reducing the memory footprint using [8] adds an extra factor of $\log N$ to the time complexity.
+It should be noted that, in theory, it is possible to complete the error correction phase in $O(S\cdot N^{\epsilon})$ time and $\log^{O(1)}(N)$ space, by iterating over all numbers in the critical interval, factoring them with any sub-exponential factorization algorithms.
+4.6 Complexity analysis
+We assume space complexity $M$ and derive the time complexity by combining the methods presented so far.   Theorem 3.
+Using $M$ memory, $N^{2/9}<M<N^{1/2}$, our algorithm computes $\pi(N)$ in $\tilde{O}\left(\frac{N^{3/5+\epsilon}}{M^{1/5}}\right)$ time for any fixed $\epsilon>0$. The corresponding optimal $\Delta$ is given by $\frac{1}{\Delta}=\tilde{\Theta}\left(N^{2/5}M^{1/5}\right)$.
+For $M\geq M^{1/3}$, the above time complexity can be achieved deterministically with $\epsilon=0$.
+In particular, one can compute $\pi(N)$ in:
+•
+$O\left(N^{5/9+\epsilon}\right)$ time and $O\left(N^{2/9+\epsilon}\right)$ space for any fixed $\epsilon>0$
+•
+$\tilde{O}\left(N^{8/15}\right)$ time and $\tilde{O}\left(N^{1/3}\right)$ space      Proof.
+Using Section 4.5, the error correction time is $\tilde{O}(S)=\tilde{O}(\Delta N)$. This can be done deterministically for $M\geq N^{1/3}$. With less memory, error correction can be done using non-deterministic methods in $O(\Delta N^{1+\epsilon})$ time.
+The other bottleneck of the algorithm is computing the Fourier transform of the ${\bar{{\mathbbold{1}}}}$ array, which can be done in $\tilde{O}\left(\frac{1}{\Delta^{3/2}M^{1/2}}\right)$ according to Lemma 25.
+Choosing $\Delta=\tilde{\Theta}\left(N^{-2/5}M^{-1/5}\right)$ balances these bottlenecks, yielding the desired time complexity. ∎
+We note that space complexity can be reduced to $O(N^{r})$ for $r<2/9$ with a different time-space trade-off, but we omit the details.
+5 Computing other number-theoretic functions
+5.1 Sum of multiplicative function evaluated at primes
+Let $h$ be a completely multiplicative function. That is, $h(ab)=h(a)h(b)$ for any $a,b\in{\mathbb{N}}$. Informally, we require that $h$ can be summed efficiently over intervals of integers. We show how our methods can be extended to efficiently computing $\sum_{p\leq N}h(p)$.
+We briefly discuss the changes to the prime-counting algorithm required when changing the ${\mathbbold{1}}$ function to a different function $h$.
+•
+$\mu_{p}$ for each prime $p$ is now replaced by the function $\eta_{p}$ such that $\eta_{p}(1)=1$ and $\eta_{p}(p)=-h(p)$, and 0 otherwise. Put differently, $\eta_{p}=\mu_{p}\cdot h$. It follows that
+$\eta_{\leq\sqrt{N}}(n)=\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}_{p\leq\sqrt{N}}\eta_{p}=h(n)\cdot\mu_{\leq\sqrt{N}}(n)$
+•
+Lemma 1 is replaced by the corresponding
+$\sum_{n=1}^{N}(h\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\eta_{\leq\sqrt{N}})(n)=1+\sum_{\sqrt{N}<p\leq N}h(p)$  (23)
+The proof of Equation 23 is straightforward by expanding:
+$\sum_{n=1}^{N}(h\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\eta_{\leq\sqrt{N}})(n)=\sum_{n=1}^{N}\sum_{d\mid n}h(n/d)\eta_{\leq\sqrt{N}}(d)=\sum_{n=1}^{N}h(n)\sum_{d\mid n}\mu_{\leq\sqrt{N}}(d)$
+•
+The equivalent of Equation 5 is
+$\hat{\eta}_{\leq\sqrt{N}}=\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}_{p\leq\sqrt{N}}\bar{\eta}_{p}=\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}_{p\leq\sqrt{N}}\left(\delta_{0}-h(p)\delta_{\bar{k}(p)}\right)$  (24)
+from which the generalization of of Claim 2 also follows:
+$\hat{\eta}_{\leq\sqrt{N}}[k]=\sum_{n:\,\hat{k}(n)=k}\eta_{\leq\sqrt{N}}(n)$  (25)
+•
+The Newton identities discussed in Section 2.3.2 are also naturally generalized to use
+$C_{r}[k]=\sum_{\begin{subarray}{c}n:\hat{k}(n)=k\\
+\omega(n)=r\\
+\mu_{\leq\sqrt{N}}(n)\neq 0\end{subarray}}h(n)$  (26)
+and similarly:
+$E_{r}[k]=\sum_{p:\hat{k}(p^{r})=k}h(p^{r})$  (27)
+With these definitions, Equation 8 remains valid as-is.
+•
+As for the error correction formula developed in Section 2.4, we have the generalized:
+$\sum_{k=0}^{\bar{k}(N)}(\bar{h}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\hat{\eta}_{\leq\sqrt{N}})[k]-\sum_{n=1}^{N}(h\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\eta_{\leq\sqrt{N}})(n)=\sum_{\begin{subarray}{c}d_{1}d_{2}>N\\
+\bar{k}(d_{1})+\hat{k}(d_{2})\leq\bar{k}(N)\end{subarray}}\;h(d_{1}d_{2})\cdot\mu_{\leq\sqrt{N}}(d_{2})$  (28)
+where we have used the identity $h(d_{1})\cdot\eta_{\leq\sqrt{N}}(d_{2})=h(d_{1}d_{2})\mu_{\leq\sqrt{N}}(d_{2})$ which follows from the multiplicativity of $h$ and the definition of $\eta$. This expression for the error term follows from an analogous derivation done in Section 2.4.
+Some, but not all, of the time improvements discussed in Section 3 are also applicable for this generalized problem. For brevity, we omit the details, and ignore logarithmic factors. We have thus shown the following:   Theorem 4.
+Let $h$ be a completely multiplicative function such that $\sum_{n=1}^{m}h(n)$ can be evaluated in $O(T)$ time for any $m\leq N$. Then $\sum_{p\leq N}h(p)$ can be evaluated in $\tilde{O}(T\sqrt{N})$ time.
+5.2 Sum of primes
+An immediate corollary of Theorem 4 is that we can efficiently compute the sum of primes, and in fact any constant positive power of them:   Corollary 1.
+For any integer $\ell\geq 0$, we can compute $\sum_{p\leq N}p^{\ell}$ in $\tilde{O}\left(\sqrt{N}\right)$ time.
+5.3 Counting primes in residue classes
+We now show how to efficiently count, for any $r,m$, the number of primes $p\leq N$ such that $p\equiv r\pmod{m}$, denoted $\pi(N,m,r)$.
+To this end, we employ Theorem 4. As a simple example, consider the function
+$h(n)=\begin{cases}0,&n\text{ is even}\\
+1,&n\equiv 1\pmod{4}\\
+-1,&n\equiv 3\pmod{4}\end{cases}$
+$h$ is completely multiplicative and $\sum_{n=1}^{m}h(n)$ can be computed in $O(1)$ standard operations for any $m$. Using Theorem 4 we can compute $\pi(N,4,1)-\pi(N,4,3)$ in $\tilde{O}(\sqrt{N})$ time. Since counting primes up to $N$ recovers $\pi(N,4,1)+\pi(N,4,3)$, we can extract the individual values of $\pi(N,4,1)$ and $\pi(N,4,3)$.
+More generally, for any constant $m$ we can compute the sum $\sum_{p\leq N}\chi_{k}(p)$, where $\chi_{k}:{\mathbb{Z}}\to{\mathbb{C}}$ is any of the $\varphi(m)$ Dirichlet characters11 1 Practically, our algorithms always work with integers modulo $p$ for an appropriate prime $p$ that enables fast Fourier transforms. In this case, we add the constraint that $p\equiv 1\pmod{\varphi(m)}$, so there exists a primitive $\varphi(m)$-th root of unity, to replace ${\mathbb{C}}$ with ${\mathbb{F}}_{p}$. of modulus $m$. Then, letting $S_{k}(N)=\sum_{p\leq N}\chi_{k}(p)$, we have:
+$S_{k}(N)=\sum_{p\leq N}\chi_{k}(p)=\sum_{r^{\prime}\in({\mathbb{Z}}/m{\mathbb{Z}})^{\times}}\chi_{k}(r^{\prime})\cdot\pi(N,m,r^{\prime})$
+After computing these sums for all values of $k$, we are able to extract $\pi(N,m,r)$ for all values of $r$, by
+$\pi(N,m,r)=\frac{1}{\varphi(m)}\sum_{k}\chi_{k}(r)^{-1}S_{k}(N)$  (29)
+This gives an $\tilde{O}(\sqrt{N})$-time algorithm for computing $\pi(N,m,r)$ for any constant $m,r$. We now analyze effect of $m$ on the complexity. Consider the error term given by Equation 28 for each $\chi_{k}$:
+$\text{error term}_{k}=\sum_{\begin{subarray}{c}d_{1}d_{2}>N\\
+\bar{k}(d_{1})+\hat{k}(d_{2})\leq\bar{k}(N)\end{subarray}}\chi_{k}(d_{1}d_{2})\cdot\mu_{\leq\sqrt{N}}(d_{2})$  (30)
+Hence, the combined error term obtained by computing the approximation of the right-hand side of Equation 29 is:
+$\text{combined error}=\frac{1}{\varphi(m)}\sum_{\begin{subarray}{c}d_{1}d_{2}>N\\
+\bar{k}(d_{1})+\hat{k}(d_{2})\leq\bar{k}(N)\end{subarray}}\mu_{\leq\sqrt{N}}(d_{2})\cdot\sum_{k}\chi_{k}(r)^{-1}\chi_{k}(d_{1}d_{2})$
+The inner sum is 0 for any $d_{1}d_{2}$ that is not congruent to $r$ modulo $m$, hence:
+$\text{combined error}=\sum_{\begin{subarray}{c}n>N\\
+n\equiv_{m}r\end{subarray}}\sum_{\begin{subarray}{c}d_{1}d_{2}=n\\
+\bar{k}(d_{1})+\hat{k}(d_{2})\leq\bar{k}(N)\end{subarray}}\mu_{\leq\sqrt{N}}(d_{2})$  (31)
+In other words, most errors cancel out, and we only need to iterate over the factorization of numbers $n\equiv r\pmod{m}$. It follows that the error term can be computed in $\tilde{O}\left(\sqrt{N}+\frac{N\Delta}{m}\right)$ time, since we sieve only $1/m$ of the critical interval with primes up to $\sqrt{N}$.
+On the other hand, computing the approximations of all the $S_{k}$’s takes $\tilde{O}\left(\frac{m}{\Delta}\right)$, since we perform the $\tilde{O}\left(\frac{1}{\Delta}\right)$-time FFT-based approximation algorithm $m$ times. The total time is thus $\tilde{O}\left(\sqrt{N}+\frac{N\Delta}{m}+\frac{m}{\Delta}\right)$, which is optimized at $\Delta=\frac{m}{\sqrt{N}}$, with this complexity analysis valid as long as $m=\tilde{O}(\sqrt{N})$. Hence, we get:   Corollary 2.
+Given $N$ and two co-prime integers $r<m$, with $m=\tilde{O}(\sqrt{N})$, we can compute $\pi(N,m,r)$ in $\tilde{O}\left(\sqrt{N}\right)$ time. Note that the time is independent of $m$.
+If we wish to compute the values of $\pi(N,m,r)$ for all values of $r$, given $N$ and $m$, we can now compute all error terms for the individual target values $\pi(N,m,r)$ in total time $\tilde{O}\left(\sqrt{N}+N\Delta\right)$, by performing a single sieve to factorize all numbers in the critical interval, and then performing divisor-iteration for each residue class $r$ modulo $m$ separately.
+The approximation time is still $\tilde{O}\left(\frac{m}{\Delta}\right)$, and we also required $O(m^{2})$ time22 2 Solving this specific system of equations can in fact be done asymptotically faster using an appropriate fast DFT, but for simplicity we skip the details. to extract all individual values of $\pi(N,m,r)$ given the values of $S_{k}(r)$. Hence the total time is
+$\tilde{O}\left(\sqrt{N}+N\Delta+\frac{m}{\Delta}+m^{2}\right)$
+By setting $\Delta=\sqrt{\frac{m}{N}}$, we obtain:   Corollary 3.
+Given $N$ and a positive integer $m=\tilde{O}(N^{1/3})$, we can compute $\pi(N,m,r)$ for all values of $r$ in $\tilde{O}\left(\sqrt{mN}\right)$ time.
+5.4 Mertens function
+In this section we refer to the Mertens function $M(N)=\sum_{n=1}^{N}\mu(n)$.
+Recent work by Helfgott and Thompson [10] improved upon the previous best time complexity of $\tilde{O}\left(N^{2/3}\right)$ for computing the Mertens function using an elementary method, obtaining a time complexity of $O\left(N^{3/5}(\log N)^{3/5+\epsilon}\right)$. We are able to further improve upon this, and compute the Mertens function in $O\left(\sqrt{N}\log N\sqrt{\log\log N}\right)$ time.
+One should note that an analytic method was already known to achieve $O\left(N^{1/2+\epsilon}\right)$ time complexity [14], but this has never been implemented, at least to the best of our knowledge.
+5.4.1 A naive extension of our $\pi(N)$ method
+Here we briefly discuss an approach that is similar to the one taken so far for computing $\pi(N)$. This approach is presented for completeness, since the Mertens function allows for a simplified version of our method, which is both simpler and more efficient. This method is discussed in Section 5.4.2.
+We start with the following identity:   Lemma 26.
+The function:
+$2\mu_{\leq\sqrt{N}}-\left(\mu_{\leq\sqrt{N}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\mu_{\leq\sqrt{N}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}{\mathbbold{1}}\right)$
+equals the Möbius function $\mu$ for inputs not larger than $N$.    Proof.
+We are interested in the first $N$ values of
+$\mu=\mu_{\leq\sqrt{N}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\left(\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}_{\sqrt{N}<p\leq N}\mu_{p}\right)=\mu_{\leq\sqrt{N}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\left(\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}_{\sqrt{N}<p<N}(\delta_{1}-\delta_{p})\right)$
+Any convolution $\delta_{p}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\delta_{p^{\prime}}$ for $p,p^{\prime}>\sqrt{N}$ does not contribute to the result, since it only affects entries at inputs above $N$. Hence we are interested in the first entries of $\mu_{\leq\sqrt{N}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\left(\delta_{1}-\sum_{\sqrt{N}<p\leq N}\delta_{p}\right)$. But $\sum_{\sqrt{N}<p\leq N}\delta_{p}$ is the same (in the first $N$ values) as $\mu_{\leq\sqrt{N}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}{\mathbbold{1}}-\delta_{1}$, hence this is finally equivalent to $\mu_{\leq\sqrt{N}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\left(\delta_{1}-(\mu_{\leq\sqrt{N}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}{\mathbbold{1}}-\delta_{1}))\right)$. ∎
+We can efficiently compute the sum over these values using the techniques developed in this paper. More specifically, using a variant of Lemma 3.
+5.4.2 An improved algorithm
+We present here a variation of our method that is simpler and more efficient. Starting with Lemma 26, one can arrive at the variant of Vaughan’s identity used also in [10]:
+$M(N)=2M(\sqrt{N})-\sum_{n=1}^{N}\sum_{\begin{subarray}{c}m_{1}m_{2}n_{1}=n\\
+m_{1},m_{2}\leq\sqrt{N}\end{subarray}}\mu(m_{1})\mu(m_{2})$  (32)
+We note that we can use $\mu$ instead of $\mu_{\leq\sqrt{N}}$ in Equation 32, since we only need it at indices up to $\sqrt{N}$.
+We can compute Equation 32 in two phases. First, we sieve over $[1,\sqrt{N}]$ in $O(\sqrt{N}\log\log N)$ time, to compute $\mu(n)$ for each $n\leq\sqrt{N}$. We are then able to trivially compute $2M(\sqrt{N})$. Next, we observe that the summation in Equation 32 is the sum of $\mu_{\text{trunc}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\mu_{\text{trunc}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}{\mathbbold{1}}$ up to and including $N$, where $\mu_{\text{trunc}}$ is $\mu$ truncated at $\sqrt{N}$, that is, $\mu_{\text{trunc}}(n)=\mu(n)$ for $n\leq\sqrt{N}$ and 0 otherwise.
+Here we do not need to consider prime factorizations, but directly work with the precomputed $\mu_{\text{trunc}}$. We use our exponential segmentation to obtain an array $\bar{\mu}_{\text{trunc}}$ of size $O\left(\frac{\log N}{\Delta}\right)$. We are then able to use fast convolutions to compute
+$\bar{\mu}_{\text{trunc}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\bar{\mu}_{\text{trunc}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}{\bar{{\mathbbold{1}}}}$  (33)
+in $O\left(\frac{\log^{2}N}{\Delta}\right)$ time (this time complexity follows from $1/\Delta$ ending up being $N^{O(1)}$, hence $O\left(\log\left(\frac{\log N}{\Delta}\right)\right)=O(\log N)$).
+As with $\pi(N)$, we require an error correction phase. Analogous to Lemma 3, we have:
+$\displaystyle\begin{split}\sum_{k=0}^{\bar{k}(N)}({\bar{{\mathbbold{1}}}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\bar{\mu}_{\text{trunc}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\bar{\mu}_{\text{trunc}})[k]-\sum_{n=1}^{N}({\mathbbold{1}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\mu_{\text{trunc}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\mu_{\text{trunc}})(n)\\
+=\sum_{\begin{subarray}{c}d_{1}d_{2}d_{3}>N\\
+\bar{k}(d_{1})+\bar{k}(d_{2})+\bar{k}(d_{3})\leq\bar{k}(N)\end{subarray}}{\mathbbold{1}}(d_{1})\cdot\mu_{\text{trunc}}(d_{2})\cdot\mu_{\text{trunc}}(d_{3})\end{split}$
+This is slightly more complex than Lemma 3 since we need to iterate over triplets $(d_{1},d_{2},d_{3})$, but is also simpler by not having any $\hat{k}$, but rather only $\bar{k}$’s. This means significantly fewer rounding errors exist, making the critical interval much smaller.
+Indeed, since $\bar{k}(d_{1})+\bar{k}(d_{2})+\bar{k}(d_{3})\geq\bar{k}(d_{1}d_{2}d_{3})-2$, we only need to iterate over divisor triplets of $n$ with $\bar{k}(N)\leq\bar{k}(n)\leq\bar{k}(N)+2$, so the critical interval has size $O(\Delta N)$. We can sieve to factorize all numbers in this interval in time $O(\sqrt{N}+\Delta N\log\log N)$. Now, for each $n$ in the critical interval, we iterate over all triplets $(d_{1},d_{2},d_{3})$ such that $d_{1}d_{2}d_{3}=n$, and accumulate the corresponding error-terms. The total work done in the error correction phase can be bounded using the following lemma.   Lemma 27.
+The number of triplets $(a,b,c)\in{\mathbb{N}}^{3}$ such that $N<abc<N+O(\Delta N)$ is bounded by $O\left(\Delta N\log^{2}N\right)$.    Proof.
+We apply Lemma 11 to the function $f=\tau_{3}$, where $\tau_{3}(n)$ is the number of triplets $(a,b,c)$ such that $n=abc$. This is easily seen to be a multiplicative function. Also, $\tau_{3}\left(p^{\ell}\right)=\binom{\ell+2}{2}$ satisfies the condition in the theorem. Hence, since $1/\Delta$ will be $N^{O(1)}$, we conclude from Lemma 11 that
+$\displaystyle\sum_{n=N}^{N+O(\Delta N)}\tau_{3}(n)$ $\displaystyle=O\left(\frac{\Delta N}{\log N}\exp\left(\sum_{p\leq 2N}\frac{3}{p}\right)\right)$
+$\displaystyle=O\left(\frac{\Delta N}{\log N}\exp\left(3\ln\ln(2N)+O(1)\right)\right)$
+$\displaystyle=O\left(\Delta N\log^{2}N\right)$
+∎
+We are now ready to prove:   Theorem 5.
+The Mertens function $M(N)$ can be computed in $O(\sqrt{N}\log^{2}N)$ time.    Proof.
+As mentioned, we compute $\mu(n)$ up to $n=\sqrt{N}$ using a sieve. This requires $O(\sqrt{N}\log\log N)$ time. Then these values are used to compute $2M(\sqrt{N})$ and the array $\bar{\mu}_{\text{trunc}}$ of size $O\left(\frac{\log N}{\Delta}\right)$. We use fast convolutions to compute $\bar{\mu}_{\text{trunc}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\bar{\mu}_{\text{trunc}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}{\bar{{\mathbbold{1}}}}$ in $O\left(\frac{\log^{2}N}{\Delta}\right)$ time, then iterate over all divisor triplets in the critical interval in $O(\Delta N\log^{2}N)$ time, given by Lemma 27. In total, the time is bounded by
+$O\left(\sqrt{N}\log\log N+\frac{\log^{2}N}{\Delta}+\Delta N\log^{2}N\right)$  (34)
+This is minimized when $\Delta=\Theta\left(\frac{1}{\sqrt{N}}\right)$, which recovers a running time of $O(\sqrt{N}\log^{2}N)$. ∎
+5.4.3 Further improvement using subset convolution
+We now present a faster and more sophisticated error correction phase.   Lemma 28.
+Error correction phase for the Mertens function can be done in $O\left(\tau(n)\omega(n)^{2}\right)$ time for each $n$ in the critical interval, where $\tau(n)$ is the number of divisors of $n$.    Proof.
+For each $n$ in the critical interval, we iterate over its prime factorization (computed in the sieving phase). Suppose $n=\prod_{i=1}^{\omega(n)}p_{i}^{\alpha_{i}}$ is its prime factorization, with $\alpha_{i}>1$ for the first $r$ values of $i$, for some $r\geq 0$, and $\alpha_{i}=1$ otherwise. Recall we only need to iterate over triplets $(d_{1},d_{2},d_{3})$ with $d_{1}d_{2}d_{3}=n$ and $d_{2}$, $d_{3}$ are square-free, and accumulate $\mu(d_{2})\mu(d_{3})$ whenever $\bar{k}(d_{1})+\bar{k}(d_{2})+\bar{k}(d_{3})\leq\bar{k}(N)$. We bypass the problem of checking whether $\bar{k}(d_{1})+\bar{k}(d_{2})+\bar{k}(d_{3})\leq\bar{k}(N)$, by precomputing a polynomial mapping $D$ such that for any $d\mid n$ we have $D[d](x)=x^{\bar{k}(d)}\mu(d)$. Then, the correction term will be the sum of coefficients of all $x^{t}$ for $t\leq\bar{k}(N)$ in the polynomial $P_{n}$ defined by
+$P_{n}=\sum_{d_{1}d_{2}d_{3}=n}x^{\bar{k}(d_{1})}\cdot D[d_{2}]\cdot D[d_{3}]$  (35)
+However, we observe that, given $d_{1}d_{2}d_{3}=n$, we must have $\bar{k}(d_{1})+\bar{k}(d_{2})+\bar{k}(d_{3})\in[\bar{k}(n)-2,\bar{k}(n)]$, and hence $P(x)/x^{\bar{k}(n)-2}$ is a polynomial of degree at most 2. Therefore, by evaluating it in any 3 points, we will be able to recover its coefficients, and sum the relevant ones into the error term. For efficiency, all calculations will take place in a finite field, one that is large enough to recover the result (for example, working modulo the same prime number used for the NTT on the initial $\bar{\mu}_{\text{trunc}}$ and ${\bar{{\mathbbold{1}}}}$ arrays). Hence, from now on we will freely refer to $D[d]$ and $P_{n}$ as scalars, and not polynomials.
+If $n$ is square-free (that is, $r=0$), there is a one-to-one map between divisors of $n$ and subsets of the primes dividing $n$. Let $\mathcal{P}$ be the set of primes dividing $n$. For a subset $S\subseteq\mathcal{P}$ we write $D[S]$ for the corresponding $D[d]$. Then, we begin by computing the subset convolution $D_{2}=D\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}D$, defined by $(D\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}D)(S)=\sum_{T\subseteq S}D[T]\cdot D[S\setminus T]$. Using the Fast Subset Convolution algorithm from [1], the values of $D_{2}[S]$ for all subsets $S\subseteq\mathcal{P}$ can be computed together in time $|\mathcal{P}|^{2}2^{|\mathcal{P}|}=\omega(n)^{2}2^{\omega(n)}=\omega(n)^{2}\tau(n)$. Then, we can compute $P_{n}$ by:
+$P_{n}=\sum_{S\subseteq\mathcal{P}}E[\mathcal{P}\setminus S]D_{2}[S],$
+where $E[S]$ is defined as $x^{\bar{k}(d)}$ for the corresponding divisor $d$.
+If $n$ is not square-free, the situation is slightly more complicated, but we can still reduce it to the square-free case. Suppose $r=1$, so there is exactly one prime $p$ dividing $n$ with multiplicity greater than one. Let $\alpha$ be this multiplicity. We can compute $P_{n}$ in Equation 35 by observing that $d_{2}$ and $d_{3}$ still need to be square-free to contribute. We can split into two cases: $p$ divides both $d_{2}$ and $d_{3}$, or at most 1 of them. The first case contributes
+$\sum_{d_{1}d_{2}d_{3}=n/p^{\alpha}}x^{\bar{k}(d_{1}p^{\alpha-2})}\cdot D[d_{2}p]\cdot D[d_{3}p]$  (36)
+which is again a 3-fold subset convolution, since $n/p^{\alpha}$ is square-free. Moreover, this convolution uses only $\omega(n)-1$ primes. The second case contributes exactly
+$\sum_{d_{1}d_{2}d_{3}=n/p^{\alpha-1}}x^{\bar{k}(d_{1}p^{\alpha-1})}\cdot D[d_{2}]\cdot D[d_{3}]$  (37)
+which again can be computed via Fast Subset Convolution, since $n/p^{\alpha-1}$ is square-free.
+Generalizing, for any $r>0$ primes dividing $n$ with multiplicity greater than $1$, we can reduce the computation to $2^{r}$ subset convolutions, by conditioning, for each prime, whether it divides both $d_{2}$ and $d_{3}$, or at most one of them. We now analyze the time required for all these cases.
+For each $t\in[0,r]$, there are $\binom{r}{t}$ cases where a $t$ of the primes divides both $d_{2}$ and $d_{3}$. Each such case requires Fast Subset Convolution on a set of primes of size $\omega(n)-t$ (recall that by using Equation 36 we reduce the remaining number of primes to consider, where the other $r-t$ conditions do not reduce the number of primes), which therefore take $O\left(\omega(n)^{2}2^{\omega(n)-t}\right)$ time in total. The total work is, therefore, in the order of magnitude of:
+$\displaystyle\begin{split}\sum_{t=0}^{r}&\binom{r}{t}\omega(n)^{2}2^{\omega(n)-t}=\omega(n)^{2}2^{\omega(n)}\sum_{t=0}^{r}\binom{r}{t}2^{-t}\\
+&=\omega(n)^{2}2^{\omega(n)}\left(1+\frac{1}{2}\right)^{r}=\omega(n)^{2}\left(\prod_{i=1}^{r}3\right)\cdot\left(\prod_{i=r+1}^{\omega(n)}2\right)\\
+&\leq\omega(n)^{2}\prod_{i=1}^{\omega(n)}(\alpha_{i}+1)=\omega(n)^{2}\tau(n)\end{split}$
+The last transition used the fact that $\alpha_{i}=1$ for $i>r$ and $\alpha_{i}\geq 2$ otherwise. ∎
+It remains to bound the sum $\sum_{n=N+1}^{N+S}\omega(n)^{2}\tau(n)$. We now prove a tight upper bound on this sum.   Lemma 29.
+Given, $\sqrt{N}<S<N$, the following holds
+$\sum_{n=N+1}^{N+S}\omega(n)^{2}\tau(n)=O\left(S\log N(\log\log N)^{2}\right)$      Proof.
+We first observe that it is enough to prove that
+$\sum_{n=N+1}^{N+S}\left(\sum_{\begin{subarray}{c}p\mid n\\
+p<N^{1/5}\end{subarray}}1\right)^{2}\tau(n)=O\left(S\log N(\log\log N)^{2}\right)$  (38)
+The reason is that $\frac{1}{6}\omega(n)\leq\sum_{\begin{subarray}{c}p\mid n\\
+p<N^{1/5}\end{subarray}}1$ whenever there is a prime $p<N^{1/5}$ dividing $n$ (since there are at most 5 primes $\geq N^{1/5}$ dividing $n$), and any number with all prime factors above $N^{1/5}$ contributes at most a constant to the sum.
+We now omit the subscript $p<N^{1/5}$ for ease of notation. We expand the left-hand side of Equation 38 as:
+$\displaystyle\sum_{n=N+1}^{N+S}\left(\sum_{p\mid n}1\right)^{2}\tau(n)$ $\displaystyle=\sum_{n=N+1}^{N+S}\left(\sum_{p\mid n}\sum_{q\mid n}1\right)\tau(n)=\sum_{p,q}\sum_{\begin{subarray}{c}n\in[N+1,N+S]\\
+p,q\mid n\end{subarray}}\tau(n)$
+We further note now that we are free to discard terms with $p=q$, since they only account for at most a constant fraction of the result for each $n$, unless $n$ is prime (in which cast it only contributes a constant to the sum). Hence, using $\tau(npq)\leq 4\tau(n)$ for any two primes $p,q$, it is enough to bound
+$\sum_{p\neq q}\sum_{\begin{subarray}{c}n\in(N,N+S]\\
+p,q\mid n\end{subarray}}\tau(n)=\sum_{p\neq q}\sum_{n=\left\lceil(N+1)/pq\right\rceil}^{\left\lfloor(N+S)/pq\right\rfloor}\tau(npq)\leq 4\sum_{p\neq q}\sum_{n=\left\lceil(N+1)/pq\right\rceil}^{\left\lfloor(N+S)/pq\right\rfloor}\tau(n)$
+That is, for each two different primes $p,q\leq N^{1/5}$, we are summing $\tau(n)$ in an interval of size $\frac{S}{pq}>\frac{N^{1/2}}{N^{2/5}}=N^{1/10}$. It follows that we can apply Lemma 11 to replace each $\sum_{n=\left\lceil(N+1)/pq\right\rceil}^{\left\lfloor(N+S)/pq\right\rfloor}\tau(n)$ with $O\left(\frac{S/pq}{\log N}\exp\left(\sum_{p_{2}\leq 2N}\frac{2}{p_{2}}\right)\right)=O\left(\frac{S}{pq}\log N\right)$.
+Finally, summing over all $p\neq q$, this is bounded by
+$O\left(S\log N\left(\sum_{p<N^{1/5}}\frac{1}{p}\right)\left(\sum_{q<N^{1/5}}\frac{1}{q}\right)\right)=O\left(S\log N(\log\log N)^{2}\right)$
+as promised. ∎
+We now have an improved version of Theorem 5:   Theorem 6.
+The Mertens function $M(N)$ can be computed in time
+$O\left(\sqrt{N}(\log N)^{3/2}\log\log N\right).$      Proof.
+Similar to the proof of Theorem 5, and using Lemma 28 and Lemma 29 to bound the time spent on error correction, using $S=O(\Delta N)$, the total time is bounded by
+$O\left(\sqrt{N}\log\log N+\frac{\log^{2}N}{\Delta}+\Delta N\log N(\log\log N)^{2}\right)$
+This is minimized when $\Delta=\Theta\left(\frac{\sqrt{\log N}}{\sqrt{N}\log\log N}\right)$, obtaining a running time of $O\left(\sqrt{N}(\log N)^{3/2}\log\log N\right)$. ∎
+5.4.4 Further improvement using tables
+The same look-up table method used in Section 3.8 can be used here, mapping the multi-set of the approximated fractional prime factorization of each $n$ to the corresponding error term. Using a look-up table will further reduce the asymptotic running time needed for computing the Mertens function, making the Fast Subset Convolution technique unnecessary. This introduces extra randomness into the algorithm to enjoy the guarantees, and might also be less efficient in practice due to the size of the table for small values of $N$. We only sketch the details as they are very similar to those already discussed in Section 3.8.
+Here, the condition for a triplet $(d_{1},d_{2},d_{3})$ such that $d_{1}d_{2}d_{3}=n\in(N,N+S]$ to be corrected is that $d_{2},d_{3}$ are square-free with ${p_{\mathrm{max}}}\leq\sqrt{N}$, and that
+$\bar{k}(d_{1})+\bar{k}(d_{2})+\bar{k}(d_{3})\leq\bar{k}(N)$  (39)
+If these conditions are met, we correct the result by $(-1)^{\omega(d_{2})+\omega(d_{3})}$. Using similar manipulations that led to Equation 18, we rewrite Equation 39 as
+$\left\{\frac{\log_{2}n}{\Delta}\right\}-\left\{\frac{\log_{2}d_{2}}{\Delta}\right\}-\left\{\frac{\log_{2}d_{3}}{\Delta}\right\}<\bar{k}(N)-\bar{k}(n)+1$  (40)
+Here, as in Section 3.8.2, it is enough to know $\left\{\frac{\log_{2}n}{\Delta}\right\}$ and the factorization of $d_{2}$ and $d_{3}$ with enough precision, then with high probability we know how to account for the divisor triplet $(d_{1},d_{2},d_{3})$ based on only the approximation. We omit the details, and state the result:   Lemma 30.
+Using look-up tables, the error correction phase in the Mertens calculation can be done in $O\left(S\log\log N\right)$ time.
+As a corollary, we have the following result:   Theorem 7.
+The Mertens function $M(N)$ can be computed in time
+$O\left(\sqrt{N}\log N\sqrt{\log\log N}\right).$
+5.5 Counting square-free numbers
+We describe an $\tilde{O}\left(N^{1/3}\right)$-time algorithm for computing the number of square-free numbers up to $N$, improving on the current state-of-the-art algorithm in $\tilde{O}\left(N^{2/5}\right)$ time described in [15]. The algorithm presented here combines our techniques with the ideas of [15].
+As in [15], we start with an inclusion-exclusion on prime squares, giving the following expression for the number of square-free numbers $\leq N$:
+$\operatorname{sqfree}(N)=\sum_{d=1}^{\left\lfloor\sqrt{N}\right\rfloor}\mu(d)\left\lfloor\frac{N}{d^{2}}\right\rfloor$  (41)
+We derive a different expression based on Equation 41 as follows:
+$\displaystyle\begin{split}&\sum_{d=1}^{\left\lfloor\sqrt{N}\right\rfloor}\mu(d)\left\lfloor\frac{N}{d^{2}}\right\rfloor=\sum_{d\leq\sqrt{N}}\sum_{t\leq N/d^{2}}\mu(d)\\
+&=\sum_{t\leq N}\sum_{d\leq\sqrt{N/t}}\mu(d)=\sum_{t\leq N}M\left(\sqrt{\frac{N}{t}}\right)\end{split}$
+That is:
+$\operatorname{sqfree}(N)=\sum_{t\leq N}M\left(\sqrt{\frac{N}{t}}\right)$  (42)
+Now, as in [15], we will first sieve to compute all $\mu(d)$ values for $d<D$, in $O(D\log\log D)$ time. This takes care of all values of $t\geq\frac{N}{D^{2}}$ in Equation 42. To compute all other values of the Mertens function, we apply the methods developed in Section 5.4 for computing the Mertens function, with a slight change: we set a precision variable $\Delta$, perform a single FFT to obtain the array $\bar{\mu}_{\text{trunc}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\bar{\mu}_{\text{trunc}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}{\bar{{\mathbbold{1}}}}$, and do a separate error correction for each of the $\sqrt{\frac{N}{t}}$ thresholds. Crucially, we perform a single FFT that is useful for computing all these values.
+While for $t>1$ this amounts to applying a formula different from that given in Equation 32 (as we are using $\mu(m_{1}),\mu(m_{2})$ for $m_{1},m_{2}$ greater than the square root of the input in these cases), this can still be done, because in Equation 32 we can replace $\sqrt{N}$ in both occurrences in the right-hand side with any threshold $T$ larger than that, as long as we use the same threshold $T$ on both parts of the formula:
+$M(N)=2M(T)-\sum_{n=1}^{N}\sum_{\begin{subarray}{c}m_{1}m_{2}n_{1}=n\\
+m_{1},m_{2}\leq T\end{subarray}}\mu(m_{1})\mu(m_{2})$
+This can be justified by observing that we never add a term $\mu(m_{1})\cdot\mu(m_{2})$ with both $m_{1},m_{2}>\sqrt{N}$, since otherwise $m_{1}m_{2}n_{1}$ would be too large to be included. Then, any specific $\mu(m)$ for $m$ between $\sqrt{N}$ and $T$ is counted in the sum $2\sum_{n}\mu(n)\left\lfloor\frac{N}{mn}\right\rfloor=2$ times (as this sum counts by inclusion-exclusion the integers up to $N/m$ divisible by no prime), exactly canceling its contribution to the $2M(T)$ term.
+Looking at Equation 42, the maximal input required to the Merten function is $\sqrt{N}$. The length of the arrays is $O\left(\frac{\log N}{\Delta}\right)$, the cost of FFT is $O\left(\frac{\log^{2}N}{\Delta}\right)$, and then for each value of $\sqrt{N/t}$ we need an error correction phase taking $\tilde{O}\left(\Delta\sqrt{\frac{N}{t}}\right)$ time.
+The total cost is then
+$\tilde{O}\left(D+\frac{1}{\Delta}+\Delta\sum_{t=1}^{\left\lfloor N/D^{2}\right\rfloor}\sqrt{\frac{N}{t}}\right)$
+which, using $\sum_{k=1}^{m}\frac{1}{\sqrt{k}}=O(\sqrt{m})$, can be simplified into
+$\tilde{O}\left(D+\frac{1}{\Delta}+\Delta\frac{N}{D}\right)$
+which is minimized for $D=\Delta^{-1}=\tilde{\Theta}\left(N^{1/3}\right)$, finally giving $\tilde{O}\left(N^{1/3}\right)$ time.
+Thus, we proved:   Theorem 8.
+$\operatorname{sqfree}(N)$ can be computed in $\tilde{O}{\left(N^{1/3}\right)}$ time.
+5.6 Totient summatory function
+As a final demonstration of the generality of our techniques, we show how to efficiently compute the totient summatory function
+$\Phi(N)=\sum_{n=1}^{N}\varphi(n)$
+where $\varphi$ is Euler’s totient function. To the best of our knowledge, the best algorithm known for computing $\Phi(N)$ runs in $\tilde{O}\left(N^{2/3}\right)$ time, with the possible exception of an $O\left(N^{1/2+\epsilon}\right)$ analytical approach.   Theorem 9.
+$\Phi(N)$ can be computed in $\tilde{O}\left(\sqrt{N}\right)$ time.    Proof sketch.
+Our algorithm uses the following identity:
+$\Phi(N)=\sum_{n=1}^{N}\mu(n)\cdot\frac{1}{2}\left\lfloor\frac{N}{n}\right\rfloor\left(1+\left\lfloor\frac{N}{n}\right\rfloor\right),$  (43)
+which follows by observing that $\Phi(N)$ counts pairs of co-prime numbers up to $N$, and applying inclusion-exclusion on the prime factorization. We replace $\frac{1}{2}\left\lfloor\frac{N}{n}\right\rfloor\left(1+\left\lfloor\frac{N}{n}\right\rfloor\right)$ by $\sum_{1\leq k_{1}\leq k_{2}\leq N/n}1$, change the order of summation, and finally obtain
+$\Phi(N)=\sum_{k=1}^{N}k\cdot M\left(\frac{N}{k}\right)$  (44)
+We now proceed in the same way we did for computing the square-free numbers up to $N$ (Section 5.5), using a single FFT for computing the Mertens function on all values up to $N$, without a sieve for computing smaller values. The time required for the whole algorithm is then
+$\tilde{O}\left(\frac{1}{\Delta}+\Delta\sum_{k=1}^{\left\lfloor N/D\right\rfloor}\frac{N}{k}\right)=\tilde{O}\left(\frac{1}{\Delta}+\Delta N\right)$
+which gives $\tilde{O}(\sqrt{N})$ when $\Delta=\frac{1}{\sqrt{N}}$. ∎
+6 Implementation considerations
+6.1 Avoiding rounding and floating-point errors
+The only floating-point calculations necessary in our algorithms are in computing $\bar{k}(n)$, where we only need to ensure that $\bar{k}(n)$ is non-decreasing, and roughly increases logarithmically in order to enjoy the guarantees given in the theorems. This ensures no floating-point errors can occur.
+The only other part requiring floating-point calculations is in the computations involving the look-up tables, which are necessary only in order to improve about a $O(\sqrt{\log N})$ factor in the time bound, and is more sensitive to the precision in order to enjoy the time guarantees (but is easily guaranteed correctness).
+6.2 Implementation speed-ups
+6.2.1 Smaller modulus in NTT
+We note that the NTT (that is, finite-field FFT) modulus must be a prime number larger than the padded arrays we convolve, that is, it must be at least $2\frac{\log_{2}N}{\Delta}=\tilde{O}(\sqrt{N})$. Since the result of the algorithm, the number of primes, is $\tilde{O}(N)$, one option is to carry the entire computation modulo a prime which is $\tilde{O}(N)$.
+An alternative is to compute the result modulo a product of two primes, each large enough for the NTT. This requirement already guarantees that their product is larger than the result of the algorithm. Working with two primes is beneficial because we can run the entire algorithm separately on each prime, working with half the word size, and then combine the two results at the end using the Chinese Remainder Theorem.
+6.2.2 Assuming the Riemann Hypothesis
+The Riemann Hypothesis provides a bound $\pi(N)=\operatorname{li}(N)+O(\sqrt{N}\log N)$. Thus, by assuming the Riemann Hypothesis, it is enough to compute the result modulo a number that is $O(\sqrt{N}\log N)$, then find the unique representative in that interval. This means that unlike the proposal of the previous subsection, we can work with a single prime modulus of size $\tilde{O}(\sqrt{N})$. This saves a factor of two in the running time.
+6.2.3 Convolving separately with small primes
+In the subsequent improvements, it will be helpful to be able to not deal with small primes. In order to not disrupt the main flow of ideas, we describe here how we are able to deal separately with small primes in a different way. Indeed, our end goal is to compute ${\hat{\mu}_{\leq\sqrt{N}}}$. We can compute it first on primes $p\geq\log_{2}N$, discarding all small primes. Then, we can convolve with $\delta_{0}-\delta_{\bar{k}(p)}$ over primes $p<\log_{2}N$ (recall Equation 5). This last convolution can be done in-place in linear time for each prime, and so this requires an additional $O\left(\frac{\sqrt{N}}{\Delta}\log N\right)$ time to compute ${\hat{\mu}_{\leq\sqrt{N}}}$ given the incomplete computation. This is dominated by other parts of our algorithm, and saves a constant factor from the FFT work.
+6.2.4 Discarding small primes
+We can remove all occurrences of small primes from the initial ${\bar{{\mathbbold{1}}}}$ array. That is, we produce an adjusted ${\bar{{\mathbbold{1}}}}$ array, where each segment counts the number of numbers divisible by only primes above some threshold $p_{\text{min}}$.
+This alteration has to be met with removing these small primes from the convolution computing ${\hat{\mu}_{\leq\sqrt{N}}}$. It can be seen that then, the rest of the logic still holds, and we are still computing $\pi(N)-\pi(\sqrt{N})+1$ as in Lemma 1.
+The advantage, now, is that fewer divisors need to be checked for error correction, because there are fewer ”rounding errors”. In other words, $\hat{k}(d)$ is now closer, on average, to $\bar{k}(d)$.
+Note that this does not affect the maximal $r$ used for the $C_{r}$’s, because the primes were already partitioned into smaller ranges to counter the effect variation in prime sizes.
+To apply this change, we need to be able to efficiently compute the adjusted ${\bar{{\mathbbold{1}}}}$ array. We observe that the number of integers not divisible by any prime $p\leq p_{\text{min}}$ is constant across intervals of size exactly $\prod_{p\leq p_{\text{min}}}p$, where their count is exactly $\prod_{p\leq p_{\text{min}}}(p-1)$. It follows that for each segment, we can compute the amount of numbers in it by first finding the number of intervals of size $\prod_{p\leq p_{\text{min}}}p$ that fit in it, and accounting for the remainder using a precomputed table of size $\prod_{p\leq p_{\text{min}}}p$. This then requires $O\left(\prod_{p\leq p_{\text{min}}}p\right)$ time to perform.
+Since $\prod_{p\leq p_{\text{min}}}p=e^{(1+o(1))p_{\text{min}}}$, we can use $p_{\text{min}}\approx\frac{1}{2}\ln N$, requiring $O(\sqrt{N})$ time, that is dominated by other runtimes in the algorithm.
+6.3 Integration with the combinatorial method
+Asymptotically, our algorithm has a better time complexity than the combinatorial approach. Nevertheless, the latter is much better in practice for smaller values of $N$.
+Here we would like to suggest that our approach can be combined with the combinatorial approach. One way to do so is to split the primes between the two approaches: the combinatorial approach can efficiently count the numbers up to each threshold of the form $N/n$ that are coprime to all primes up to a certain threshold $B$. These counters then can be used to replace the ${\bar{{\mathbbold{1}}}}$ array with a version that only requires the removal of numbers that are divisible by primes in the range $[B,\sqrt{N}]$. Using our method we can do so by convolving this array and a modified Möbius function $\hat{\mu}_{[B,\sqrt{N}]}$ that only includes numbers divisible only by these primes. This is an improvement of the idea discussed in Section 6.2.4.
+By using both methods we can utilize the advantages of both approaches. The combinatorial method handles small primes very efficiently, while our method enjoys significantly easier error correction by considering only numbers without small factors and noting that the number of factors of such numbers is bounded.
+The above idea provides a continuous trade-off between the combinatorial method and our method. We believe that there will be a transition zone, for numbers $N$ where our method does not out-performs the combinatorial approach, but a combination of the two approaches does so.
+We remark that we do not know of a way to combine the combinatorial approach with the space-optimized version of our algorithm.
+6.4 Parallelization
+Most of our algorithm is easily parallelizable:
+•
+Subsets of primes can be handled in parallel.
+•
+For each such subset, once the initial FFT is completed, the sequence $c_{r}$ can be computed in parallel for different Fourier coefficients.
+•
+Convolving the partial Möbius function for different prime subsets can be done in parallel using a binary tree.
+•
+Error correction for each segment (value of $\bar{k}(n)$) can be done in parallel.
+•
+Sieve can be done in parallel using a segmented sieve.
+•
+Accessing the table of Section 3.8 and handling table misses for different $n$’s is completely parallelizable.
+It is noted that the ideas presented for reducing the space complexity make it possible to easily distribute the computations of the whole algorithm. In the FFT phase, for example, it is possible to compute the $Z_{\ell_{0}}$ arrays (as described in Appendix A) for different values of $\ell_{0}$ independently.
+7 Relations to the analytic method
+In this section we discuss similarities between our approach and the analytic method.
+We start with presenting a variation on our algorithm that avoids segmentation and rounding. We believe this version to be almost identical to the analytical method. We do not establish a concrete algorithm in this section, since this algorithm would be very similar to the one presented in papers discussing the analytic method [14].
+7.1 Blurring instead of segmentation
+We start by noting that the basic version of our algorithm (Section 2.6) removes from ${\mathbbold{1}}$ numbers that are divisible by primes $\leq\sqrt{N}$ using convolution with a smooth Möbius function. This is not analogous to the analytic method. In Lemma 21 we present an identity that for $N^{1/t}<2$ allows to filter all non-prime values using only convolutions of ${\mathbbold{1}}$ with itself. We discuss here why this variant is analogous to the analytic method.
+Rather than approximating Dirichlet convolution using array convolutions, we can view Dirichlet convolution as a convolution of (generalized) functions over ${\mathbb{R}}$. In other words, given a function $f$ over ${\mathbb{N}}$, we represents it using the following generalized function over ${\mathbb{R}}$:
+$\tilde{f}(x)=\sum_{n\in{\mathbb{N}}}f(n)\delta(x-\ln n)$
+where $\delta(x)$ is the Dirac delta function. We observe that indeed the convolution of the representations of two functions is the representation of their Dirichlet convolution:
+$\begin{split}(\tilde{f}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\tilde{g})(x)&=\int\tilde{f}(t)\tilde{g}(x-t)dt=\\
+&=\left(\sum_{n_{0}\in{\mathbb{N}}}f(n_{0})\delta(x-\ln n_{0})\right)\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\left(\sum_{n_{1}\in{\mathbb{N}}}g(n_{1})\delta(x-\ln n_{1})\right)=\\
+&=\sum_{n_{0}\in{\mathbb{N}}}\sum_{n_{1}\in{\mathbb{N}}}f(n_{0})g(n_{1})\left(\delta(x-\ln n_{0})\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\delta(x-\ln n_{1})\right)=\\
+&=\sum_{n_{0}\in{\mathbb{N}}}\sum_{n_{1}\in{\mathbb{N}}}f(n_{0})g(n_{1})\delta(x-\ln n_{0}-\ln n_{1})=\\
+&=\sum_{n\in{\mathbb{N}}}\left(\sum_{d|n}f(d)g(n/d)\right)\delta(x-\ln n)\\
+&=\sum_{n\in{\mathbb{N}}}(f\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}g)(n)\delta(x-\ln n)\end{split}$
+We used the identity $\delta(x-x_{0})\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\delta(x-x_{1})=\delta(x-x_{0}-x_{1})$.
+As in the algorithm presented in this paper, the computation begins with a representation of all numbers $\leq N$ which we denote
+$\tilde{{\mathbbold{1}}}(x)=\sum_{n=1}^{N}\delta(x-\ln n)$
+The obvious problem with this approach is that there is no fast way to conduct convolutions of such generalized functions over ${\mathbb{R}}$. We would like to use the Fourier transform:
+$F(\xi)=\mathcal{F}\{\tilde{f}\}(\xi)=\int_{-\infty}^{\infty}\tilde{f}(x)e^{-2\pi i\xi x}dx$
+However, $F(\xi)$ takes values over all $\xi\in{\mathbb{R}}$, so it cannot be fully computed. Instead, we wish to evaluate the Fourier transform only at a finite set of values. We restrict $F$ to multiples of a fundamental frequency $\xi=k\xi_{0}$. That is, we replace $F(\xi)$ with:
+$\sum_{k\in{\mathbb{Z}}}F(k\xi_{0})\delta(\xi-k\xi_{0})$
+This is the same as multiplying $F(\xi)$ by $\sum_{k}\delta(\xi-k\xi_{0})$, which is the same as convolving the original function with $\sum_{k}\delta(x-k/\xi_{0})$. In other words, we compute a cyclic folding of $f$ over a period of $1/\xi_{0}$. As in our algorithm, we would like to have this period large enough to avoid wrap around. A reasonable choice would be $1/\xi_{0}=O(\log^{2}N)$, allowing for the representation of numbers up to $N$ and their $\log_{2}N$ powers, needed for manipulating such functions.
+We are left with the task of computing and manipulating the Fourier transform at points $\xi=k\xi_{0}$. Recall that our algorithm starts with the function $\tilde{{\mathbbold{1}}}(x)=\sum_{n=1}^{N}\delta(x-\ln n)$. Its Fourier transform at the desired points is:
+$\mathcal{F}\{\tilde{{\mathbbold{1}}}\}(k\xi_{0})=\sum_{n=1}^{N}e^{-2\pi ik\xi_{0}\ln n}=\sum_{n=1}^{N}n^{-2\pi ik\xi_{0}}=\zeta_{N}\left(2\pi ik\xi_{0}\right)$
+Here $\zeta_{N}(s)=\sum_{n=1}^{N}n^{-s}$ is the Riemann zeta function truncated at $n=N$. In other words, we need to evaluate the (truncated) zeta function at selected points along the imaginary axis. The analytic method uses an analogous procedure that evaluates the truncated zeta function simultaneously at many points, and then applies the Riemann–Siegel formula to approximate the Riemann zeta function using the truncated value.
+Even though we restricted $F$ to a countable set of points $\xi=k\xi_{0}$, this set is still infinite. We must add another restriction: $|\xi|<\xi_{\text{max}}$. This has the same effect as multiplying $F(\xi)$ by a rectangle window with this span, which translates to blurring the original function with the kernel $\operatorname{sinc}(\xi_{\text{max}}x)=\frac{\sin(\xi_{\text{max}}x)}{\xi_{\text{max}}x}$.
+Blurring the original function means that the computation would not be able to recover the exact number of primes up to $N$. Instead, the result would essentially count primes larger than $N$, though the contribution of such primes diminishes as $p$ increases. Similarly, primes slightly smaller than $N$ will not contribute exactly $1$ to the sum. The rate of decay is determined by the rate of decay of the blurring kernel, that is, the integral of the tail of $\operatorname{sinc}(\xi_{\text{max}}x)$. This decays very slowly, approximately as $\frac{1}{\xi_{\text{max}}x}$. This was a problem especially in the early attempts towards the analytic method.
+The breakthrough came when [14] solved the issue by replacing the sinc kernel with a rapidly decaying one. In other words, instead of summing up the Fourier coefficients up to a threshold $\xi_{\text{max}}$, they proposed to sum them up with weights that corresponds to an improved kernel. [7] proposed to use a gaussian kernel for this purpose. This kernel decays very rapidly both in the original space and in Fourier space. Using this kernel, we can choose $\xi_{\text{max}}=\tilde{O}(\sqrt{N})$ and get a blurring with width $\Delta x=\tilde{O}(1/\sqrt{N})$. Overall, this method requires the computation of $2\xi_{\text{max}}/\xi_{0}=\tilde{O}(\sqrt{N})$ Fourier coefficients and in addition applying error correction for contributions of interval of size $\Delta n=N\cdot\Delta x=\tilde{O}(\sqrt{N})$ around $N$. Unlike our method, the analytic method avoids segmentation so it only has contributions from prime numbers. This somewhat simplifies error correction, and even allows the use of a sieve faster by a factor of $\ln\ln N$, like the Atkin sieve.
+7.2 Advantages of our approach
+We believe that our approach offers several advantages over the analytic method.
+First, we believe that our approach is simpler to understand, to analyze and to implement. This is why we consider our approach ”elementary”, unlike the analytic method. One manifestation is that we were able to obtain an accurate complexity bound for our method. To the best of our knowledge, no such complexity analysis is known for the analytic method, the complexity is only known up to $N^{\epsilon}$.
+The analytic method relies heavily on complex analysis, while our approach avoids it entirely by using Fourier transform as a black-box for fast convolution.
+A related difference is that the analytic method carries the computation in complex numbers, which are prone to numerical errors. This, together with the use of complex analysis, means the analytic method requires a sophisticated error analysis in order to justify the correctness of its result (even though in practice the fact that it is very close to an integer may serve as an indication for correctness).
+In our approach the computation is done entirely in integers. We use finite-field FFT. In addition to avoiding numerical errors, this enables working with numbers of smaller precision, as discussed in Section 6.2.1. Our approach does have one step that uses real numbers: we need to evaluate $\bar{k}(n)$ and its inverse. This amounts to computing $\log$ or $\exp$ in some precision. We note that if the computation is done correctly, numerical errors here do not change the correctness of the result, as the error correction phase can use the same computation and fix false contributions that were caused by numerical errors.
+Lastly, the combinatorial method is currently more efficient than the analytic method, despite being asymptotically faster. We believe that our approach may be combined with the combinatorial method to obtain an algorithm that defeats both methods for intermediate values of $N$. This idea is briefly presented in Section 6.3. We note that unlike our method, the analytic method can not be combined in such a way due to the fact that it does not have a combinatorial interpretation.
+7.3 Advantages of the analytic method
+One significant advantage of the analytic method over our method is its space complexity. It achieves its optimal time complexity $O(N^{1/2+\epsilon})$ using space as small as $O(N^{1/4+\epsilon})$. Our approach requires $\tilde{O}(\sqrt{N})$ space in order to achieve $\tilde{O}(\sqrt{N})$ time. Using less space than that would degrade the time complexity (Theorem 3). Even though this degradation is not huge, it may be enough for the analytic method to win on memory-bounded systems.
+We hope that the space complexity of our method may be reduced by improving the ideas presented in Appendix A.
+Acknowledgement
+We thank Ohad Klein for helpful ideas on reducing the space complexity of our algorithm (Section 4). We also thank Noam Kimmel, Gal Porat, Amir Sarid and Roee Sinai for helpful comments on earlier drafts of this paper.
+References
+[1]  Andreas Björklund, Thore Husfeldt, Petteri Kaski, and Mikko Koivisto.  Fourier meets möbius: Fast subset convolution.  In Proceedings of the Thirty-Ninth Annual ACM Symposium on Theory of Computing, STOC ’07, page 67–74, New York, NY, USA, 2007. Association for Computing Machinery.  doi:10.1145/1250790.1250801.
+[2]  Jan Büthe.  An improved analytic method for calculating $\pi(x)$, 2014.  URL: https://arxiv.org/abs/1410.7008, doi:10.48550/ARXIV.1410.7008.
+[3]  Richard E. Crandall and Carl Pomerance.  Prime numbers: A computational perspective.  Springer, 2010.
+[4]  M. Deleglise and J. Rivat.  Computing $\pi(x)$: The meissel, lehmer, lagarias, miller, odlyzko method.  Mathematics of Computation, 65(213):235–245, 1996.  doi:10.1090/s0025-5718-96-00674-6.
+[5]  Tomás Oliveira e Silva.  Computing $\pi(x)$: the combinatorial method, 2006.
+[6]  William F. Galway.  Dissecting a sieve to cut its need for space, 2000.  doi:10.1007/10722028_17.
+[7]  William F. Galway.  Analytic computation of the prime-counting function.  PhD thesis, University of Illinois at Urbana-Champaign, 2001.  URL: http://www.math.uiuc.edu/ galway/PhD_Thesis/.
+[8]  Harald A. Helfgott.  An improved sieve of eratosthenes, 2017.  URL: https://arxiv.org/abs/1712.09130, doi:10.48550/ARXIV.1712.09130.
+[9]  Dean Hirsch, Ido Kessler, and Uri Mendlovic.  primecounting, 2022.  URL: https://github.com/PrimeCounting/PrimeCounting.
+[10]  Harald A. Helfgott and Lola Thompson.  Summing $\mu(n)$: a faster elementary algorithm, 2021.  URL: https://arxiv.org/abs/2101.08773, doi:10.48550/ARXIV.2101.08773.
+[11]  Guillaume Hanrot and Paul Zimmermann.  Newton iteration revisited, 2004.  URL: https://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.415.9164, doi:10.1.1.415.9164.
+[12]  Adrien-Marie Legendre.  Théorie des nombres.  Didot frères, third edition, 1830.
+[13]  J.C. Lagarias, V.S. Miller, and A.M. Odlyzko.  Computing $\pi(x)$: The meissel-lehmer method.  Mathematics of Computation - Math. Comput., 44, 04 1985.  doi:10.2307/2007973.
+[14]  J.C. Lagarias and A.M. Odlyzko.  Computing $\pi(x)$: An analytic method.  Journal of Algorithms, 8(2):173–191, 1987.  doi:10.1016/0196-6774(87)90037-X.
+[15]  Jakub Pawlewicz.  Counting square-free numbers, 2011.  URL: https://arxiv.org/abs/1107.4890, doi:10.48550/ARXIV.1107.4890.
+[16]  David J. Platt.  Computing $\pi(x)$ analytically, 2012.  URL: https://arxiv.org/abs/1203.5712, doi:10.48550/ARXIV.1203.5712.
+[17]  P. Shiu.  A Brun-Titschmarsh theorem for multiplicative functions.  Journal für die reine und angewandte Mathematik, 313:161–170, 1980.  URL: http://eudml.org/doc/152201.
+[18]  Kim Walisch.  primecount, 2022.  URL: https://github.com/kimwalisch/primecount.
+Appendix A Sketched details of space improvements
+We denote by $M$ the allowed space complexity for the algorithm. The forthcoming analysis holds for any value of $N^{\epsilon}<M<\sqrt{N}$.
+The main goal of this section is to give a proof sketch of Lemma 25.
+A.1 Smaller FFTs for the ${\bar{{\mathbbold{1}}}}$ array
+As in Section 4.3, we use an analog of Equation 22:
+$\widetilde{{\bar{{\mathbbold{1}}}}}[\ell_{0}+L_{0}\ell_{1}]=\sum_{m_{1}=0}^{L_{1}-1}\left(\zeta_{L}^{L_{0}}\right)^{\ell_{1}m_{1}}\sum_{\begin{subarray}{c}n:\bar{k}(n)\leq\bar{k}(N)\\
+\bar{k}(n)\equiv m_{1}(\text{mod }L_{1})\end{subarray}}\zeta_{L}^{\ell_{0}\bar{k}(n)}$
+It follows that:
+$\widetilde{{\bar{{\mathbbold{1}}}}}[\ell_{0}+L_{0}\ell_{1}]=\sum_{m_{1}=0}^{L_{1}-1}\left(\zeta_{L}^{L_{0}}\right)^{\ell_{1}m_{1}}\sum_{\begin{subarray}{c}k\leq\bar{k}(N)\\
+k\equiv m_{1}(\text{mod }L_{1})\end{subarray}}{\bar{{\mathbbold{1}}}}[k]\zeta_{L}^{\ell_{0}k},$  (45)
+where ${\bar{{\mathbbold{1}}}}[k]$ is the number of $n$’s such that $\bar{k}(n)=k$:
+${\bar{{\mathbbold{1}}}}[k]=\left\lceil 2^{\Delta(k+1)}\right\rceil-\left\lceil 2^{\Delta k}\right\rceil$
+As before, we fix the value of $\ell_{0}$, and compute the $L_{1}$ values of $\widetilde{{\bar{{\mathbbold{1}}}}}[\ell]$ for $\ell\equiv\ell_{0}\pmod{L_{0}}$. We have shown that the values of $\widetilde{{\bar{{\mathbbold{1}}}}}[\ell_{0}+L_{0}\ell_{1}]$ are the Fourier transform of order $L_{1}$ of the array $Z$ defined by:
+$Z_{\ell_{0}}[m_{1}]=\sum_{\begin{subarray}{c}k\leq\bar{k}(N)\\
+k\equiv m_{1}(\text{mod }L_{1})\end{subarray}}{\bar{{\mathbbold{1}}}}[k]\zeta_{L}^{\ell_{0}k}$  (46)
+As in the array that represents the set of prime numbers, we are able to efficiently compute the Fourier transform of ${\bar{{\mathbbold{1}}}}$ using memory proportional to its number of nonzero elements. We have shown that the array prime numbers can be reduced to primes up to $N^{1/t}$. This is not the case for ${\bar{{\mathbbold{1}}}}$, which has $\tilde{O}(\sqrt{N})$ nonzero elements.
+For reasons that will be made clear in the subsequent analysis, we will choose
+$L_{1}=\left\lfloor\frac{1}{\sqrt{\Delta}\ln 2}\right\rfloor w$  (47)
+for some $w\in{\mathbb{N}}$. This will also coincide (up to logarithmic factors) with the space limit $M$, hence we have $L_{1}=\tilde{\Theta}(M)$ and $w=\tilde{\Theta}(\sqrt{\Delta}M)$.
+Now, since $L_{0}L_{1}$ is the total array size $\bar{k}(N)=\tilde{\Theta}(1/\Delta)$, and since $L_{1}=\tilde{\Theta}(M)$, we have:
+$L_{0}=\tilde{\Theta}\left(\frac{1}{M\Delta}\right)$  (48)
+A.2 Perturbed ${\bar{{\mathbbold{1}}}}$
+To reduce the memory consumption of the ${\bar{{\mathbbold{1}}}}$ we use the fact that even though it is not very sparse, its entropy is very low. More specifically, we use the fact that locally ${\bar{{\mathbbold{1}}}}$ is approximately periodic. We next discuss what ”approximately” means in this context.
+Instead of computing the FFT of ${\bar{{\mathbbold{1}}}}$, we compute the FFT of a perturbed version denoted by ${\bar{{\mathbbold{1}}}}^{\text{pert}}(n)$. We use the fact that slightly changing the values of $\bar{k}(n)$ introduces a new kind of error, but this error may be corrected using the same method used to correct segmentation errors.
+In other words, we replace $\bar{k}(n)$ with a perturbed version $\bar{k}^{\text{pert}}(n)$. We require $\bar{k}^{\text{pert}}(n)$ to be non-decreasing and efficiently computable. In addition, we assume
+$|\bar{k}^{\text{pert}}(n)-\bar{k}(n)|=\log^{O(1)}(N).$
+Then, the usual error correction procedure can be used to correct the new kind of errors using $\bar{k}^{\text{pert}}(n)$ instead of $\bar{k}(n)$. This gives rise to corresponding definitions of all other related quantities, such as $Z_{\ell_{0}}^{\text{pert}}[m_{1}]$.
+A.2.1 Sparse part of ${\bar{{\mathbbold{1}}}}$
+For $k$ up to some threshold $K_{\text{sparse}}$, we compute the contribution to $Z_{\ell_{0}}$ directly by Equation 46. This requires $O(1)$ time per nonzero cell ${\bar{{\mathbbold{1}}}}[k]$ for computing $Z_{\ell_{0}}$ for a given $\ell_{0}$. As there are $O\left(2^{\Delta K_{\text{sparse}}}\right)$ nonzero entries of ${\bar{{\mathbbold{1}}}}[k]$ up to $K_{\text{sparse}}$ and $L_{0}$ values of $\ell_{0}$, handling this part of the array requires overall time of   Lemma 31 (informal).
+The time required for handling the sparse part of ${\bar{{\mathbbold{1}}}}$ is
+$O\left(2^{\Delta K_{\text{sparse}}}L_{0}\right)=\tilde{O}\left(\frac{2^{\Delta K_{\text{sparse}}}}{\Delta M}\right)$
+where we have used Equation 48.
+A.2.2 Dense part of ${\bar{{\mathbbold{1}}}}$
+Recall that ${\bar{{\mathbbold{1}}}}[k]=\left\lceil 2^{\Delta(k+1)}\right\rceil-\left\lceil 2^{\Delta k}\right\rceil$. Using the fact that $\frac{d}{dk}2^{\Delta k}=2^{\Delta k}\Delta\ln 2$, we expect ${\bar{{\mathbbold{1}}}}[k]$ to be positive for $k>\frac{1}{\Delta}\log_{2}\frac{1}{\Delta\ln 2}$. We call this the dense part of ${\bar{{\mathbbold{1}}}}$ and denote its starting index by $K_{\text{dense}}$. Note that $K_{\text{dense}}=\tilde{\Theta}(\frac{1}{\Delta})$ and that the number $n_{\text{dense}}=\frac{1}{\Delta\ln 2}$ is mapped to this cell: $\bar{k}(n_{\text{dense}})=K_{\text{dense}}$.
+Instead of computing the contribution of the dense part of ${\bar{{\mathbbold{1}}}}$ to its Fourier transform, we omit this contribution. That is, we actually replace ${\bar{{\mathbbold{1}}}}$ with ${\bar{{\mathbbold{1}}}}^{\text{trunc}}$ that is identical to ${\bar{{\mathbbold{1}}}}$ for indices below $K_{\text{dense}}$, and 0 otherwise. We also denote by ${\bar{{\mathbbold{1}}}}^{\text{dense}}={\bar{{\mathbbold{1}}}}-{\bar{{\mathbbold{1}}}}^{\text{trunc}}$ the dense part of ${\bar{{\mathbbold{1}}}}$.
+This introduces a new kind of error to the result. In order to correct this error, note that we compute convolutions of the form ${\bar{{\mathbbold{1}}}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\hat{\mu}_{\leq N^{1/t}}$ and sum up to $N$. To fix the calculation made with only ${\bar{{\mathbbold{1}}}}^{\text{trunc}}$, we simply need to compute ${\bar{{\mathbbold{1}}}}^{\text{dense}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\hat{\mu}_{\leq N^{1/t}}$, whose entries can be expanded into:
+$\displaystyle({\bar{{\mathbbold{1}}}}^{\text{dense}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\hat{\mu}_{\leq N^{1/t}})[k]$ $\displaystyle=\sum_{i=0}^{k}{\bar{{\mathbbold{1}}}}^{\text{dense}}[i]\cdot\hat{\mu}_{\leq N^{1/t}}[k-i]$
+$\displaystyle=\sum_{i=K_{\text{dense}}}^{k}{\bar{{\mathbbold{1}}}}^{\text{dense}}[i]\cdot\hat{\mu}_{\leq N^{1/t}}[k-i]$
+This uses the value of $\hat{\mu}_{\leq N^{1/t}}$ only at indices up to $\bar{k}(N)-K_{\text{dense}}$, which corresponds to numbers at most about $N/n_{\text{dense}}=O(\Delta N)$. Hence, we can compute all values $\mu_{\leq N^{1/t}}(n)$ up to this threshold (using, e.g., a segmented sieve as described in Section 4.5), and multiply each by the appropriate sum of indices of ${\bar{{\mathbbold{1}}}}^{\text{dense}}$.
+However, since we use Lemma 21 to reduce the space complexity, we actually need to compute a more complicated convolution. For example, we might have a term of the form ${\bar{{\mathbbold{1}}}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}{\bar{{\mathbbold{1}}}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}{\hat{\mu}_{\leq\sqrt[3]{N}}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}{\hat{\mu}_{\leq\sqrt[3]{N}}}$. In order to correct values omitted from ${\bar{{\mathbbold{1}}}}$, we replace ${\bar{{\mathbbold{1}}}}$ by ${\bar{{\mathbbold{1}}}}^{\text{trunc}}+{\bar{{\mathbbold{1}}}}^{\text{dense}}$ and expand. The resulting terms that use the ${\bar{{\mathbbold{1}}}}^{\text{dense}}$ array are:
+${\bar{{\mathbbold{1}}}}^{\text{dense}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}\left((2\cdot{\bar{{\mathbbold{1}}}}^{\text{trunc}}+{\bar{{\mathbbold{1}}}}^{\text{dense}})\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}{\hat{\mu}_{\leq\sqrt[3]{N}}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}{\hat{\mu}_{\leq\sqrt[3]{N}}}\right)$
+or more generally ${\bar{{\mathbbold{1}}}}^{\text{dense}}\mathop{\scalebox{1.5}{\raisebox{-0.86108pt}{$\ast$}}}g$ for some array $g$. We then only need to compute $g$ at indices $\bar{k}(n)$ that correspond to numbers $n\leq N/n_{\text{dense}}$, and we can proceed to compute the resulting correction array (and hence its sum) in $\tilde{O}(\Delta N)$ time.
+Concluding, the error introduced by omitting the dense part of ${\bar{{\mathbbold{1}}}}$ can be corrected in $\tilde{O}(N/n_{\text{dense}})=\tilde{O}(\Delta N)$ time. We do not bother with further improvements, as this is exactly the time complexity required for correcting segmentation errors (see Section 2.4).
+A.2.3 Middle part of ${\bar{{\mathbbold{1}}}}$
+For $K_{\text{sparse}}<k<K_{\text{dense}}$ we expect each integer number $n$ to be mapped to a unique value of $\bar{k}(n)=\left\lfloor\frac{\log_{2}n}{\Delta}\right\rfloor$. For any $n_{0}$ we know that:
+$\frac{\log_{2}n}{\Delta}=\frac{\log_{2}n_{0}}{\Delta}+\frac{n-n_{0}}{\Delta n_{0}\ln 2}+O\left(\frac{(n-n_{0})^{2}}{\Delta n_{0}^{2}}\right)$
+for any $n\geq n_{0}$. Recall that we may perturb $\bar{k}(n)$ by up to $\log^{O(1)}(N)$, so we may choose to replace $\bar{k}(n)$ with the linear approximation:
+$\bar{k}^{\text{pert}}(n)=\left\lfloor\frac{\log_{2}n_{0}}{\Delta}+\frac{n-n_{0}}{\Delta n_{0}\ln 2}\right\rfloor$
+as long as $n_{0}\leq n<n_{0}(1+\sqrt{\Delta})$, because in this range the error (before taking the floor) is bounded by $\log^{O(1)}(N)$.
+We note that $n=n_{0}(1+\sqrt{\Delta})$ is mapped by $\bar{k}(n)$ to
+$\left\lfloor\frac{\log_{2}n}{\Delta}\right\rfloor\approx\frac{\log_{2}n_{0}}{\Delta}+\frac{\sqrt{\Delta}}{\Delta\ln 2}=\frac{\log_{2}n_{0}}{\Delta}+\frac{1}{\sqrt{\Delta}\ln 2}$
+The above derivation shows that we can pick any nonzero element in ${\bar{{\mathbbold{1}}}}$ and replace the next $\frac{1}{\sqrt{\Delta}\ln 2}$ indices of this array with values that are derived by a first-order approximation of $\bar{k}$ at the starting nonzero element $k_{0}=\bar{k}(n_{0})$. We denote the interval size by $m=\left\lfloor\frac{1}{\sqrt{\Delta}\ln 2}\right\rfloor$. The nonzero indices in that interval form an arithmetic progression (or, more precisely, a rounding of an arithmetic progression to integer values) with step $\frac{1}{\Delta n_{0}\ln 2}$.
+Summarizing, the sequences of indices in which ${\bar{{\mathbbold{1}}}}$ is nonzero in the ${\bar{{\mathbbold{1}}}}$ vector (and hence ${\bar{{\mathbbold{1}}}}$ at these indices is 1) are slightly modified so that they can be partitioned into arithmetic progressions spanning non-intersecting intervals of the array. The $t$-th arithmetic sequence of nonzero indices of ${\bar{{\mathbbold{1}}}}$ is characterized by:
+•
+$n_{0,t}=\Theta\left(2^{K_{\text{sparse}}\Delta+t\sqrt{\Delta}/\ln 2}\right)$.
+•
+Starts at index $s_{t}=\bar{k}(n_{0,t})=K_{\text{sparse}}+\frac{t}{\sqrt{\Delta}\ln 2}+O(1)$.
+•
+Has step size (difference) of $d_{t}=\Theta\left(\frac{1}{\Delta n_{0,t}}\right)=\Theta\left(\frac{2^{-K_{\text{sparse}}\Delta}}{\Delta}2^{-t\sqrt{\Delta}/\ln 2}\right)$.
+•
+Has $c_{t}=\Theta\left(\frac{1/\sqrt{\Delta}}{d_{t}}\right)=\Theta\left(\sqrt{\Delta}2^{K_{\text{sparse}}\Delta}2^{t\sqrt{\Delta}/\ln 2}\right)$ elements.
+•
+Recalling Equation 47, we will choose $L_{1}$ and $\Delta$ such that $L_{1}$ is a multiple of $m=\left\lfloor\frac{1}{\sqrt{\Delta}\ln 2}\right\rfloor$ (recall $(c_{t}-1)d_{t}+(s_{t}\text{ mod }m)<m$, but $c_{t}d_{t}+(s_{t}\text{ mod }m)\geq m$. This choice will reduce cumbersome technicalities in the following calculations).
+•
+The number of sequences $t$ is at most
+$t_{\text{max}}\leq\frac{k_{\text{max}}}{1/(\sqrt{\Delta}\ln 2)}-\frac{K_{\text{sparse}}}{1/(\sqrt{\Delta}\ln 2)}\leq\frac{\ln 2}{\sqrt{\Delta}}\log_{2}\frac{\ln 2}{\Delta}-\sqrt{\Delta}\ln 2K_{\text{sparse}}.$
+We will now describe how, for each such sequence, we are able to efficiently compute its contribution to $Z_{\ell_{0}}$ for a fixed $\ell_{0}<L_{0}$. Recall Equation 46:
+$Z_{\ell_{0}}[m_{1}]=\sum_{\begin{subarray}{c}k\leq\bar{k}(N)\\
+k\equiv m_{1}(\text{mod }L_{1})\end{subarray}}{\bar{{\mathbbold{1}}}}[k]\zeta_{L}^{\ell_{0}k}$
+The contribution of the $t$-th sequence (parameterized as $\left\lfloor s_{t}+id_{t}\right\rfloor$ for $i=0,\ldots,c_{t}-1$), denoted by $\text{contrib}_{\ell_{0},t}[m_{1}]$, is:
+$\text{contrib}_{\ell_{0},t}[m_{1}]=\sum_{\begin{subarray}{c}0\leq i\leq c_{t}-1\\
+\left\lfloor s_{t}+id_{t}\right\rfloor\equiv m_{1}(\text{mod }L_{1})\end{subarray}}\zeta_{L}^{\ell_{0}\left\lfloor s_{t}+id_{t}\right\rfloor}$
+Letting $s_{t}^{\prime}=s_{t}\text{ mod }L_{1}$, since $(c_{t}-1)d_{t}+(s_{t}^{\prime}\text{ mod }m)<m$ by assumption, and since $L_{1}$ is a multiple of $m$, we can rewrite this as
+$\text{contrib}_{\ell_{0},t}[m_{1}]=\sum_{\begin{subarray}{c}0\leq i\leq c_{t}-1\\
+\left\lfloor id_{t}+s_{t}^{\prime}\right\rfloor=m_{1}\end{subarray}}\zeta_{L}^{\ell_{0}\left\lfloor s_{t}+id_{t}\right\rfloor}$  (49)
+For a given $\ell_{0}$, we can trivially account for the contribution from the $t$-th sequence in $O(c_{t})$ time. This will be the preferred method for sequences with small $c_{t}$, which will be included as indices below $K_{\text{sparse}}$. For large values of $c_{t}$ we will require a different method that we next describe.
+Before proceeding, we make an important observation. We see that in Equation 49 (and the discussion preceding it), each sequence only updates one of the $\frac{L_{1}}{m}$ contiguous blocks of size $m$ of entries in $Z_{\ell_{0}}$. Hence, we will separately encode each such block of $m$ entries in $L_{0}$ by a separate array of size $m$, where each sequence now updates exactly one of the arrays. We will consider contributions to each of these blocks separately, where Equation 49 still holds with $s_{t}^{\prime}=s_{t}\text{ mod }m$ instead of mod $L_{1}$.
+A.3 Updating an arithmetic progression symbolically
+In order to efficiently aggregate the arithmetic progressions, we encode $Z_{\ell_{0}}[m_{1}]$ for a fixed $\ell_{0}$ and all values of $m_{1}$ by a polynomial $Z_{\ell_{0}}(x)$ defined by
+$Z_{\ell_{0}}(x)=\sum_{m_{1}=0}^{L_{1}-1}Z_{\ell_{0}}[m_{1}]x^{m_{1}}$  (50)
+As observed in the discussion following Equation 49, contributions are made to one of the $L_{1}/m$ contiguous blocks of $m$ entries in $Z_{\ell_{0}}$, and it will be convenient for us to encode in a separate polynomial of degree $m-1$ the contributions to each such block.
+Then, defining $\text{contrib}_{\ell_{0},t}(x)$ analogously, we have:
+$\text{contrib}_{\ell_{0},t}(x)=\sum_{i=0}^{c_{t}-1}\zeta_{L}^{\ell_{0}\left\lfloor s_{t}+id_{t}\right\rfloor}x^{\left\lfloor id_{t}+s_{t}^{\prime}\right\rfloor}$  (51)
+If all the $d_{t}$’s were integers, we could perform the following manipulation. Working with formal power series modulo $x^{m}$, and since $c_{t}d_{t}+s_{t}^{\prime}\geq m$, we could write
+$\text{contrib}_{\ell_{0},t}(x)\equiv\sum_{i=0}^{\infty}\zeta_{L}^{\ell_{0}(s_{t}+id_{t})}x^{id_{t}+s_{t}^{\prime}}\equiv\frac{\zeta_{L}^{\ell_{0}s_{t}}x^{s_{t}^{\prime}}}{1-\zeta_{L}^{\ell_{0}d_{t}}x^{d_{t}}}\pmod{x^{m}}$
+However, this is not justified when $d_{t}$ is not an integer – the treatment with formal power series assumes we are encoding values with integral powers of $x$. Instead, we approximate $d_{t}$ with a rational fraction.
+It is well-known (by Dirichlet’s approximation theorem) that it is possible to approximate any real number to within $1/Q^{2}$ using a denominator bounded by $O(Q)$. Hence, there are integers $u_{t},v_{t}$ such that $\left|\frac{u_{t}}{v_{t}}-d_{t}\right|\leq\frac{1}{c_{t}}$ and $v_{t}=O(\sqrt{c_{t}})$. Replacing $d_{t}$ with this fraction ensures that the error incurred in any value of the arithmetic sequence $s_{t}+id_{t}$ for $0\leq i\leq c_{t}-1$ is bounded by 1. Replacing the sequence by $\left\lfloor s_{t}+i\frac{u_{t}}{v_{t}}\right\rfloor$ then changes $\bar{k}$ by only $O(1)$, a change we are allowed to impose (see Section A.2). It also follows that $u_{t}\approx d_{t}v_{t}=O(d_{t}\sqrt{c}_{t})$.
+Working with power series in $x$ modulo $x^{m}$, we see we can write
+$\text{contrib}_{\ell_{0},t}(x)\equiv\sum_{i=0}^{\infty}\zeta_{L}^{\ell_{0}\left\lfloor s_{t}+iu_{t}/v_{t}\right\rfloor}x^{\left\lfloor s_{t}^{\prime}+iu_{t}/v_{t}\right\rfloor}\pmod{x^{m}}$
+Note now that the term at index $i+v_{t}$ is a multiple of the term at index $i$, with the ratio being $x^{u_{t}}\zeta_{L}^{\ell_{0}u_{t}}$, hence this is a sum of $v_{t}$ geometric series with the same ratio. It follows we can write
+$\text{contrib}_{\ell_{0},t}(x)\equiv\frac{p_{t}(y)}{1-y^{u_{t}}}\pmod{y^{m}}$
+where $y=x\zeta_{L}^{\ell_{0}}$ and $p_{t}$ is an appropriate polynomial with degree smaller than $u_{t}$ having $v_{t}$ nonzero coefficients.
+We are now able to add all contributions from the sequences (that is, from all different values of $t$), in the following way: first, we add together the numerators $p_{t}(y)$ of all contributions with the same denominator, which can be done in linear time. Partial sums are always kept in the form $\frac{p(y)}{q(y)}$ for polynomials $p,q$ of degree less than $m$ and $\deg p<\deg q$. Adding two such expressions $\frac{p_{1}(y)}{q_{1}(y)}+\frac{p_{2}(y)}{q_{2}(y)}$ is reduced to computing $p_{1}q_{2}+q_{2}p_{2}$ and $q_{1}q_{2}$, both using FFT-based polynomial multiplication in $\tilde{O}(\deg p_{1}+\deg p_{2})$ time.
+Finally, we arrive at an expression of the form $\frac{p(y)}{q(y)}$, from which we can finish by computing the first $m$ terms of the inverse power series of $q(y)$, the multiplying by $p(y)$, in $\tilde{O}(m)$ time.
+Adding all such quotients $\frac{p_{t}(y)}{1-y^{u}}$ in a degree-balanced binary-tree structure (until degrees are close to $m$) then requires time proportional, up to logarithmic factors, to the sum of degrees in all polynomials used. Recalling we first merged all terms with the same denominator, for each of the $L_{1}/m$ blocks of $m$ entries, the required time is
+$\displaystyle\tilde{O}\left(\sum_{u\leq u_{\text{max}}}u\right)$ $\displaystyle=\tilde{O}\left(u_{\text{max}}^{2}\right)=\tilde{O}\left(\max_{t}(d_{t}\sqrt{c_{t}})^{2}\right)=\tilde{O}\left(\frac{1}{\sqrt{\Delta}}\max_{t}d_{t}\right)$
+$\displaystyle=\tilde{O}\left(\frac{1}{\sqrt{\Delta}}\frac{2^{-K_{\text{sparse}}\Delta}}{\Delta}\right)$
+We then multiply this time by $\frac{L_{1}}{m}$ to account for the number of blocks, and by $L_{0}$ to account for the different values of $\ell_{0}$ for which this whole process is repeated, the total time for adding the polynomials is   Lemma 32 (informal).
+The total time required for adding rational functions is given by
+$\tilde{O}\left(\frac{2^{-K_{\text{sparse}}\Delta}}{\Delta^{2}}\right)$
+where we have used the fact that $L_{0}L_{1}/m=\tilde{O}(1/\Delta)\cdot\tilde{O}(\sqrt{\Delta})=\tilde{O}(1/\sqrt{\Delta})$. This is independent of $M$.
+We have yet to account for the time required to sum-up all numerators of $\frac{p_{t}(y)}{1-y^{u_{t}}}$ with the same denominator. Each takes $O(v_{t})$ time, which brings the total time per value of $\ell_{0}$ to
+$\displaystyle O\left(\sum_{t}v_{t}\right)$ $\displaystyle=\tilde{O}\left(\sum_{t}\sqrt{c_{t}}\right)=\tilde{O}\left(\sum_{t}\Delta^{1/4}2^{K_{\text{sparse}}\Delta/2}2^{t\sqrt{\Delta}/2\ln 2}\right)$
+$\displaystyle=\tilde{O}\left(\Delta^{1/4}2^{K_{\text{sparse}}\Delta/2}\cdot\frac{1}{\sqrt{\Delta}}\cdot 2^{t_{\text{max}}\sqrt{\Delta}/2\ln 2}\right)$
+$\displaystyle=\tilde{O}\left(\frac{1}{\Delta^{3/4}}\right)$
+Since this computation is repeated for every value of $\ell_{0}$, this is multiplied by $L_{0}=\tilde{O}\left(\frac{1}{\Delta M}\right)$ (see Equation 48), giving a total numerator-summation time of   Lemma 33 (informal).
+The total numerator-summation time is given by
+$\tilde{O}\left(\frac{1}{\Delta^{7/4}M}\right)$
+This is independent of the value of $K_{\text{sparse}}$.
+Finally, we mention that the total FFT time on the $Z_{\ell_{0}}$ arrays is $\tilde{O}(L_{0}L_{1})=\tilde{O}(1/\Delta)$, which will be dominated by other running times in all cases.
+A.4 Complexity analysis
+Summing up, using Lemma 32 and Lemma 33 as the total time required for the FFT computations of the middle part of the ${\bar{{\mathbbold{1}}}}$ array, Lemma 31 for the sparse part of ${\bar{{\mathbbold{1}}}}$, and Lemma 24 for the $\widetilde{\hat{\mu}}_{\leq N^{1/t}}$ array, the total running time with memory $M$ is given by
+$\tilde{O}\left(\frac{1}{\Delta^{7/4}M}+\frac{2^{-K_{\text{sparse}}\Delta}}{\Delta^{2}}+\frac{2^{\Delta K_{\text{sparse}}}}{\Delta M}\right)$
+Optimizing over $K_{\text{sparse}}$ gives $2^{K_{\text{sparse}}\Delta}=\sqrt{M/\Delta}$, and the time is
+$\tilde{O}\left(\frac{1}{\Delta^{7/4}M}+\frac{1}{\Delta^{3/2}M^{1/2}}\right)$
+When optimizing over $\Delta$, we need to account for the fact that $L_{1}\geq m=\tilde{\Theta}(1/{\sqrt{\Delta}})$ requiring the space $M$ to be $\tilde{\Theta}(1/{\sqrt{\Delta}})$ or larger. In this domain, the resulting complexity is:
+$\tilde{O}\left(\frac{1}{\Delta^{3/2}M^{1/2}}\right)$
+This informally proves Lemma 25.
+We mention that it is possible to obtain a different tradeoff for $M<1/{\sqrt{\Delta}}$ down to $M=N^{\epsilon}$. We omit the discussion of this case here.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

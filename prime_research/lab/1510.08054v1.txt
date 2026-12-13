@@ -1,0 +1,581 @@
+Limit points and long gaps between primes               Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+2 Notation and terminology
+3 Proof strategy
+4 A modification of Ford–Green–Konyagin–Maynard–Tao
+4.1 Main results
+4.2 Proof of Theorem
+4.3 Proof of Theorem
+5 A modification of Maynard–Tao
+6 Main Theorem and Deduction of Theorem
+References      License: arXiv.org perpetual non-exclusive license   arXiv:1510.08054v1 [math.NT] 27 Oct 2015
+Limit points and long gaps between primes   Roger Baker  Address: Department of Mathematics, Brigham Young University, Provo UT, USA.  Email address: baker@math.byu.edu   and  Tristan Freiberg  Address: Department of Pure Mathematics, University of Waterloo, Waterloo ON, CANADA.  Email address: tfreiberg@uwaterloo.ca  Date: August 24, 2026 Abstract.
+Let $d_{n}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=p_{n+1}-p_{n}$, where $p_{n}$ denotes the $n$th smallest prime, and let $R(T)\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\log T\log_{2}T\log_{4}T/(\log_{3}T)^{2}$ (the “Erdős–Rankin” function). We consider the sequence $(d_{n}/R(p_{n}))$ of normalized prime gaps, and show that its limit point set contains at least $25\%$ of nonnegative real numbers. We also show that the same result holds if $R(T)$ is replaced by any “reasonable” function that tends to infinity more slowly than $R(T)\log_{3}T$. We also consider “chains” of normalized prime gaps. Our proof combines breakthrough work of Maynard and Tao on bounded gaps between primes with subsequent developments of Ford, Green, Konyagin, Maynard and Tao on long gaps between consecutive primes.
+1. Introduction
+Let $d_{n}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=p_{n+1}-p_{n}$, where $p_{n}$ denotes the $n$th smallest prime. One variant of the prime number theorem states that
+$\frac{1}{x}\sum_{n\leqslant x}\frac{d_{n}}{\log p_{n}}\sim 1\quad(x\to\infty),$
+that is, $d_{n}/\log p_{n}$ is approximately $1$ on average over $n\leqslant x$. As to the finer questions pertaining to the distribution of primes, we have little more than conjecture in the way of answers. Heuristics based on Cramér’s model11 1 For details, we highly recommend the insightful expository article [12] of Soundararajan.  suggest that for any given real numbers $b>a\geqslant 0$,
+$\frac{1}{x}\#\big\{n\leqslant x:a<d_{n}/\log p_{n}\leqslant b\big\}\sim\intop\nolimits_{a}^{b}\mathrm{e}^{-t}\,\mathrm{d}t\quad(x\to\infty).$
+However, we do not even know of any specific limit point of the sequence $(d_{n}/\log p_{n})$, except for $0$ and $\infty$, the former having been known for just a decade, thanks to the groundbreaking work of Goldston–Pintz–Yıldırım [6]. (The latter follows from a 1931 result of Westzynthius [13].)
+This limit point lacuna notwithstanding, Hildebrand and Maier [7] showed in 1988 that a positive (but unspecified) proportion of nonnegative real numbers are limit points of $(d_{n}/\log p_{n})$. More recently, the second author, Banks and Maynard [1] have shown that in fact at least $12.5\%$ of nonnegative real numbers are limit points of $(d_{n}/\log p_{n})$. The proof strategy in [1] incorporates an “Erdős–Rankin” type construction for producing long gaps between consecutive primes into the celebrated Maynard–Tao sieve, which was originally developed to produce short gaps between primes. More recently still, Ford, Green, Konyagin, and Tao [3], and (independently) Maynard [9], have settled the notorious “Erdős–Rankin problem” by showing that $\infty$ is a limit point of $(d_{n}/R(p_{n}))$, where22 2 We define $\log_{2}T\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\log\log T$, $\log_{3}T\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\log\log\log T$ and so on.  $R(T)\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\log T\log_{2}T\log_{4}T/(\log_{3}T)^{2}$.
+We are therefore motivated to study limit points of $(d_{n}/R(p_{n}))$. Using basically the same strategy as in [1], and the work of Ford, Green, Konyagin, and Tao [3], Pintz [10, 11] has shown that at least $25\%$ of nonnegative real numbers are limit points of $(d_{n}/R(p_{n}))$. In fact, Pintz’s result is that the same statement holds if the normalizing function $R(T)$ is replaced by any function — subject to certain technical conditions — that tends to infinity no faster than $R(T)$, for example $\log T\log_{2}T/(\log_{3}T)^{2}$.
+Ford, Green, Konyagin, Maynard and Tao [4] have actually shown that, for infinitely many $n$, $d_{n}\gg R(p_{n})\log_{3}p_{n}$. The purpose of this paper is to fully integrate the work of the five-author paper [4] into the study of limit points of normalized prime gaps initiated in [1, 10, 11]. In so doing, we extend the aforementioned result of Pintz in three ways.
+First, we show that the normalizing function $R(T)$ may be replaced by any “reasonable” function that tends to infinity more slowly than $R(T)\log_{3}T$, for example $R_{1}(T)=\log T\log_{2}T/\log_{3}T$. Second, we show that the $25\%$ may conditionally be improved to $33\frac{1}{3}\%$ or even $50\%$ on a certain conjecture concerning the level of distribution of the primes. Third, we also consider “chains” of normalized, consecutive gaps between primes (cf. Theorem 6.4).
+Precisely what we mean by a “reasonable” function is best explained in context, so we defer the statement of our main result to §6 (cf. Theorem 6.2). Examples of “reasonable” functions are $\log_{6}T$, $\sqrt{\log T}$, $\log_{2}T/\sqrt{\log_{3}T}$, $(\log T)^{7/9}$, $\log T$, $R(T)$, $R_{1}(T)$ and $R_{1}(T)\log_{5}T$. Any one of these could replace $R_{1}(T)$ in the following special case of Theorem 6.2, which will serve as a placeholder.   Theorem 1.1.
+Let $d_{n}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=p_{n+1}-p_{n}$, where $p_{n}$ denotes the $n$th smallest prime, and let $\boldsymbol{L}_{R_{1}}$ denote the set of limit points in $[0,\infty]$ of the sequence $(d_{n}/R_{1}(p_{n}))_{p_{n}\geqslant T_{0}}$, where
+$R_{1}(T)\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\log T\log_{2}T/\log_{3}T$
+and $T_{0}$ is large enough so that $\log_{3}T_{0}\geqslant 1$. Given any five nonnegative real numbers $\alpha_{1},\ldots,\alpha_{5}$ with $\alpha_{1}\leqslant\cdots\leqslant\alpha_{5}$, we have $\{\alpha_{j}-\alpha_{i}:1\leqslant i<j\leqslant 5\}\cap\boldsymbol{L}_{R_{1}}\neq\emptyset.$
+As in [1, Corollary 1.2], one may deduce from Theorem 1.1 that, with $\lambda$ denoting the Lebesgue measure on $\mathbb{R}$,
+(1.1)  $\lambda([0,X]\cap\boldsymbol{L}_{R_{1}})\geqslant X/(4(1+1/2+1/3+1/4))\quad(X\geqslant 0),$
+and33 3 Here, by $o(1)$ we mean a positive quantity that tends to zero as $X$ tends to infinity.  (with an ineffective $o(1)$),
+(1.2)  $\lambda([0,X]\cap\boldsymbol{L}_{R_{1}})\geqslant(1-o(1))X/4\quad(X\to\infty).$
+As we will see, assuming a certain variant of the Elliott–Halberstam conjecture (cf. Hypothesis 5.3 below), one has $\{\alpha_{2}-\alpha_{1},\alpha_{3}-\alpha_{1},\alpha_{3}-\alpha_{2}\}\cap\boldsymbol{L}_{R_{1}}\neq\emptyset$ for any three nonnegative real numbers $\alpha_{1}\leqslant\alpha_{2}\leqslant\alpha_{3}$, with corresponding improvements to (1.1) and (1.2) (viz. $2=3-1$ replaces $4=5-1$).
+Acknowledgments
+The second author gratefully acknowledges the hospitality of Brigham Young University, where the work on this paper commenced.
+2. Notation and terminology
+We rely heavily on the paper [4] of Ford, Green, Konyagin, Maynard and Tao, and we follow their notation and conventions. We explain these conventions here, among others, for completeness’ sake.
+—
+The set of all primes is denoted by $\mathbf{P}$; $p,q,s$ stand for primes; $p_{n}$ denotes the $n$th smallest prime.
+—
+For $a,b\in\mathbb{Z}$, we define $a\mathchoice{\allowbreak\mkern 2.0mu(b)}{\allowbreak\mkern 2.0mu(b)}{\mkern 2.0mu(b)}{\mkern 2.0mu(b)}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\{a+bc:c\in\mathbb{Z}\}$. Thus, $a_{1}\equiv a_{2}\mathchoice{\allowbreak\mkern 2.0mu(b)}{\allowbreak\mkern 2.0mu(b)}{\mkern 2.0mu(b)}{\mkern 2.0mu(b)}$ if and only if $a_{1}\mathchoice{\allowbreak\mkern 2.0mu(b)}{\allowbreak\mkern 2.0mu(b)}{\mkern 2.0mu(b)}{\mkern 2.0mu(b)}=a_{2}\mathchoice{\allowbreak\mkern 2.0mu(b)}{\allowbreak\mkern 2.0mu(b)}{\mkern 2.0mu(b)}{\mkern 2.0mu(b)}$.
+—
+A finite set $\mathcal{H}$ of integers is admissible if and only if $\mathcal{H}$ is not a complete set of residues modulo $p$, for any prime $p$.
+—
+We say an integer is $x$-smooth ($x\in\mathbb{R}$) if and only if its prime divisors are all less than or equal to $x$.
+—
+For $n\in\mathbb{Z}$ and $\mathcal{H}\subseteq\mathbb{Z}$, we define $n+\mathcal{H}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\{n+q:q\in\mathcal{H}\}$.
+—
+For statements $S$, $\mathbf{1}_{S}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=1$ if $S$ is true and $\mathbf{1}_{S}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=0$ if $S$ is false.
+—
+The cardinality of a set $\mathcal{S}$ is denoted by $\#\mathcal{S}$ or $\#(\mathcal{S})$. The indicator function for $\mathcal{S}\subseteq\mathcal{T}$ (with $\mathcal{T}$ clear in context) is denoted $\mathbf{1}_{\mathcal{S}}$. That is, for $t\in\mathcal{T}$, $\mathbf{1}_{\mathcal{S}}(t)\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\mathbf{1}_{t\in\mathcal{S}}$.
+—
+We write $\mathbb{P}$ for probability and $\mathbb{E}$ for expectation.
+—
+Boldface symbols such as $\boldsymbol{X}$ or $\boldsymbol{a}$ denote random variables, while non-boldface symbols such as $X$ or $a$ denote their deterministic counterparts. Vector-valued random variables are indicated in arrowed boldface, for instance $\vec{\boldsymbol{a}}=(\vec{\boldsymbol{a}}_{s})_{s\in\mathcal{S}}$ denotes a random tuple of random variables indexed by the set $\mathcal{S}$.
+—
+If $\boldsymbol{X}$ takes at most countably many values, we define the essential range of $\boldsymbol{X}$ to be the set of all $X$ such that $\mathbb{P}(\boldsymbol{X}=X)\neq 0$.
+—
+If $E$ is an event of nonzero probability,
+$\mathbb{P}(F\mid E)\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\frac{\mathbb{P}(F\land E)}{\mathbb{P}(E)}$
+for any event $F$, and
+$\mathbb{E}(\boldsymbol{X}\mid E)\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\frac{\mathbb{E}(\boldsymbol{X}\mathbf{1}_{E})}{\mathbb{P}(E)}$
+for any absolutely integrable real-valued random variable $\boldsymbol{X}$. If $\boldsymbol{Y}$ is another random variable taking at most countably many values, we define the conditional probability $\mathbb{P}(F\mid\boldsymbol{Y})$ to be the random variable that equals $\mathbb{P}(F\mid\boldsymbol{Y}=Y)$ on the event $\boldsymbol{Y}=Y$ for each $Y$ in the essential range of $\boldsymbol{Y}$, and similarly define the conditional expectation $\mathbb{E}(\boldsymbol{X}\mid\boldsymbol{Y})$ to be the random variable that equals $\mathbb{E}(\boldsymbol{X}\mid\boldsymbol{Y}=Y)$ on the event $\boldsymbol{Y}=Y$.
+—
+Throughout, $x$ denotes a parameter to be thought of as tending to infinity.
+—
+Thus, $o(1)$ signifies a quantity that tends to zero as $x\to\infty$ and $X\sim Y$ denotes that $X=(1+o(1))Y$.
+—
+Expressions of the form $X=O(Y)$, $X\ll Y$ and $Y\gg X$ all denote that $|X|\leqslant c|Y|$ throughout the domain of $X$, for some constant $c>0$.
+—
+The constant $c$ is to be taken as independent of any parameter unless indicated otherwise, as in $X\ll_{\delta,A}Y$ for instance, in which $c$ depends on $\delta$ and $A$.
+—
+We write $X=O_{\leqslant}(Y)$ to denote that one can take $c=1$.
+—
+We write $X\asymp Y$ to denote that $X\ll Y\ll X$.
+3. Proof strategy
+Let $x$ be a large number and set $y\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=cx\log x\log_{2}x/\log_{3}x$, where $c>0$ is a certain small constant. Ford, Green, Konyagin, Maynard and Tao [4] show that if $C$ is large enough, then there exists a vector $(c_{p}\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)})_{p\leqslant Cx}$ of residue classes for which
+$\big((x,y]\cap\mathbb{Z}\big)\setminus\,{\textstyle\bigcup_{p\leqslant Cx}c_{p}\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)}}=\emptyset.$
+Thus, if $b\mathchoice{\allowbreak\mkern 2.0mu(W)}{\allowbreak\mkern 2.0mu(W)}{\mkern 2.0mu(W)}{\mkern 2.0mu(W)}$ is the residue class modulo $W\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\prod_{p\leqslant Cx}p=\mathrm{e}^{(1+o(1))Cx}$ for which $b\equiv-c_{p}\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)}$ for each $p\leqslant Cx$, then for $n\equiv b\mathchoice{\allowbreak\mkern 2.0mu(W)}{\allowbreak\mkern 2.0mu(W)}{\mkern 2.0mu(W)}{\mkern 2.0mu(W)}$ with $n+x>Cx$,
+$\mathbf{P}\cap(n+x,n+y]=\emptyset.$
+We generalize this slightly by proving that if $\mathcal{H}$ is any set of $K$ primes in $(x,y]$ with $K\leqslant\log x$ (say), the residue classes may be chosen so that
+$\big((x,y]\cap\mathbb{Z}\big)\setminus\,{\textstyle\bigcup_{p\leqslant Cx}c_{p}\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)}}=\mathcal{H}$
+and hence
+$\mathbf{P}\cap(n+x,n+y]=\mathbf{P}\cap n+\mathcal{H}.$
+Note that $\mathcal{H}$, being a set of $K\leqslant\log x$ primes greater than $p_{K}=O(K\log K)$, is admissible.
+Now let $M\geqslant 2$ be an integer with $M\mid K$ and let $\mathcal{H}=\mathcal{H}_{1}\cup\cdots\cup\mathcal{H}_{M}$ be a partition of $\mathcal{H}$ into $M$ subsets of equal size. As was shown in [1], with $M=9$, a smaller choice of $y$ and a minor technical condition on $\mathcal{H}$, the Maynard–Tao sieve method establishes that for large $N$, there exists $n\in(N,2N]\cap b\mathchoice{\allowbreak\mkern 2.0mu(W)}{\allowbreak\mkern 2.0mu(W)}{\mkern 2.0mu(W)}{\mkern 2.0mu(W)}$ and a pair $i<j$ for which
+$\#(\mathbf{P}\cap n+\mathcal{H}_{i}),\#(\mathbf{P}\cap n+\mathcal{H}_{j})\geqslant 1,$
+provided $K$ is sufficiently large and $W\leqslant N^{\eta}$ for some small $\eta$.
+Choosing $j-i$ to be minimal, we obtain a pair of consecutive primes in $n+\mathcal{H}$. We may carefully choose our primes in $\mathcal{H}$ so that the spacings between them grow faster than $x/\log x$ but slower than $y$.
+Actually, for reasons related to level of distribution and “Siegel” zeros, we require that $W$ not be a multiple of a certain putative “exceptional” modulus less than $N^{O(\eta)}$. The largest prime divisor $p^{\prime}$ of this exceptional modulus, if it exists, satisfies $p^{\prime}\gg\log_{2}N^{\eta}\gg\log x$. For this reason, we introduce a set $\mathcal{Z}$ of “unusable” primes, which has the properties of $\{p^{\prime}\}$. Their effect is negligible.
+Pintz [11] has very recently given an elegant simplification of part of this argument, which we take advantage of in this paper, and which shows that one can take $M=5$.
+4. A modification of Ford–Green–Konyagin–Maynard–Tao
+4.1. Main results
+Given a large number $x$ we define
+(4.1)  $y\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=cx\frac{\log x\log_{3}x}{\log_{2}x},$
+where $c$ is a certain (small) fixed positive constant, and
+(4.2)  $z\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=x^{\log_{3}x/(4\log_{2}x)}.$
+We then define
+(4.3)  $\displaystyle\mathcal{S}$ $\displaystyle\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\{\text{$s$ prime}:(\log x)^{20}<s\leqslant z\},$
+(4.4)  $\displaystyle\mathcal{P}$ $\displaystyle\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\{\text{$p$ prime}:x/2<p\leqslant x\},$
+(4.5)  $\displaystyle\mathcal{Q}$ $\displaystyle\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\{\text{$q$ prime}:x<q\leqslant y\}.$
+For vectors of residue classes $\vec{a}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=(a_{s}\mathchoice{\allowbreak\mkern 2.0mu(s)}{\allowbreak\mkern 2.0mu(s)}{\mkern 2.0mu(s)}{\mkern 2.0mu(s)})_{s\,\in\,\mathcal{S}}$ and $\vec{b}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=(b_{p}\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)})_{p\,\in\,\mathcal{P}}$, we define sifted sets
+$S(\vec{a})\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\mathbb{Z}\,\setminus\,\textstyle{\bigcup_{s\,\in\,\mathcal{S}}}\,a_{s}\mathchoice{\allowbreak\mkern 2.0mu(s)}{\allowbreak\mkern 2.0mu(s)}{\mkern 2.0mu(s)}{\mkern 2.0mu(s)}\quad\text{and}\quad S(\vec{b})\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\mathbb{Z}\,\setminus\,\textstyle{\bigcup_{p\,\in\,\mathcal{P}}}\,b_{p}\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)}.$
+We note that in view of the prime number theorem (with suitably strong error term) and (4.1),
+(4.6)  $\#\mathcal{Q}=\frac{y}{\log x}\bigg(1+O\bigg(\frac{\log_{2}x}{\log x}\bigg)\bigg).$
+Finally, let $K$ be any natural number satisfying
+(4.7)  $K\leqslant\log x.$
+By (4.6), we may suppose $x$ is large enough so that $\mathcal{Q}$ contains at least $K$ primes. Since $p_{K}\ll K\log K$, we may also suppose that $p_{K}\leqslant x$. We fix any
+(4.8)  $\mathcal{H}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\{q_{1},\ldots,q_{K}\}\subseteq\mathcal{Q}\quad\text{with}\quad\#\mathcal{H}=K.$
+Note that $\mathcal{H}$, being a set of $K$ primes larger than $p_{K}$, is an admissible set.   Theorem 4.1 (Sieving for primes).
+For all sufficiently large $x$, there exist vectors of residue classes $\vec{a}=(a_{s}\mathchoice{\allowbreak\mkern 2.0mu(s)}{\allowbreak\mkern 2.0mu(s)}{\mkern 2.0mu(s)}{\mkern 2.0mu(s)})_{s\,\in\,\mathcal{S}}$ and $\vec{b}=(b_{p}\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)})_{p\,\in\,\mathcal{P}}$ such that $\mathcal{H}\subseteq S(\vec{a})\cap S(\vec{b})$ and
+(4.9)  $\#(\mathcal{Q}\cap S(\vec{a})\cap S(\vec{b}))\ll\frac{x}{\log x},$
+where the implied constant is absolute.
+The only difference between Theorem 4.1 and [4, Theorem 2] is our additional requirement that $\mathcal{H}\subseteq S(\vec{a})\cap S(\vec{b})$. Unsurprisingly, the proof of Theorem 4.1 follows that of [4, Theorem 2] very closely, even verbatim in many parts. Nevertheless, the details must be checked, and by including them here we are also able to point out the minor differences between the two proofs.
+We now introduce a set $\mathcal{Z}$ of “unusable” primes with the property that for any $p^{\prime}\in\mathcal{Z}$,
+(4.10)  $\sum_{\begin{subarray}{c}p\geqslant p^{\prime}\\
+p\in\mathcal{Z}\end{subarray}}\frac{1}{p}\ll\frac{1}{p^{\prime}}\ll\frac{1}{\log x}.$     Corollary 4.2.
+Let $C$ be a sufficiently large but fixed positive constant. For all sufficiently large $x$, there exists a vector of residue classes $(c_{p}\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)})_{p\leqslant Cx,\,p\,\not\in\,\mathcal{Z}}$ such that $\mathcal{H}=\big(\mathbb{Z}\cap(x,y]\big)\setminus\,{\textstyle\bigcup_{p\leqslant Cx,\,p\,\not\in\,\mathcal{Z}}}\,c_{p}\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)}.$
+We deduce Corollary 4.2 from Theorem 4.1 with the aid of Lemma 5.1 of [1], which is as follows.   Lemma 4.3.
+Let $\mathscr{H},\mathscr{T}$ be sets of integers, $\mathscr{P}$ a set of primes, such that for some $x\geqslant 2$, $\mathscr{H}\subseteq\mathscr{T}\subseteq[0,x^{2}]$ and $\#\{p\in\mathscr{P}:p>x\}>\#\mathscr{H}+\#\mathscr{T}$. If $\mathscr{H}$ is admissible then there exists a vector of residue classes $(\gamma_{p}\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)})_{p\,\in\,\mathscr{P}}$ such that $\mathscr{H}=\mathscr{T}\,\setminus\,{\textstyle\bigcup_{p\,\in\,\mathscr{P}}}\,\gamma_{p}\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)}.$    Deduction of Corollary 4.2.
+We choose $x$, $\vec{a}$ and $\vec{b}$ so that the conclusions of Theorem 4.1 hold, and work with the enlarged sifted sets
+$S_{\mathcal{Z}}(\vec{a})\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\mathbb{Z}\,\setminus\,\textstyle{\bigcup_{s\,\in\,\mathcal{S}\,\setminus\,\mathcal{Z}}}\,a_{s}\mathchoice{\allowbreak\mkern 2.0mu(s)}{\allowbreak\mkern 2.0mu(s)}{\mkern 2.0mu(s)}{\mkern 2.0mu(s)}\quad\text{and}\quad S_{\mathcal{Z}}(\vec{b})\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\mathbb{Z}\,\setminus\,\textstyle{\bigcup_{p\,\in\,\mathcal{P}\,\setminus\,\mathcal{Z}}}\,b_{p}\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)}.$
+Note that if $n\in S_{\mathcal{Z}}(\vec{a})\cap S_{\mathcal{Z}}(\vec{b})$, then either $n\in S(\vec{a})\cap S(\vec{b})$, $n\equiv a_{s}\mathchoice{\allowbreak\mkern 2.0mu(s)}{\allowbreak\mkern 2.0mu(s)}{\mkern 2.0mu(s)}{\mkern 2.0mu(s)}$ for some $s\in\mathcal{S}\cap\mathcal{Z}$ or $n\equiv b_{p}\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)}$ for some $p\in\mathcal{P}\cap\mathcal{Z}$. Now,
+$\sum_{s\,\in\,\mathcal{S}\cap\mathcal{Z}}\sum_{\begin{subarray}{c}n\leqslant y\\
+n\equiv a_{s}\mathchoice{\allowbreak\mkern 2.0mu(s)}{\allowbreak\mkern 2.0mu(s)}{\mkern 2.0mu(s)}{\mkern 2.0mu(s)}\end{subarray}}1\,+\sum_{p\,\in\,\mathcal{P}\cap\mathcal{Z}}\sum_{\begin{subarray}{c}n\leqslant y\\
+n\equiv b_{p}\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)}\end{subarray}}1\leqslant y\sum_{\begin{subarray}{c}p\,\in\,\mathcal{Z}\\
+p>(\log x)^{20}\end{subarray}}\frac{1}{p^{\prime}}\ll\frac{y}{(\log x)^{20}}$
+by (4.3), (4.4) and (4.10). Thus, the elements of $\mathcal{Q}\cap S_{\mathcal{Z}}(\vec{a})\cap S_{\mathcal{Z}}(\vec{b})$ that are not in $\mathcal{Q}\cap S(\vec{a})\cap S(\vec{b})$ number at most $y/(\log x)^{20}\ll x/(\log x)^{19}$ by (4.1). We conclude from (4.9) that
+(4.11)  $\#(\mathcal{Q}\cap S_{\mathcal{Z}}(\vec{a})\cap S_{\mathcal{Z}}(\vec{b}))\ll\frac{x}{\log x}.$
+Let
+$\mathcal{L}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\{\text{$\ell$ prime}:\ell\in[2,(\log x)^{20}]\cup(z,x/2]\}$
+so that $\mathcal{S}\cup\mathcal{L}\cup\mathcal{P}$ is a partition of the primes less than or equal to $x$. We define a vector of residue classes $(c_{p}\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)})_{p\leqslant x,\,p\not\in\mathcal{Z}}$ by setting
+$\displaystyle c_{p}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\begin{cases}a_{p}&p\in\mathcal{S}\,\setminus\,\mathcal{Z}\\
+b_{p}&p\in\mathcal{P}\,\setminus\,\mathcal{Z}\\
+0&p\in\mathcal{L}\,\setminus\,\mathcal{Z}.\end{cases}$
+Recalling that Theorem 4.1 gives $\mathcal{H}\subseteq S(\vec{a})\cap S(\vec{b})$, and noting that $\mathcal{H}$ consists of primes larger than $x$ by definition, we see that
+$\mathcal{H}\subseteq\mathcal{T}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\big(\mathbb{Z}\cap(x,y]\big)\setminus\,{\textstyle\bigcup_{p\leqslant x,\,p\not\in\mathcal{Z}}}\,c_{p}\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)}.$
+Now, if $n\in\mathcal{T}$ then $x<n\leqslant y$ and either
+(1)
+$n$ is divisible by a prime $p^{\prime}>x/2$,
+(2)
+$n$ is divisible by a prime $p^{\prime}\in(z,x/2]$, or
+(3)
+$n$ is $z$-smooth.
+In case (1), $n=mp^{\prime}$ for some $m\leqslant y/p^{\prime}<2y/x=o(\log x)$ by (4.1) and so, by (4.10), $m$ is not divisible by any prime in $\mathcal{Z}$ (provided $x$ is sufficiently large, as we assume). Nor is $m$ divisible by any other prime $p<2y/x$, since such primes are in $\mathcal{L}\,\setminus\,\mathcal{Z}$ and $c_{p}=0$ for such primes. Hence $m=1$, and $n$ must belong to $\mathcal{Q}\cap S_{\mathcal{Z}}(\vec{a})\cap S_{\mathcal{Z}}(\vec{b})$. Thus,
+(4.12)  $\#\{n\in\mathcal{T}:\text{(1) holds}\}\leqslant\#(\mathcal{Q}\cap S_{\mathcal{Z}}(\vec{a})\cap S_{\mathcal{Z}}(\vec{b}))\ll\frac{x}{\log x}$
+by (4.11). In case (2), the prime $p^{\prime}$ must belong to $\mathcal{Z}$, for otherwise $c_{p^{\prime}}=0$. Thus,
+(4.13)  $\#\{n\in\mathcal{T}:\text{(2) holds}\}\ll y\sum_{p>z,\,p\in\mathcal{Z}}\frac{1}{p}\ll\frac{y}{z}=o\Big(\frac{x}{\log x}\Big)$
+by (4.2) and (4.1). As shown in [4, Theorem 2 et seq.], smooth number estimates give
+(4.14)  $\#\{n\in\mathcal{T}:\text{(3) holds}\}=o\Big(\frac{x}{\log x}\Big).$
+Combining (4.12), (4.13) and (4.14), we obtain $K+\#\mathcal{T}\ll x/\log x$ in view of (4.7). We may therefore choose our constant $C$ to be large enough so that
+$\#\{\text{$p$ prime}:p\in(x,Cx],\,p\not\in\mathcal{Z}\}>K+\#\mathcal{T}.$
+(The number of primes in $\mathcal{Z}$ that belong to $(x,Cx]$ is negligible, for
+$\#\{p\in\mathcal{Z}:p\leqslant Cx\}\ll\log x,$
+as can be seen from (4.10) [write $1=p/p$ and sum dyadically].) As $\mathcal{H}$ is an admissible subset of $\mathcal{T}\subseteq(x,y]$, we must conclude, in view of Lemma 4.3, that for sufficiently large $x$ there exist residue classes $c_{p}\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)}$ for $p\in(x,Cx]$, $p\not\in\mathcal{Z}$, such that
+$\mathcal{H}=\mathcal{T}\,\setminus\,{\textstyle\bigcup_{p\,\in\,(x,Cx],\,p\,\not\in\,\mathcal{Z}}}\,c_{p}\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)}=\big(\mathbb{Z}\cap(x,y]\big)\setminus\,{\textstyle\bigcup_{p\leqslant Cx,\,p\,\not\in\,\mathcal{Z}}}\,c_{p}\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)}.$
+∎
+In order to prove Theorem 4.1 we must first establish the following result, which is analogous to [4, Theorem 4].   Theorem 4.4 (Random construction).
+Let $x$ be sufficiently large. There exists a positive number $C$ with
+(4.15)  $C\asymp\frac{1}{c},$
+the implied constants being independent of $c$, a set of positive integers $\{h_{1},\ldots,h_{r}\}$ with $r\leqslant\sqrt{\log x}$, and random vectors $\vec{\boldsymbol{a}}=(\boldsymbol{a}_{s}\mathchoice{\allowbreak\mkern 2.0mu(s)}{\allowbreak\mkern 2.0mu(s)}{\mkern 2.0mu(s)}{\mkern 2.0mu(s)})_{s\,\in\,\mathcal{S}}$ and $\vec{\boldsymbol{n}}=(\boldsymbol{n}_{p})_{p\,\in\,\mathcal{P}}$ of residue classes $\boldsymbol{a}_{s}\mathchoice{\allowbreak\mkern 2.0mu(s)}{\allowbreak\mkern 2.0mu(s)}{\mkern 2.0mu(s)}{\mkern 2.0mu(s)}$ and integers $\boldsymbol{n}_{p}$ respectively, satisfying the following.
+(i)
+For every $\vec{a}=(a_{s}\mathchoice{\allowbreak\mkern 2.0mu(s)}{\allowbreak\mkern 2.0mu(s)}{\mkern 2.0mu(s)}{\mkern 2.0mu(s)})_{s\in\mathcal{S}}$ in the essential range of $\vec{\boldsymbol{a}}$, we have
+$\mathcal{H}\cap a_{s}\mathchoice{\allowbreak\mkern 2.0mu(s)}{\allowbreak\mkern 2.0mu(s)}{\mkern 2.0mu(s)}{\mkern 2.0mu(s)}=\emptyset\quad(s\in\mathcal{S}).$
+(ii)
+For every $\vec{n}=(n_{p}\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)})_{p\in\mathcal{P}}$ in the essential range of $\vec{\boldsymbol{n}}$, we have
+$\mathcal{H}\cap n_{p}\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)}=\emptyset\quad(p\in\mathcal{P}).$
+(iii)
+For every $\vec{a}$ in the essential range of $\vec{\boldsymbol{a}}$, we have
+$\mathbb{P}(q\in\boldsymbol{e}_{p}(\vec{a})\mid\vec{\boldsymbol{a}}=\vec{a})\leqslant x^{-3/5}\quad(p\in\mathcal{P}),$
+where $\boldsymbol{e}_{p}(\vec{a})\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\{\boldsymbol{n}_{p}+h_{i}p:i\leqslant r\}\cap\mathcal{Q}\cap S(\vec{a})$.
+(iv)
+With probability $1-o(1)$, we have
+(4.16)  $\#(\mathcal{Q}\cap S(\vec{\boldsymbol{a}}))\sim 80cx\frac{\log_{2}x}{\log x}.$
+(v)
+Call an element $\vec{a}$ in the essential range of $\vec{\boldsymbol{a}}$ “good” if, for all but at most $\frac{x}{\log x\log_{2}x}$ elements $q\in\mathcal{Q}\cap S(\vec{a})$, one has
+(4.17)  $\sum_{p\in\mathcal{P}}\mathbb{P}(q\in\boldsymbol{e}_{p}(\vec{a})\mid\vec{\boldsymbol{a}}=\vec{a})=C+O_{\leqslant}\bigg(\frac{1}{(\log_{2}x)^{2}}\bigg).$
+Then $\vec{\boldsymbol{a}}$ is good with probability $1-o(1)$.
+4.2. Proof of Theorem 4.4
+Let $x,c,y,z,\mathcal{S},\mathcal{P},\mathcal{Q},K$ and $\mathcal{H}$ be as in Theorem 4.4. We set
+(4.18)  $r\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\lfloor(\log x)^{1/5}\rfloor$
+and let $\{h_{1},\ldots,h_{r}\}$ be the admissible set with $h_{i}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=(2i-1)^{2}$ for $i\leqslant r$. Our first lemma is a special case of [4, Theorem 5].   Lemma 4.5 (Existence of a good sieve weight).
+There exist positive quantities
+(4.19)  $\tau\geqslant x^{o(1)}\quad\text{and}\quad u\asymp\log_{2}x,$
+and a function $w:\mathcal{P}\times\mathbb{Z}\to\mathbb{R}^{+}$ supported on $\mathcal{P}\times[-y,y]$, satisfying the following.
+(i)
+Uniformly for $p\in\mathcal{P}$,
+(4.20)  $\sum_{n\in\mathbb{Z}}w(p,n)=\bigg(1+O\bigg(\frac{1}{(\log_{2}x)^{10}}\bigg)\bigg)\tau\frac{y}{(\log x)^{r}}.$
+(ii)
+Uniformly for $q\in\mathcal{Q}$ and $i\leqslant r$,
+(4.21)  $\sum_{p\in\mathcal{P}}w(p,q-h_{i}p)=\bigg(1+O\bigg(\frac{1}{(\log_{2}x)^{10}}\bigg)\bigg)\tau\frac{u}{r}\frac{x}{2(\log x)^{r}}.$
+(iii)
+Uniformly for $(p,n)\in\mathcal{P}\times\mathbb{Z}$,
+(4.22)  $w(p,n)=O\big(x^{1/3+o(1)}\big).$
+We choose $\tau$, $u$ and $w:\mathcal{P}\times\mathbb{Z}\to\mathbb{R}^{+}$ according to Lemma 4.5, and define $w_{\mathcal{H}}:\mathcal{P}\times\mathbb{Z}\to\mathbb{R}^{+}$ by setting
+$w_{\mathcal{H}}(p,n)\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\begin{cases}w(p,n)&\text{if $\mathcal{H}\cap n\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)}=\emptyset$}\\
+0&\text{otherwise.}\end{cases}$     Lemma 4.6.
+Statements (i), (ii) and (iii) of Lemma 4.5 all hold with $w_{\mathcal{H}}$ in place of $w$, provided the hypothesis $q\in\mathcal{Q}$ in (ii) is replaced by the hypothesis $q\in\mathcal{Q}\setminus\mathcal{H}$.    Proof.
+We only need to consider (i) and (ii). For every $p\in\mathcal{P}$ we have
+$\displaystyle 0\leqslant\sum_{n\in\mathbb{Z}}(w(p,n)-w_{\mathcal{H}}(p,n))\leqslant\sum_{j=1}^{K}\sum_{\begin{subarray}{c}|n|\leqslant y\\
+n\equiv q_{j}\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)}\end{subarray}}w(p,n)\ll x^{1/3+o(1)}y/p\ll x^{-2/3+o(1)}y,$
+which gives the analog of (4.20) for $w_{\mathcal{H}}$ in view of (4.19). For every $q\in\mathcal{Q}\setminus\mathcal{H}$ and $i\leqslant r$, we see similarly that
+$\displaystyle 0$ $\displaystyle\leqslant\sum_{p\in\mathcal{P}}(w(p,q-h_{i}p)-w_{\mathcal{H}}(p,q-h_{i}p))$
+$\displaystyle\hskip 45.0pt\leqslant x^{1/3+o(1)}\sum_{j=1}^{K}\sum_{q-h_{i}p\equiv q_{j}\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)}}1\leqslant x^{1/3+o(1)}\sum_{j=1}^{K}\sum_{p\mid q-q_{j}}1\ll x^{1/3+o(1)},$
+which gives the analog of (4.21). ∎
+For each $p\in\mathcal{P}$, let $\tilde{\boldsymbol{n}}_{p}$ denote the random integer with probability density
+$\mathbb{P}(\tilde{\boldsymbol{n}}_{p}=n)\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\frac{w_{\mathcal{H}}(p,n)}{\sum_{n^{\prime}\in\mathbb{Z}}w_{\mathcal{H}}(p,n^{\prime})}$
+for all $n\in\mathbb{Z}$. Using Lemma 4.6, we verify that
+(4.23)  $\sum_{p\in\mathcal{P}}\mathbb{P}(q=\tilde{\boldsymbol{n}}_{p}+h_{i}p)=\mathbf{1}_{\mathcal{Q}\setminus\mathcal{H}}(q)\bigg(1+O\bigg(\frac{1}{(\log_{2}x)^{10}}\bigg)\bigg)\frac{u}{r}\frac{x}{2y}\quad(q\in\mathcal{Q},i\leqslant r),$
+(4.24)  $\mathbb{P}(\tilde{\boldsymbol{n}}_{p}=n)\ll x^{-2/3+o(1)}\quad(p\in\mathcal{P},n\in\mathbb{Z})$
+and
+(4.25)  $\mathbb{P}(\mathcal{H}\cap\tilde{\boldsymbol{n}}_{p}\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)}\neq\emptyset)=0\quad(p\in\mathcal{P}).$
+By (4.24), the analog of (4.23) holds with a single prime deleted from $\mathcal{P}$.
+We choose the random vector $\vec{\boldsymbol{a}}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=(\boldsymbol{a}_{s}\mathchoice{\allowbreak\mkern 2.0mu(s)}{\allowbreak\mkern 2.0mu(s)}{\mkern 2.0mu(s)}{\mkern 2.0mu(s)})_{s\in\mathcal{S}}$ by selecting each $\boldsymbol{a}_{s}\mathchoice{\allowbreak\mkern 2.0mu(s)}{\allowbreak\mkern 2.0mu(s)}{\mkern 2.0mu(s)}{\mkern 2.0mu(s)}$ uniformly at random from
+(4.26)  $\Omega_{\mathcal{H}}(s)\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=(\mathbb{Z}/s\mathbb{Z})\setminus\{q\mathchoice{\allowbreak\mkern 2.0mu(s)}{\allowbreak\mkern 2.0mu(s)}{\mkern 2.0mu(s)}{\mkern 2.0mu(s)}:q\in\mathcal{H}\},$
+independently in $s$ and independently of the $\tilde{\boldsymbol{n}}_{p}$. Note, then, that for any random vector $\vec{\boldsymbol{a}}$, $\mathcal{H}\subseteq S(\vec{\boldsymbol{a}})$.
+The sifted set $S(\vec{\boldsymbol{a}})$ is a random periodic subset of $\mathbb{Z}$ with density
+$\sigma_{\mathcal{H}}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\prod_{s\in\mathcal{S}}\bigg(1-\frac{1}{\#\Omega_{\mathcal{H}}(s)}\bigg).$
+Let us compare $\sigma_{\mathcal{H}}$ with the quantity
+$\sigma\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\prod_{s\in\mathcal{S}}\bigg(1-\frac{1}{s}\bigg)$
+defined in [4]. As $(\log x)^{20}-\log x\leqslant s-K\leqslant\#\Omega_{\mathcal{H}}(s)\leqslant s$ (cf. (4.3) and (4.7)), one may verify, in a straightforward manner, that
+(4.27)  $\sigma_{\mathcal{H}}=\sigma\bigg(1+O\bigg(\frac{1}{(\log x)^{19}}\bigg)\bigg).$
+Consequently, in the estimates that follow, $\sigma_{\mathcal{H}}$ and $\sigma$ are interchangeable.
+As noted in [4], by the prime number theorem (with suitably strong error term), (4.2) and (4.3),
+$\sigma=\bigg(1+O\bigg(\frac{1}{(\log_{2}x)^{10}}\bigg)\bigg)\frac{80\log_{2}x}{\log x\log_{3}x/\log_{2}x},$
+so by (4.1) we have
+(4.28)  $\sigma y=\bigg(1+O\bigg(\frac{1}{(\log_{2}x)^{10}}\bigg)\bigg)80cx\log_{2}x.$
+Also, by (4.18) we have
+(4.29)  $\sigma^{r}=x^{o(1)}.$
+Let
+(4.30)  $X_{p}(\vec{a})\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\mathbb{P}(\tilde{\boldsymbol{n}}_{p}+h_{i}p\in S(\vec{a})\,\,\hbox{for all}\,\,i\leqslant r)$
+and
+(4.31)  $\mathcal{P}(\vec{a})\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\bigg\{p\in\mathcal{P}:X_{p}(\vec{a})=\bigg(1+O_{\leqslant}\bigg(\frac{1}{(\log x)^{6}}\bigg)\bigg)\sigma^{r}\bigg\}.$
+It will transpire that with probability $1-o(1)$, most primes in $\mathcal{P}$ lie in $\mathcal{P}(\vec{\boldsymbol{a}})$.
+We now define $\boldsymbol{n}_{p}$ in a slightly complicated way. Let
+$Z_{p}(\vec{a};n)\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\mathbf{1}_{(n+h_{j}p\,\in\,S(\vec{a})\,\,\forall j\leqslant r)}\mathbb{P}(\tilde{\boldsymbol{n}}_{p}=n).$
+Suppose we are in the event that $\vec{\boldsymbol{a}}=\vec{a}$. If $p\in\mathcal{P}\,\setminus\,\mathcal{P}(\vec{a})$, we set $\boldsymbol{n}_{p}=0$. Otherwise, let $\boldsymbol{n}_{p}$ be the random integer with
+(4.32)  $\mathbb{P}(\boldsymbol{n}_{p}=n\mid\vec{\boldsymbol{a}}=\vec{a})=\frac{Z_{p}(\vec{a};n)}{X_{p}(\vec{a})},$
+with the $\boldsymbol{n}_{p}$ jointly conditionally independent on the event $\vec{\boldsymbol{a}}=\vec{a}$. (We easily verify that $\sum_{n\in\mathbb{Z}}Z_{p}(\vec{a};n)=X_{p}(\vec{a})$, so that (4.32) makes sense.)   Deduction of Theorem 4.4 (i) – (iii).
+Let $p\in\mathcal{P}$. We claim that
+$\mathbb{P}(\mathcal{H}\cap\boldsymbol{n}_{p}\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)}\neq\emptyset)=0.$
+To prove the claim it suffices to show $\mathbb{P}(\mathcal{H}\cap\boldsymbol{n}_{p}\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)}\neq\emptyset\mid\vec{\boldsymbol{a}}=\vec{a})=0$ for every $\vec{a}$. This is easily checked if $p\not\in\mathcal{P}(\vec{a})$, since $\mathcal{H}\cap 0\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)}\subseteq\mathcal{Q}\cap 0\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)}=\emptyset$; otherwise
+$\mathbb{P}(\mathcal{H}\cap\boldsymbol{n}_{p}\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)}\neq\emptyset\mid\vec{\boldsymbol{a}}=\vec{a})\leqslant\frac{\mathbb{P}(\mathcal{H}\cap\tilde{\boldsymbol{n}}_{p}\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)}\neq\emptyset)}{X_{p}(\vec{a})}=0.$
+We see that Theorem 4.4 (i) and (ii) hold and we can now prove Theorem 4.4 (iii). Given $\vec{a}$ in the essential range of $\vec{\boldsymbol{a}}$, and $q\in\mathcal{Q}\cap S(\vec{a})$, we have
+$\mathbb{P}(q\in\boldsymbol{e}_{p}(\vec{a})\mid\vec{\boldsymbol{a}}=\vec{a})\leqslant\mathbb{P}(\boldsymbol{n}_{p}+h_{i}p=q\,\,\hbox{for some}\,\,i\leqslant r\mid\vec{\boldsymbol{a}}=\vec{a}).$
+The right-hand side is $0$ if $p\not\in\mathcal{P}(\vec{a})$. Otherwise,
+$\displaystyle\mathbb{P}(q\in\boldsymbol{e}_{p}(\vec{a})\mid\vec{\boldsymbol{a}}=\vec{a})$ $\displaystyle\leqslant r\max_{n\in\mathbb{Z}}\mathbb{P}(\boldsymbol{n}_{p}=n\mid\vec{\boldsymbol{a}}=\vec{a})\ll r\sigma^{-r}\max_{n\in\mathbb{Z}}\mathbb{P}(\tilde{\boldsymbol{n}}_{p}=n)$
+$\displaystyle\ll x^{-2/3+o(1)}.$
+(Here, we have used (4.18), (4.24) and (4.29).) ∎
+The following lemma is analogous to [4, Lemma 6.1].   Lemma 4.7.
+Let $n_{1},\ldots,n_{t}$ be distinct integers of magnitude $x^{O(1)}$, $t\leqslant\log x$, such that $\mathcal{H}\cap\{n_{1},\ldots,n_{t}\}=\emptyset$. Then for all sufficiently large $x$,
+$\mathbb{P}(n_{1},\ldots,n_{t}\in S(\vec{\boldsymbol{a}}))=\bigg(1+O\bigg(\frac{1}{(\log x)^{16}}\bigg)\bigg)\sigma^{t},$
+where the implied constant is absolute.    Proof.
+For $s\in\mathcal{S}$, let $t_{s}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\#(\Omega_{\mathcal{H}}(s)\cap\{n_{1}\mathchoice{\allowbreak\mkern 2.0mu(s)}{\allowbreak\mkern 2.0mu(s)}{\mkern 2.0mu(s)}{\mkern 2.0mu(s)},\ldots,n_{t}\mathchoice{\allowbreak\mkern 2.0mu(s)}{\allowbreak\mkern 2.0mu(s)}{\mkern 2.0mu(s)}{\mkern 2.0mu(s)}\})$. We have
+$\mathbb{P}(n_{1},\ldots,n_{t}\in S(\vec{\boldsymbol{a}}))=\prod_{s\in\mathcal{S}}\bigg(1-\frac{t_{s}}{\#\Omega_{\mathcal{H}}(s)}\bigg).$
+Note that for $s\in\mathcal{S}$, $1-t_{s}/\#\Omega_{\mathcal{H}}(s)=1+O\left(t/s\right)=1+O\left(1/(\log x)^{19}\right)$.
+Let $\mathcal{S}^{\prime}$ be the set of primes $s\in\mathcal{S}$ such that either $n_{i}\equiv n_{j}\mathchoice{\allowbreak\mkern 2.0mu(s)}{\allowbreak\mkern 2.0mu(s)}{\mkern 2.0mu(s)}{\mkern 2.0mu(s)}$ for some $i\neq j$ or $\mathcal{H}\cap n_{i}\mathchoice{\allowbreak\mkern 2.0mu(s)}{\allowbreak\mkern 2.0mu(s)}{\mkern 2.0mu(s)}{\mkern 2.0mu(s)}\neq\emptyset$ for some $i$. For $i\neq j$ we have $1\leqslant|n_{i}-n_{j}|\ll x^{O(1)}$, so $n_{i}-n_{j}$ has at most $O(\log x)$ prime divisors. Similarly, for each $i$ and $j$, $n_{i}-q_{j}$ has at most $O(\log x)$ prime divisors. We see that $|\mathcal{S}^{\prime}|\ll(t^{2}+tK)\log x\ll(\log x)^{3}$ (cf. (4.7)), and
+$\displaystyle\prod_{s\in\mathcal{S}^{\prime}}\bigg(1-\frac{t}{\#\Omega_{\mathcal{H}}(s)}\bigg)^{-1}\bigg(1-\frac{t_{s}}{\#\Omega_{\mathcal{H}}(s)}\bigg)$
+$\displaystyle\hskip 30.0pt=\prod_{s\in\mathcal{S}^{\prime}}\bigg(1+O\bigg(\frac{1}{(\log x)^{19}}\bigg)\bigg)^{|\mathcal{S}^{\prime}|}=1+O\bigg(\frac{1}{(\log x)^{16}}\bigg).$
+For $s\in\mathcal{S}\,\setminus\,\mathcal{S}^{\prime}$ we have $t_{s}=t$. Thus,
+$\displaystyle\prod_{s\in\mathcal{S}}\bigg(1-\frac{t_{s}}{\#\Omega_{\mathcal{H}}(s)}\bigg)$ $\displaystyle=\bigg(1+O\bigg(\frac{1}{(\log x)^{16}}\bigg)\bigg)\prod_{s\in\mathcal{S}}\bigg(1-\frac{t}{\#\Omega_{\mathcal{H}}(s)}\bigg)$
+$\displaystyle=\bigg(1+O\bigg(\frac{1}{(\log x)^{16}}\bigg)\bigg)\sigma^{t}\prod_{s\in\mathcal{S}}\bigg(1+O\bigg(\frac{t^{2}}{s^{2}}\bigg)\bigg)$
+$\displaystyle=\sigma^{t}\bigg(1+O\bigg(\frac{1}{(\log x)^{16}}\bigg)\bigg).$
+∎    Deduction of Theorem 4.4 (iv).
+Let $\mathcal{R}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\mathcal{Q}\setminus\mathcal{H}$. Recalling (4.8) and (4.7), we have
+(4.33)  $\#(\mathcal{Q}\cap S(\vec{\boldsymbol{a}}))=\#(\mathcal{R}\cap S(\vec{\boldsymbol{a}}))+K=\#(\mathcal{R}\cap S(\vec{\boldsymbol{a}}))+O_{\leqslant}(\log x).$
+Let $X\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\sum_{q\in\mathcal{R}}\mathbf{1}_{q\in S(\vec{\boldsymbol{a}})}.$ We have
+$\mathbb{E}X=\sum_{q\in\mathcal{R}}\mathbb{P}(q\in S(\vec{\boldsymbol{a}}))=(\#\mathcal{R})\sigma\bigg(1+O\bigg(\frac{1}{(\log x)^{16}}\bigg)\bigg)$
+from Lemma 4.7. Note that by (4.6) we have
+$(\#\mathcal{Q})\sigma=\frac{\sigma y}{\log x}\bigg(1+O\bigg(\frac{\log_{2}x}{\log x}\bigg)\bigg).$
+By (4.33), the same estimate holds for $(\#\mathcal{R})\sigma$, and
+(4.34)  $\mathbb{E}\#(\mathcal{Q}\cap S(\vec{\boldsymbol{a}}))=\frac{\sigma y}{\log x}\bigg(1+O\bigg(\frac{\log_{2}x}{\log x}\bigg)\bigg).$
+We similarly have
+$\displaystyle\mathbb{E}X^{2}$ $\displaystyle=\sum_{q_{1}\in\mathcal{R}}\sum_{q_{2}\in\mathcal{R}}\mathbf{1}_{q_{1},q_{2}\in S(\vec{\boldsymbol{a}})}$
+$\displaystyle=\sum_{\begin{subarray}{c}(q_{1},q_{2})\in\mathcal{R}^{2}\\
+q_{1}\neq q_{2}\end{subarray}}\sigma^{2}\bigg(1+O\bigg(\frac{1}{(\log x)^{16}}\bigg)\bigg)+\sum_{q\in\mathcal{R}}\sigma\bigg(1+O\bigg(\frac{1}{(\log x)^{16}}\bigg)\bigg)$
+$\displaystyle=\sigma^{2}(\#\mathcal{R})^{2}\bigg(1+O\bigg(\frac{1}{(\log x)^{16}}\bigg)\bigg).$
+Thus,
+(4.35)  $\mathbb{E}(X-\mathbb{E}X)^{2}=\mathbb{E}X^{2}-(\mathbb{E}X)^{2}\ll\frac{\sigma^{2}(\#\mathcal{R})^{2}}{(\log x)^{16}}.$
+Now we use Chebyshev’s inequality:
+(4.36)  $\displaystyle\begin{split}\mathbb{P}\big(|X-\mathbb{E}X|>(\#\mathcal{R})\sigma(\log x)^{-3}\big)&\leqslant(\#\mathcal{R})^{-2}\sigma^{-2}(\log x)^{6}\,\mathbb{E}(X-\mathbb{E}X)^{2}\\
+&\ll\frac{1}{(\log x)^{10}}.\end{split}$
+Recalling (4.33) again we get
+$\#(\mathcal{Q}\cap S(\vec{\boldsymbol{a}}))=\frac{\sigma y}{\log x}\bigg(1+O\bigg(\frac{\log_{2}x}{\log x}\bigg)\bigg)$
+with probability $1-O((\log x)^{-10})$, and Theorem 4.4 (iv) follows on recalling that, by (4.28), $\sigma y/\log x\sim 80cx\log_{2}x/\log x.$ ∎    Lemma 4.8.
+(i) With probability $1-O\big(\frac{1}{\log x}\big)$, $\mathcal{P}(\vec{\boldsymbol{a}})$ contains all but $O\big(\frac{\#\mathcal{P}}{(\log x)^{3}}\big)$ of the primes in $\mathcal{P}$. (ii) We have
+$\mathbb{E}\,\#\mathcal{P}(\vec{\boldsymbol{a}})=(\#\mathcal{P})\bigg(1+O\bigg(\frac{1}{(\log x)^{4}}\bigg)\bigg).$      Proof.
+We have
+$\displaystyle\mathbb{E}\,X_{p}(\vec{\boldsymbol{a}})$ $\displaystyle=\sum_{n\in\mathbb{Z}}\mathbb{P}(\tilde{\boldsymbol{n}}_{p}=n)\mathbb{P}(n+h_{i}p\in S(\vec{\boldsymbol{a}})\,\,\forall i\leqslant r)$
+$\displaystyle=\sum_{n\in\mathbb{Z}}\mathbb{P}(\tilde{\boldsymbol{n}}_{p}=p)\sigma^{r}\bigg(1+O\bigg(\frac{1}{(\log x)^{16}}\bigg)\bigg)$
+$\displaystyle=\sigma^{r}\bigg(1+O\bigg(\frac{1}{(\log x)^{16}}\bigg)\bigg).$
+(For the second step, we supplement Lemma 4.7 with the observation that $\mathbb{P}(\boldsymbol{n}_{p}=n)=0$ whenever $n+h_{i}p\in\mathcal{H}$ for some $i\leqslant r$.)
+Let $\tilde{\boldsymbol{n}}_{p}^{(1)}$ and $\tilde{\boldsymbol{n}}_{p}^{(2)}$ be independent random variables having the same probability distribution as $\tilde{\boldsymbol{n}}_{p}$. Then
+$\displaystyle X_{p}(\vec{\boldsymbol{a}})^{2}$ $\displaystyle=\mathbb{P}\big(\tilde{\boldsymbol{n}}_{p}^{(1)}\in S(\vec{\boldsymbol{a}})\,\,\forall i\leqslant r\big)\mathbb{P}\big(\tilde{\boldsymbol{n}}_{p}^{(2)}\in S(\vec{\boldsymbol{a}})\,\,\forall i\leqslant r\big)$
+$\displaystyle=\mathbb{P}\big(\tilde{\boldsymbol{n}}_{p}^{(l)}\in S(\vec{\boldsymbol{a}})\,\,\forall l\leqslant 2,i\leqslant r\big).$
+Arguing as above,
+$\mathbb{E}X_{p}(\vec{\boldsymbol{a}})^{2}=\sum_{n_{1}\in\mathbb{Z}}\sum_{n_{2}\in\mathbb{Z}}\mathbb{P}\big(\tilde{\boldsymbol{n}}_{p}^{(1)}=n_{1}\big)\mathbb{P}\big(\tilde{\boldsymbol{n}}_{p}^{(2)}=n_{2}\big)\sigma^{t(n_{1},n_{2})}\bigg(1+O\bigg(\frac{1}{(\log x)^{16}}\bigg)\bigg),$
+where $t(n_{1},n_{2})$ is the number of distinct integers $n_{l}+h_{i}p$ ($l\leqslant 2$, $i\leqslant r$).
+Now fix $n_{1}$. There are less than $r^{2}$ values of $n_{2}$ for which $t(n_{1},n_{2})\neq 2r$. Since $\mathbb{P}(\boldsymbol{n}_{p}^{(2)}=n_{2})\ll x^{-2/3+o(1)}$ (cf. (4.24)), we obtain
+$\displaystyle\mathbb{E}X_{p}(\vec{\boldsymbol{a}})^{2}$
+$\displaystyle\hskip 15.0pt=\sum_{n_{1}\in\mathbb{Z}}\mathbb{P}(\tilde{\boldsymbol{n}}_{p}^{(1)}=n_{1})\bigg\{\sigma^{r}\bigg(1+O\bigg(\frac{1}{(\log x)^{16}}\bigg)\bigg)\bigg(1-O\bigg(\frac{1}{x^{1/2}}\bigg)\bigg)+O\bigg(\frac{1}{x^{1/2}}\bigg)\bigg\}$
+$\displaystyle\hskip 15.0pt=\sigma^{2r}\bigg(1+O\bigg(\frac{1}{(\log x)^{16}}\bigg)\bigg).$
+Arguing as in (4.35), (4.36),
+$\mathbb{P}\Big(|X_{p}(\vec{\boldsymbol{a}})-\big(1+O\big({\textstyle\frac{1}{(\log x)^{16}}}\big)\big)\sigma^{r}|>{\textstyle\frac{1}{2}\frac{{\displaystyle\sigma^{r}}}{(\log x)^{6}}}\Big)\ll\frac{1}{(\log x)^{4}}.$
+Thus, with probability $1-O\big(1/(\log x)^{4}\big)$, we have
+$X_{p}(\vec{\boldsymbol{a}})=\bigg(1+O_{\leqslant}\bigg(\frac{1}{(\log x)^{6}}\bigg)\bigg)\sigma^{r},$
+that is, $p\in\mathcal{P}(\vec{\boldsymbol{a}})$. Moreover,
+$\displaystyle\frac{\#\mathcal{P}}{(\log x)^{3}}\mathbb{P}\Big({\textstyle\sum_{p\in\mathcal{P}}}\mathbf{1}_{p\not\in\mathcal{P}(\vec{\boldsymbol{a}})}>{\textstyle\frac{\#\mathcal{P}}{(\log x)^{3}}}\Big)$
+$\displaystyle\hskip 60.0pt\leqslant\mathbb{E}\,\Big(\sum_{p\in\mathcal{P}}\mathbf{1}_{p\not\in\mathcal{P}(\vec{\boldsymbol{a}})}\Big)=\sum_{p\in\mathcal{P}}\mathbb{P}(p\not\in\mathcal{P}(\vec{\boldsymbol{a}}))\ll\frac{\#\mathcal{P}}{(\log x)^{4}}.$
+So with probability $1-\big(1/\log x\big)$, $\mathcal{P}(\vec{\boldsymbol{a}})$ contains all but $O\big(\frac{\#\mathcal{P}}{(\log x)^{3}}\big)$ of the primes $p\in\mathcal{P}$. Finally,
+$\mathbb{E}\,\#\mathcal{P}(\vec{\boldsymbol{a}})=\sum_{p\in\mathcal{P}}\mathbb{P}(p\in\mathcal{P}(\vec{\boldsymbol{a}}))=(\#\mathcal{P})\bigg(1+O\bigg(\frac{1}{(\log x)^{4}}\bigg)\bigg).$
+∎    Lemma 4.9.
+Let $q\in\mathcal{Q}$ and let $\vec{a}$ be in the essential range of $\vec{\boldsymbol{a}}$. Then
+(4.37)  $\sigma^{-r}\sum_{i=1}^{r}\sum_{p\,\in\,\mathcal{P}(\vec{a})}Z_{p}(\vec{a};q-h_{i}p)=\big(1+O\bigg(\frac{1}{(\log x)^{6}}\bigg)\bigg)\sum_{p\,\in\,\mathcal{P}}\mathbb{P}(q\in\boldsymbol{e}_{p}(\vec{a})\mid\vec{\boldsymbol{a}}=\vec{a}).$      Proof.
+Recalling (4.32), the left-hand side of (4.37) is
+$\displaystyle\sigma^{-r}\sum_{i=1}^{r}\sum_{p\,\in\,\mathcal{P}(\vec{a})}X_{p}(\vec{a})\mathbb{P}(\boldsymbol{n}_{p}=q-h_{i}p\mid\vec{\boldsymbol{a}}=\vec{a})$
+$\displaystyle\hskip 60.0pt=\bigg(1+O\bigg(\frac{1}{(\log x)^{6}}\bigg)\bigg)\sigma^{-r}\sum_{i=1}^{r}\sum_{p\,\in\,\mathcal{P}(\vec{a})}\mathbb{P}(\boldsymbol{n}_{p}=q-h_{i}p\mid\vec{\boldsymbol{a}}=\vec{a}).$
+Since $q-h_{i}p\neq\boldsymbol{n}_{p}$ if $p\not\in\mathcal{P}(\vec{a})$, we may rewrite this as
+$\bigg(1+O\bigg(\frac{1}{(\log x)^{6}}\bigg)\bigg)\sigma^{-r}\sum_{i=1}^{r}\sum_{p\,\in\,\mathcal{P}}\mathbb{P}(\boldsymbol{n}_{p}=q-h_{i}p\mid\vec{\boldsymbol{a}}=\vec{a}),$
+and the lemma follows. ∎
+It is convenient to write
+$U(q,\vec{a})\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\sigma^{-r}\sum_{i=1}^{r}\sum_{p\,\in\,\mathcal{P}}Z_{p}(\vec{a};q-h_{i}p).$     Lemma 4.10.
+We have
+(4.38)  $\mathbb{E}\,\Big(\sum_{q\in\mathcal{Q}\cap S(\vec{\boldsymbol{a}})}\sigma^{r}U(q,\vec{\boldsymbol{a}})\Big)=\bigg(1+O\bigg(\frac{1}{(\log_{2}x)^{10}}\bigg)\bigg)\frac{\sigma y}{\log x}\frac{\sigma^{r-1}ux}{2y}$
+and
+(4.39)  $\mathbb{E}\,\Big(\sum_{q\in\mathcal{Q}\cap S(\vec{\boldsymbol{a}})}\sigma^{r}U(q,\vec{\boldsymbol{a}})^{2}\Big)=\bigg(1+O\bigg(\frac{1}{(\log_{2}x)^{10}}\bigg)\bigg)\frac{\sigma y}{\log x}\bigg(\frac{\sigma^{r-1}ux}{2y}\bigg)^{2}.$      Proof.
+We begin with (4.39). Let $\tilde{\boldsymbol{n}}_{p}^{(1)}$ and $\tilde{\boldsymbol{n}}_{p}^{(2)}$ be independent copies of $\tilde{\boldsymbol{n}}_{p}$ that are also independent of $\vec{\boldsymbol{a}}$. We observe that for any $n_{1},n_{2}$, and $p_{1},p_{2}\in\mathcal{P}$,
+$Z_{p_{1}}(\vec{\boldsymbol{a}};n_{1})Z_{p_{2}}(\vec{\boldsymbol{a}};n_{2})=\mathbf{1}_{(n_{l}+h_{j}p_{l}\,\in\,S(\vec{\boldsymbol{a}})\,\,\forall l\leqslant 2,\,j\leqslant r)}\,\mathbb{P}(\tilde{\boldsymbol{n}}_{p}^{(1)}=n_{1})\mathbb{P}(\tilde{\boldsymbol{n}}_{p}^{(2)}=n_{2}).$
+The left-hand side of (4.39) is thus
+(4.40)  $\displaystyle\begin{split}&\mathbb{E}\,\Big(\sum_{q\in\mathcal{Q}\cap S(\vec{\boldsymbol{a}})}\,\sum_{i_{1},i_{2}=1}^{r}\,\sum_{p_{1},p_{2}\in\mathcal{P}}Z_{p_{1}}(\vec{\boldsymbol{a}};q-h_{i_{1}}p_{1})Z_{p_{2}}(\vec{\boldsymbol{a}};q-h_{i_{2}}p_{2})\Big)\\
+&=\sum_{q\in\mathcal{Q}}\,\sum_{i_{1},i_{2}=1}^{r}\big(\mathbb{P}(q+(h_{j}-h_{i_{l}})p_{l}\in S(\vec{\boldsymbol{a}})\,\,\forall l\leqslant 2,j\leqslant r)\\
+&\hskip 90.0pt\times\mathbb{P}(\tilde{\boldsymbol{n}}_{p_{1}}^{(1)}=q-h_{i_{1}}p_{1})\mathbb{P}(\tilde{\boldsymbol{n}}_{p_{2}}^{(2)}=q-h_{i_{2}}p_{2})\big).\end{split}$
+(For $q\in\mathcal{Q}$, the event $q+(h_{j}-h_{i_{l}})p_{l}\in S(\vec{\boldsymbol{a}})\,\,\forall l\leqslant 2,j\leqslant r$ is identical to the event $q\in\mathcal{Q}\cap S(\vec{\boldsymbol{a}})$, $q+(h_{j}-h_{i_{l}})p_{l}\in S(\vec{\boldsymbol{a}})\,\,\forall l\leqslant 2,j\leqslant r$.)
+Let $\Sigma_{1},\Sigma_{2}$ be the contributions to the right-hand side of (4.40) from $p_{1}\neq p_{2}$, respectively $p_{1}=p_{2}$.
+Fix $p_{1},p_{2}$ in $\mathcal{P}$ with $p_{1}\neq p_{2}$, and fix $i_{1},i_{2}\leqslant r$. The number of distinct integers $q+(h_{j}-h_{i_{l}})p_{l}$ ($l\leqslant 2,j\leqslant r$) is $2r-1$ since $(h_{j}-h_{i_{1}})p_{1}\neq(h_{j}-h_{i_{2}})p_{2}$ for $i_{1}\neq j$. Hence
+(4.41)  $\begin{split}&\mathbb{P}(q+(h_{j}-h_{i_{l}})p_{l}\in S(\vec{\boldsymbol{a}})\,\,\forall l\leqslant 2,j\leqslant r)\mathbb{P}(\tilde{\boldsymbol{n}}_{p}^{(1)}=q-h_{i_{1}}p_{1})\mathbb{P}(\tilde{\boldsymbol{n}}_{p}^{(2)}=q-h_{i_{2}}p_{2})\\
+&\hskip 30.0pt=\bigg(1+O\bigg(\frac{1}{(\log x)^{16}}\bigg)\bigg)\sigma^{2r-1}\mathbb{P}(\tilde{\boldsymbol{n}}_{p}^{(1)}=q-h_{i_{1}}p_{1})\mathbb{P}(\tilde{\boldsymbol{n}}_{p}^{(2)}=q-h_{i_{2}}p_{2}).\end{split}$
+(Both sides are $0$ if there are $j,i_{l}$ with $q+(h_{j}-h_{i_{l}})p_{l}\in\mathcal{H}$; otherwise Lemma 4.7 applies.)
+We combine (4.41) with the remark after (4.25) to obtain
+(4.42)  $\displaystyle\begin{split}\textstyle\sum_{\begin{subarray}{c}\\
+1\end{subarray}}&=\sum_{\begin{subarray}{c}q\in\mathcal{Q}\setminus\mathcal{H}\\
+i_{1},i_{2}\leqslant r\end{subarray}}\sigma^{2r-1}\bigg(1+O\bigg(\frac{1}{(\log_{2}x)^{10}}\bigg)\bigg)\bigg(\frac{ux}{2ry}\bigg)^{2}\\
+&=\bigg(1+O\bigg(\frac{1}{(\log_{2}x)^{10}}\bigg)\bigg)\frac{\sigma y}{\log x}\bigg(\frac{\sigma^{r-1}ux}{2y}\bigg)^{2}.\end{split}$
+Similarly,
+$\displaystyle\textstyle\sum_{\begin{subarray}{c}\\
+2\end{subarray}}$ $\displaystyle=\sum_{q\in\mathcal{Q}}\sum_{i_{1}=1}^{r}\sum_{p_{1}\in\mathcal{P}}\mathbb{P}(q+(h_{j}-h_{i_{1}})p_{1}\in S(\vec{\boldsymbol{a}})\,\,\forall j\leqslant r)\mathbb{P}(\tilde{\boldsymbol{n}}_{p}^{(1)}=q-h_{i_{1}}p_{1})^{2}$
+$\displaystyle\ll x^{-3/5}\sum_{q\in\mathcal{Q}}\sum_{i_{1}=1}^{r}\sum_{p_{1}\in\mathcal{P}}\mathbb{P}(\tilde{\boldsymbol{n}}_{p}^{(1)}=q-h_{i_{1}}p_{1})$
+$\displaystyle\ll x^{-3/5}(\#\mathcal{Q}),$
+which together with (4.42) yields (4.39).
+Much the same argument gives for the left-hand side of (4.38) the expression
+$\displaystyle\sum_{q\in\mathcal{Q}}\sum_{i=1}^{r}\sum_{p\in\mathcal{P}}\mathbb{P}(q+(h_{j}-h_{i})p\in S(\vec{\boldsymbol{a}})\,\,\forall j\leqslant r)\mathbb{P}(\tilde{\boldsymbol{n}}_{p}=q-h_{i}p)$
+$\displaystyle\hskip 30.0pt=\sum_{q\in\mathcal{Q}}\sum_{i=1}^{r}\sum_{p\in\mathcal{P}}\bigg(1+O\bigg(\frac{1}{(\log x)^{16}}\bigg)\bigg)\sigma^{r}\mathbb{P}(\tilde{\boldsymbol{n}}_{p}=q-h_{i}p)$
+$\displaystyle\hskip 30.0pt=\bigg(1+O\bigg(\frac{1}{(\log_{2}x)^{10}}\bigg)\bigg)\frac{\sigma y}{\log x}\frac{\sigma^{r-1}ux}{2y}.$
+∎
+We now specify that the quantity $C$ in Theorem 4.4 is
+$C\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\frac{ux}{2\sigma y},$
+so that $C\asymp 1/c$.   Lemma 4.11.
+With probability $1-o(1)$, we have
+$U(q,\vec{\boldsymbol{a}})=\bigg(1+O_{\leqslant}\bigg(\frac{1}{(\log_{2}x)^{3}}\bigg)\bigg)C$
+for all but at most $\frac{x}{2\log x\log_{2}x}$ of the primes $q\in\mathcal{Q}\cap S(\vec{\boldsymbol{a}})$.    Proof.
+Using (4.34) and Lemma 4.10, we find that
+(4.43)  $\displaystyle\begin{split}&\mathbb{E}\,\Big(\sum_{q\in\mathcal{Q}\cap S(\vec{\boldsymbol{a}})}(U(q,\vec{\boldsymbol{a}})-C)^{2}\Big)\\
+&=\mathbb{E}\,\Big(\sum_{q\in\mathcal{Q}\cap S(\vec{\boldsymbol{a}})}U(q,\vec{\boldsymbol{a}})^{2}\Big)-2C\,\mathbb{E}\,\Big(\sum_{q\in\mathcal{Q}\cap S(\vec{\boldsymbol{a}})}U(q,\vec{\boldsymbol{a}})\Big)+C^{2}\,\mathbb{E}\,\Big(\sum_{q\in\mathcal{Q}\cap S(\vec{\boldsymbol{a}})}1\Big)\\
+&=\bigg(1+O\bigg(\frac{1}{(\log_{2}x)^{10}}\bigg)\bigg)\frac{u^{2}x^{2}}{4\sigma y\log x}\\
+&\hskip 45.0pt-\bigg(1+O\bigg(\frac{1}{(\log_{2}x)^{10}}\bigg)\bigg)\frac{2ux}{2\sigma y}\frac{ux}{2\log x}+\big(1+O\big({\textstyle\frac{1}{\log x}}\big)\big)\frac{u^{2}x^{2}}{4\sigma^{2}y^{2}}\frac{\sigma y}{\log x}\\
+&\ll\frac{u^{2}x^{2}}{\sigma y(\log x)(\log_{2}x)^{10}}\\
+&\ll\frac{C^{2}\sigma y}{(\log x)(\log_{2}x)^{10}}.\end{split}$
+Let $V$ be the event
+$\#\big\{q\in\mathcal{Q}\cap S(\vec{\boldsymbol{a}}):|U(q,\vec{\boldsymbol{a}})-C|>{\textstyle\frac{C}{(\log_{2}x)^{3}}}\big\}>\frac{x}{2\log x\log_{2}x}.$
+Evidently
+$\mathbb{E}\,\Big(\sum_{q\in\mathcal{Q}\cap S(\vec{\boldsymbol{a}})}(U(q,\vec{\boldsymbol{a}})-C)^{2}\Big)\geqslant\mathbb{P}(V)\frac{x}{2\log x\log_{2}x}\frac{C^{2}}{(\log_{2}x)^{6}}.$
+Combining this with (4.43), and recalling that $\sigma y\asymp x\log_{2}x$ (cf. (4.28)), we obtain
+$\mathbb{P}(V)\ll\frac{1}{(\log_{2}x)^{2}}.$
+∎    Lemma 4.12.
+We have
+(4.44)  $\mathbb{E}\,\Big(\sum_{n\in\mathbb{Z}}\sigma^{-r}\sum_{p\in\mathcal{P}(\vec{\boldsymbol{a}})}Z_{p}(\vec{\boldsymbol{a}};n)\Big)=\bigg(1+O\bigg(\frac{1}{(\log x)^{4}}\bigg)\bigg)(\#\mathcal{P})$
+and
+(4.45)  $\mathbb{E}\,\Big(\sum_{n\in\mathbb{Z}}\sigma^{-r}\sum_{p\in\mathcal{P}\setminus\mathcal{P}(\vec{\boldsymbol{a}})}Z_{p}(\vec{\boldsymbol{a}};n)\Big)\ll\frac{\#\mathcal{P}}{(\log x)^{4}}.$      Proof.
+The left-hand side of (4.44) is
+$\displaystyle\sigma^{-r}\sum_{\vec{\boldsymbol{a}}}\mathbb{P}(\vec{\boldsymbol{a}}=\vec{a})\sum_{p\in\mathcal{P}(\vec{a})}\sum_{n\in\mathbb{Z}}\mathbb{P}(n+h_{i}p\in S(\vec{a})\,\,\forall i\leqslant r)\mathbb{P}(\tilde{\boldsymbol{n}}_{p}=n)$
+$\displaystyle\hskip 30.0pt=\sigma^{-r}\sum_{\vec{\boldsymbol{a}}}\mathbb{P}(\vec{\boldsymbol{a}}=\vec{a})\sum_{p\in\mathcal{P}(\vec{a})}X_{p}(\vec{a})$
+$\displaystyle\hskip 30.0pt=\bigg(1+O\bigg(\frac{1}{(\log x)^{6}}\bigg)\bigg)\sum_{\vec{\boldsymbol{a}}}\mathbb{P}(\vec{\boldsymbol{a}}=\vec{a})\sum_{p\in\mathcal{P}(\vec{a})}1$
+$\displaystyle\hskip 30.0pt=\bigg(1+O\bigg(\frac{1}{(\log x)^{6}}\bigg)\bigg)\mathbb{E}\,\#\mathcal{P}(\vec{a})$
+$\displaystyle\hskip 30.0pt=\bigg(1+O\bigg(\frac{1}{(\log x)^{4}}\bigg)\bigg)(\#\mathcal{P})$
+by Lemma 4.8. This proves (4.44).
+Now,
+(4.46)  $\displaystyle\begin{split}\mathbb{E}\,\Big(\sum_{n\in\mathbb{Z}}\sigma^{-r}\sum_{p\in\mathcal{P}}Z_{p}(\vec{\boldsymbol{a}};n)\Big)&=\sigma^{-r}\sum_{p\in\mathcal{P}}\sum_{n\in\mathbb{Z}}\mathbb{P}(\tilde{\boldsymbol{n}}_{p}=n)\mathbb{P}(n+h_{j}p\in S(\vec{a})\,\,\forall j\leqslant r)\\
+&=\bigg(1+O\bigg(\frac{1}{(\log x)^{16}}\bigg)\bigg)\sum_{p\in\mathcal{P}}\sum_{n\in\mathbb{Z}}\mathbb{P}(\tilde{\boldsymbol{n}}_{p}=n)\\
+&=\bigg(1+O\bigg(\frac{1}{(\log x)^{16}}\bigg)\bigg)(\#\mathcal{P}).\end{split}$
+(Here we have used Lemma 4.7 with a familiar argument.) We obtain (4.45) on subtracting (4.44) from (4.46). ∎    Deduction of Theorem 4.4 (v).
+In view of Lemmas 4.9 and 4.11 it suffices to show that with probability $1-O\big(1/(\log x)^{3}\big)$, the number of $q$ in $\mathcal{Q}\cap S(\vec{\boldsymbol{a}})$ with
+(4.47)  $\sum_{i=1}^{r}\sum_{p\in\mathcal{P}\setminus\mathcal{P}(\vec{\boldsymbol{a}})}\sigma^{-r}Z_{p}(a;q-h_{i}p)>\frac{ux}{\sigma y(\log_{2}x)^{3}}$
+is at most $\frac{x}{2\log x\log_{2}x}$.
+Let $W$ be the event that (4.47) holds for more than $\frac{x}{2\log x\log_{2}x}$ primes in $\mathcal{Q}\cap S(\vec{\boldsymbol{a}})$. Then
+$\mathbb{P}(W)\leqslant\mathbb{P}\Big(\sum_{q\in\mathcal{Q}}\sum_{i=1}^{r}\sum_{p\in\mathcal{P}\setminus\mathcal{P}(\vec{\boldsymbol{a}})}\sigma^{-r}Z_{p}(\vec{\boldsymbol{a}};q-h_{i}p)>v\Big),$
+where
+$v\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\frac{ux}{\sigma y(\log_{2}x)^{3}}\cdot\frac{x}{2\log x\log_{2}x}=\frac{x}{(\log x)^{2-o(1)}}.$
+Thus,
+$\mathbb{P}(W)\leqslant\frac{1}{v}\mathbb{E}\,\Big(\sum_{q\in\mathcal{Q}}\sum_{i=1}^{r}\sum_{p\in\mathcal{P}\setminus\mathcal{P}(\vec{\boldsymbol{a}})}\sigma^{-r}Z_{p}(q-h_{i}p)\Big)\\
+\leqslant\frac{r}{v}\mathbb{E}\,\Big(\sum_{n\in\mathbb{Z}}\sigma^{-r}\sum_{p\in\mathcal{P}\setminus\mathcal{P}(\vec{\boldsymbol{a}})}Z_{p}(\vec{\boldsymbol{a}};n)\Big)\ll\frac{r}{v}\frac{x}{(\log x)^{5}}\ll\frac{1}{(\log x)^{2}}.$
+∎
+4.3. Proof of Theorem 4.1
+We require one further lemma for the proof of Theorem 4.1, viz. the following, which is a special case of [4, Corollary 3].   Lemma 4.13.
+Let $\mathcal{Q}^{\prime}$ be a set of primes with $\#\mathcal{Q}^{\prime}>(\log_{2}x)^{3}$. For each $p\in\mathcal{P}$, let $\boldsymbol{e}_{p}$ be a random subset of $\mathcal{Q}^{\prime}$ with
+$\#\boldsymbol{e}_{p}\leqslant r,\quad\mathbb{P}(q\in\boldsymbol{e}_{p})\leqslant x^{-3/5}\quad(q\in\mathcal{Q}^{\prime}).$
+Suppose that for all but at most $\frac{\#\mathcal{Q}^{\prime}}{(\log_{2}x)^{2}}$ elements $q\in\mathcal{Q}^{\prime}$, we have
+$\sum_{p\in\mathcal{P}}\mathbb{P}(q\in\boldsymbol{e}_{p})=C+O_{\leqslant}\bigg(\frac{1}{(\log_{2}x)^{2}}\bigg),$
+where $C$ is independent of $q$ and
+(4.48)  ${\textstyle\frac{5}{4}}\log 5\leqslant C\ll 1.$
+Suppose that for any distinct $q_{1},q_{2}\in\mathcal{Q}^{\prime}$,
+(4.49)  $\sum_{p\in\mathcal{P}^{\prime}}\mathbb{P}(q_{1},q_{2}\in\boldsymbol{e}_{p})\leqslant x^{-1/20}.$
+Then for any positive integer $m$ with
+$m\leqslant\frac{\log_{3}x}{\log 5},$
+we can find random sets $\boldsymbol{e}_{p}^{\prime}\subseteq\mathcal{Q}^{\prime}$ for each $p\in\mathcal{P}$ such that $\boldsymbol{e}_{p}^{\prime}$ is either empty or is in the essential range of $\boldsymbol{e}_{p}$, and
+(4.50)  $\#\{q\in\mathcal{Q}^{\prime}:q\not\in\boldsymbol{e}_{p}^{\prime}\,\,\textup{for all}\,\,p\in\mathcal{P}\}\sim 5^{-m}(\#\mathcal{Q}^{\prime}),$
+with probability $1-o(1)$.    Deduction of Theorem 4.1.
+By (4.15), we may choose $c$ small enough so that (4.48) holds. Take
+$m=\Big\lfloor\frac{\log_{3}x}{\log 5}\Big\rfloor.$
+Let $\vec{\boldsymbol{a}}$ and $\vec{\boldsymbol{n}}$ be as in Theorem 4.4. Suppose that we are in the probability $1-o(1)$ event that $\vec{\boldsymbol{a}}$ takes a value $\vec{a}$ for which (4.17) holds. Fix some $\vec{a}$ within this event. We apply Lemma 4.13 with $\mathcal{Q}^{\prime}=\mathcal{Q}\cap S(\vec{a})$, $\boldsymbol{e}_{p}=\boldsymbol{e}_{p}(\vec{a})$. We need only check the hypothesis (4.49). We have
+$\sum_{p\in\mathcal{P}}\mathbb{P}(q_{1},q_{2}\in e_{p}(\vec{a})\leqslant\sum_{\begin{subarray}{c}p\mid q_{1}-q_{2}\\
+p\in\mathcal{P}\end{subarray}}\mathbb{P}(q_{1}\in e_{p}(\vec{a}))\leqslant x^{-3/5}$
+(the sum has at most one term).
+Let $\boldsymbol{e}_{p}^{\prime}(\vec{a})$ be the random variables provided by Lemma 4.13. Recalling (4.16),
+$\#\{q\in\mathcal{Q}^{\prime}:q\not\in\boldsymbol{e}_{p}^{\prime}\,\,\text{for all}\,\,p\in\mathcal{P}\}\sim 5^{-m}\#(\mathcal{Q}\cap S(\vec{a}))\ll\frac{x}{\log x}$
+with probability $1-o(1)$. Since $e_{p}^{\prime}(\vec{a})$ is either empty or
+$e_{p}^{\prime}(\vec{a})=\{\tilde{\boldsymbol{n}}_{p}^{\prime}+h_{i}p:i\leqslant r\}\cap\mathcal{Q}\cap S(\vec{a})$
+for some random integer $\tilde{\boldsymbol{n}}_{p}^{\prime}$, it follows that
+$\#\{q\in\mathcal{Q}\cap S(\vec{a}):q\not\equiv\tilde{\boldsymbol{n}}_{p}^{\prime}\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)}\,\,\text{for all}\,\,p\in\mathcal{P}\}\ll\frac{x}{\log x}$
+with probability $1-o(1)$. The bound (4.9) follows on setting $b_{p}=n_{p}^{\prime}$ for a specific $\vec{n}^{\prime}=(\tilde{\boldsymbol{n}}_{p}^{\prime})$ for which this bound holds. That $\mathcal{H}$ is contained in $S(\vec{a})\cap S(\vec{b})$ follows from parts (i) and (ii) of Theorem 4.4. ∎
+5. A modification of Maynard–Tao  Definition 5.1.
+We consider functions of the form $f_{1}:[T_{1},\infty)\to[x_{1},\infty)$, with $T_{1},x_{1}\geqslant 1$. Let us say that such a function $f_{1}$ is “of the first kind” if and only if (i) it is a strictly increasing bijection, (ii) $f_{1}(T)\leqslant\log T$ for $T\geqslant T_{1}$, (iii) $f_{1}(2T)/f_{1}(T)\to 1$ as $T\to\infty$ and (iv) for $0<\eta\leqslant 1$, there exists $L_{\eta}\geqslant 1$ such that $f_{1}(T)/f_{1}(T^{\eta})\to L_{\eta}$ as $T\to\infty$.  ∎    Definition 5.2.
+We consider (possibly empty) sets $\mathcal{Z}(T)$, $T\geqslant 2$, of primes less than or equal to $T$. Let us that such a set is “repulsive” if and only if for any $p^{\prime}\in\mathcal{Z}(T)$, $\sum_{p\in\mathcal{Z}(T),\,p\geqslant p^{\prime}}1/p\ll 1/p^{\prime}\ll 1/\log_{2}T$.  ∎
+Given a function $\upsilon:\mathbb{N}\to\mathbb{R}$ with finite support and any arithmetic progression $a\mathchoice{\allowbreak\mkern 2.0mu(D)}{\allowbreak\mkern 2.0mu(D)}{\mkern 2.0mu(D)}{\mkern 2.0mu(D)}$ with $(a,D)=1$, we define
+$\Delta(\upsilon;a\mathchoice{\allowbreak\mkern 2.0mu(D)}{\allowbreak\mkern 2.0mu(D)}{\mkern 2.0mu(D)}{\mkern 2.0mu(D)})\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\sum_{n\equiv a\mathchoice{\allowbreak\mkern 2.0mu(D)}{\allowbreak\mkern 2.0mu(D)}{\mkern 2.0mu(D)}{\mkern 2.0mu(D)}}\upsilon(n)-\frac{1}{\phi(D)}\sum_{(n,D)=1}\upsilon(n),$
+where $\phi$ is Euler’s totient function.   Hypothesis 5.3.
+Fix $\theta\in(0,1]$ and a function $f_{1}:[T_{1},\infty)\to[x_{1},\infty)$ of the first kind. For any given $A>0$ and $\delta\in(0,\theta)$, if $\eta=\eta(A,\delta)\in(0,\theta-\delta)$ is a sufficiently small, fixed number then, for $N\geqslant T_{1}^{1/\eta}$, there is a repulsive subset $\mathcal{Z}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\mathcal{Z}(N^{4\eta})$ of the primes less than or equal to $N^{4\eta}$ such that, with $W\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\prod_{p\leqslant N^{\eta},\,p\not\in\mathcal{Z}}p$ and $Z\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\prod_{p\in\mathcal{Z}}p$, we have
+$\sum_{\begin{subarray}{c}r\leqslant N^{\theta}/(N^{\delta}W)\\
+(r,WZ)=1\\
+\text{$r$ squarefree}\end{subarray}}\max_{N\leqslant M\leqslant 2N}\max_{(rW,a)=1}|\Delta(\mathbf{1}_{\mathbf{P}}\mathbf{1}_{(M,M+N]};a\mathchoice{\allowbreak\mkern 2.0mu(rW)}{\allowbreak\mkern 2.0mu(rW)}{\mkern 2.0mu(rW)}{\mkern 2.0mu(rW)})|\ll_{\delta,A}\frac{N}{\phi(W)(\log N)^{A}}.$      Theorem 5.4.
+Fix $\theta\in(0,1]$ and a function $f_{1}:[T_{1},\infty)\to[x_{1},\infty)$ of the first kind. Suppose that Hypothesis 5.3 holds. Fix a positive integer $a$. In the notation of Hypothesis 5.3, if $K=K_{\theta,a}$ is a sufficiently large integer multiple of $\lceil(2/\theta)a\rceil+1$, if $A=A_{K}$ is sufficiently large and if $\delta=\delta_{\theta,a}$ is sufficiently small, then the following holds for $N\geqslant N(T_{1},K,\eta)$. Let $\mathcal{H}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\{H_{1},\ldots,H_{K}\}\subseteq[0,N]$ be an admissible set of $K$ distinct integers for which $\prod_{1\leqslant i<j\leqslant K}(H_{j}-H_{i})$ is $f_{1}(N^{\eta})$-smooth, and let $b$ be an integer such that
+$\textstyle(\prod_{i=1}^{K}(b+H_{i}),W)=1.$
+Then for any partition
+$\mathcal{H}=\mathcal{H}_{1}\cup\cdots\cup\mathcal{H}_{\lceil(2/\theta)a\rceil+1}$
+of $\mathcal{H}$ into $\lceil(2/\theta)a\rceil+1$ sets of equal size, there exists some $n\in(N,2N]\cap b\mathchoice{\allowbreak\mkern 2.0mu(W)}{\allowbreak\mkern 2.0mu(W)}{\mkern 2.0mu(W)}{\mkern 2.0mu(W)}$, and $a+1$ distinct indices $i_{1},\ldots,i_{a+1}\in\{1,\ldots,\lceil(2/\theta)a\rceil+1\}$, such that
+$\#(\mathbf{P}\cap n+\mathcal{H}_{i_{1}}),\ldots,\#(\mathbf{P}\cap n+\mathcal{H}_{i_{a+1}})\geqslant 1.$      Theorem 5.5.
+Hypothesis 5.3, and therefore the statement of Theorem 5.4, holds with $\theta=1/2$ and any function $f_{1}:[T_{1},\infty)\to[x_{1},\infty)$ of the first kind.    Proof of Theorems 5.5 and 5.4.
+That Hypothesis 5.3 holds with $\theta=1/2$ and any function $f_{1}:[T_{1},\infty)\to[x_{1},\infty)$ of the first kind is a consequence of Lemma 4.1 and Theorem 4.2 of [1].
+We prove Theorem 5.4 by following Pintz’s [11] modification to the proof of Theorem 4.3 (i) in [1]. There are many parameters involved and it is important to keep track of their interdependencies. It is also important to note that the implicit constants in all $O$-terms are absolute, that is, independent of all parameters.
+Only the unconditional case $\theta=1/2$ is considered in [1, 11], whereas here we are considering $\theta\leqslant 1$. To do this, we need to note that on Hypothesis 5.3, the term $4+O(\delta)$ may be replaced by $(2/\theta)+O(\delta)$ on the right-hand side of the inequality in [1, Lemma 4.5 (iii)]. In the proof of this lemma in [1, §4.2], the support of the smooth function $G:[0,\infty)\to\mathbb{R}$, which is $[0,1/4-2\delta]$, may be replaced by $[0,(\theta/2)-2\delta]$, and the rest of the proof may be carried out, mutatis mutandis.
+As in [11], we begin with the following observation. Suppose $K$ and $M$ are positive integers with $M\mid K$, and let $\mathcal{H}=\mathcal{H}_{1}\cup\cdots\cup\mathcal{H}_{M}$ be a partition of a set $\mathcal{H}$ of integers into $M$ subsets of equal size. Suppose also that $\mu^{\prime}$ and $\mu$ are positive real numbers with
+$\mu^{\prime}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\max_{v\in\mathbb{N}}\bigg(v-\mu\binom{v}{2}\bigg).$
+Given an integer $n$, consider the expression
+$\sum_{j=1}^{M}\Big\{\sum_{H\in\mathcal{H}_{j}}\mathbf{1}_{\mathbf{P}}(n+H)-\mu\sum_{\begin{subarray}{c}H,H^{\prime}\in\mathcal{H}_{j}\\
+H\neq H^{\prime}\end{subarray}}\mathbf{1}_{\mathbf{P}}(n+H)\mathbf{1}_{\mathbf{P}}(n+H^{\prime})\Big\},$
+where in the double sum each unordered pair $\{H,H^{\prime}\}\subseteq\mathcal{H}_{j}$ with $H\neq H^{\prime}$ is counted once only. Suppose $\#(\mathbf{P}\cap n+\mathcal{H}_{j})=0$ for all but at most $a$ of the subsets $\mathcal{H}_{j}$. Then the above expression is at most $\mu^{\prime}a$. Consequently, if
+$\sum_{H\in\mathcal{H}}\mathbf{1}_{\mathbf{P}}(n+H)-\mu^{\prime}a-\mu\sum_{j=1}^{M}\sum_{\begin{subarray}{c}H,H^{\prime}\in\mathcal{H}_{j}\\
+H\neq H^{\prime}\end{subarray}}\mathbf{1}_{\mathbf{P}}(n+H)\mathbf{1}_{\mathbf{P}}(n+H^{\prime})$
+is positive then $\#(\mathbf{P}\cap n+\mathcal{H}_{j})\geqslant 1$ for at least $a+1$ of the subsets $\mathcal{H}_{j}$.
+Note that when $\mu$ is the reciprocal of a positive integer, we have
+$\mu^{\prime}=\textstyle\frac{1}{2}\big(1+\frac{1}{\mu}\big),$
+the maximum being attained when $v=1/\mu$ and $v=1+1/\mu$.
+Now, fix $\theta\in(0,1]$ and a function $f_{1}:[T_{1},\infty)\to[x_{1},\infty)$ of the first kind. Suppose that Hypothesis 5.3 holds. Fix any positive integer $a$ and let $M=M_{\theta,a}$ be the integer satisfying
+$M-2<(2/\theta)a\leqslant M-1.$
+Let $\iota=\iota_{\theta,a}$ be a small, fixed quantity to be specified. Set
+$\delta=\delta_{\theta,a}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\iota^{2}/(aM).$
+Let $K=K_{\theta,a}$ be the integer satisfying
+$\mathrm{e}^{aM^{2}/(\delta(M-1))}<K\leqslant\mathrm{e}^{aM^{2}/(\delta(M-1))}+M\quad\text{and}\quad M\mid K.$
+Finally, let
+$\rho\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\frac{aM^{2}/(M-1)}{\delta\log K}<1.$
+Now let $A=A(K)$, $\eta=\eta(A,\delta)$, $N\geqslant N(T_{1},K,\eta)$, $\mathcal{H}=\{H_{1},\ldots,H_{K}\}$ and $b\mathchoice{\allowbreak\mkern 2.0mu(W)}{\allowbreak\mkern 2.0mu(W)}{\mkern 2.0mu(W)}{\mkern 2.0mu(W)}$ be as in the statement of the theorem. Let $\mathcal{H}=\mathcal{H}_{1}\cup\cdots\cup\mathcal{H}_{M}$ be any partition of $\mathcal{H}$ into $M$ subsets of equal size. Consider the expression
+$S\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\hskip-7.0pt\sum_{\begin{subarray}{c}N<n\leqslant 2N\\
+n\equiv b\mathchoice{\allowbreak\mkern 2.0mu(W)}{\allowbreak\mkern 2.0mu(W)}{\mkern 2.0mu(W)}{\mkern 2.0mu(W)}\end{subarray}}\hskip-3.0pt\Big\{\sum_{H\in\mathcal{H}}\mathbf{1}_{\mathbf{P}}(n+H)-\frac{1+M}{2}a-\frac{1}{M}\sum_{j=1}^{M}\sum_{\begin{subarray}{c}H,H^{\prime}\in\mathcal{H}_{j}\\
+H\neq H^{\prime}\end{subarray}}\hskip-5.0pt\mathbf{1}_{\mathbf{P}}(n+H)\mathbf{1}_{\mathbf{P}}(n+H^{\prime})\Big\}\nu_{\mathcal{H}}(n),$
+where $\nu_{\mathcal{H}}:\mathbb{N}\to[0,\infty)$ is the nonnegative weight given by
+$\nu_{\mathcal{H}}(n)\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\Big(\sum_{\begin{subarray}{c}d_{1},\ldots,d_{K}\\
+d_{i}\mid n+H_{i}\,\,\forall i\leqslant K\end{subarray}}\lambda_{d_{1},\ldots,d_{K}}\Big)^{2},$
+and where $(\lambda_{d_{1},\ldots,d_{K}})$ is the Maynard–Tao sieve as used in [1, §4]. The aim is to show that $S>0$, for in that case, by the observation made at the beginning of the proof, there must exist some $n\in(N,2N]\cap b\mathchoice{\allowbreak\mkern 2.0mu(W)}{\allowbreak\mkern 2.0mu(W)}{\mkern 2.0mu(W)}{\mkern 2.0mu(W)}$ and $a+1$ subsets $\mathcal{H}_{j}$ for which $\#(\mathbf{P}\cap n+\mathcal{H}_{j})\geqslant 1$.
+At this point we invoke Lemmas 4.5 and 4.6 in [1] (with $4+O(\delta)$ in the latter replaced by $2/\theta+O(\delta)\leqslant(M-1)/a+O(\delta)$). To ease notation define $\mathfrak{S}$ by the relation $S=\mathfrak{S}NW^{-1}B^{-K}I_{K}(F),$ with $B$ and $I_{K}(F)$ as defined in [1, §4.2]. Also let $\xi=(\log K)^{-1/2}$.
+As in [1, §4.2] and [11, (3.13)], we find that the relevant estimates yield
+$\displaystyle\mathfrak{S}$ $\displaystyle\geqslant\sum_{H\in\mathcal{H}}\frac{aM^{2}/(M-1)}{K}(1+O(\xi))-\frac{1+M}{2}a$
+$\displaystyle\hskip 30.0pt-\frac{1}{M}\sum_{j=1}^{M}\sum_{\begin{subarray}{c}H,H^{\prime}\in\mathcal{H}_{j}\\
+H\neq H^{\prime}\end{subarray}}\frac{M-1}{a}\cdot\frac{(aM^{2}/(M-1))^{2}}{K^{2}}(1+O(\delta+\xi))$
+$\displaystyle=\frac{aM^{2}}{M-1}(1+O(\xi))-\frac{1+M}{2}a-\binom{K/M}{2}\frac{aM^{4}(1+O(\delta+\xi))}{K^{2}(M-1)}.$
+Recalling that $\mathrm{e}^{aM^{2}/(\delta(M-1))}<K$, we see that $M/K<\delta$ and hence
+$\binom{K/M}{2}=\frac{K^{2}}{2M^{2}}\Big(1-\frac{M}{K}\Big)=\frac{K^{2}}{2M^{2}}(1+O(\delta)).$
+We also have $\xi^{2}<\delta/(aM)=\iota^{2}/(a^{2}M^{2})$, so $\delta+\xi=O(\iota/(aM))$. We therefore have
+$\displaystyle\mathfrak{S}$ $\displaystyle\geqslant\frac{aM^{2}}{M-1}\Big(1+O\Big(\frac{\iota}{aM}\Big)\Big)-\frac{1+M}{2}a-\frac{aM^{2}}{2(M-1)}\Big(1+O\Big(\frac{\iota}{aM}\Big)\Big)$
+$\displaystyle=\frac{a(1+O(\iota))}{2(M-1)}.$
+Taking $\iota$ sufficiently small gives $\mathfrak{S}>0$, and hence $S>0$, as desired. ∎
+6. Main Theorem and Deduction of Theorem 1.1
+Recall Definition 5.1, in which functions “of the first kind” are introduced. We now define a second kind of function.   Definition 6.1.
+We consider functions $f_{2}:[x_{2},\infty)\to[z_{2},\infty)$, with $x_{2},z_{2}\geqslant 1$. Let us say that such a function $f_{2}$ is “of the second kind” if and only if (i) it is a strictly increasing bijection, (ii)
+$(x/\log x)/f_{2}(x)\to 0\quad\text{and}\quad f_{2}(x)/(x\log x\log_{3}x/\log_{2}x)\to 0$
+as $x\to\infty$ and (iii) for any $C>0$, $f_{2}(Cx)/(Cf(x))\to 1$ as $x\to\infty$.  ∎    Theorem 6.2.
+Fix $\theta\in(0,1]$ and a function $f_{1}:[T_{1},\infty)\to[x_{1},\infty)$ of the first kind, and suppose Hypothesis 5.3 holds. Fix a function $f_{2}:[x_{1},\infty)\to[z_{2},\infty)$ of the second kind and let $f\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=f_{2}\circ f_{1}$. Let $d_{n}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=p_{n+1}-p_{n}$, where $p_{n}$ denotes the $n$th smallest prime, and let $\boldsymbol{L}_{f}$ denote the set of limit points in $[0,\infty]$ of the sequence $(d_{n}/f(p_{n}))_{p_{n}\geqslant T_{1}}$. Then given any $\lceil(2/\theta)\rceil+1$ nonnegative real numbers $\alpha_{1},\ldots,\alpha_{\lceil(2/\theta)\rceil+1}$ with
+$\alpha_{1}\leqslant\cdots\leqslant\alpha_{\lceil(2/\theta)\rceil+1},$
+we have
+(6.1)  $\{\alpha_{j}-\alpha_{i}:1\leqslant i<j\leqslant\lceil(2/\theta)\rceil+1\}\cap\boldsymbol{L}_{f}\neq\emptyset.$
+Consequently, letting $\lambda$ denote the Lebesgue measure on $\mathbb{R}$, we have
+(6.2)  $\lambda([0,X]\cap\boldsymbol{L}_{f})\geqslant c_{1}(\theta)X\quad(X\geqslant 0)$
+and
+(6.3)  $\lambda([0,X]\cap\boldsymbol{L}_{f})\geqslant(1-o(1))c_{2}(\theta)X\quad(X\to\infty),$
+where
+(6.4)  $c_{1}(\theta)\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=(\lceil(2/\theta)\rceil(1+1/2+\cdots+1/\lceil(2/\theta)\rceil))^{-1}\quad\text{and}\quad c_{2}(\theta)\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=1/\lceil(2/\theta)\rceil.$
+$\theta$ $\lceil(2/\theta)\rceil+1$ $c_{1}(\theta)$ $c_{2}(\theta)$
+$1/2\leqslant\theta<2/3$ $5$ $3/25$ $1/4$
+$2/3\leqslant\theta<1\phantom{/1}$ $4$ $2/11$ $1/3$
+$\theta=1$ $3$ $1/3\phantom{0}$ $1/2$       Deduction of Theorem 1.1.
+In view of Theorem 5.5, we may unconditionally apply Theorem 6.2 with $\theta=1/2$ and any function $f_{1}:[T_{1},\infty)\to[x_{1},\infty)$ of the first kind. Let $f_{1}:[\mathrm{e}^{\mathrm{e}^{\mathrm{e}}},\infty)\to[\mathrm{e}^{\mathrm{e}},\infty)$ be given by $f_{1}(T)=\log T$, and let $f_{2}:[\mathrm{e}^{\mathrm{e}},\infty)\to[\mathrm{e}^{\mathrm{e}+1},\infty)$ be given by $f_{2}(x)=x\log x/\log_{2}x$. Then $f_{1}$ is of the first kind, $f_{2}$ is of the second kind and $f_{2}\circ f_{1}(T)=R_{1}(T)=\log T\log_{2}T/\log_{3}T$ for $T\geqslant\mathrm{e}^{\mathrm{e}^{\mathrm{e}}}$. ∎    Lemma 6.3.
+Let $K$ be a natural number and let $K=K_{1}+\cdots+K_{M}$ be a partition of $K$. Let $x$ and $y$ be real numbers such that $K\leqslant y/x\leqslant\log x$. If $x$ is sufficiently large, then for any $M$ (possibly overlapping) subintervals $(v_{i},v_{i}+x/\log x]\subseteq(x,y]$, $i\leqslant M$, there exist $M$ pairwise disjoint sets of primes $\mathcal{H}_{i}\subseteq(v_{i},v_{i}+x/\log x]$ with $|\mathcal{H}_{i}|=K_{i}$, such that if $\mathcal{H}_{1}\cup\cdots\cup\mathcal{H}_{M}=\{q_{1},\ldots,q_{K}\}$, then $\prod_{1\leqslant i<j\leqslant K}(q_{j}-q_{i})$ is $x$-smooth.    Proof.
+For any $M$ sets $\mathcal{J}_{i}$ with $|\mathcal{J}_{i}|\geqslant K$, $i\leqslant M$, there exist $M$ pairwise disjoint sets $\mathcal{H}_{i}$ such that $\mathcal{H}_{i}\subseteq\mathcal{J}_{i}$ and $|\mathcal{H}_{i}|=K_{i}$, $i\leqslant M$. For the sets $\mathcal{J}_{i}$, let $D$ be the integer satisfying $y/x\leqslant D<1+y/x$. As $D<1+\log x$ and $y\leqslant x\log x$, a suitably strong version of the prime number theorem for arithmetic progressions (cf. [2, §22 (4)]) yields, for $(v_{i},v_{i}+x/\log x]\subseteq(x,y]$,
+$\sum_{\begin{subarray}{c}v<p\leqslant v+x/\log x\\
+p\equiv 1\mathchoice{\allowbreak\mkern 2.0mu(D)}{\allowbreak\mkern 2.0mu(D)}{\mkern 2.0mu(D)}{\mkern 2.0mu(D)}\end{subarray}}1=\frac{x}{\phi(D)(\log x)^{2}}+O\bigg(\frac{y}{(\log y)^{5}}\bigg)\geqslant\frac{x}{(\log x)^{3}}+O\bigg(\frac{x}{(\log x)^{4}}\bigg).$
+As $K\leqslant\log x$, we see that if $x$ is sufficiently large, then there are at least $K$ primes $p\equiv 1\mathchoice{\allowbreak\mkern 2.0mu(D)}{\allowbreak\mkern 2.0mu(D)}{\mkern 2.0mu(D)}{\mkern 2.0mu(D)}$ in $(v_{i},v_{i}+x/\log x]$. If $q<q^{\prime}$ are any two such primes, as $q^{\prime}-q\leqslant y$ and $q^{\prime}\equiv q\mathchoice{\allowbreak\mkern 2.0mu(D)}{\allowbreak\mkern 2.0mu(D)}{\mkern 2.0mu(D)}{\mkern 2.0mu(D)}$, any prime divisor $p$ of $q^{\prime}-q$ must either divide $D<1+\log x$ or be less than or equal to $y/D\leqslant x$. Hence $q^{\prime}-q$ is $x$-smooth. ∎    Proof of Theorem 6.2.
+Fix $\theta\in(0,1]$ and a function $f_{1}:[T_{1},\infty)\to[x_{1},\infty)$ of the first kind, and suppose Hypothesis 5.3 holds. In accordance with Theorem 5.4 (in which we take $a=1$), let $K=K_{\theta}$ be a sufficiently large integer multiple of $\lceil(2/\theta)\rceil+1$, let $A=A_{K}$ be sufficiently large and $\delta=\delta_{\theta}$ and $\eta=\eta(A,K)$ be sufficiently small.
+In accordance with Corollary 4.2, let $C$ be a sufficiently large but fixed positive constant and let $x$ be a sufficiently large number. Suppose, as we may, that $Cx\geqslant x_{1}$, and (cf. Definition 5.1 (i)) set
+$N\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=(f_{1}^{-1}(Cx))^{1/\eta}.$
+Thus, $Cx=f_{1}(N^{\eta})$ and $N$ tends to infinity with $x$. Suppose $x$ is large enough so that in accordance with Theorem 5.4, $N\geqslant N(T_{1},K,\eta)$.
+By Definition 5.1 (iv) there exists $L_{\eta}\geqslant 1$ such that $f_{1}(N)/x\to CL_{\eta}$ as $x\to\infty$. Fix nonnegative real numbers $\alpha_{1},\ldots,\alpha_{\lceil(2/\theta)\rceil+1}$ with $\alpha_{1}\leqslant\cdots\leqslant\alpha_{\lceil(2/\theta)\rceil+1}$ and set
+(6.5)  $\beta_{i}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\alpha_{i}CL_{\eta},\quad i\leqslant\lceil(2/\theta)\rceil+1.$
+Fix a function $f_{2}:[x_{2},\infty)\to[z_{2},\infty)$ of the second kind and consider the intervals
+(6.6)  $(x+\beta_{i}f_{2}(x),x+\beta_{i}f_{2}(x)+x/\log x],\quad i\leqslant\lceil(2/\theta)\rceil+1.$
+Recall that $y\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=cx\log x\log_{3}x/\log_{2}x$, where $c>0$ is a certain constant (cf. (4.1)). By Definition 6.1 (ii) we have $x/\log x=o(f_{2}(x))$ and $f_{2}(x)=o(y)$. Suppose, then, that $x$ is large enough (in terms of $\beta_{\lceil(2/\theta)\rceil+1}$) so that the intervals in (6.6) are all contained in $(x,y]$.
+In accordance with Lemma 6.3, choose $\lceil(2/\theta)\rceil+1$ pairwise disjoint sets of primes $\mathcal{H}_{i}$ of equal size, with
+(6.7)  $\mathcal{H}_{i}\subseteq(x+\beta_{i}f_{2}(x),x+\beta_{i}f_{2}(x)+x/\log x],\quad i\leqslant\lceil(2/\theta)\rceil+1.$
+Thus, letting
+$\mathcal{H}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\mathcal{H}_{1}\cup\cdots\cup\mathcal{H}_{\lceil(2/\theta)\rceil+1}=\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}\{q_{1},\ldots,q_{K}\},$
+we have that $\prod_{1\leqslant i<j\leqslant K}(q_{j}-q_{i})$ is $x$-smooth, and hence $f_{1}(N^{\eta})$-smooth (we may suppose that $C\geqslant 1$).
+As $K$ is fixed we may of course suppose that $K\leqslant\log x$ and $p_{K}\leqslant x$, so that (4.7) is satisfied and $\mathcal{H}$, being a set of $K$ primes larger than $p_{K}$, is admissible. We may of course also suppose that $y\leqslant N$, so that $\mathcal{H}\subseteq[0,N]$. Thus, $\mathcal{H}$ satisfies each of the hypotheses of Theorem 5.4.
+Let $\mathcal{Z}(N^{\eta})$ be as in Hypothesis 5.3, so that $\mathcal{Z}(N^{\eta})$ is repulsive (cf. Definition 5.2), and note that since $x\leqslant f_{1}(N^{\eta})\leqslant\log N^{\eta}$ (cf. Definition 5.1 (ii)),
+$\sum_{\begin{subarray}{c}p\in\mathcal{Z}(N^{\eta})\\
+p\geqslant p^{\prime}\end{subarray}}\frac{1}{p}\ll\frac{1}{p^{\prime}}\ll\frac{1}{\log_{2}N^{\eta}}\leqslant\frac{1}{\log f_{1}(N^{\eta})}\leqslant\frac{1}{\log x}.$
+Thus, (4.10) is satisfied with $\mathcal{Z}=\mathcal{Z}(N^{\eta})$. Therefore, by Corollary 4.2 there exists a vector of residue classes $(c_{p}\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)})_{p\leqslant f_{1}(N^{\eta}),\,p\,\not\in\,\mathcal{Z}(N^{\eta})}$ such that
+(6.8)  $\mathcal{H}=\big(\mathbb{Z}\cap(x,y]\big)\setminus\,{\textstyle\bigcup_{p\leqslant f_{1}(N^{\eta}),\,p\,\not\in\,\mathcal{Z}(N^{\eta})}}\,c_{p}\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)}.$
+Let $b\mathchoice{\allowbreak\mkern 2.0mu(W)}{\allowbreak\mkern 2.0mu(W)}{\mkern 2.0mu(W)}{\mkern 2.0mu(W)}$ be the arithmetic progression modulo
+$W\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=\prod_{\begin{subarray}{c}p\leqslant f_{1}(N^{\eta})\\
+p\not\in\mathcal{Z}(N^{\eta})\end{subarray}}p$
+such that $b\equiv-c_{p}\mathchoice{\allowbreak\mkern 2.0mu(p)}{\allowbreak\mkern 2.0mu(p)}{\mkern 2.0mu(p)}{\mkern 2.0mu(p)}$ for all primes $p\leqslant f_{1}(N^{\eta})$ with $p\not\in\mathcal{Z}(N^{\eta})$. By (6.8) we have $(\prod_{i=1}^{K}(b+q_{i}),W)=1$.
+Each hypothesis of Theorem 5.4 now accounted for, we conclude that there is some $n\in(N,2N]\cap b\mathchoice{\allowbreak\mkern 2.0mu(W)}{\allowbreak\mkern 2.0mu(W)}{\mkern 2.0mu(W)}{\mkern 2.0mu(W)}$, and a pair of indices $i_{1},i_{2}\in\{1,\ldots,\lceil(2/\theta)\rceil+1\}$, $i_{1}<i_{2}$, such that
+$\#(\mathbf{P}\cap n+\mathcal{H}_{i_{1}})\geqslant 1\quad\text{and}\quad\#(\mathbf{P}\cap n+\mathcal{H}_{i_{2}})\geqslant 1.$
+If there are more than two such indices, we take $i_{2}-i_{1}$ to be minimal.
+Thus, if $p$ is the largest prime in $\mathbf{P}\cap n+\mathcal{H}_{i_{1}}$ and $p^{\prime}$ is the smallest prime in $\mathbf{P}\cap n+\mathcal{H}_{i_{2}}$, then $p$ and $p^{\prime}$ are consecutive, that is, $p=p_{t}$ and $p^{\prime}=p_{t+1}$ for some $t$. Indeed, by (6.8) and the definition of $b\mathchoice{\allowbreak\mkern 2.0mu(W)}{\allowbreak\mkern 2.0mu(W)}{\mkern 2.0mu(W)}{\mkern 2.0mu(W)}$, for any $n\equiv b\mathchoice{\allowbreak\mkern 2.0mu(W)}{\allowbreak\mkern 2.0mu(W)}{\mkern 2.0mu(W)}{\mkern 2.0mu(W)}$ with $n+x\geqslant f_{1}(N^{\eta})$ we have
+$\mathbf{P}\cap(n+x,n+y]=\mathbf{P}\cap n+\mathcal{H}.$
+By (6.7) and (6.5), and since $x/\log x=o(f_{2}(x))$, we have
+$p_{t+1}-p_{t}=(\beta_{i_{2}}-\beta_{i_{1}})f_{2}(x)+O\Big(\frac{x}{\log x}\Big)=(\alpha_{i_{2}}-\alpha_{i_{1}}+o(1))CL_{\eta}f_{2}(x).$
+Since there are only $O(1/\theta^{2})$ distinct pairs of indices from which $i_{1}$ and $i_{2}$ may be chosen, we deduce that there exists a single pair $i_{1}<i_{2}$ such that, for arbitrarily large $N$, we have
+$p_{t+1}-p_{t}=(\alpha_{i_{2}}-\alpha_{i_{1}}+o(1))CL_{\eta}f_{2}(x),$
+for some pair of consecutive primes $p_{t},p_{t+1}\in(N,N+y]\subseteq(N,3N]$.
+Finally, using Definition 5.1 (i), (iii) and (iv) and Definition 6.1 (i) and (iii), we find that $CL_{\eta}f_{2}(x)\sim f_{2}(f_{1}(N))\sim f_{2}(f_{1}(3N)).$ We conclude that
+$\frac{p_{t+1}-p_{t}}{f_{2}(f_{1}(p_{t}))}=(1+o(1))(\alpha_{j}-\alpha_{i}).$
+We deduce (6.2) and (6.3) by using the argument of [1, Corollary 1.2]. ∎
+As in [1, Theorem 1.3], we may also consider “chains” of normalized, consecutive gaps between primes. Using essentially the same argument as above, but using (the unconditional) Theorem 4.3 (ii) of [1] in place of Theorem 5.4, one may verify the following result.   Theorem 6.4.
+Fix any integer $a$ with $a\geqslant 2$. Fix functions $f_{1}:[T_{1},\infty)\to[x_{1},\infty)$ and $f_{2}:[x_{1},\infty)\to[z_{2},\infty)$ of the first and second kinds respectively, and let $f\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=f_{2}\circ f_{1}$. Let $d_{n}\mathrel{\vbox{\hbox{\scriptsize.}\hbox{\scriptsize.}}}=p_{n+1}-p_{n}$, where $p_{n}$ denotes the $n$th smallest prime, and let $\boldsymbol{L}_{a,f}$ denote the set of limit points in $[0,\infty]^{a}$ of the sequence of “chains”
+$\textstyle\Big(\frac{d_{n}}{f(p_{n})},\ldots,\frac{d_{n+a-1}}{f(p_{n+a-1})}\Big)$
+for $p_{n}\geqslant T_{1}$. Given $\boldsymbol{\alpha}=(\alpha_{1},\ldots,\alpha_{K})\in\mathbb{R}^{K}$, let $S_{a}(\boldsymbol{\alpha})$ be the set
+$\big\{\big(\alpha_{J(2)}-\alpha_{J(1)},\ldots,\alpha_{J(a+1)}-\alpha_{J(a)}\big):1\leqslant J(1)<\cdots<J(a+1)\leqslant K\big)\big\}.$
+For any $8a^{2}+16a$ nonnegative real numbers $\alpha_{1}\leqslant\cdots\leqslant\alpha_{8a^{2}+16a}$, we have
+$S_{a}(\boldsymbol{\alpha})\cap\boldsymbol{L}_{f}^{a}\neq\emptyset.$
+Let us call a function “reasonable” if it is of the form $f_{2}\circ f_{1}$, where $f_{1}$ is a function of the first kind and $f_{2}$ is a function of the second kind. Theorem 6.4 shows that for any $a$ there are infinitely many chains of consecutive prime gaps with $d_{n},\ldots,d_{n+a-1}>f(p_{n})$ for any reasonable function $f$. There are reasonable functions $f$ for which $f(T)/(R(T)\log_{3}T)$ tends to $0$ arbitrarily slowly (recall that $R(T)=\log T\log_{2}T\log_{4}T/(\log_{3}T)^{2}$ is the Erdős–Rankin function). We believe that in a forthcoming paper [5], Ford, Maynard and Tao show that for any $a$ there are infinitely many chains of consecutive prime gaps with $d_{n},\ldots,d_{n+a-1}\gg R(p_{n})\log_{3}p_{n}$.
+References
+[1]  Banks, W. D., T. Freiberg and J. Maynard. “On limit points of the sequence of normalized prime gaps.” Preprint (arXiv:1404.5094). 25pp., 2014.
+[2]  Davenport, H. Multiplicative number theory. 3rd edn. Graduate Texts in Mathematics 74. Springer–Verlag, New York, 2000. Revised and with a preface by H. L. Montgomery.
+[3]  Ford, K., B. Green, S. Konyagin and T. Tao. “Large gaps between consecutive prime numbers.” Preprint (arXiv:1408.4505), 2014.
+[4]  Ford, K., B. Green, S. Konyagin, J. Maynard and T. Tao. “Long gaps between primes.” Preprint. arXiv:1412.5029, 39pp., 2014
+[5]  Ford, K., J. Maynard and T. Tao. “Chains of large gaps between primes.” Preprint.
+[6]  Goldston, D. A., J. Pintz and C. Y. Yıldırım. “Primes in tuples I.” Ann. of Math. (2) 170(2):819–862, 2009.
+[7]  Hildebrand, A. and H. Maier. “Gaps between prime numbers.” Proc. Amer. Math. Soc. 104(1):1–9, 1988.
+[8]  Maynard, J. “Small gaps between primes.” Ann. of Math. (2). 181(1):383–413, 2015.
+[9]  Maynard, J. “Large gaps between primes.” Preprint (arXiv:1408.5110), 2014.
+[10]  Pintz, J. “On the distribution of gaps between consecutive primes.” Preprint (arXiv:1407.2213). 16pp., 2014.
+[11]  Pintz, J. “A note on the distribution of normalized prime gaps.” Preprint (arXiv:1510.04577). 7pp., 2015.
+[12]  Soundararajan, K. “The distribution of prime numbers.” pp.59–83 in: Granville, A. and Z. Rudnick (eds.). Equidistribution in number theory, an introduction. NATO Sci. Ser. II Math. Phys. Chem. 237. Springer, Dordrech, 2007.
+[13]  Westzynthius, E. “Über die Verteilung der Zahlen, die zu den $n$ ersten Primzahlen teilerfremd sind.” Commentat. Phys.-Math. 5(25):1–37, 1931.          Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

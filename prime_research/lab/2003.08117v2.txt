@@ -1,0 +1,554 @@
+Mixing time of the Chung–Diaconis–Graham random process              Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+1.1 Notation
+1.2 Organization of the paper
+2 SMB via Efron–Stein
+3 The lower bound
+4 Small moduli
+5 The large sieve argument
+6 Alternative argument based on sophisticated pruning
+7 The larger sieve argument
+8 Open problems
+References      License: arXiv.org perpetual non-exclusive license   arXiv:2003.08117v2 [math.PR] 29 Sep 2020
+Mixing time of the Chung–Diaconis–Graham random processThanks: Both authors have received funding from the European Research Council (ERC) under the European Union’s Horizon 2020 research and innovation programme (grant agreement No. 803711). PV was supported by the Royal Society.   Sean Eberhard  Address: Sean Eberhard, Centre for Mathematical Sciences, Wilberforce Road, Cambridge CB3 0WB, UK  Email address: eberhard@maths.cam.ac.uk   and  Péter P. Varjú  Address: Péter P. Varjú, Centre for Mathematical Sciences, Wilberforce Road, Cambridge CB3 0WB, UK  Email address: pv270@dpmms.cam.ac.uk  Abstract.
+Define $(X_{n})$ on $\mathbf{Z}/q\mathbf{Z}$ by $X_{n+1}=2X_{n}+b_{n}$, where the steps $b_{n}$ are chosen independently at random from $-1,0,+1$. The mixing time of this random walk is known to be at most $1.02\log_{2}q$ for almost all odd $q$ (Chung–Diaconis–Graham, 1987), and at least $1.004\log_{2}q$ (Hildebrand, 2009). We identify a constant $c=1.01136\dots$ such that the mixing time is $(c+o(1))\log_{2}q$ for almost all odd $q$.
+In general, the mixing time of the Markov chain $X_{n+1}=aX_{n}+b_{n}$ modulo $q$, where $a$ is a fixed positive integer and the steps $b_{n}$ are i.i.d. with some given distribution in $\mathbf{Z}$, is related to the entropy of a corresponding self-similar Cantor-like measure (such as a Bernoulli convolution). We estimate the mixing time up to a $1+o(1)$ factor whenever the entropy exceeds $(\log a)/2$.
+1. Introduction
+Let $a>1$ be a positive integer and let $\mu$ be a finitely supported measure on $\mathbf{Z}$. Assume that $\gcd(\operatorname{supp}\mu-\operatorname{supp}\mu)=1$, i.e., that $\mu$ is not supported on a coset of a proper subgroup. Define a random process $(X_{n})_{n\geqslant 0}$ on $\mathbf{Z}$ by $X_{0}=0$ and
+$X_{n+1}=aX_{n}+b_{n},$
+where $b_{1},b_{2},\dots$ are independent and distributed according to $\mu$. Let $\mu_{n}$ be the law of $X_{n}$. In other words, $\mu_{n}$ is defined by the recursion
+$\displaystyle\mu_{0}$ $\displaystyle=\delta_{0},$
+$\displaystyle\mu_{n}$ $\displaystyle=\mu*(m_{a})_{*}\mu_{n-1}\qquad(n\geqslant 1),$
+where $m_{a}(x)=ax$ is the multiplication-by-$a$ map.
+Now for any positive integer $q$ consider the reduction $X_{n}\bmod q$. The mixing time of this random process, loosely speaking the smallest $n$ such that
+$\|\mu_{n}\bmod q-u_{q}\|=o(1),$
+where $u_{q}$ is the uniform measure on $\mathbf{Z}/q\mathbf{Z}$ and $\|\cdot\|$ denotes $l^{1}$ norm, was first studied in detail by Chung, Diaconis, and Graham [3] (motivated by pseudorandom number generation). In the prototypical case $a=2$, $\mu=u_{\{-1,0,1\}}$ (uniform on $\{-1,0,1\}$), the following bounds have been proved.
+•
+If $n\geqslant(c_{1}+\varepsilon)\log_{2}q$, where
+$c_{1}=\left(1-\log_{2}\left(\frac{5+\sqrt{17}}{9}\right)\right)^{-1}\approx 1.02,$
+then
+$\frac{1}{2}\|\mu_{n}\bmod q-u_{q}\|\leqslant\varepsilon$
+for almost all odd $q$ (Chung–Diaconis–Graham [3]).
+•
+If $n\leqslant c_{2}\log_{2}q$, where
+$c_{2}=\frac{1}{-\frac{1}{2}-\frac{4}{18}\log_{2}(\frac{4}{36})-\frac{5}{18}\log_{2}(\frac{5}{36})}\approx 1.004,$
+then
+$\frac{1}{2}\|\mu_{n}\bmod q-u_{q}\|\to 1$
+as $q\to\infty$ (Hildebrand [12]). For further work in this direction, see [13], [15] and the references therein.
+Thus the mixing time of $X_{n}\bmod q$ is a slight constant multiple larger than $\log_{2}q$, for typical $q$. (Chung, Diaconis, and Graham also show that there are infinitely many odd $q$ for which the mixing time exceeds $c\log q\log\log q$.)
+We advance the following explanation of this phenomenon. Defining the entropy of any measure $\mu$ by
+$H(\mu)=\sum_{x}\mu(\{x\})\log\mu(\{x\})^{-1},$
+the asymptotic entropy (or entropy rate) of $(X_{n})_{n\geqslant 0}$ is defined by
+$H(a,\mu)=\lim_{n\to\infty}\frac{1}{n}H(\mu_{n}).$
+It is well known that the limit exists, and that
+$0<H(a,\mu)\leqslant\min(\log a,H(\mu)).$
+In the case of $\mu=u_{\{-1,0,1\}}$, a computation shows that the entropy $H(2,\mu)$ is slightly less than $\log 2$. On the other hand, $X_{n}\bmod q$ cannot equidistribute before the entropy of $\mu_{n}$ reaches $(1-o(1))\log q$. Hence it takes slightly more than $(\log q)/(\log 2)$ steps for $X_{n}\bmod q$ to mix.
+In general, the entropy $H(a,\mu)$ and the mixing time of $X_{n}\bmod q$ are related by our main theorem, provided that $H>\frac{1}{2}\log a$.   Theorem 1.1.
+Let $a$ and $\mu$ be given. Let $H=H(a,\mu)$. The following hold for all $\delta>0$.
+(i)
+If $Hn\leqslant(1-\delta)\log q$ then
+$\frac{1}{2}\|\mu_{n}\bmod q-u_{q}\|=1-o(1).$
+(ii)
+Assume $H>\frac{1}{2}\log a$. Then for a proportion $1-o(1)$ of primes $q$ such that $\log q\leqslant(1-\delta)Hn$, we have
+$\|\mu_{n}\bmod q-u_{q}\|=o(1).$
+The same holds for a proportion $1-o(1)$ of the composite $q$ such that $(q,a)=1$.
+We have already sketched the proof of the first part. The proof of the second part consists of the following ideas:
+(1)
+By a version of the Shannon–McMillan–Breiman theorem (a.k.a. asymptotic equipartition), there is a set $S$ of $\mu_{n}$-measure $1-o(1)$ such that
+$\mu_{n}(\{x\})=\exp(-(H+o(1))n)$
+for all $x\in S$. In particular, there is a measure $\nu_{n}$ (the conditional measure on $S$) such that $\|\mu_{n}-\nu_{n}\|=o(1)$ and
+$\log\|\nu_{n}\|_{2}^{-2}=(H+o(1))n.$
+(2)
+By the large sieve, for most primes $q\asymp|S|$, the $l^{2}$ norm of $\nu_{n}\bmod q$ is not much larger than the $l^{2}$ norm of $\nu_{n}$. Here we use the hypothesis that $H>\frac{1}{2}\log a$.
+(3)
+Therefore for most primes $q\asymp|S|=\exp((H+o(1))n)$, $\mu_{n}\bmod q$ is close to uniform, so the mixing time modulo $q$ is at most $n$.
+The proof in the composite case also uses the large sieve, but in a more involved way.
+We believe that the hypothesis $H>\frac{1}{2}\log a$ is unnecessary. It might be possible to relax this to $H\geqslant\frac{1}{2}\log a$ by a suitable modification of our proof. We briefly sketch some ideas towards this in Section 8, but we do not pursue this in detail. The problem of removing the hypothesis entirely is related to some open questions about the large sieve: it is believed that the only examples for which the large sieve is sharp are somehow quadratic (Green–Harper [7]), but the support of $\mu_{n}$ cannot be anything like quadratic. Although we have not succeeded in removing this hypothesis, we can adapt Gallagher’s larger sieve to prove the following bound which is weaker by a factor of $2$, and holds only for a looser sense of “almost all”.   Theorem 1.2.
+Let $\varepsilon>0$, and let $\mathcal{P}_{n}$ be the set of primes $p$ such that
+$\log p\leqslant(1/2-\varepsilon)Hn$
+and
+$\|\mu_{n}\bmod p-u_{p}\|\geqslant\varepsilon.$
+Then
+$\sum_{{p\in\mathcal{P}_{n}}}\frac{\log p}{p}\ll_{\varepsilon}n^{1/2}.$
+By contrast, Mertens’ first theorem states
+$\sum_{\log p\leqslant X}\frac{\log p}{p}=X+O(1).$
+Thus the theorem asserts $\mathcal{P}_{n}$ has asymptotically zero density among primes $p$ such that $\log p\leqslant(1/2-\varepsilon)Hn$ when the primes are weighted by $(\log p)/p$. Equivalently, the mixing time of $X_{n}\bmod p$ is at most $(2+o(1))H^{-1}\log p$ for almost all primes in almost all dyadic intervals.
+The entropy $H(a,\mu)$ is equivalent, by reversal and rescaling, to the entropy of the self-similar Cantor-like measure $\lambda$ on $\mathbf{R}$ defined by
+$\lambda=\mu*(m_{1/a})_{*}\lambda,$
+where $m_{1/a}(x)=x/a$. This general class of measures includes the case of Bernoulli convolutions, which were studied extensively by Erdős, Garsia, and others. In the particular case $a=2,\mu=u_{\{-1,0,1\}}$, Hare, Hare, Morris, and Shen [9]*Theorem 3.1 prove that
+$\frac{H}{\log 2}=\log 3-\frac{3}{2}L(1/3),$
+where $L$ is the analytic function in the unit disk defined by
+$L(z)=(1-3z)^{2}\sum_{n=1}^{\infty}z^{n}\sum_{\begin{subarray}{c}1\leqslant i<j\\
+\gcd(i,j)=1\\
+e(i,j)=n\end{subarray}}j\log j,$
+where $e(i,j)$ is the number of subtractions made by the Euclidean algorithm applied to $(i,j)$ (the singularity $z=1/3$ is removable). They deduce
+$\frac{H}{\log 2}=0.9887658714\dots.$
+Since in particular this is greater than $0.5$, Theorem 1.1 applies, so the mixing time of $X_{n}\bmod q$ is almost always (and never less than)
+$(1.01136176816\dots)\log_{2}q.$
+1.1. Notation
+We write $\|\mu\|$ for the standard norm for a complex measure $\mu$, so that the maximum distance between two probability measures $\mu$ and $\nu$ is $2$ (many authors divide this norm by $2$). When we write $\|\mu\|_{2}$ or $H(\mu)$ we are implicitly identifying $\mu$ as the function $\mu(\{x\})$, its density with respect to the discrete measure, so that
+$\displaystyle\|\mu\|_{2}^{2}$ $\displaystyle=\sum_{x}\mu(\{x\})^{2},$
+$\displaystyle H(\mu)$ $\displaystyle=\sum_{x}\mu(\{x\})\log\mu(\{x\})^{-1}.$
+Likewise we normalize the Fourier transform with the discrete measure on the physical side $\mathbf{Z}$ and the uniform measure on the frequency side $\mathbf{R}/\mathbf{Z}$; thus
+$\displaystyle{\widehat{\mu}}(\xi)$ $\displaystyle=\sum_{x\in\mathbf{Z}}\mu(\{x\})e(-\xi x)=\int e(-\xi x)\,d\mu(x),$
+$\displaystyle\mu(\{x\})$ $\displaystyle=\int_{\xi}{\widehat{\mu}}{}(\xi)e(\xi x)\,d\xi,$
+where as usual $e(x)=e^{i2\pi x}$. We keep this normalization when we reduce modulo $q$, so the Fourier transform of $\mu\bmod q$ is just ${\widehat{\mu}}(r/q)$ $(0\leqslant r<q)$. The inversion formula modulo $q$ is
+$(\mu\bmod q)(\{x\})=\mu(x+q\mathbf{Z})=\frac{1}{q}\sum_{r=0}^{q-1}{\widehat{\mu}}(r/q)e(rx/q).$
+We note that the above choice of definition of the Fourier transform differs from that in [3] in a sign.
+We use standard asymptotic notation from analytic number theory where expedient: $X\ll Y$ or equivalently $X=O(Y)$ means $X\leqslant CY$ for some constant $C>0$; $X\asymp Y$ means $X\ll Y$ and $Y\ll X$; $X\sim Y$ means $X/Y\to 1$ as $n\to\infty$. Constants $C,c$, etc, are usually allowed to depend on $\mu$ and $a$.
+1.2. Organization of the paper
+We discuss the Shannon–McMillan–Breiman theorem for random walks (and the rate of convergence) in Section 2. The lower bound in Theorem 1.1 is proved in Section 3. In Section 4, we revisit an argument in [3] to prove a crude upper bound on the mixing time which is valid for all moduli. This will be used in later sections in the proof of the upper bound on the mixing time in Theorem 1.1 to treat small divisors of composite moduli. In Sections 5 and 6, we give two different proofs of the upper bound in Theorem 1.1. We give the proof of Theorem 1.2 in Section 7. We conclude the paper with some open problems in Section 8.
+2. SMB via Efron–Stein
+We need a version of the Shannon–McMillan–Breiman theorem which states that
+$\mu_{n}(\{x\})=\exp(-H(\mu_{n})+o(n))$
+for asymptotically $\mu_{n}$-almost-all $x$.   Theorem 2.1.
+There is a constant $C$ depending only on $\mu$ such that
+$\mu_{n}\left(\{x:|-\log\mu_{n}(\{x\})-H(\mu_{n})|\geqslant\alpha n\}\right)\leqslant\frac{C}{\alpha^{2}n}$
+for all $n\geqslant 1$ and $\alpha>0$.
+The Shannon–McMillan–Breiman theorem for a random walk on a group is due to Derriennic [4]*Section IV, and Kaimanovich and Vershik [14]*Theorem 2.1. For our application, we need an estimate for the rate of convergence, and for this reason we give a proof. Our proof exploits special features of the walk and is based on the Efron–Stein inequality.
+Fix some $n\geqslant 1$, and let $b_{1},\dots,b_{n}$ be independent $\mu$-distributed random variables. For $m\in\mathbf{Z}$ and $j\in\{1,\dots,n\}$, let
+$\displaystyle g(m)$ $\displaystyle=\mathbf{P}\left(\sum_{i=1}^{n}b_{i}a^{i}=m\right),$
+$\displaystyle g_{j}(m)$ $\displaystyle=\mathbf{P}\left(\sum_{i\neq j}b_{i}a^{i}=m\right).$
+(Note that $g(x)=\mu_{n}(\{x\})$.) For $x_{1},\dots,x_{n}\in\mathbf{Z}$ define
+$\displaystyle f(x_{1},\ldots,x_{n})$ $\displaystyle=\log g\left(\sum_{i=1}^{n}x_{i}a^{i}\right)$
+$\displaystyle f_{j}(x_{1},\ldots,x_{n})$ $\displaystyle=\log g_{j}\left(\sum_{i\neq j}x_{i}a^{i}\right).$
+Our aim is show that the random variable
+$Z=f(b_{1},\dots,b_{n}).$
+is concentrated around its mean
+$\mathbf{E}[Z]=-H(\mu_{n}).$
+We will apply the Efron–Stein inequality (in the asymmetric case due to Steele [16]). For $j\in\{1,\ldots,n\}$, let
+$Z_{j}=f(b_{1},\dots,b_{j-1},b_{j}^{\prime},b_{j+1},\dots,b_{n}),$
+where $b_{j}^{\prime}$ is an independent copy of $b_{j}$. The Efron–Stein inequality states
+$\operatorname{Var}[Z]\leqslant\frac{1}{2}\sum_{j=1}^{n}\mathbf{E}[(Z-Z_{j})^{2}].$  (1)    Lemma 2.2.
+For $j\in\{1,\dots,n\}$ we have
+$\mathbf{E}[(Z-f_{j}(b_{1},\dots,b_{n}))^{2}]=\mathbf{E}[(Z_{j}-f_{j}(b_{1},\dots,b_{n}))^{2}]\leqslant C,$
+where $C$ is a constant depending only on $\mu$. In particular,
+$\mathbf{E}[(Z-Z_{j})^{2}]\leqslant 4C.$      Proof.
+The equality in the claim holds because $f_{j}$ does not depend on the $j$th variable and $b_{j}^{\prime}$ is an independent copy of $b_{j}$ (so in fact $Z-f_{j}(b_{1},\dots,b_{n})$ and $Z_{j}-f_{j}(b_{1},\dots,b_{n})$ are identically distributed). The last statement will follow by
+$\displaystyle\mathbf{E}[(Z-Z_{j})^{2}]$ $\displaystyle\leqslant 2\left(\mathbf{E}[(Z-f_{j}(b_{1},\dots,b_{n}))^{2}]+\mathbf{E}[(Z_{j}-f_{j}(b_{1},\dots,b_{n}))^{2}]\right)$
+$\displaystyle\leqslant 4C.$
+Hence it suffices to prove the main claim that
+$\mathbf{E}[(Z-f_{j}(b_{1},\dots,b_{n}))^{2}]\leqslant C.$
+Let $m\in\mathbf{Z}$ and $x\in\operatorname{supp}b_{j}$. First,
+$g(m+xa^{j})\geqslant\mathbf{P}(b_{j}=x)\mathbf{P}\left(\sum_{i\neq j}b_{j}a^{j}=m\right)\geqslant cg_{j}(m),$
+where $c>0$ is a constant depending only on $\mu$, namely,
+$c=\min_{x\in\operatorname{supp}\mu}\mu(\{x\}).$
+Second,
+$\displaystyle g(m+xa^{j})$ $\displaystyle=\sum_{y\in\operatorname{supp}b_{j}}\mathbf{P}(b_{j}=y)\mathbf{P}\left(\sum_{i\neq j}b_{i}a^{i}=m+(x-y)a^{j}\right)$
+$\displaystyle\leqslant\max_{y\in\operatorname{supp}b_{j}}g_{j}(m+(x-y)a^{j}).$
+Thus, for $(x_{1},\dots,x_{n})\in(\operatorname{supp}\mu)^{n}$,
+$f(x_{1},\ldots,x_{n})\geqslant f_{j}(x_{1},\ldots,x_{n})+\log c,$
+and if
+$f(x_{1},\ldots,x_{n})\geqslant f_{j}(x_{1},\ldots,x_{n})+t$
+for some $t\geqslant 0$ then
+$\sum_{i\neq j}x_{i}a^{i}\in M_{t},$
+where
+$M_{t}=\{m\in\mathbf{Z}:\exists x\in\operatorname{supp}(b_{1}-b_{2}):g_{j}(m)\leqslant e^{-t}g_{j}(m+xa^{j})\}.$
+We show that
+$\mathbf{P}\left(\sum_{i\neq j}b_{i}a^{i}\in M_{t}\right)=\sum_{m\in M_{t}}g_{j}(m)\leqslant|\operatorname{supp}(b_{1}-b_{2})|e^{-t}.$  (2)
+We consider the set
+$M_{t,x}=\{m\in\mathbf{Z}:g_{j}(m)\leqslant e^{-t}g_{j}(m+xa^{j})\}$
+separately for each $x\in\operatorname{supp}(b_{1}-b_{2})$. Since $\sum g_{j}=1$ we have
+$\sum_{m\in M_{t,x}}g_{j}(m)\leqslant e^{-t}\sum_{m\in M_{t,x}}g_{j}(m+xa^{j})\leqslant e^{-t}.$
+Summing over $x\in\operatorname{supp}(b_{1}-b_{2})$, we get the claim (2).
+Combining our estimates we have
+$\mathbf{P}(|Z-f_{j}(b_{1},\dots,b_{n})|>t)<Ce^{-t}$  (3)
+for each $t>C$, where $C$ is a constant depending only on $\mu$. Thus indeed
+$\displaystyle\mathbf{E}[(Z-f_{j}(b_{1},\dots,b_{n}))^{2}]$ $\displaystyle=2\int_{0}^{\infty}t\mathbf{P}(|Z-f_{j}(b_{1},\dots,b_{n})|>t)\,dt$
+$\displaystyle\leqslant C^{\prime}.$
+This completes the proof of the lemma. ∎
+We can now prove Theorem 2.1. By Lemma 2.2 and the Efron–Stein inequality (1), we have $\operatorname{Var}[Z]\leqslant 2Cn$. Hence by Chebyshev’s inequality
+$\mathbf{P}(|Z-\mathbf{E}[Z]|\geqslant\alpha n)\leqslant\frac{2C}{\alpha^{2}n}.$
+By definition, $Z$ has the same distribution as $\log\mu_{n}(\{X_{n}\})$ and $\mathbf{E}[Z]=-H(\mu_{n})$. This proves the theorem.   Corollary 2.3.
+Let $\alpha=\alpha(n)>0$, with $\alpha^{2}n\to\infty$. There is a probability measure $\nu_{n}$ such that
+(1)
+$\|\mu_{n}-\nu_{n}\|\ll 1/(\alpha^{2}n)$,
+(2)
+$\operatorname{supp}\nu_{n}\subset\operatorname{supp}\mu_{n}$,
+(3)
+$\nu_{n}(\{x\})=\exp(-H(\mu_{n})+O(\alpha n))$ for every $x\in\operatorname{supp}\nu_{n}$.
+The corollary follows by defining
+$\displaystyle S=\{x:|-\log\mu_{n}(\{x\})-H(\mu_{n})|\leqslant\alpha n\},$
+$\displaystyle\nu_{n}(A)=\mu_{n}(A\cap S)/\mu_{n}(S).$
+By Theorem 2.1,
+$\|\mu_{n}-\nu_{n}\|=2\mu_{n}(S^{c})\ll\frac{1}{\alpha^{2}n}.$     Remark 2.4.
+The key estimate (3) is a decent tail bound, so it may be possible to get something much stronger with more sophisticated concentration inequalities. See for example the book of Boucheron, Lugosi, and Massart [1]*Section 6.9. Persuing this could lead to an improved estimate for the size of the cut-off window in the mixing of $X_{n}\bmod q$.
+3. The lower bound
+In this section we prove Theorem 1.1(i), which states that the mixing time of $X_{n}\bmod q$ is at least $H^{-1}\log q$ for all sufficiently large $q$. More precisely, if $Hn\leqslant(1-\delta)\log q$ for some constant $\delta>0$ then
+$\frac{1}{2}\|\mu_{n}\bmod q-u_{q}\|\to 1\qquad(q\to\infty).$
+By Corollary 2.3, there is a measure $\nu_{n}$ such that
+$\displaystyle\|\mu_{n}-\nu_{n}\|\ll 1/(\alpha^{2}n),$
+$\displaystyle|\operatorname{supp}\nu_{n}|\leqslant\exp(H(\mu_{n})+O(\alpha n)).$
+From the bound on $|\operatorname{supp}\nu_{n}|$,
+$\displaystyle\frac{1}{2}\|\nu_{n}\bmod q-u_{q}\|$ $\displaystyle\geqslant u_{q}((\operatorname{supp}\nu_{n}\bmod q)^{c})$
+$\displaystyle\geqslant 1-\exp(H(\mu_{n})+O(\alpha n)-\log q).$
+Now $H(\mu_{n})=Hn+o(n)$, and $\log q-Hn\geqslant\delta\log q\geqslant\delta Hn$. Hence, if $\alpha$ is a constant sufficiently smaller than $\delta H$,
+$\frac{1}{2}\|\nu_{n}\bmod q-u_{q}\|=1-e^{-cn},$
+so
+$\frac{1}{2}\|\mu_{n}\bmod q-u_{q}\|=1-O(1/n).$     Remark 3.1.
+To prove just that $\|\mu_{n}\bmod q-u_{q}\|$ does not tend to zero, we do not need the SMB theorem. Suppose $H(\mu_{n})\leqslant(1-\delta)\log q$. By Markov’s inequality,
+$\mu_{n}(\{x:\log\mu_{n}(\{x\})^{-1}>\log q-10\})\leqslant\frac{H(\mu_{n})}{\log q-10}\leqslant 1-\delta+o(1).$
+Therefore $\mu_{n}(\{x\})\geqslant e^{10}/q$ on a set $S$ of $\mu_{n}$-measure at least $\delta+o(1)$, so
+$\frac{1}{2}\|\mu_{n}\bmod q-u_{q}\|\geqslant(1-e^{-10})(\delta+o(1)).$
+4. Small moduli
+In the next section we will need to know that $\mu_{n}\bmod q\approx u_{q}$ for any modulus $q$ such that $(q,a)=1$ and $q=o(\log n/\log\log n)$. In other words, the mixing time of $X_{n}\bmod q$ is at most $O(\log q\log\log q)$ for all $q$. This was proved in [3]*Section 4 in the model case $a=2$, $\mu=u_{\{-1,0,1\}}$, which was later generalized by Hildebrand in [10]*Chapter 3 and [11]*Theorem 2. We state the result in the form we will use it.   Lemma 4.1.
+Assume $(q,a)=1$, and that $n>C\log q\log\log q$ for a sufficiently large constant $C$ (depending on $\mu$ and $a$). Then
+$q\|\mu_{n}\bmod q-u_{q}\|_{2}^{2}\leqslant e^{-cn/\log q}$
+for some constant $c>0$.
+While all the ideas required for the proof are already in [3, 10, 11], we include the proof for the reader’s convenience.   Proof.
+Since by assumption $\mu$ is not supported on a coset of a proper subgroup, ${\widehat{\mu}}(\xi)=1$ only if $\xi=0$ (for $\xi\in\mathbf{R}/\mathbf{Z}$). Moreover, for a $\mu$-distributed random variable $X$,
+$\displaystyle{\widehat{\mu}}^{\prime}(0)$ $\displaystyle=\partial_{\xi=0}\mathbf{E}e(\xi X)=i2\pi\mathbf{E}X,$
+$\displaystyle{\widehat{\mu}}^{\prime\prime}(0)$ $\displaystyle=\partial^{2}_{\xi=0}\mathbf{E}e(\xi X)=-(2\pi)^{2}\mathbf{E}X^{2}<0,$
+so there is some constant $c>0$ such that
+$|{\widehat{\mu}}(\xi)|\leqslant e^{-c|\xi|^{2}},$
+where $|\xi|$ denote the distance from $\xi$ to $0$ in $\mathbf{R}/\mathbf{Z}$.
+In general, for $n\geqslant 1$ we have
+${\widehat{\mu_{n}}}(\xi)=\prod_{i=0}^{n-1}{\widehat{\mu}}(a^{i}\xi).$  (4)
+Let
+$\xi=0.\xi_{1}\xi_{2}\xi_{3}\dots\qquad(0\leqslant\xi_{i}\leqslant a-1)$
+be the base-$a$ expansion of $\xi$. Then
+$|{\widehat{\mu_{n}}}(\xi)|\leqslant e^{-c^{\prime}A_{n}(\xi)},$
+where $A_{n}(\xi)$ is the number of indices $i\in\{1,\dots,n-1\}$ such that we do not have
+$\xi_{i}=\xi_{i+1}\in\{0,a-1\},$
+as in all other cases we have $|a^{i-1}\xi|\geqslant 1/a^{2}$.
+Let $n_{0}=\left\lceil{\log_{a}q}\right\rceil$ and $n=kn_{0}$ for some $k\in\mathbf{Z}_{>0}$. By Hölder’s inequality,
+$\displaystyle q\|\mu_{n}\bmod q-u_{q}\|_{2}^{2}$ $\displaystyle=\sum_{r\neq 0}|{\widehat{\mu_{n}}}(r/q)|^{2}$
+$\displaystyle=\sum_{r\neq 0}|{\widehat{\mu_{n_{0}}}}(r/q)|^{2}\cdots|{\widehat{\mu_{n_{0}}}}(a^{(k-1)n_{0}}r/q)|^{2}$
+$\displaystyle\leqslant\sum_{r\neq 0}|{\widehat{\mu_{n_{0}}}}(r/q)|^{2k}.$
+Note $|r/q-r^{\prime}/q|\geqslant 1/q\geqslant a^{-n_{0}}$ for $r\neq r^{\prime}$, and in particular $|r/q|\geqslant a^{-n_{0}}$ for $r\neq 0$. Thus every $r/q$ is identified by its first $n_{0}$ digits $\xi_{1},\dots,\xi_{n_{0}}$, and unless $r=0$ we cannot have $\xi_{1}=\cdots=\xi_{n_{0}}\in\{0,a-1\}$. The number of $\xi=0.\xi_{1}\cdots\xi_{n_{0}}$ with $A_{n_{0}}(\xi)=A$ is bounded by
+$\binom{n_{0}}{A}a^{A+1},$
+as unless $i$ counted by $A_{n_{0}}(\xi)$ then $\xi_{i+1}=\xi_{i}$. Hence
+$\displaystyle q\|\mu_{n}\bmod q-u_{q}\|_{2}^{2}$ $\displaystyle\leqslant\sum_{\xi=0.\xi_{1}\cdots\xi_{n_{0}}\neq 0}e^{-c^{\prime}A_{n_{0}}(\xi)k}$
+$\displaystyle\leqslant\sum_{A=1}^{n_{0}}\binom{n_{0}}{A}a^{A+1}e^{-c^{\prime}Ak}$
+$\displaystyle=a((1+ae^{-c^{\prime}k})^{n_{0}}-1)$
+$\displaystyle\leqslant a(\exp(ae^{-c^{\prime}k}n_{0})-1).$
+Provided that $k>C\log\log q$ for a sufficiently large constant $C$, this is bounded by
+$O(a^{2}e^{-c^{\prime}k}n_{0})\leqslant e^{-c^{\prime\prime}n/\log q},$
+as claimed. ∎
+5. The large sieve argument
+The purpose of this section is to prove Theorem 1.1(ii).
+For any group $G$, let $\mathcal{M}(G)$ be the space of complex measures on $G$. For $q_{1}\mid q$, we consider $\mathcal{M}(\mathbf{Z}/q_{1}\mathbf{Z})$ to be the subspace of $\mathcal{M}(\mathbf{Z}/q\mathbf{Z})$ or $\mathcal{M}(\mathbf{Z})$ consisting of measures which are uniform on fibres mod $q_{1}$. For integers $q_{0}\mid q$, we define two projection operators
+$\pi_{q},P_{q}^{(q_{0})}:\mathcal{M}(\mathbf{Z})\to\mathcal{M}(\mathbf{Z}/q\mathbf{Z}).$
+The easiest way to give their definition is in terms of Fourier multipliers: for $(r,s)=1$, $s\mid q$,
+$\displaystyle\widehat{\pi_{q}\nu}(r/s)$ $\displaystyle=\widehat{\nu}(r/s)1_{s\mid q}$
+$\displaystyle\widehat{P_{q}^{(q_{0})}\nu}(r/s)$ $\displaystyle=\widehat{\nu}(r/s)1_{[s,q_{0}]=q}.$
+Notice that
+$\displaystyle\pi_{q}\nu$ $\displaystyle=\nu\bmod q$
+$\displaystyle=\sum_{s:q_{0}\mid s\mid q}P_{s}^{(q_{0})}\nu,$
+$\displaystyle P_{q}^{(q_{0})}\nu$ $\displaystyle=\sum_{s:q_{0}\mid s\mid q}\mu(s/q_{0})\pi_{s}\nu,$
+where $\mu$ is the Möbius function. From these identities, we deduce that $\|\pi_{q}\|=1$ and $\|P_{q}^{(q_{0})}\|\leqslant d(q/q_{0})$, where $\|\cdot\|$ stands for the operator norm with respect to the $l^{1}$ norm, and $d(\cdot)$ stands for the divisor function.   Lemma 5.1.
+Assume $2H>(1+\varepsilon)\log a$. Let $Q$ be large, and let $n$ be large enough that
+$H(\mu_{n})>(1+\varepsilon)\log Q.$
+Then for all but at most $Q^{1-\varepsilon/3}$ many $q\in[Q/2,Q]$, and for all $q_{0}<q^{\varepsilon/3},q_{0}\mid q$, we have
+$\|P_{q}^{(q_{0})}\mu_{n}\|\ll\frac{\|P_{q}^{(q_{0})}\|}{\log q}.$
+Note that if $q$ is prime then $P_{q}^{(1)}=\pi_{q}-\pi_{1}$, and
+$P_{q}^{(1)}\mu_{n}=\mu_{n}\bmod q-u_{q}.$
+Thus the prime case of Theorem 1.1(ii) follows immediately. The composite case will require more work, which we explain at the end of this section.
+The proof of the lemma relies on the large sieve inequality, which we recall now. Letting $q$ be an integer, we write $R(q)$ for the residues modulo $q$ that are coprime to $q$.   Theorem 5.2 ([6]*Theorem 9.3).
+Let $f:\mathbf{Z}\to\mathbf{C}$ be a function supported on $[-N,N]$ for some $N\in\mathbf{Z}_{>0}$. Then
+$\sum_{q\leqslant Q}\sum_{r\in R(q)}|\widehat{f}(r/q)|^{2}\leqslant(Q^{2}+2N)\sum_{n}|f(n)|^{2}.$
+We record the following corollary.   Corollary 5.3.
+Let $q_{0},Q,N\in\mathbf{Z}_{>0}$, and let $\nu$ be a probability measure supported on $\mathbf{Z}\cap[-N,N]$. Then
+$\sum_{\begin{subarray}{c}q\in[Q/2,Q]\\
+q_{0}|q\end{subarray}}q\|P_{q}^{(q_{0})}\nu\|_{2}^{2}\ll(Q^{2}+N)\|\nu\|_{2}^{2}.$      Proof.
+By definition, we have
+$q\|P_{q}^{(q_{0})}\nu\|_{2}^{2}=\sum|\widehat{\nu}(r/s)|^{2},$
+where the summation on the right extends over all fractions $r/s$ such that $s\mid q$, $[s,q_{0}]=q$ and $r\in R(s)$. We sum this up for $q\in[Q/2,Q]$ and $q_{0}\mid q$, and note that each fraction $r/s$ will appear at most once on the right hand side. Therefore, we can invoke Theorem 5.2, which yields the desired inequality. ∎    Proof of Lemma 5.1.
+Note that $\|P_{q}^{(q_{0})}\mu_{n}\|$ is monotonic in $n$, as $P_{q}^{(q_{0})}$ commutes with convolution:
+$\displaystyle\|P_{q}^{(q_{0})}\mu_{n+1}\|$ $\displaystyle=\|P_{q}^{(q_{0})}(\mu_{n}*(m_{a^{n}})_{*}\mu)\|$
+$\displaystyle=\|(P_{q}^{(q_{0})}\mu_{n})*(m_{a^{n}})_{*}\mu\|$
+$\displaystyle\leqslant\|P_{q}^{(q_{0})}\mu_{n}\|.$
+Hence, by reducing $n$ if necessary, and by assuming $Q$ is large enough, we may assume that
+$H(\mu_{n})\sim Hn\sim(1+\varepsilon)\log Q.$
+In particular, since $2H>(1+\varepsilon)\log a$, we have $Q^{2}>a^{n}$.
+By Corollary 2.3, there is a measure $\nu_{n}$ such that $\|\mu_{n}-\nu_{n}\|\ll\alpha^{-2}/n$ and
+$\log\|\nu_{n}\|_{2}^{-2}=H(\mu_{n})+O(\alpha n)\sim(1+\varepsilon)\log Q.$
+Fix any $q_{0}<Q^{\varepsilon/3}$. The measures $P_{q}^{(q_{0})}\nu_{n}$ for various $q<Q,q_{0}\mid q$, have disjoint Fourier supports. Therefore, by the large sieve, Corollary 5.3,
+$\sum_{\begin{subarray}{c}q\in[Q/2,Q]\\
+q_{0}\mid q\end{subarray}}q\|P_{q}^{(q_{0})}\nu_{n}\|_{2}^{2}\ll(a^{n}+Q^{2})\|\nu_{n}\|_{2}^{2}\ll Q^{1-\varepsilon}.$
+Hence with at most $Q^{1-2\varepsilon/3}$ exceptions we have
+$q\|P_{q}^{(q_{0})}\nu_{n}\|_{2}^{2}\ll Q^{-\varepsilon/3}.$
+Since there are at most $Q^{1-2\varepsilon/3}$ exceptions for each $q_{0}<Q^{\varepsilon/3}$, there are at most $Q^{1-\varepsilon/3}$ exceptions in all.
+For unexceptional $q$ we have, for any $q_{0}<Q^{\varepsilon/3},q_{0}\mid q$,
+$\displaystyle\|P_{q}^{(q_{0})}\mu_{n}\|$ $\displaystyle\leqslant\|P_{q}^{(q_{0})}(\mu_{n}-\nu_{n})\|+\|P_{q}^{(q_{0})}\nu_{n}\|$
+$\displaystyle\leqslant\|P_{q}^{(q_{0})}(\mu_{n}-\nu_{n})\|+q^{1/2}\|P_{q}^{(q_{0})}\nu_{n}\|_{2}$
+$\displaystyle\ll\|P_{q}^{(q_{0})}\|\alpha^{-2}n^{-1}+Q^{-\varepsilon/6}.$
+If $\alpha$ is a sufficiently small constant we deduce
+$\|P_{q}^{(q_{0})}\mu_{n}\|\ll\frac{\|P_{q}^{(q_{0})}\|}{n}\asymp\frac{\|P_{q}^{(q_{0})}\|}{\log Q},$
+as claimed. ∎
+For the proof of the composite case of Theorem 1.1(ii), we need one more ingredient, a result about the prime factorization of a typical integer.   Lemma 5.4.
+All but $o(Q)$ integers $q\in[1,Q]$ can be written as
+$q=p_{1}p_{2}\cdots p_{k}q_{0},$
+where $p_{1}>\cdots>p_{k}$ are primes and
+$\displaystyle k$ $\displaystyle\asymp\log\log\log Q,$
+$\displaystyle\log q_{0}$ $\displaystyle\in\left[\frac{\log Q}{(\log\log Q)^{3}},\frac{\log Q}{(\log\log Q)^{2}}\right].$
+(The exponents $2$ and $3$ are not special: we could replace the interval for $\log q_{0}$ with any logarithmically long interval, adjusting $k$ as necessary.)
+This follows easily from well-known results on the “anatomy of integers”. For the sake of completeness we give the proof.   Proof.
+We first apply [8]*Theorem 07, which states the following. Let $x\geqslant z\geqslant y\geqslant 2$ be integers. Writing $\Theta(x,y,z)$ for the number of positive integers $n\leqslant x$ such that the product of those prime factors of $n$ (allowing for multiplicities) that are less than $y$ exceeds $z$, we have
+$\Theta(x,y,z)\ll x\exp\Big(-c_{0}\frac{\log z}{\log y}\Big),$
+where $c_{0}$ and the implied constant are absolute. We take
+$\displaystyle x$ $\displaystyle=Q,$
+$\displaystyle\log y$ $\displaystyle=\log Q/(\log\log Q)^{2.5},$
+$\displaystyle\log z$ $\displaystyle=\log Q/(\log\log Q)^{2}.$
+The conclusion is that for all but $o(Q)$ integers $q\in[1,Q]$ we have
+$q=p_{1}p_{2}\cdots p_{k}q_{0},$
+where $p_{1}\geqslant\cdots\geqslant p_{k}$ are all the prime factors $p$ of $q$ such that
+$\log p>\log Q/(\log\log Q)^{2.5},$
+and
+$\log q_{0}\leqslant\frac{\log Q}{(\log\log Q)^{2}}.$
+The number of integers $q\in[1,Q]$ that are divisible by $p^{2}$ for some prime $p>\exp(\log Q/(\log\log Q)^{3})$ can be estimated by
+$\sum_{p=\exp(\log Q/(\log\log Q)^{3})}^{Q}Q/p^{2}\leqslant o(Q).$
+Therefore we have $p_{1}>\cdots>p_{k}$ almost surely.
+Next, for any set of primes $T$, with harmonic sum
+$H(T)=\sum_{p\in T}\frac{1}{p},$
+if $\Omega(q,T)$ is the number of prime factors of $q$ in $T$, counted with multiplicity, then for all but $o(Q)$ integers $q\leqslant Q$ we have
+$\Omega(q,T)=H(T)+O(H(T)^{1/2}\log H(T))$  (5)
+(and $\log$ can be replaced by any function tending to infinity). Indeed for any $k\geqslant 0$ we have a Poisson-type bound of the form
+$|\{q\leqslant Q:\Omega(q,T)=k\}|\ll Qe^{-H(T)}\frac{H(T)^{k}}{k!}\left(1+\frac{k}{H(T)}\right)$
+(see for example [8]*Section 0.5, [5]*Theorem 2.13, or [17]*Théorème 1), and (5) follows by comparison with the Poisson distribution.
+By (5) with
+$T_{1}=\{p~\text{prime}:\log Q/(\log\log Q)^{2.5}<\log p\leqslant\log Q\},$
+we find that
+$k\sim H(T_{1})=2.5\log\log\log Q+O(1).$
+Similarly, by (5) with
+$T_{2}=\{p~\text{prime}:\log Q/(\log\log Q)^{3}<\log p\leqslant\log Q/(\log\log Q)^{2.5}\},$
+we find that $q_{0}$ is almost surely divisible by some $p\in T_{2}$ (in fact some $c\log\log\log Q$ many $p$), so in particular
+$\log q_{0}\geqslant\log Q/(\log\log Q)^{3}.$
+This completes the proof. ∎
+Let $E_{1}$ be the set of all $q$ which are exceptional in the sense of Lemma 5.1. Let $E_{2}$ be the set of all $q\leqslant Q$ which have some divisor $d\in E_{1}$ with $d>\log Q$. Then, by Lemma 5.1 we have
+$|E_{1}\cap[Q_{1}/2,Q_{1}]|\leqslant Q_{1}^{1-\varepsilon/3}\qquad(\log Q\leqslant Q_{1}\leqslant 2Q),$
+so
+$\displaystyle|E_{2}|$ $\displaystyle\leqslant\sum_{d\in E_{1}\cap[\log Q,Q]}\frac{Q}{d}$
+$\displaystyle\ll\sum_{\begin{subarray}{c}Q_{1}\in[\log Q,2Q]\\
+\text{dyadic}\end{subarray}}\frac{Q}{Q_{1}^{\varepsilon/3}}$
+$\displaystyle\ll_{\varepsilon}\frac{Q}{(\log Q)^{\varepsilon/3}}.$
+Hence $E_{2}$ is almost empty.
+A typical integer $q$ can be written
+$q=p_{1}p_{2}\cdots p_{k}q_{0}$
+as in Lemma 5.4. Note that
+$d(q/q_{0})=2^{k}\ll\log\log q.$
+We have a decomposition
+$\displaystyle\mu_{n}\bmod q$ $\displaystyle=\sum_{s:q_{0}\mid s\mid q}P_{s}^{(q_{0})}\mu_{n}$
+$\displaystyle=\pi_{q_{0}}\mu_{n}+\sum_{\begin{subarray}{c}s:q_{0}\mid s\mid q\\
+s\neq q_{0}\end{subarray}}P_{s}^{(q_{0})}\mu_{n}.$
+Hence
+$\|\mu_{n}\bmod q-u_{q}\|\leqslant\|\mu_{n}\bmod q_{0}-u_{q_{0}}\|+\sum_{\begin{subarray}{c}s:q_{0}\mid s\mid q\\
+s\neq q_{0}\end{subarray}}\|P_{s}^{(q_{0})}\mu_{n}\|.$
+If $q\notin E_{2}$ then each of the divisors $s$ with $q_{0}\mid s\mid q$ is unexceptional in the sense of Lemma 5.1. There are two cases. If $q_{0}<s^{\varepsilon/3}$ then Lemma 5.1 applies, so
+$\|P_{s}^{(q_{0})}\mu_{n}\|\ll\frac{\|P_{s}^{(q_{0})}\|}{\log s}\leqslant\frac{d(s/q_{0})}{\log q_{0}}.$
+If on the other hand $q_{0}\geqslant s^{\varepsilon/3}$, $q_{0}\neq s$, then
+$\displaystyle P_{s}^{(q_{0})}\mu_{n}$ $\displaystyle=\sum_{q_{1}:q_{0}\mid q_{1}\mid s}\mu(q_{1}/q_{0})\pi_{q_{1}}\mu_{n}$
+$\displaystyle=\sum_{q_{1}:q_{0}\mid q_{1}\mid s}\mu(q_{1}/q_{0})(\pi_{q_{1}}\mu_{n}-u_{q_{1}}),$
+so, by Lemma 4.1,
+$\|P_{s}^{(q_{0})}\mu_{n}\|\leqslant d(s/q_{0})\max_{q_{1}\leqslant s}\|\mu_{n}\bmod q_{1}-u_{q_{1}}\|\leqslant d(s/q_{0})e^{-cn/\log s}.$
+Note $\log s\ll\varepsilon^{-1}\log q_{0}$. Similarly,
+$\|\mu_{n}\bmod q_{0}-u_{q_{0}}\|\leqslant e^{-cn/\log q_{0}}.$
+Putting the above estimates together, we have
+$\displaystyle\|\mu_{n}\bmod q-u_{q}\|$ $\displaystyle\leqslant d(q/q_{0})e^{-c\varepsilon n/\log q_{0}}+\frac{d(q/q_{0})^{2}}{\log q_{0}}$
+$\displaystyle\leqslant e^{-c\varepsilon(\log\log q)^{2}}+\frac{(\log\log q)^{5}}{\log q}.$
+This completes the proof of Theorem 1.1(ii).
+6. Alternative argument based on sophisticated pruning
+In this section, we present an alternative argument to prove Theorem 1.1(ii) that is closer to that in [3]*Section 6. This also relies on the large sieve inequality, but it avoids the use of the projection operators introduced in the previous section.
+For each $n$, let $\nu_{n}$ be a measure as in Corollary 2.3 with $\alpha=1/\log n$. Thus
+$\displaystyle\|\mu_{n}-\nu_{n}\|=n^{-1+o(1)},$
+$\displaystyle\log\|\nu_{n}\|_{2}^{-2}=Hn+o(n).$
+Let $\pi_{n}$ be the following measure:
+$\displaystyle\pi_{n}=$ $\displaystyle\mu_{w_{0}}*[(m_{a^{w_{0}}})_{*}\nu_{w_{1}-C}*(m_{a^{w_{0}+w_{1}-C}})_{*}\mu_{C}]$
+$\displaystyle*[(m_{a^{w_{0}+w_{1}}})_{*}\nu_{w_{2}-C}*(m_{a^{w_{0}+w_{1}+w_{2}-C}})_{*}\mu_{C}]*\cdots$
+$\displaystyle*[(m_{a^{w_{0}+\cdots+w_{k-1}}})_{*}\nu_{w_{k}-C}*(m_{a^{w_{0}+\cdots+w_{k}-C}})_{*}\mu_{C}],$
+where $w_{0}=\left\lfloor{n/\log n}\right\rfloor$, $C$ is a suitably large integer depending on $a$ and $\mu$ such that
+$\operatorname{supp}\nu_{w-C}\subset[-a^{w}/2,a^{w}/2],$
+and $w_{1},\dots,w_{k}$ are chosen as in the following lemma.   Lemma 6.1.
+We can choose $w_{1},\dots,w_{k}\geqslant n^{0.1}$ such that
+(1)
+$k\sim(\log n)^{2}$,
+(2)
+$w_{1}+\cdots+w_{k}=n-w_{0}$, and
+(3)
+for every $w\in[n^{0.2},n]$ there is some $i$ such that
+$w_{1}+\cdots+w_{i}\in[(1-o(1))w,w].$        Proof.
+Let $k\sim(\log n)^{2}$, and let $a$ be such that
+$\exp((1+a)\log(n-w_{0})/(k+a))\sim n^{0.15}.$
+Choose $w_{1},\dots,w_{k}$ so that
+$w_{1}+\cdots+w_{i}=\left\lfloor{\exp((i+a)\log(n-w_{0})/(k+a))}\right\rfloor.$
+Then
+$\frac{w_{1}+\cdots+w_{i+1}}{w_{1}+\cdots+w_{i}}\sim e^{1/\log n}=1+O(1/\log n),$
+so every $w\in\{1,\dots,n\}$ can be approximated as claimed. ∎
+It follows that
+$\|\mu_{n}-\pi_{n}\|\leqslant\sum_{i=1}^{k}\|\mu_{w_{i}-C}-\nu_{w_{i}-C}\|\ll n^{-0.1+o(1)},$
+and we also have the following property.   Lemma 6.2.
+For every $w\in[n^{0.2},n]$, we have a factorization
+$\pi_{n}=\mu_{w_{0}}*(m_{a^{w_{0}}})_{*}\pi*\pi^{\prime}$
+for some probability measures $\pi,\pi^{\prime}$ such that $\operatorname{supp}\pi\subset\operatorname{supp}\mu_{w}$ and
+$\log\|\pi\|_{2}^{-2}=Hw+o(w).$      Proof.
+We take
+$\displaystyle\pi=$ $\displaystyle\nu_{w_{1}-C}*(m_{a^{w_{1}}})_{*}\nu_{w_{2}-C}*\cdots*(m_{a^{w_{1}+\cdots+w_{i-1}}})_{*}\nu_{w_{i}-C}$
+$\displaystyle\pi^{\prime}=$ $\displaystyle(m_{a^{w_{0}+w_{1}+\cdots+w_{i}}})_{*}\nu_{w_{i+1}-C}*\cdots*(m_{a^{w_{0}+w_{1}+\cdots+w_{k-1}}})_{*}\nu_{w_{k}-C}$
+$\displaystyle*(m_{a^{w_{0}+w_{1}-C}})_{*}\mu_{C}*\cdots*(m_{a^{w_{0}+\cdots+w_{k}-C}})_{*}\mu_{C}$
+for a suitable choice of $i$ so that
+$w_{1}+\cdots+w_{i}\in[(1-o(1))w,w].$
+It follows by construction that $\operatorname{supp}\pi\subset\operatorname{supp}\mu_{w}$.
+By the choice of $C$ in the definition of $\pi$, it follows that the map
+$\displaystyle\operatorname{supp}\nu_{w_{1}-C}\times\cdots\times\operatorname{supp}(m_{a^{w_{1}+\cdots+w_{i-1}}})_{*}\nu_{w_{i}-C}$ $\displaystyle\to$ $\displaystyle\mathbf{Z}$
+$\displaystyle(x_{1},\ldots,x_{i})$ $\displaystyle\mapsto$ $\displaystyle x_{1}+\ldots+x_{i}$
+is injective, so
+$\displaystyle\|\pi\|_{2}^{2}$ $\displaystyle=\|\nu_{w_{1}-C}\|_{2}^{2}\cdots\|\nu_{w_{i}-C}\|_{2}^{2}$
+$\displaystyle=e^{-H(w_{1}-C)+o(w_{1})}\cdots e^{-H(w_{i}-C)+o(w_{i})}$
+$\displaystyle=e^{-Hw+o(w)+iCH}$
+and the claim follows since $w\geqslant n^{0.2}$ and $i\leqslant n^{0.1}$. ∎    Proposition 6.3.
+Assume $2H\geqslant(1+\varepsilon)\log a$ and $Hn\geqslant(1+\varepsilon)\log Q$. Then
+$\sum_{q\leqslant Q}q\|\pi_{n}\bmod q-u_{q}\|_{2}^{2}\leqslant Q\exp(-c(\log Q)^{0.49}).$
+The exponent $0.49$ can actually be improved to $0.5$. To do this, instead of $w_{0}=\left\lfloor{n/\log n}\right\rfloor$, take $w_{0}$ to be a sufficiently small (depending on $\varepsilon$) constant multiple of $n$. We omit the details.   Proof.
+Write $Q=a^{t}$. We want to bound
+$\displaystyle\sum_{q\in(a^{t-1},a^{t})}q\|\pi_{n}\bmod q-u_{q}\|_{2}^{2}$ $\displaystyle=\sum_{q\in(a^{t-1},a^{t})}\sum_{0<k<q}|{\widehat{\pi_{n}}}(k/q)|^{2}$
+$\displaystyle=\sum_{w=1}^{t}\sum_{r,s}M(r/s)|{\widehat{\pi_{n}}}(r/s)|^{2},$
+where the last sum runs over all $r,s$ with
+$\displaystyle s\in(a^{w-1},a^{w}),$
+$\displaystyle(a,s)=1,$
+$\displaystyle r\in R(s)=\{r\bmod s:(r,s)=1\},$
+and $M(r/s)$ is the number of $k/q=r/s$ with $q\in(a^{t-1},a^{t})$ and $0<k<q$. In other words, $M(r/s)$ is the number of multiples of $s$, coprime with $a$, in the range $(a^{t-1},a^{t})$. We have
+$M(r/s)\leqslant a^{t}/s,$
+so our sum is bounded by
+$a^{t}\sum_{w=1}^{t}\sum_{r,s}\frac{1}{s}|{\widehat{\pi_{n}}}(r/s)|^{2}.$
+We split this sum into two parts depending on the size of $w$: either $w\leqslant n^{1/2}/\log n$ or $w>n^{1/2}/\log n$.
+Consider first the lower range $w\leqslant n^{1/2}/\log n$. Since $\mu$ is not supported on a coset of a subgroup, ${\widehat{\mu}}{}(\xi)=1$ only if $\xi=0$. Find $c>0$ such that
+$|{\widehat{\mu}}{}(\xi)|^{2}\leqslant e^{-c}\qquad(\xi\notin(-1/a,1/a)).$
+For any $r\in R(s)$, $s\in(a^{w-1},a^{w})$, $r/s\notin(-a^{-w},a^{-w})$, so for some $j\leqslant w-1$ we have $a^{j}r/s\notin(-1/a,1/a)$, so
+$|{\widehat{\mu_{w}}}(r/s)|=\prod_{j=0}^{w-1}|{\widehat{\mu}}(a^{j}r/s)|\leqslant e^{-c}.$
+Hence
+$|{\widehat{\mu_{n^{\prime}w}}}(r/s)|^{2}\leqslant\left(\max_{r^{\prime}\in R(s)}|{\widehat{\mu_{w}}}(r^{\prime}/s)|^{2}\right)^{n^{\prime}}\leqslant e^{-cn^{\prime}}$
+for any $n^{\prime}\in\mathbf{Z}_{>0}$. Therefore
+$\sum_{s\in(a^{w-1},a^{w})}\frac{1}{s}\sum_{r\in R(s)}|{\widehat{\mu_{n^{\prime}w}}}(r/s)|^{2}\leqslant a^{w}e^{-cn^{\prime}}.$
+Now because $\mu_{w_{0}}$ is a factor of $\pi_{n}$ we also have
+$\sum_{s\in(a^{w-1},a^{w})}\frac{1}{s}\sum_{r\in R(s)}|{\widehat{\pi_{n}}}(r/s)|^{2}\leqslant a^{w}e^{-cn^{\prime}},$
+provided that $n^{\prime}w\leqslant w_{0}\sim n/\log n$. Take $n^{\prime}\sim w^{-1}n/\log n$. Then $a^{w}e^{-cn^{\prime}}$ is negligible for $w<c^{\prime}(n/\log n)^{1/2}$ for a sufficiently small constant $c^{\prime}$.
+Now consider the upper range $w>n^{1/2}/\log n$. Let $w^{\prime}=\min(2w,n)$. By construction, $\pi_{n}$ has a factor $(m_{a^{w_{0}}})_{*}\pi$ such that
+$\operatorname{supp}\pi\subset\operatorname{supp}\mu_{w^{\prime}}\subset[-O(a^{2w}),O(a^{2w})]$
+and
+$\log\|\pi\|_{2}^{-2}=Hw^{\prime}+o(w)$
+by Lemma 6.2. Therefore
+$|{\widehat{\pi_{n}}}(r/s)|^{2}\leqslant|{\widehat{\pi}}(a^{w_{0}}r/s)|^{2},$
+and by the large sieve (Theorem 5.2),
+$\sum_{s\in(a^{w-1},a^{w})}\frac{1}{s}\sum_{r\in R(s)}|{\widehat{\pi}}(r/s)|^{2}\ll a^{w}\|\pi\|_{2}^{2}=a^{w}e^{-Hw^{\prime}+o(w)}.$
+By hypothesis
+$\displaystyle 2H$ $\displaystyle\geqslant(1+\varepsilon)\log a,$
+$\displaystyle Hn$ $\displaystyle\geqslant(1+\varepsilon)t\log a,$
+so
+$Hw^{\prime}\geqslant(1+\varepsilon)w\log a.$
+Hence $a^{w}e^{-Hw^{\prime}+o(w)}$ is bounded by $e^{-cw}$ for some $c>0$. Thus the contribution from this case is negligible too. ∎
+We have proved that
+$\sum_{q\leqslant Q}q\|\pi_{n}\bmod q-u_{q}\|_{2}^{2}\leqslant Q\exp(-c(\log Q)^{0.49}),$
+provided that $Hn>(1+\varepsilon)\log Q$. Hence apart from some
+$Q\exp(-c(\log Q)^{0.49})$
+exceptions $q\leqslant Q$ we have
+$q\|\pi_{n}\bmod q-u_{q}\|_{2}^{2}=\exp(-c(\log Q)^{0.49}),$
+and hence
+$\displaystyle\|\mu_{n}\bmod q-u_{q}\|$ $\displaystyle\leqslant\|\mu_{n}-\pi_{n}\|+q^{1/2}\|\pi_{n}\bmod q-u_{q}\|_{2}$
+$\displaystyle=(\log q)^{-c}.$
+This proves Theorem 1.1(ii) (both prime and composite cases).
+7. The larger sieve argument
+The purpose of this section is to prove Theorem 1.2. The following argument is based on Gallagher’s larger sieve as described in [6]*Chapter 9.7. By Corollary 2.3, there is a measure $\nu_{n}$ such that
+$\displaystyle\|\mu_{n}-\nu_{n}\|=o(1),$
+$\displaystyle\|\nu_{n}\|_{2}^{-2}=\exp((H+o(1))n).$
+Let $Q=\|\nu_{n}\|_{2}^{-2}$. Note that
+$\|\nu_{n}\bmod p\|_{2}^{2}=\frac{1}{Q}+\sum_{x\neq y}\nu_{n}(x)\nu_{n}(y)1_{p\mid(x-y)}.$
+Summing over primes $p\leqslant X$ with weight $\log p$, we have
+$\sum_{p\leqslant X}\|\nu_{n}\bmod p\|_{2}^{2}\log p\leqslant\frac{1}{Q}\sum_{p\leqslant X}\log p+\sum_{x\neq y}\nu_{n}(x)\nu_{n}(y)\sum_{p\mid(x-y)}\log p.$
+The first sum is $O(X)$. Since $\nu_{n}$ is supported on $[-O(a^{n}),O(a^{n})]$, for $x,y\in\operatorname{supp}\nu_{n}$ we have
+$\sum_{p\mid(x-y)}\log p\leqslant\log|x-y|\ll n.$
+Thus
+$\sum_{p\leqslant X}\|\nu_{n}\bmod p\|_{2}^{2}\log p\ll\frac{X}{Q}+n.$
+Let $B_{1}$ be the set of primes $p\leqslant Q$ such that
+$p\|\nu_{n}\bmod p\|_{2}^{2}>\delta n^{1/2}.$
+(Later we will take $\delta$ to be a sufficiently small constant.) Then it follows that
+$\sum_{p\in B_{1}}\frac{\log p}{p}\ll\delta^{-1}n^{1/2}.$
+In the rest of the argument we assume $p\leqslant Q$ and $p\notin B_{1}$, i.e.,
+$p\|\nu_{n}\bmod p\|_{2}^{2}\leqslant\delta n^{1/2}.$
+Now we use a Fourier multiplicity argument, as in [2]*Section 3. Define
+$\nu_{n}^{(m)}=\frac{1}{m+1}\sum_{i=0}^{m}\mu_{i}*(m_{a^{i}})_{*}\nu_{n}*(m_{a^{i+n}})_{*}\mu_{m-i}.$
+Then
+$\|\mu_{n+m}-\nu_{n}^{(m)}\|\leqslant\|\mu_{n}-\nu_{n}\|=o(1),$
+and
+$\widehat{\nu_{n}^{(m)}}(\xi)=\frac{1}{m+1}\sum_{i=0}^{m}{\widehat{\mu_{i}}}(\xi)\widehat{\nu_{n}}(a^{i}\xi){\widehat{\mu_{m-i}}}(a^{i+n}\xi),$
+so
+$\displaystyle|\widehat{\nu_{n}^{(m)}}(\xi)|$ $\displaystyle=\frac{1}{m+1}\sum_{i=0}^{m}|{\widehat{\mu_{i}}}(\xi)||\widehat{\nu_{n}}(a^{i}\xi)||{\widehat{\mu_{m-i}}}(a^{i+n}\xi)|$
+$\displaystyle\leqslant\frac{1}{m+1}\sum_{i=0}^{m}|\widehat{\nu_{n}}(a^{i}\xi)|.$
+By Cauchy–Schwarz,
+$|\widehat{\nu_{n}^{(m)}}(\xi)|^{2}\leqslant\frac{1}{m+1}\sum_{i=0}^{m}|\widehat{\nu_{n}}(a^{i}\xi)|^{2}.$
+Hence, provided $a$ has order at least $m+1$ in $\mathbf{F}_{p}^{\times}$,
+$\max_{r\neq 0}|\widehat{\nu_{n}^{(m)}}(r/p)|^{2}\leqslant\frac{1}{m+1}\sum_{r\neq 0}|\widehat{\nu_{n}}(r/p)|^{2}\leqslant\frac{\delta n^{1/2}}{m+1}.$
+Applying this with $m=\delta n$, we get
+$\max_{r\neq 0}|\widehat{\nu_{n}^{(m)}}(r/p)|^{2}\leqslant n^{-1/2}.$  (6)
+Let $B_{2}$ be the set of primes $p\leqslant Q$ such that $a$ does not have order at least $m+1$ in $\mathbf{F}_{p}^{\times}$. For $p\in B_{2}$, $p$ divides $a^{i}-1$ for some $i\leqslant m$, so $|B_{2}|\leqslant m^{2}$. Thus
+$\sum_{p\in B_{2}}\frac{\log p}{p}\ll\sum_{p\leqslant m^{2}}\frac{\log p}{p}+|B_{2}|\frac{\log m}{m^{2}}\ll\log m.$
+Thus we may assume $p\notin B_{2}$, so (6) holds.
+Finally, observe that
+$\|\mu_{2n+m}-\nu_{n}*(m_{a^{n}})_{*}\nu_{n}^{(m)}\|\leqslant 2\|\mu_{n}-\nu_{n}\|=o(1),$
+and
+$\displaystyle q\|\nu_{n}*(m_{a^{n}})_{*}\nu_{n}^{(m)}\bmod q-u_{q}\|_{2}^{2}$ $\displaystyle=\sum_{r\neq 0}|\widehat{\nu_{n}}(r/p)|^{2}|\widehat{\nu_{n}^{(m)}}(a^{n}r/p)|^{2}$
+$\displaystyle\leqslant q\|\nu_{n}\bmod p\|_{2}^{2}\max_{r\neq 0}|\widehat{\nu_{n}^{(m)}}(r/p)|^{2}$
+$\displaystyle\leqslant\delta.$
+Thus
+$\displaystyle\|\mu_{2n+m}\bmod p-u_{p}\|$ $\displaystyle\leqslant\|\mu_{2n+m}-\nu_{n}*(m_{a^{n}})_{*}\nu_{n}^{(m)}\|$
+$\displaystyle\qquad+p^{1/2}\|\nu_{n}*(m_{a^{n}})_{*}\nu_{n}^{(m)}\bmod p-u_{p}\|_{2}$
+$\displaystyle\leqslant\delta+o(1).$
+In other words, for every $p\notin B_{1}\cup B_{2}$ there is some
+$n^{\prime}=2n+m=(2+\delta+o(1))H^{-1}\log Q$
+such that $\|\mu_{n^{\prime}}\bmod q-u_{q}\|\leqslant\delta+o(1)$. Taking $\delta$ smaller than $\varepsilon$, we deduce Theorem 1.2.
+8. Open problems
+It would be very interesting to understand the mixing time of the random walk if we drop the condition $H>\frac{1}{2}\log a$ in Theorem 1.1(ii). We do not think this condition is necessary, but it is required in our proof so that we can apply the large sieve. More specifically, we formulate the following open problem.   Open Problem 8.1.
+Let $\mu=\frac{1}{2}(\delta_{0}+\delta_{1})$ and let $a\geqslant 2$ be an integer. Is the mixing time of $X_{n}\bmod q$ equal to $(1+o(1))\log_{2}q$ for almost all $q$ such that $(q,a)=1$?
+For $a=2$, the answer is yes trivially, because $X_{n}$ is uniformly distributed in the interval $[0,2^{n}-1]\cap\mathbf{Z}$. The $a=3$ case is covered by our Theorem 1.1, and the answer is yes. The $a=4$ case is not covered by our Theorem 1.1, but the answer is still yes, as can be seen by a modification of our argument, which we sketch bellow. The $a\geqslant 5$ case appears to be beyond the reach of the large sieve and we only have the bounds from Theorem 1.2.
+For the $a=4$ case of the above problem we modify the proof of Theorem 1.1(ii) as follows. For simplicity, we only discuss the case of prime moduli. Fix some $n\in\mathbf{Z}_{>0}$ and also some $\varepsilon=\varepsilon(n)>0$ to be specified below. Write
+$\displaystyle\eta_{1}=$ $\displaystyle\mu_{\varepsilon n},$
+$\displaystyle\eta_{2}=$ $\displaystyle(m_{4^{\varepsilon n}})_{*}\mu_{(1-\varepsilon)n}$
+$\displaystyle\eta_{3}=$ $\displaystyle(m_{4^{n}})_{*}\mu_{\varepsilon n}.$
+We choose $\varepsilon$ in such a way that $\varepsilon n$ is an integer, $\varepsilon$ slowly goes to $0$ as $n$ grows. Observe that
+$\displaystyle\|\eta_{1}*\eta_{1}*\eta_{2}\|_{2}^{2}<$ $\displaystyle 2^{-(1+c\varepsilon_{1})n},$
+$\displaystyle\operatorname{supp}(\eta_{1}*\eta_{1}*\eta_{2})<$ $\displaystyle[-C4^{n},C4^{n}]$
+with some absolute constants $c,C$. Now we can apply the large sieve for the measure $\eta_{1}*\eta_{1}*\eta_{2}$ and conclude that
+$\sum_{r\in R(p)}|\widehat{\eta}_{1}(r/p)|^{2}\cdot|\widehat{\eta}_{1}(r/p)|^{2}\cdot|\widehat{\eta}_{2}(r/p)|^{2}\ll 2^{n}\cdot 2^{-(1+c\varepsilon_{1})n}=2^{-c\varepsilon_{1}n}$
+for most primes $p$ in the range $[2^{n-1},2^{n}]$. Now the claimed mixing time bound follows from
+$\displaystyle\|\mu_{(1+\varepsilon)n}\bmod p-u_{p}\|_{2}^{2}=$ $\displaystyle\sum_{r\in R(p)}|\widehat{\eta}_{1}(r/p)|^{2}\cdot|\widehat{\eta}_{2}(r/p)|^{2}\cdot|\widehat{\eta}_{3}(r/p)|^{2}$
+$\displaystyle\leqslant$ $\displaystyle\Big(\sum_{r\in R(p)}|\widehat{\eta}_{1}(r/p)|^{4}\cdot|\widehat{\eta}_{2}(r/p)|^{2}\Big)^{1/2}$
+$\displaystyle\times\Big(\sum_{r\in R(p)}|\widehat{\eta}_{3}(r/p)|^{4}\cdot|\widehat{\eta}_{2}(r/p)|^{2}\Big)^{1/2}$
+$\displaystyle\ll$ $\displaystyle 2^{-c\varepsilon_{1}n}.$
+The second factor in the second to last line can be estimated similarly to the first one as we did above.
+It would be also interesting to obtain a better understanding of the exceptional moduli in Theorem 1.1. We suggest the following two problems in this direction.   Open Problem 8.2.
+Fix some $\mu$ and $a\in\mathbf{Z}_{\geqslant 2}$. Suppose that the base $a$ expansion of some $q$ is generic in a suitable sense. Is the mixing time of $X_{n}\bmod q$ equal to $(1+o(1))H^{-1}\log q$?
+This question is somewhat vague. It is motivated by the counter-example of $q=a^{n}-1$, for which the mixing time is $O(\log q\log\log q)$ as was demonstrated in [3].   Open Problem 8.3.
+Fix some $\mu$, and write $\{X_{n}^{(a)}\}_{n\in\mathbf{Z}_{>0}}$ for the random walk defined in the introduction with the parameter $a$. Is it true that for each $q$ with $2,3\nmid q$ at least one of the following holds:
+•
+the mixing time of $X_{n}^{(2)}\bmod q$ equals $(1+o(1))H(\mu,2)^{-1}\log q$,
+•
+the mixing time of $X_{n}^{(3)}\bmod q$ equals $(1+o(1))H(\mu,3)^{-1}\log q$?
+This question is motivated by a series of problems posed by Furstenberg on the joint action of $x\mapsto 2x$ and $x\mapsto 3x$ on $\mathbf{R}/\mathbf{Z}$.
+Acknowledgements
+We thank Kevin Ford for discussions related to Lemma 5.4. We thank Martin Hildebrand and Max Wenqiang Xu for comments and suggestions on an earlier version of this paper. We are grateful to the anonymous referee for carefully reading the paper and for helpful comments.
+References
+[1] S. Boucheron, G. Lugosi, and P. Massart (2013)  Concentration inequalities.   Oxford University Press, Oxford.  Note: A nonasymptotic theory of independence, With a foreword by Michel Ledoux  External Links: ISBN 978-0-19-953525-5, Link, Review MathReviews  Cited by: Remark 2.4.
+[2] E. Breuillard and P. P. Varjú (2019)  Cut-off phenomenon for the ax+b markov chain over a finite field.  Note: Preprint, arXiv:1909.09053v1  Cited by: §7.
+[3] F. R. K. Chung, P. Diaconis, and R. L. Graham (1987)  Random walks arising in random number generation.  Ann. Probab. 15 (3), pp. 1148–1165.  External Links: ISSN 0091-1798, Link, Review MathReviews  Cited by: 1st item, §1.1, §1.2, §1, §4, §4, §6, §8.
+[4] Y. Derriennic (1980)  Quelques applications du théorème ergodique sous-additif.  In Conference on Random Walks (Kleebach, 1979) (French),  Astérisque, Vol. 74, pp. 183–201, 4.  External Links: Review MathReviews  Cited by: §2.
+[5] K. Ford  Anatomy of integers and random permutations course lecture notes.  Note: https://faculty.math.illinois.edu/~ford/Anatomy_lectnotes.pdf  Cited by: §5.
+[6] J. Friedlander and H. Iwaniec (2010)  Opera de cribro.  American Mathematical Society Colloquium Publications, Vol. 57, American Mathematical Society, Providence, RI.  External Links: ISBN 978-0-8218-4970-5, Link, Review MathReviews  Cited by: Theorem 5.2, §7.
+[7] B. Green and A. J. Harper (2014)  Inverse questions for the large sieve.  Geom. Funct. Anal. 24 (4), pp. 1167–1203.  External Links: ISSN 1016-443X, Link, Review MathReviews  Cited by: §1.
+[8] R. R. Hall and G. Tenenbaum (1988)  Divisors.  Cambridge Tracts in Mathematics, Vol. 90, Cambridge University Press, Cambridge.  External Links: ISBN 0-521-34056-X, Link, Review MathReviews  Cited by: §5, §5.
+[9] K. E. Hare, K. G. Hare, B. P. M. Morris, and W. Shen (2019)  The entropy of Cantor-like measures.  Acta Math. Hungar. 159 (2), pp. 563–588.  External Links: ISSN 0236-5294, Link, Review MathReviews  Cited by: §1.
+[10] M. V. Hildebrand (1990)  Rates of convergence of some random processes on finite groups.   ProQuest LLC, Ann Arbor, MI.  Note: Thesis (Ph.D.)–Harvard University  External Links: Link, Review MathReviews  Cited by: §4, §4.
+[11] M. Hildebrand (1993)  Random processes of the form $X_{n+1}=a_{n}X_{n}+b_{n}\pmod{p}$.  Ann. Probab. 21 (2), pp. 710–720.  External Links: ISSN 0091-1798, Link, Review MathReviews  Cited by: §4, §4.
+[12] M. Hildebrand (2009)  A lower bound for the Chung-Diaconis-Graham random process.  Proc. Amer. Math. Soc. 137 (4), pp. 1479–1487.  External Links: ISSN 0002-9939, Link, Review MathReviews  Cited by: 2nd item.
+[13] M. Hildebrand (2019)  On a lower bound for the Chung-Diaconis-Graham random process.  Statist. Probab. Lett. 152, pp. 121–125.  External Links: ISSN 0167-7152, Link, Review MathReviews  Cited by: 2nd item.
+[14] V. A. Kaĭmanovich and A. M. Vershik (1983)  Random walks on discrete groups: boundary and entropy.  Ann. Probab. 11 (3), pp. 457–490.  External Links: ISSN 0091-1798, Link, Review MathReviews  Cited by: §2.
+[15] I. Neville (2011)  On lower bounds of the Chung-Diaconis-Graham random process.   ProQuest LLC, Ann Arbor, MI.  Note: Thesis (Ph.D.)–State University of New York at Albany  External Links: ISBN 978-1124-64149-2, Link, Review MathReviews  Cited by: 2nd item.
+[16] J. M. Steele (1986)  An Efron-Stein inequality for nonsymmetric statistics.  Ann. Statist. 14 (2), pp. 753–758.  External Links: ISSN 0090-5364, Link, Review MathReviews  Cited by: §2.
+[17] C. Tudesq (1996)  Majoration de la loi locale de certaines fonctions additives.  Arch. Math. (Basel) 67 (6), pp. 465–472.  External Links: ISSN 0003-889X, Link, Review MathReviews  Cited by: §5.          Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

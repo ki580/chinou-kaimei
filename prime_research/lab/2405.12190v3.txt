@@ -1,0 +1,616 @@
+Quantitative asymptotics for polynomial patterns in the primes              Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+1.1 Möbius and von Mangoldt averages along polynomial progressions
+1.2 One-dimensional averages
+1.3 Acknowledgements
+2 Notation and preliminaries
+2.1 Asymptotic and averaging notation
+2.2 Gowers norms
+2.3 Vinogradov’s Fourier expansion
+3 Gowers norm control of polynomial averages
+4 Gowers norms of the Möbius and von Mangoldt functions
+5 Möbius correlations along polynomial patterns
+6 A local-to-global principle for mean values
+7 Prime correlations along polynomial patterns
+7.1 Overview of proof
+7.2 Correlations of the Siegel model
+7.3 Proof of Theorem (2)
+References      License: arXiv.org perpetual non-exclusive license   arXiv:2405.12190v3 [math.NT] 16 Nov 2026
+Quantitative asymptotics for polynomial patterns in the primes   Lilian Matthiesen  Address: Mathematisches Institut, Georg-August-Universität Göttingen, 37073 Göttingen, Germany  Email address: lilian.matthiesen@mathematik.uni-goettingen.de  ,  Joni Teräväinen  Address: Department of Pure Mathematics and Mathematical Statistics, University of Cambridge, Cambridge CB3 0WB, UK  Email address: joni.p.teravainen@gmail.com   and  Mengdi Wang  Address: École Polytechnique Fédérale de Lausanne (EPFL), Lausanne, Switzerland  Email address: mengdi.wang@epfl.ch  Abstract.
+We prove quantitative estimates for averages of the von Mangoldt and Möbius functions along polynomial progressions $n+P_{1}(m),\ldots,n+P_{k}(m)$ for a large class of polynomials $P_{i}$. The error terms obtained save an arbitrary power of logarithm, matching the classical Siegel–Walfisz error term. These results give the first quantitative bounds for the Tao–Ziegler polynomial patterns in the primes result.
+The proofs are based on a quantitative generalised von Neumann theorem of Peluse, a recent result of Leng on strong bounds for the Gowers uniformity of the primes, and analysis of a “Siegel model” for the von Mangoldt function along polynomial progressions.
+1. Introduction
+1.1. Möbius and von Mangoldt averages along polynomial progressions
+Given $k\in\mathbb{N}$ and polynomials $P_{1},\ldots,P_{k}\in\mathbb{Z}[y]$, a polynomial progression is a sequence of the form $n+P_{1}(m),\ldots,n+P_{k}(m)$ with $m,n\in\mathbb{Z}$. In a seminal work, Tao and Ziegler [18] proved that the primes contain infinitely many nonconstant polynomial progressions for any distinct polynomials $P_{i}$ satisfying $P_{i}(0)=0$ for all $1\leq i\leq k$. This generalised the Green–Tao theorem [6] that corresponded to the polynomials $P_{i}$ being linear.
+In a subsequent work, Tao and Ziegler [19] went further by showing that, if $d=\max_{1\leq i\leq k}\deg(P_{i})$ and $\Lambda$ denotes the von Mangoldt function11 1 For convenience, we define $\Lambda$ on all of $\mathbb{Z}$ as an even function; thus $\Lambda(n)=\log p$ if $|n|=p^{j}$ for some prime $p$ and some $j\in\mathbb{N}$, and $\Lambda(n)=0$ otherwise., then there is an asymptotic formula for the count
+(1.1)  $\displaystyle\frac{1}{N^{d+1}}\sum_{n\leq N^{d}}\sum_{m\leq N}\Lambda(n+P_{1}(m))\cdots\Lambda(n+P_{k}(m))$
+of polynomial patterns in the primes, provided that $P_{i}-P_{j}$ has degree $d$ for all $1\leq i<j\leq k$. This generalised the work of Green, Tao and Ziegler [7], [8], [5] that handled the case of linear polynomials $P_{i}$.
+The results in [18] are qualitative in nature, as they rely on the Gowers uniformity result for the von Mangoldt function from [7] (which is based on the qualitative Green–Tao–Ziegler [5] inverse theorem for the Gowers norms). Subsequently, a quantitative bound for the Gowers norms of the primes was established in [17] (using a quantitative inverse theorem for the Gowers norms due to Manners [13]). Very recently, Leng [12] made a substantial improvement to this result, obtaining arbitrary power of logarithm savings (using the quasipolynomial inverse theorem of Leng, Sah and Sawhney [11]). Leng applied his result in [12] to give an asymptotic formula, with arbitrary power of logarithm savings, for the count (1.1) in the case of linear polynomials.
+In the case where the $P_{i}$ are not all linear polynomials, we are only aware of quantitative results in the case $k\leq 2$ where classical Fourier analysis applies. Zhou [21] handled the case of the polynomials $\{0,y^{d}\}$ for any $d\in\mathbb{N}$ with savings of an arbitrary power of logarithm. See also [2], [1] for results of this type.
+When it comes to a qualitative asymptotic formula for (1.1), it is only known in the aforementioned case when $P_{i}-P_{j}$ has degree $d$ for all $1\leq i<j\leq k$ and a few additional cases with $k\leq 4$ (given in [19, Theorem 5 and Remark 2]).
+The purpose of this paper is to give a quantitative asymptotic formula for the count (1.1) for a large class of polynomials. We obtain arbitrary power of logarithm savings, as in [12], which is the best one can hope for in the absence of an improvement to the Siegel--Walfisz theorem22 2 For example in the case of the polynomials $0,y,2y$, it should be possible (e.g. following the approach in [17]) to extract the contribution of a Siegel zero to the main term, with the conclusion that any improvement to the error term beyond an arbitrary power of logarithm would lead to an improvement to Siegel’s theorem and hence to the Siegel–Walfisz theorem. We will not pursue the details of this, however.. The class of polynomials we can handle is the same for which qualitative results were obtained in [19].   Theorem 1.1 (Quantitative polynomial patterns in the primes).
+Let $k,d\in\mathbb{N}$ be fixed, and let $P_{1},\ldots,P_{k}\in\mathbb{Z}[y]$ be fixed. Let $\max_{1\leq i\leq k}\deg(P_{i})=d$ and suppose that $\deg(P_{i}-P_{j})=d$ for all $1\leq i<j\leq k$. Then, for any $N\geq 3$ and $A>0$, we have
+(1.2)  $\displaystyle\frac{1}{N^{d+1}}\sum_{n\leq N^{d}}\sum_{m\leq N}\Lambda(n+P_{1}(m))\cdots\Lambda(n+P_{k}(m))=\prod_{p}\beta_{p}+O_{A}((\log N)^{-A}),$
+where
+$\displaystyle\beta_{p}\coloneqq\mathbb{E}_{m,n\in\mathbb{Z}/p\mathbb{Z}}\prod_{j=1}^{k}\Lambda_{p}(n+P_{j}(m)),$
+and the local von Mangoldt function $\Lambda_{p}$ is given by
+(1.3)  $\displaystyle\Lambda_{p}(n)\coloneqq\frac{p}{p-1}1_{n\not\equiv 0\hskip-2.84544pt\pmod{p}}.$
+Remarks.
+•
+By [18, Lemma 9.5], we have
+(1.4)  $\displaystyle\beta_{p}=1+O(1/p^{2}),$
+since all large enough primes $p$ are “good” in the sense of [18, Definition 9.4]. This implies that the product $\prod_{p}\beta_{p}$ is convergent. Thus $\prod_{p}\beta_{p}>0$ unless there exists a prime $p$ such that for all $m,n\in\mathbb{Z}$ at least one of $n+P_{1}(m),\ldots,n+P_{k}(m)$ is divisible by $p$.
+•
+The result of Tao and Ziegler [19] also works for multivariate polynomials. If Proposition 3.1 below could be extended to multivariate polynomials, then it seems likely that Theorem 1.1 could also be extended to them.
+We also prove a similar quantitative bound for averages of the Möbius function33 3 For convenience, we define $\mu$ on all of $\mathbb{Z}$ as an even function; thus, $\mu(n)=(-1)^{k}$ if $|n|$ is the product of $k$ distinct primes and $\mu(n)=0$ if $|n|$ is not squarefree. $\mu$ along a larger class of polynomial progressions.   Theorem 1.2 (Quantitative polynomial patterns with Möbius weight).
+Let $k,d\in\mathbb{N}$ be fixed, and let $P_{1},\ldots,P_{k}\in\mathbb{Z}[y]$ be fixed. Let $\max_{1\leq i\leq k}\deg(P_{i})=d$. Suppose that there exists $1\leq\ell\leq k$ such that $\deg(P_{\ell}-P_{i})=d$ for all $i\neq\ell$. Then, for any $N\geq 3$ and $A>0$, we have
+$\displaystyle\left|\frac{1}{N^{d+1}}\sum_{n\leq N^{d}}\sum_{m\leq N}\mu(n+P_{1}(m))\cdots\mu(n+P_{k}(m))\right|\ll_{A}(\log N)^{-A}.$
+Remarks.
+•
+Theorem 1.2 holds equally well with the Liouville function $\lambda$ in place of the Möbius function $\mu$. This follows from the same proof along with Remark 4.2.
+•
+Note that in Theorem 1.2 we can allow some of the polynomials to differ only by a constant (or even to be equal). Thus, for example, if $P_{1},\ldots,P_{k-1}\in\mathbb{Z}[y]$ are any polynomials of degree at most $d-1$, then $\{P_{1},\ldots,P_{k-1},y^{d}\}$ is a valid collection for this theorem.
+As far as we are aware, Theorem 1.2 gives the first quantitative bounds for the averages of the Möbius function along polynomial progressions with non-linear polynomials (and more than two polynomials). Tao and Ziegler stated that their method in [19] works for giving qualitative cancellation for averages of $\mu$ along polynomial progressions in the same cases where they handled the von Mangoldt weight. Qualitative cancellation for averages of $\mu$ over general polynomial progressions (with no two polynomials differing by a constant) was subsequently proved in [14, Theorem 1.10].
+1.2. One-dimensional averages
+It turns out that we can give quantitative estimates not only for the double averages (1.1), but also for the single averages
+$\displaystyle\sum_{n\leq N^{d}}\Lambda(n+P_{1}(m))\cdots\Lambda(n+P_{k}(m))\quad\textnormal{and}\quad\sum_{m\leq N}\Lambda(n+P_{1}(m))\cdots\Lambda(n+P_{k}(m))$
+for almost all $m\in[N]$ (respectively, for almost all $n\in[N^{d}]$). This follows from the following theorem, from which Theorems 1.1 and 1.2 will be deduced.   Theorem 1.3.
+Let $k,d\in\mathbb{N}$ be fixed, and let $P_{1},\ldots,P_{k}\in\mathbb{Z}[y]$ be fixed. Let $\max_{1\leq i\leq k}\deg(P_{i})=d$, $N\geq 3$ and $A>0$.
+(1)
+Suppose that there exists $1\leq\ell\leq k$ such that $\deg(P_{\ell}-P_{i})=d$ for all $i\neq\ell$. Then we have
+$\displaystyle\frac{1}{N^{d+1}}\sum_{m\leq N}\left|\sum_{n\leq N^{d}}\mu(n+P_{1}(m))\cdots\mu(n+P_{k}(m))\right|\ll_{A}(\log N)^{-A},$
+and if such an index $l$ can be chosen with $\deg P_{l}=d$, then
+$\displaystyle\frac{1}{N^{d+1}}\sum_{n\leq N^{d}}\left|\sum_{m\leq N}\mu(n+P_{1}(m))\cdots\mu(n+P_{k}(m))\right|\ll_{A}(\log N)^{-A}.$
+(2)
+Suppose that $\deg(P_{i}-P_{j})=d$ for all $1\leq i<j\leq k$. Then there exists a number $C_{0}=C_{0}(P_{1},\dots,P_{k})$ sufficiently large so that $P_{i}(m)\neq P_{j}(m)$ whenever $m\geq C_{0}$ such that
+$\displaystyle\frac{1}{N}\sum_{C_{0}\leq m\leq N}\left|N^{-d}\sum_{n\leq N^{d}}\Lambda(n+P_{1}(m))\cdots\Lambda(n+P_{k}(m))-\prod_{p}\beta_{p}(m)\right|\ll_{A}(\log N)^{-A};$
+and if additionally all the $P_{i}$ are nonconstant and of degree $d$, there exists a constant $B=B(P_{1},\dots,P_{k},A)$ large enough, such that
+$\displaystyle\frac{1}{N^{d}}\sum_{n\leq N^{d}}\left|\frac{1}{N}\sum_{m\leq N}\Lambda(n+P_{1}(m))\cdots\Lambda(n+P_{k}(m))-\prod_{p\leq(\log N)^{B}}\beta_{p}^{\prime}(n)\right|\ll_{A}(\log N)^{-A},$
+where
+(1.5)  $\displaystyle\beta_{p}(m)\coloneqq\mathbb{E}_{n\in\mathbb{Z}/p\mathbb{Z}}\prod_{j=1}^{k}\Lambda_{p}(n+P_{j}(m)),\quad\beta_{p}^{\prime}(n)\coloneqq\mathbb{E}_{m\in\mathbb{Z}/p\mathbb{Z}}\prod_{j=1}^{k}\Lambda_{p}(n+P_{j}(m)).$
+Theorem 1.3(1) implies Theorem 1.2 directly by the triangle inequality. The implication from Theorem 1.3(2) to Theorem 1.1 is shown in Section 7. Also in Section 7, we prove Theorem 1.3(2) after giving an overview of the proof and the role of the Siegel model in the proof.
+As an immediate corollary of Theorem 1.3 and Markov’s inequality, we have the following almost-all result.   Corollary 1.4 (An averaged multidimensional Bateman–Horn result).
+Let $k,d\in\mathbb{N}$ be fixed, and let $P_{1},\ldots,P_{k}\in\mathbb{Z}[m]$ be fixed and none of them is a constant polynomial. Let $\deg(P_{i})=d$ for all $1\leq i\leq k$. Suppose that $\deg(P_{i}-P_{j})=d$ for all $1\leq i<j\leq k$. Let $N\geq 3$ and $A>0$. Then there exists $B=B(P_{1},\dots,P_{k},A)$ sufficiently large and such that
+$\displaystyle\left|\frac{1}{N}\sum_{m\leq N}\Lambda(P_{1}(m)+n)\cdots\Lambda(P_{k}(m)+n)-\prod_{p\leq(\log N)^{B}}\beta_{p}^{\prime}(n)\right|\ll_{A}(\log N)^{-A},$
+for all but $\ll_{A}N^{d}/(\log N)^{A}$ integers $n\in[N^{d}]$.
+Corollary 1.4 may be viewed as an averaged analogue of the Bateman–Horn conjecture, with a truncated singular series and a quantitative error term. Exceptional shifts are necessary, since some of the polynomials $P_{i}(m)+n$ may become reducible. Specialising to $k=1$, Corollary 1.4 extends an earlier result of Zhou [21], which handled the case where $P_{1}(y)=y^{\ell}$ for some $\ell\in\mathbb{N}$.
+Note added in November 2026: Following observations communicated to us by an anonymous reader, we have corrected the second assertion of Theorem 1.3(2) and Corollary 1.4 as stated in the published version. Both statements now include the hypothesis $\deg P_{i}=d$ for all $1\leq i\leq k$. These corrections concern cases where one of the polynomials has degree less than $d$, including the possibility of a constant polynomial. These changes only concern the edge cases and do not influence Theorem 1.1 or its arithmetic input in Proposition 4.6.
+1.3. Acknowledgements
+LM was supported by the Swedish Research Council (VR) grant 2021-04526. JT was supported by funding from European Union’s Horizon Europe research and innovation programme under Marie Skłodowska-Curie grant agreement no. 101058904. MW was supported by the Academy of Finland grant no. 333707. Part of this material is based upon work supported by the Swedish Research Council under grant no. 2021-06594 while the authors were in residence at Institut Mittag-Leffler in Djursholm, Sweden, during Spring 2024.
+Declaration of AI use
+The previously published versions of this paper were written entirely independently of any AI tools. After an anonymous reader alerted us by email to issues involving certain edge cases, we used ChatGPT Pro to help check for errors and suggest corrections. The authors take full responsibility for the content of this paper.
+2. Notation and preliminaries
+2.1. Asymptotic and averaging notation
+We use the usual Landau and Vinogradov asymptotic notations $O(\cdot),o(\cdot),\ll,\gg$. Thus, we write $X\ll Y$, $X=O(Y)$ or $Y\gg X$ if we have $|X|\leq CY$ for some constant $C$. We write $X\asymp Y$ if $X\ll Y\ll X$. We write $X=o(Y)$ as $N\to\infty$ if $|X|\leq c(N)Y$ for some function $c(N)\to 0$ as $N\to\infty$. If we attach subscripts to these notations, then the implied constants may depend on these subscripts. Thus, for example, $X\ll_{A}Y$ signifies that $|X|\leq C_{A}Y$ for some $C_{A}>0$ depending on $A$.
+For a set $S$, we write $1_{S}(x)$ for its indicator function, i.e. a function that equals to $1$ for $x\in S$ and equals to $0$ otherwise. Similarly, if $P$ is a proposition, the quantity $1_{P}$ equals to $1$ if $P$ is true and $0$ if $P$ is false.
+For a nonempty finite set $A$ and a function $f\colon A\to\mathbb{C}$, we use the averaging notation
+$\displaystyle\mathbb{E}_{a\in A}f(a)\coloneqq\frac{1}{|A|}\sum_{a\in A}f(a).$
+For a real number $N>0$, we denote $[N]\coloneqq[1,N]\cap\mathbb{N}$. For $q\in\mathbb{Z}$, we also denote $q[N]\coloneqq\{qn\colon\,\,n\in[1,N]\cap\mathbb{N}\}$.
+We write $\|x\|$ for the distance from the real number $x$ to the nearest integer. We use the standard notation $e(x)\coloneqq e^{2\pi ix}$.
+Given integers $m,n$, we write $(m,n)$ for their greatest common divisor and $[m,n]$ for their least common multiple. We use $\tau(n)$ to denote the divisor function and $\Omega(n),\omega(n)$ to denote the number of prime divisors of $n$, with and without multiplicities, respectively.
+2.2. Gowers norms
+For $f\colon\mathbb{Z}\to\mathbb{C}$ with finite support and $s\in\mathbb{N}$, we define the unnormalised $U^{s}$ Gowers norm of $f$ as
+$\displaystyle\|f\|_{\widetilde{U}^{s}(\mathbb{Z})}\coloneqq\left(\sum_{x,h_{1},\ldots,h_{s}\in\mathbb{Z}}\prod_{\omega\in\{0,1\}^{s}}\mathcal{C}^{|\omega|}f(x+\omega\cdot(h_{1},\ldots,h_{s}))\right)^{1/2^{s}},$
+where $\mathcal{C}(z)=\overline{z}$ is the complex conjugation operator and for a vector $(\omega_{1},\ldots,\omega_{s})$ we write $|\omega|\coloneqq|\omega_{1}|+\cdots+|\omega_{s}|$. For an interval $I\subset\mathbb{R}$ with $|I|\geq 1$, we further define the $U^{s}(I)$ Gowers norm of a function $f\colon\mathbb{Z}\to\mathbb{C}$ as
+$\displaystyle\|f\|_{U^{s}(I)}\coloneqq\frac{\|f1_{I}\|_{\widetilde{U}^{s}(\mathbb{Z})}}{\|1_{I}\|_{\widetilde{U}^{s}(\mathbb{Z})}}.$
+It is well known (see for example [7, Appendix B]) that for $s\geq 2$ the $U^{s}(I)$ norm is indeed a norm and for $s=1$ it is a seminorm. When $I=[N_{1},N_{2}]$, we abbreviate $\|f\|_{U^{s}(I)}=\|f\|_{U^{s}[N_{1},N_{2}]}$ and if $N_{1}=1$ we further abbreviate this as $\|f\|_{U^{s}[N_{2}]}$.
+The $\widetilde{U}^{s}(\mathbb{Z})$ norms obey the Gowers–Cauchy–Schwarz inequality (see for example [17, (4.2)]), which states that, for any functions $(f_{\omega})_{\omega\in\{0,1\}^{s}}$ from $\mathbb{Z}$ to $\mathbb{C}$ with finite support, we have
+(2.1)  $\displaystyle\left|\sum_{x,h_{1},\ldots,h_{s}\in\mathbb{Z}}\prod_{\omega\in\{0,1\}^{s}}f_{\omega}(x+\omega\cdot(h_{1},\ldots,h_{s}))\right|\leq\prod_{\omega\in\{0,1\}^{s}}\|f_{\omega}\|_{\widetilde{U}^{s}(\mathbb{Z})}.$
+For $H\geq 1$, we define the weight
+(2.2)  $\displaystyle\mu_{H}(h)\coloneqq\frac{|\{(h_{1},h_{2})\in[H]^{2}\colon h_{1}-h_{2}=h\}|}{\lfloor H\rfloor^{2}},$
+where $\lfloor x\rfloor$ denotes the floor of $x$. This weight will appear naturally when applying the Cauchy–Schwarz inequality to polynomial averages.
+2.3. Vinogradov’s Fourier expansion
+We will make use of a Fourier approximation for the indicator function of an interval that is due to Vinogradov.   Lemma 2.1.
+For any $-1/2<\alpha<\beta<1/2$ and $\eta\in(0,\min\{1/2-\|\alpha\|,1/2-\|\beta\|,\|\alpha-\beta\|/2\})$, there exists a $1$-periodic function $g\colon\mathbb{R}\to[0,1]$ such that the following hold.
+(1)
+$g(x)=1$ for $x\in[\alpha+\eta,\beta-\eta]$ and $g(x)=0$ for $x\in[-1/2,1/2]\setminus[\alpha-\eta,\beta+\eta]$.
+(2)
+For some $|c_{j}|\ll\min\{1,\frac{1}{|j|},\frac{1}{\eta j^{2}}\}$, we have for all $x\in\mathbb{R}$ the Fourier expansion
+$\displaystyle g(x)=\beta-\alpha-\eta+\sum_{|j|>0}c_{j}e(jx).$
+(3)
+For any $K\geq 1$, we have
+$\displaystyle\sum_{|j|>K}|c_{j}|\leq\frac{10\eta^{-1}}{K}.$        Proof.
+See [20, Chapter 1, Lemma 12] (with $r=1$, $\Delta=2\eta$, $(\alpha,\beta)\to(\alpha+\eta,\beta-\eta)$ there). ∎
+3. Gowers norm control of polynomial averages
+For the proofs of the main theorems, we need to know that weighted polynomial averages (with maximal degree $d$) are controlled in terms of the $U^{s}[CN^{d}]$ norm of one of the weights for some constant $C$, assuming that the corresponding polynomials $P_{i}$ satisfy the assumption of Theorem 1.3. This follows from a result that slightly extends the work of Peluse [15].   Proposition 3.1.
+Let $k,d\in\mathbb{N}$, $C\geq 2$ and let $P_{1},\ldots,P_{k}\in\mathbb{Z}[y]$ be nonconstant polynomials satisfying $\deg P_{1}\leq\ldots\leq\deg P_{k}=d$. Suppose that $\deg(P_{k}-P_{i})=d$ for all $1\leq i\leq k-1$. Let $c_{i}$ be the leading coefficient of $P_{i}$, and suppose that all of the coefficients of $P_{1},\ldots,P_{k}$ are at most $C|c_{k}|$ in modulus. Suppose also that $|c_{i}|\geq|c_{k}|/C$ whenever $\deg(P_{i})=d$ and that $|c_{k}|\leq N^{\eta}$ with $\eta>0$ small enough in terms of $d$.
+Let $N\geq 1$, and let $f_{0},\ldots,f_{k}\colon\mathbb{Z}\to\mathbb{C}$ be functions supported on $[-CN^{d},CN^{d}]$ with $|f_{i}|\leq 1$ for all $0\leq i\leq k$. Also let $\theta\colon[N]\to\mathbb{C}$ satisfy $|\theta|\leq 1$. Then, for some natural number $s\ll_{d,k}1$ and some $1\leq K\ll_{d,k}1$, we have
+(3.1)  $\displaystyle\begin{split}\left|\frac{1}{N^{d+1}}\sum_{n\in\mathbb{Z},m\in[N]}\theta(m)f_{0}(n)\prod_{j=1}^{k}f_{j}(n+P_{j}(m))\right|\ll_{C,d,k}|c_{k}|^{K}\left(N^{-1}+\|f_{k}\|_{U^{s}[-CN^{d},CN^{d}]}\right)^{1/K}.\end{split}$      Remark 3.2.
+Compared with [15, Theorem 6.1], we have an additional weight $\theta$ on the $m$ variable and we bound the averages in terms of the Gowers uniformity norms rather than Gowers box norms.    Proof.
+Reduction to the case $\theta\equiv 1$. We first reduce matters to proving the case $\theta\equiv 1$. Suppose that this case has been proved, and consider the general case. Let $S$ denote the left-hand side of (3.1). Then by the Cauchy–Schwarz inequality we have
+$\displaystyle|S|^{2}\leq\frac{1}{N^{2d+1}}\sum_{m\in[N]}\left|\sum_{n\in\mathbb{Z}}f_{0}(n)\prod_{j=1}^{k}f_{j}(n+P_{j}(m))\right|^{2}.$
+Expanding out the square, the right-hand side becomes
+$\displaystyle\frac{1}{N^{2d+1}}\sum_{|h|\leq 2CN^{d}}\sum_{m\in[N]}\sum_{n\in\mathbb{Z}}\Delta_{h}f_{0}(n)\prod_{j=1}^{k}\Delta_{h}f_{j}(n+P_{j}(m)),$
+where $\Delta_{h}f(x)\coloneqq\overline{f(x+h)}f(x)$. Applying the case $\theta\equiv 1$ to the inner sums here, we see that for some $1\leq s,K\ll_{d,k}1$ we have
+$\displaystyle|S|^{2}\ll_{C,d,k}\frac{|c_{k}|^{K}}{N^{d}}\sum_{|h|\leq 2CN^{d}}\left(N^{-1}+\|\Delta_{h}f_{k}\|_{U^{s}[-CN^{d},CN^{d}]}\right)^{1/K}.$
+Using $(a+b)^{1/K}\leq a^{1/K}+b^{1/K}$ for $a,b\geq 0$ and Hölder’s inequality, we see that
+$\displaystyle|S|^{2}\ll_{C,d,k}|c_{k}|^{K}\left(N^{-1/K}+\left(\frac{1}{N^{d}}\sum_{|h|\leq 2CN^{d}}\|\Delta_{h}f_{k}\|_{U^{s}[-CN^{d},CN^{d}]}^{2^{s}}\right)^{1/(2^{s}K)}\right).$
+Expanding out the definition of the $U^{s}[-CN^{d},CN^{d}]$ norm, we conclude that
+$\displaystyle|S|^{2}\ll_{C,d,k}|c_{k}|^{K}\left(N^{-1/K}+\|f_{k}\|_{U^{s+1}[-CN^{d},CN^{d}]}^{2/K}\right).$
+Now the claim (3.1) follows (with $s$ replaced by $s+1$ and $K$ by $2K$) from the power mean inequality $(a^{1/K}+b^{1/K})/2\leq((a+b)/2)^{1/K}$ for $a,b\geq 0$.
+Proof of the case $\theta\equiv 1$. We may also assume that $C$ is large enough in terms of $d,k$.
+We are going to apply [15, Theorem 6.1]. Let $s\ll_{d,k}1$ be as in that theorem (we may assume that $s\geq 2$). Also let $B=B(d,k)$ be large enough. Let
+(3.2)  $\displaystyle\delta\coloneqq\frac{1}{C^{2}|c_{k}|N^{d+1}}\sum_{n\in\mathbb{Z},m\in[N]}f_{0}(n)\prod_{j=1}^{k}f_{j}(n+P_{j}(m)).$
+We may suppose that
+$\displaystyle N\geq B\left(\frac{|c_{k}|}{\delta^{B}}\right)^{B},$
+since otherwise solving this inequality for $\delta$ the claim of the proposition follows immediately. Since $|f_{j}|\leq 1$, we also have $\delta\leq 1/C^{2}$.
+Now we apply [15, Theorem 6.1]44 4 That theorem is stated for functions supported on intervals of the form $[X]$, but the same proof works for functions supported on an interval of the form $[-X,X]$. with $(M,N,C)\to(N,C^{2}|c_{k}|N^{d},C^{3})$ there (noting that the assumptions of that theorem are satisfied; in particular $|c_{i}|N^{d}/(C^{2}|c_{k}|N^{d})\in[C^{-3},C^{3}]$ for all $i$). Recalling the definition of the Gowers box norms from [15, Section 2], we conclude that for some $t=t(d,k)$ (which may be assumed to be much smaller than $B$) and for $\delta^{\prime}=\delta^{t}$ we have
+(3.3)  $\displaystyle\|f_{k}\|_{\square^{s}_{Q_{1},\ldots,Q_{s}}([C^{2}|c_{k}|N^{d}])}\gg_{C,d,k}\delta^{\prime},$
+where each $Q_{i}$ equals to $r_{i}[\delta^{\prime}N^{d}]\subset r_{i}\mathbb{Z}$ for some integer55 5 The numbers $r_{i}$ are of the form $c_{k}$ or $c_{k}-c_{i}$ for some $i$ with $\deg P_{i}=d$; crucially, these numbers cannot be zero by our assumption on $P_{i}$. $0<|r_{i}|\leq 2d!C|c_{k}|$. To simplify notation, we assume that all $r_{i}$ are positive. Unwrapping the definition of the box norm, (3.3) yields
+$\displaystyle\Bigg|\frac{1}{C^{2}|c_{k}|N^{d(2s+1)}}\sum_{n,h_{1}^{(0)},h_{1}^{(1)},\ldots,h_{s}^{(0)},h_{s}^{(1)}\in\mathbb{Z}}\prod_{j=1}^{s}1_{h_{j}^{(0)},h_{j}^{(1)}\in[r_{j}\delta^{\prime}N^{d}]\cap r_{j}\mathbb{Z}}$
+$\displaystyle\quad\quad\cdot\prod_{\omega\in\{0,1\}^{s}}\mathcal{C}^{|\omega|}f_{k}(n+h_{1}^{(\omega_{1})}+\cdots+h_{k}^{(\omega_{k})})\Bigg|$
+$\displaystyle\quad\gg_{C,d,k}(\delta^{\prime})^{2^{s}}.$
+Making the changes of variables $n^{\prime}=n-(h_{1}^{(0)}+\cdots+h_{k}^{(0)})$, $h_{j}=h_{j}^{(1)}-h_{j}^{(0)}$ and using the notation (2.2) and the trivial bound $1\geq 1/(C^{2}|c_{k}|)$, we see that
+(3.4)  $\displaystyle\begin{split}&\Bigg|\frac{1}{N^{d(s+1)}}\sum_{\begin{subarray}{c}n^{\prime}\in[-CN^{d},CN^{d}]\\
+h_{1},\ldots,h_{s}\in[-CN^{d},CN^{d}]\end{subarray}}\prod_{j=1}^{s}1_{h_{j}\equiv 0\hskip-2.84544pt\pmod{r_{j}}}\delta^{\prime}N^{d}\mu_{\delta^{\prime}N^{d}}\left(\frac{h_{j}}{r_{j}}\right)\\
+&\quad\quad\cdot\prod_{\omega\in\{0,1\}^{s}}\mathcal{C}^{|\omega|}f_{k}(n^{\prime}+\omega\cdot(h_{1},\ldots,h_{s}))\Bigg|\\
+&\quad\gg_{C,d,k}(\delta^{\prime})^{2^{s}}.\end{split}$
+By the orthogonality of characters, we have
+(3.5)  $\displaystyle 1_{h_{j}\equiv 0\hskip-2.84544pt\pmod{r_{j}}}=\frac{1}{r_{j}}\sum_{1\leq a\leq r_{j}}e\left(\frac{ah_{j}}{r_{j}}\right).$
+Moreover, for any $H\in\mathbb{N}$ and $x\in[-H,H]\cap\mathbb{Z}$ we have the Fourier expansion
+(3.6)  $\displaystyle H\mu_{H}(x)$ $\displaystyle=1-\left|\frac{x}{H}\right|=\frac{1}{2}+\frac{2}{\pi^{2}}\sum_{m\equiv 1\hskip-2.84544pt\pmod{2}}\frac{1}{m^{2}}e\left(\frac{x}{2H}m\right).$
+Inserting (3.5), (3.6) into (3.4) and applying the triangle inequality, for some $\alpha_{1},\ldots,\alpha_{s}\in\mathbb{R}$ we obtain
+(3.7)  $\displaystyle\begin{split}&\left|\frac{1}{N^{d(s+1)}}\sum_{n,h_{1},\ldots,h_{s}\in[-2CN^{d},2CN^{d}]}\prod_{j=1}^{s}1_{[-r_{j}\delta^{\prime}N^{d},r_{j}\delta^{\prime}N^{d}]}(h_{j})e(\alpha_{j}h_{j})\right.\\
+&\quad\quad\left.\cdot\prod_{\omega\in\{0,1\}^{s}}\mathcal{C}^{|\omega|}f_{k}1_{[-CN^{d},CN^{d}]}(n+\omega\cdot\mathbf{h})\right|\\
+&\quad\gg_{C,d,k}(\delta^{\prime})^{2^{s}}.\end{split}$
+Observe that since $\delta\leq 1/C^{2}$ and $C$ is large enough in terms of $d,k$, we have $r_{j}\delta^{\prime}\leq 1/2$ for all $1\leq j\leq s$. Note then that for any $c\in(0,1)$ and $h\in[-2CN^{d},2CN^{d}]$ we have
+$1_{[-cN^{d},cN^{d}]}(h)=1_{\|h/(4CN^{d})\|\leq c/(4C)}.$
+Hence, by Vinogradov’s Fourier expansion (Lemma 2.1), for any $1\leq j\leq s$ there exists a trigonometric polynomial $T_{j}(x)=\sum_{0\leq|m|\leq J}\gamma_{m,j}e(mx/(4CN^{d}))$ with $J=O_{C}((\delta^{\prime})^{-10\cdot 2^{s}})$ such that we have $|\gamma_{m,j}|\ll 1$ for all $m$ and
+(3.8)  $\displaystyle N^{-d}\sum_{h\in[-2CN^{d},2CN^{d}]}|1_{[-r_{j}\delta^{\prime}N^{d},r_{j}\delta^{\prime}N^{d}]}(h)-T_{j}(h)|\ll(\delta^{\prime})^{5\cdot 2^{s}}+N^{-d}.$
+Replacing $1_{[-r_{j}\delta^{\prime}N^{d},r_{j}\delta^{\prime}N^{d}]}(h_{j})$ with $T_{j}(h_{j})$ in (3.7), and crudely using the triangle inequality, the $1$-boundedness of $f_{k}$ and (3.8) to estimate the error from this replacement, we see that
+$\displaystyle\left|\frac{1}{N^{d(s+1)}}\sum_{n,h_{1},\ldots,h_{s}\in[-2CN^{d},2CN^{d}]}\prod_{j=1}^{s}T_{j}(h_{j})e(\alpha_{j}h_{j})\cdot\prod_{\omega\in\{0,1\}^{s}}\mathcal{C}^{|\omega|}f_{k}1_{[-CN^{d},CN^{d}]}(n+\omega\cdot\mathbf{h})\right|$
+$\displaystyle\quad\gg_{C,d,k}(\delta^{\prime})^{2^{s}}.$
+Writing out $T_{j}$ as a trigonometric polynomial and applying the pigeonhole principle, we see that for some real numbers $\alpha_{1}^{\prime},\ldots,\alpha_{s}^{\prime}$ we have
+$\displaystyle\left|\frac{1}{N^{d(s+1)}}\sum_{n,h_{1},\ldots,h_{s}\in[-2CN^{d},2CN^{d}]}\prod_{j=1}^{s}e(\alpha_{j}^{\prime}h_{j})\cdot\prod_{\omega\in\{0,1\}^{s}}\mathcal{C}^{|\omega|}f_{k}1_{[-CN^{d},CN^{d}]}(n+\omega\cdot\mathbf{h})\right|$
+$\displaystyle\quad\gg_{C,d,k}(\delta^{\prime})^{100s2^{s}}.$
+Using $e(\alpha_{j}^{\prime}h_{j})=e(\alpha_{j}^{\prime}(n+h_{j}))e(-\alpha_{j}^{\prime}n)$, this can be written as
+$\displaystyle\left|\frac{1}{N^{d(s+1)}}\sum_{n,h_{1},\ldots,h_{s}\in[-2CN^{d},2CN^{d}]}\prod_{\omega\in\{0,1\}^{s}}\mathcal{C}^{|\omega|}f_{k,\omega}1_{[-CN^{d},CN^{d}]}(n+\omega\cdot\mathbf{h})\right|\gg_{C,d,k}(\delta^{\prime})^{100s2^{s}},$
+where each $f_{k,\omega}$ is of the form $f_{k,\omega}(n)=f_{k}(n)e(\alpha_{\omega}n)$ for some real number $\alpha_{\omega}$.
+Now, by the Gowers–Cauchy–Schwarz inequality (2.1) and the simple fact that
+$\|f_{k}e(\alpha\cdot)\|_{U^{s}([-CN^{d},CN^{d}])}=\|f_{k}\|_{U^{s}([-CN^{d},CN^{d}])}$
+for any real number $\alpha$ and any $s\geq 2$, we conclude that
+$\displaystyle\|f_{k}\|_{U^{s}([-CN^{d},CN^{d}])}^{2^{s}}\gg_{C,d,k}(\delta^{\prime})^{100s2^{s}}.$
+Recalling that $\delta^{\prime}=\delta^{t}$ and taking $K=100st$, this yields
+$\displaystyle\delta\ll_{C,d,k}\|f_{k}\|_{U^{s}[-CN^{d},CN^{d}]}^{1/K}.$
+Taking into account the definition of $\delta$ in (3.2), the proof is now complete. ∎
+4. Gowers norms of the Möbius and von Mangoldt functions
+A key number-theoretic input needed for the proofs of our main theorems is a bound for the Gowers norms of the Möbius and von Mangoldt functions saving an arbitrary power of logarithm, due to Leng [12].   Proposition 4.1 (Quantitative $U^{k}$-uniformity of $\mu$).
+Let $k\in\mathbb{N}$, $A>0$ and $N\geq 3$. Then we have
+$\displaystyle\|\mu\|_{U^{k}[N]}\ll_{A}(\log N)^{-A}.$      Remark 4.2.
+Proposition 4.1 holds also with the Liouville function $\lambda$ in place of the Möbius function $\mu$; this is seen from the identity
+$\displaystyle\lambda(n)=\sum_{d^{2}\mid n}\mu(n/d^{2}).$      Proof of Proposition 4.1.
+This follows by combining [12, Theorem 6] with the triangle inequality for the Gowers norms and [17, Theorem 2.5] (where we can use Siegel’s bound to lower bound the size of a Siegel modulus instead of a weaker effective bound). ∎
+For the von Mangoldt function, we end up needing a stronger Gowers uniformity result, saving more than an arbitrary power of logarithm (as in [12]). This necessitates taking into account the contribution of a possible Siegel zero. We introduce some definitions for this.   Definition 4.3.
+Let $c_{0}=1/1000$ and $Q\geq 2$. A real number $\widetilde{\beta}\in(0,1)$ is called a Siegel zero of level $Q$ if there exists a primitive Dirichlet character $\widetilde{\chi}$ of conductor $\leq Q$ such that $L(\widetilde{\beta},\widetilde{\chi})=0$ and $\widetilde{\beta}\geq 1-c_{0}/\log Q$. The character $\widetilde{\chi}$ is then called a Siegel character of level $Q$.
+By the Landau–Page theorem (see e.g. [16]), we know that if a Siegel zero of level $Q$ exists, it is unique and simple, and the corresponding Siegel character $\widetilde{\chi}$ is a unique non-principal real character.   Definition 4.4 (The Siegel model).
+Let $w\geq 2$ and $W=\prod_{p\leq w}p$. Let $\widetilde{\beta}$ be the Siegel zero of level $w$ and $\widetilde{\chi}$ be the Siegel character of level $w$, if they exist; otherwise let $\widetilde{\beta}=1$ and $\widetilde{\chi}=0$. Define for $n\in\mathbb{Z}$ the Siegel model
+$\displaystyle\widetilde{\Lambda}_{W}(n)\coloneqq\Lambda_{W}(n)\left(1-\widetilde{\chi}(|n|)|n|^{\widetilde{\beta}-1}\right),$
+where
+(4.1)  $\displaystyle\Lambda_{W}(n)\coloneqq\prod_{p\mid W}\Lambda_{p}(n),$
+with $\Lambda_{p}$ as in (1.3).
+With this notation, we have the following version of the prime number theorem in arithmetic progressions with a Siegel correction.   Proposition 4.5.
+Let $N\geq 2$. Let $2\leq w\leq\exp((\log N)^{1/2})$, and let $\widetilde{\Lambda}_{W}$ be the Siegel model as in Definition 4.4. Then
+(4.2)  $\displaystyle\max_{q\leq w}\,\max_{a\hskip-2.84544pt\pmod{q}}\Bigg|\sum_{\begin{subarray}{c}m\leq N\\
+m\equiv a\hskip-2.84544pt\pmod{q}\end{subarray}}(\Lambda(m)-\widetilde{\Lambda}_{W}(m))\Bigg|\leq N\exp(-c(\log N)^{1/2})$
+for some absolute constant $c>0$.    Proof.
+Let $1\leq a\leq q\leq w$ be chosen so that the maximum in (4.2) is attained. Denote the sum on the left-hand side of by $S(N;q,a)$. If a prime $p$ divides $(a,q)$, then $p\leq w$, so $\widetilde{\Lambda}_{W}(m)=0$ for all $m\equiv 0\hskip-2.84544pt\pmod{p}$ and $\Lambda(m)=0$ for all $m\equiv 0\hskip-2.84544pt\pmod{p}$ that are not of the form $p^{j}$ with $j\in\mathbb{N}$. Hence we have $|S(N;q,a)|\ll(\log N)^{2}$, which is much stronger than the claimed bound. This means that we can assume from now on that $(a,q)=1$.
+Expanding the indicator $1_{m\equiv a\hskip-2.84544pt\pmod{q}}$ in terms of Dirichlet characters, we find
+(4.3)  $\displaystyle\begin{split}&\sum_{\begin{subarray}{c}m\leq N\\
+m\equiv a\hskip-2.84544pt\pmod{q}\end{subarray}}\widetilde{\Lambda}_{W}(m)=\frac{1}{\varphi(q)}\sum_{\chi\hskip-2.84544pt\pmod{q}}\overline{\chi}(a)\sum_{m\leq N}\widetilde{\Lambda}_{W}(m)\chi(m).\end{split}$
+We claim that for any character $\chi\hskip-2.84544pt\pmod{q}$ we have
+(4.4)  $\displaystyle\sum_{m\leq N}\Lambda_{W}(m)\chi(m)=\begin{cases}N+O(N\exp(-(\log N)^{1/2}/100)),\quad&\textnormal{if}\quad\chi\quad\textnormal{is principal}.\\
+O(N\exp(-(\log N)^{1/2}/100)),\quad&\textnormal{if}\quad\chi\quad\textnormal{is non-principal}.\end{cases}$
+Indeed, if $\chi\hskip-2.84544pt\pmod{q}$ is principal, the fundamental lemma of sieve theory ([4, Theorem 6.9]) gives
+$\displaystyle\sum_{m\leq N}\Lambda_{W}(m)\chi(m)=\sum_{m\leq N}\Lambda_{W}(m)=N+O(N(\log w)e^{-s}),$
+where $s$ is such that $w^{s}=N^{1/10}$, so in particular $s\geq(\log N)^{1/2}/10$. This gives the first part of the claim (4.4). If $\chi\hskip-2.84544pt\pmod{q}$ is non-principal, in turn, the fundamental lemma of sieve theory again gives
+$\displaystyle\sum_{m\leq N}\Lambda_{W}(m)\chi(m)$ $\displaystyle=\sum_{\begin{subarray}{c}b\hskip-2.84544pt\pmod{q}\\
+(b,q)=1\end{subarray}}\chi(b)\,\sum_{\begin{subarray}{c}m\leq N\\
+m\equiv b\hskip-2.84544pt\pmod{q}\end{subarray}}\Lambda_{W}(m)$
+$\displaystyle=\frac{N}{\varphi(q)}\,\,\sum_{\begin{subarray}{c}b\hskip-2.84544pt\pmod{q}\\
+(b,q)=1\end{subarray}}\chi(b)+O(N(\log w)e^{-s})$
+$\displaystyle=O(N(\log w)e^{-s}),$
+where $s$ is as above, so in particular $s\geq(\log N)^{1/2}/10$. This completes the proof of (4.4).
+Using (4.4), we obtain
+$\displaystyle\sum_{m\leq N}\widetilde{\Lambda}_{W}(m)\chi(m)=N1_{\chi\textnormal{ principal}}-\frac{N^{\widetilde{\beta}}}{\widetilde{\beta}}1_{\chi\widetilde{\chi}\textnormal{ principal}}+O(N\exp(-(\log N)^{1/2}/100)).$
+Inserting this into (4.3), we see that
+$\displaystyle\sum_{\begin{subarray}{c}m\leq N\\
+m\equiv a\hskip-2.84544pt\pmod{q}\end{subarray}}\widetilde{\Lambda}_{W}(m)=\frac{N}{\varphi(q)}\left(1-1_{\widetilde{q}\mid q}\widetilde{\chi}(a)\frac{N^{\widetilde{\beta}-1}}{\widetilde{\beta}}\right)+O(N\exp(-(\log N)^{1/2}/100)).$
+Now the claim (4.2) follows from [9, Theorem 5.27] (which is a strengthening of the prime number theorem in arithmetic progressions taking the possible Siegel zero into account). ∎
+We are now ready to prove the key Gowers uniformity property of the von Mangoldt function used in this paper.   Proposition 4.6 (Quantitative $U^{k}$-uniformity of $\Lambda$).
+For each $k\in\mathbb{N}$, there exists $c_{k}>0$ such that the following holds. Let $N\geq 3$ and $\exp((\log\log N)^{1/c_{k}})\leq w\leq\exp((\log N)^{1/10})$. Also let $W=\prod_{p\leq w}p$. Then we have
+(4.5)  $\displaystyle\|\Lambda-\widetilde{\Lambda}_{W}\|_{U^{k}[N]}\ll_{k}\exp(-(\log w)^{c_{k}}).$      Proof.
+For $w=\exp((\log N)^{1/10})$, this is Leng’s [12, Theorem 6]. The general case follows from the same argument; for the sake of completeness we give some details.
+Let $C_{k}$ be a large enough constant, and let $c_{k}>0$ be sufficiently small in terms of $C_{k}$. Let
+$\delta=\exp(-(\log w)^{c_{k}}).$
+We have $\delta\leq 1/\log N$ by assumption, and clearly either (4.5) holds or
+(4.6)  $\displaystyle\|\delta(\Lambda-\widetilde{\Lambda}_{W})\|_{U^{k}[N]}\geq\delta^{2}.$
+The function $\delta(\Lambda-\widetilde{\Lambda}_{W})$ is bounded pointwise by $O(1)$. Hence, we can apply the quasipolynomial inverse theorem for the Gowers norms [11]. Recalling that $C_{k}$ is large, the quasipolynomial inverse theorem and (4.6) imply that there exists a nilmanifold $G/\Gamma$ of degree $\leq k-1$, step $\leq k-1$, dimension $D\leq(\log(1/\delta))^{C_{k}}$ and complexity $M\leq\exp((\log(1/\delta))^{C_{k}})$, and a function $F\colon G/\Gamma\to\mathbb{C}$ which has Lipschitz norm at most $1$ (and hence is $1$-bounded) such that
+(4.7)  $\displaystyle\left|\frac{1}{N}\sum_{n\leq N}(\Lambda(n)-\widetilde{\Lambda}_{W}(n))F(g(n)\Gamma)\right|$ $\displaystyle\gg\exp\left(-\left(\log\frac{1}{\delta}\right)^{C_{k}}\right).$
+Combining [12, Lemma A.6] (which is a Fourier expansion on the vertical torus) and [12, Lemma 2.2], we may assume that $F$ is a vertical character with frequency $\xi$ satisfying $|\xi|\leq\delta^{-(2D)^{C_{k}}}$ and that $G/\Gamma$ has a one-dimensional vertical component, at the cost of weakening (4.7) to
+(4.8)  $\displaystyle\left|\frac{1}{N}\sum_{n\leq N}(\Lambda(n)-\widetilde{\Lambda}_{W}(n))F(g(n)\Gamma)\right|$ $\displaystyle\gg\exp\left(-\left(\log\frac{1}{\delta}\right)^{C_{k}^{3}}\right).$
+From [17, Proposition 7.1], we have the estimate66 6 There, $w$ was fixed to be $\exp((\log N)^{1/10})$, but this makes no difference in the argument.
+(4.9)  $\displaystyle\begin{split}\left|\frac{1}{N}\sum_{n\leq N}(\Lambda_{W}(n)-\widetilde{\Lambda}_{W}(n))F(g(n)\Gamma)\right|&\ll M^{(2D)^{C_{k}}}(\widetilde{q})^{-1/(2D)^{C_{k}}}.\end{split}$
+Hence, if (4.7) holds, we may assume that either we have
+(4.10)  $\displaystyle\widetilde{q}\leq\left(M/\exp\left(\left(\log\frac{1}{\delta}\right)^{C_{k}^{3}}\right)\right)^{(2D)^{C_{k}^{2}}}$
+or
+(4.11)  $\displaystyle\left|\frac{1}{N}\sum_{n\leq N}(\Lambda(n)-\Lambda_{W}(n))F(g(n)\Gamma)\right|$ $\displaystyle\gg\exp\left(-\left(\log\frac{1}{\delta}\right)^{C_{k}^{3}}\right).$
+Now, applying [12, Lemma 5.1] (which is a version of Vaughan’s identity), we may split $\Lambda-\widetilde{\Lambda}_{W}$ and $\Lambda-\Lambda_{W}$ into type I, twisted type I and type II sums, where we may assume that (4.10) holds if twisted type I sums appear. Applying now [12, Propositions 5.1–5.4] (which are estimates for type I, twisted type I and type II sums involving nilsequences $F(g(n)\Gamma)$ with a vertical character $F$ and where $G/\Gamma$ has a one-dimensional vertical component, with the twisted type I sum estimate requiring (4.10)), the claim follows unless we have a factorisation
+$\displaystyle g(n)=\epsilon(n)g_{1}(n)\gamma(n)$
+for all $n\in\mathbb{Z}$, where $g_{1}$ takes values in a $\exp((\log(1/\delta))^{C_{k}^{10}})$-rational subgroup of $G$ whose step is $\leq s-1$, $\epsilon$ is $(\exp((\log(1/\delta))^{C_{k}^{10}}),N)$-smooth and $\gamma$ is $\exp((\log(1/\delta))^{C_{k}^{10}})$-rational.
+Let $Q$ be the period of $\gamma$. Then by the pigeonhole principle there exists an arithmetic progression $P\subset[N]$ of common difference $Q$ and length $\asymp\exp(-(\log(1/\delta))^{C_{k}^{10}})N$ such that
+$\displaystyle\left|\frac{1}{N}\sum_{n\leq N}(\Lambda(n)-\widetilde{\Lambda}_{W}(n))F(g(n)\Gamma)\right|$ $\displaystyle\leq\left|\frac{1}{|P|}\sum_{n\in P}(\Lambda(n)-\widetilde{\Lambda}_{W}(n))F(\epsilon_{0}g_{1}(n)\gamma_{0}\Gamma)\right|$
+$\displaystyle+O(\exp(-(\log(1/\delta))^{C_{k}^{10}}))$
+for some $\epsilon_{0},\gamma_{0}\in G$. Factorise $\gamma_{0}=\{\gamma_{0}\}[\gamma_{0}]$ where $[\gamma_{0}]\in\Gamma$ and $|\psi(\{\gamma_{0}\})|\leq 1/2$, with $\psi$ the Mal’cev coordinate map. Writing $g^{\prime}(n)=\{\gamma_{0}\}^{-1}g_{1}(n)\{\gamma_{0}\}$ and $F_{1}=F(\epsilon_{0}\{\gamma_{0}\}\cdot)1_{P}$, we conclude from (4.7) that
+(4.12)  $\displaystyle\left|\frac{1}{N}\sum_{n\leq N}(\Lambda(n)-\widetilde{\Lambda}_{W}(n))F_{1}(g^{\prime}(n)\Gamma)\right|$ $\displaystyle\gg\exp\left(-\left(\log\frac{1}{\delta}\right)^{C_{k}^{10}}\right),$
+where $F_{1}$ is defined on a nilmanifold of step at most $s-1$. Iterating the arguments from (4.7) to (4.12) $\leq s$ times (and adjusting the value of $\delta$ each time), we conclude that
+$\displaystyle\left|\frac{1}{N}\sum_{n\leq N}(\Lambda(n)-\widetilde{\Lambda}_{W}(n))1_{P^{\prime}}(n)\right|$ $\displaystyle\gg\exp\left(-\left(\log\frac{1}{\delta}\right)^{C_{k}^{10^{s}}}\right)$
+for some arithmetic progression $P^{\prime}$. But this contradicts Proposition 4.5. Hence the claim (4.5) follows. ∎
+5. Möbius correlations along polynomial patterns
+We are now ready to prove Theorem 1.3(1), which immediately implies Theorem 1.2 by the triangle inequality.   Proof of Theorem 1.3(1).
+Let $P_{1},\ldots,P_{k}\in\mathbb{Z}[y]$ be polynomials satisfying the assumption of Theorem 1.3(1).
+For some unimodular $\theta_{j}\colon\mathbb{Z}\to\mathbb{C}$, we can write
+$\displaystyle\mathbb{E}_{m\leq N}\left|\mathbb{E}_{n\leq N^{d}}\prod_{j=1}^{k}\mu(n+P_{j}(m))\right|=\mathbb{E}_{m\leq N}\mathbb{E}_{n\leq N^{d}}\theta_{1}(m)\prod_{j=1}^{k}\mu(n+P_{j}(m))$
+and
+$\displaystyle\mathbb{E}_{n\leq N^{d}}\left|\mathbb{E}_{m\leq N}\prod_{j=1}^{k}\mu(n+P_{j}(m))\right|=\mathbb{E}_{n\leq N^{d}}\mathbb{E}_{m\leq N}\theta_{2}(n)\prod_{j=1}^{k}\mu(n+P_{j}(m)).$
+For the first average, choose an integer $a$ larger than the absolute values of the coefficients of $y^{d}$ in the $P_{j}$, and substitute $n^{\prime}=n+am^{d}$ and $P_{j}^{\prime}=P_{j}-am^{d}$. Let $L=3(a+1)N^{d}$. Expanding $1_{[N^{d}]}(n^{\prime}-am^{d})$ in characters modulo $L$ separates the weights in $m$ and $n^{\prime}$ on the enlarged rectangle $(m,n^{\prime})\in[N]\times[(a+1)N^{d}]$, and the sum of the absolute values of the Fourier coefficients is $O(\log N)$. All the $P_{j}^{\prime}$ have degree $d$, and $\deg(P_{\ell}^{\prime}-P_{i}^{\prime})=d$ for $i\neq\ell$. For the second average, we absorb every factor corresponding to a constant $P_{j}$ into $f_{0}(n)$. In both cases, we relabel the distinguished polynomial as the last one.
+Let $s\ll_{d,k}1$ be as in Proposition 3.1. Now, by Proposition 3.1 (with $f_{i}=\mu$ for $i\geq 1$) and the assumption on the collection $\{P_{1},\ldots,P_{k}\}$, it suffices to show that
+$\displaystyle\|\mu\|_{U^{s}[M]}\ll_{A}(\log M)^{-A},$
+This bound is precisely Proposition 4.1. ∎
+The rest of the paper is devoted to the proof of Theorem 1.3(2) (and the deduction of Theorem 1.1 from it).
+6. A local-to-global principle for mean values
+The main result of this section is Proposition 6.1 below, giving a factorisation result for mean values of a certain class of arithmetic functions that are close to $1$ on average, which, as a corollary, will be applied to correlations of the function $\Lambda_{W}$, given in (4.1). This can be viewed as a local-to-global principle, since the main term in the asymptotic factorises according to the contribution of individual primes to the arithmetic function.   Proposition 6.1 (A local-to-global principle for mean values).
+Let $C\geq 1$ and $N\geq 2$. Let $P$ be a nonconstant polynomial with integer coefficients having no fixed prime divisor. Let $P$ have degree at most $C$ and all coefficients bounded by $N^{C}$ in modulus. Let $f\colon\mathbb{N}^{2}\to\mathbb{C}$ be a function satisfying the following.
+(1)
+The function $n\mapsto f(p,n)$ is $p$-periodic for any prime $p$.
+(2)
+We have $f(p,n)=1$ for $p>\exp((\log N)^{1/2})$.
+(3)
+We have $|f(p,n)-1|\leq 1_{p\mid P(n)}+C/p$ for all primes $p\leq\exp((\log N)^{1/2})$ and all $n\in\mathbb{N}$.
+Then we have
+(6.1)  $\displaystyle\frac{1}{N}\sum_{1\leq n\leq N\atop P(n)\neq 0}\prod_{p}f(p,n)=\prod_{p}\mathbb{E}_{n\in\mathbb{Z}/p\mathbb{Z}}f(p,n)+O_{C}(\exp(-(\log N)^{1/2}/10).$      Proof.
+We may assume without loss of generality that $C\geq 2$. Let $w=\exp((\log N)^{1/2})$. Then, by assumption (2), it suffices to show that
+(6.2)  $\displaystyle\frac{1}{N}\sum_{1\leq n\leq N\atop P(n)\neq 0}\prod_{p\leq w}f(p,n)=\prod_{p\leq w}\mathbb{E}_{n\in\mathbb{Z}/p\mathbb{Z}}f(p,n)+O_{C}(\exp(-(\log N)^{1/2}/10).$
+Write $f(p,n)=1+a(p,n)$. Then, by assumptions (1) and (3), $n\mapsto a(p,n)$ is $p$-periodic for every $n\in\mathbb{N}$ and $|a(p,n)|\leq 1_{p\mid P(n)}+C/p$. Writing $W=\prod_{p\leq w}p$, we now obtain
+$\displaystyle\prod_{p\leq w}f(p,n)=\sum_{d\mid W}A(d,n),$
+where $A(d,n)\coloneqq\prod_{p\mid d}a(p,n)$. The function $n\mapsto A(d,n)$ is multiplicative, and for squarefree $d$ we have the crude estimate
+$\displaystyle|A(d,n)|\leq\prod_{\begin{subarray}{c}p\mid d\\
+p\mid P(n)\end{subarray}}\left(1+\frac{C}{p}\right)\prod_{\begin{subarray}{c}p\mid d\\
+p\nmid P(n)\end{subarray}}\frac{C}{p}\leq C^{\omega(d)}\prod_{\begin{subarray}{c}p\mid d\\
+p\nmid P(n)\end{subarray}}\frac{1}{p}=\frac{C^{\omega(d)}(d,P(n))}{d}.$
+Let $s=2(\log N)^{1/2}/5$. Then we can split
+$\displaystyle\prod_{p\leq w}f(p,n)=\sum_{\begin{subarray}{c}d\mid W\\
+d\leq w^{s}\end{subarray}}A(d,n)+O\Bigg(\sum_{\begin{subarray}{c}d\mid W\\
+d>w^{s}\end{subarray}}\frac{C^{\omega(d)}(d,P(n))}{d}\Bigg).$
+Averaging over $n\leq N$ with $P(n)\neq 0$ gives
+(6.3)  $\displaystyle\frac{1}{N}\sum_{1\leq n\leq N\atop P(n)\neq 0}\prod_{p\leq w}f(p,n)=\frac{1}{N}\sum_{\begin{subarray}{c}d\mid W\\
+d\leq w^{s}\end{subarray}}\sum_{1\leq n\leq N\atop P(n)\neq 0}A(d,n)+O\Bigg(\frac{1}{N}\sum_{1\leq n\leq N\atop P(n)\neq 0}\sum_{\begin{subarray}{c}d\mid W\\
+d>w^{s}\end{subarray}}\frac{C^{\omega(d)}(d,P(n))}{d}\Bigg).$
+Using Rankin’s trick and Mertens’s bound, for any $n\in[N]$ with $P(n)\neq 0$ we can estimate
+(6.4)  $\displaystyle\begin{split}\sum_{\begin{subarray}{c}d\mid W\\
+d>w^{s}\end{subarray}}\frac{C^{\omega(d)}(d,P(n))}{d}&\leq e^{-s}\sum_{d\mid W}\frac{C^{\omega(d)}(d,P(n))}{d^{1-1/(\log w)}}\\
+&=e^{-s}\prod_{p\leq w}\left(1+\frac{C\cdot(p,P(n))}{p^{1-1/(\log w)}}\right)\\
+&\leq e^{-s}\prod_{p\leq w}\left(1+\frac{Ce\cdot(p,P(n))}{p}\right)\\
+&\ll e^{-s}(\log w)^{Ce}(1+Ce)^{\omega(|P(n)|)}\\
+&\leq e^{-s}(\log w)^{Ce}\tau(|P(n)|)^{B},\end{split}$
+where $B=B_{C}=(\log(1+Ce))/(\log 2)$.
+An elementary inequality due to Landreau [10] states that there exists $K$, depending only on $C$, such that for all $1\leq n\leq(C+1)N^{2C}$ we have
+$\displaystyle\tau(n)^{B}\leq K\sum_{\begin{subarray}{c}d\mid n\\
+d\leq N^{1/10}\end{subarray}}\tau(d)^{K}.$
+Using this and the fact (following from [3, Lemma 6.1]) that the congruence $P(x)\equiv 0\hskip-2.84544pt\pmod{p^{r}}$ has at most $\min\{Cp^{r-1},Cp^{r(1-1/C)}\}$ solutions for any prime $p$ and $r\geq 1$, besides, write $\nu(d)=\#\{a\hskip-2.84544pt\pmod{d}:P(a)\equiv 0\hskip-2.84544pt\pmod{d}\}$, we see that
+(6.5)  $\displaystyle\begin{split}\frac{1}{N}\sum_{1\leq n\leq N\atop P(n)\neq 0}\tau(|P(n)|)^{B}&\ll_{C}\sum_{d\leq N^{1/10}}\tau(d)^{K}\frac{1}{N}\sum_{1\leq n\leq N\atop P(n)\neq 0}1_{d\mid P(n)}\\
+&\ll_{C}\sum_{d\leq N^{1/10}}\tau(d)^{K}\nu(d)(\frac{1}{d}+\frac{1}{N})\\
+&\ll_{C}\prod_{p\leq N^{1/10}}\left(1+\sum_{r\geq 1}\frac{(r+1)^{K}\nu(p^{r})}{p^{r}}\right)\\
+&\ll_{C}\prod_{p\leq N^{1/10}}\Big(1+\frac{O_{C}(1)}{p}\Big)\ll_{C}(\log N)^{O_{C}(1)}\end{split}$
+by a standard bound for moments of the divisor function.
+Combining (6.3), (6.4),(6.5), we see that
+(6.6)  $\displaystyle\frac{1}{N}\sum_{1\leq n\leq N\atop P(n)\neq 0}\prod_{p\leq w}f(p,n)=\sum_{\begin{subarray}{c}d\mid W\\
+d\leq w^{s}\end{subarray}}\frac{1}{N}\sum_{1\leq n\leq N\atop P(n)\neq 0}A(d,n)+O_{C}(\exp(-(\log N)^{1/2}/10)).$
+Meanwhile, one has
+$\frac{1}{N}\sum_{1\leq n\leq N\atop P(n)\neq 0}A(d,n)=\mathbb{E}_{n\leq N}A(d,n)-\frac{1}{N}\sum_{n\leq N\atop P(n)=0}A(d,n);$
+besides, $n\to A(d,n)$ is $d$-periodic, $|A(d,n)|\leq C^{\omega(d)}$ and $P$ has at most $C$ integer roots. Consequently,
+$\frac{1}{N}\sum_{1\leq n\leq N\atop P(n)\neq 0}A(d,n)=\widetilde{A}(d)+O_{c}\Big(\frac{dC^{\omega(d)}}{N}\Big),$
+where $\widetilde{A}(d)\coloneqq\mathbb{E}_{n\in\mathbb{Z}/d\mathbb{Z}}A(d,n)$. Since $d\leq N^{2/5}$ in the above sum, we have
+$\displaystyle\mathbb{E}_{n\leq N}A(d,n)=\widetilde{A}(d)+O(N^{-3/5+o(1)}).$
+From the $d$-periodicity of $n\mapsto A(d,n)$ and the multiplicativity of $d\mapsto A(d,n)$, we see that $\widetilde{A}$ is a multiplicative function. Moreover, since $|A(d,n)|\leq C^{\omega(d)}(d,P(n))/d$, we have
+$|\widetilde{A}(d)|\leq C^{\omega(d)}\prod_{p\mid d}\left(C+1-C/p\right)\leq\frac{(C+1)^{2\omega(d)}}{d}.$
+We conclude that
+(6.7)  $\displaystyle\frac{1}{N}\sum_{1\leq n\leq N\atop P(n)\neq 0}\prod_{p\leq w}f(p,n)=\sum_{d\mid W}\widetilde{A}(d)+O\Bigg(\sum_{\begin{subarray}{c}d\mid W\\
+d>w^{s}\end{subarray}}\frac{(C+1)^{2\omega(d)}}{d}\Bigg)+O_{C}(\exp(-(\log N)^{1/2}/10)).$
+The sum in the error term can be bounded using e.g. [3, Lemma 7.5], which yields
+(6.8)  $\displaystyle\sum_{\begin{subarray}{c}d\mid W\\
+d>w^{s}\end{subarray}}\frac{(C+1)^{2\omega(d)}}{d}\ll_{C}e^{-s/4}\ll\exp(-(\log N)^{1/2}/10).$
+By the multiplicativity of $\widetilde{A}$, the main term on the right-hand side of (6.7) becomes
+$\displaystyle\prod_{p\leq w}\left(1+\widetilde{A}(p)\right).$
+The claim (6.2) now follows by noting that $1+\widetilde{A}(p)=1+\mathbb{E}_{n\in\mathbb{Z}/p\mathbb{Z}}a(p,n)=\mathbb{E}_{n\in\mathbb{Z}/p\mathbb{Z}}f(p,n)$. ∎    Corollary 6.2 (A factorisation lemma for correlations).
+Let $k\in\mathbb{N}$ and $C\geq 1$. Let $N\geq 3$ and $w_{1},\ldots,w_{k},Q\leq\exp((\log N)^{1/2}/100)$. Let $W_{j}=\prod_{p\leq w_{j}}p$. Let $a_{1},\ldots,a_{k}\in[-N^{C},N^{C}]$ be integers. Then we have
+(6.9)  $\displaystyle\begin{split}&\mathbb{E}_{n\leq N}\prod_{j=1}^{k}\Lambda_{W_{j}}(Qn+a_{j})\\
+&\quad=\prod_{p}\mathbb{E}_{n\in\mathbb{Z}/p\mathbb{Z}}\prod_{j=1}^{k}\Lambda_{(p,W_{j})}(Qn+a_{j})+O_{C,k}(\exp(-(\log N)^{1/2}/10)),\end{split}$
+where $\Lambda_{p}$ for $p$ prime is as in (1.3) and $\Lambda_{1}\coloneqq 1$. Moreover, let $P_{j}\in\mathbb{Z}[n]$ be fixed nonconstant polynomials and $b\in\mathbb{Z}$ with $|b|\leq N^{O(1)}$, then we have
+$\mathbb{E}_{m\leq N}\prod_{1\leq j\leq k}\Lambda_{W_{j}}(P_{j}(Qm+b)+a_{j})=\prod_{p\leq\max_{j}w_{j}}\mathbb{E}_{m\in\mathbb{Z}/p\mathbb{Z}}\prod_{j:p\leq w_{j}}\Lambda_{p}(P_{j}(Qm+b)+a_{j})\\
++O_{P_{,}1\dots,P_{k}}(\exp(-(\log N)^{1/2}/10)).$      Proof.
+We may omit indices with $W_{j}=1$, treating an empty product directly. Let $c_{j}=(Q,a_{j})$. If $p\mid c_{j}$ for some prime $p\leq w_{j}$, then both sides of (6.9) vanish. Thus, we may assume that $p\nmid c_{j}$ for all primes $p\leq w_{j}$. Fist, we notice by taking $f(p,n)=\prod_{j:p\leq w_{j}}1_{p\nmid Qn+a_{j}}$ (and multiplying both sides of (6.9) by $\prod_{p}\prod_{j=1}^{k}\frac{\varphi((p,W_{j}))}{(p,W_{j})}$). Properties (1)–(3) required of $f$ in the proof of Proposition 6.1 are immediate (with a sufficiently large $C^{\prime}\ll_{C,k}1$ in place of $C$ and $P(y)=\prod_{j=1}^{k}\frac{Qy+a_{j}}{c_{j}}$). Here $P$ is primitive, which suffices for the root estimates used in that proof. Applying that proof with $w=\exp((\log N)^{1/2}/100)$ and $s=40(\log N)^{1/2}$ gives an error $O_{C,k}(\exp(-(\log N)^{1/2}))$. Multiplication by $\prod_{j=1}^{k}W_{j}/\varphi(W_{j})\ll_{k}(\log N)^{k/2}$ then gives the required error term. Formula (6.9) follows as noting when $P(y)=0$ then for some $1\leq j\leq k$ such that $Qy+a_{j}=0$ and therefore $\Lambda_{W_{j}}(Qy+a_{j})=0$. Hence, every excluded summation is thus zero, and the assumption $P(y)\neq 0$ can be removed.
+For the second statement, let $c_{j}$ be the positive greatest common divisor of the coefficients of $P_{j}(Qn+b)+a_{j}$. If $p\mid c_{j}$ for some prime $p\leq w_{j}$, then both sides of the desired identity vanish. Thus, we may assume that $p\nmid c_{j}$ for all primes $p\leq w_{j}$.
+Set $P(n)=\prod_{j=1}^{k}\frac{P_{j}(Qn+b)+a_{j}}{c_{j}}$ and
+$f(p,n)=\begin{cases}\displaystyle\prod_{\begin{subarray}{c}1\leq j\leq k\\
+p\leq w_{j}\end{subarray}}\Lambda_{p}(P_{j}(Qn+b)+a_{j}),&\text{if }p\leq\max_{j}w_{j},\\[6.0pt]
+1,&\text{otherwise}.\end{cases}$
+Since $P$ is primitive, the argument in the proof of Proposition 6.1 applies, yielding
+$\displaystyle\frac{1}{N}\sum_{\begin{subarray}{c}m\leq N\\
+P(m)\neq 0\end{subarray}}\prod_{j=1}^{k}\Lambda_{W_{j}}(P_{j}(Qm+b)+a_{j})$
+$\displaystyle=$ $\displaystyle\prod_{p}\mathbb{E}_{m\in\mathbb{Z}/p\mathbb{Z}}f(p,m)+O_{P_{1},\ldots,P_{k}}\bigl(\exp(-(\log N)^{1/2}/10)\bigr).$
+Finally, if $P(m)=0$, then $P_{j}(Qm+b)+a_{j}=0$ for some $1\leq j\leq k$, so the corresponding summand vanishes. Hence, the restriction $P(m)\neq 0$ can be removed, completing the proof. ∎
+We end this section by proving a lemma that bounds the moments of a sum that arises as an error term when truncating the definition of $\Lambda_{W}$. This will be needed in Section 7.   Lemma 6.3.
+Let $C\geq 1$. Let $w\geq 2$ and write $W=\prod_{p\leq w}p$. Then for any $N\geq 2$ and $s\geq 1$ we have
+$\displaystyle\sum_{n\leq N}\Bigg|\sum_{\begin{subarray}{c}d\mid W\\
+d>w^{s}\end{subarray}}\mu(d)1_{d\mid n}\Bigg|^{C}\ll_{C}Ne^{-s}(\log w)^{2^{C+4}}.$      Proof.
+Let $2\ell$ be the least even integer that is $\geq C$. Then, we have
+$\displaystyle\mathbb{E}_{n\leq N}\Bigg|\sum_{\begin{subarray}{c}d\mid W\\
+d>w^{s}\end{subarray}}\mu(d)1_{d\mid n}\Bigg|^{C}$ $\displaystyle\leq\mathbb{E}_{n\leq N}\Bigg|\sum_{\begin{subarray}{c}d\mid W\\
+d>w^{s}\end{subarray}}\mu(d)1_{d\mid n}\Bigg|^{2\ell}$
+$\displaystyle\leq\sum_{\begin{subarray}{c}d_{1},\ldots,d_{2\ell}\mid W\\
+d_{1},\ldots,d_{2\ell}>w^{s}\end{subarray}}\mathbb{E}_{n\leq N}\mu^{2}(d_{1})\cdots\mu^{2}(d_{2\ell})\prod_{j=1}^{2\ell}1_{d_{j}\mid n}$
+$\displaystyle\leq\sum_{\begin{subarray}{c}d_{1},\ldots,d_{2\ell}\mid W\\
+d_{1},\ldots,d_{2\ell}>w^{s}\end{subarray}}\frac{\mu^{2}(d_{1})\cdots\mu^{2}(d_{2\ell})}{[d_{1},\ldots,d_{2\ell}]}$
+$\displaystyle\leq e^{-s}\sum_{d_{1},\ldots,d_{2\ell}\mid W}\mu^{2}(d_{1})\cdots\mu^{2}(d_{2\ell})\frac{(d_{1}\cdots d_{2\ell})^{1/(2\ell\log w)}}{[d_{1},\ldots,d_{2\ell}]}$
+Writing the previous expression as an Euler product and applying Mertens’s theorem, we see that it is
+$\displaystyle=e^{-s}\prod_{p\leq w}\Bigg(1+\sum_{(a_{1},\ldots,a_{2\ell})\in\{0,1\}^{2\ell}\setminus\{\mathbf{0}\}}p^{(a_{1}+\cdots+a_{2\ell})/(2\ell\log w)-\max_{i}\{a_{i}\}}\Bigg)$
+$\displaystyle\ll e^{-s}\prod_{p\leq w}\left(1+(2^{2\ell}-1)\frac{e}{p}\right)$
+$\displaystyle\ll_{\ell}e^{-s}(\log w)^{(2^{2\ell}-1)e}$
+$\displaystyle\ll e^{-s}(\log w)^{2^{C+4}},$
+as desired. ∎
+7. Prime correlations along polynomial patterns
+7.1. Overview of proof
+In this section we prove Theorem 1.3(2) and deduce Theorem 1.1 from it. We begin with a brief sketch to indicate the main tools and why we need to work with the Siegel model, defined in Definition 4.4.
+Suppose for simplicity that we want to estimate
+(7.1)  $\displaystyle S\coloneqq\frac{1}{N^{4}}\sum_{m\leq N}\sum_{n\leq N^{3}}\Lambda(n)\Lambda(n+m^{3})\Lambda(n+2m^{3})$
+up to an $O_{A}((\log N)^{-A})$ error. Let $w_{3}=\exp((\log N)^{\frac{1}{20C^{2}}})$ for a large constant $C$, and let $W_{j}=\prod_{p\leq w_{j}}p$. Writing $\Lambda=\widetilde{\Lambda}_{W_{3}}+E_{3}$, we see that
+$\displaystyle S$ $\displaystyle=\frac{1}{N^{4}}\sum_{m\leq N}\sum_{n\leq N^{3}}\Lambda(n)\Lambda(n+m^{3})\widetilde{\Lambda}_{W_{3}}(n+2m^{3})$
+$\displaystyle\quad+\frac{1}{N^{4}}\sum_{m\leq N}\sum_{n\leq N^{3}}\Lambda(n)\Lambda(n+m^{3})E_{3}(n+2m^{3})$
+$\displaystyle\coloneqq S_{1}+S_{2}.$
+Combining Propositions 3.1 and 4.6, we have $|S_{2}|\ll_{A}(\log N)^{-A}$. To estimate $S_{1}$, we choose some $w_{2}$ that is moderately large in terms of $w_{3}$ ($w_{2}=\exp((\log w_{3})^{C})$ works) and write $\Lambda=\widetilde{\Lambda}_{W_{2}}+E_{2}$ to obtain
+$\displaystyle S_{1}$ $\displaystyle=\frac{1}{N^{4}}\sum_{m\leq N}\sum_{n\leq N^{3}}\Lambda(n)\widetilde{\Lambda}_{W_{2}}(n+m^{3})\widetilde{\Lambda}_{W_{3}}(n+2m^{3})$
+$\displaystyle\quad+\frac{1}{N^{4}}\sum_{m\leq N}\sum_{n\leq N^{3}}\Lambda(n)E_{2}(n+m^{3})\widetilde{\Lambda}_{W_{3}}(n+2m^{3})$
+$\displaystyle\coloneqq S_{3}+S_{4}.$
+Using Lemma 6.3, we see that $\widetilde{\Lambda}_{W_{3}}(n)$ is up to negligible error (in the $L^{1}$ norm) equal to
+$(1-\widetilde{\chi}(n)n^{\widetilde{\beta}-1})\frac{W_{3}}{\varphi(W_{3})}\sum_{\begin{subarray}{c}t\mid W_{3}\\
+t\leq w_{3}^{(\log\log N)^{2}}\end{subarray}}\mu(t)1_{t\mid n}.$
+Substituting this into $S_{4}$ and applying the triangle inequality, and denoting by $\widetilde{q}\leq w_{3}$ the modulus of $\widetilde{\chi}$, we see that for some $1\leq a,t\leq\widetilde{q}w_{3}^{(\log\log N)^{2}}$ we have
+$\displaystyle|S_{4}|\ll\frac{W_{3}}{\varphi(W_{3})}\frac{\widetilde{q}w_{3}^{(\log\log N)^{2}}}{N^{4}}\left|\sum_{m\leq N}\sum_{n\leq N^{3}}\Lambda(n)E_{2}(n+m^{3})1_{n+2m^{3}\equiv a\hskip-2.84544pt\pmod{t}}\right|.$
+Splitting the $m$ variable into progressions modulo $t$ and applying Propositions 3.1 and 4.677 7 Note that we are applying Propositions 3.1 with the coefficients of the polynomials involved bounded by $O(t^{3})$. Hence, Proposition 3.1 involves a loss of $t^{O(1)}$, but we win back this loss thanks to the strong bound on the Gowers norm of $E_{2}$., we conclude that $|S_{4}|\ll_{A}(\log N)^{-A}$. Performing again a similar splitting $\Lambda=\widetilde{\Lambda}_{W_{1}}+E_{1}$ with $w_{1}$ large in terms of $w_{2}$ ($w_{1}=\exp((\log w_{2})^{C})$ works) and arguing as above, we conclude that
+(7.2)  $\displaystyle S=\frac{1}{N^{4}}\sum_{m\leq N}\sum_{n\leq N^{3}}\widetilde{\Lambda}_{W_{1}}(n)\widetilde{\Lambda}_{W_{2}}(n+m^{3})\widetilde{\Lambda}_{W_{3}}(n+2m^{3})+O_{A}((\log N)^{-A}).$
+Now the remaining task is to evaluate the correlations of the Siegel model with error terms that save an arbitrary power of logarithm. Writing $\widetilde{\Lambda}_{W_{j}}=\Lambda_{W_{j}}+E_{j}^{\prime}$, the right-hand side of (7.2) splits into a sum of $8$ averages. The average involving each of the functions $\Lambda_{W_{1}},\Lambda_{W_{2}},\Lambda_{W_{3}}$ can be evaluated using Corollary 6.2, and it gives us our main term. All the other averages involving at least one copy of $E_{j}^{\prime}$ involve the correlations of a Dirichlet character of large conductor, and (after some work) they can be shown to be small by using the Weil bound.
+If we tried to run the same argument with the simpler model $\Lambda_{W}$, we would run into serious trouble, since we can only save an arbitrary power of logarithm in the Gowers norm $\|\Lambda-\Lambda_{W_{j}}\|_{U^{s}[N]}$, whereas we would need to save at least $w_{j+1}^{C(\log\log N)^{2}}$, which is bigger since $w_{3}$ needs to be at least a large power of logarithm. The use of the Siegel model rectifies this, since we have a much better quasipolynomial bound on $\|\Lambda-\widetilde{\Lambda}_{W_{j}}\|_{U^{k}[N]}$ as a function of $w_{j}$.
+7.2. Correlations of the Siegel model
+In what follows, we will need the following simple lemma.   Lemma 7.1.
+Let $k\in\mathbb{N}$ be fixed, and let $P_{1},...,P_{k}\in\mathbb{Z}[y]$ be fixed polynomials. Let $\beta_{p}(m),\beta_{p}^{\prime}(m)$ be as in (1.5). For any $A,N\geq 2$ and $m\in[C_{0},N]$, where $C_{0}$ is chosen so that $P_{i}(m)\neq P_{j}(m)$ for all $m\geq C_{0}$, we have
+$\displaystyle\prod_{p>(\log N)^{2A}}\beta_{p}(m)=1+O_{A}((\log N)^{-A}).$      Proof.
+Note first that
+$\displaystyle\left(\frac{p}{p-1}\right)^{k}\left(1-\frac{k}{p}\right)\leq\beta_{p}(m)\leq\begin{cases}\left(\frac{p}{p-1}\right)^{k}\left(1-\frac{k}{p}\right),\quad&p\nmid\prod_{1\leq i<j\leq k}(P_{i}(m)-P_{j}(m))\\
+\left(\frac{p}{p-1}\right)^{k},\quad&p\mid\prod_{1\leq i<j\leq k}(P_{i}(m)-P_{j}(m)).\end{cases}$
+Since $\prod_{p>(\log N)^{2A}}(\frac{p}{p-1})^{k}(1-\frac{k}{p})=1+O_{A}((\log N)^{-2A})$, the claim follows by observing that for any $m\in[C_{0},N]$ and $1\leq i<j\leq k$ we have
+$\displaystyle\prod_{\begin{subarray}{c}p\mid P_{i}(m)-P_{j}(m)\\
+p>(\log N)^{2A}\end{subarray}}\left(\frac{p}{p-1}\right)$ $\displaystyle\leq\exp\left(\sum_{\begin{subarray}{c}p\mid P_{i}(m)-P_{j}(m)\\
+p>(\log N)^{2A}\end{subarray}}\frac{1}{p-1}\right)\leq\exp\left(\frac{2\log(|P_{i}(m)-P_{j}(m)|+2)}{(\log N)^{2A}-1}\right)$
+$\displaystyle=1+O_{A}((\log N)^{-A}).$
+∎
+We proceed to calculate the correlations of the Siegel model $\widetilde{\Lambda}_{W}$ (given in Definition (4.4)) along polynomial progressions; this will give the main term in Theorem 1.3(2).   Lemma 7.2 (Siegel model correlations).
+Let $k,d\in\mathbb{N}$ be fixed, and let $P_{1},\ldots,P_{k}\in\mathbb{Z}[y]$ be fixed pairwise distinct polynomials of degree at most $d$. Let $C\geq 3$ be fixed, let $N,A\geq 3$ and $\exp((\log N)^{\frac{1}{C^{2k}}})\leq w_{1},\ldots,w_{k}\leq\exp((\log N)^{1/2}/(100k))$. Let $W_{j}=\prod_{p\leq w_{j}}p$.
+(1)
+We have
+$\displaystyle\mathbb{E}_{n\leq N^{d}}\prod_{j=1}^{k}\widetilde{\Lambda}_{W_{j}}(n+P_{j}(m))=\prod_{p}\beta_{p}(m)+O_{A}((\log N)^{-A})$
+for all but $\ll_{A}N/(\log N)^{A}$ integers $m\in[C_{0},N]$, where $C_{0}>0$ is sufficiently large in terms of $A$ and $P_{1},\dots,P_{k}$.
+(2)
+Suppose additionally that all the $P_{j}$ are nonconstant. There exists some constant $B=B(P_{1},\dots,P_{k},A)$ that is sufficiently large and such that
+$\displaystyle\mathbb{E}_{m\leq N}\prod_{j=1}^{k}\widetilde{\Lambda}_{W_{j}}(n+P_{j}(m))=\prod_{p\leq(\log N)^{B}}\beta_{p}^{\prime}(n)+O_{A}((\log N)^{-A})$
+for all but $\ll_{A}N^{d}/(\log N)^{A}$ integers $n\in[N^{d}]$.      Proof.
+Proof of part (1). By definition, we can decompose
+$\displaystyle\widetilde{\Lambda}_{W_{j}}(n)=\Lambda_{W_{j}}(n)-\Lambda_{W_{j}}(n)|n|^{\widetilde{\beta}_{j}-1}\widetilde{\chi}_{j}(|n|).$
+Substituting this into the left-hand side of the first statement, we see that it suffices to show that
+(7.3)  $\displaystyle\mathbb{E}_{n\leq N^{d}}\prod_{j=1}^{k}\Lambda_{W_{j}}(n+P_{j}(m))=\prod_{p}\beta_{p}(m)+O_{A}((\log N)^{-A})$
+for all $m\in[C_{0},N]$, and that, for any nonempty set $\mathcal{J}\subset[k]$, we have
+(7.4)  $\displaystyle\mathbb{E}_{n\leq N^{d}}\prod_{j=1}^{k}\Lambda_{W_{j}}(n+P_{j}(m))\prod_{j\in\mathcal{J}}|n+P_{j}(m)|^{\widetilde{\beta}_{j}-1}\widetilde{\chi}_{j}(|n+P_{j}(m)|)\ll_{A}(\log N)^{-A}$
+for all but $\ll_{A}N/(\log N)^{A}$ integers $m\in[C_{0},N]$. Note that (7.3) follows directly from Corollary 6.2 in view of Lemma 7.1.
+We are left with showing (7.4). If $\widetilde{\chi}_{j}=0$ for some $j\in\mathcal{J}$, then (7.4) is immediate, so we may assume that these characters are all nonzero. Using the identity
+(7.5)  $\displaystyle y^{\widetilde{\beta}-1}=1+\int_{1}^{CN^{d}}(\widetilde{\beta}-1)u^{\widetilde{\beta}-2}1_{u\leq y}\textnormal{ d}u$
+for $1\leq y\leq CN^{d}$ and exchanging the order of integration and summation, we reduce to showing that for all but $\ll_{A}N/(\log N)^{A}$ choices of $m\in[C_{0},N]$ we have
+$\displaystyle\mathbb{E}_{n\leq N^{d}}\prod_{j=1}^{k}\Lambda_{W_{j}}(n+P_{j}(m))\prod_{j\in\mathcal{J}}1_{|n+P_{j}(m)|\geq u_{j}}\widetilde{\chi}_{j}(|n+P_{j}(m)|)\ll_{A}(\log N)^{-A}$
+for all $u_{j}\in[1,N^{d}]$. Since the condition $|n+P_{j}(m)|\geq u_{j}$ is equivalent to $n$ belonging to a union of two intervals and since $\widetilde{\chi}_{j}(-n)=\widetilde{\chi}_{j}(-1)\widetilde{\chi}_{j}(n)$, we reduce to showing that for all but $\ll_{A}N/(\log N)^{A}$ choices of $m\in[C_{0},N]$ we have
+(7.6)   $\displaystyle\mathbb{E}_{n\leq t}\prod_{j=1}^{k}\Lambda_{W_{j}}(n+P_{j}(m))\prod_{j\in\mathcal{J}}\widetilde{\chi}_{j}(n+P_{j}(m))\ll_{A}(\log N)^{-A}$
+for all $t\in[N^{d}/(\log N)^{A},N^{d}]$.
+Let
+$Q=\operatorname{lcm}_{j\in\mathcal{J}}\widetilde{q}_{j},$
+where we recall that $\widetilde{q}_{j}\leq w_{j}\leq\exp((\log N)^{1/2}/(100k))$ is the modulus of the character $\widetilde{\chi}_{j}$. Then
+(7.7)  $\displaystyle(\log N)^{A}\ll_{A}Q\leq\exp((\log N)^{1/2}/100),$
+with the lower bound coming from Siegel’s bound. Splitting the $n$ variable in (7.6) into progressions $\hskip-2.84544pt\pmod{Q}$ it suffices to show that for all $1\leq a\leq Q$ and all but $\ll_{A}N/(\log N)^{A}$ integers $m\in[C_{0},N]$ we have
+$\displaystyle\mathbb{E}_{a\leq Q}\prod_{j\in\mathcal{J}}\widetilde{\chi}_{j}(a+P_{j}(m))\mathbb{E}_{n\leq t/Q}\prod_{j=1}^{k}\Lambda_{W_{j}}(Qn+a+P_{j}(m))\ll_{A}(\log N)^{-A}$
+for all $t\in[N^{d}/(\log N)^{A},N^{d}]$. By Corollary 6.2, the inner average over $n$ here is
+(7.8)  $\displaystyle\prod_{p}\mathbb{E}_{n\in\mathbb{Z}/p\mathbb{Z}}\prod_{j=1}^{k}\Lambda_{(p,W_{j})}(Qn+a+P_{j}(m))+O_{d,k}(\exp(-(\log N)^{1/2})/10).$
+If $p\nmid Q$, the factor depending on $p$ here is by a change of variables equal to
+$\displaystyle\mathbb{E}_{n\in\mathbb{Z}/p\mathbb{Z}}\prod_{j=1}^{k}\Lambda_{(p,W_{j})}(n+P_{j}(m)),$
+and if instead $p\mid Q$ it is equal to
+$\prod_{j=1}^{k}\Lambda_{(p,W_{j})}(a+P_{j}(m)).$
+Now, separating the contributions of $p\mid Q$ and $p\nmid Q$ in (7.8), it suffices to show that
+(7.9)  $\displaystyle\mathbb{E}_{a\leq Q}\prod_{j\in\mathcal{J}}\widetilde{\chi}_{j}(a+P_{j}(m))\prod_{p\mid Q}\prod_{\begin{subarray}{c}1\leq j\leq k\\
+p\leq w_{j}\end{subarray}}1_{a+P_{j}(m)\not\equiv 0\hskip-2.84544pt\pmod{p}}\ll_{A}(\log N)^{-A}$
+for all but $\ll_{A}N/(\log N)^{A}$ integers $m\in[C_{0},N]$.
+For any $j\in\mathcal{J}$ and any prime power $p^{r}$, write $\widetilde{\chi}_{j,p^{r}}$ for the character $\hskip-2.84544pt\pmod{(p^{r},\widetilde{q}_{j})}$ induced by $\widetilde{\chi}_{j}\hskip-2.84544pt\pmod{\widetilde{q}_{j}}$. Then, by the Chinese remainder theorem, (7.9) factorises as
+(7.10)  $\displaystyle\prod_{p^{r}\mid\mid Q}\mathbb{E}_{a\in\mathbb{Z}/p^{r}\mathbb{Z}}\prod_{j\in\mathcal{J}}\widetilde{\chi}_{j,p^{r}}(a+P_{j}(m))\prod_{\begin{subarray}{c}1\leq j\leq k\\
+p\leq w_{j}\end{subarray}}1_{a+P_{j}(m)\not\equiv 0\hskip-2.84544pt\pmod{p}}.$
+Since $\widetilde{\chi}_{j}$ are primitive real characters, their moduli are of the form $2^{b_{j}}q_{j}^{\prime}$ with $q_{j}^{\prime}$ squarefree and $b_{j}\leq 3$. Hence, for any prime $p>2$ the average in (7.10) equals to
+(7.11)  $\displaystyle\mathbb{E}_{a\in\mathbb{Z}/p\mathbb{Z}}\prod_{j\in\mathcal{J}}\widetilde{\chi}_{j,p}(a+P_{j}(m))+O_{d,k}(1/p).$
+From the Weil bound [9, Corollary 11.24], the average in (7.11) is $\leq Kp^{-1/2}$ in modulus for some constant $K=K_{d,k}$ unless there exist $i\neq j$ such that $P_{i}(m)-P_{j}(m)\equiv 0\hskip-2.84544pt\pmod{p}$. Hence, for some $1\leq i<j\leq k$, the expression (7.10) is
+(7.12)  $\displaystyle\ll\left(\prod_{p\mid Q}Kp^{-1/2}\right)\left(\prod_{\begin{subarray}{c}p\mid P_{i}(m)-P_{j}(m)\\
+p\mid Q\end{subarray}}p^{1/2}\right)^{k^{2}}\ll_{d,k}Q^{-1/2+o(1)}\left(\prod_{\begin{subarray}{c}p\mid P_{i}(m)-P_{j}(m)\\
+p\mid Q\end{subarray}}p^{1/2}\right)^{k^{2}},$
+since $Q/2^{b}$ is squarefree for some $b\leq 3$. From (7.7), we see that $Q^{-1/10}\ll_{A}(\log N)^{-A}$, so it suffices to show that for any nonzero polynomial $R\in\mathbb{Z}[y]$ for all but $\ll_{A,R}N/(\log N)^{A}$ integers $m\in[C_{0},N]$ we have
+(7.13)  $\displaystyle\prod_{\begin{subarray}{c}p\mid R(m)\\
+p\mid Q\end{subarray}}p\leq Q^{1/(3k^{2})}.$
+Note that, by Lagrange’s theorem, for any polynomial $R\in\mathbb{Z}[y]$ of degree $d\in\mathbb{N}$, the congruence $R(m)\equiv 0\hskip-2.84544pt\pmod{p}$ has $\leq d$ solutions for all primes $p$ that are large enough in terms of $R$. Now, by Markov’s inequality, the number of $m\in[C_{0},N]$ violating (7.13) is
+$\displaystyle\leq Q^{-1/(3k^{2})}\sum_{m\leq N}(R(m),Q)$
+$\displaystyle\leq Q^{-1/(3k^{2})}\sum_{t\mid Q}t\sum_{\begin{subarray}{c}m\leq N\\
+t\mid R(m)\end{subarray}}1$
+$\displaystyle\ll_{R}Q^{-1/(3k^{2})}\sum_{t\mid Q}d^{\Omega(t)}N$
+$\displaystyle\leq Q^{-1/(3k^{2})}\tau(Q)d^{\Omega(Q)}N$
+$\displaystyle\ll Q^{-1/(3k^{2})+o(1)}N,$
+since $\Omega(Q)\leq\omega(Q)+O(1)\ll(\log Q)/(\log\log Q)$ by the fact that $Q/2^{b}$ is squarefree for some $b\leq 3$. By (7.7), we conclude that the number of $m\in[N]$ not satisfying (7.13) is $\ll_{A,R}N/(\log N)^{A}$. Hence these integers $m\in[C_{0},N]$, may be included in the exceptional set of $m$.
+Proof of part (2) The proof proceeds the same way as for Lemma 7.2(1), up to the truncated singular series, which we claimed as
+(7.14)  $\displaystyle\mathbb{E}_{n\leq N^{d}}\Big|\mathbb{E}_{m\leq N}\prod_{j}\Lambda_{W_{j}}(n+P_{j}(m))-\prod_{p\leq(\log N)^{B}}\beta_{p}^{\prime}(n)\Big|\ll(\log N)^{-A},$
+and a swapping of the averaging variable, until (in analogy with (7.9)) we we are left with showing that
+(7.15)  $\displaystyle\mathbb{E}_{b\leq Q}\prod_{j\in\mathcal{J}}\widetilde{\chi}_{j}(n+P_{j}(b))\prod_{p\mid Q}\prod_{\begin{subarray}{c}1\leq j\leq k\\
+p\leq w_{j}\end{subarray}}1_{n+P_{j}(b)\not\equiv 0\hskip-2.84544pt\pmod{p}}\ll_{A}(\log N)^{-A}$
+for all but $\ll_{A}N^{d}/(\log N)^{A}$ integers $n\in[N^{d}]$.
+We shall prove (7.14) first. For convenience, set $w=\max_{j}w_{j}$. Applying Corollary 6.2 with $Q=1$, $b=0$ and $a_{j}=n$, we obtain, uniformly for $n\leq N^{d}$,
+$\mathbb{E}_{m\leq N}\prod_{j}\Lambda_{W_{j}}(n+P_{j}(m))=\prod_{p\leq w}\gamma_{p}(n)+O_{P_{1},\dots,P_{k}}(\exp(-\sqrt{\log N}/10)),$
+where $\gamma_{p}(n)=\mathbb{E}_{m\in\mathbb{Z}/p\mathbb{Z}}\prod_{j:p\leq w_{j}}\Lambda_{p}(n+P_{j}(m))$. Since $w_{j}\geq(\log N)^{B}$ for all $1\leq j\leq k$, we have $\gamma_{p}(n)=\beta^{\prime}_{p}(n)$ whenever $p\leq(\log N)^{B}$. Therefore, it suffices to prove that
+(7.16)  $\displaystyle\mathbb{E}_{n\leq N^{d}}\big|\prod_{p\leq(\log N)^{B}}\beta^{\prime}_{p}(n)\big|\Big|\prod_{(\log N)^{B}<p\leq w}\gamma_{p}(n)-1\Big|\ll(\log N)^{-A}.$
+For $(\log N)^{B}<p\leq w$, write $r_{p}=|\{j:p\leq w_{j}\}|$. Since the $P_{j}$ are nonconstant, for sufficiently large $N$, the root-counting bound gives, uniformly in $n$,
+$\left(\frac{p}{p-1}\right)^{r_{p}}\left(1-\frac{\sum_{j:p\leq w_{j}}\deg P_{j}}{p}\right)\leq\gamma_{p}(n)\leq\left(\frac{p}{p-1}\right)^{r_{p}}.$
+In particular, $\gamma_{p}(n)=1+O(p^{-1})$. Moreover, each equation $a+P_{j}(v)=0$ has exactly $p$ solutions $(a,v)\in(\mathbb{Z}/p\mathbb{Z})^{2}$, whereas two distinct such equations have $O(1)$ common solutions. Thus, inclusion–exclusion yields
+$\mathbb{E}_{a\in\mathbb{Z}/p\mathbb{Z}}\gamma_{p}(a)=\left(\frac{p}{p-1}\right)^{r_{p}}\left(1-\frac{r_{p}}{p}+O(p^{-2})\right)=1+O(p^{-2}).$
+Besides, we also have
+$\mathbb{E}_{a\in\mathbb{Z}/p\mathbb{Z}}\gamma_{p}(a)^{2}=1+2\mathbb{E}_{a\in\mathbb{Z}/p\mathbb{Z}}(\gamma_{p}(a)-1)+\mathbb{E}_{a\in\mathbb{Z}/p\mathbb{Z}}(\gamma_{p}(a)-1)^{2}=1+O(p^{-2}).$
+Hence, the application of Proposition 6.1 to both $\gamma_{p}$ and $\gamma_{p}^{2}$ shows that
+$\mathbb{E}_{n\leq N^{d}}\prod_{(\log N)^{B}<p\leq w}\gamma_{p}(n)=\prod_{(\log N)^{B}<p\leq w}\mathbb{E}_{a\in\mathbb{Z}/p\mathbb{Z}}\gamma_{p}(a)+O(\exp(-\sqrt{\log N}/10))=1+O((\log N)^{-B}),$
+and similarly,
+$\mathbb{E}_{n\leq N^{d}}\big(\prod_{(\log N)^{B}<p\leq w}\gamma_{p}(n)\big)^{2}=1+O((\log N)^{-B}).$
+Consequently,
+$\mathbb{E}_{n\leq N^{d}}\big|\prod_{(\log N)^{B}<p\leq w}\gamma_{p}(n)-1\big|^{2}=\mathbb{E}_{n}\big(\prod_{(\log N)^{B}<p\leq w}\gamma_{p}(n)\big)^{2}-2\mathbb{E}_{n}\prod_{(\log N)^{B}<p\leq w}\gamma_{p}(n)+1\ll(\log N)^{-B}.$
+Thus, (7.16) follows by noting Mertens’s bound gives
+$0\leq\prod_{p\leq(\log N)^{B}}\beta^{\prime}_{p}(n)\leq\prod_{p\leq(\log N)^{B}}\left(\frac{p}{p-1}\right)^{k}\ll(\log\log N)^{k},$
+and provided that $B>3A$.
+Let’s prove (7.15) now. As in the proof of part (1), for any $j\in\mathcal{J}$ and any prime power $p^{r}$, write $\widetilde{\chi}_{j,p^{r}}$ for the character $\hskip-2.84544pt\pmod{(p^{r},\widetilde{q}_{j})}$ induced by $\widetilde{\chi}_{j}\hskip-2.84544pt\pmod{\widetilde{q}_{j}}$. Then, by the Chinese remainder theorem, (7.9) factorises as
+(7.17)  $\displaystyle\prod_{p^{r}\mid\mid Q}\mathbb{E}_{b\in\mathbb{Z}/p^{r}\mathbb{Z}}\prod_{j\in\mathcal{J}}\widetilde{\chi}_{j,p^{r}}(n+P_{j}(b))\prod_{\begin{subarray}{c}1\leq j\leq k\\
+p\leq w_{j}\end{subarray}}1_{n+P_{j}(b)\not\equiv 0\hskip-2.84544pt\pmod{p}}.$
+Since $\widetilde{\chi}_{j}$ are primitive real characters, their moduli are of the form $2^{b_{j}}q_{j}^{\prime}$ with $q_{j}^{\prime}$ squarefree and $b_{j}\leq 3$. Hence, for any prime $p>2$ the average in (7.17) equals to
+(7.18)  $\displaystyle\mathbb{E}_{b\in\mathbb{Z}/p\mathbb{Z}}\prod_{j\in\mathcal{J}}\widetilde{\chi}_{j,p}(n+P_{j}(b))+O_{d,k}(1/p).$
+By the Weil bound, this is $\leq Kp^{-1/2}$ in modulus for some constant $K=K_{d,k}$ unless the polynomial $\prod_{\begin{subarray}{c}j\in\mathcal{J}\\
+p\mid\widetilde{q}_{j}\end{subarray}}(P_{j}(y)+n)$ is of the form $cg(y)^{2}$ modulo $p$ for some $c\in\mathbb{Z}/p\mathbb{Z}$ and some polynomial $g$. This can only happen if $p$ divides the product $\Delta(n)$ of the leading coefficient and the discriminant of $f_{n}(y)\coloneqq(P_{1}(y)+n)\cdots(P_{k}(y)+n)$. The expression $\Delta$ is some polynomial with integer coefficients. Hence, (7.17) becomes
+$\displaystyle\ll\left(\prod_{p\mid Q}Kp^{-1/2}\right)\left(\prod_{\begin{subarray}{c}p\mid\Delta(n)\\
+p\mid Q\end{subarray}}p^{1/2}\right)\ll_{d,k}Q^{-1/2+o(1)}\left(\prod_{\begin{subarray}{c}p\mid\Delta(n)\\
+p\mid Q\end{subarray}}p^{1/2}\right).$
+Now we may use (7.13) to conclude that this is $\ll Q^{-1/10}\ll_{A}(\log N)^{-A}$ for all but $\ll_{A}N^{d}/(\log N)^{A}$ integers $n\in[N^{d}]$. ∎
+7.3. Proof of Theorem 1.3(2)
+We are now ready to prove Theorem 1.3(2) and to deduce Theorem 1.1 from it. We begin with the latter task.   Proof of Theorem 1.1 assuming Theorem 1.3(2).
+Let $a_{j}$ be the coefficient of $m^{d}$ in $P_{j}$, allowing $a_{j}=0$. Set $a=2+\max_{j}|a_{j}|$ and put $Q_{j}(m)=P_{j}(m)+am^{d}$. Then from the assumption, we have $\deg Q_{i}=d$ for all $1\leq i\leq k$ and $\deg(Q_{i}-Q_{j})=d$ for all $1\leq i<j\leq k$.
+The contribution of $m<C_{0}$ to the original average is $O_{P_{1},\ldots,P_{k}}(N^{-1}(\log N)^{k})$. Hence, by Theorem 1.3(2) and the triangle inequality, it suffices to prove that
+$\displaystyle N^{-1}\sum_{C_{0}\leq m\leq N}\prod_{p}\beta_{p}(m)=\prod_{p}\beta_{p}+O_{A}((\log N)^{-A}).$
+Set $w=\exp((\log N)^{1/2})$. Since the argument in the proof of Lemma 7.1 gives, uniformly for $C_{0}\leq m\leq N$,
+$\displaystyle\prod_{p>w}\beta_{p}(m)=1+O_{P_{1},\ldots,P_{k}}\left(\frac{\log N}{w}\right);$
+and $\beta_{p}=1+O_{P_{1},\ldots,P_{k}}(p^{-2})$, we further reduce to establish
+$\displaystyle N^{-1}\sum_{C_{0}\leq m\leq N}\prod_{p\leq w}\beta_{p}(m)=\prod_{p\leq w}\mathbb{E}_{m\in\mathbb{Z}/p\mathbb{Z}}\beta_{p}(m)+O_{A}((\log N)^{-A}).$
+In fact, this estimates follows from Proposition 6.1 with $f(p,n)=1+(\beta_{p}(n)-1)1_{p\leq w}$. ∎    Proof of Theorem 1.3(2).
+Shifting the collection $\{P_{1},\ldots,P_{k}\}$ by a constant if necessary, we may assume that none of the $P_{i}$ is the zero polynomial. We may first assume that $\deg P_{i}=d$ for all $1\leq i\leq k$.
+For $j\in[k]$, let
+(7.19)  $\displaystyle w_{j}\coloneqq\exp((\log N)^{\frac{1}{20C^{j-1}}}),$
+where $C=C(d,k)$ is a large enough constant. Then
+$\displaystyle w_{j+1}\leq\exp((\log w_{j})^{1/C}),$
+which will eventually allow us to apply Proposition 4.6.
+For some 1-bounded functions $\theta_{1},\theta_{2}\colon\mathbb{Z}\to\mathbb{C}$, we can write
+(7.20)  $\displaystyle\begin{split}&N^{-1}\sum_{C_{0}\leq m\leq N}\left|\mathbb{E}_{n\leq N^{d}}\prod_{j=1}^{k}\Lambda(n+P_{j}(m))-\prod_{p}\beta_{p}(m)\right|\\
+&\quad=N^{-1}\sum_{C_{0}\leq m\leq N}\theta_{1}(m)\left(\mathbb{E}_{n\leq N^{d}}\prod_{j=1}^{k}\Lambda(n+P_{j}(m))-\prod_{p}\beta_{p}(m)\right)\end{split}$
+and
+$\displaystyle\mathbb{E}_{n\leq N^{d}}\left|\mathbb{E}_{m\leq N}\prod_{j=1}^{k}\Lambda(n+P_{j}(m))-\prod_{p\leq(\log N)^{B}}\beta_{p}^{\prime}(n)\right|$
+(7.21)   $\displaystyle\quad=\mathbb{E}_{n\leq N^{d}}\theta_{2}(n)\left(\mathbb{E}_{m\leq N}\prod_{j=1}^{k}\Lambda(n+P_{j}(m))-\prod_{p\leq(\log N)^{B}}\beta^{\prime}_{p}(n)\right).$
+From Lemma 7.1 and the estimates $\beta_{p}(m),\beta_{p}^{\prime}(m)=1+O_{k}(1/p)$, we see that the expressions inside the brackets here are $\ll(\log N)^{O_{k}(1)}$.
+We split the average on the right-hand side of (7.20), (7.21) into a sum of $2^{k}$ different averages by substituting
+$\Lambda=\widetilde{\Lambda}_{W_{j}}+E_{j}$
+in the $j$th factor in (7.20), where $\widetilde{\Lambda}_{W_{j}}$ is as in Definition 4.4. Note for later use that
+(7.22)  $\displaystyle|E_{j}(n)|\ll\log|n|+\log N.$
+Then it suffices to show that
+(7.23)  $\displaystyle\mathbb{E}_{n\leq N^{d}}\prod_{j=1}^{k}\widetilde{\Lambda}_{W_{j}}(n+P_{j}(m))=\prod_{p}\beta_{p}(m)+O_{A}((\log N)^{-A})$
+for all but $\ll_{A}N/(\log N)^{A}$ integers $m\in[C_{0},N]$, and that
+(7.24)  $\displaystyle\mathbb{E}_{m\leq N}\prod_{j=1}^{k}\widetilde{\Lambda}_{W_{j}}(n+P_{j}(m))=\prod_{p\leq(\log N)^{B}}\beta_{p}^{\prime}(n)+O_{A}((\log N)^{-A})$
+for all but $\ll_{A}N^{d}/(\log N)^{A}$ integers $n\in[N^{d}]$, and that for any $0\leq\ell\leq k-1$ and any unimodular $\theta_{1},\theta_{2}\colon\mathbb{Z}\to\mathbb{C}$ we have
+(7.25)  $\displaystyle\begin{split}&\mathbb{E}_{n\leq N^{d}}\mathbb{E}_{m\leq N}\theta_{1}(m)\theta_{2}(n)\prod_{j=1}^{k-\ell-1}\Lambda(n+P_{j}(m))E_{k-\ell}(n+P_{k-\ell}(m))\prod_{j=k-\ell+1}^{k}\widetilde{\Lambda}_{W_{j}}(n+P_{j}(m))\\
+&\quad\ll_{A}(\log N)^{-A}.\end{split}$
+The estimates (7.23), (7.24) follow directly from Lemma 7.2. Hence, the remaining task is proving (7.25).
+Suppose first that $\ell=0$. In this case, the claim (7.25) simplifies as
+$\displaystyle\mathbb{E}_{n\leq N^{d}}\mathbb{E}_{m\leq N}\theta_{1}(m)\theta_{2}(n)\prod_{j=1}^{k-1}\Lambda(n+P_{j}(m))\cdot E_{k}(n+P_{k}(m))\ll_{A}(\log N)^{-A}.$
+By Proposition 3.1 (and the bounds $\Lambda(n)\ll\log|n|$ and (7.22)), this holds unless
+$\displaystyle\|E_{k}\|_{U^{s}[CN^{d}]}\gg(\log N)^{-O_{A,d}(1)}$
+for some $1\leq s,C\ll_{P_{1},\ldots,P_{k}}1$. But since $E_{k}=\Lambda-\widetilde{\Lambda}_{W_{k}}$, this contradicts Proposition 4.6 (recalling (7.19) and that $C=C(d,k)$ is large enough there). We may suppose from now on that $1\leq\ell\leq k-1$.
+Let
+$r=(\log\log N)^{2}.$
+For $W,V\geq 1$, define the truncated function
+(7.26)  $\displaystyle\Lambda_{W,\leq V}(n)\coloneqq\frac{W}{\varphi(W)}\sum_{\begin{subarray}{c}d\mid W\\
+d\leq V\end{subarray}}\mu(d)1_{d\mid n};$
+then by the Möbius inversion formula we have $\Lambda_{W}(n)=\Lambda_{W,\leq V}(n)$ for any $V\geq n$. Write
+(7.27)  $\displaystyle\widetilde{\Lambda}_{W_{j}}(n)=\Lambda_{W_{j},\leq w_{j}^{r}}(n)\cdot(1-|n|^{\widetilde{\beta}-1}\widetilde{\chi}(|n|))+\mathcal{E}_{j}(n).$
+Now split (7.25) into a sum of $2^{\ell}$ different averages by writing (7.27) in the $j$th factor of (7.25) for $k-\ell+1\leq j\leq k$. Using the bounds $|\Lambda_{W_{j}}(n)|,|E_{j}(n)|\ll_{C,d}\log N$ for $|n|\leq CN^{d}$ and
+$\displaystyle\mathbb{E}_{n\leq CN^{d}}|\Lambda_{W_{j},\leq w_{j}^{r}}(n)|^{k}\leq\left(\frac{W_{j}}{\varphi(W_{j})}\right)^{k}\mathbb{E}_{n\leq CN^{d}}\tau(n)^{k}\ll_{C}(\log N)^{2^{k}-1+\frac{k}{20C^{j-1}}}$
+and Hölder’s inequality, it suffices to show that
+(7.28)  $\displaystyle\begin{split}&\mathbb{E}_{n\leq N^{d}}\mathbb{E}_{m\leq N}\theta_{1}(m)\theta_{2}(n)\prod_{j=1}^{k-\ell-1}\Lambda(n+P_{j}(m))\cdot E_{k-\ell}(n+P_{k-\ell}(m))\\
+&\quad\cdot\prod_{j=k-\ell+1}^{k}\Lambda_{W_{j},\leq w_{j}^{r}}(n+P_{j}(m))(1-|n+P_{j}(m)|^{\widetilde{\beta}_{j}-1}\widetilde{\chi}_{j}(|n+P_{j}(m)|))\\
+&\quad\quad\quad\ll_{A}(\log N)^{-A},\end{split}$
+and that for any $j\in[k]$ we have
+(7.29)  $\displaystyle\mathbb{E}_{n\leq N^{d}}\mathbb{E}_{m\leq N}|\mathcal{E}_{j}(n+P_{j}(m))|^{k}\ll_{A}(\log N)^{-A}.$
+The bound (7.29) follows by making the change of variables $n^{\prime}=n+P_{j}(m)$ and applying Lemma 6.3 with $s=r=(\log\log N)^{2}$. The remaining task is then to prove (7.28).
+For proving (7.28), our aim is to split $m$ and $n$ into progressions in (7.28) to make the last product over $j$ there constant, after which Proposition 3.1 can be applied. Expanding out the definition of $\Lambda_{W_{j},\leq w_{j}^{r}}$, the estimate (7.28) reduces to showing that
+$\displaystyle\mathbb{E}_{n\leq N^{d}}\mathbb{E}_{m\leq N}\theta_{1}(m)\theta_{2}(n)\prod_{j=1}^{k-\ell-1}\Lambda(n+P_{j}(m))\cdot E_{k-\ell}(n+P_{k-\ell}(m))$
+$\displaystyle\quad\cdot\prod_{j=k-\ell+1}^{k}1_{d_{j}\mid n+P_{j}(m)}(1-|n+P_{j}(m)|^{\widetilde{\beta}_{j}-1}\widetilde{\chi}_{j}(|n+P_{j}(m)|))$
+$\displaystyle\quad\quad\ll_{A}\frac{(\log N)^{-A}}{[d_{k-\ell+1},\ldots,d_{k}]}.$
+for any natural numbers $d_{j}\leq w_{j}^{r}$.
+Using (7.5) and exchanging the order of integration and summation, and splitting the $n$ variable into short segments, we reduce to
+(7.30)  $\displaystyle\begin{split}&\mathbb{E}_{m\leq N}\theta_{1}(m)\theta_{2}(n)\mathbb{E}_{n\in I}\prod_{j=1}^{k-\ell-1}\Lambda(n+P_{j}(m))\cdot E_{k-\ell}(n+P_{k-\ell}(m))\prod_{j=k-\ell+1}^{k}1_{d_{j}\mid n+P_{j}(m)}\widetilde{\chi}_{j}(n+P_{j}(m))\\
+&\quad\quad\ll_{A}\frac{(\log N)^{-A}}{[d_{k-\ell+1},\ldots,d_{k}]}\end{split}$
+for any interval $I\subset[N^{d}/(\log N)^{A},N^{d}]$ of length $N^{d}/(\log N)^{2A}$ and all unimodular weights $\theta_{1},\theta_{2}\colon\mathbb{Z}\to\mathbb{C}$.
+Let
+$\displaystyle Q^{\prime}=\prod_{j=k-\ell+1}^{k}\widetilde{q}_{j},\quad D=[d_{k-\ell+1},\ldots,d_{k}].$
+Splitting the averaging variables in (7.30) into residue classes $\hskip-2.84544pt\pmod{DQ^{\prime}}$, it suffices to show that for any $1\leq a_{1},a_{2}\leq DQ^{\prime}$ we have
+(7.31)  $\displaystyle\begin{split}&\mathbb{E}_{n\in I}\mathbb{E}_{m\leq N/(DQ^{\prime})}1_{n+P_{1}(DQ^{\prime}m+a_{2})\equiv a_{1}+P_{1}(a_{2})\hskip-2.84544pt\pmod{DQ^{\prime}}}\\
+&\quad\quad\cdot\theta_{1}(m)\theta_{2}(n)\prod_{j=1}^{k-\ell-1}\Lambda(n+P_{j}(DQ^{\prime}m+a_{2}))E_{k-\ell}(n+P_{k-\ell}(DQ^{\prime}m+a_{2}))\\
+&\quad\quad\ll_{A}\frac{(\log N)^{-A}}{DQ^{\prime}}.\end{split}$
+By splitting the $n$ average into shorter segments if necessary, it suffices to show that for all $1\leq a_{1},a_{2}\leq DQ^{\prime}$ and $x\in[N^{d}]$ we have
+(7.32)  $\displaystyle\begin{split}&\mathbb{E}_{n\leq(N/(DQ^{\prime}))^{d}}\mathbb{E}_{m\leq N/(DQ^{\prime})}1_{x+n+P_{1}(DQ^{\prime}m+a_{2})\equiv a_{1}+P_{1}(a_{2})\hskip-2.84544pt\pmod{DQ^{\prime}}}\\
+&\quad\quad\cdot\theta_{1}(m)\theta_{2}(n)\prod_{j=1}^{k-\ell-1}\Lambda(x+n+P_{j}(DQ^{\prime}m+a_{2}))E_{k-\ell}(x+n+P_{k-\ell}(DQ^{\prime}m+a_{2}))\\
+&\quad\quad\ll_{A}\frac{(\log N)^{-A}}{DQ^{\prime}}.\end{split}$
+We now apply Proposition 3.1 to the collection of $k-\ell$ polynomials $(P_{1}(DQ^{\prime}y+a_{2}),\ldots,P_{k-\ell}(DQ^{\prime}y+a_{2}))$. We use the scale $N$ in this application, absorbing $1_{m\leq N/(DQ^{\prime})}$ into the $m$ weight and $1_{n\leq(N/(DQ^{\prime}))^{d}}1_{x+n\equiv a_{1}\hskip-2.84544pt\pmod{DQ^{\prime}}}$ into $f_{0}$. We restrict the remaining input functions to $[-(C-1)N^{d},(C-1)N^{d}]$, with $C$ sufficiently large in terms of $P_{1},\ldots,P_{k}$, with the change of normalization introducing a factor $O((DQ^{\prime})^{d+1})$. Let $m_{1},\ldots,m_{k-\ell}$ be the leading coefficients of these polynomials. Then $|m_{i}|\asymp_{P_{1},\ldots,P_{k}}(DQ^{\prime})^{d}$ for all $1\leq i\leq k-\ell$. In particular, this means that $|m_{i}|\asymp_{P_{1},\ldots,P_{k}}|m_{k-\ell}|$ for all $1\leq i\leq k-\ell$. In addition, by the assumption on $P_{i}$, we know that the $m_{i}$ are distinct.
+Now, by Proposition 3.1 (and the bounds $\Lambda(n)\ll\log|n|$ and (7.22)) we see that (7.32) holds unless
+(7.33)  $\displaystyle\|E_{k-\ell}(x+\cdot)\|_{U^{s}[-(C-1)N^{d},(C-1)N^{d}]}\gg(\log N)^{-O_{A,d,k}(1)}(DQ^{\prime})^{-O_{d,k}(1)}$
+for some $1\leq s\ll_{d,k}1$ and $1\leq C\ll_{P_{1},\ldots,P_{k}}1$. By a change of variables, the previous inequality implies that
+$\displaystyle\|E_{k-\ell}\cdot 1_{[x-(C-1)N^{d},x+(C-1)N^{d}]}\|_{U^{s}[-CN^{d},CN^{d}]}\gg(\log N)^{-O_{A,d,k}(1)}(DQ^{\prime})^{-O_{d,k}(1)-\frac{s+1}{2^{s}}}.$
+Let $B=B(d,k)$ be large. Using Vinogradov’s Fourier expansion (Lemma 2.1) to approximate $1_{[x-(C-1)N^{d},x+(C-1)N^{d}]}$ by a trigonometric polynomial with $O((\log N)^{O_{A,d,k}(1)}(DQ^{\prime})^{B})$ terms and with coefficients bounded by $O(1)$, we conclude that
+$\displaystyle\|E_{k-\ell}\|_{U^{s}[-CN^{d},CN^{d}]}\gg(\log N)^{-O_{A,d,k}(1)}(DQ^{\prime})^{-O_{d,k}(1)}.$
+Since $E_{k-\ell}$ is an even function, this yields
+$\displaystyle\|E_{k-\ell}\|_{U^{s}[CN^{d}]}\gg(\log N)^{-O_{A,d,k}(1)}(DQ^{\prime})^{-O_{d,k}(1)}.$
+Let $c_{k}$ be the constant in Proposition 4.6. We may assume that $C=C(d,k)$ in (7.19) is chosen large enough in terms of $c_{k}$. Then we have $DQ^{\prime}\ll w_{k-\ell+1}^{2r}<\exp((\log w_{k-\ell})^{c_{k}/2})$. Now, recalling that $E_{k-\ell}=\Lambda-\widetilde{\Lambda}_{W_{k-\ell}}$we obtain a contradiction with Proposition 4.6. Hence, (7.33) cannot hold, completing the proof when $\deg P_{i}=d$ for all $1\leq i\leq k$.
+For the first assertion, we can remove this restriction by a change of variables and Fourier expansion. Let $a_{j}$ denote the coefficient of $y^{d}$ in $P_{j}(y)$, and set
+$a=2+\max_{j}|a_{j}|,\qquad\widetilde{P}_{j}(y)=P_{j}(y)-ay^{d}.$
+Then $\deg\widetilde{P}_{j}=d$ for every $j$. Making the change of variables $n^{\prime}=n+am^{d}$, we have
+$n+P_{j}(m)=n^{\prime}+\widetilde{P}_{j}(m),$
+and the original summation region becomes
+$1\leq m\leq N,\qquad 1\leq n^{\prime}-am^{d}\leq N^{d}.$
+We may therefore sum over the enlarged rectangle $1\leq m\leq N$, $1\leq n^{\prime}\leq(a+1)N^{d}$, inserting the indicator $1_{[N^{d}]}(n^{\prime}-am^{d})$. Choose an integer $L\asymp N^{d}$ sufficiently large that reduction modulo $L$ introduces no wraparound into $[N^{d}]$. Fourier expansion gives
+$1_{[N^{d}]}(n^{\prime}-am^{d})=\sum_{l\hskip-2.84544pt\pmod{L}}b_{l}e\!\left(\frac{ln^{\prime}}{L}\right)e\!\left(-\frac{lam^{d}}{L}\right),\qquad\sum_{l\hskip-2.84544pt\pmod{L}}|b_{l}|\ll\log N.$
+The two phases can be absorbed into $\theta_{2}(n^{\prime})$ and $\theta_{1}(m)$, respectively, in (7.25). Consequently, this proves the first assertion under the sole degree condition $\deg(P_{i}-P_{j})=d$ for all $1\leq i<j\leq k$. ∎
+References
+[1] S. Baier and L. Zhao (2007)  Primes in quadratic progressions on average.  Math. Ann. 338 (4), pp. 963–982.  External Links: ISSN 0025-5831,1432-1807, Document, Link, MathReview (Cem Y. Yıldırım)  Cited by: §1.1.
+[2] F. Balestrieri and N. Rome (2023)  Average Bateman-Horn for Kummer polynomials.  Acta Arith. 207 (4), pp. 315–350.  External Links: ISSN 0065-1036,1730-6264, Document, Link, MathReview (Liangyi Zhao)  Cited by: §1.1.
+[3] T. Browning, E. Sofos, and J. Teräväinen (2022)  Bateman-Horn, polynomial Chowla and the Hasse principle with probability 1.  arXiv e-prints, arXiv:2212.10373.  External Links: Document, 2212.10373  Cited by: §6, §6.
+[4] J. Friedlander and H. Iwaniec (2010)  Opera de Cribro.  American Mathematical Society Colloquium Publications, Vol. 57, American Mathematical Society, Providence, RI.  External Links: Document, ISBN 978-0-8218-4970-5, Link, MathReview (D. R. Heath-Brown)  Cited by: §4.
+[5] B. Green, T. Tao, and T. Ziegler (2012)  An inverse theorem for the Gowers $U^{s+1}[N]$-norm.  Ann. of Math. (2) 176 (2), pp. 1231–1372.  External Links: ISSN 0003-486X, Document, Link, MathReview (Julia Wolf)  Cited by: §1.1, §1.1.
+[6] B. Green and T. Tao (2008)  The primes contain arbitrarily long arithmetic progressions.  Ann. of Math. (2) 167 (2), pp. 481–547.  External Links: ISSN 0003-486X, Document, Link, MathReview (Tamar Ziegler)  Cited by: §1.1.
+[7] B. Green and T. Tao (2010)  Linear equations in primes.  Ann. of Math. (2) 171 (3), pp. 1753–1850.  External Links: ISSN 0003-486X, Document, Link, MathReview (Tamar Ziegler)  Cited by: §1.1, §1.1, §2.2.
+[8] B. Green and T. Tao (2012)  The Möbius function is strongly orthogonal to nilsequences.  Ann. of Math. (2) 175 (2), pp. 541–566.  External Links: ISSN 0003-486X, Document, Link, MathReview (Tamar Ziegler)  Cited by: §1.1.
+[9] H. Iwaniec and E. Kowalski (2004)  Analytic number theory.  American Mathematical Society Colloquium Publications, Vol. 53, American Mathematical Society, Providence, RI.  External Links: ISBN 0-8218-3633-1, Document, Link, MathReview (K. Soundararajan)  Cited by: §4, §7.2.
+[10] B. Landreau (1989)  A new proof of a theorem of van der Corput.  Bull. London Math. Soc. 21 (4), pp. 366–368.  External Links: ISSN 0024-6093,1469-2120, Document, Link, MathReview (Katalin Kovács)  Cited by: §6.
+[11] J. Leng, A. Sah, and M. Sawhney (2024)  Quasipolynomial bounds on the inverse theorem for the Gowers $U^{s+1}[N]$-norm.  arXiv e-prints, arXiv:2402.17994.  External Links: Document, 2402.17994  Cited by: §1.1, §4.
+[12] J. Leng (2024)  Efficient equidistribution of nilsequences.  arXiv e-prints, arXiv:2312.10772.  External Links: Document, 2312.10772  Cited by: §1.1, §1.1, §4, §4, §4, §4, §4, §4.
+[13] F. Manners (2018)  Quantitative bounds in the inverse theorem for the Gowers $U^{s+1}$-norms over cyclic groups.  arXiv e-prints, arXiv:1811.00718.  External Links: 1811.00718  Cited by: §1.1.
+[14] K. Matomäki, M. Radziwiłł, T. Tao, J. Teräväinen, and T. Ziegler (2023)  Higher uniformity of bounded multiplicative functions in short intervals on average.  Ann. of Math. (2) 197 (2), pp. 739–857.  External Links: ISSN 0003-486X, Document, Link, MathReview Entry  Cited by: §1.1.
+[15] S. Peluse (2020)  Bounds for sets with no polynomial progressions.  Forum Math. Pi 8, pp. e16, 55.  External Links: ISSN 2050-5086, Document, Link, MathReview (Ben Joseph Green)  Cited by: Remark 3.2, §3, §3, §3.
+[16] J. Pintz (1977)  Elementary methods in the theory of $L$-functions. V. The theorems of Landau and Page.  Acta Arith. 32 (2), pp. 163–171.  External Links: Document, ISSN 0065-1036, Link, MathReview (H. G. Diamond)  Cited by: §4.
+[17] T. Tao and J. Teräväinen (2025)  Quantitative bounds for gowers uniformity of the Möbius and von Mangoldt functions.  J. Eur. Math. Soc. 27 (4), pp. 1321–1384.  External Links: Document, 2107.02158  Cited by: §1.1, §2.2, §4, §4, footnote 2.
+[18] T. Tao and T. Ziegler (2008)  The primes contain arbitrarily long polynomial progressions.  Acta Math. 201 (2), pp. 213–305.  External Links: ISSN 0001-5962, Document, Link, MathReview (Ben Joseph Green)  Cited by: 1st item, 1st item, §1.1, §1.1.
+[19] T. Tao and T. Ziegler (2018)  Polynomial patterns in the primes.  Forum Math. Pi 6, pp. e1, 60.  External Links: Document, Link, MathReview (Vilius Stakenas)  Cited by: 2nd item, §1.1, §1.1, §1.1, §1.1.
+[20] I. M. Vinogradov (2004)  The method of trigonometrical sums in the theory of numbers.   Dover Publications, Inc., Mineola, NY.  Note: Translated from the Russian, revised and annotated by K. F. Roth and Anne Davenport, Reprint of the 1954 translation  External Links: ISBN 0-486-43878-3, MathReview Entry  Cited by: §2.3.
+[21] N. H. Zhou (2018)  Primes in higher-order progressions on average.  Int. J. Number Theory 14 (7), pp. 1943–1959.  External Links: ISSN 1793-0421,1793-7310, Document, Link, MathReview (Ben Joseph Green)  Cited by: §1.1, §1.2.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

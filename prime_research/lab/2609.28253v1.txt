@@ -1,0 +1,1344 @@
+A tyro’s approach to the tilted sieve: Beyond the Erdős–Rankin bound                Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+2 Notation
+3 Covering framework and strategy
+3.1 The covering problem
+3.2 Random residue classes
+3.3 Mopping up the survivors
+4 The tilted preliminary sieve
+4.1 The power tilt
+4.2 Parameters and composite candidates
+4.3 Individual survival probabilities
+4.4 Sizes of the survival probabilities
+5 Joint survival and groups of composite candidates
+5.1 Joint survival probabilities
+5.2 Residue classes as groups
+5.3 Correlations and common prime factors
+5.4 Averaging the common factors
+6 Covering composite survivors
+6.1 Inverse-probability weights
+6.2 Second-moment estimates
+6.3 Choosing the residue classes
+6.4 The remaining composites
+7 Completing the covering
+7.1 Choosing the tilt
+7.2 Counting the remaining integers
+7.3 Mopping up and the main theorem
+7.4 From coverings to prime gaps
+References
+A The classical Erdős–Rankin construction
+A.1 The covering bound and its consequence for prime gaps
+A.2 An elementary smooth-number bound
+A.3 Construction of the covering
+A.4 Choosing the parameters
+A.5 A fixed choice of residue classes
+A.6 Averaging over residue classes
+A.7 A probabilistic framework for the preliminary sieve
+B Historical development of the Erdős–Rankin sieve
+B.1 From factorials to residue-class coverings
+B.2 The covering problem and the transfer to prime gaps
+B.3 Westzynthius and the basic sieve architecture
+B.4 The Erdős–Rankin scale and smooth numbers
+B.5 The classical construction in outline
+B.6 Short intervals and more efficient use of the reserve primes
+B.7 The 2014 breakthrough: many survivors per prime
+B.8 Structured survivors and short translates
+B.9 Conjectures, computation, and quantitative summary
+C AI assistance, provenance and verification
+C.1 Mathematical development
+C.2 Exposition and appendices
+C.3 Verification and responsibility
+C.4 Supporting records       License: arXiv.org perpetual non-exclusive license   arXiv:2609.28253v1 [math.NT] 23 Sep 2026
+A tyro’s approach to the tilted sieve:  Beyond the Erdős–Rankin boundThanks: The use of AI in developing the proof and preparing the exposition is described in Appendix C   Tristan Freiberg  Address: Montréal, Canada  Date: September 23, 2026 Abstract.
+We give an elementary exposition of the tilted sieve introduced by GPT-5.6 Sol [16], showing that one residue class modulo each prime $p\leqslant x$ can cover an interval of length
+$\gg\frac{x\log x}{(\log_{2}x)\log_{3}x}.$
+This improves the classical Erdős–Rankin bound by a factor of $(\log_{2}x)/(\log_{3}x)^{2}$. Although weaker than the strongest known bounds, it shows what the tilt and its associated covering of composite survivors achieve without Maynard sieve weights or a hypergraph covering theorem. The proof uses the prime number theorem, Mertens’ reciprocal-prime formula, and elementary probability. The appendices provide a historical survey and self-contained proofs of the classical Erdős–Rankin bound.   Key words and phrases: Erdős–Rankin sieve, tilted sieve, large prime gaps, residue-class coverings, probabilistic method  2020 Mathematics Subject ClassificationPrimary 11N35, 11N05; Secondary 11N36  Contents
+1 Introduction
+2 Notation
+3 Covering framework and strategy
+3.1 The covering problem
+3.2 Random residue classes
+3.3 Mopping up the survivors
+4 The tilted preliminary sieve
+4.1 The power tilt
+4.2 Parameters and composite candidates
+4.3 Individual survival probabilities
+4.4 Sizes of the survival probabilities
+5 Joint survival and groups of composite candidates
+5.1 Joint survival probabilities
+5.2 Residue classes as groups
+5.3 Correlations and common prime factors
+5.4 Averaging the common factors
+6 Covering composite survivors
+6.1 Inverse-probability weights
+6.2 Second-moment estimates
+6.3 Choosing the residue classes
+6.4 The remaining composites
+7 Completing the covering
+7.1 Choosing the tilt
+7.2 Counting the remaining integers
+7.3 Mopping up and the main theorem
+7.4 From coverings to prime gaps
+References
+A The classical Erdős–Rankin construction
+A.1 The covering bound and its consequence for prime gaps
+A.2 An elementary smooth-number bound
+A.3 Construction of the covering
+A.4 Choosing the parameters
+A.5 A fixed choice of residue classes
+A.6 Averaging over residue classes
+A.7 A probabilistic framework for the preliminary sieve
+B Historical development of the Erdős–Rankin sieve
+B.1 From factorials to residue-class coverings
+B.2 The covering problem and the transfer to prime gaps
+B.3 Westzynthius and the basic sieve architecture
+B.4 The Erdős–Rankin scale and smooth numbers
+B.5 The classical construction in outline
+B.6 Short intervals and more efficient use of the reserve primes
+B.7 The 2014 breakthrough: many survivors per prime
+B.8 Structured survivors and short translates
+B.9 Conjectures, computation, and quantitative summary
+C AI assistance, provenance and verification
+C.1 Mathematical development
+C.2 Exposition and appendices
+C.3 Verification and responsibility
+C.4 Supporting records
+1. Introduction
+Let $Y(x)$ be the largest integer $y$ for which one can choose one residue class $a_{p}\bmod p$ for each prime $p\leqslant x$ whose union contains $\{1,\ldots,y\}$. The Chinese remainder theorem converts such a covering into an interval of consecutive composite integers, so lower bounds for $Y(x)$ give lower bounds for large gaps between primes. Rankin [31] proved that
+(1.1)  $Y(x)\geqslant cx\frac{(\log x)\log_{3}x}{(\log_{2}x)^{2}}$
+for all sufficiently large $x$, with any fixed $0<c<1/3$. Here $\log_{j}=\log(\log_{j-1})$ denotes the $j\,$th iterated logarithm.
+For more than seventy years, improvements concerned the constant $c$. Work of Schönhage [34], Rankin [32], Maier and Pomerance [21], and Pintz [27] eventually allowed any constant $c<2e^{\gamma}$ ($=3.56214\ldots$). Maynard [23] and Ford, Green, Konyagin and Tao [14] independently showed that $c$ could be taken arbitrarily large. Their subsequent joint work [15] improved Rankin’s bound by a factor of $\log_{2}x$. More recently, GPT-5.6 Sol [16] obtained a further factor of $(\log_{2}x)/(\log_{3}x)^{2}$ by introducing a tilted preliminary sieve.
+The full argument in [16] combines this tilt with Maynard sieve weights and a hypergraph covering theorem. Our purpose is to show how much can be gained from the tilt and its associated covering of composite survivors alone. We give a self-contained treatment of this part of the construction, using only the prime number theorem and Mertens’ reciprocal-prime formula as external analytic inputs.   Theorem 1.1.
+For all sufficiently large $x$,
+$Y(x)\gg\frac{x\log x}{(\log_{2}x)\log_{3}x}.$
+The implicit constant is absolute.
+Write $p_{n}$ for the $n$th prime and
+$G(X):=\max_{p_{n+1}\,\leqslant\,X}(p_{n+1}-p_{n}).$
+The Chinese remainder theorem and the prime number theorem give the following consequence.   Corollary 1.2.
+For all sufficiently large $X$,
+$G(X)\gg\frac{(\log X)\log_{2}X}{(\log_{3}X)\log_{4}X}.$
+The implicit constant is absolute.
+Theorem 1.1 improves the scale of (1.1) by the unbounded factor $(\log_{2}x)/(\log_{3}x)^{2}$. For comparison, the three covering bounds are
+$\displaystyle Y(x)$ $\displaystyle\gg\frac{x\log x}{(\log_{2}x)\log_{3}x}$  $\displaystyle\text{(this paper)},$
+$\displaystyle Y(x)$ $\displaystyle\gg\frac{x(\log x)\log_{3}x}{\log_{2}x}$  $\displaystyle\text{\cite[cite]{[\@@bibref{}{FGKMT2018}{}{}]}},$
+$\displaystyle Y(x)$ $\displaystyle\gg\frac{x\log x}{\log_{3}x}$  $\displaystyle\text{\cite[cite]{[\@@bibref{}{GPT2026}{}{}]}}.$
+Our bound is weaker than the latter two by factors of $(\log_{3}x)^{2}$ and $\log_{2}x$, respectively. Its interest lies in the simpler argument and in what it reveals about the contribution of the tilt.
+The Erdős–Rankin construction uses some of the primes to cover most of the interval, leaving sufficiently few integers that each can be assigned a distinct unused prime. In a probabilistic formulation, it is enough that the expected number of survivors be no greater than the number of primes held in reserve. A way to go further is to make a reserve prime cover several survivors at once. Maier and Pomerance [21], and later Pintz [27], achieved this by covering suitable pairs. The work of Ford, Green, Konyagin, Maynard and Tao [15] uses sieve weights to find residue classes containing many prime survivors, and a hypergraph covering theorem to coordinate their selection. This allows the number covered per reserve prime to tend to infinity.
+The tilted sieve of [16] makes composite survivors available for a different kind of group covering. The preliminary choices are biased toward the zero residue class, with a bias that varies with the prime. For the principal composite candidates, the resulting survival probabilities have a simple power law, and the probabilities that several candidates survive together can also be controlled. The preliminary sieve can therefore leave more survivors than there are reserve primes: the useful information is their joint survival law, as well as their number.
+We use this information to choose residue classes containing whole groups of composite survivors. Following [16], we consider candidate groups whose members all survive the preliminary sieve, weighting each by the reciprocal of its probability of surviving in full. Estimates for the joint survival probabilities then show that these choices cover almost all the composite survivors. At the interval length considered here, an entire residue class of composite candidates is a sufficiently small group, so the subdivision into blocks used in [16] is unnecessary. The prime survivors and the remaining exceptions are covered individually. Thus the improvement over Rankin’s bound already appears before one uses any method for covering primes in groups.
+In the classical construction, the zero residue choices force composite survivors to be smooth, and a smooth-number estimate bounds their number. Here the small-prime zero choices make survivors rough, while the tilt controls their joint survival probabilities. These probabilities allow us to cover composite survivors in groups even when there are too many to cover individually.
+Finally, the strongest prime-gap bound need not come from the strongest residue-class covering. OpenAI [26], in a proof attributed to GPT-6 Astra, obtains
+$G(X)\gg\frac{(\log X)(\log_{2}X)^{2}\log_{4}X}{(\log_{3}X)^{2}}.$
+The argument first imposes congruences modulo the primes less than or equal to $x$, then finds a short translate by a multiple of their product in which all remaining integers are composite. Primes larger than $x$ provide the additional divisors. This gives a stronger bound for $G(X)$, but does not give a corresponding improvement for $Y(x)$, whose covering primes are restricted to $p\leqslant x$.
+Acknowledgments
+The author thanks Jori Merikoski for locating and making available a copy of Westzynthius’s 1931 dissertation [35].
+2. Notation
+The $n$th prime is denoted by $p_{n}$, and $\pi(x)$ is the number of primes less than or equal to $x$. Sums and products indexed by $p$, $q$, $r$ or $\ell$ run over primes unless otherwise indicated. For positive integers $a$ and $b$, $(a,b)$ denotes their greatest common divisor. We write $\#\mathcal{D}$ for the cardinality of a finite set $\mathcal{D}$ of integers, and $\mathcal{D}\bmod p$ for the set of residue classes modulo $p$ represented by its members. Empty sums and products have values $0$ and $1$, respectively.
+For a positive integer $n$, the number of distinct prime divisors is denoted by $\omega(n)$, and their product by $\operatorname{rad}(n)$; thus $\omega(1)=0$ and $\operatorname{rad}(1)=1$. A positive integer is $w$-rough if all its prime factors exceed $w$, and $z$-smooth if all its prime factors are less than or equal to $z$. The integer $1$ satisfies both conditions.
+We write $\log_{j}=\log(\log_{j-1})$ for the $j$th iterated logarithm. The Euler–Mascheroni constant is denoted by $\gamma=0.577215\ldots$.
+The covering function $Y(x)$ is the largest integer $y$ for which one can choose a residue class $a_{p}\bmod p$ for every prime $p\leqslant x$ such that
+$\{1,\ldots,y\}\subseteq\bigcup_{p\,\leqslant\,x}(a_{p}+p\mathbb{Z}).$
+The largest gap between consecutive primes less than or equal to $X$ is
+$G(X):=\max_{p_{n+1}\,\leqslant\,X}(p_{n+1}-p_{n}).$
+We write $\mathbb{P}(F)$ for the probability of an event $F$, $\mathbf{1}_{F}$ for its indicator, and $\mathbb{E}Z$ and $\operatorname{Var}(Z)$ for the expectation and variance of a random variable $Z$. Conditional probabilities and expectations are written $\mathbb{P}(F\mid E)$ and $\mathbb{E}(Z\mid E)$. The underlying probability space is specified in each argument. A probability distribution $\mu_{p}$ on $\mathbb{Z}/p\mathbb{Z}$ is identified with its mass function, and $\mu_{p}(n)$ means its value at the residue class of the integer $n$ modulo $p$.
+In the construction, $\mathcal{N}$ denotes the set of preliminary survivors, while $\mathcal{C}$ is the deterministic set of composite candidates. For $n\in\mathcal{C}$ and $\mathcal{D}\subseteq\mathcal{C}$, we write
+$q_{n}:=\mathbb{P}(n\in\mathcal{N}),\qquad\Pi(\mathcal{D}):=\mathbb{P}(\mathcal{D}\subseteq\mathcal{N}).$
+In particular, $\Pi(\varnothing)=1$. Conditioning on $\mathcal{N}$ means conditioning on the entire survivor set.
+The reserve primes are divided into $\mathcal{R}$, used to cover composite survivors in groups, and $\mathcal{R}^{\prime}$, used to mop up the remaining integers individually. The set still uncovered after the group covering is denoted by $\mathcal{M}$. The covering framework and terminology are introduced in Section 3; the parameters and the candidate set are specified in Section 4.
+For $q\in\mathcal{R}$ and an integer $a$, the corresponding group is
+$E_{q,a}:=\{n\in\mathcal{C}:n\equiv a\bmod q\}.$
+This depends only on the class of $a$ modulo $q$. In particular, $E_{q,n}$ is the group containing a candidate $n$.
+For functions $f$ and $g$, with $g$ positive, we write $f=O(g)$, or equivalently $f\ll g$, if $|f|\leqslant Cg$ throughout the range under consideration for some constant $C>0$. The notation $g\gg f$ has the same meaning. For positive functions, $f\asymp g$ means that $f\ll g$ and $g\ll f$. Implied constants may depend on parameters explicitly held fixed, but not on variables tending to infinity; further dependence and uniformity are specified where needed.
+We write $f=o(g)$ if $f/g\to 0$, and $f\sim g$ if $f/g\to 1$. Unless otherwise indicated, limits in the covering argument are taken as $x\to\infty$.
+3. Covering framework and strategy
+The classical Erdős–Rankin construction and the construction considered here begin by choosing residue classes that cover most of an interval. They differ in what they require of the integers left uncovered. In the classical construction, sufficiently few must remain for each to be assigned a separate unused prime. Here we allow more to remain, provided that many can subsequently be covered together. A probabilistic framework makes both their number and their joint survival probabilities available for study.
+3.1. The covering problem
+Let $H$ be a positive integer, and let
+$2<w<v<x<H.$
+Our aim is to choose one residue class $a_{p}\bmod p$ for every prime $p\leqslant x$ such that
+$\{1,\ldots,H\}\subseteq\bigcup_{p\,\leqslant\,x}(a_{p}+p\mathbb{Z}).$
+Such a choice is a covering of $\{1,\ldots,H\}$. An integer $n$ is covered by the chosen class modulo $p$ if $n\equiv a_{p}\bmod p$, and is uncovered after a stage of the construction if none of the classes chosen so far covers it.
+We call the primes less than or equal to $v$ the preliminary primes. Their chosen classes are the preliminary classes, and removing the integers they cover from $\{1,\ldots,H\}$ is the preliminary sieve. Its survivors form the set
+$\mathcal{N}:=\{1,\ldots,H\}\setminus\bigcup_{p\,\leqslant\,v}(a_{p}+p\mathbb{Z}).$
+A survivor means a member of this set, even if it is covered at a later stage. The primes in $(v,x]$ are the reserve primes; their classes are chosen after the preliminary sieve.
+A preliminary prime for which we prescribe $a_{p}=0$ deterministically is called a clamping prime. Every survivor is coprime to every clamping prime. We always clamp the primes $p\leqslant w$, so every survivor is $w$-rough, meaning that all its prime factors exceed $w$.
+In the classical construction there is a further parameter $z$, with $w<z<v$, and the primes in $(z,v]$ are also clamping primes. If $H<wv$, these two ranges force every surviving integer greater than $1$ either to have all its prime factors in $(w,z]$, or to be a prime greater than $v$. Indeed, a surviving composite with a prime factor greater than $v$ would have a complementary factor greater than $w$, and hence would exceed $H$. Thus the composite survivors are $z$-smooth, meaning that all their prime factors are less than or equal to $z$. The tilted construction uses no second clamping range.
+3.2. Random residue classes
+For each preliminary prime $p\leqslant v$, let $\mu_{p}$ be a probability distribution on $\mathbb{Z}/p\mathbb{Z}$. We identify $\mu_{p}$ with its probability mass function and write $\mu_{p}(n)$ for its value at the residue class of an integer $n$ modulo $p$. Choose the classes $a_{p}$ independently, with
+$\mathbb{P}(a_{p}\equiv n\bmod p)=\mu_{p}(n)\qquad(n\in\mathbb{Z}).$
+The sample space is the finite product $\prod_{p\,\leqslant\,v}\mathbb{Z}/p\mathbb{Z}$, equipped with the product of these distributions; an outcome specifies one class for every preliminary prime. Clamping $p$ means taking $\mu_{p}(0)=1$. We make this choice for every $p\leqslant w$.
+The survivor set $\mathcal{N}$ depends on the chosen classes, and its cardinality is a random variable. For each integer $1\leqslant n\leqslant H$, independence gives
+$\mathbb{P}(n\in\mathcal{N})=\prod_{p\,\leqslant\,v}\bigl(1-\mu_{p}(n)\bigr).$
+By linearity of expectation,
+$\mathbb{E}\,\#\mathcal{N}=\sum_{n\,=\,1}^{H}\prod_{p\,\leqslant\,v}\bigl(1-\mu_{p}(n)\bigr).$
+The survival events for different integers need not be independent. Their joint probabilities are given by the following identity.   Lemma 3.1 (Joint survival).
+For every $\mathcal{D}\subseteq\{1,\ldots,H\}$,
+$\mathbb{P}(\mathcal{D}\subseteq\mathcal{N})=\prod_{p\,\leqslant\,v}\left(1-\sum_{a\,\in\,\mathcal{D}\bmod p}\mu_{p}(a)\right),$
+where $\mathcal{D}\bmod p$ is the set of residue classes modulo $p$ represented by members of $\mathcal{D}$, each class counted once.    Proof.
+Every member of $\mathcal{D}$ survives the choice at $p$ precisely when the chosen class lies outside $\mathcal{D}\bmod p$. The factor indexed by $p$ is the probability of this event. Independence of the choices at different primes gives the product. ∎
+Uniform selection and greedy selection are related by a simple averaging argument. Given a finite set $\mathcal{S}$ of integers still to be covered and an unused prime $p$, a uniformly chosen class modulo $p$ covers $\#\mathcal{S}/p$ members on average. A greedy choice selects a class covering as many members of $\mathcal{S}$ as possible, with ties resolved arbitrarily, and therefore leaves at most $(1-1/p)\#\mathcal{S}$ members uncovered. Successive greedy choices give the same product bound for the number remaining as independent uniform choices give in expectation. The greedy choices depend on the integers left by earlier choices; they are not themselves independent selections from fixed distributions. This explains how the usual greedy step can be replaced by averaging after the clamping classes have been prescribed.
+The distribution used in this paper instead biases the preliminary choices toward zero. We call this bias a tilt, following [16]. Its particular dependence on $p$ will give a power law for the survival probabilities of composite candidates. We introduce that distribution in the next section; the identities above apply to it as they do to uniform or deterministic choices.
+3.3. Mopping up the survivors
+If the number of survivors is no greater than the number of reserve primes, a covering can be completed by assigning a distinct reserve prime $p$ to each survivor $n$ and choosing $a_{p}\equiv n\bmod p$. We call this operation mopping up. Any unused primes may be given arbitrary classes. Thus, for the classical construction, it suffices to arrange that
+$\mathbb{E}\,\#\mathcal{N}\leqslant\pi(x)-\pi(v).$
+Some outcome then leaves no more survivors than this expectation, and they can all be mopped up.
+Our construction uses some reserve primes to cover several composite survivors at once before mopping up. We now partition the reserve primes into two fixed disjoint sets $\mathcal{R}$ and $\mathcal{R}^{\prime}$. The primes in $\mathcal{R}$ are used for the group covering; those in $\mathcal{R}^{\prime}$ are the final reserve primes, held for mopping up. Their ranges will be specified with the other parameters.
+After the preliminary classes have been chosen, we choose a class modulo each $p\in\mathcal{R}$ according to a distribution depending on those preliminary choices. Conditional on the preliminary choices, the choices at different primes in $\mathcal{R}$ are independent. The groups to be covered consist of composite candidates lying in the same residue class modulo a reserve prime. The joint-survival identity above will allow us to estimate the probability that all the members of a group survive, and these probabilities will guide the selection of the classes.
+Let
+$\mathcal{M}:=\mathcal{N}\setminus\bigcup_{p\,\in\,\mathcal{R}}(a_{p}+p\mathbb{Z})$
+be the set of integers still uncovered after the group covering. We shall choose the distributions and parameters so that
+$\mathbb{E}\,\#\mathcal{M}<\#\mathcal{R}^{\prime},$
+where the expectation includes both stages of random choices. Some outcome therefore leaves fewer than $\#\mathcal{R}^{\prime}$ integers uncovered. Fix such an outcome and mop up these integers with the final reserve primes.
+The estimates that follow will account separately for the composite survivors covered in groups, the prime survivors, and the exceptional integers left for mopping up. The preliminary sieve need not leave few survivors in total. It must leave survivors whose joint probabilities permit an effective group covering, after which sufficiently few integers remain for the final reserve primes.
+4. The tilted preliminary sieve
+We now specify the preliminary distributions. Following [16, Section 3], we give equal probability to all nonzero classes modulo each prime $w<p\leqslant v$, while allowing the probability of zero to vary. This makes the survival probability of a $w$-rough integer a product of factors associated with its prime divisors in $(w,v]$. We choose these factors so that, for a squarefree integer whose prime factors all lie in this range, the survival probability depends only on its size.
+4.1. The power tilt
+Keep the clamping choices $\mu_{p}(0)=1$ for $p\leqslant w$. For each prime satisfying $w<p\leqslant v$, choose a number $0\leqslant\beta_{p}\leqslant 1$ and put
+(4.1)  $\mu_{p}(0):=1-\beta_{p},\qquad\mu_{p}(a):=\frac{\beta_{p}}{p-1}\quad(a\not\equiv 0\bmod p).$
+Thus $\beta_{p}$ is the probability of choosing a nonzero class. The choice $\beta_{p}=0$ clamps $p$, while $\beta_{p}=(p-1)/p$ gives the uniform distribution on all classes modulo $p$. Values between these two choices bias the distribution toward zero.
+A multiple of $p$ survives this choice with probability $\beta_{p}$. A nonmultiple survives with probability
+$B_{p}:=1-\frac{\beta_{p}}{p-1}.$
+Since $p>w>2$, we have $B_{p}>0$. Write
+$\lambda_{p}:=\frac{\beta_{p}}{B_{p}},$
+so that $\lambda_{p}$ is the ratio of the survival probability for a multiple of $p$ to that for a nonmultiple. Finally, put
+$A:=\prod_{w\,<\,p\,\leqslant\,v}B_{p}.$
+These definitions do not yet impose a particular dependence on $p$.   Lemma 4.1 (Multiplicative survival law).
+Under the independent choices (4.1), every $w$-rough integer $1\leqslant n\leqslant H$ satisfies
+(4.2)  $\mathbb{P}(n\in\mathcal{N})=A\prod_{\begin{subarray}{c}w\,<\,p\,\leqslant\,v\\
+p\,\mid\,n\end{subarray}}\lambda_{p}.$
+Integers in $\{1,\ldots,H\}$ that are not $w$-rough have survival probability zero.    Proof.
+The clamping primes cover every integer with a prime factor less than or equal to $w$, and cover no $w$-rough integer. For $w<p\leqslant v$, the local survival probability is $B_{p}$ if $p\nmid n$ and $\beta_{p}=B_{p}\lambda_{p}$ if $p\mid n$. Multiplying these factors proves (4.2). ∎
+The factor contributed by a prime divisor appears once, regardless of its multiplicity. For squarefree integers, we can make this product depend only on the size of the integer by choosing the same power at every prime. Let $\tau>0$ be a parameter, to be chosen later, and take $\lambda_{p}=p^{-\tau}$. Then, for every squarefree integer $n$ whose prime factors all lie in $(w,v]$,
+$\prod_{p\,\mid\,n}\lambda_{p}=\prod_{p\,\mid\,n}p^{-\tau}=n^{-\tau}.$
+Solving $\beta_{p}/B_{p}=p^{-\tau}$ gives the power tilt
+(4.3)  $\beta_{p}:=\frac{(p-1)p^{-\tau}}{p-1+p^{-\tau}}\qquad(w<p\leqslant v),$
+with
+(4.4)  $B_{p}=\frac{p-1}{p-1+p^{-\tau}},\qquad\lambda_{p}=p^{-\tau}.$
+The choice (4.3) gives the uniform distribution at $\tau=0$. For $\tau>0$, the probability of zero is greater than $1/p$, and every nonzero class has probability less than $1/p$. The word tilt refers to this bias, and power to the prescribed ratio $p^{-\tau}$.
+Increasing $\tau$ decreases the factor $n^{-\tau}$, but also increases $A$. In particular, it increases the survival probability of primes greater than $v$, which have no prime divisor in the product in (4.2). The eventual choice of $\tau$ must balance the covering of composite survivors against the number of prime survivors left for mopping up.
+4.2. Parameters and composite candidates
+Let $0<c\leqslant 1$ be fixed, to be chosen sufficiently small. For sufficiently large $x$, take
+(4.5)  $H:=\left\lfloor\frac{cx\log x}{(\log_{2}x)\log_{3}x}\right\rfloor,$
+and set
+(4.6)  $w:=(\log x)^{100},\qquad v:=\frac{x}{2}.$
+The exponent $100$ gives ample room for the estimates involving small prime factors. No optimization of this fixed exponent is needed. The choice $v=x/2$ leaves a fixed proportion of the available primes in reserve. We divide them into
+$\mathcal{R}:=\{p:x/2<p\leqslant 3x/4\},\qquad\mathcal{R}^{\prime}:=\{p:3x/4<p\leqslant x\}.$
+The prime number theorem gives
+(4.7)  $\#\mathcal{R}\sim\#\mathcal{R}^{\prime}\sim\frac{x}{4\log x}.$
+We will also use the sum of the reciprocals of the group-covering primes. By partial summation and the prime number theorem,
+(4.8)  $M:=\sum_{p\,\in\,\mathcal{R}}\frac{1}{p}\sim\int_{x/2}^{3x/4}\frac{du}{u\log u}\sim\frac{\log(3/2)}{\log x}.$
+We will use the primes in $\mathcal{R}$ to cover groups of squarefree $w$-rough composite integers. Put
+(4.9)  $T:=\left\lfloor\frac{x}{(\log x)^{2}}\right\rfloor,$
+and define
+$\mathcal{C}:=\{n\in\mathbb{Z}:T<n\leqslant H,\ n\text{ is squarefree, }w\text{-rough and composite}\}.$
+We call the members of $\mathcal{C}$ composite candidates. For each prime $p\in\mathcal{R}$, a group consists of the members of $\mathcal{C}$ in one residue class modulo $p$; choosing that class covers every member of the group. The set $\mathcal{C}$ is fixed before the preliminary classes are chosen, so a candidate need not be a survivor.
+The lower cutoff $T$ serves two purposes. First, there are only $T=o(x/\log x)$ integers in $\{1,\ldots,T\}$, a negligible number compared with the final reserve count in (4.7). Any that remain uncovered can therefore be left for mopping up. Second, the survival probability of each member $n$ of $\mathcal{C}$ is $An^{-\tau}$, as we shall prove below. With the tilt used below, $\tau\log(H/T)=o(1)$, so these probabilities vary by a factor tending to $1$ throughout $\mathcal{C}$. The parameter $T$ thus restricts the integers considered for group covering; unlike the classical parameter $z$, it does not separate ranges of primes receiving different residue choices.
+Every survivor greater than $T$ is either a prime, a member of $\mathcal{C}$, or a nonsquarefree $w$-rough composite. The last type will also be left for mopping up; its number will be estimated when we count the remaining integers.
+For all sufficiently large $x$, the parameters satisfy
+(4.10)  $2<w<T<v<x<H<wv<\frac{x^{2}}{4}.$
+Indeed, these comparisons follow from (4.5), (4.6) and (4.9). In particular,
+$\frac{H}{wv}\ll\frac{1}{(\log x)^{99}(\log_{2}x)\log_{3}x}\to 0.$
+The inequality $H<wv$ will constrain the prime factors of composite candidates; $H<x^{2}/4$ will control intersections between their residue classes modulo reserve primes.
+For the sizes of these classes, put
+$U:=\left\lceil\frac{2H}{x}\right\rceil+2.$
+A residue class modulo any $p\in\mathcal{R}$ contains at most $(H/p)+1<U$ integers in $\{1,\ldots,H\}$. Moreover,
+(4.11)  $U\ll\frac{\log x}{(\log_{2}x)\log_{3}x},\qquad 2U<w.$
+The second inequality holds for sufficiently large $x$ and will ensure that these groups are small compared with every preliminary prime greater than $w$.
+4.3. Individual survival probabilities
+We now restrict the tilt to a range that will contain its final choice. Write
+(4.12)  $\tau:=\frac{t}{\log x},\qquad\log_{3}x\leqslant t\leqslant 3\log_{3}x.$
+This parametrization is convenient because $n^{-\tau}=(1+o(1))e^{-t}$ uniformly for $T<n\leqslant H$, as the estimates below will show. Until $t$ is chosen, all asymptotic estimates are uniform in this range. Implied constants may depend on the fixed $c$, but not on $x$, $t$, or the primes and integers under consideration.   Lemma 4.2 (Individual survival).
+Every prime factor of a $w$-rough composite less than or equal to $H$ lies in $(w,v]$. Consequently, for every $n\in\mathcal{C}$,
+(4.13)  $q_{n}:=\mathbb{P}(n\in\mathcal{N})=An^{-\tau}.$
+For a prime $\ell\leqslant H$,
+$\mathbb{P}(\ell\in\mathcal{N})=\begin{cases}0,&\ell\leqslant w,\\
+A\ell^{-\tau},&w<\ell\leqslant v,\\
+A,&v<\ell\leqslant H.\end{cases}$      Proof.
+If a $w$-rough composite $n\leqslant H$ had a prime factor $p>v$, its complementary factor $n/p$ would be greater than $w$. This would give $n>wv>H$, contrary to (4.10). All its prime factors therefore lie in $(w,v]$. If $n\in\mathcal{C}$, it is also squarefree, so Lemma 4.1 and (4.4) give $q_{n}=An^{-\tau}$. The same lemma gives the assertions about primes. ∎
+Before estimating $A$, we record the logarithmic comparisons needed for uniformity. The definitions of $H$ and $T$ give
+(4.14)  $\log H=\log x+O(\log_{2}x),\qquad\log T=\log x+O(\log_{2}x).$
+Since $\log w=100\log_{2}x$, the range (4.12) implies
+(4.15)  $\tau\log w=\frac{100t\log_{2}x}{\log x}=o(1).$
+Similarly,
+(4.16)  $0<\tau\log(H/T)\ll\frac{(\log_{2}x)\log_{3}x}{\log x}=o(1).$
+Finally, (4.11) gives the useful group estimate
+$Ut\ll\frac{\log x}{\log_{2}x}.$
+These estimates separate the two effects of the tilt: it has negligible variation across the candidate interval, while $t\to\infty$ makes the common factor $e^{-t}$ tend to zero.
+4.4. Sizes of the survival probabilities
+It remains to estimate $A$, which is also the survival probability of every prime greater than $v$. Mertens’ reciprocal-prime formula gives its leading term.   Lemma 4.3 (The normalizing product).
+Uniformly in the range (4.12),
+(4.17)  $A=(e^{\gamma}+o(1))\tau\log w=(100e^{\gamma}+o(1))\frac{t\log_{2}x}{\log x}.$      Proof.
+By (4.4),
+$-\log A=\sum_{w\,<\,p\,\leqslant\,v}\log\left(1+\frac{p^{-\tau}}{p-1}\right)=\sum_{w\,<\,p\,\leqslant\,v}\frac{p^{-\tau}}{p}+O(1/w).$
+Here the error follows from $p^{-\tau}\leqslant 1$ and $\sum_{p\,>\,w}p^{-2}\ll 1/w$.
+Mertens’ formula states that
+$\sum_{p\,\leqslant\,u}\frac{1}{p}=\log\log u+b+o(1),$
+where $b$ is an absolute constant. Partial summation against $u^{-\tau}$ therefore gives
+(4.18)  $\sum_{w\,<\,p\,\leqslant\,v}\frac{p^{-\tau}}{p}=\int_{w}^{v}\frac{du}{u^{1+\tau}\log u}+o(1)=\int_{\tau\log w}^{\tau\log v}\frac{e^{-s}}{s}\,ds+o(1).$
+The error is uniform in $t$: the error in Mertens’ formula tends uniformly to zero for $u\geqslant w$, while $u^{-\tau}$ is bounded by $1$ and has total variation at most $1$ on $[w,v]$.
+We use the elementary integral identity
+$\gamma=\int_{0}^{1}\frac{1-e^{-s}}{s}\,ds-\int_{1}^{\infty}\frac{e^{-s}}{s}\,ds.$
+Splitting the integral at $1$ shows that, as $a\downarrow 0$,
+(4.19)  $\int_{a}^{\infty}\frac{e^{-s}}{s}\,ds=-\log a-\gamma+O(a).$
+The lower endpoint in (4.18) tends to zero by (4.15). At the upper endpoint,
+$\tau\log v=t+o(1)\to\infty,$
+so extending the integral to infinity introduces an error tending to zero uniformly in $t$. Equations (4.18) and (4.19) now give
+$-\log A=-\log(\tau\log w)-\gamma+o(1).$
+Exponentiating and substituting $\log w=100\log_{2}x$ proves (4.17). ∎    Lemma 4.4 (A common scale for composite survival).
+Put
+$Q:=AT^{-\tau}.$
+Uniformly for $n\in\mathcal{C}$ and $t$ in (4.12),
+(4.20)  $q_{n}\leqslant Q,\qquad q_{n}=(1+o(1))Q.$
+Moreover,
+(4.21)  $Q=(1+o(1))Ae^{-t}=(100e^{\gamma}+o(1))\frac{te^{-t}\log_{2}x}{\log x}.$      Proof.
+By (4.13), for every $n\in\mathcal{C}$,
+$\exp\bigl(-\tau\log(H/T)\bigr)\leqslant\frac{q_{n}}{Q}=\left(\frac{T}{n}\right)^{\tau}\leqslant 1.$
+Equation (4.16) proves (4.20). Also, (4.14) gives $\tau\log T=t+o(1)$ uniformly in $t$. Hence $T^{-\tau}=(1+o(1))e^{-t}$, and (4.17) proves (4.21). ∎
+The two relevant scales are now explicit: primes greater than $v$ survive with probability $A$, while composite candidates survive with probability asymptotic to $Ae^{-t}$. We will choose $t$ after estimating how effectively the reserve primes cover composite survivors in groups. That step requires joint survival probabilities, to which we now turn.
+5. Joint survival and groups of composite candidates
+A group will consist of all the composite candidates in one residue class modulo a prime in $\mathcal{R}$. If every member of a group survives the preliminary sieve, choosing that class covers them all at once. In the next section we will assign such a group a weight equal to the reciprocal of its probability of surviving in full. To control the sums of these weights, we need to know how the survival of one group affects the survival of another. We follow the method of [16, Sections 4–5], using entire residue classes as groups.
+There are two kinds of overlap to distinguish. Groups for the same reserve prime are disjoint, and groups for different reserve primes have at most one integer in common (two common integers would differ by a multiple of the product of those primes, which exceeds $H$). But even disjoint groups can contain integers with common prime factors, and these cause dependence between their survival events. The purpose of this section is to express that dependence through greatest common divisors and show that its contribution is small on average. We will not need to select a disjoint family of groups.
+Throughout this section the parameters are those of Section 4, with $t$ in the range (4.12). Recall that
+$U=\left\lceil\frac{2H}{x}\right\rceil+2$
+bounds the number of integers in $(T,H]$ in one residue class modulo a reserve prime, and satisfies (4.11). All estimates below are uniform in $t$ and in the indicated candidates and reserve primes.
+5.1. Joint survival probabilities
+For $\mathcal{D}\subseteq\mathcal{C}$, write
+$\Pi(\mathcal{D}):=\mathbb{P}(\mathcal{D}\subseteq\mathcal{N}).$
+Thus $\Pi(\mathcal{D})$ is the probability that every member of $\mathcal{D}$ survives, and $\Pi(\varnothing)=1$. We write $\operatorname{rad}(m)$ for the product of the distinct prime divisors of $m$, with $\operatorname{rad}(1)=1$.
+The radical appears because a prime dividing several members of $\mathcal{D}$ imposes only one requirement: the chosen class at that prime must avoid zero. Its factor $p^{-\tau}$ therefore occurs once in the joint probability, rather than once for each divisible member. The following lemma makes this observation precise, with an error accounting for the nonzero residue classes.   Lemma 5.1 (Joint survival estimate).
+If $\mathcal{D}\subseteq\mathcal{C}$ has $k\leqslant 2U$ members, then
+(5.1)  $\Pi(\mathcal{D})=A^{k}\operatorname{rad}\left(\prod_{n\,\in\,\mathcal{D}}n\right)^{-\tau}\exp\left(O\left(\frac{k^{2}\log H}{w\log w}\right)\right).$
+In particular, $\Pi(\mathcal{D})>0$.    Proof.
+The assertion is immediate for the empty set, so suppose $k\geqslant 1$ and put $N:=\prod_{n\,\in\,\mathcal{D}}n$. For $w<p\leqslant v$, let $s_{p}$ be the number of distinct nonzero classes modulo $p$ represented by members of $\mathcal{D}$. The general joint-survival identity in Lemma 3.1 gives
+$\Pi(\mathcal{D})=\prod_{w\,<\,p\,\leqslant\,v}f_{p}(\mathcal{D}),$
+where
+(5.2)  $f_{p}(\mathcal{D})=\begin{cases}1-s_{p}\beta_{p}/(p-1),&p\nmid N,\\
+\beta_{p}\left(1-s_{p}/(p-1)\right),&p\mid N.\end{cases}$
+In the second case the choice must avoid zero as well as the $s_{p}$ occupied nonzero classes. The clamping primes contribute factors of $1$, since every candidate is $w$-rough. All these factors are positive: $0<\beta_{p}<1$ and $s_{p}\leqslant p-1$, with $s_{p}\leqslant k-1<p-1$ when $p\mid N$.
+Recall that
+$A:=\prod_{w\,<\,p\,\leqslant\,v}B_{p}$
+and that every prime divisor of $N$ lies in $(w,v]$ by Lemma 4.2. Thus the proposed main term $A^{k}\operatorname{rad}(N)^{-\tau}$ is the product of the factors $B_{p}^{k}$, with an additional factor $p^{-\tau}$ precisely when $p\mid N$. We estimate the logarithm of the ratio of each actual local factor to its proposed main factor; summing these logarithms will give
+$\log\frac{\Pi(\mathcal{D})}{A^{k}\operatorname{rad}(N)^{-\tau}}.$
+If $p\nmid N$, expansion of $\log(1-u)$ gives
+$\log\frac{f_{p}(\mathcal{D})}{B_{p}^{k}}=O\left(\frac{k-s_{p}}{p}+\frac{k^{2}}{p^{2}}\right).$
+If $p\mid N$, use $\beta_{p}=B_{p}p^{-\tau}$ in (5.2) to obtain
+$\log\frac{f_{p}(\mathcal{D})}{B_{p}^{k}p^{-\tau}}=\log\left(1-\frac{s_{p}}{p-1}\right)-(k-1)\log B_{p}=O(k/p).$
+Since $k/p\leqslant 2U/w=o(1)$, all arguments of these logarithmic expansions lie in $[0,1/2]$ for sufficiently large $x$, so the implied constants are absolute.
+To sum the errors, observe that for every nonzero integer $d$,
+(5.3)  $\sum_{\begin{subarray}{c}p\,\mid\,d\\
+p\,>\,w\end{subarray}}\frac{1}{p}\leqslant\frac{\log|d|}{w\log w}.$
+Indeed, there are at most $(\log|d|)/\log w$ such prime divisors, and each contributes less than $1/w$. Applying (5.3) to $N\leqslant H^{k}$ gives
+$k\sum_{p\,\mid\,N}\frac{1}{p}\leqslant\frac{k^{2}\log H}{w\log w}.$
+To bound the terms $(k-s_{p})/p$ arising when $p\nmid N$, observe that $k-s_{p}$ is at most the number of unordered pairs of distinct members of $\mathcal{D}$ that are congruent modulo $p$. Interchanging the sums and applying (5.3) to each positive difference $m-n<H$ therefore gives
+$\sum_{\begin{subarray}{c}w\,<\,p\,\leqslant\,v\\
+p\,\nmid\,N\end{subarray}}\frac{k-s_{p}}{p}\leqslant\sum_{\begin{subarray}{c}n,m\,\in\,\mathcal{D}\\
+n\,<\,m\end{subarray}}\ \sum_{\begin{subarray}{c}p\,\mid\,m-n\\
+p\,>\,w\end{subarray}}\frac{1}{p}\leqslant\frac{k^{2}\log H}{w\log w}.$
+Finally, $k^{2}\sum_{p\,>\,w}p^{-2}\ll k^{2}/w$, which is bounded by the same quantity. Adding the local logarithmic errors therefore gives
+$\log\frac{\Pi(\mathcal{D})}{A^{k}\operatorname{rad}(N)^{-\tau}}=O\left(\frac{k^{2}\log H}{w\log w}\right).$
+Exponentiating proves (5.1). ∎
+5.2. Residue classes as groups
+In calculations involving both kinds of prime, we use $p$ for a preliminary prime and $q$ or $r$ for a reserve prime. For $q\in\mathcal{R}$ and an integer $a$, define
+$E_{q,a}:=\{n\in\mathcal{C}:n\equiv a\bmod q\},\qquad N_{q,a}:=\prod_{n\,\in\,E_{q,a}}n.$
+The set $E_{q,a}$ is the group associated with the class $a\bmod q$. It depends only on that class. In particular, $E_{q,n}$ denotes the group containing a candidate $n$. For a fixed $q$, the nonempty groups partition $\mathcal{C}$. We retain all $q$ residue labels, including those whose groups are empty, and take the corresponding empty products to be $1$.
+These groups are defined before the preliminary sieve. Their members need not survive, and the groups for different primes need not be disjoint. The following properties follow from their spacing and the prime factors allowed in $\mathcal{C}$.   Lemma 5.2 (Properties of the groups).
+Each $E_{q,a}$ has at most $U$ members. Its members occupy distinct residue classes modulo every preliminary prime $w<p\leqslant v$ and are pairwise coprime. Consequently $N_{q,a}$ is squarefree. For distinct reserve primes $q$ and $r$, any group modulo $q$ and any group modulo $r$ have at most one member in common. In particular,
+(5.4)  $E_{q,n}\cap E_{r,n}=\{n\}\qquad(n\in\mathcal{C},\ q\neq r).$
+Furthermore, uniformly in $q$ and $a$,
+(5.5)  $\Pi(E_{q,a})^{-1}=x^{o(1)}.$      Proof.
+The size bound follows from $q>x/2$ and the definition of $U$. Distinct members of $E_{q,a}$ have difference $hq$, where
+$0<|h|<H/q<U<w.$
+No preliminary prime $p>w$ divides this difference: it divides neither $h$ nor $q$. The members therefore have distinct residues modulo $p$. All prime factors of all candidates are preliminary primes greater than $w$, so two members of the same group cannot have a common prime factor. Each member is squarefree, and hence so is their product.
+If two distinct integers belonged to groups modulo both $q$ and $r$, their nonzero difference would be divisible by $qr>x^{2}/4>H$. Since both integers lie in $(T,H]$, this is impossible. This proves the intersection assertion and (5.4).
+For the probability bound, Lemma 5.1 gives
+$\log\Pi(E_{q,a})^{-1}\leqslant U\log A^{-1}+\tau U\log H+O\left(\frac{U^{2}\log H}{w\log w}\right).$
+By (4.17), $\log A^{-1}=O(\log_{2}x)$. Also $\tau\log H=O(\log_{3}x)$. Using (4.11), the preceding bound is therefore
+$O\left(\frac{\log x}{\log_{3}x}\right)=o(\log x).$
+Exponentiating proves (5.5). ∎
+Thus the reciprocal probabilities used as weights later grow more slowly than every fixed positive power of $x$. The size bound $U$ is essential here: we can use the entire group without its survival probability becoming too small for this estimate.
+5.3. Correlations and common prime factors
+For two groups $E$ and $F$, the ratio
+$\frac{\Pi(E\cup F)}{\Pi(E)\Pi(F)}$
+compares their joint survival probability with the product of their separate survival probabilities. A ratio of $1$ means that the two survival events are independent. We need two versions of this comparison.
+First, fix a reserve prime $q$ and consider distinct labels $a$ and $b$ modulo $q$. The groups $E_{q,a}$ and $E_{q,b}$ are disjoint as sets of integers, but their products can have common prime factors. Put
+$G_{q}(a,b):=(N_{q,a},N_{q,b}).$
+Second, fix a candidate $n$ and consider its groups modulo distinct reserve primes $q$ and $r$. Both contain $n$, so their survival events cannot be treated as independent without first accounting for the survival of $n$. We will condition on $n\in\mathcal{N}$. By (5.4), removing $n$ leaves disjoint sets. Define
+$G_{n}(q,r):=\left(\prod_{m\,\in\,E_{q,n}\setminus\{n\}}m,\ \prod_{m\,\in\,E_{r,n}\setminus\{n\}}m\right).$
+Both kinds of greatest common divisor are squarefree. To state the error in the correlation estimates, put
+$\Delta:=\frac{U^{2}\log H}{w\log w}.$
+Since $U\ll\log x$, $\log H\asymp\log x$ and $w=(\log x)^{100}$, we have
+(5.6)  $\Delta\ll(\log x)^{-90}.$     Lemma 5.3 (Correlation ratios).
+For $q\in\mathcal{R}$ and distinct labels $a$ and $b$ modulo $q$,
+(5.7)  $\frac{\Pi(E_{q,a}\cup E_{q,b})}{\Pi(E_{q,a})\Pi(E_{q,b})}=G_{q}(a,b)^{\tau}\exp(O(\Delta)).$
+For $n\in\mathcal{C}$ and distinct $q,r\in\mathcal{R}$,
+(5.8)  $\frac{q_{n}\Pi(E_{q,n}\cup E_{r,n})}{\Pi(E_{q,n})\Pi(E_{r,n})}=G_{n}(q,r)^{\tau}\exp(O(\Delta)).$      Proof.
+Each group has at most $U$ members, so Lemma 5.1 applies to the two groups separately and to their union. For the first assertion, both group products are squarefree and the groups are disjoint. Thus
+$\operatorname{rad}\left(\prod_{m\,\in\,E_{q,a}\cup E_{q,b}}m\right)=\frac{N_{q,a}N_{q,b}}{G_{q}(a,b)}.$
+Substitution in (5.1) cancels the powers of $A$ and leaves the factor $G_{q}(a,b)^{\tau}$. The errors in the three applications are all $O(\Delta)$, proving (5.7).
+For the second assertion, write $N_{q,n}=nN_{1}$ and $N_{r,n}=nN_{2}$. The group properties imply that $n$ is coprime to $N_{1}N_{2}$ and that both $N_{1}$ and $N_{2}$ are squarefree. Since the groups intersect only at $n$,
+$\operatorname{rad}\left(\prod_{m\,\in\,E_{q,n}\cup E_{r,n}}m\right)=\frac{nN_{1}N_{2}}{G_{n}(q,r)}.$
+The union has one fewer member than the sum of the two group sizes. Hence the unconditioned ratio is $A^{-1}n^{\tau}G_{n}(q,r)^{\tau}\exp(O(\Delta))$. Multiplication by $q_{n}=An^{-\tau}$ gives (5.8). ∎
+To see the conditional meaning of the second formula, note that any group $E$ containing $n$ satisfies
+$\mathbb{P}(E\subseteq\mathcal{N}\mid n\in\mathcal{N})=\frac{\Pi(E)}{q_{n}}.$
+Dividing the conditional joint probability by the product of the two conditional probabilities therefore gives exactly the left-hand side of (5.8).
+The ratios need not be close to $1$ for every pair: a large common factor can increase the chance of joint survival. We next show that the factors $G^{\tau}$ are close to $1$ on average, for each of the two averages needed in the selection argument.
+5.4. Averaging the common factors
+We use two auxiliary probability spaces, solely to express finite averages over the groups. In the first, fix $q\in\mathcal{R}$ and choose an ordered pair of distinct labels $a,b$ uniformly modulo $q$; each pair has probability $1/(q(q-1))$. Set $G:=G_{q}(a,b)$. In the second, fix $n\in\mathcal{C}$ and choose an ordered pair of distinct primes $q,r\in\mathcal{R}$ with probability proportional to $1/(qr)$; set $G:=G_{n}(q,r)$. Write $\mathbb{P}_{*}$ and $\mathbb{E}_{*}$ for probability and expectation in whichever of these two spaces is being used. These averages do not involve the preliminary random choices.
+The weights $1/(qr)$ in the second average arise because the later selection rule assigns weights containing $1/q$ and $1/r$ to the two reserve primes. Their normalizing sum is
+(5.9)  $\sum_{\begin{subarray}{c}q,r\,\in\,\mathcal{R}\\
+q\,\neq\,r\end{subarray}}\frac{1}{qr}=M^{2}-\sum_{q\,\in\,\mathcal{R}}\frac{1}{q^{2}}\asymp\frac{1}{(\log x)^{2}}.$
+Here we used (4.8) and the bound $\sum_{q\,\in\,\mathcal{R}}q^{-2}=O(1/x)=o(M^{2})$. Thus the probability assigned to an individual ordered pair $(q,r)$ is
+$\frac{1/(qr)}{\displaystyle\sum_{\begin{subarray}{c}q^{\prime},r^{\prime}\,\in\,\mathcal{R}\\
+q^{\prime}\,\neq\,r^{\prime}\end{subarray}}1/(q^{\prime}r^{\prime})}\asymp\frac{(\log x)^{2}}{x^{2}},$
+since both primes lie in $(x/2,3x/4]$.
+We first bound the probability that a prescribed integer $d$ divides $G$. The integer $d$ and its prime factors remain fixed: we count the pairs of labels or reserve primes for which the divisibility holds. Here $\omega(d)$ denotes the number of distinct prime divisors of $d$.   Lemma 5.4 (Counting common divisors).
+For either auxiliary probability space and every squarefree $w$-rough integer $1<d\leqslant x$,
+(5.10)  $\mathbb{P}_{*}(d\mid G)\ll(\log x)^{2}\frac{(4U^{2})^{\omega(d)}}{d^{2}}.$      Proof.
+Write $d=p_{1}\cdots p_{j}$, where $j:=\omega(d)$ and the primes $p_{i}$ are distinct. Every prime factor of $G$ lies in $(w,v]$. Thus the probability is zero if $d$ has a prime factor greater than $v$, and we may suppose that all $p_{i}$ lie in $(w,v]$.
+For the first average, let $b_{a}$ be the unique representative of the class $a\bmod q$ in $(T,T+q]$. Every member of $E_{q,a}$ can be written as $b_{a}+hq$, where $0\leqslant h<U$ is an integer. If $d\mid G_{q}(a,b)$, each prime $p_{i}$ divides one member of each group. Hence there are integer offsets satisfying
+$0\leqslant h_{i},\ell_{i}<U,\qquad p_{i}\mid b_{a}+h_{i}q,\qquad p_{i}\mid b_{b}+\ell_{i}q\qquad(1\leqslant i\leqslant j).$
+There are at most $U^{2j}$ possible vectors $(h_{1},\ldots,h_{j},\ell_{1},\ldots,\ell_{j})$.
+For each fixed vector, the congruences
+$b_{a}\equiv-h_{i}q\bmod p_{i},\qquad b_{b}\equiv-\ell_{i}q\bmod p_{i}\qquad(1\leqslant i\leqslant j)$
+determine one class modulo $d$ for each of $b_{a}$ and $b_{b}$ by the Chinese remainder theorem. Each representative lies in an interval of length $q$, so the number of possible pairs is at most
+$\left(\frac{q}{d}+1\right)^{2}\leqslant\frac{4x^{2}}{d^{2}}.$
+This also bounds the number of pairs of distinct labels satisfying the conditions for that vector. There are $q(q-1)\gg x^{2}$ equally likely ordered pairs of distinct labels in total. Summing the counts over all offset vectors therefore gives
+$\mathbb{P}_{*}(d\mid G)\leqslant U^{2j}\frac{4x^{2}/d^{2}}{q(q-1)}\ll\frac{U^{2j}}{d^{2}}.$
+This is stronger than (5.10). Any overcounting in the sum over offset vectors is harmless for an upper bound.
+For the second average, a member of $E_{q,n}\setminus\{n\}$ has the form $n+hq$ with $0<|h|<U$. Thus $d\mid G_{n}(q,r)$ implies the existence of integer offsets satisfying
+$0<|h_{i}|,|\ell_{i}|<U,\qquad p_{i}\mid n+h_{i}q,\qquad p_{i}\mid n+\ell_{i}r\qquad(1\leqslant i\leqslant j).$
+There are fewer than $2U$ choices for each offset, and hence at most $(2U)^{2j}=(4U^{2})^{j}$ possible offset vectors.
+If these divisibility conditions hold, then $p_{i}\nmid n$ by pairwise coprimality within each group. Also $h_{i}$ and $\ell_{i}$ are invertible modulo $p_{i}$, since their absolute values are positive and less than $U<w<p_{i}$. For a fixed offset vector, the conditions therefore give
+$q\equiv-nh_{i}^{-1}\bmod p_{i},\qquad r\equiv-n\ell_{i}^{-1}\bmod p_{i}\qquad(1\leqslant i\leqslant j).$
+The Chinese remainder theorem determines one class modulo $d$ for each of $q$ and $r$. Ignoring the requirements that they be distinct primes in $\mathcal{R}$, and counting integers in $(0,x]$ instead, gives at most
+$\left(\frac{x}{d}+1\right)^{2}\leqslant\frac{4x^{2}}{d^{2}}$
+possible pairs for each vector.
+Each admissible prime pair has probability $O((\log x)^{2}/x^{2})$ by (5.9). Multiplying the number of offset vectors by the bound for the number of pairs per vector and the bound for the probability of each pair gives
+$\mathbb{P}_{*}(d\mid G)\ll(4U^{2})^{j}\frac{x^{2}}{d^{2}}\frac{(\log x)^{2}}{x^{2}}=(\log x)^{2}\frac{(4U^{2})^{j}}{d^{2}},$
+as required. ∎
+We now use the common-divisor estimate to show that the mean contribution of $G^{\tau}$ is close to $1$.   Lemma 5.5 (Mean common-factor contribution).
+In either auxiliary probability space,
+(5.11)  $\mathbb{E}_{*}G^{\tau}=1+O\left((\log x)^{-90}\right).$
+The bound is uniform in the fixed reserve prime $q$ in the first case and in the fixed candidate $n$ in the second.    Proof.
+The divisor estimate is available only for $d\leqslant x$, so we first bound the contribution from $G>x$. Every prime factor of $G$ is less than or equal to $v<x$. By (5.10) and the union bound, the probability that $G$ has a prime factor greater than $x^{1/3}$ is at most
+$O\left((\log x)^{2}U^{2}\sum_{p\,>\,x^{1/3}}\frac{1}{p^{2}}\right)\ll(\log x)^{2}U^{2}x^{-1/3}.$
+If $G>x$ and all its prime factors are less than or equal to $x^{1/3}$, multiply distinct prime factors until their product first exceeds $x^{1/3}$. The resulting divisor $d$ satisfies $x^{1/3}<d\leqslant x^{2/3}$. Applying (5.10) to these possible divisors gives
+$\mathbb{P}_{*}(G>x)\ll(\log x)^{2}U^{2}x^{-1/3}+(\log x)^{2}\sum_{\begin{subarray}{c}x^{1/3}\,<\,d\,\leqslant\,x^{2/3}\\
+d\text{ squarefree and }w\text{-rough}\end{subarray}}\frac{(4U^{2})^{\omega(d)}}{d^{2}}.$
+For $d>x^{1/3}$, we have $d^{-2}\leqslant x^{-1/6}d^{-3/2}$. Extending the sum to all squarefree $w$-rough positive integers therefore bounds its contribution by
+$(\log x)^{2}x^{-1/6}\prod_{p\,>\,w}\left(1+\frac{4U^{2}}{p^{3/2}}\right).$
+The product is $1+o(1)$, because its logarithm is $O(U^{2}/\sqrt{w})=o(1)$. Since $U\ll\log x$, we obtain
+(5.12)  $\mathbb{P}_{*}(G>x)\leqslant x^{-1/6+o(1)}.$
+In either average, $G\leqslant H^{U}$. Also $\tau\log H=O(\log_{3}x)$, so (4.11) gives
+$G^{\tau}\leqslant\exp(\tau U\log H)\leqslant\exp\left(O\left(\frac{\log x}{\log_{2}x}\right)\right)=x^{o(1)}.$
+Multiplying this bound by (5.12) yields
+(5.13)  $\mathbb{E}_{*}\left(G^{\tau}\mathbf{1}_{\{G>x\}}\right)\ll x^{-1/8}.$
+Here $\mathbf{1}_{\{G>x\}}$ is the indicator of the event $G>x$.
+We now bound the contribution from $G\leqslant x$. Since $G$ is squarefree, expanding
+$G^{\tau}=\prod_{p\,\mid\,G}\left(1+(p^{\tau}-1)\right)$
+gives
+$G^{\tau}-1=\sum_{\begin{subarray}{c}d\,\mid\,G\\
+d\,>\,1\end{subarray}}\ \prod_{p\,\mid\,d}(p^{\tau}-1).$
+On the event $G\leqslant x$, every divisor in this sum is less than or equal to $x$. Each is also squarefree and $w$-rough. Interchanging the finite sum with expectation therefore gives
+$\mathbb{E}_{*}\left((G^{\tau}-1)\mathbf{1}_{\{G\leqslant x\}}\right)=\sum_{\begin{subarray}{c}1\,<\,d\,\leqslant\,x\\
+d\text{ squarefree and }w\text{-rough}\end{subarray}}\mathbb{P}_{*}(d\mid G,\ G\leqslant x)\prod_{p\,\mid\,d}(p^{\tau}-1).$
+All coefficients are nonnegative, since $\tau>0$. We may thus replace $\mathbb{P}_{*}(d\mid G,\ G\leqslant x)$ by the larger probability $\mathbb{P}_{*}(d\mid G)$ and apply (5.10) to obtain
+$\mathbb{E}_{*}\left((G^{\tau}-1)\mathbf{1}_{\{G\leqslant x\}}\right)\ll(\log x)^{2}\sum_{\begin{subarray}{c}1\,<\,d\,\leqslant\,x\\
+d\text{ squarefree and }w\text{-rough}\end{subarray}}\frac{(4U^{2})^{\omega(d)}}{d^{2}}\prod_{p\,\mid\,d}(p^{\tau}-1).$
+Squarefreeness allows us to write each summand as
+$\frac{(4U^{2})^{\omega(d)}}{d^{2}}\prod_{p\,\mid\,d}(p^{\tau}-1)=\prod_{p\,\mid\,d}\frac{4U^{2}(p^{\tau}-1)}{p^{2}}.$
+Removing the restriction $d\leqslant x$ adds only nonnegative terms. The resulting sum over all squarefree $w$-rough integers greater than $1$ is an Euler product with its constant term removed:
+$\sum_{\begin{subarray}{c}d\,>\,1\\
+d\text{ squarefree and }w\text{-rough}\end{subarray}}\prod_{p\,\mid\,d}\frac{4U^{2}(p^{\tau}-1)}{p^{2}}=\prod_{p\,>\,w}\left(1+\frac{4U^{2}(p^{\tau}-1)}{p^{2}}\right)-1.$
+The divisor estimate was used only for $d\leqslant x$; extending the numerical sum afterward does not require that estimate for larger $d$.
+To bound this product, use $\tau=o(1)$ and $w^{\tau}=1+o(1)$ to obtain
+$\sum_{p\,>\,w}\frac{p^{\tau}-1}{p^{2}}\leqslant\sum_{m\,>\,w}m^{-2+\tau}\ll w^{-1+\tau}\ll\frac{1}{w}.$
+In particular, the product converges, and its logarithm is $O(U^{2}/w)=o(1)$. Its value minus $1$ is therefore also $O(U^{2}/w)$. Consequently,
+(5.14)  $\mathbb{E}_{*}\left((G^{\tau}-1)\mathbf{1}_{\{G\leqslant x\}}\right)\ll\frac{(\log x)^{2}U^{2}}{w}\ll(\log x)^{-90}.$
+Finally, $G^{\tau}\geqslant 1$, so
+$\begin{split}0\leqslant\mathbb{E}_{*}G^{\tau}-1&=\mathbb{E}_{*}\left((G^{\tau}-1)\mathbf{1}_{\{G\leqslant x\}}\right)+\mathbb{E}_{*}\left((G^{\tau}-1)\mathbf{1}_{\{G>x\}}\right)\\
+&\leqslant\mathbb{E}_{*}\left((G^{\tau}-1)\mathbf{1}_{\{G\leqslant x\}}\right)+\mathbb{E}_{*}\left(G^{\tau}\mathbf{1}_{\{G>x\}}\right).\end{split}$
+The bounds (5.14) and (5.13) give $O((\log x)^{-90}+x^{-1/8})=O((\log x)^{-90})$, proving (5.11). ∎
+Together with (5.6), Lemma 5.5 shows that the ratio in (5.7) has mean $1+O((\log x)^{-90})$ over distinct labels for each fixed reserve prime. The conditional ratio in (5.8) has the same mean under the weighted average over distinct reserve primes for each fixed candidate. These are the two estimates needed to control the selection weights: one for the total weight at a reserve prime, and one for the total weight available to cover a surviving candidate.
+6. Covering composite survivors
+We now choose the classes modulo the primes in $\mathcal{R}$. Following [16, Sections 4–5], we give a group weight zero unless all its members survive the preliminary sieve, and otherwise give it the reciprocal of its survival probability. The estimates of the preceding section will show that these weights can be used to cover almost all the composite survivors in expectation. The two quantities to control are the total weight at a reserve prime and the total weight available to cover a surviving candidate. The first must be small enough to define a probability distribution; the second must be large enough to make noncoverage unlikely.
+Throughout this section, $t$ remains in the range (4.12), and all estimates are uniform in this range. Recall that $E_{q,a}$ consists of the members of $\mathcal{C}$ congruent to $a$ modulo $q$, and that $\Pi(E_{q,a})$ is the probability that every member of this group survives. We will also use
+$q_{n}=\mathbb{P}(n\in\mathcal{N}),\qquad q_{n}\leqslant Q=AT^{-\tau},\qquad M=\sum_{q\,\in\,\mathcal{R}}\frac{1}{q}.$
+The bound for $q_{n}$ holds for every $n\in\mathcal{C}$ by (4.20). Until the residue classes in $\mathcal{R}$ are chosen, all probabilities and expectations refer to the preliminary sieve. In particular, the auxiliary probability spaces used to average common factors in the preceding section have served their purpose; their estimates will enter here when we sum over pairs of groups.
+6.1. Inverse-probability weights
+For $q\in\mathcal{R}$ and $0\leqslant a<q$, put
+(6.1)  $X_{q,a}:=\frac{\mathbf{1}_{\{E_{q,a}\subseteq\mathcal{N}\}}}{\Pi(E_{q,a})}.$
+Here the numerator is $1$ when the entire group survives and $0$ otherwise. The denominator is positive by Lemma 5.1. Thus a group that survives with small probability receives a large weight when it does survive, and the two factors cancel in expectation:
+$\mathbb{E}X_{q,a}=\frac{\mathbb{P}(E_{q,a}\subseteq\mathcal{N})}{\Pi(E_{q,a})}=1.$
+This also holds for an empty group, whose survival probability and weight are both $1$. Empty groups will cover no candidates, but retaining their labels makes the averages over all residue classes exact.
+To measure the total weight at a reserve prime, define
+$Z_{q}:=\frac{1}{q}\sum_{a\,=\,0}^{q-1}X_{q,a},\qquad\mathbb{E}Z_{q}=1.$
+The factor $1/q$ averages over the $q$ available classes. We will use the individual quantities $X_{q,a}/q$ to assign selection probabilities, so $Z_{q}$ is their total mass.
+For $n\in\mathcal{C}$, write $X_{q,n}$ for the weight of its group $E_{q,n}$ and put
+(6.2)  $W_{n}:=\sum_{q\,\in\,\mathcal{R}}\frac{X_{q,n}}{q}.$
+This sums the weights available to cover $n$ over all reserve primes. If $n$ does not survive, none of its groups survives in full, so $W_{n}=0$. We are therefore interested in its size conditional on $n\in\mathcal{N}$. Since $n\in E_{q,n}$,
+$\mathbb{E}(X_{q,n}\mid n\in\mathcal{N})=\frac{\mathbb{P}(E_{q,n}\subseteq\mathcal{N}\mid n\in\mathcal{N})}{\Pi(E_{q,n})}=\frac{1}{q_{n}}.$
+Indeed, the conditional probability in the numerator is $\Pi(E_{q,n})/q_{n}$. Summing over $q$ gives
+(6.3)  $\mathbb{E}(W_{n}\mid n\in\mathcal{N})=\frac{M}{q_{n}},\qquad\mathbb{E}\left(\left.\frac{q_{n}W_{n}}{M}\,\right|\,n\in\mathcal{N}\right)=1.$
+The reciprocal weighting has therefore given us two exact means: $1$ for the total mass at a prime, and $M/q_{n}$ for the weight available to a surviving candidate. We next show that both quantities are usually close to their means.
+6.2. Second-moment estimates
+An expectation alone does not provide this assurance: a nonnegative random variable may usually be zero and occasionally take a large value. The variance measures its mean squared deviation from its expectation. For a random variable $Y$ with $\mathbb{E}Y=1$,
+$\operatorname{Var}(Y)=\mathbb{E}(Y-1)^{2}=\mathbb{E}Y^{2}-1.$
+Thus it suffices to bound the second moment close to $1$. Expanding the square of a sum brings in products of two weights, whose expectations are precisely the correlation ratios estimated in the preceding section.   Lemma 6.1 (Two second moments).
+Uniformly for $q\in\mathcal{R}$ and $n\in\mathcal{C}$,
+(6.4)  $\begin{split}\mathbb{E}(Z_{q}-1)^{2}&\ll(\log x)^{-90},\\
+\mathbb{E}\left(\left.\left(\frac{q_{n}W_{n}}{M}-1\right)^{2}\,\right|\,n\in\mathcal{N}\right)&\ll(\log x)^{-90}.\end{split}$      Proof.
+For distinct labels $a$ and $b$, multiplying the indicators in (6.1) gives the indicator that both groups survive. Consequently,
+$\mathbb{E}(X_{q,a}X_{q,b})=\frac{\Pi(E_{q,a}\cup E_{q,b})}{\Pi(E_{q,a})\Pi(E_{q,b})}.$
+By (5.6), (5.7) and Lemma 5.5, the average of these terms over the $q(q-1)$ ordered pairs of distinct labels is $1+O((\log x)^{-90})$. Their contribution to $\mathbb{E}Z_{q}^{2}$ is therefore
+$\frac{1}{q^{2}}\sum_{\begin{subarray}{c}0\,\leqslant\,a,b\,<\,q\\
+a\,\neq\,b\end{subarray}}\mathbb{E}(X_{q,a}X_{q,b})=\left(1-\frac{1}{q}\right)\left(1+O\left((\log x)^{-90}\right)\right).$
+The terms with $a=b$ require a separate bound. Squaring an indicator leaves it unchanged, so
+$\frac{1}{q^{2}}\sum_{a\,=\,0}^{q-1}\mathbb{E}X_{q,a}^{2}=\frac{1}{q^{2}}\sum_{a\,=\,0}^{q-1}\Pi(E_{q,a})^{-1}\leqslant x^{-1+o(1)}$
+by (5.5) and $q>x/2$. This is $o((\log x)^{-90})$. Adding the two contributions gives
+$\mathbb{E}Z_{q}^{2}\leqslant 1+O((\log x)^{-90}).$
+Since $\mathbb{E}Z_{q}=1$, the first assertion follows.
+For the second assertion, we condition throughout on $n\in\mathcal{N}$. Every group under consideration contains $n$, so the same indicator calculations give
+(6.5)  $\begin{split}q_{n}^{2}\mathbb{E}(X_{q,n}^{2}\mid n\in\mathcal{N})&=\frac{q_{n}}{\Pi(E_{q,n})},\\
+q_{n}^{2}\mathbb{E}(X_{q,n}X_{r,n}\mid n\in\mathcal{N})&=\frac{q_{n}\Pi(E_{q,n}\cup E_{r,n})}{\Pi(E_{q,n})\Pi(E_{r,n})}\qquad(q\neq r).\end{split}$
+For example, the second identity follows by dividing the conditional joint-survival probability $\Pi(E_{q,n}\cup E_{r,n})/q_{n}$ by the two denominators in the weights, and then multiplying by $q_{n}^{2}$.
+Using (6.2), we expand the conditional second moment as
+$\mathbb{E}\left(\left.\left(\frac{q_{n}W_{n}}{M}\right)^{2}\,\right|\,n\in\mathcal{N}\right)=\frac{1}{M^{2}}\sum_{q,r\,\in\,\mathcal{R}}\frac{q_{n}^{2}\mathbb{E}(X_{q,n}X_{r,n}\mid n\in\mathcal{N})}{qr}.$
+By (6.5), for $q\neq r$ the numerator inside the sum is the conditional correlation ratio in (5.8). Its average with weights proportional to $1/(qr)$ is $1+O((\log x)^{-90})$, by the second average in Lemma 5.5 and (5.6). Hence the off-diagonal contribution is
+$\left(\frac{1}{M^{2}}\sum_{\begin{subarray}{c}q,r\,\in\,\mathcal{R}\\
+q\,\neq\,r\end{subarray}}\frac{1}{qr}\right)\left(1+O\left((\log x)^{-90}\right)\right)\leqslant 1+O\left((\log x)^{-90}\right).$
+The factor in parentheses accounts for the normalization of that auxiliary average; it is less than or equal to $1$ because $M^{2}$ includes the diagonal terms as well.
+For the diagonal terms, $q_{n}\leqslant 1$ and (5.5) give $q_{n}/\Pi(E_{q,n})\leqslant x^{o(1)}$. Also $q>x/2$, so
+$\frac{1}{M^{2}}\sum_{q\,\in\,\mathcal{R}}\frac{1}{q^{2}}\leqslant\frac{2}{xM}\ll\frac{\log x}{x},$
+where we used (4.8). The diagonal contribution is therefore
+$\frac{1}{M^{2}}\sum_{q\,\in\,\mathcal{R}}\frac{1}{q^{2}}\frac{q_{n}}{\Pi(E_{q,n})}\leqslant x^{-1+o(1)}=o\left((\log x)^{-90}\right).$
+The conditional second moment is thus less than or equal to $1+O((\log x)^{-90})$. Its conditional mean is $1$ by (6.3); subtracting the square of that mean proves the second assertion. ∎
+For later use, recall how a squared-deviation bound controls exceptional events. If $\mathbb{E}Y=1$, then for any $a>0$,
+$\mathbb{P}(|Y-1|\geqslant a)\leqslant\frac{\mathbb{E}(Y-1)^{2}}{a^{2}},$
+because $(Y-1)^{2}\geqslant a^{2}$ on the indicated event. This is Chebyshev’s inequality, and the same argument applies under a conditional probability distribution. The second estimate in (6.4) will therefore show that a surviving candidate rarely has much less than its expected weight $M/q_{n}$.
+6.3. Choosing the residue classes
+Fix the preliminary choices for the moment, so that all the weights are now known numbers. For each $q\in\mathcal{R}$ with $Z_{q}\leqslant 2$, assign probability $X_{q,a}/(2q)$ to each label $a$, and add all the remaining probability to the zero label. This is possible because
+$\sum_{a\,=\,0}^{q-1}\frac{X_{q,a}}{2q}=\frac{Z_{q}}{2}\leqslant 1.$
+If $Z_{q}>2$, choose the zero label with probability $1$. Choose independently for different $q$, conditional on the preliminary choices, and take $a_{q}$ to be the chosen class. The constants $2$ and $1/2$ ensure that the assigned probabilities have total mass less than or equal to $1$ whenever we use the group weights.
+The zero class contains no candidates: every prime factor of a member of $\mathcal{C}$ is less than or equal to $v$, whereas $q>v$. Thus the extra probability assigned to zero contributes nothing to covering $\mathcal{C}$.
+We write $\mathbb{P}(\,\cdot\mid\mathcal{N})$ for conditional probability given the entire survivor set: for each possible value $S$ of $\mathcal{N}$, this means conditioning on the event $\mathcal{N}=S$. Knowing this set determines all the weights $X_{q,a}$ and $Z_{q}$, and hence the distributions for the second-stage choices. For each candidate $n$, the conditional probability that the choice at $q$ covers it is therefore
+(6.6)  $\theta_{q,n}:=\mathbb{P}(a_{q}\equiv n\bmod q\mid\mathcal{N})=\frac{X_{q,n}}{2q}\mathbf{1}_{\{Z_{q}\leqslant 2\}}.$
+A nonempty group can receive positive selection weight only when all its members survive, in which case choosing its class covers them all.
+Discarding the group weights at primes with $Z_{q}>2$ might reduce the weight available to a candidate. Write
+$D_{n}:=\sum_{q\,\in\,\mathcal{R}}\frac{X_{q,n}}{q}\mathbf{1}_{\{Z_{q}>2\}}$
+for this discarded weight. Both $W_{n}$ and $D_{n}$ vanish if $n\notin\mathcal{N}$, and (6.6) gives
+(6.7)  $\sum_{q\,\in\,\mathcal{R}}\theta_{q,n}=\frac{W_{n}-D_{n}}{2}.$
+The sum on the left is the conditional expected number of reserve primes that cover $n$; it can be greater than $1$.
+We need to bound how much weight is discarded, not just the probability of discarding. The following estimate controls the total loss over all candidates.   Lemma 6.2 (Discarded weight).
+With expectation over the preliminary choices,
+(6.8)  $\sum_{n\,\in\,\mathcal{C}}\mathbb{E}D_{n}\ll\frac{U\#\mathcal{R}}{(\log x)^{90}}.$      Proof.
+For $z\geqslant 0$,
+$z\mathbf{1}_{\{z>2\}}\leqslant 2(z-1)^{2}.$
+For $z\leqslant 2$ this is immediate, and for $z>2$ it follows from $2(z-1)^{2}-z=(2z-1)(z-2)>0$. The first estimate in (6.4) therefore gives
+$\mathbb{E}\left(Z_{q}\mathbf{1}_{\{Z_{q}>2\}}\right)\leqslant 2\mathbb{E}(Z_{q}-1)^{2}\ll(\log x)^{-90}.$
+For a fixed $q$, the same label weight $X_{q,a}$ occurs in $D_{n}$ once for every member $n$ of $E_{q,a}$. Each group has size less than or equal to $U$ by Lemma 5.2. Interchanging the sums and grouping candidates by their classes modulo $q$ gives
+$\sum_{n\,\in\,\mathcal{C}}D_{n}=\sum_{q\,\in\,\mathcal{R}}\frac{\mathbf{1}_{\{Z_{q}>2\}}}{q}\sum_{a\,=\,0}^{q-1}\#E_{q,a}\,X_{q,a}\leqslant U\sum_{q\,\in\,\mathcal{R}}Z_{q}\mathbf{1}_{\{Z_{q}>2\}}.$
+Taking expectations and using the preceding estimate proves (6.8). ∎
+6.4. The remaining composites
+We can now estimate the number of composite candidates missed by both stages. There are three contributions: survivors with too little initial weight, survivors losing too much weight through discarding, and survivors with enough usable weight that nevertheless escape every second-stage choice. The first two will be bounded by the moment estimates; the third will be bounded using the conditional independence of the choices at the reserve primes.   Proposition 6.3 (Composite remainder).
+Let
+$R_{\mathcal{C}}:=\#\left(\mathcal{C}\cap\mathcal{N}\setminus\bigcup_{q\,\in\,\mathcal{R}}(a_{q}+q\mathbb{Z})\right).$
+Then, uniformly for $t$ in (4.12),
+(6.9)  $\mathbb{E}R_{\mathcal{C}}\ll\frac{HQ}{(\log x)^{90}}+HQ\exp\left(-\frac{M}{8Q}\right).$
+The expectation includes both the preliminary choices and the subsequent choices at primes in $\mathcal{R}$.    Proof.
+We first count survivors for which $W_{n}<M/(2q_{n})$. Conditional on $n\in\mathcal{N}$, this implies that $q_{n}W_{n}/M$ differs from its mean $1$ by more than $1/2$. Chebyshev’s inequality and (6.4) give
+$\mathbb{P}\left(\left.W_{n}<\frac{M}{2q_{n}}\,\right|\,n\in\mathcal{N}\right)\ll(\log x)^{-90}.$
+Multiplying by the survival probability $q_{n}$ and summing over candidates therefore gives
+$\sum_{n\,\in\,\mathcal{C}}\mathbb{P}\left(n\in\mathcal{N},\ W_{n}<\frac{M}{2q_{n}}\right)\ll\frac{1}{(\log x)^{90}}\sum_{n\,\in\,\mathcal{C}}q_{n}\leqslant\frac{HQ}{(\log x)^{90}}.$
+We used $\#\mathcal{C}\leqslant H$ and $q_{n}\leqslant Q$ (see (4.20)). These exceptional survivors can all be counted as uncovered, regardless of the second-stage choices.
+Next consider survivors for which $D_{n}>M/(4q_{n})$. For any nonnegative random variable $Y$ and $a>0$, the inequality $Y\geqslant a\mathbf{1}_{\{Y>a\}}$ gives Markov’s inequality $\mathbb{P}(Y>a)\leqslant\mathbb{E}Y/a$. Apply it to $D_{n}$, noting that $D_{n}=0$ when $n$ does not survive. By (6.8),
+$\sum_{n\,\in\,\mathcal{C}}\mathbb{P}\left(n\in\mathcal{N},\ D_{n}>\frac{M}{4q_{n}}\right)\leqslant\frac{4}{M}\sum_{n\,\in\,\mathcal{C}}q_{n}\mathbb{E}D_{n}\\
+\leqslant\frac{4Q}{M}\sum_{n\,\in\,\mathcal{C}}\mathbb{E}D_{n}\ll\frac{QU\#\mathcal{R}}{M(\log x)^{90}}.$
+Since $q\leqslant x$ for every $q\in\mathcal{R}$, we have $M\geqslant\#\mathcal{R}/x$. Also the definition $U=\lceil 2H/x\rceil+2$ and $H>x$ give $Ux\leqslant 2H+3x<5H$. Hence
+$\frac{QU\#\mathcal{R}}{M}\leqslant QUx\ll QH,$
+so the expected number of these exceptional survivors is also $O(HQ/(\log x)^{90})$.
+It remains to consider a preliminary outcome and a surviving $n$ satisfying both
+$W_{n}\geqslant\frac{M}{2q_{n}},\qquad D_{n}\leqslant\frac{M}{4q_{n}}.$
+For this outcome, (6.7) gives
+$\sum_{q\,\in\,\mathcal{R}}\theta_{q,n}=\frac{W_{n}-D_{n}}{2}\geqslant\frac{M}{8q_{n}}\geqslant\frac{M}{8Q}.$
+Conditional on $\mathcal{N}$, the choices at different reserve primes are independent. Thus the probability that all of them miss this $n$ is
+$\prod_{q\,\in\,\mathcal{R}}(1-\theta_{q,n})\leqslant\exp\left(-\sum_{q\,\in\,\mathcal{R}}\theta_{q,n}\right)\leqslant\exp\left(-\frac{M}{8Q}\right),$
+where we used $1-u\leqslant e^{-u}$ for $u\geqslant 0$. This is a bound for each preliminary outcome satisfying the two inequalities above. Averaging over those outcomes, whose total probability is less than or equal to $q_{n}$, bounds the probability that $n$ survives, satisfies both inequalities and remains uncovered by $q_{n}\exp(-M/(8Q))$. Summing over candidates gives
+$\sum_{n\,\in\,\mathcal{C}}q_{n}\exp\left(-\frac{M}{8Q}\right)\leqslant HQ\exp\left(-\frac{M}{8Q}\right).$
+Adding this contribution to the two exceptional contributions proves (6.9). ∎
+The factor $HQ$ bounds the expected number of preliminary survivors in $\mathcal{C}$. The first term in (6.9) accounts for inadequate or discarded weight, and the second for survivors missed despite having sufficient usable weight. Independence was needed only for the second-stage choices at different reserve primes, conditional on the preliminary sieve; no independence between the coverage events for different integers was assumed. In the final section we choose $t$ so that both terms are negligible compared with the number of mopping primes, and count the survivors outside $\mathcal{C}$ as well.
+7. Completing the covering
+We now choose the tilt so that the expected number of composite candidates left uncovered is negligible compared with the number of mopping primes. We then count the survivors outside the candidate set. The prime survivors give the main contribution, and choosing the constant $c$ sufficiently small makes this contribution less than the number of primes in $\mathcal{R}^{\prime}$.
+7.1. Choosing the tilt
+Recall that $R_{\mathcal{C}}$ counts the members of $\mathcal{C}$ left uncovered after both stages of random choices. Proposition 6.3 gives
+$\mathbb{E}R_{\mathcal{C}}\ll\frac{HQ}{(\log x)^{90}}+HQ\exp\left(-\frac{M}{8Q}\right).$
+The first term is already negligible throughout the working range of $t$. Indeed, $Q=AT^{-\tau}\leqslant 1$ and $H\ll x\log x$, so
+$\frac{HQ}{(\log x)^{90}}\ll\frac{x}{(\log x)^{89}}=o\left(\frac{x}{\log x}\right).$
+We choose $t$ to make the second term negligible as well.
+Equations (4.8) and (4.21) give
+(7.1)  $\frac{M}{Q}\asymp\frac{e^{t}}{t\log_{2}x}.$
+Also, the definition of $H$ in (4.5) and the estimate for $Q$ give $HQ\asymp xe^{-t}$, with $c$ fixed and $t$ in (4.12). Consequently,
+(7.2)  $\log\left(\frac{HQ\log x}{x}\right)=\log_{2}x-t+O(1)=\log_{2}x+O(\log_{3}x).$
+Thus it suffices to make $M/Q$ grow faster than $\log_{2}x$: the negative exponent in the remainder bound will then dominate the logarithm of the prefactor. By (7.1), a sufficient condition is
+$\frac{e^{t}}{t(\log_{2}x)^{2}}\to\infty.$
+We therefore choose
+(7.3)  $t:=2\log_{3}x+2\log_{4}x,\qquad\tau:=\frac{t}{\log x}.$
+This lies in the range (4.12) for sufficiently large $x$, since $\log_{4}x=o(\log_{3}x)$. Moreover,
+$e^{t}=(\log_{2}x)^{2}(\log_{3}x)^{2},\qquad\frac{e^{t}}{t(\log_{2}x)^{2}}=\frac{(\log_{3}x)^{2}}{t}\sim\frac{\log_{3}x}{2}.$
+In particular, (7.1) now gives $M/Q\asymp(\log_{2}x)\log_{3}x$. Using (7.2), we obtain
+$\log\left(\frac{HQ\log x}{x}\exp\left(-\frac{M}{8Q}\right)\right)=\log_{2}x+O(\log_{3}x)-\frac{M}{8Q}\to-\infty.$
+Both terms in (6.9) are therefore negligible on the required scale:
+(7.4)  $\mathbb{E}R_{\mathcal{C}}=o\left(\frac{x}{\log x}\right).$
+7.2. Counting the remaining integers
+Every preliminary survivor is $w$-rough. Thus a survivor greater than $T$ is either a prime, a member of $\mathcal{C}$, or a nonsquarefree $w$-rough composite. We have counted the uncovered members of $\mathcal{C}$. The initial interval contributes less than or equal to
+$T=\left\lfloor\frac{x}{(\log x)^{2}}\right\rfloor=o\left(\frac{x}{\log x}\right)$
+uncovered integers, regardless of the residue choices. It remains to count the primes and the nonsquarefree exceptions.   Lemma 7.1 (Survivors outside the candidate set).
+With the tilt (7.3),
+(7.5)  $\begin{split}\mathbb{E}\,\#\{\ell\in\mathcal{N}:\ell>T,\ \ell\text{ is prime}\}&=(1+o(1))\frac{AH}{\log H}\\
+&=(200e^{\gamma}c+o(1))\frac{x}{\log x}.\end{split}$
+The number of nonsquarefree $w$-rough integers less than or equal to $H$ is $o(x/\log x)$.    Proof.
+By Lemma 4.2, a prime $\ell$ in $(T,v]$ survives with probability $A\ell^{-\tau}$, while a prime in $(v,H]$ survives with probability $A$. Linearity of expectation therefore gives the exact expression
+$A\bigl(\pi(H)-\pi(v)\bigr)+A\sum_{T\,<\,\ell\,\leqslant\,v}\ell^{-\tau},$
+where the sum runs over primes. Since $\ell^{-\tau}\leqslant 1$, this differs from $A\pi(H)$ by $O(A\pi(v))$. The prime number theorem and the relations $H/x\to\infty$ and $\log H\sim\log x$ give
+$\pi(v)=o\left(\frac{H}{\log H}\right),\qquad\pi(H)\sim\frac{H}{\log H}.$
+This proves the first equality in (7.5). Substituting (4.5) and (4.17), and using $t\sim 2\log_{3}x$, gives the second. The subsequent choices at primes in $\mathcal{R}$ can only remove survivors, so the same expectation bounds the expected number of primes still requiring mopping up.
+Every nonsquarefree $w$-rough integer is divisible by $p^{2}$ for some prime $p>w$. Their number is therefore less than or equal to
+$\sum_{w\,<\,p\,\leqslant\,\sqrt{H}}\left\lfloor\frac{H}{p^{2}}\right\rfloor\leqslant H\sum_{p\,>\,w}\frac{1}{p^{2}}\ll\frac{H}{w}=o\left(\frac{x}{\log x}\right).$
+This is a bound for all such integers, so it also bounds those remaining after either stage of the sieve. ∎
+7.3. Mopping up and the main theorem
+We now combine these counts and apply the expectation criterion from Subsection 3.3 to complete the covering with the primes in $\mathcal{R}^{\prime}$.   Proof of Theorem 1.1.
+Fix $c>0$ sufficiently small that $200e^{\gamma}c<1/4$, and use the tilt (7.3). Recall that
+$\mathcal{M}=\mathcal{N}\setminus\bigcup_{q\,\in\,\mathcal{R}}(a_{q}+q\mathbb{Z})$
+is the set of integers still uncovered after both stages of random choices. The initial interval and the nonsquarefree exceptions together contribute $o(x/\log x)$ integers. By (7.4), the expected contribution from the remaining composite candidates is also $o(x/\log x)$. Adding the prime expectation from (7.5) gives
+$\mathbb{E}\,\#\mathcal{M}\leqslant(200e^{\gamma}c+o(1))\frac{x}{\log x}<\#\mathcal{R}^{\prime}$
+for all sufficiently large $x$, since (4.7) gives $\#\mathcal{R}^{\prime}\sim x/(4\log x)$. The expectation includes both stages of random choices.
+We can now apply the expectation criterion from Subsection 3.3. Some outcome therefore has $\#\mathcal{M}<\#\mathcal{R}^{\prime}$. Fix such an outcome, assign a distinct prime $p\in\mathcal{R}^{\prime}$ to each $n\in\mathcal{M}$, and choose $a_{p}\equiv n\bmod p$. Give arbitrary classes to any unused primes. These choices complete the covering:
+$\{1,\ldots,H\}\subseteq\bigcup_{p\,\leqslant\,x}(a_{p}+p\mathbb{Z}).$
+Thus $Y(x)\geqslant H$, and the definition (4.5) gives the asserted bound. ∎
+7.4. From coverings to prime gaps
+It remains to convert the covering into a gap between consecutive primes. We also check that the larger prime is less than or equal to $X$, as required by the definition of $G(X)$.   Proof of Corollary 1.2.
+For sufficiently large $X$, put $x:=(\log X)/2$ and write
+$P(x):=\prod_{p\,\leqslant\,x}p.$
+The prime number theorem gives
+(7.6)  $\log P(x)=\sum_{p\,\leqslant\,x}\log p=(1+o(1))x,\qquad P(x)=X^{1/2+o(1)}.$
+Take the residue classes just constructed. By the Chinese remainder theorem, there is an integer $m$ satisfying
+$P(x)\leqslant m<2P(x),\qquad m\equiv-a_{p}\bmod p\quad(p\leqslant x).$
+For each $1\leqslant n\leqslant H$, the covering supplies a prime $p\leqslant x$ with $n\equiv a_{p}\bmod p$. Hence $p\mid m+n$. Since $m+n>P(x)>x\geqslant p$, this divisor is proper. All the integers $m+1,\ldots,m+H$ are therefore composite.
+Let $p_{-}$ be the largest prime less than or equal to $m$, and $p_{+}$ the smallest prime greater than $m+H$. These primes are consecutive, and $p_{+}-p_{-}>H$. The prime number theorem guarantees a prime in $(u,2u]$ for all sufficiently large $u$. Since $H=o(P(x))$, it follows from (7.6) that
+$p_{+}\leqslant 2(m+H)<6P(x)=X^{1/2+o(1)}<X.$
+This gap is therefore counted by $G(X)$. Substituting $x=(\log X)/2$ into the definition of $H$ now gives
+$G(X)\geqslant H\gg\frac{x\log x}{(\log_{2}x)\log_{3}x}\asymp\frac{(\log X)\log_{2}X}{(\log_{3}X)\log_{4}X},$
+as required. ∎
+References
+[1]  Backlund, R. J. “Über die Differenzen zwischen den Zahlen, die zu den $n$ ersten Primzahlen teilerfremd sind.” Ann. Acad. Sci. Fenn. Ser. A 32(2):1–9, 1929. JFM:55.0687.01
+[2]  Banks, W., K. Ford and T. Tao. “Large prime gaps and probabilistic models.” Invent. Math. 233(3):1471–1518, 2023. doi:10.1007/s00222-023-01199-0
+[3]  Brauer, A. and H. Zeitz. “Über eine zahlentheoretische Behauptung von Legendre.” Sitzungsber. Berliner Math. Ges. 29:116–125, 1930. JFM:56.0156.02
+[4]  Brun, V. “Le crible d’Eratosthène et le théorème de Goldbach.” Videnskapsselskapets Skrifter. I. Mat.-naturv. Klasse, 1920, no. 3, pp. 1–36. https://archive.org/details/lecriblederatost00brun
+[5]  Constantinescu, P. “Large gaps between primes.” First-year project, London School of Geometry and Number Theory, 2018, 28 pp. petruconstantinescu.github.io/large_gaps.pdf
+[6]  Cramér, H. “On the order of magnitude of the difference between consecutive prime numbers.” Acta Arith. 2(1):23–46, 1936. doi:10.4064/aa-2-1-23-46
+[7]  de Bruijn, N. G. “The asymptotic behaviour of a function occurring in the theory of primes.” J. Indian Math. Soc. (N.S.) 15:25–32, 1951.
+[8]  de Bruijn, N. G. “On the number of positive integers $\leqslant x$ and free of prime factors $>y$.” Proc. Kon. Ned. Akad. Wetensch. Ser. A 54(1):50–60, 1951. doi:10.1016/S1385-7258(51)50008-2
+[9]  Dirichlet, P. G. L. “Beweis des Satzes, dass jede unbegrenzte arithmetische Progression, deren erstes Glied und Differenz ganze Zahlen ohne gemeinschaftlichen Factor sind, unendlich viele Primzahlen enthält.” 1837. Reprinted in R. Dedekind (ed.), Vorlesungen über Zahlentheorie, pp. 342–359, 1879; reissued by Cambridge University Press, Cambridge, 2013, doi:10.1017/CBO9781139237321.012
+[10]  Dupré, A. Examen d’une proposition de Legendre relative à la théorie des nombres. Mallet-Bachelier, Paris, 1859. gallica.bnf.fr/ark:/12148/bpt6k939379s
+[11]  Erdős Problems. “Proof claims.” Discussion thread for Erdős Problem #4, maintained by T. F. Bloom, accessed 13 September 2026; archived at web.archive.org.
+[12]  Erdős, P. “On the difference of consecutive primes.” Quart. J. Math. Oxford Ser. os-6(1):124–128, 1935. doi:10.1093/qmath/os-6.1.124
+[13]  Erdős, P. “Some problems on number theory.” In Proceedings of the Seventeenth Southeastern International Conference on Combinatorics, Graph Theory, and Computing (Boca Raton, FL, 1986), Congr. Numer. 54:225–244, 1986. users.renyi.hu/~p_erdos/1986-16.pdf
+[14]  Ford, K., B. Green, S. Konyagin and T. Tao. “Large gaps between consecutive prime numbers.” Ann. of Math. (2) 183(3):935–974, 2016. doi:10.4007/annals.2016.183.3.4
+[15]  Ford, K., B. Green, S. Konyagin, J. Maynard and T. Tao. “Long gaps between primes.” J. Amer. Math. Soc. 31(1):65–105, 2018. doi:10.1090/jams/876
+[16]  GPT-5.6 Sol. “A tilted residue-class construction for long prime-free intervals.” Preprint, 48 pp., 25 August 2026; archived at web.archive.org. Lean 4 formalization by B. Alexeev at github.com/plby/lean-proofs.
+[17]  Granville, A. “Harald Cramér and the distribution of prime numbers.” Scand. Actuar. J. 1995(1):12–28, 1995. doi:10.1080/03461238.1995.10413946
+[18]  Heilbronn, H. and E. Landau. “Bemerkungen zur vorstehenden Arbeit von Herrn Bochner.” Math. Z. 37:10–16, 1933. doi:10.1007/BF01474553
+[19]  Legendre, A.-M. Théorie des nombres. 3rd ed., vol. 2, Firmin Didot frères, Paris, 1830, pp. 71–79. doi:10.3931/e-rara-59737
+[20]  Maier, H. “Primes in short intervals.” Michigan Math. J. 32(2):221–225, 1985. doi:10.1307/mmj/1029003189
+[21]  Maier, H. and C. Pomerance. “Unusually large gaps between consecutive primes.” Trans. Amer. Math. Soc. 322(1):201–237, 1990. doi:10.1090/S0002-9947-1990-0972703-X
+[22]  Maier, H. and C. L. Stewart. “On intervals with few prime numbers.” J. Reine Angew. Math. 608:183–199, 2007. doi:10.1515/CRELLE.2007.057
+[23]  Maynard, J. “Large gaps between primes.” Ann. of Math. (2) 183(3):915–933, 2016. doi:10.4007/annals.2016.183.3.3
+[24]  Montgomery, H. L. and R. C. Vaughan. Multiplicative number theory I: Classical theory. Cambridge Studies in Advanced Mathematics, vol. 97, Cambridge University Press, Cambridge, 2006. doi:10.1017/CBO9780511618314
+[25]  Nyman, B. and T. R. Nicely. “New prime gaps between $10^{15}$ and $5\times 10^{16}$.” J. Integer Seq. 6(3):Article 03.3.1, 6 pp., 2003. cs.uwaterloo.ca/journals/JIS/VOL6/Nicely/nicely2.html
+[26]  OpenAI. “Improved long gaps between primes.” Preprint, 8 pp., 2026; archived at web.archive.org. Lean 4 formalization at github.com/openai/LongGapsBetweenPrimes. The paper attributes the proof to GPT-6 Astra.
+[27]  Pintz, J. “Very large gaps between consecutive primes.” J. Number Theory 63(2):286–301, 1997. doi:10.1006/jnth.1997.2081
+[28]  Pippenger, N. and J. Spencer. “Asymptotic behavior of the chromatic index for hypergraphs.” Journal of Combinatorial Theory, Series A 51(1):24–42, 1989. doi:10.1016/0097-3165(89)90074-5
+[29]  Pomerance, C. “Two methods in elementary analytic number theory.” In Number theory and applications, R. A. Mollin (ed.), pp. 135–161. NATO Adv. Sci. Inst. Ser. C: Math. Phys. Sci. 265. Kluwer Academic Publishers, Dordrecht, 1989.
+[30]  Ramaré, O. “Rankin’s trick and Brun’s sieve.” In Excursions in multiplicative number theory, pp. 251–258. Birkhäuser Advanced Texts Basler Lehrbücher, Birkhäuser, Cham, 2022. doi:10.1007/978-3-030-73169-4_25
+[31]  Rankin, R. A. “The difference between consecutive prime numbers.” J. London Math. Soc. s1-13(4):242–247, 1938. doi:10.1112/jlms/s1-13.4.242
+[32]  Rankin, R. A. “The difference between consecutive prime numbers V.” Proc. Edinburgh Math. Soc. (2) 13(4):331–332, 1963. doi:10.1017/S0013091500025633
+[33]  Ricci, G. “Ricerche aritmetiche sui polinomi, II. (Intorno a una proposizione non vera di Legendre).” Rend. Circ. Mat. Palermo 58:190–208, 1934. doi:10.1007/BF03019710
+[34]  Schönhage, A. “Eine Bemerkung zur Konstruktion grosser Primzahllücken.” Arch. Math. 14:29–30, 1963. doi:10.1007/BF01234916
+[35]  Westzynthius, E. “Über die Verteilung der Zahlen, die zu den $n$ ersten Primzahlen teilerfremd sind.” Comment. Phys.-Math. 5(25):1–37, 1931. Zbl:0003.24601
+[36]  Zeitz, H. Elementare Betrachtung über eine zahlentheoretische Behauptung von Legendre. Privatdruck, Berlin, 1930.
+Appendix A The classical Erdős–Rankin construction
+We give a detailed proof of the classical Erdős–Rankin bound, using an elementary smooth-number estimate and a greedy choice of residue classes. We first state the covering bound and deduce its consequence for prime gaps, then establish the estimate needed for the construction. We also explain how the parameter choices arise.
+Recall that $Y(x)$ is the largest nonnegative integer $y$ for which one can choose a residue class $a_{p}\bmod p$ for each prime $p\leqslant x$ so that these classes cover $\{1,\ldots,y\}$: every integer in this interval belongs to at least one of the chosen classes. We call such a family of residue classes a covering of the interval. Writing $p_{n}$ for the $n$th prime, we also put
+$G(X):=\max_{p_{n+1}\,\leqslant\,X}(p_{n+1}-p_{n}),$
+the largest gap between consecutive primes both at most $X$.
+A.1. The covering bound and its consequence for prime gaps
+The construction gives the following lower bound for the length of an interval that can be covered by one residue class modulo each prime up to $x$.   Theorem A.1.
+For all sufficiently large $x$,
+$Y(x)\gg\frac{x(\log x)(\log_{3}x)}{(\log_{2}x)^{2}}.$
+The Chinese remainder theorem converts such a covering into an interval of composite integers. Before constructing the covering, we make this passage to prime gaps explicit.   Corollary A.2.
+For all sufficiently large $X$,
+$G(X)\gg\frac{(\log X)(\log_{2}X)(\log_{4}X)}{(\log_{3}X)^{2}}.$
+Moreover, for infinitely many $n$,
+$p_{n+1}-p_{n}\gg\frac{(\log p_{n})(\log_{2}p_{n})(\log_{4}p_{n})}{(\log_{3}p_{n})^{2}}.$
+We deduce the corollary from a general transfer principle, which also preserves the leading constant in more precise covering bounds.   Proposition A.3 (From coverings to prime gaps).
+Let $F$ be an eventually positive, nondecreasing function. Suppose that, for some $\alpha\geqslant 0$ and every fixed $a>0$,
+$\frac{F(at)}{F(t)}\to a^{\alpha}\qquad(t\to\infty).$
+If $Y(x)\geqslant F(x)$ for all sufficiently large $x$, then
+$G(X)\geqslant(1-o(1))F(\log X)\qquad(X\to\infty).$
+Moreover, there is a sequence of indices $n_{j}\to\infty$ such that
+$p_{n_{j}+1}-p_{n_{j}}\geqslant(1-o(1))F(\log p_{n_{j}})\qquad(j\to\infty).$
+For this latter conclusion, it suffices that $Y(x)\geqslant F(x)$ for arbitrarily large $x$.
+The condition on $F$ is called regular variation of index $\alpha$. For example, an eventually increasing function of the form $ct^{\alpha}\prod_{j=1}^{k}(\log_{j}t)^{\beta_{j}}$, with fixed $c>0$, $k$ and real exponents $\beta_{j}$, satisfies this condition.   Proof of Proposition A.3.
+Write
+$P(x):=\prod_{p\,\leqslant\,x}p.$
+We first record the elementary relation between a covering and a prime gap. Put $y=Y(x)$, and choose residue classes $a_{p}\bmod p$, one for each prime $p\leqslant x$, covering $\{1,\ldots,y\}$.
+For each $p\leqslant x$, choose $b_{p}\not\equiv a_{p}\bmod p$. The Chinese remainder theorem gives an integer $b\in\{1,\ldots,P(x)\}$ with $b\equiv b_{p}\bmod p$ for every $p\leqslant x$. Since $b$ belongs to none of the covering classes, we have $y<b\leqslant P(x)$.
+Another application of the Chinese remainder theorem gives an integer $M$ satisfying
+$P(x)\leqslant M<2P(x),\qquad M\equiv-a_{p}\bmod p\quad(p\leqslant x).$
+For sufficiently large $x$, we have $M>x$, so every integer $M+1,\ldots,M+y$ is composite. Let $p_{n}$ be the largest prime not exceeding $M$. Then $p_{n+1}>M+y$, and hence
+$p_{n+1}-p_{n}>y.$
+Since $y<P(x)$, Bertrand’s postulate gives
+$\frac{P(x)}{2}<p_{n}<p_{n+1}<6P(x).$
+Consequently,
+(A.1)  $G(6P(x))>Y(x),$
+and the prime number theorem gives $\log p_{n}\sim\log P(x)\sim x$.
+Now fix $0<\epsilon<1$ and put $x=(1-\epsilon)\log X$. The prime number theorem gives
+$6P(x)=X^{1-\epsilon+o(1)}<X$
+for sufficiently large $X$. Since $G$ is nondecreasing, (A.1) and the assumed covering bound give
+$G(X)\geqslant G(6P(x))>Y(x)\geqslant F((1-\epsilon)\log X).$
+Regular variation therefore implies
+$\liminf_{X\to\infty}\frac{G(X)}{F(\log X)}\geqslant(1-\epsilon)^{\alpha}.$
+Letting $\epsilon$ tend to zero proves the assertion about $G(X)$.
+For the individual gaps, let $x$ tend to infinity through values for which $Y(x)\geqslant F(x)$, and use the gaps constructed above. Their left endpoints tend to infinity and satisfy $\log p_{n}\sim x$. Monotonicity and regular variation imply $F(\log p_{n})\sim F(x)$: for every fixed $0<\epsilon<1$ and sufficiently large $x$,
+$F((1-\epsilon)x)\leqslant F(\log p_{n})\leqslant F((1+\epsilon)x),$
+and division by $F(x)$ followed by passage to the limit proves the claim. Thus
+$p_{n+1}-p_{n}>Y(x)\geqslant F(x)=(1+o(1))F(\log p_{n}).$
+Passing to a subsequence with strictly increasing indices completes the proof. ∎    Proof of Corollary A.2.
+Theorem A.1 gives $Y(x)\geqslant F(x)$ for all sufficiently large $x$, where
+$F(x):=\frac{cx(\log x)(\log_{3}x)}{(\log_{2}x)^{2}}$
+for some fixed $c>0$. This function is eventually increasing and regularly varying of index $1$. Proposition A.3 gives both conclusions. ∎    Remark A.4.
+Under the stated positivity and monotonicity assumptions, regular variation can be replaced by the weaker condition
+$\lim_{\epsilon\downarrow 0}\liminf_{t\to\infty}\frac{F((1-\epsilon)t)}{F(t)}=1.$
+This is sufficient both for the passage to every sufficiently large height $X$ and for replacing $F(x)$ by $F(\log p_{n})$ when $\log p_{n}\sim x$.
+A.2. An elementary smooth-number bound
+The construction will leave two kinds of integers to be covered: primes and smooth numbers. For the latter, we need an upper bound that remains uniform as $u=\log H/\log z$ grows. The following estimate suffices.
+The proof follows Constantinescu [5, Lemma 2.3], combining Rankin’s method [31] with Mertens’ estimates and convexity. The same choice of exponent, $\sigma=1-\log u/\log z$, appears in Pomerance’s exposition [29, p. 139], where the prime number theorem gives a sharper estimate for the Euler product. In the range needed below, the bound also follows from [24, Lemma 7.5].
+Write $\Psi(H,z)$ for the number of $z$-smooth positive integers less than or equal to $H$.   Lemma A.5.
+Let $H\geqslant z\geqslant 2$, put
+$u:=\frac{\log H}{\log z},$
+and suppose that $u\geqslant 2$, $u\leqslant\log z$ and $3\log u\leqslant\log z$. Then
+$\Psi(H,z)\ll H(\log z)\exp(-u\log u+u).$
+The implied constant is absolute.    Proof.
+For $0<\sigma<1$, Rankin’s trick gives
+$\Psi(H,z)\leqslant\sum_{\begin{subarray}{c}n\,\geqslant\,1\\
+p\mid n\,\Rightarrow\,p\,\leqslant\,z\end{subarray}}\left(\frac{H}{n}\right)^{\sigma}=H^{\sigma}\prod_{p\,\leqslant\,z}\left(1-p^{-\sigma}\right)^{-1}.$
+Choose
+$\sigma:=1-\frac{\log u}{\log z}.$
+The assumption $3\log u\leqslant\log z$ gives $\sigma\geqslant 2/3$. Consequently,
+$\log\prod_{p\,\leqslant\,z}\left(1-p^{-\sigma}\right)^{-1}=\sum_{p\,\leqslant\,z}\frac{1}{p^{\sigma}}+O(1),$
+since the contribution from the second and higher powers is bounded uniformly.
+We write
+$\sum_{p\,\leqslant\,z}\frac{1}{p^{\sigma}}=\sum_{p\,\leqslant\,z}\frac{1}{p}+\sum_{p\,\leqslant\,z}\frac{p^{1-\sigma}-1}{p}.$
+Mertens’ estimates give
+$\sum_{p\,\leqslant\,z}\frac{1}{p}=\log_{2}z+O(1),\qquad\sum_{p\,\leqslant\,z}\frac{\log p}{p}=\log z+O(1).$
+For $0\leqslant t\leqslant 1$ and $c>0$, convexity gives
+$e^{ct}-1\leqslant(e^{c}-1)t.$
+Taking $c=\log u$ and $t=\log p/\log z$, we obtain
+$\sum_{p\,\leqslant\,z}\frac{p^{1-\sigma}-1}{p}\leqslant\frac{u-1}{\log z}\sum_{p\,\leqslant\,z}\frac{\log p}{p}=u+O(1),$
+where the last error is bounded because $u\leqslant\log z$. It follows that
+$\prod_{p\,\leqslant\,z}\left(1-p^{-\sigma}\right)^{-1}\ll e^{u}\log z.$
+Finally, since $\log H=u\log z$,
+$H^{\sigma}=H\exp\left(-\frac{\log u}{\log z}\log H\right)=H\exp(-u\log u).$
+Combining the last two estimates with Rankin’s trick proves the result. ∎
+A.3. Construction of the covering
+We divide the primes up to $x$ into four ranges,
+$[2,w],\qquad(w,z],\qquad(z,v],\qquad(v,x],$
+and use them in three stages. An integer is uncovered after a stage if none of the residue classes chosen so far covers it. The primes $p\leqslant v$ are the preliminary primes, their chosen classes are the preliminary classes, and removing the integers they cover from $\{1,\ldots,H\}$ is the preliminary sieve. Its survivors are the integers left uncovered after all preliminary classes have been chosen; they retain this designation even if covered later. The primes in $(v,x]$ are the reserve primes, whose classes are chosen after the preliminary sieve.
+A preliminary prime for which we prescribe $a_{p}=0$ deterministically is called a clamping prime, and its prescribed zero class a clamping class. Here we clamp the primes in the first and third ranges, restricting the possible prime factors of the integers left uncovered. The condition $H\leqslant wv$ will ensure that every such integer is either $z$-smooth or a prime greater than $v$.
+The second range is used greedily: for each prime in turn, we choose a residue class containing as many currently uncovered integers as possible. Since these integers are partitioned among $p$ residue classes, such a choice covers at least a proportion $1/p$ of them. We then repeat this procedure with the integers still uncovered. This completes the preliminary sieve.
+Finally, we assign a distinct reserve prime to each survivor and choose its class to cover that survivor. We call this operation mopping up. In the classical construction all reserve primes are held for this purpose, and we also call them mopping primes. The estimates below show that there are enough of them.   Proof of Theorem A.1.
+Fix a constant $0<\theta<1/2$. Throughout this proof, asymptotic statements refer to $x\to\infty$, with $\theta$ and the constant $c>0$ chosen below held fixed. All other parameters are functions of $x$.
+Choice of parameters. We shall prove the result with
+$\displaystyle w$ $\displaystyle:=\frac{(\log x)(\log_{3}x)}{(\log_{2}x)^{2}},$
+$\displaystyle z$ $\displaystyle:=\exp\left(\frac{\theta(\log x)(\log_{3}x)}{\log_{2}x}\right),$
+$\displaystyle v$ $\displaystyle:=\frac{x}{2},$
+$\displaystyle H$ $\displaystyle:=\left\lfloor\frac{cx(\log x)(\log_{3}x)}{(\log_{2}x)^{2}}\right\rfloor,$
+where $c>0$ is a sufficiently small constant depending only on $\theta$. For sufficiently large $x$,
+$2<w<z<v<x.$
+Moreover, if $c\leqslant 1/2$, then
+$H\leqslant wv.$
+Clamping stage. Choose $a_{p}=0$ for $p\leqslant w$ and $z<p\leqslant v$, and let $\mathcal{N}_{0}$ denote the integers in $\{1,\ldots,H\}$ left uncovered after these choices.
+Every prime factor of an integer in $\mathcal{N}_{0}$ lies in $(w,z]$ or exceeds $v$. If $n\in\mathcal{N}_{0}$ is not $z$-smooth, it therefore has a prime factor $q>v$. Write $n=qm$. If $m>1$, then $m$ has a prime factor exceeding $w$, so
+$n=qm>vw\geqslant H,$
+a contradiction. Thus $m=1$ and $n=q$ is prime. Every member of $\mathcal{N}_{0}$ is therefore either $z$-smooth or a prime in $(v,H]$, giving
+$\#\mathcal{N}_{0}\leqslant\Psi(H,z)+\pi(H)-\pi(v)\leqslant\Psi(H,z)+\pi(H).$
+Greedy stage. For any finite set $\mathcal{S}$ of integers and any prime $p$,
+$\#\mathcal{S}=\sum_{a\bmod p}\#\{n\in\mathcal{S}:n\equiv a\bmod p\}.$
+There are $p$ summands, so at least one is at least their average, $\#\mathcal{S}/p$. A residue class containing as many elements of $\mathcal{S}$ as possible therefore leaves at most $(1-1/p)\#\mathcal{S}$ uncovered.
+Starting with $\mathcal{N}_{0}$, we make such a choice successively for each prime $w<p\leqslant z$, applying it each time to the set of integers still uncovered. This completes the preliminary sieve, whose survivor set $\mathcal{N}$ thus satisfies
+$\#\mathcal{N}\leqslant\#\mathcal{N}_{0}\prod_{w\,<\,p\,\leqslant\,z}\left(1-\frac{1}{p}\right)\leqslant\left(\Psi(H,z)+\pi(H)\right)\prod_{w\,<\,p\,\leqslant\,z}\left(1-\frac{1}{p}\right).$
+By Mertens’ theorem,
+$\prod_{w\,<\,p\,\leqslant\,z}\left(1-\frac{1}{p}\right)\sim\frac{\log w}{\log z}\sim\frac{(\log_{2}x)^{2}}{\theta(\log x)(\log_{3}x)}.$
+Counting the survivors. We first estimate the contribution from the primes. Since $\log H\sim\log x$,
+(A.2)  $\pi(H)\prod_{w\,<\,p\,\leqslant\,z}\left(1-\frac{1}{p}\right)\ll\frac{H}{\log H}\frac{\log w}{\log z}\ll\frac{cx}{\log x}.$
+The implied constant may depend on $\theta$, but can be taken independent of $c$; the threshold for $x$ may depend on both.
+It remains to control the smooth integers. Put
+$u:=\frac{\log H}{\log z}.$
+Our choices give
+$u\sim\frac{\log_{2}x}{\theta\log_{3}x},\qquad\log u\sim\log_{3}x,$
+and therefore
+$u\log u=\left(\frac{1}{\theta}+o(1)\right)\log_{2}x.$
+The hypotheses of Lemma A.5 hold for sufficiently large $x$, so
+$\Psi(H,z)\ll H(\log z)(\log x)^{-1/\theta+o(1)}.$
+After the greedy stage, the contribution of these integers is at most
+(A.3)  $\displaystyle\Psi(H,z)\prod_{w\,<\,p\,\leqslant\,z}\left(1-\frac{1}{p}\right)$ $\displaystyle\ll H(\log w)(\log x)^{-1/\theta+o(1)}$
+$\displaystyle\ll\frac{x\log_{3}x}{\log_{2}x}(\log x)^{1-1/\theta+o(1)}$
+$\displaystyle=o\left(\frac{x}{\log x}\right),$
+because $\theta<1/2$.
+Mopping up. By the prime number theorem, the number of mopping primes satisfies
+$\pi(x)-\pi(v)\sim\frac{x}{2\log x}.$
+Choose $c$ sufficiently small in terms of $\theta$. Equations (A.2) and (A.3) then give
+$\#\mathcal{N}\leqslant\pi(x)-\pi(v)$
+for all sufficiently large $x$. Assign a distinct prime $p\in(v,x]$ to each $n\in\mathcal{N}$ and choose $a_{p}\equiv n\bmod p$. Give any unused primes in this range arbitrary residue classes. The resulting classes cover $\{1,\ldots,H\}$, and hence $Y(x)\geqslant H$. ∎
+A.4. Choosing the parameters
+The proof specifies the parameters at the outset. We now explain how their sizes arise from balancing the prime and smooth contributions against the supply of mopping primes. Write
+$L_{1}:=\log x,\qquad L_{2}:=\log L_{1},\qquad L_{3}:=\log L_{2}.$
+Put $H=xh$, where the enlargement factor $h$ is to be chosen. We seek an enlargement factor $h\to\infty$ in the range $h=x^{o(1)}$, so that $\log H\sim L_{1}$. Taking $v=x/2$ and $w=2h$ ensures that $H=wv$ and leaves $\asymp x/L_{1}$ mopping primes. With
+$u:=\frac{\log H}{\log z},$
+we have $\log z\sim L_{1}/u$ and $\log w\sim\log h$.
+For parameters satisfying the hypotheses of Lemma A.5, the estimates in the proof give
+$\displaystyle\frac{\pi(H)\prod_{w\,<\,p\,\leqslant\,z}\,(1-1/p)}{x/L_{1}}$ $\displaystyle\ll\frac{hu\log h}{L_{1}},$
+$\displaystyle\frac{\Psi(H,z)\prod_{w\,<\,p\,\leqslant\,z}\,(1-1/p)}{x/L_{1}}$ $\displaystyle\ll hL_{1}(\log h)\exp(-u\log u+u).$
+To leave enough mopping primes for a distinct assignment to every survivor, we keep the prime contribution below a sufficiently small fixed proportion of $x/L_{1}$. For a given $u$, this permits us to choose $h$ by
+$h\log h=\frac{\delta L_{1}}{u},$
+where $\delta>0$ is a sufficiently small fixed constant. Substituting this choice into the second bound gives
+$\frac{\Psi(H,z)\prod_{w\,<\,p\,\leqslant\,z}\,(1-1/p)}{x/L_{1}}\ll\delta\frac{L_{1}^{2}}{u}\exp(-u\log u+u).$
+Apart from the fixed factor $\delta$, the logarithm of the expression on the right is
+$2L_{2}-u\log u+u-\log u.$
+We therefore want $u\log u$ to exceed $2L_{2}$ by a sufficient margin, while keeping $u$ small enough to allow a large value of $h$.
+For fixed $\delta$, the relation $h\log h=\delta L_{1}/u$ makes $h$ decrease as $u$ increases. We therefore seek the smallest $u$ for which the smooth contribution is controlled. The threshold suggested by our bound is
+$u\log u-u+\log u=2L_{2},$
+whose solution satisfies $u\sim 2L_{2}/L_{3}$. Thus the scale of $u$ is determined by the estimates. To stay above this threshold by a fixed margin, we take
+$u=\frac{L_{2}}{\theta L_{3}},\qquad 0<\theta<\frac{1}{2},$
+with $\theta$ fixed. Then $\log u\sim L_{3}$, and the logarithmic expression above is $(2-1/\theta+o(1))L_{2}$, which tends to $-\infty$. The smooth contribution is therefore negligible compared with the number of mopping primes.
+The equation defining $h$ now becomes
+$h\log h=\delta\theta\frac{L_{1}L_{3}}{L_{2}}.$
+Taking logarithms gives $\log h+\log\log h=L_{2}-L_{3}+\log L_{3}+O(1)$, and hence $\log h\sim L_{2}$. Consequently,
+$H=xh\sim\delta\theta\frac{xL_{1}L_{3}}{L_{2}^{2}},\qquad\log z\sim\frac{\theta L_{1}L_{3}}{L_{2}}.$
+These choices satisfy the assumed parameter restrictions for sufficiently large $x$. They recover the scale used in the proof: one factor $L_{2}$ in the denominator comes from $\log h\sim\log w$, while the other, together with $L_{3}$ in the numerator, comes from the size of $u$ required to control the smooth contribution.
+This calculation explains the scale obtained from the estimates used here. Sharper smooth-number estimates improve the permissible constants without changing that scale. It does not establish an upper bound for what every construction using these four prime ranges and one mopping prime per survivor can achieve.
+A.5. A fixed choice of residue classes
+The second stage of the construction need not be greedy. Following Erdős [12], we may choose $a_{p}=-1$ for every prime $w<p\leqslant z$. The primes that survive then avoid one prescribed nonzero residue class modulo each of these primes. An upper-bound sieve shows that there are sufficiently few such integers.
+Erdős states the required estimate in [12, Lemma 1], as a consequence of Brun’s method [4]. We derive the version needed here from the following standard consequence of Selberg’s sieve, recorded in [24, Theorem 3.13]. This separates the choice of residue classes from the estimate that justifies it.   Lemma A.6 (Upper-bound sieve).
+Let $T\geqslant 4$. For each prime $p\leqslant\sqrt{T}$, let $\Omega_{p}$ be a set of residue classes modulo $p$, and write $\omega(p):=\#\Omega_{p}$. Suppose that $\omega(2)\leqslant 1$ and $\omega(p)\leqslant 2$ for $p>2$. Then
+$\#\{n\in\mathbb{N}:n\leqslant T,\ n\bmod p\notin\Omega_{p}\text{ for every }p\leqslant\sqrt{T}\,\}\ll T\prod_{p\,\leqslant\,\sqrt{T}}\left(1-\frac{\omega(p)}{p}\right),$
+with an absolute implied constant.
+Indeed, Theorem 3.13 of [24] gives an upper bound of order
+$\frac{T}{(\log T)^{2}}\prod_{p\,\leqslant\,\sqrt{T}}\left(1-\frac{\omega(p)}{p}\right)\left(1-\frac{1}{p}\right)^{-2},$
+and Mertens’ theorem gives the stated form.
+For the fixed choice $a_{p}=-1$, the relevant consequence is the following.   Lemma A.7 (Primes avoiding the fixed classes).
+Let $H\geqslant 16$ and $2\leqslant w<z\leqslant\sqrt{H}$. Define
+$\mathcal{Q}(H;w,z):=\{q\leqslant H:q\text{ is prime},\ q\not\equiv-1\bmod p\text{ for every prime }w<p\leqslant z\}.$
+Then
+$\#\mathcal{Q}(H;w,z)\ll\frac{H}{\log H}\prod_{w\,<\,p\,\leqslant\,z}\left(1-\frac{1}{p-1}\right)\ll\frac{H\log w}{(\log H)\log z},$
+with absolute implied constants.    Proof.
+For primes $p\leqslant\sqrt{H}$, take
+$\Omega_{p}:=\begin{cases}\{0,-1\}\bmod p,&w<p\leqslant z,\\
+\{0\}\bmod p,&\text{otherwise}.\end{cases}$
+Every member of $\mathcal{Q}(H;w,z)$ exceeding $\sqrt{H}$ avoids these classes. Since $w\geqslant 2$, the two classes are distinct whenever both are prescribed, and $\omega(2)=1$. Lemma A.6 therefore gives
+$\#\mathcal{Q}(H;w,z)\ll\sqrt{H}+H\prod_{p\,\leqslant\,\sqrt{H}}\left(1-\frac{1}{p}\right)\prod_{w\,<\,p\,\leqslant\,z}\frac{1-2/p}{1-1/p}.$
+The first product is $\asymp 1/\log H$ by Mertens’ theorem, while
+$\frac{1-2/p}{1-1/p}=1-\frac{1}{p-1}.$
+Moreover,
+$\prod_{w\,<\,p\,\leqslant\,z}\left(1-\frac{1}{p-1}\right)=\prod_{w\,<\,p\,\leqslant\,z}\left(1-\frac{1}{p}\right)\prod_{w\,<\,p\,\leqslant\,z}\left(1-\frac{1}{(p-1)^{2}}\right)\asymp\frac{\log w}{\log z}.$
+Here the second product is bounded above and below by positive absolute constants, since all its primes exceed $2$ and $\sum_{p\,>\,2}(p-1)^{-2}$ converges. Finally, $\log w/\log z\gg 1/\log H$, so the term $\sqrt{H}$ is absorbed into the asserted bound. ∎
+We can now give a second proof of Theorem A.1. The clamping and mopping stages are unchanged. The fixed second stage is estimated only on the primes; every smooth integer is allowed to remain. We compensate by choosing a slightly smaller smoothness cutoff.   Second proof of Theorem A.1.
+Fix a constant $0<\theta<1/3$. Throughout this proof, asymptotic statements refer to $x\to\infty$, with $\theta$ and the constant $c>0$ chosen below held fixed.
+Choice of parameters. Put
+$\displaystyle w$ $\displaystyle:=\frac{(\log x)(\log_{3}x)}{(\log_{2}x)^{2}},$
+$\displaystyle z$ $\displaystyle:=\exp\left(\frac{\theta(\log x)(\log_{3}x)}{\log_{2}x}\right),$
+$\displaystyle v$ $\displaystyle:=\frac{x}{2},$
+$\displaystyle H$ $\displaystyle:=\left\lfloor\frac{cx(\log x)(\log_{3}x)}{(\log_{2}x)^{2}}\right\rfloor,$
+where $0<c\leqslant 1/2$ will be chosen sufficiently small in terms of $\theta$. For sufficiently large $x$,
+$2<w<z<v<H,\qquad z\leqslant\sqrt{H},\qquad H\leqslant wv.$
+Clamping stage. Choose $a_{p}=0$ for primes $p\leqslant w$ and $z<p\leqslant v$, and let $\mathcal{N}_{0}$ be the set of integers in $\{1,\ldots,H\}$ left uncovered after these choices. Every prime factor of a member of $\mathcal{N}_{0}$ lies in $(w,z]$ or exceeds $v$. If $n\in\mathcal{N}_{0}$ has a prime factor $q>v$ and is composite, its complementary factor has a prime factor exceeding $w$, giving
+$n>vw\geqslant H.$
+Thus every member of $\mathcal{N}_{0}$ is either $z$-smooth or a prime in $(v,H]$.
+Fixed-residue stage. For every prime $w<p\leqslant z$, choose $a_{p}=-1$. Write
+$\mathcal{N}:=\{n\in\mathcal{N}_{0}:n\not\equiv-1\bmod p\text{ for every prime }w<p\leqslant z\}.$
+Every prime member of $\mathcal{N}$ belongs to $\mathcal{Q}(H;w,z)$. Consequently,
+$\#\mathcal{N}\leqslant\Psi(H,z)+\#\mathcal{Q}(H;w,z).$
+Counting the survivors. Since $\log H\sim\log x$ and $\log w\sim\log_{2}x$, Lemma A.7 gives
+(A.4)  $\#\mathcal{Q}(H;w,z)\ll\frac{H\log w}{(\log H)\log z}\ll\frac{cx}{\log x}.$
+The implied constant may depend on $\theta$, but can be taken independent of $c$; the threshold for $x$ may depend on both.
+For the smooth integers, put
+$u:=\frac{\log H}{\log z}.$
+Our choices give
+$u\sim\frac{\log_{2}x}{\theta\log_{3}x},\qquad\log u\sim\log_{3}x,\qquad u\log u=\left(\frac{1}{\theta}+o(1)\right)\log_{2}x.$
+The hypotheses of Lemma A.5 hold for sufficiently large $x$. Since $u=o(\log_{2}x)$, that lemma yields
+(A.5)  $\displaystyle\Psi(H,z)$ $\displaystyle\ll H(\log z)\exp(-u\log u+u)$
+$\displaystyle\ll H(\log z)(\log x)^{-1/\theta+o(1)}$
+$\displaystyle\ll x(\log x)^{2-1/\theta+o(1)}$
+$\displaystyle=o\left(\frac{x}{\log x}\right),$
+because $\theta<1/3$.
+Mopping up. By the prime number theorem, the number of mopping primes satisfies
+$\pi(x)-\pi(v)\sim\frac{x}{2\log x}.$
+Choose $c$ sufficiently small in terms of $\theta$. Equations (A.4) and (A.5) then give
+$\#\mathcal{N}\leqslant\pi(x)-\pi(v)$
+for all sufficiently large $x$. Assign a distinct prime $p\in(v,x]$ to each $n\in\mathcal{N}$ and choose $a_{p}\equiv n\bmod p$. Give any unused primes arbitrary residue classes. These choices cover $\{1,\ldots,H\}$, and hence $Y(x)\geqslant H$, as required. ∎
+A.6. Averaging over residue classes
+A third proof replaces the successive greedy choices by a single average over all choices of the second-stage residue classes. This is the argument used by Montgomery and Vaughan in [24, p. 222, proof of Lemma 7.13]. The average number of survivors is exactly the upper bound obtained by the greedy procedure, so all the subsequent estimates remain unchanged.   Lemma A.8 (Averaging over residue classes).
+Let $\mathcal{S}$ be a finite set of integers and let $\mathcal{P}$ be a finite set of primes. Put
+$Q:=\prod_{p\,\in\,\mathcal{P}}p.$
+Then
+$\frac{1}{Q}\sum_{b\bmod Q}\#\{n\in\mathcal{S}:(n-b,Q)=1\}=\#\mathcal{S}\prod_{p\,\in\,\mathcal{P}}\left(1-\frac{1}{p}\right).$
+Consequently, there are residue classes $a_{p}\bmod p$, one for each $p\in\mathcal{P}$, such that
+$\#\{n\in\mathcal{S}:n\not\equiv a_{p}\bmod p\text{ for every }p\in\mathcal{P}\}\leqslant\#\mathcal{S}\prod_{p\,\in\,\mathcal{P}}\left(1-\frac{1}{p}\right).$      Proof.
+For each fixed $n$, the difference $n-b$ runs through all residue classes modulo $Q$ as $b$ does. Exactly $\phi(Q)$ of these classes are coprime to $Q$. Interchanging the order of summation therefore gives
+$\sum_{b\bmod Q}\#\{n\in\mathcal{S}:(n-b,Q)=1\}=\sum_{n\,\in\,\mathcal{S}}\#\{b\bmod Q:(n-b,Q)=1\}=\#\mathcal{S}\phi(Q).$
+Dividing by $Q$ proves the identity. For at least one residue class $b\bmod Q$, the number of $n\in\mathcal{S}$ satisfying $(n-b,Q)=1$ is no greater than this average. Choosing $a_{p}\equiv b\bmod p$ for every $p\in\mathcal{P}\,$ proves the assertion. ∎
+By the Chinese remainder theorem, letting $b$ run through the classes modulo $Q$ runs through every possible tuple of classes modulo the primes in $\mathcal{P}$, exactly once. Thus the common representative $b$ places no restriction on the choices. The lemma selects all the classes together, without requiring any individual choice to be greedy.   Third proof of Theorem A.1.
+Fix a constant $0<\theta<1/2$. Throughout this proof, asymptotic statements refer to $x\to\infty$, with $\theta$ and the constant $c>0$ chosen below held fixed.
+Choice of parameters. Put
+$\displaystyle w$ $\displaystyle:=\frac{(\log x)(\log_{3}x)}{(\log_{2}x)^{2}},$
+$\displaystyle z$ $\displaystyle:=\exp\left(\frac{\theta(\log x)(\log_{3}x)}{\log_{2}x}\right),$
+$\displaystyle v$ $\displaystyle:=\frac{x}{2},$
+$\displaystyle H$ $\displaystyle:=\left\lfloor\frac{cx(\log x)(\log_{3}x)}{(\log_{2}x)^{2}}\right\rfloor,$
+where $0<c\leqslant 1/2$ will be chosen sufficiently small in terms of $\theta$. For sufficiently large $x$,
+$2<w<z<v<H,\qquad H\leqslant wv.$
+Clamping stage. Choose $a_{p}=0$ for primes $p\leqslant w$ and $z<p\leqslant v$, and let $\mathcal{N}_{0}$ be the set of integers in $\{1,\ldots,H\}$ left uncovered after these choices. Every prime factor of a member of $\mathcal{N}_{0}$ lies in $(w,z]$ or exceeds $v$. If $n\in\mathcal{N}_{0}$ has a prime factor $q>v$ and is composite, its complementary factor has a prime factor exceeding $w$, giving
+$n>vw\geqslant H.$
+Thus every member of $\mathcal{N}_{0}$ is either $z$-smooth or a prime in $(v,H]$, and
+$\#\mathcal{N}_{0}\leqslant\Psi(H,z)+\pi(H).$
+Averaging stage. Apply Lemma A.8 to $\mathcal{N}_{0}$ and the primes $w<p\leqslant z$. Choose the residue classes supplied by the lemma, and let $\mathcal{N}$ be the survivor set of the completed preliminary sieve. Then
+$\#\mathcal{N}\leqslant\left(\Psi(H,z)+\pi(H)\right)\prod_{w<p\leqslant z}\left(1-\frac{1}{p}\right).$
+By Mertens’ theorem,
+$\prod_{w\,<\,p\,\leqslant\,z}\left(1-\frac{1}{p}\right)\sim\frac{\log w}{\log z}\sim\frac{(\log_{2}x)^{2}}{\theta(\log x)(\log_{3}x)}.$
+Counting the survivors. Since $\log H\sim\log x$, the prime contribution satisfies
+(A.6)  $\pi(H)\prod_{w\,<\,p\,\leqslant\,z}\left(1-\frac{1}{p}\right)\ll\frac{H}{\log H}\frac{\log w}{\log z}\ll\frac{cx}{\log x}.$
+The implied constant may depend on $\theta$, but can be taken independent of $c$; the threshold for $x$ may depend on both.
+For the smooth contribution, put
+$u:=\frac{\log H}{\log z}.$
+Our choices give
+$u\sim\frac{\log_{2}x}{\theta\log_{3}x},\qquad\log u\sim\log_{3}x,\qquad u\log u=\left(\frac{1}{\theta}+o(1)\right)\log_{2}x.$
+The hypotheses of Lemma A.5 hold for sufficiently large $x$. Since $u=o(\log_{2}x)$, that lemma gives
+$\Psi(H,z)\ll H(\log z)(\log x)^{-1/\theta+o(1)}.$
+Consequently,
+(A.7)  $\displaystyle\Psi(H,z)\prod_{w\,<\,p\,\leqslant\,z}\left(1-\frac{1}{p}\right)$ $\displaystyle\ll H(\log w)(\log x)^{-1/\theta+o(1)}$
+$\displaystyle\ll\frac{x\log_{3}x}{\log_{2}x}(\log x)^{1-1/\theta+o(1)}$
+$\displaystyle=o\left(\frac{x}{\log x}\right),$
+because $\theta<1/2$.
+Mopping up. By the prime number theorem, the number of mopping primes satisfies
+$\pi(x)-\pi(v)\sim\frac{x}{2\log x}.$
+Choose $c$ sufficiently small in terms of $\theta$. Equations (A.6) and (A.7) then give
+$\#\mathcal{N}\leqslant\pi(x)-\pi(v)$
+for all sufficiently large $x$. Assign a distinct prime $p\in(v,x]$ to each $n\in\mathcal{N}$ and choose $a_{p}\equiv n\bmod p$. Give any unused primes arbitrary residue classes. These choices cover $\{1,\ldots,H\}$, and hence $Y(x)\geqslant H$, as required. ∎
+A.7. A probabilistic framework for the preliminary sieve
+The three proofs above follow the same plan. The clamping primes constrain the factorizations of the integers left uncovered, the second stage reduces their number, and the reserve primes complete the covering by mopping up. The clamping and second stages together form the preliminary sieve, using all primes $p\leqslant v$. In each proof, its survivor set $\mathcal{N}$ satisfies
+$\#\mathcal{N}\leqslant\pi(x)-\pi(v),$
+so that each survivor can be assigned a distinct reserve prime.
+This condition is sufficient, but not necessary: a single residue class modulo a reserve prime may contain several survivors. To exploit this, we need both suitable groups of congruent survivors and a way to select their classes without repeatedly covering the same integers. A larger survivor set may therefore admit an efficient covering even when its cardinality alone gives no such assurance. Using more primes in the preliminary sieve leaves fewer in reserve; changing the preliminary residue classes affects both the number and the arrangement of the survivors. The broader objective is to leave a set that can be covered with the reserve primes.
+We first place the preliminary choices in a common probabilistic framework. This recovers the averaging argument and its greedy counterpart, while allowing distributions beyond the fixed and uniform choices used above.
+Independent residue choices
+Let $\mathcal{S}$ be a finite set of integers and $\mathcal{P}$ a finite set of primes. For each $p\in\mathcal{P}$, let $\mu_{p}$ be a probability distribution on $\mathbb{Z}/p\mathbb{Z}$, so that
+$\mu_{p}(a)\geqslant 0,\qquad\sum_{a\bmod p}\mu_{p}(a)=1.$
+For an integer $n$, we write $\mu_{p}(n)$ for the mass assigned to its residue class modulo $p$. Choose the classes $a_{p}\bmod p$ independently according to these distributions. Thus the probability space and its measure are
+$\Omega:=\prod_{p\,\in\,\mathcal{P}}\mathbb{Z}/p\mathbb{Z},\qquad\mathbb{P}:=\bigotimes_{p\,\in\,\mathcal{P}}\mu_{p}.$
+For a complete choice $\mathbf{a}=(a_{p})_{p\,\in\,\mathcal{P}}\,$, put
+$\mathcal{N}(\mathbf{a}):=\{n\in\mathcal{S}:n\not\equiv a_{p}\bmod p\text{ for every }p\in\mathcal{P}\}.$
+We write $\mathcal{N}$ when the dependence on $\mathbf{a}$ is understood.   Lemma A.9 (Expected number of remaining integers).
+With the notation above,
+(A.8)  $\mathbb{E}\,\#\mathcal{N}=\sum_{n\,\in\,\mathcal{S}}\prod_{p\,\in\,\mathcal{P}}\left(1-\mu_{p}(n)\right).$
+In particular, there is a choice of the residue classes for which $\#\mathcal{N}$ is no greater than the right-hand side.    Proof.
+For a fixed $n\in\mathcal{S}$, the probability that $n\not\equiv a_{p}\bmod p$ is $1-\mu_{p}(n)$. Independence of the choices for different primes gives
+$\mathbb{P}(n\in\mathcal{N})=\prod_{p\,\in\,\mathcal{P}}\left(1-\mu_{p}(n)\right).$
+Summing over $n\in\mathcal{S}$ proves the identity. Some outcome has cardinality no greater than its expectation. ∎
+For the covering construction, take $\mathcal{S}=\{1,\ldots,H\}$ and $\mathcal{P}=\{p:p\leqslant v\}$. The primes in $(v,x]$ remain unassigned. If the expectation in (A.8) is at most $\pi(x)-\pi(v)$, the lemma supplies a realization that can be completed by individual mopping.
+The fixed, uniform and greedy choices
+A deterministic choice is represented by a distribution concentrated on one class. In particular, clamping a preliminary prime $p$ means taking $\mu_{p}(0)=1$; in the classical construction we do this for $p\leqslant w$ and $z<p\leqslant v$. Every integer removed by these choices contributes zero to (A.8). The remaining sum is over the set $\mathcal{N}_{0}$ left after clamping.
+If the second-stage distributions are uniform, so that $\mu_{p}(a)=1/p$ for $w<p\leqslant z$, then
+$\mathbb{E}\,\#\mathcal{N}=\#\mathcal{N}_{0}\prod_{w\,<\,p\,\leqslant\,z}\left(1-\frac{1}{p}\right).$
+This is the Montgomery–Vaughan averaging argument [24, p. 222], expressed through independent residue choices.
+Greedy selection gives a deterministic way to attain this bound. Suppose that some second-stage classes have been fixed, leaving a set $\mathcal{T}$, and let $\mathcal{R}$ be the set of second-stage primes still unassigned. Keep the choices at these primes uniform and independent. For $p\in\mathcal{R}$, fixing $a_{p}=a$ makes the conditional expected final count
+$\left(\#\mathcal{T}-\#\{n\in\mathcal{T}:n\equiv a\bmod p\}\right)\prod_{q\,\in\,\mathcal{R}\setminus\{p\}}\left(1-\frac{1}{q}\right).$
+The product is independent of $a$. Choosing a class containing as many members of $\mathcal{T}$ as possible therefore minimizes this conditional expectation. At least one choice gives a value no greater than the average over $a$. Repeating the procedure fixes all the classes without increasing the conditional expectation, and the final count is no greater than the original expectation. Thus the greedy proof is a derandomization of the uniform model by successive conditional expectations.
+The Erdős-inspired proof instead takes $\mu_{p}(-1)=1$ throughout the second range. In this case every choice is deterministic, and the right-hand side of (A.8) is the actual number of remaining integers. Lemma A.7 supplies the arithmetic estimate needed to bound it. The probabilistic notation accommodates this proof, but does not replace its sieve input.
+Beyond fixed and uniform choices
+The classical constructions assign sharply separated roles to the primes. Some invariably select zero, while the averaging argument selects uniformly in the second range. What if the transition were more gradual? We could favor zero without selecting it invariably, and allow the strength of this preference to depend on the prime.
+Such a choice involves a tradeoff. Selecting zero covers every multiple of the prime and no nonmultiple. Increasing the weight assigned to zero therefore makes each multiple less likely to survive, while making each nonmultiple more likely to survive, since the nonzero classes share the remaining weight equally. Decreasing the weight assigned to zero reverses these effects. The resulting set need not be smaller. The question is whether replacing some fixed zero classes by biased random choices can leave a set for which efficient final covering is easier to establish.
+Consider the family
+$\mu_{p}(0)=1-\beta_{p},\qquad\mu_{p}(a)=\frac{\beta_{p}}{p-1}\quad(a\neq 0),\qquad 0\leqslant\beta_{p}\leqslant 1.$
+Here $\beta_{p}=0$ gives clamping, $\beta_{p}=(p-1)/p$ gives uniform selection among all classes, and $\beta_{p}=1$ gives uniform selection among the nonzero classes. Values between $0$ and $(p-1)/p$ favor zero relative to the uniform distribution.
+For this family, the local survival probabilities are
+$\mathbb{P}(n\not\equiv a_{p}\bmod p)=\begin{cases}\beta_{p},&p\mid n,\\
+1-\beta_{p}/(p-1),&p\nmid n.\end{cases}$
+When its denominator is nonzero, the ratio
+$\frac{\beta_{p}}{1-\beta_{p}/(p-1)}$
+therefore measures the relative survival of multiples and nonmultiples of $p$. Rather than requiring every multiple to disappear, we may prescribe how strongly its survival is suppressed.
+A multiplicative survival law
+A particularly useful prescription is to make the relative survival probability equal to $p^{-\tau}$, where $\tau>0$. Solving
+$\frac{\beta_{p}}{1-\beta_{p}/(p-1)}=p^{-\tau}$
+gives
+$\beta_{p}=\frac{(p-1)p^{-\tau}}{p-1+p^{-\tau}}.$
+This is the tilted residue law used in [16, Section 3]. Its form ensures that each prime divisor contributes a simple multiplicative factor to the survival probability.   Lemma A.10 (Multiplicative survival law).
+Let $\mathcal{P}$ be a finite set of primes, and use the tilted distributions above independently for $p\in\mathcal{P}$. Put
+$B_{p}:=\frac{p-1}{p-1+p^{-\tau}},\qquad A:=\prod_{p\,\in\,\mathcal{P}}B_{p}.$
+For every positive integer $n$,
+$\mathbb{P}(n\not\equiv a_{p}\bmod p\text{ for every }p\in\mathcal{P})=A\prod_{\begin{subarray}{c}p\,\in\,\mathcal{P}\\
+p\mid n\end{subarray}}p^{-\tau}.$
+In particular, if $n$ is squarefree and all its prime factors belong to $\mathcal{P}$, this probability is $An^{-\tau}$.    Proof.
+If $p\nmid n$, the local survival probability is
+$1-\frac{\beta_{p}}{p-1}=1-\frac{p^{-\tau}}{p-1+p^{-\tau}}=B_{p}.$
+If $p\mid n$, it is $\beta_{p}=B_{p}p^{-\tau}$. Thus every prime contributes a factor $B_{p}$, with an additional factor $p^{-\tau}$ when it divides $n$. By independence,
+$\mathbb{P}(n\not\equiv a_{p}\bmod p\text{ for every }p\in\mathcal{P})=\prod_{\begin{subarray}{c}p\,\in\,\mathcal{P}\\
+p\nmid n\end{subarray}}B_{p}\prod_{\begin{subarray}{c}p\,\in\,\mathcal{P}\\
+p\mid n\end{subarray}}(B_{p}p^{-\tau})\\
+=A\prod_{\begin{subarray}{c}p\,\in\,\mathcal{P}\\
+p\mid n\end{subarray}}p^{-\tau}.$
+If $n$ is squarefree and all its prime factors belong to $\mathcal{P}$, the final product equals $n^{-\tau}$. ∎
+The squarefree hypothesis in the last assertion is essential: the residue condition detects whether $p$ divides $n$, but not its multiplicity. Additional deterministic clamping can be imposed at primes outside $\mathcal{P}\,$; the displayed law then applies to integers that pass those fixed choices.
+For fixed $\tau>0$, the factor $p^{-\tau}$ imposes a stronger relative penalty at larger primes. At $\tau=0$, the same formulas give uniform selection, while for each fixed prime the distribution approaches clamping as $\tau$ tends to infinity. The parameter $\tau$ may itself depend on the scale of the construction.
+The benefit is more than an interpolation between familiar choices. A local preference for zero has produced an explicit weight on the factorizations of the remaining integers. In the relevant squarefree class, integers of comparable size have comparable survival probabilities regardless of how their prime factors are distributed. This gives a tractable starting point for counting the remaining composites. Covering survivors in groups, however, also requires information about their joint survival probabilities.
+Groups of remaining integers
+The product model gives an equally direct formula for the probability that several integers all remain. For a finite set $\mathcal{T}$, write $\mathcal{T}\bmod p$ for the set of distinct residue classes represented by its members.   Lemma A.11 (Joint survival).
+Under the independent residue distributions $\mu_{p}$, for every $\mathcal{T}\subseteq\mathcal{S}$,
+$\mathbb{P}(\mathcal{T}\subseteq\mathcal{N})=\prod_{p\,\in\,\mathcal{P}}\left(1-\sum_{a\,\in\,\mathcal{T}\bmod p}\mu_{p}(a)\right).$      Proof.
+Every member of $\mathcal{T}$ escapes the selected class modulo $p$ precisely when that class lies outside $\mathcal{T}\bmod p$. This has probability $1-\sum_{a\,\in\,\mathcal{T}\bmod p}\mu_{p}(a)$. The choices for different primes are independent. ∎
+Under uniform selection, this becomes
+$\mathbb{P}(\mathcal{T}\subseteq\mathcal{N})=\prod_{p\,\in\,\mathcal{P}}\left(1-\frac{\#(\mathcal{T}\bmod p)}{p}\right).$
+Thus independence of the residue choices does not mean independence of the survival events for different integers. Their joint survival depends on the residue classes they occupy together.
+For a reserve prime $q$, a set $\mathcal{T}$ whose members are all congruent modulo $q$ can be covered by one class if it survives the preliminary sieve. The joint-survival formula allows us to estimate how often such candidate groups remain. A further argument must then show that sufficiently many groups can be selected, with at most one class per reserve prime and with controlled overlap. This is where the arrangement of the survivors enters the covering problem, beyond their number alone.
+The preliminary sieve should therefore be judged by whether its remaining set can be covered with the reserve primes. A small cardinality guarantees this in the classical argument, but more efficient covering requires information about the arrangement of the survivors. The tilted distributions provide explicit survival laws with which to study that arrangement; a further covering argument is needed to turn this information into an improvement.
+Appendix B Historical development of the Erdős–Rankin sieve
+Let $p_{n}$ be the $n$th term in the sequence of all prime numbers:
+$p_{1}=2<p_{2}=3<p_{3}=5<\cdots.$
+How large can a gap $p_{n+1}-p_{n}$ between consecutive primes be?
+B.1. From factorials to residue-class coverings
+One answer is: arbitrarily large, as can be seen from the run of composite integers
+$m!+2,\,m!+3,\,\ldots,\,m!+m.$
+But this does not yet put the size of the gap in perspective. The prime number theorem states that the number of primes less than or equal to $X$, denoted $\pi(X)$, satisfies
+$\pi(X)\sim\frac{X}{\log X}.$
+Thus the average spacing between primes up to $X$ is asymptotic to $\log X$. In particular, there are gaps below $X$ of size at least
+$(1-o(1))\log X.$
+This already beats the simple factorial construction by a logarithmic factor. Indeed, the construction above gives a gap of length about $m$ at height about $m!$, whereas the prime number theorem guarantees a gap below $m!$ of size at least
+$(1-o(1))\log(m!)\sim m\log m,$
+by Stirling’s formula.
+The factorial construction is wasteful: to make $M+k$ composite, it is enough that $M$ contain one prime divisor of $k$. Accordingly, let
+$P_{m}:=p_{1}p_{2}\cdots p_{m}.$
+If $2\leqslant k\leqslant p_{m}$, then $k$ has a prime divisor among $p_{1},\ldots,p_{m}$, and hence
+$P_{m}+2,\,P_{m}+3,\,\ldots,\,P_{m}+p_{m}$
+are all composite. The construction therefore produces a prime gap of length at least $p_{m}$. By the prime number theorem in Chebyshev’s form,
+$\log P_{m}=\sum_{p\,\leqslant\,p_{m}}\log p\sim p_{m}.$
+Hence the primorial construction produces gaps on precisely the scale supplied by the prime number theorem.
+It is not, however, the most efficient way to use the small primes. In the construction above we have made the same choice
+$M\equiv 0\bmod p$
+for every prime $p\leqslant p_{m}$. By choosing the residue class modulo each prime separately, one can do better. The following construction goes back to Legendre [19]. Let $m\geqslant 3$. By the Chinese remainder theorem, choose
+$P_{m}\leqslant M<2P_{m}$
+such that
+$\displaystyle M$ $\displaystyle\equiv-p_{m-1}$  $\displaystyle\bmod p$  $\displaystyle(p<p_{m-1}),$
+$\displaystyle M$ $\displaystyle\equiv-(p_{m-1}-1)$  $\displaystyle\bmod p_{m-1},$
+$\displaystyle M$ $\displaystyle\equiv-(p_{m-1}+1)$  $\displaystyle\bmod p_{m}.$
+The last two congruences show that $M+p_{m-1}-1$ and $M+p_{m-1}+1$ are composite, while the first shows that $M+p_{m-1}$ is divisible by every prime $p<p_{m-1}$. For every other $k\in[1,2p_{m-1}-1]$, we have
+$2\leqslant|k-p_{m-1}|\leqslant p_{m-1}-1.$
+Hence any prime divisor $p$ of $|k-p_{m-1}|$ satisfies $p<p_{m-1}$, and
+$M+k\equiv-p_{m-1}+k\equiv 0\bmod p.$
+Thus
+$M+1,\,M+2,\,\ldots,\,M+2p_{m-1}-1$
+is a run of $2p_{m-1}-1$ consecutive composite integers, lying at height comparable to $P_{m}$.
+Legendre went further and asserted that this construction was essentially optimal [19, p. 76, no. 410]. This assertion formed part of a more general claim about arithmetic progressions avoiding prescribed prime divisors, on which Legendre based an attempted proof of the infinitude of primes in every reduced arithmetic progression. Dirichlet [9] identified a gap in the argument and proved the latter theorem by different means in 1837. The validity of Legendre’s claim became the subject of the Académie des Sciences’ grand prize in mathematics for 1858; Dupré’s counterexamples appeared in 1859 [10]. Further counterexamples were given independently by Moreau and Piltz; see Ricci [33, pp. 190–191] for this early history.
+Curiously, Legendre had himself conjectured the asymptotic formula [19, p. 65, §VIII, no. 394]
+$\pi(X)\sim\frac{X}{\log X-1.08366},$
+and hence, in particular, the first-order asymptotic $\pi(X)\sim X/\log X$. Had this conjecture been available as a theorem, his construction would already have implied the existence of prime gaps asymptotically almost twice the average size. This conclusion was first obtained unconditionally by Backlund [1], who used Legendre’s construction together with the prime number theorem to show that, for every $\epsilon>0$, there are infinitely many $n$ for which
+$p_{n+1}-p_{n}>(2-\epsilon)\log p_{n}.$
+Backlund’s result appears to mark the beginning of the modern study of large prime gaps: it was the first known result showing that infinitely many gaps exceed the average spacing at their scale by a fixed factor greater than one.
+In 1930, Brauer and Zeitz [3, 36] strengthened these earlier counterexamples by proving that, for every $p_{m}\geqslant 43$, there are at least
+$2p_{m-1}+1$
+consecutive integers, each divisible by at least one of the primes $p_{1},\ldots,p_{m}$. Thus Legendre’s proposed maximum $2p_{m-1}-1$ is too small by at least two.
+Their argument already contains an idea that became characteristic of later constructions: some primes are set aside to deal with the small exceptional set left by the main construction. In modernized notation, choose an integer $A<p_{m}$, and first arrange that an odd integer $M$ is divisible by every odd prime $p\leqslant A$. Then, for $1\leqslant a\leqslant A$,
+$M\pm 2a\equiv 0\bmod p$
+whenever $a$ has an odd prime divisor $p$. The only integers not thereby forced to be divisible by one of these primes are those for which $a$ is a power of $2$:
+$M\pm 2,\,M\pm 2^{2},\,\ldots,\,M\pm 2^{k}.$
+There are only $2k=O(\log p_{m})$ such exceptional integers. Brauer and Zeitz reserve sufficiently many primes near the top of the range $p\leqslant p_{m}$ and assign one of them to each exception, choosing the corresponding residue class so that the exceptional integer is divisible by that prime. The Chinese remainder theorem then combines these choices.
+For every $\eta>0$ and all sufficiently large $m$, they thereby obtain
+$\left\lfloor(2-\eta)p_{m}\right\rfloor$
+consecutive odd integers, each having a common prime factor with $P_{m}$. The even integers between them are divisible by $2$, so this gives a run of
+$2\left\lfloor(2-\eta)p_{m}\right\rfloor-1$
+consecutive composite integers. It follows, on taking $\eta$ sufficiently small, that Backlund’s $2-\epsilon$ may be replaced by $4-\epsilon$.
+B.2. The covering problem and the transfer to prime gaps
+At this point it is useful to give names to the two quantities that have been implicit in the discussion. Let
+$G(X):=\max_{p_{n+1}\,\leqslant\,X}\,(p_{n+1}-p_{n}),$
+and let $Y(x)$ be the largest integer $y$ for which one can choose a residue class $a_{p}\bmod p$ for every prime $p\leqslant x$ such that
+$\{1,\ldots,y\}\subseteq\bigcup_{p\,\leqslant\,x}(a_{p}+p\mathbb{Z}).$
+Such a choice is a covering of the interval.
+In this notation, Legendre’s construction gives $Y(p_{m})\geqslant 2p_{m-1}-1$, while his asserted extremality would give equality. Brauer and Zeitz proved instead that $Y(p_{m})\geqslant 2p_{m-1}+1$ for every $m\geqslant 14$, and more strongly that $Y(p_{m})\geqslant(4-\epsilon)p_{m}$ for all sufficiently large $m$.
+The connection between the two functions is supplied by the Chinese remainder theorem. A choice of residue classes as in the definition of $Y(x)$ may be realized simultaneously by choosing an integer $M$ such that, for each $1\leqslant k\leqslant Y(x)$, the integer $M+k$ is divisible by some prime $p\leqslant x$. Taking $M>x$ makes every integer in this run composite. By the prime number theorem in Chebyshev’s form,
+$\log\left(\prod_{p\,\leqslant\,x}p\right)\sim x.$
+Thus a lower bound for $Y(x)$ at the scale $x$ gives a corresponding lower bound for $G(X)$ after the substitution $x\sim\log X$. We shall make this correspondence, including the relation between bounds for $G(X)$ and the older formulations in terms of infinitely many gaps $p_{n+1}-p_{n}$, precise below.
+B.3. Westzynthius and the basic sieve architecture
+Westzynthius [35] then made the decisive qualitative advance. He showed that the constant $4$ in the Brauer–Zeitz bound could be replaced by an arbitrarily large constant. More precisely, for every $\epsilon>0$ and all sufficiently large $m$,
+$Y(p_{m})\geqslant(2-\epsilon)e^{\gamma}\frac{p_{m}\log_{2}p_{m}}{\log_{3}p_{m}},$
+where $\log_{j}=\log(\log_{j-1})$ denotes the $j$-fold iterated logarithm and $\gamma$ is the Euler–Mascheroni constant, with
+$\gamma=0.577215\ldots,\qquad e^{\gamma}=1.781072\ldots.$
+The Chinese remainder theorem translates such a choice of residue classes into a run of consecutive composite integers at a height whose logarithm is asymptotic to the prime cutoff. We make this correspondence, including its formulation in terms of the record-gap function $G(X)$ and the relevant quantifiers, precise below. Consequently, for infinitely many $n$,
+$p_{n+1}-p_{n}>(2-\epsilon)e^{\gamma}\frac{\log p_{n}\log_{3}p_{n}}{\log_{4}p_{n}}.$
+Westzynthius’s proof combines restrictions on factorization with successive choices of residue classes. He assigns zero classes to a middle range of primes, leaving only offsets composed of smaller primes and offsets with a larger prime factor. On the latter set he uses the smallest primes in turn, choosing at each step a residue class containing as many of the remaining offsets as possible [35, pp. 20–21]. Such a choice is called greedy: it maximizes the number covered at the current step. Since there are $p$ residue classes modulo $p$, this removes at least a proportion $1/p$ of the offsets then remaining. The largest available primes are reserved to cover the remaining offsets individually. An elementary count bounds the offsets composed entirely of small primes; a sharper version of that count in the final section gives the constant $2e^{\gamma}$ [35, pp. 33–37].
+The following modern presentation, due to Montgomery and Vaughan [24, pp. 221–222], gives a particularly simple proof of the qualitative conclusion. It assigns zero classes also to the smallest primes, so that any integer left uncovered by the zero classes with a large prime factor must itself be prime.
+Fix a large constant $L$ and put
+$H:=\left\lfloor\frac{xL}{3}\right\rfloor.$
+Split the primes $p\leqslant x$ into the four ranges
+$p\leqslant L,\qquad L<p\leqslant L^{L},\qquad L^{L}<p\leqslant\frac{x}{3},\qquad\frac{x}{3}<p\leqslant x.$
+To prove a lower bound for $Y(x)$, we seek one residue class $a_{p}\bmod p$ for each prime $p\leqslant x$ whose union contains $\{1,\ldots,H\}$. An integer is covered by a chosen class if it belongs to that class, and is uncovered after a stage if none of the classes chosen so far covers it. We use the primes up to $v=x/3$ for the preliminary sieve, holding those in $(v,x]$ in reserve until that sieve is complete. We call these the preliminary primes and the reserve primes, respectively; the classes chosen for the preliminary primes are the preliminary classes.
+We begin by prescribing the zero class at every prime in the first and third ranges. Prescribing this class deterministically at a preliminary prime is called clamping; the prime and its prescribed class are called a clamping prime and a clamping class.
+For the primes in the first and third ranges, take
+$a_{p}=0,$
+and let $\mathcal{N}_{0}$ denote the set of integers $1\leqslant n\leqslant H$ left uncovered after these choices. Suppose that $n\in\mathcal{N}_{0}$ has a prime divisor $q>x/3$. Since $n$ has no prime divisor at most $L$, either $n=q$, or
+$n>qL>\frac{xL}{3}\geqslant H,$
+which is impossible. Hence any member of $\mathcal{N}_{0}$ having a prime factor greater than $x/3$ is itself such a prime, while every other member has all its prime factors in $(L,L^{L}]$.
+Writing $\Psi(x,y)$ for the number of positive integers at most $x$ all of whose prime factors are at most $y$, we therefore have
+$\#\mathcal{N}_{0}\leqslant\Psi(H,L^{L})+\pi(H)-\pi(x/3).$
+Since $L$ is fixed, an $L^{L}$-smooth integer is determined by finitely many prime exponents, each $O(\log H)$, so $\Psi(H,L^{L})$ grows at most like a fixed power of $\log H$. In particular, its contribution is negligible compared with the prime term:
+$\Psi(H,L^{L})=o\left(\frac{H}{\log H}\right).$
+By the prime number theorem,
+$\#\mathcal{N}_{0}\leqslant(1+o(1))\frac{x(L-1)}{3\log x}.$
+For the primes $L<p\leqslant L^{L}$, choose the residue classes independently and uniformly at random. For any fixed $n\in\mathcal{N}_{0}$, the probability of surviving all these choices is
+$\prod_{L<p\,\leqslant\,L^{L}}\left(1-\frac{1}{p}\right).$
+Hence, by linearity of expectation, there is a deterministic choice of residue classes leaving at most this proportion of $\mathcal{N}_{0}$. The greedy procedure gives the same upper bound: at each prime $p$, at most a proportion $1-1/p$ of the current set remains.
+These choices complete the preliminary sieve. We call the integers left uncovered its survivors; they retain this designation even if covered later.
+By Mertens’ theorem,
+$\prod_{L<p\,\leqslant\,L^{L}}\left(1-\frac{1}{p}\right)\sim\frac{1}{L}$
+as $L\to\infty$. Thus, on taking $L$ sufficiently large and then $x$ sufficiently large, the number of survivors of the completed preliminary sieve is less than
+$\frac{x}{2\log x}.$
+The primes in the fourth range, $x/3<p\leqslant x$, have meanwhile been left in reserve, just as in the Brauer–Zeitz construction. By the prime number theorem there are asymptotically
+$\frac{2x}{3\log x}$
+such primes. There are therefore enough reserve primes to assign a distinct one to each survivor and choose its residue class to contain that integer. We call this operation mopping up. Thus
+$Y(x)\geqslant H=\left\lfloor\frac{xL}{3}\right\rfloor.$
+Since $L$ may be taken arbitrarily large,
+$\frac{Y(x)}{x}\to\infty.$
+In this modern form, two features of this argument recur through the Erdős–Rankin constructions and their later refinements. The smallest primes are assigned the zero residue class, and the interval length is chosen so that a survivor having a prime factor in the range of reserve primes must itself be prime; the reserve primes can then be used individually on the remaining integers. At the intermediate stage, averaging over residue classes guarantees a good deterministic choice, which may equivalently be realized by a greedy selection.
+We can now make precise the correspondence between the covering function $Y(x)$, the record-gap function $G(X)$, and the older formulations in terms of individual prime gaps. Put
+$P(x):=\prod_{p\,\leqslant\,x}p.$
+Let $y=Y(x)$, and choose residue classes $a_{p}\bmod p$, for $p\leqslant x$, whose union contains $\{1,\ldots,y\}$. By the Chinese remainder theorem there is an integer $M$ with
+$x<M\leqslant x+P(x),\qquad M\equiv-a_{p}\bmod p\quad(p\leqslant x).$
+For each $1\leqslant k\leqslant y$, some prime $p\leqslant x$ satisfies $k\equiv a_{p}\bmod p$, and hence
+$M+k\equiv 0\bmod p.$
+Since $M>x$, the integers $M+1,\ldots,M+y$ are therefore all composite.
+Let $q$ be the first prime greater than $M+y$, and let $q^{\prime}$ be the preceding prime. Then $q^{\prime}\leqslant M$, so
+$q-q^{\prime}>y.$
+By Bertrand’s postulate,
+$q<2(M+y)\leqslant 2\left(x+P(x)+Y(x)\right).$
+With our convention that $G(X)$ counts gaps whose upper prime is at most $X$, this gives
+$G\left(2\left(x+P(x)+Y(x)\right)\right)>Y(x).$
+We shall also use the elementary bound
+$Y(x)<P(x).$
+Indeed, consider any choice of residue classes $a_{p}\bmod p$, one for each prime $p\leqslant x$. For each $p$, choose a residue class $b_{p}\bmod p$ distinct from $a_{p}\bmod p$. By the Chinese remainder theorem there is an integer $b$, with $1\leqslant b\leqslant P(x)$, satisfying
+$b\equiv b_{p}\bmod p\qquad(p\leqslant x).$
+This integer belongs to none of the chosen residue classes. Hence no choice of the $a_{p}$ can contain all of $\{1,\ldots,P(x)\}$.
+It follows that
+$\log\left(2\left(P(x)+x+Y(x)\right)\right)\sim\log P(x)\sim x,$
+where the second asymptotic follows from the prime number theorem in Chebyshev’s form. Thus the natural height of the gap produced at scale $x$ has logarithm asymptotic to $x$. To obtain a bound for $G(X)$ for every sufficiently large $X$, rather than only at these particular heights, we interpolate between consecutive prime values of $x$.
+There is a small point here concerning the quantifiers. Apply the preceding construction with $x=p_{m}$, and put
+$X_{m}:=2\left(p_{m}+P(p_{m})+Y(p_{m})\right).$
+Then
+$\log X_{m}\sim p_{m}.$
+By the prime number theorem, $p_{m+1}\sim p_{m}$. Since $\log X_{m}\sim p_{m}$ and $\log X_{m+1}\sim p_{m+1}$, it follows that, whenever $X_{m}\leqslant X<X_{m+1}$,
+$\log X\sim p_{m}.$
+Since $G(X)$ is nondecreasing,
+$G(X)\geqslant G(X_{m})>Y(p_{m}).$
+Consequently,
+$\frac{Y(x)}{x}\to\infty\qquad\implies\qquad\frac{G(X)}{\log X}\to\infty.$
+The older formulation in terms of individual gaps follows from the same construction. This time choose the representative of the Chinese-remainder class so that
+$P(x)\leqslant M<2P(x).$
+For sufficiently large $x$ we again have $M>x$, so $M+1,\ldots,M+Y(x)$ are composite. If $p_{n}$ is the largest prime not exceeding $M$ and $p_{n+1}$ is the first prime greater than $M+Y(x)$, then
+$p_{n+1}-p_{n}>Y(x).$
+By Bertrand’s postulate and $Y(x)<P(x)$,
+$\frac{P(x)}{2}<p_{n}<p_{n+1}<6P(x),$
+and hence
+$\log p_{n}\sim x.$
+As $x\to\infty$ the resulting gaps become arbitrarily large, so infinitely many distinct gaps occur.
+For example, Westzynthius’s estimate in its $Y(x)$-form
+$Y(x)\geqslant(2-\epsilon)e^{\gamma}\frac{x\log_{2}x}{\log_{3}x}$
+therefore yields, after an arbitrarily small adjustment of $\epsilon$,
+$p_{n+1}-p_{n}>(2-\epsilon)e^{\gamma}\frac{\log p_{n}\log_{3}p_{n}}{\log_{4}p_{n}}$
+for infinitely many $n$. The same interpolation at the primorial scales gives the corresponding uniform bound
+$G(X)\geqslant(2-\epsilon)e^{\gamma}\frac{\log X\log_{3}X}{\log_{4}X}$
+for all sufficiently large $X$.
+B.4. The Erdős–Rankin scale and smooth numbers
+Ricci [33] next combined Westzynthius’s construction with estimates from Brun’s sieve in a broader study of polynomial values. He described the sieve method as that of Brun and Rademacher; the estimate used in his argument is quoted from his own preceding memoir [33, §14]. In the special case relevant here, he claimed the improvement
+$Y(x)\gg x\log_{2}x,$
+and consequently
+$G(X)\gg(\log X)\log_{3}X.$
+This removes the factor $\log_{4}X$ from the denominator of Westzynthius’s prime-gap bound, although the proof contains a gap in its classification of the surviving integers.
+Ricci considers an integer-valued polynomial $F$ with no fixed prime divisor. His argument retains Westzynthius’s combination of factorization restrictions, greedy residue selection, and individual covering with reserve primes. The additional ingredients are sieve estimates for arguments at which $F$ has no small prime factor, and estimates for the distribution of primes modulo which $F$ has a root.
+The greedy step takes account of the polynomial’s roots. Write $h(p)$ for the number of roots of $F$ modulo $p$. The candidate arguments at this stage avoid those roots and therefore occupy only $p-h(p)$ residue classes. For each prime $p$ used in this step, Ricci chooses a class containing as many of the remaining candidates as possible, leaving at most the proportion
+$1-\frac{1}{p-h(p)}.$
+A Chinese-remainder translation then moves each selected class onto a root class of $F$ modulo the corresponding prime [33, pp. 202–203].
+The difficulty occurs in passing from this selection to a bound for all the survivors [33, pp. 203–204]. Ricci distinguishes values composed entirely of primes less than or equal to a lower cutoff from values composed entirely of primes greater than or equal to an upper cutoff. These do not exhaust the values having no prime factor between the two cutoffs: a value may contain both small and large prime factors. Such mixed values are included in Westzynthius’s large-prime-factor class, but are absent from Ricci’s count. Thus the stated bound for the number of integers requiring individual covering does not follow from the argument as written.11 1 This omission was identified by GPT-6 Astra during a review of Ricci’s argument and subsequently checked by the author.
+Erdős [12] obtained the substantially stronger bound
+$Y(x)\gg\frac{x\log x}{(\log_{2}x)^{2}},$
+and hence
+$G(X)\gg\frac{(\log X)(\log_{2}X)}{(\log_{3}X)^{2}}.$
+Although Erdős described his argument as an increase in the precision of the Brauer–Zeitz method, structurally it already resembles the later Erdős–Rankin construction: the primes are divided into ranges with different roles, the surviving integers are separated according to their factorization, and the final exceptional set is made small enough to be covered one integer at a time.
+Put
+$z:=x^{1/(20\log_{2}x)}$
+and consider an interval of length
+$H:=\frac{cx\log x}{(\log_{2}x)^{2}},$
+where $c>0$ is sufficiently small. Split the primes $p\leqslant x$ into the four ranges
+$p\leqslant\log x,\qquad\log x<p\leqslant z,\qquad z<p\leqslant\frac{x}{2},\qquad\frac{x}{2}<p\leqslant x.$
+The resemblance to the preceding qualitative construction is already visible. The fixed cutoff $L$ is replaced by the growing cutoff $\log x$, while the fixed second cutoff $L^{L}$ is replaced by $z$. The four ranges otherwise play essentially the same roles: zero residue classes at the first and third stages, a sieve acting on the primes left uncovered in the second, and a final range of primes held in reserve. The new difficulty is that the first two cutoffs now grow with $x$, so the smooth survivors require a genuine uniform estimate.
+For the first and third ranges Erdős takes the zero residue class. For the second range he takes
+$a_{p}=-1,$
+while the primes in the fourth range are left in reserve for the final exceptional set.
+After the zero residue classes have been chosen, an uncovered composite integer $n\leqslant H$ either has all its prime factors in the second range, or else would have a prime factor exceeding $x/2$. The latter is impossible unless $n$ is itself prime: any complementary factor would exceed $\log x$, and hence
+$n>\frac{x}{2}\log x>H$
+for sufficiently large $x$.
+Thus the remaining integers consist essentially of two types: integers composed entirely of primes in the second range, and primes exceeding $x/2$. Erdős treats these two sets separately.
+The primes left uncovered are treated using the second range. For every prime $\log x<p\leqslant z$, Erdős takes $a_{p}=-1$, so a prime $n$ is covered whenever
+$n\equiv-1\bmod p.$
+Thus the primes that survive this stage are precisely those for which $n+1$ has no prime divisor in $(\log x,z]$. Heuristically, the proportion of primes escaping all these residue classes is of order
+$\prod_{\log x<p\,\leqslant\,z}\left(1-\frac{1}{p-1}\right)\asymp\frac{\log_{2}x}{\log z}\asymp\frac{(\log_{2}x)^{2}}{\log x},$
+where the final comparison uses Erdős’s choice of $z$. The product has the same order as the reduction obtained by a greedy choice of residue classes; Brun’s sieve shows that, for this structured set of primes, the fixed choice $a_{p}=-1$ performs essentially as well.
+The choice of $H$ is dictated by the number of exceptions that must be left for the reserve primes. Brun’s sieve gives, schematically, at most
+$\ll H\frac{(\log_{2}x)^{2}}{(\log x)^{2}}$
+prime exceptions. The fourth range contains $\asymp x/\log x$ primes, so in order that one unused prime may be assigned to each remaining integer it is enough to require
+$H\frac{(\log_{2}x)^{2}}{(\log x)^{2}}\ll\frac{x}{\log x}.$
+This leads naturally to
+$H\asymp\frac{x\log x}{(\log_{2}x)^{2}}.$
+The smooth-number estimate required here is still elementary. Erdős divides the relevant integers according to whether they have at most or more than $10\log_{2}x$ distinct prime factors; in the first case they can be counted directly from their possible prime-power factors, while in the second case their divisor function is so large that a divisor-sum estimate makes them negligible. No uniform theory of smooth numbers is yet needed.
+Rankin [31] sharpened Erdős’s construction by allowing the smoothness threshold to grow much further. The elementary device he used, now known as Rankin’s trick,22 2 The device predates Rankin’s paper: Ramaré [30] points to its use by Heilbronn and Landau [18, p. 10] and discusses its role in sieve methods. bounds the number $\Psi(H,z)$ of $z$-smooth integers up to $H$ by
+$\Psi(H,z)\leqslant H^{\sigma}\prod_{p\,\leqslant\,z}\left(1-p^{-\sigma}\right)^{-1}\qquad(\sigma>0).$
+Indeed, if $n\leqslant H$, then $1\leqslant(H/n)^{\sigma}$; summing this inequality over the $z$-smooth integers and then removing the condition $n\leqslant H$ produces the Euler product.
+In the range needed for the construction, estimating this Euler product gives
+$\Psi(H,z)\ll H(\log z)\exp(-u\log u+u),\qquad u:=\frac{\log H}{\log z}.$
+Lemma A.5 states the precise hypotheses and gives a proof following Constantinescu [5, Lemma 2.3], using Mertens’ estimates and convexity.
+The point of this estimate is its uniformity as the smoothness threshold $z$ grows with $x$. It permits the second cutoff to be pushed to the scale
+$\log z\asymp\frac{(\log x)(\log_{3}x)}{\log_{2}x},$
+while keeping the smooth-number contribution small enough for the final assignment step. Rankin proved, more precisely, that for every $\epsilon>0$ and all sufficiently large $n$,
+$Y(p_{n})\geqslant\left(\frac{1}{3}-\epsilon\right)\frac{p_{n}(\log p_{n})(\log_{3}p_{n})}{(\log_{2}p_{n})^{2}}.$
+Consequently, in the notation used here,
+$Y(x)\geqslant\left(\frac{1}{3}-\epsilon\right)\frac{x(\log x)(\log_{3}x)}{(\log_{2}x)^{2}}$
+for all sufficiently large $x$, after adjusting $\epsilon$, and hence
+$G(X)\geqslant\left(\frac{1}{3}-\epsilon\right)\frac{(\log X)(\log_{2}X)(\log_{4}X)}{(\log_{3}X)^{2}}$
+for all sufficiently large $X$.
+The next advances left the shape of Rankin’s bound unchanged and improved only its constant. Schönhage [34] replaced Rankin’s constant $1/3$ by $e^{\gamma}/2$ through a more efficient selection of the prime moduli. In his construction the target interval has length
+$H:=\frac{cx(\log x)(\log_{3}x)}{(\log_{2}x)^{2}},$
+while the smoothness threshold is taken to be
+$z:=\exp\left(\frac{\theta(\log x)(\log_{3}x)}{\log_{2}x}\right).$
+The smooth-number estimate then available restricted Schönhage to $\theta<1/2$.
+Rankin [32] observed that de Bruijn’s estimates [7, 8] allow the same argument to be run with any fixed $0<\theta<1$. These estimates involve Dickman’s function $\rho$, the continuous function on $[0,\infty)$ determined by
+$\rho(u)=1\quad(0\leqslant u\leqslant 1),\qquad u\rho^{\prime}(u)=-\rho(u-1)\quad(u>1).$
+For fixed $u>0$, $\rho(u)$ is the limiting proportion of positive integers up to $t$ whose prime factors are all at most $t^{1/u}$, as $t\to\infty$ [24, Theorem 7.2]. De Bruijn’s estimates also apply when the smoothness parameter grows. In the range required here, writing
+$u:=\frac{\log H}{\log z},$
+they give
+$\Psi(H,z)\sim H\rho(u),\qquad\log\rho(u)\sim-u\log u.$
+For the choices above,
+$u\sim\frac{\log_{2}x}{\theta\log_{3}x},$
+and hence
+$\rho(u)=(\log x)^{-1/\theta+o(1)}.$
+Thus
+$\Psi(H,z)<\frac{H}{\log x}$
+for every fixed $0<\theta<1$ and all sufficiently large $x$. The remaining steps of Schönhage’s argument are unchanged, and letting $\theta$ approach $1$ raises the constant from $e^{\gamma}/2$ to $e^{\gamma}$.
+B.5. The classical construction in outline
+We may now collect the main ingredients into a single construction, leaving the parameters unspecified. Given a prime cutoff $x$, we seek to cover $\{1,\ldots,H\}$ by one residue class modulo each prime $p\leqslant x$, with $H$ as large as possible. A successful choice proves $Y(x)\geqslant H$. Choose cutoffs
+$2\leqslant w<z<v<x,$
+and divide the available primes into four ranges:
+$p\leqslant w,\qquad w<p\leqslant z,\qquad z<p\leqslant v,\qquad v<p\leqslant x.$
+The primes up to $v$ form the preliminary sieve, while those in $(v,x]$ are held in reserve for mopping up. For the moment, suppose that
+$H\leqslant wv.$
+Clamp the primes in the first and third ranges by prescribing $a_{p}=0$. Every prime factor of an uncovered integer then lies in $(w,z]$ or exceeds $v$. If an uncovered integer $n\leqslant H$ has a prime factor $q>v$, write $n=qm$. Were $m>1$, its prime factors would exceed $w$, giving $n>vw\geqslant H$. Thus $n=q$. The uncovered integers therefore consist of those whose prime factors all lie in $(w,z]$, together with primes in $(v,H]$; the first group includes $1$ and contains at most $\Psi(H,z)$ integers.
+The second range reduces the number of uncovered integers further. There are two natural ways to make the choices. The first treats all uncovered integers together. For each prime $w<p\leqslant z$, choose a residue class containing as many of the integers still remaining as possible. At least a proportion $1/p$ is removed at each step. Writing $\mathcal{N}$ for the survivor set of the completed preliminary sieve, we obtain, when $H\geqslant v$,
+$\#\mathcal{N}\leqslant\left(\Psi(H,z)+\pi(H)-\pi(v)\right)\prod_{w\,<\,p\,\leqslant\,z}\left(1-\frac{1}{p}\right).$
+The same bound follows by choosing the residue classes independently and uniformly at random: each integer left uncovered after clamping remains uncovered with probability equal to the displayed product, so some choice leaves no more than the expected number.
+Alternatively, one may direct the second stage at the uncovered primes alone. These are all greater than $v$, and hence occupy only nonzero residue classes modulo each prime $p\leqslant z$. A greedy choice among those classes removes at least a proportion $1/(p-1)$ of the primes still remaining. Leaving the smooth contribution unreduced in the bound gives instead
+$\#\mathcal{N}\leqslant\Psi(H,z)+\left(\pi(H)-\pi(v)\right)\prod_{w\,<\,p\,\leqslant\,z}\left(1-\frac{1}{p-1}\right).$
+Here the corresponding probabilistic choice is uniform among the nonzero residue classes. The improvement in the reduction of the prime survivors comes at the cost of leaving the smooth contribution unreduced in the bound.
+Both versions suffice to obtain the classical Erdős–Rankin order, with suitable choices of parameters. As in Erdős’s argument, a suitable sieve estimate can also justify a fixed choice of nonzero residue classes.
+The primes in $(v,x]$ have been held in reserve. If
+$\#\mathcal{N}\leqslant\pi(x)-\pi(v),$
+assign each remaining integer $n$ a distinct reserve prime $p$ and choose $a_{p}\equiv n\bmod p$. Every integer is now covered.
+The parameters balance the two contributions to the survivor bound. Increasing $z$ supplies more primes for the second stage, but also enlarges the smooth-number contribution. Increasing $w$ permits a larger $H$ under the condition $H\leqslant wv$, but shortens the second range. Increasing $v$ likewise relaxes that condition, while leaving fewer primes in reserve. The condition itself is sufficient to make every nonsmooth survivor prime; it is not intrinsic to the covering problem. Without it, additional composite survivors must be taken into account.
+This outline brings together features of the preceding arguments: the separation by factorization and final individual covering in the qualitative construction, the greedy selection used by Ricci, the growing cutoffs and sieve estimate in Erdős’s argument, and the smooth-number estimates sharpened by Rankin and de Bruijn. The classical final step requires only that the survivors be few enough. The next developments exploit their arrangement to cover more than one with each reserve prime.
+B.6. Short intervals and more efficient use of the reserve primes
+A related development concerns intervals containing unusually few or unusually many primes, rather than none at all. Maier [20] showed that the prime-number-theorem heuristic cannot hold uniformly even for intervals of polylogarithmic length. More precisely, for every fixed $\lambda>1$ there is a constant $\eta=\eta(\lambda)>0$ such that, for arbitrarily large $x$,
+$\pi\left(x+(\log x)^{\lambda}\right)-\pi(x)<(1-\eta)(\log x)^{\lambda-1},$
+while for arbitrarily large $x$ the reverse fluctuation
+$\pi\left(x+(\log x)^{\lambda}\right)-\pi(x)>(1+\eta)(\log x)^{\lambda-1}$
+also occurs.
+By this time the shape of Rankin’s bound had resisted improvement for nearly half a century. Erdős [13] offered $10,000 for a proof that the constant in Rankin’s bound could be taken arbitrarily large.
+Maier and Pomerance [21] introduced a new refinement of the final use of the reserve primes. Their arithmetic input, an averaged form of a generalized twin-prime problem, supplies many pairs of surviving integers congruent modulo a reserve prime $p$. Finding such pairs separately for many primes is not enough: the same integers might occur repeatedly. A graph-theoretic matching argument allows disjoint pairs to be assigned to distinct reserve primes, for a positive proportion of those primes. Each selected prime therefore covers two previously uncovered integers. This raised the constant in Rankin’s bound from $e^{\gamma}$ to
+$c_{0}e^{\gamma},$
+where $c_{0}=1.31256\ldots$ is the positive solution of
+$\frac{4}{c_{0}}-e^{-4/c_{0}}=3.$
+Pintz [27] strengthened the combinatorial step by a probabilistic argument, obtaining an essentially optimal matching in which almost all of the relevant reserve primes cover two survivors. He thereby raised the constant further to $2e^{\gamma}$.
+Maier and Stewart [22] later gave a result interpolating between these short-interval irregularities and the classical construction of a prime-free interval. In particular, for every $\epsilon>0$ there are arbitrarily large $x$ for which the interval $(x,x+\log x\log_{2}x]$ contains at most
+$(1+\epsilon)\frac{(\log_{3}x)^{2}}{\log_{4}x}$
+primes. Consequently, after an arbitrarily small adjustment of $\epsilon$, the prime gaps meeting such an interval have average length at least
+$(1-\epsilon)\frac{(\log x)(\log_{2}x)(\log_{4}x)}{(\log_{3}x)^{2}}.$
+In particular, at least one of these gaps has Erdős–Rankin size. Thus the classical large-gap phenomenon sits inside a broader irregularity: on suitable intervals substantially longer than a single exceptional gap, primes may occur with an average spacing of the same order as the largest gaps produced by the Erdős–Rankin construction.
+B.7. The 2014 breakthrough: many survivors per prime
+In 2014, seventy-six years after Rankin’s paper, the order of his bound was finally surpassed. Maynard [23] and, independently, Ford, Green, Konyagin and Tao [14] proved that the constant multiplying the Erdős–Rankin scale can be made arbitrarily large. Both extended the principle of Maier and Pomerance beyond pairs, using residue classes containing many surviving primes. Their arithmetic inputs differed: Ford, Green, Konyagin and Tao used results on arithmetic progressions of primes, while Maynard used multidimensional sieve weights to find classes containing many primes.
+Later that year, Ford, Green, Konyagin, Maynard and Tao combined these ideas with an efficient hypergraph covering argument [15]. They proved
+$G(X)\gg\frac{(\log X)(\log_{2}X)(\log_{4}X)}{\log_{3}X}.$
+Their construction gives, at the level of the finite covering problem,
+$Y(x)\gg\frac{x(\log x)(\log_{3}x)}{\log_{2}x}.$
+Here the combinatorial selection becomes decisive. Regard the survivors as vertices and the sets covered by individual residue classes as edges of a hypergraph. One must choose at most one class for each reserve prime, while keeping overlaps small enough that most of the coverage is useful. The authors achieve this by adapting the Rödl nibble method underlying a theorem of Pippenger and Spencer [28]: classes are selected in successive small random rounds, with later choices adjusted to account for earlier coverage. Their version accommodates classes containing different numbers of survivors and reduces the overlap losses in the earlier independent random selections.
+B.8. Structured survivors and short translates
+Two recent unrefereed manuscripts, discussed on the Erdős Problems forum [11], claim further improvements, and both depart more sharply from the preceding Erdős–Rankin strategy. Two features had persisted through the earlier constructions. First, the preliminary sieve was designed largely to leave as few survivors as possible, with composite survivors treated as an exceptional set to be made negligible. Second, the construction remained within the finite covering problem $Y(x)$: every divisibility condition ultimately came from one chosen residue class modulo a prime $p\leqslant x$.
+The first manuscript, attributed to GPT-5.6 Sol [16], relaxes the first of these principles. Its preliminary random sieve gives a bias to the zero residue, chosen so that the survival probabilities of rough composites retain a particularly simple multiplicative structure. This makes it possible to treat the surviving composites as a resource rather than merely as an exceptional set to be eliminated: they can be organized into residue-class blocks and many of them covered at once. The surviving primes are handled separately using the Maynard weight and the hypergraph covering machinery of Ford, Green, Konyagin, Maynard and Tao. In this sense, the number of preliminary survivors is no longer the only quantity to optimize: a somewhat larger but more structured survivor set may be easier to cover than a smaller unstructured one. The manuscript claims
+$Y(x)\gg\frac{x\log x}{\log_{3}x},\qquad G(X)\gg\frac{(\log X)(\log_{2}X)}{\log_{4}X}.$
+Theorem 1.1 isolates the contribution of the tilt and its associated covering of composite survivors. Covering the surviving primes individually already gives
+$Y(x)\gg\frac{x\log x}{(\log_{2}x)\log_{3}x},$
+which exceeds the classical Erdős–Rankin scale by a factor of $(\log_{2}x)/(\log_{3}x)^{2}$, although it remains below the Ford–Green–Konyagin–Maynard–Tao scale. Thus the structured treatment of composite survivors yields an unbounded improvement over the classical bound without Maynard sieve weights or a hypergraph covering theorem. This separates its contribution from that of covering prime survivors in groups.
+A second manuscript released by OpenAI [26], which attributes the proof to GPT-6 Astra, breaks the second restriction instead. It begins with an essentially classical Erdős–Rankin sieve using primes up to $x$, leaving a sparse set $S$ of uncovered integers. After fixing the resulting congruences modulo $P(x)$, it varies the resulting interval through translates by multiples of $P(x)$. These translations preserve all of the divisibility conditions already imposed by the primes $p\leqslant x$, while auxiliary primes larger than $x$ are used to make every remaining integer composite simultaneously. The manuscript thereby claims
+$G(X)\gg\frac{(\log X)(\log_{2}X)^{2}(\log_{4}X)}{(\log_{3}X)^{2}}.$
+This is therefore not an improved lower bound for the classical covering function $Y(x)$. Sol remains within that covering problem but changes the structure of the survivor set; Astra retains a more classical preliminary sieve but escapes the restriction to primes at most $x$ by exploiting an additional translation parameter and auxiliary larger primes.
+B.9. Conjectures, computation, and quantitative summary
+The results surveyed above give lower bounds for the largest prime gaps. A conjectural benchmark is the quadratic-logarithmic scale: Cramér’s conjecture is commonly stated as the upper bound
+$G(X)\ll(\log X)^{2},$
+and this scale is widely expected to describe the true order of magnitude of $G(X)$. Even the preceding claimed improvements remain far below it.
+The leading constant is less clear. Cramér’s probabilistic model [6] suggests the stronger prediction
+$\limsup_{X\to\infty}\frac{G(X)}{(\log X)^{2}}=1.$
+The model selects each integer $n\geqslant 3$ independently with probability $1/\log n$ to represent a prime. It captures many features of prime spacings remarkably well, but it does not fully reflect the congruence restrictions imposed by the small primes. Granville [17] showed that taking those restrictions into account changes the prediction for the most extreme gaps: the same heuristic reasoning points instead to infinitely many gaps of size at least
+$\left(2e^{-\gamma}+o(1)\right)(\log p)^{2}.$
+Here
+$e^{-\gamma}=0.561459\ldots,\qquad 2e^{-\gamma}=1.122918\ldots.$
+This challenges the constant $1$ in the stronger prediction, while remaining compatible with a quadratic-logarithmic order of magnitude.
+A conditional route to gaps of this order is supplied by Banks, Ford and Tao [2]. They show that a sufficiently strong averaged form of the Hardy–Littlewood prime tuples conjecture implies
+$G(X)\gg(\log X)^{2}.$
+Their argument deduces the existence of large gaps from estimates for prime tuples, without first obtaining a corresponding lower bound for $Y(x)$.
+Their probabilistic model also relates the predicted size of the largest gaps to an extremal interval-sieve problem. Under a further conjecture about that problem, it predicts
+$G(X)\sim 2e^{-\gamma}(\log X)^{2}.$
+The precise asymptotic therefore remains uncertain.
+A striking numerical example was reported by Nyman and Nicely [25]: the gap of length $1132$ following the prime $p=1693182318746371$ gives
+$\frac{1132}{(\log p)^{2}}=0.9206385885\ldots.$
+Even this gap falls short of $(\log p)^{2}$, and further still of $2e^{-\gamma}(\log p)^{2}$. Such computations illustrate the scale of the conjectures, though finite data cannot decide between their asymptotic predictions.
+The enormous distance between what is proved, what has been observed computationally, and what is conjectured is one reason the subject has remained fertile. The problem begins with the elementary observation that consecutive composite numbers can be manufactured by congruences, but making those congruences efficient enough to produce a record gap has repeatedly required new ideas from sieve theory, the distribution of primes, probabilistic combinatorics, and the arithmetic of smooth numbers.
+The progression of the main quantitative bounds is summarized in Table 1. To keep the formulas compact, put
+$\mathcal{R}(t):=\frac{t(\log t)(\log_{3}t)}{(\log_{2}t)^{2}}.$
+(Here $\mathcal{R}$ denotes a function, unrelated to the set of reserve primes denoted by $\mathcal{R}$ in the main text.) Thus $\mathcal{R}(x)$ is the classical Rankin scale for the covering function, while
+$\mathcal{R}(\log X)=\frac{(\log X)(\log_{2}X)(\log_{4}X)}{(\log_{3}X)^{2}}$
+is the corresponding Erdős–Rankin scale for prime gaps.
+Appendix C AI assistance, provenance and verification
+The theorem, proof and much of the exposition in this paper were generated through an extended dialogue with ChatGPT (OpenAI; model displayed as GPT-6 Astra), drawing on the tilted sieve of GPT-5.6 Sol [16]. The author posed the questions, supplied source material, worked through the proposed arguments, and shaped the exposition. He takes responsibility for the paper but does not claim the theorem or proof as his own mathematical discovery. The purpose of the paper is to make this part of the tilted sieve accessible to other readers.
+C.1. Mathematical development
+This paper grew out of discussions for a related project, still in preparation, concerning the classical Erdős–Rankin construction and the use of probability distributions to shape the integers left by a preliminary sieve. The author asked what could be obtained from GPT-5.6 Sol’s tilt and covering of composite survivors without using Maynard sieve weights or a hypergraph covering theorem. The request specified the bound stated in Theorem 1.1 and a proposed strategy developed in the preceding discussions. GPT-6 Astra supplied a detailed proof and adapted the construction to establish that bound.
+The underlying power tilt and inverse-probability selection of composite groups come from [16]. The model adapted these ideas to a shorter interval, chose parameters, and supplied the estimates and the assembly of the covering. At this interval length, whole residue classes of composite candidates can serve as groups, and prime survivors can be covered individually. These contributions are credited to the model as an adaptation of GPT-5.6 Sol’s method; no claim of historical novelty rests on the model’s description of its output.
+The author subsequently worked through the argument in detail. He requested explanations of probability identities, local expansions, divisor counts, correlation estimates, and the choice of parameters, and checked calculations as the exposition developed. He identified ambiguities and missing explanations, revised terminology and notation, and directed the organization of the proof. The model supplied successive drafts and elaborations in response. The finished presentation therefore incorporates many exchanges beyond the initial proposed proof.
+C.2. Exposition and appendices
+The same assistance was used in preparing the historical survey, the expositions of the classical Erdős–Rankin construction, and the general probabilistic framework. It included locating and comparing references, discussing mathematical arguments, drafting proofs and explanatory passages, suggesting notation and organization, and identifying possible errors or omissions. Its role extended well beyond language editing.
+In reviewing the historical sources, GPT-6 Astra also identified the omitted mixed-factor case in Ricci’s survivor count [33, pp. 203–204], discussed in the historical appendix. The author subsequently checked this observation against Ricci’s argument.
+The author supplied sources, questioned proposed accounts and arguments, selected the material to retain, and revised the text to suit the intended audience. Descriptions of established results are attributed to the mathematical sources cited in the paper. This declaration was also drafted with AI assistance.
+C.3. Verification and responsibility
+The author’s checking included working through the calculations and deductions in the main proof and requesting intermediate steps where the reasoning was unclear. Model-assisted discussion formed part of that process. Agreement by a model with an argument is not itself evidence of correctness; the justification for the results is the proof presented in the paper.
+No language model is listed as an author. The named author takes full responsibility for the mathematical claims, exposition, citations, and other contents of the paper. This responsibility is distinct from the attribution of the mathematical development described above.
+C.4. Supporting records
+The ancillary files prompt.txt and response.txt contain plain-text extracts of the initial request for the simplified construction and the model’s response. Editorial notes describe the changes made to prepare these extracts, including the omission of formatting instructions and references to unpublished work. The response retains its original mathematical content and presentation, apart from the removal of references to lemmas outside the extract. No corrections or improvements from the subsequent revisions have been incorporated.
+The request followed earlier mathematical discussion and already specified the target bound and a proposed proof strategy. These files therefore document a starting point for the present exposition, not the full development of its underlying ideas. The extended discussions, checking, and revisions that followed are not reproduced. Readers may use the prompt to explore similar questions themselves, but the outcome depends on the model, the supplied context, and the particular run; the files do not establish that the same argument can be regenerated from the prompt alone.           Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

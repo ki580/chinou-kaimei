@@ -1,0 +1,747 @@
+Limit points of normalized prime gaps              Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction and main results
+1.1 Proof of Corollary
+1.2 Proof of Corollary
+1.3 Outline of the proof of Theorem
+1.4 Notations
+2 Modified Bombieri-Vinogradov Theorem
+3 Chen’s sieve upper bound for prime pairs
+4 Modified Maynard-Tao sieve
+5 Proof of Theorem
+6 A correction to the proofs of Lemmata  and .
+References      License: arXiv.org perpetual non-exclusive license   arXiv:1811.03008v3 [math.NT] 02 Mar 2021
+Limit points of normalized prime gaps   Jori Merikoski  Address: Department of Mathematics and Statistics, University of Turku, FI-20014 University of Turku, Finland  Email address: jori.e.merikoski@utu.fi  Abstract.
+We show that at least 1/3 of positive real numbers are in the set of limit points of normalized prime gaps. More precisely, if $p_{n}$ denotes the $n$th prime and $\mathbb{L}$ is the set of limit points of the sequence $\{(p_{n+1}-p_{n})/\log p_{n}\}_{n=1}^{\infty},$ then for all $T\geq 0$ the Lebesque measure of $\mathbb{L}\cap[0,T]$ is at least $T/3.$ This improves the result of Pintz (2015) that the Lebesque measure of $\mathbb{L}\cap[0,T]$ is at least $(1/4-o(1))T,$ which was obtained by a refinement of the previous ideas of Banks, Freiberg, and Maynard (2015). Our improvement comes from using Chen’s sieve to give, for a certain sum over prime pairs, a better upper bound than what can be obtained using Selberg’s sieve. Even though this improvement is small, a modification of the arguments Pintz and Banks, Freiberg, and Maynard shows that this is sufficient. In addition, we show that there exists a constant $C$ such that for all $T\geq 0$ we have $\mathbb{L}\cap[T,T+C]\neq\emptyset,$ that is, gaps between limit points are bounded by an absolute constant.  Contents
+1 Introduction and main results
+2 Modified Bombieri-Vinogradov Theorem
+3 Chen’s sieve upper bound for prime pairs
+4 Modified Maynard-Tao sieve
+5 Proof of Theorem
+6 A correction to the proofs of Lemmata  and .
+References
+1. Introduction and main results
+The Prime Number Theorem tells us that the gap $p_{n+1}-p_{n}$ between consecutive primes is asymptotically $\log p_{n}$ on average ($p_{n}$ denotes the $n$th prime). It is therefore reasonable to consider the distribution of the normalized prime gaps $(p_{n+1}-p_{n})/\log p_{n};$ by heuristics given by Cramér’s model we expect that for all $b>a\geq 0$
+(1.1)  $\displaystyle\frac{1}{N}\bigg\{n\leq N:\,(p_{n+1}-p_{n})/\log p_{n}\in[a,b]\bigg\}\sim\int_{a}^{b}e^{-u}\,du,\quad\quad N\to\infty.$
+That is, we expect the sequence of normalized prime gaps to satisfy a Poisson distribution (cf. Soundararajan’s account [18] for details). Gallagher [8] has shown this to be true assuming a sufficiently uniform version of the Hardy-Littlewood conjecture.
+To approach (1.1), consider the following conjecture of Erdös [5]: if $\mathbb{L}$ denotes the set limit points of the sequence $\{(p_{n+1}-p_{n})/\log p_{n}\}_{n=1}^{\infty},$ then $\mathbb{L}=[0,\infty].$ By the 1931 result of Westzynthius [19] we know that $\infty\in\mathbb{L},$ and from the seminal work of Goldston, Pintz and Yıldırım [10] it follows that $0\in\mathbb{L}.$ Besides $0$ and $\infty$ no other real number is known to be in $\mathbb{L}$.
+It is known that $\mathbb{L}$ has a positive Lebesque measure (Erdös [5] and Ricci [17]). Goldston and Ledoan [9] extended the method of Erdös to show that intervals of certain specific form, e.g. $[1/8,2]$, contain limit points. In addition, Pintz [15] has shown that there is an ineffective constant $c$ such that $[0,c]\subseteq\mathbb{L}$ (by applying the ground-breaking work of Zhang [21] on bounded gaps between primes).
+Note that $\mathbb{L}$ is Lebesque-measurable since it is a closed set. Hildebrand and Maier [11] showed that there exists a positive constant $c$ such that the Lebesque measure of $\mathbb{L}\cap[0,T]$ is at least $cT$ for all sufficiently large $T$. Following the breakthrough of Maynard [12] on bounded gaps between primes, it was proved by Banks, Freiberg and Maynard [2] that this holds with $c=1/8-o(1),$ that is, asymptotically at least 1/8 of positive real numbers are limit points. Pintz [14] improved this to $c=1/4-o(1)$ by modifying the argument of [2]; this was shown by Pintz for more general normalizations also. This was then extended to more general and especially larger normalizing factors than $\log p_{n}$ by Freiberg and Baker [1], by combining the arguments with the work of Ford, Green, Konyagin, Maynard, and Tao [6] on long prime gaps.
+For clarity we only consider the set of limit points $\mathbb{L}$ with the logarithmic normalization as defined above. Our main results are deduced from the following   Theorem 1.
+Let $\beta_{1}\leq\beta_{2}\leq\beta_{3}\leq\beta_{4}$ be any real numbers. Then
+$\displaystyle\mathbb{L}\cap\{\beta_{j}-\beta_{i}:\,\,1\leq i<j\leq 4\}\neq\emptyset.$
+The proof of this will be given in Section 5. We note that [2, Theorem 1.1] gives this for nine real numbers in place of four, and [14, Theorem 1] is the same but for five real numbers. Using the same argument as in the proof of [2, Corollary 1.2] this implies that the Lebesque measure of $\mathbb{L}\cap[0,T]$ is $\geq(1/3-o(1))T$ as $T\to\infty$, where the $o(1)$ is ineffective. Using a more elaborate construction based on similar ideas we will show below   Corollary 2.
+For all $T>0$ we have
+$\displaystyle\mu(\mathbb{L}\cap[0,T])\geq T/3,$
+where $\mu$ denotes the Lebesque measure on $\mathbb{R}$.
+Another way to approach the conjecture that $\mathbb{L}=[0,\infty]$ would be to show that for any given positive real $x$ we can find a limit point close to $x$; using Theorem 1, we will show below that gaps between limit points are bounded by an absolute (ineffective) constant (note that this actually follows already from [2, Theorem 1.1], as is evident from the proof):   Corollary 3.
+There exists a constant $C\geq 0$ such that for all $T\geq 0$ we have
+$\displaystyle\mathbb{L}\cap[T,T+C]\neq\emptyset.$
+In the language of combinatorics, a set $A\subseteq[0,\infty]$ is called syndetic if there is a constant $C$ such that every interval of length $C$ intersects with $A$ (cf. [3], for example). Thus, Corollary 3 can be rephrased as saying that the set of limit points $\mathbb{L}$ is syndetic.   Remark 1.
+By similar ideas as in the work of Baker and Freiberg [1], one can extend our results to other normalizations of prime gaps, replacing $\log p_{n}$ by a function which can grow somewhat quicker than the logarithm (cf. [1, Theorem 6.2] for what normalizations are allowed). We have restricted our attention to the logarithmic normalization to avoid having to define cumbersome notation, with the hope that this makes the article more accessible.
+1.1. Proof of Corollary 2
+Corollary 2 follows from combining Theorem 1 with the following general proposition:   Proposition 4.
+Let $k\geq 2$ and let $\mathbb{B}\subseteq[0,\infty)$ be any Lebesque-measurable set satisfying the following property: for any real numbers $\beta_{1}\leq\beta_{2}\leq\cdots\leq\beta_{k}$ we have
+$\displaystyle\mathbb{B}\cap\{\beta_{j}-\beta_{i}:\,\,1\leq i<j\leq k\}\neq\emptyset.$
+Then for any $T>0$ we have
+$\displaystyle\mu(\mathbb{B}\cap[0,T])\geq T/(k-1).$      Proof.
+For any $m\geq 2$ and for any real numbers $\beta_{1},\dots,\beta_{m}$, define the set of differences
+$\displaystyle\Delta(\beta_{1},\dots,\beta_{m}):=\{\beta_{j}-\beta_{i}:\,\,1\leq i<j\leq m\}.$
+For any $\epsilon>0,$ let us inductively define increasing sequences of real numbers $r_{j}$ and $s_{j}$ as follows: set $r_{0}=s_{0}=0,$ and for $j>0$, having defined $r_{0},\dots,r_{j-1}$ and $s_{0},\dots,s_{j-1},$ let
+$\displaystyle S_{j}=S_{j}(r_{0},\dots,r_{j-1}):=\{s>r_{j-1}:\,\Delta(r_{0},r_{1},\dots,r_{j-1},s)\cap\mathbb{B}=\emptyset\},\quad\quad s_{j}:=\inf S_{j},$
+and pick any $r_{j}\in S_{j}$ with $r_{j}\in[s_{j},s_{j}+\epsilon).$ Then by the assumption on $\mathbb{B}$ for some $\ell\leq k-1$ we have $s_{\ell}=\infty$ (i.e. $S_{\ell}=\emptyset$), and we stop there and set $r_{\ell}=\infty$.
+We now note the following property which holds for all $j\in\{0,1,\dots,\ell-1\}:$ since $s_{j+1}$ is the infimum of $S_{j+1}$, for any $t\in[r_{j},s_{j+1})$ we have $\Delta(r_{0},r_{1},\dots,r_{j},t)\cap\mathbb{B}\neq\emptyset$. Since $\Delta(r_{0},r_{1},\dots,r_{j})\cap\mathbb{B}=\emptyset,$ this implies that
+$\displaystyle[r_{j},s_{j+1})\subseteq\bigcup_{i=0}^{j}(\mathbb{B}+r_{i}).$
+Hence, for all $t\in(r_{j},s_{j+1}]$ we have by sub-additivity
+(1.2)  $\displaystyle\mu([r_{j},t))=\mu\bigg([r_{j},t)\cap\bigcup_{i=0}^{j}(\mathbb{B}+r_{i})\bigg)\leq\sum_{i=0}^{j}\mu\left([r_{j},t)\cap(\mathbb{B}+r_{i})\right).$
+Let $T>0.$ Then there is some $\lambda\leq\ell-1$ with $T\in(r_{\lambda},r_{\lambda+1}]$ (since $r_{\ell}=\infty$). Denote $\tilde{T}=\min\{T,s_{\lambda+1}\}$. Then, by using $r_{j}<s_{j}+\epsilon$, we have
+$\displaystyle\mu([0,T))=\sum_{j=0}^{\lambda-1}\mu([r_{j},r_{j+1}))+\mu([r_{\lambda},T))\leq(\lambda+1)\epsilon+\sum_{j=0}^{\lambda-1}\mu([r_{j},s_{j+1}))+\mu([r_{\lambda},\tilde{T})).$
+By using (1.2) for all of the summands we get
+$\displaystyle T=\mu([0,T))$ $\displaystyle\leq(\lambda+1)\epsilon+\sum_{j=0}^{\lambda-1}\sum_{i=0}^{j}\mu([r_{j},s_{j+1})\cap(\mathbb{B}+r_{i}))+\sum_{i=0}^{\lambda}\mu([r_{\lambda},\tilde{T})\cap(\mathbb{B}+r_{i}))$
+$\displaystyle\leq(\lambda+1)\epsilon+\sum_{j=0}^{\lambda-1}\sum_{i=0}^{j}\mu([r_{j},r_{j+1})\cap(\mathbb{B}+r_{i}))+\sum_{i=0}^{\lambda}\mu([r_{\lambda},T)\cap(\mathbb{B}+r_{i}))$
+$\displaystyle=(\lambda+1)\epsilon+\sum_{i=0}^{\lambda}\bigg(\sum_{j=i}^{\lambda-1}\mu([r_{j},r_{j+1})\cap(\mathbb{B}+r_{i}))+\mu([r_{\lambda},T)\cap(\mathbb{B}+r_{i}))\bigg)$
+$\displaystyle=(\lambda+1)\epsilon+\sum_{i=0}^{\lambda}\mu([r_{i},T)\cap(\mathbb{B}+r_{i}))$
+$\displaystyle=(\lambda+1)\epsilon+\sum_{i=0}^{\lambda}\mu([0,T-r_{i})\cap\mathbb{B})\leq(\lambda+1)\epsilon+(\lambda+1)\mu([0,T)\cap\mathbb{B}).$
+Hence, for any $T>0$ we have $\mu([0,T)\cap\mathbb{B})\geq T/(\lambda+1)-\epsilon\geq T/(k-1)-\epsilon$ by using $\lambda+1\leq\ell\leq k-1$. Since $\epsilon>0$ can be made arbitrarily small, we have $\mu([0,T)\cap\mathbb{B})\geq T/(k-1).$ ∎
+1.2. Proof of Corollary 3
+Corollary 3 follows from Theorem 1 using the following general proposition. This is also proved in the work of Bergelson, Furstenberg, and Weiss [3, Section 1, second paragraph] but we give our own different proof of this.   Proposition 5.
+Let $\mathbb{B}\subseteq[0,\infty)$ be any set satisfying the following property: there exists an integer $k\geq 2$ such that for any real numbers $\beta_{1}\leq\beta_{2}\leq\cdots\leq\beta_{k}$ we have
+$\displaystyle\mathbb{B}\cap\{\beta_{j}-\beta_{i}:\,\,1\leq i<j\leq k\}\neq\emptyset.$
+Then there exists a constant $C\geq 0$ (ineffective) such that for all $T\geq 0$ we have
+$\displaystyle\mathbb{B}\cap[T,T+C]\neq\emptyset.$
+To prove this proposition we first prove the following weaker version:   Lemma 6.
+Let $\mathbb{B}\subseteq[0,\infty)$ satisfy the assumptions of Proposition 5. Let $w$ be any given function such that $w(T)\to\infty$ as $T\to\infty,$ and $w(T)>0$ for $T>0.$ Then there exists a constant $C,$ depending only on the choice of $w,$ such that for all $T>C$ we have
+$\displaystyle\mathbb{B}\cap[T-w(T),T]\neq\emptyset.$      Proof.
+Define
+$\displaystyle\mathcal{A}:=\{A>0:\,\,\mathbb{B}\cap[A-w(A),A]=\emptyset\}.$
+Suppose that the conclusion of the lemma is not true, so that $\mathcal{A}$ is unbounded. Then we can choose $A_{1},A_{2},\dots,A_{k-1}\in\mathcal{A}$ such that
+(1.3)   $\displaystyle A_{1}<A_{2}<\cdots<A_{k-1},$
+(1.4)   $\displaystyle w(A_{1})<w(A_{2})<\cdots<w(A_{k-1})\quad\text{and}$
+(1.5)   $\displaystyle A_{j}<w(A_{j+1})\quad\text{for}\quad j=1,2,\dots,k-1.$
+Define $k$ real numbers by $\beta_{0}:=0$ and $\beta_{j}:=A_{j}$ if $j=1,2,\dots k-1.$ Then by (1.4) and (1.5) we have $\beta_{i}<w(A_{j})$ if $1\leq i<j\leq k-1.$ Hence,
+$\displaystyle\{\beta_{j}-\beta_{i}:\,\,0\leq i<j\leq k-1\}\subseteq\bigcup_{j=1}^{k-1}[A_{j}-w(A_{j}),A_{j}].$
+But by assumption we also have
+$\displaystyle\mathbb{B}\cap\{\beta_{j}-\beta_{i}:\,\,0\leq i<j\leq k-1\}\neq\emptyset,$
+which gives a contradiction. ∎
+Proof of Proposition 5. Suppose that no such constant $C$ exists. This implies that for every $C$ there are arbitrarily large $A$ such that $\mathbb{B}\cap[A-C,A]=\emptyset$. Hence, it is possible to find a strictly increasing sequence of positive real numbers $A_{n}\to\infty$ as $n\to\infty,$ such that
+$\displaystyle\mathbb{B}\cap[A_{n}-n,A_{n}]=\emptyset$
+for all $n\geq 1.$ Fix any such sequence $A_{n}$ and define a step function $w$ by setting (with $A_{0}=0$)
+$\displaystyle w(A)=n\quad\text{for}\quad A\in(A_{n-1},A_{n}]\quad\text{for any}\,\,n\geq 1.$
+Then $w(A)\to\infty$ as $A\to\infty$, and there are arbitrarily large $A$ such that $\mathbb{B}\cap[A-w(A),A]=\emptyset,$ namely $A=A_{n}$ for any $n\geq 1$. This is a contradiction with Lemma 6. ∎
+1.3. Outline of the proof of Theorem 1
+The proof of Theorem 1 will occupy us for the remainder of the article; our proof builds heavily on the earlier work of Banks, Freiberg and Maynard [2], and the refinement of Pintz [14] to their argument. We now give an informal outline of the basic ideas and indicate our modifications to them.
+A finite set of integers $\mathcal{H}$ is said to be admissible if for every prime $p$ the set $\mathcal{H}$ avoids at least one residue class modulo $p$, that is, if
+$\displaystyle\bigg|\bigg\{n\,\,(p):\,\prod_{h\in\mathcal{H}}(n+h)\equiv 0\quad(p)\bigg\}\bigg|<p.$
+Let $N$ be large and suppose we are given an admissible $K$-tuple $\mathcal{H}=\{h_{1},\dots,h_{K}\}$ with $h_{j}\leq C\log N$ for all $j$ for some large $C.$ Then by a variant of the Erdös-Rankin construction (cf. [2, Section 5]), one can show that there is an integer $b$ and a smooth modulus $W<N^{\epsilon}$ such that for any $N<n\leq 2N$ with $n\equiv b\,(W),$ if there are prime numbers in the interval $[n,n+C\log N]$, then they must belong to the set $n+\mathcal{H}$.
+By using the Maynard-Tao sieve, we can show that there exists $N<n\leq 2N$ with $n\equiv b\,(W)$ such that $n+\mathcal{H}$ contains prime numbers once $K=|\mathcal{H}|$ is large enough. Furthermore, suppose that we have a partition $\mathcal{H}=\mathcal{H}_{1}\cup\mathcal{H}_{2}\cup\cdots\cup\mathcal{H}_{M}$ into $M$ sets of equal size. Then we can show that there exists a constant $A$ such that for any integer $a\geq 1,$ if $M=\lceil Aa\rceil+1,$ then for at least $a+1$ distinct indices $j$ the set $n+\mathcal{H}_{j}$ contains a prime number. That is, the prime numbers that we find by the Maynard-Tao sieve are not too much concentrated on any particular set $n+\mathcal{H}_{j}.$
+The constant $A$ is determined by how well we can control sums over prime pairs; more precisely, it is the best constant so that for all distinct $h,h^{\prime}\in\mathcal{H}$ we can show the bound
+(1.6)  $\displaystyle\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv b\,(W)\end{subarray}}1_{\mathbb{P}}(n+h)1_{\mathbb{P}}(n+h^{\prime})\bigg(\sum_{\begin{subarray}{c}d_{1},\dots,d_{K}\\
+d_{i}|n+h_{i}\end{subarray}}\lambda_{d_{1},\dots,d_{K}}\bigg)^{2}\leq(A+o(1))X,$
+where $X$ is the expected main term and $\lambda_{d_{1},\dots,d_{K}}$ are sieve weights of Maynard-Tao type supported on $d_{1}\cdots d_{K}\leq N^{\delta}$ for some small $\delta>0$. In [2, Section 4], Selberg’s upper bound sieve is used to show this for $A=4.$ We improve this to $A=3.99$ by using Chen’s sieve [4], [13] (cf. Proposition 12 below).
+The reason why this small improvement is sufficient is as follows: we choose $a=100$ so that $\lceil 3.99a\rceil+1=4a,$ and partition our tuple
+$\displaystyle\mathcal{H}=\mathcal{H}_{1}\cup\mathcal{H}_{2}\cup\mathcal{H}_{3}\cup\mathcal{H}_{4},\quad\quad\quad\quad\mathcal{H}_{i}=\bigcup_{j=1}^{a}\mathcal{H}_{ij},\quad i\in\{1,2,3,4\}.$
+Then we find $N<n\leq 2N$ with $n\equiv b\,(W)$ such that for at least $a+1$ distinct $(i,j)$ the set $n+\mathcal{H}_{ij}$ contains a prime number. Thus, by the pigeon-hole principle we must have at least two indices $i\neq i^{\prime}$ such that both $n+\mathcal{H}_{i},n+\mathcal{H}_{i^{\prime}}$ contain primes. By the restriction $n\equiv b\,(W)$ given by the modified Erdös-Rankin construction, we then know that there are two consecutive primes, one in $n+\mathcal{H}_{i}$ and one in $n+\mathcal{H}_{i^{\prime}},$ for some $i\neq i^{\prime}.$ For $\beta_{1}\leq\beta_{2}\leq\beta_{3}\leq\beta_{4}$ as in Theorem 1, it is then enough to choose $\mathcal{H}_{i}$ so that for all $h\in\mathcal{H}_{i}$ we have $h=(\beta_{i}+o(1))\log N.$ From this argument we see that the exact numerical value of $A=3.99$ is not important, what matters is that $A$ is strictly less than $4.$
+To show the bound (1.6) with $A=3.99,$ we require a Bombieri-Vinogradov type equidistribution result for primes, where the moduli run over multiples of $W<N^{\epsilon}.$ The possibility of exceptional zeros of $L$-functions causes some technical problems, but the result [2, Theorem 4.2] turns out to be sufficient. Since we are using Chen’s sieve, we also need to extend this to almost-primes; this is done in Section 2. In Section 3 we apply Chen’s sieve to obtain the required bound (1.6) for prime pairs (Proposition 12). We then state and prove in Section 4 the precise version of the Maynard-Tao sieve which we will use (Proposition 18), and in Section 5 we prove our main result Theorem 1.   Remark 2.
+By the same argument, if we could show the bound (1.6) with any constant $A<3$ in place of $3.99,$ we would obtain Theorem 1 with sequence of four real numbers replaced by three. This in turn would give that $\mu(\mathbb{L}\cap[0,T])\geq T/2.$ Similarly, if we had (1.6) with any constant $A<2$ in place of $3.99,$ we could show that $\mathbb{L}=[0,\infty],$ which is the conjecture of Erdös. However, by the parity principle this should be just as hard as obtaining a lower bound for such a sum over prime pairs, which would immediately imply $\mathbb{L}=[0,\infty]$ (cf. [7, Chapter 16] for a quantitative version due to Bombieri of the parity principle).
+1.4. Notations
+We use the following asymptotic notations: for positive functions $f,g,$ we write $f\ll g$ or $f=\mathcal{O}(g)$ if there is a constant $C$ such that $f\leq Cg.$ $f\asymp g$ means $g\ll f\ll g.$ The constant may depend on some parameter, which is indicated in the subscript (e.g. $\ll_{\epsilon}$). We write $f=o(g)$ if $f/g\to 0$ for large values of the variable.
+In general, $C$ stands for some large constant, which may not be the same from place to place. For variables we write $n\sim N$ meaning $N<n\leq eN$ (an $e$-adic interval), and $n\asymp N$ meaning $N/C<n<CN$ (a $C^{2}$-adic interval) for some constant $C>1$ which is large enough depending on the situation. If not otherwise stated the symbols $p,q,r$ denote primes and $d,k,\ell,m,n$ denote integers.
+For a statement $E$ we denote by $1_{E}$ the characteristic function of that statement. For a set $A$ we use $1_{A}$ to denote the characteristic function of $A,$ so that $1_{\mathbb{P}}$ will denote the characteristic function of primes.
+We define $P(w):=\prod_{p\leq w}p,$ and for any integer $d$ we write $P^{-}(d):=\min\{p:\,p|d\},$ $P^{+}(d):=\max\{p:\,p|d\}.$ The $k$-fold divisor function is denoted by $\tau_{k}(d).$ We denote the ceiling function by $\lceil\cdot\rceil$, that is, $\lceil x\rceil$ is the smallest integer $n\geq x.$
+Overall we use similar notations as in [2], especially when we use the Maynard-Tao sieve; these are recalled in the text as needed.
+Acknowledgements
+I am grateful to my supervisor Kaisa Matomäki for support and comments. I also express my gratitude to Emmanuel Kowalski for helpful comments as well as for hospitality during my visit to ETH Zürich. I wish to thank James Maynard for bringing the article [2] to my attention. I also wish to thank Pavel Zorin-Kranich for useful suggestions and the anonymous referee for comments. During the work the author was supported by a grant from the Magnus Ehrnrooth Foundation.
+2. Modified Bombieri-Vinogradov Theorem
+As was outlined above, we need to show an upper bound of type (1.6) for prime pairs, where the modulus $W$ can be as large as $N^{\epsilon}.$ For this purpose we require a modified version of the Bombieri-Vinogradov Theorem. Before stating this we need the following lemma on exceptional zeros of Dirichlet $L$-functions (this is [2, Lemma 4.1]):   Lemma 7.
+Let $T\geq 3$ and $P\geq T^{1/\log_{2}T}.$ For a sufficiently small constant $c>0,$ there is at most one modulus $q\leq T$ with $P^{+}(q)\leq P$ and one primitive character $\chi$ modulo $q$ such that the function $L(s,\chi)$ has a zero in the region
+$\displaystyle\Re(s)\geq 1-\frac{c}{\log P},\quad\quad|\Im(s)|\leq\exp\bigg(\log P/\sqrt{\log T}\bigg).$
+If such a character $\chi$ mod $q$ exists, then it is real, $L(s,\chi)$ has at most one zero in the above region, which is then real and simple, and
+$\displaystyle P^{+}(q)\gg\log q\gg\log_{2}T.$
+Fix a constant $c>0$ for which the above lemma holds. Similarly as in [2], if such an exceptional modulus $q\leq T$ exists with $P=T^{1/\log_{2}T}$, we define
+(2.1)  $\displaystyle Z_{T}=P^{+}(q),$
+and we set $Z_{T}=1$ if no such modulus exists. We then have the following variant of the Bombieri-Vinogradov Theorem (this is [2, Theorem 4.2]):   Proposition 8.
+(Modified Bombieri-Vinogradov). Let $N>2$ and fix constants $C>0,$ $\epsilon>0,$ and $\delta>0$. Let $q_{0}<N^{\epsilon}$ be a square-free integer with $P^{+}(q_{0})<N^{\epsilon/\log_{2}N}.$ Then for $\epsilon$ small enough we have
+$\displaystyle\sum_{\begin{subarray}{c}q\leq N^{1/2-\delta}\\
+q_{0}|q\\
+(q,Z_{N^{2\epsilon}})=1\end{subarray}}\max_{(a,q)=1}\bigg|\sum_{\begin{subarray}{c}n\leq N\\
+n\equiv a\,(q)\end{subarray}}\Lambda(n)\,-\frac{1}{\phi(q)}\sum_{\begin{subarray}{c}n\leq N\end{subarray}}\Lambda(n)\bigg|\,\ll_{\delta,C}\,\frac{N}{\phi(q_{0})\log^{C}N}.$
+From the proof of [2, Theorem 4.2] we obtain the following lemma, which we require for the proof of Proposition 11 below:   Lemma 9.
+With the same notations and assumptions as in Proposition 8 we have
+(2.2)  $\displaystyle\sup_{\begin{subarray}{c}A,B\\
+AB\leq N^{1/2-\delta}\\
+A\leq q_{0}\end{subarray}}\sum_{\begin{subarray}{c}A<a\leq 2A\\
+a|q_{0}\end{subarray}}\sum_{\begin{subarray}{c}B\leq b\leq 2B\\
+(b,q_{0}Z_{N^{2\epsilon}})=1\end{subarray}}\frac{1}{\phi(b)}\sideset{}{{}^{\prime}}{\sum}_{\chi\,\,(ab)}\bigg|\sum_{n\leq N}\Lambda(n)\chi(n)\bigg|\,\ll_{C}\frac{N}{\log^{C}N},$
+where $\Sigma^{\prime}$ denotes the sum over primitive characters modulo $ab.$
+Since we plan to apply Chen’s sieve, we also require a similar equidistribution result for almost-primes. To prove such a result we require the large sieve for multiplicative characters, which follows from Theorem 9.10 of [7]:   Lemma 10.
+(Large sieve for multiplicative characters). For any sequence $c_{n}$ of complex numbers and for any $M,N\geq 1$ we have
+$\displaystyle\sum_{q\leq Q}\frac{q}{\phi(q)}\sideset{}{{}^{\prime}}{\sum}_{\chi\,\,(q)}\bigg|\sum_{M<n\leq M+N}c_{n}\chi(n)\bigg|^{2}\,\leq\,(Q^{2}+N)\sum_{n}|c_{n}|^{2}.$
+To state the equidistribution result for almost-primes, we need to set up some notation: fix $0<\alpha<1/2,$ and let $N^{\alpha}\ll A_{1}\ll N^{1-\alpha}$, for sufficiently large $N.$ Define
+(2.3)  $\displaystyle\Lambda_{0}(n):=(f\ast g)(n),$
+where $f(m)=1_{\mathbb{P}}(m)(\log m)1_{m\leq A_{1}},$ and $g$ is any function such that $|g(n)|\,\ll 1,$ and $g(n)\neq 0$ only if $P^{-}(n)\geq N^{\alpha}$ and $n\asymp N/A_{1}$. Note that then $\Lambda_{0}(n)$ is supported on almost-primes $n\ll N$.
+We then have that Proposition 8 holds also with $\Lambda(n)$ replaced by $\Lambda_{0}(n)$:   Proposition 11.
+(Modified Bombieri-Vinogradov for almost-primes). Let $N>2$ and fix constants $C>0,$ $\epsilon>0,$ and $\delta>0$. Let $q_{0}<N^{\epsilon}$ be a square-free integer with $P^{+}(q_{0})<N^{\epsilon/\log_{2}N}.$ Let $\Lambda_{0}(n)$ be as in (2.3). Then for all small enough $\epsilon$ we have
+$\displaystyle\sum_{\begin{subarray}{c}q\leq N^{1/2-\delta}\\
+q_{0}|q\\
+(q,Z_{N^{2\epsilon}})=1\end{subarray}}\max_{(a,q)=1}\bigg|\sum_{\begin{subarray}{c}n\equiv a\,(q)\end{subarray}}\Lambda_{0}(n)\,-\frac{1}{\phi(q)}\sum_{\begin{subarray}{c}n\end{subarray}}\Lambda_{0}(n)\bigg|\,\ll_{\delta,C}\,\frac{N}{\phi(q_{0})\log^{C}N}.$      Proof.
+The basic idea is to use the large sieve inequality for large moduli and for small moduli use Lemma 9. For convenience we set $D:=N^{1/2-\delta}.$ Using the expansion
+$\displaystyle\sum_{\begin{subarray}{c}n\equiv a\,(q)\end{subarray}}\Lambda_{0}(n)\,-\frac{1}{\phi(q)}\sum_{\begin{subarray}{c}n\end{subarray}}\Lambda_{0}(n)=\frac{1}{\phi(q)}\sum_{\begin{subarray}{c}\chi\,\,(q)\\
+\chi\neq\chi_{0}\end{subarray}}\overline{\chi}(a)\sum_{n}\Lambda_{0}(n)\chi(n),$
+we are reduced to obtaining the bound
+(2.4)  $\displaystyle\sum_{\begin{subarray}{c}q\leq D\\
+q_{0}|q\\
+(q,Z_{N^{2\epsilon}})=1\end{subarray}}\frac{1}{\phi(q)}\sum_{\begin{subarray}{c}\chi\,\,(q)\\
+\chi\neq\chi_{0}\end{subarray}}\bigg|\sum_{n}\Lambda_{0}(n)\chi(n)\bigg|\,\ll_{\delta,C}\,\frac{N}{\phi(q_{0})\log^{C}N}.$
+We then replace the character $\chi$ modulo $q$ by the primitive character $\chi^{\prime}$ modulo $q^{\prime}$ which induces $\chi$; we have
+$\displaystyle\chi(n)=\chi^{\prime}(n)-\chi^{\prime}(n)1_{(n,q/q^{\prime})>1}.$
+Hence, the left-hand side of (2.4) is bounded by
+(2.5)  $\displaystyle\sum_{\begin{subarray}{c}q\leq D\\
+q_{0}|q\\
+(q,Z_{N^{2\epsilon}})=1\end{subarray}}\frac{1}{\phi(q)}\sum_{\begin{subarray}{c}\chi\,\,(q)\\
+\chi\neq\chi_{0}\end{subarray}}\bigg|\sum_{n}\Lambda_{0}(n)\chi^{\prime}(n)\bigg|+\sum_{\begin{subarray}{c}q\leq D\\
+q_{0}|q\\
+(q,Z_{N^{2\epsilon}})=1\end{subarray}}\frac{1}{\phi(q)}\sum_{\begin{subarray}{c}\chi\,\,(q)\\
+\chi\neq\chi_{0}\end{subarray}}\bigg|\sum_{m,n}f(m)g(n)\chi^{\prime}(mn)1_{(mn,q/q^{\prime})>1}\bigg|.$
+We have
+$\displaystyle 1_{(mn,q/q^{\prime})>1}=1_{(n,q/q^{\prime})>1}+1_{(m,q/q^{\prime})>1}-1_{(m,q/q^{\prime})>1}1_{(n,q/q^{\prime})>1}.$
+Define $h_{1}(n,d):=1$ and $h_{2}(n,d):=1_{(n,d)>1}.$ Then (2.5) is bounded by
+(2.6)  $\displaystyle\sum_{i,j=1}^{2}\sum_{\begin{subarray}{c}q\leq D\\
+q_{0}|q\\
+(q,Z_{N^{2\epsilon}})=1\end{subarray}}\frac{1}{\phi(q)}\sum_{\begin{subarray}{c}\chi\,\,(q)\\
+\chi\neq\chi_{0}\end{subarray}}\bigg|\sum_{m,n}f(m)h_{i}(m,q/q^{\prime})\chi^{\prime}(m)g(n)h_{j}(n,q/q^{\prime})\chi^{\prime}(n)\bigg|.$
+If $i=2$ or $j=2,$ we remove the additional conditions for $q$, write $q=dq^{\prime}$, and bound the sum by
+$\displaystyle\sum_{\begin{subarray}{c}q\leq D\end{subarray}}\frac{1}{\phi(q)}\sum_{\begin{subarray}{c}\chi\,\,(q)\\
+\chi\neq\chi_{0}\end{subarray}}$ $\displaystyle\bigg|\sum_{m,n}f(m)h_{i}(m,q/q^{\prime})\chi^{\prime}(m)g(n)h_{j}(n,q/q^{\prime})\chi^{\prime}(n)\bigg|$
+$\displaystyle\ll\sum_{d\leq D}\frac{1}{\phi(d)}\sum_{\begin{subarray}{c}q^{\prime}\leq D\end{subarray}}\frac{1}{\phi(q^{\prime})}\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\chi\,\,(q^{\prime})\end{subarray}}\bigg|\sum_{m,n}f(m)h_{i}(m,d)\chi(m)g(n)h_{j}(n,d)\chi(n)\bigg|$
+$\displaystyle\ll(\log N)\sum_{d\leq D}\frac{1}{\phi(d)}\sup_{E\leq D}\frac{1}{E}\bigg(\sum_{\begin{subarray}{c}q^{\prime}\sim E\end{subarray}}\frac{q^{\prime}}{\phi(q^{\prime})}\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\chi\,\,(q^{\prime})\end{subarray}}\bigg|\sum_{m}f(m)h_{i}(m,d)\chi(m)\bigg|^{2}\bigg)^{1/2}$
+$\displaystyle\hskip 80.0pt\cdot\bigg(\sum_{\begin{subarray}{c}q^{\prime}\sim E\end{subarray}}\frac{q^{\prime}}{\phi(q^{\prime})}\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\chi\,\,(q^{\prime})\end{subarray}}\bigg|\sum_{n}g(n)h_{j}(n,d)\chi(n)\bigg|^{2}\bigg)^{1/2},$
+where in the last bound we have split the sum over $q^{\prime}$ dyadically and applied Cauchy-Schwarz. By Lemma 10 and by the assumptions on $f$ and $g,$ the last expression is bounded by
+(2.7)  $\displaystyle(\log N)\sum_{d\leq D}\frac{1}{\phi(d)}\sup_{E\leq D}\frac{1}{E}$ $\displaystyle\bigg(\bigg(E^{2}+A_{1}\bigg)\sum_{m}|f(m)h_{i}(m,d)|^{2}\bigg)^{1/2}$
+$\displaystyle\hskip 20.0pt\cdot\ \bigg(\bigg(E^{2}+N/A_{1}\bigg)\sum_{n}|g(n)h_{j}(n,d)|^{2}\bigg)^{1/2}$
+Suppose at first that $j=2$ so that $h_{j}(n,d)=1_{(n,d)>1}.$ Since $g(n)$ is supported on $P^{-}(n)\geq N^{\alpha},$ this means that $(n,d)\geq N^{\alpha}.$ We obtain that (2.7) is bounded by
+$\displaystyle(\log N)$ $\displaystyle\sum_{d\leq D}\frac{1}{\phi(d)}\sup_{E\leq D}\frac{1}{E}\bigg(\bigg(E^{2}+A_{1}\bigg)\sum_{m}|f(m)|^{2}\bigg)^{1/2}$
+$\displaystyle\hskip 150.0pt\cdot\ \bigg(\bigg(E^{2}+N/A_{1}\bigg)\sum_{\begin{subarray}{c}k|d\\
+N^{\alpha}\leq k\leq D\end{subarray}}\sum_{n\asymp N/(A_{1}k)}|g(kn)|^{2}\bigg)^{1/2}$
+$\displaystyle\ll(\log^{2}N)\sum_{d\leq D}\frac{\tau(d)^{1/2}}{\phi(d)}\sup_{E\leq D}\frac{1}{E}\bigg(\bigg(E^{2}+A_{1}\bigg)A_{1}\bigg)^{1/2}\bigg(\bigg(E^{2}+N/A_{1}\bigg)N^{1-\alpha}/A_{1}\bigg)^{1/2}$
+$\displaystyle\leq(\log^{4}N)\sup_{E\leq D}(EN^{(1-\alpha)/2}+N^{1-\alpha/2}/A_{1}+A_{1}+N^{1-\alpha/2}/E)\ll N^{1-\alpha/3},$
+which is sufficient. For $i=2,j=1,$ since $f(m)=1_{\mathbb{P}}(m)(\log m)1_{n\leq A_{1}},$ we have that if $(m,d)>1,$ then $m$ is a prime dividing $d$. Hence, by a similar argument as above we get a bound $\ll N^{1-\alpha/3}$.
+For $i=j=1$ we have to estimate
+(2.8)  $\displaystyle\sum_{\begin{subarray}{c}q\leq D\\
+q_{0}|q\\
+(q,Z_{N^{2\epsilon}})=1\end{subarray}}\frac{1}{\phi(q)}\sum_{\begin{subarray}{c}\chi\,\,(q)\\
+\chi\neq\chi_{0}\end{subarray}}\bigg|\sum_{m,n}f(m)\chi^{\prime}(m)g(n)\chi^{\prime}(n)\bigg|.$
+We begin by extracting a factor of $1/\phi(q_{0})$ similarly as in the proof of [2, Theorem 4.2]: if $q^{\prime}$ denotes the modulus of $\chi^{\prime}$, then (2.8) is bounded by (writing $q^{\prime}=ab,$ where $a|q_{0}$ and $(b,q_{0})=1$; recall that $q_{0}$ is square-free)
+$\displaystyle\sum_{\begin{subarray}{c}q^{\prime}\leq D\\
+(q^{\prime},Z_{N^{2\epsilon}})=1\end{subarray}}\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\chi\,\,(q^{\prime})\end{subarray}}$ $\displaystyle\bigg|\sum_{m,n}f(m)\chi(m)g(n)\chi(n)\bigg|\sum_{\begin{subarray}{c}q\leq D\\
+[q^{\prime},q_{0}]|q\\
+(q,Z_{N^{2\epsilon}})=1\end{subarray}}\frac{1}{\phi(q)}$
+$\displaystyle\ll\frac{\log N}{\phi(q_{0})}\sum_{a|q_{0}}\sum_{\begin{subarray}{c}b\leq D/a\\
+(b,q_{0}Z_{N^{2\epsilon}})=1\end{subarray}}\frac{1}{\phi(b)}\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\chi\,\,(ab)\end{subarray}}\bigg|\sum_{m,n}f(m)\chi(m)g(n)\chi(n)\bigg|$
+$\displaystyle\ll\frac{\log^{3}N}{\phi(q_{0})}\sup_{\begin{subarray}{c}A,B\\
+AB\leq D\\
+A\leq q_{0}\end{subarray}}\sum_{\begin{subarray}{c}A<a\leq 2A\\
+a|q_{0}\end{subarray}}\sum_{\begin{subarray}{c}B\leq b\leq 2B\\
+(b,q_{0}Z_{N^{2\epsilon}})=1\end{subarray}}\frac{1}{\phi(b)}\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\chi\,\,(ab)\end{subarray}}\bigg|\sum_{m,n}f(m)\chi(m)g(n)\chi(n)\bigg|$
+Hence, it remains to show that
+$\displaystyle\sup_{\begin{subarray}{c}A,B\\
+AB\leq D\\
+A\leq q_{0}\end{subarray}}\sum_{\begin{subarray}{c}A<a\leq 2A\\
+a|q_{0}\end{subarray}}\sum_{\begin{subarray}{c}B\leq b\leq 2B\\
+(b,q_{0}Z_{N^{2\epsilon}})=1\end{subarray}}\frac{1}{\phi(b)}\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\chi\,\,(ab)\end{subarray}}\bigg|\sum_{m,n}f(m)\chi(m)g(n)\chi(n)\bigg|\,\ll_{C}\frac{N}{\log^{C}N}$
+For $B\geq N^{\epsilon}$ we have by Cauchy-Schwarz and Lemma 10
+$\displaystyle\sum_{\begin{subarray}{c}A<a\leq 2A\\
+a|q_{0}\end{subarray}}\sum_{\begin{subarray}{c}B\leq b\leq 2B\\
+(b,q_{0}Z_{N^{2\epsilon}})=1\end{subarray}}\frac{1}{\phi(b)}\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\chi\,\,(ab)\end{subarray}}\bigg|\sum_{m,n}f(m)\chi(m)g(n)\chi(n)\bigg|$
+$\displaystyle\ll\frac{1}{B}\bigg(\sum_{q\ll AB}\frac{q}{\phi(q)}\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\chi\,\,(q)\end{subarray}}\bigg|\sum_{m}f(m)\chi(m)\bigg|^{2}\bigg)^{1/2}\bigg(\sum_{q\ll AB}\frac{q}{\phi(q)}\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\chi\,\,(q)\end{subarray}}\bigg|\sum_{n}g(n)\chi(n)\bigg|^{2}\bigg)^{1/2}$
+$\displaystyle\ll\frac{\log N}{B}\bigg((AB)^{2}A_{1}+A_{1}^{2}\bigg)^{1/2}\bigg((AB)^{2}N/A_{1}+(N/A_{1})^{2}\bigg)^{1/2}$
+$\displaystyle\leq(\log N)(A^{2}BN^{1/2}+AN/A_{1}^{1/2}+A_{1}^{1/2}AN^{1/2}+N/B)\ll N^{1-\epsilon},$
+if $\epsilon$ is small enough in terms of $\delta$ and $\alpha.$
+For $B<N^{\epsilon}$ we replace $f(m)$ by $\Lambda(m)1_{m\leq A_{1}},$ which causes an error term bounded by using a trivial bound
+$\displaystyle\sum_{\begin{subarray}{c}A<a\leq 2A\\
+a|q_{0}\end{subarray}}\sum_{\begin{subarray}{c}B\leq b\leq 2B\\
+(b,q_{0}Z_{N^{2\epsilon}})=1\end{subarray}}\frac{1}{\phi(b)}\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\chi\,\,(ab)\end{subarray}}$ $\displaystyle\bigg|\sum_{\begin{subarray}{c}p^{k}\leq A_{1}\\
+k\geq 2\end{subarray}}\sum_{n}\log(p)\chi(p^{k})g(n)\chi(n)\bigg|$
+$\displaystyle\hskip 20.0pt\ll(AB)^{2}N^{1-\alpha/2}\log N\ll N^{1-\alpha/3}$
+if $\epsilon$ is sufficiently small. We then use Cauchy-Schwarz to get
+$\displaystyle\sum_{\begin{subarray}{c}A<a\leq 2A\\
+a|q_{0}\end{subarray}}\sum_{\begin{subarray}{c}B\leq b\leq 2B\\
+(b,q_{0}Z_{N^{2\epsilon}})=1\end{subarray}}$ $\displaystyle\frac{1}{\phi(b)}\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\chi\,\,(ab)\end{subarray}}\bigg|\sum_{m,n}\Lambda(m)1_{m\leq A_{1}}\chi(m)g(n)\chi(n)\bigg|$
+(2.9)   $\displaystyle\ll\bigg(\sum_{\begin{subarray}{c}A<a\leq 2A\\
+a|q_{0}\end{subarray}}\sum_{\begin{subarray}{c}B\leq b\leq 2B\\
+(b,q_{0}Z_{N^{2\epsilon}})=1\end{subarray}}\frac{1}{\phi(b)}\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\chi\,\,(ab)\end{subarray}}\bigg|\sum_{m\leq A_{1}}\Lambda(m)\chi(m)\bigg|^{2}\bigg)^{1/2}$
+$\displaystyle\hskip 140.0pt\cdot\bigg(\frac{1}{B}\sum_{q\ll AB}\frac{q}{\phi(q)}\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\chi\,\,(q)\end{subarray}}\bigg|\sum_{n}g(n)\chi(n)\bigg|^{2}\bigg)^{1/2}$
+Since $AB<N^{2\epsilon}<A_{1}^{1/2-\delta},$ we may use the bound Lemma 9 with $A_{1}$ in place of $N$ (decreasing $\epsilon$ also if necessary), which yields
+$\displaystyle\sum_{\begin{subarray}{c}A<a\leq 2A\\
+a|q_{0}\end{subarray}}$ $\displaystyle\sum_{\begin{subarray}{c}B\leq b\leq 2B\\
+(b,q_{0}Z_{N^{2\epsilon}})=1\end{subarray}}\frac{1}{\phi(b)}\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\chi\,\,(ab)\end{subarray}}\bigg|\sum_{m\leq A_{1}}\Lambda(m)\chi(m)\bigg|^{2}$
+$\displaystyle\ll A_{1}\sum_{\begin{subarray}{c}A<a\leq 2A\\
+a|q_{0}\end{subarray}}\sum_{\begin{subarray}{c}B\leq b\leq 2B\\
+(b,q_{0}Z_{N^{2\epsilon}})=1\end{subarray}}\frac{1}{\phi(b)}\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\chi\,\,(ab)\end{subarray}}\bigg|\sum_{m\leq A_{1}}\Lambda(m)\chi(m)\bigg|\ll_{C}\frac{A_{1}^{2}}{\log^{2(C+5)}N}.$
+Using Lemma 10 to bound the sum with $g(n)\chi(n)$ in (2.9) we get that
+$\displaystyle\sum_{\begin{subarray}{c}A<a\leq 2A\\
+a|q_{0}\end{subarray}}$ $\displaystyle\sum_{\begin{subarray}{c}B\leq b\leq 2B\\
+(b,q_{0}Z_{N^{2\epsilon}})=1\end{subarray}}\frac{1}{\phi(b)}\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}\chi\,\,(ab)\end{subarray}}\bigg|\sum_{m,n}f(m)\chi(m)g(n)\chi(n)\bigg|$
+$\displaystyle\ll_{C}\frac{A_{1}}{\log^{C+5}N}\bigg(A^{2}BN/A_{1}+(N/A_{1})^{2}/B\bigg)^{1/2}\ll_{C}\frac{N}{\log^{C+5}N}.$
+∎
+3. Chen’s sieve upper bound for prime pairs
+In this section we will apply Chen’s sieve to obtain an upper bound for prime pairs, which is 3.99 times the expected main term. As will become apparent in the next section, the exact numerical value of this constant does not matter, only that it is stricly less than four. To state the result, we first need to set up some notation from [2].
+Let $K>1,$ $N>3,$ and define the Maynard-Tao sieve weights (recall the definition of $Z_{T}$ from (2.1))
+(3.1)  $\displaystyle\lambda_{d_{1},\dots,d_{K}}=\begin{cases}\bigg(\prod_{i=1}^{K}\mu(d_{i})\bigg)\sum_{j=1}^{J}\prod_{\ell=1}^{K}F_{\ell,j}\bigg(\frac{\log d_{\ell}}{\log N}\bigg),&\text{if}\,\,(d_{1}\cdots d_{K},Z_{N^{4\epsilon}})=1,\\
+0,&\text{otherwise,}\end{cases}$
+for some fixed $J$, where $F_{\ell,j}:[0,\infty)\to\mathbb{R}$ are smooth compactly supported functions, not identically zero, satisfying a support condition
+(3.2)  $\displaystyle\sup\bigg\{\sum_{\ell=1}^{K}t_{l}:\,\,\prod_{\ell=1}^{K}F_{\ell,j}(t_{\ell})\neq 0\bigg\}\leq\delta$
+for all $j=1,2,\dots,J$ for some small $\delta>0.$ Note that this implies that $\lambda_{d_{1},\dots,d_{K}}$ are supported on $d_{1}\cdots d_{K}\leq N^{\delta}.$ Define
+$\displaystyle F(t_{1},\dots,t_{K}):=\sum_{j=1}^{J}\prod_{\ell=1}^{K}F_{\ell,j}^{\prime}\bigg(t_{\ell}\bigg),$
+where $F_{\ell,j}^{\prime}$ is the derivative of $F_{\ell,j}.$ Set
+(3.3)  $\displaystyle L_{K}(F)$ $\displaystyle:=\int_{0}^{\infty}\cdots\int_{0}^{\infty}\bigg(\int_{0}^{\infty}\int_{0}^{\infty}F(t_{1},\dots t_{K})dt_{K-1}dt_{K}\bigg)^{2}dt_{1}\cdots dt_{K-2}$
+$\displaystyle=\sum_{j,j^{\prime}=1}^{J}F_{K-1,j}(0)F_{K-1,j^{\prime}}(0)F_{K,j}(0)F_{K,j^{\prime}}(0)\prod_{\ell=1}^{K-2}\int_{0}^{\infty}F^{\prime}_{\ell,j}(t_{\ell})F^{\prime}_{\ell,j^{\prime}}(t_{\ell})dt_{\ell}.$
+We note here that $F_{\ell,j}$ will be chosen so that $F(t_{1},\dots,t_{K})$ is symmetric with respect to permutations of the variables (cf. [2]). Let $Z_{N^{4\epsilon}}$ be as in (2.1) and define
+$\displaystyle W:=\prod_{\begin{subarray}{c}p\leq\epsilon\log N\\
+p\nmid Z_{N^{4\epsilon}}\end{subarray}}p,\quad\quad\quad\quad B:=\frac{\phi(W)}{W}\log N.$
+Using the above notation, we have that [2, Lemma 4.6 (iii)] holds with the constant $4$ replaced by $3.99:$   Proposition 12.
+For all sufficiently large $N$ the following holds:
+Let $\mathcal{H}=\{h_{1},\dots,h_{K}\}\subseteq[0,N]$ be an admissible $K$-tuple such that
+(3.4)  $\displaystyle P^{+}\bigg(\prod_{1\leq i<j\leq K}(h_{j}-h_{i})\bigg)\leq\epsilon\log N.$
+Let $b$ be an integer such that
+$\displaystyle\bigg(\prod_{j=1}^{K}(b+h_{j}),W\bigg)=1.$
+Then for all distinct $h_{j},h_{\ell}\in\mathcal{H}$ we have
+$\displaystyle S:=\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv b\,(W)\end{subarray}}1_{\mathbb{P}}(n+h_{j})1_{\mathbb{P}}(n+h_{\ell})\bigg(\sum_{\begin{subarray}{c}d_{1},\dots,d_{K}\\
+d_{i}|n+h_{i}\end{subarray}}\lambda_{d_{1},\dots,d_{K}}\bigg)^{2}\leq(3.99+\mathcal{O}(\delta))\frac{N}{W}B^{-K}L_{K}(F).$
+The proof in [2, Lemma 4.6 (iii)] uses Selberg’s sieve combined with the Modified Bombieri-Vinogradov Theorem. Our improvement comes from using Chen’s sieve instead of Selberg’s sieve. Similarly as in [2, Lemma 4.6 (iii)], we first note that we may replace
+$\displaystyle\bigg(\sum_{\begin{subarray}{c}d_{1},\dots d_{K}\\
+d_{i}|n+h_{i}\end{subarray}}\lambda_{d_{1},\dots,d_{K}}\bigg)^{2}\quad\text{by}\quad\nu_{\mathcal{H},j,\ell}(n):=\bigg(\sum_{\begin{subarray}{c}d_{1},\dots,d_{K}\\
+d_{i}|n+h_{i}\\
+d_{j}=d_{\ell}=1\end{subarray}}\lambda_{d_{1},\dots,d_{K}}\bigg)^{2}1_{((n+h_{j})(n+h_{\ell}),Z_{N^{4\epsilon}})=1}$
+in the sum $S.$
+We then require the following weighted sieve inequality of Chen type (this is essentially Lemma 4.1 of [20], which is in there attributed to Chen [4]; according to Wu, the idea that this simple sieve inequality is sufficient is due to Pan [13]).   Lemma 13.
+Let $0<\alpha<\beta<1/4,$ $Y:=N^{\alpha},$ and $Z:=N^{\beta}.$ Then $S\leq S_{1}-S_{2}/2+S_{3}/2,$ where
+$\displaystyle S_{1}$ $\displaystyle:=\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv b\,(W)\end{subarray}}1_{\mathbb{P}}(n+h_{j})1_{(n+h_{\ell},P(Y))=1}\nu_{\mathcal{H},j,\ell}(n)$
+$\displaystyle S_{2}$ $\displaystyle:=\sum_{Y<p\leq Z}\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv b\,(W)\\
+p|n+h_{\ell}\end{subarray}}1_{\mathbb{P}}(n+h_{j})1_{(n+h_{\ell},P(Y))=1}\nu_{\mathcal{H},j,\ell}(n),\quad\quad\text{and}$
+$\displaystyle S_{3}$ $\displaystyle:=\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv b\,(W)\end{subarray}}1_{\mathbb{P}}(n+h_{j})\sum_{Y<p<q<r\leq Z}\sum_{(s,P(q))=1}1_{n+h_{\ell}=pqrs}\nu_{\mathcal{H},j,\ell}(n).$      Proof.
+By positivity of $\nu_{\mathcal{H},j,\ell}(n)$ it suffices to show that for any $n\in(N+h_{\ell},2N+h_{\ell}]$
+(3.5)  $\displaystyle 1_{(n,P(Z))=1}\leq 1_{(n,P(Y))=1}-\frac{1}{2}\sum_{Y<p\leq Z}1_{p|n}1_{(n,P(Y))=1}+\frac{1}{2}\sum_{Y<p<q<r\leq Z}\sum_{(s,P(q))=1}1_{n=pqrs}.$
+For $(n,P(Y))>1$ this is obvious, so let $(n,P(Y))=1$ and denote $k=\sum_{Y<p\leq Z}1_{p|n}.$ If $k=0,$ then both sides of (3.5) are equal to one. For $k\geq 1$ the left-hand side is zero. If $k=1,$ then the right-hand side is $1-1/2+0=1/2>0.$ For $k\geq 2$ the right-hand side is $1-k/2+(k-2)/2=0,$ since in the last sum $p$ and $q$ are fixed and there are $k-2$ ways to choose $r$. ∎    Remark 3.
+Note that $\beta<1/4$ implies that in the sum $S_{3}$ we have $s\gg N/(pqr)>N^{1/4}>q.$ The above lemma holds also for $\beta\geq 1/4,$ but then we sometimes may have $s=1$ in the sum $S_{3}.$
+We now proceed to estimate $S_{1}$, $S_{2}$ and $S_{3}$ separately by applying the linear sieve. For this we use similar notations as in [7, Chapters 11 and 12] (using the subscript ‘lin’ for clarity): we let $F_{\text{lin}}(s),f_{\text{lin}}(s)$ be the continuous solution to the system of delay-differential equations
+$\displaystyle\begin{cases}(sF_{\text{lin}}(s))^{\prime}=f_{\text{lin}}(s-1)\\
+(sf_{\text{lin}}(s))^{\prime}=F_{\text{lin}}(s-1)\end{cases}$
+with the condition
+$\displaystyle\begin{cases}sF_{\text{lin}}(s)=2e^{\gamma},&\text{if}\,\,1\leq s\leq 3\\
+sf_{\text{lin}}(s)=0,&\text{if}\,\,s\leq 2.\end{cases}.$
+Here $\gamma$ is the Euler-Mascheroni constant. We record here that for $2\leq s\leq 4$
+$\displaystyle f_{\text{lin}}(s)=\frac{2e^{\gamma}\log(s-1)}{s}.$
+By [7, Chapters 11 and 12] we then have   Lemma 14.
+(Linear sieve). Let $(a_{n})_{n\geq 1}$ be a sequence of non-negative real numbers. For some fixed $X$ depending only on the sequence $(a_{n})_{n\geq 1}$, define $r_{d}$ for all square-free $d\geq 1$ by
+$\displaystyle\sum_{n\equiv 0\,(d)}a_{n}=g(d)X+r_{d},$
+where $g(d)$ is a multiplicative function, depending only on the sequence $(a_{n})_{n\geq 1}$, satisfying $0\leq g(p)<1$ for all primes $p.$ Let $D\geq 2$ (the level of distribution), and let $z=D^{1/s}$ for some $s\geq 1.$ Suppose that there exists a constant $L>0$ that for any $2\leq w<z$ we have
+$\displaystyle\prod_{w\leq p<z}(1-g(p))^{-1}\leq\frac{\log z}{\log w}\bigg(1+\frac{L}{\log w}\bigg).$
+Then
+$\displaystyle\sum_{n}a_{n}1_{(n,P(z))=1}$ $\displaystyle\leq(F_{\text{\emph{lin}}}(s)+\mathcal{O}(\log^{-1/6}D))X\prod_{p\leq z}(1-g(p))+\sum_{\begin{subarray}{c}d\leq D\\
+d\,\,\text{\emph{squarefree}}\end{subarray}}|r_{d}|,$
+$\displaystyle\sum_{n}a_{n}1_{(n,P(z))=1}$ $\displaystyle\geq(f_{\text{\emph{lin}}}(s)-\mathcal{O}(\log^{-1/6}D))X\prod_{p\leq z}(1-g(p))-\sum_{\begin{subarray}{c}d\leq D\\
+d\,\,\text{\emph{squarefree}}\end{subarray}}|r_{d}|.$
+We now estimate the sums $S_{1},S_{2}$ and $S_{3}$ in the following three lemmata.   Lemma 15.
+We have
+$\displaystyle S_{1}\leq\frac{F_{\text{\emph{lin}}}(1/(2\alpha))+\mathcal{O}(\delta)}{\alpha e^{\gamma}}\frac{N}{W}B^{-K}L_{K}(F)$      Proof.
+Define $r_{d}$ by the equation
+(3.6)  $\displaystyle\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv-h_{\ell}\,(d)\end{subarray}}1_{\mathbb{P}}(n+h_{j})1_{n\equiv b\,(W)}\nu_{\mathcal{H},j,\ell}(n)=g(d)\sum_{\begin{subarray}{c}N<n\leq 2N\end{subarray}}1_{\mathbb{P}}(n+h_{j})1_{n\equiv b\,(W)}\nu_{\mathcal{H},j,\ell}(n)+r_{d},$
+where $g(d)$ is a multiplicative function, supported on square-free integers, defined by
+$\displaystyle g(p):=\begin{cases}\frac{1}{p-1},&\text{if}\,p\,\nmid WZ_{N^{4\epsilon}}\\
+0,&\text{if}\,p\,\mid WZ_{N^{4\epsilon}}.\end{cases}$
+We note that by the same argument as in the proof of [2, Lemma 4.6] (recall that $d_{j}=d_{\ell}=1$ in $\nu_{\mathcal{H},j,\ell}(n)$), the sum on the right-hand side in (3.6) is
+$\displaystyle\sum_{\begin{subarray}{c}N<n\leq 2N\end{subarray}}1_{\mathbb{P}}(n+h_{j})1_{n\equiv b\,(W)}\nu_{\mathcal{H},j,\ell}(n)$ $\displaystyle=(1+o(1))\frac{N}{\phi(W)\log N}B^{-K+2}L_{K}(F)$
+(3.7)   $\displaystyle=(1+o(1))\frac{N}{W}B^{-K+1}L_{K}(F).$
+(to show this we just expand the square in $\nu_{\mathcal{H},j,\ell}(n)$, swap the order of summation, and use the Proposition 8 with moduli $[d_{1},d_{1}^{\prime}]\cdots[d_{K},d_{K}^{\prime}]W\leq N^{3\delta}$ similarly as in [2, Lemma 4.6]). Hence, by the upper bound of the linear sieve (Lemma 14 with level of distribution $D=N^{1/2-4\delta}$, sifting up to $Y=N^{\alpha}$) we get
+$\displaystyle S_{1}\leq(F_{\text{lin}}(1/(2\alpha))+\mathcal{O}(\delta))\bigg(\prod_{p\leq Y}(1-g(p))\bigg)\frac{N}{W}B^{-K+1}L_{K}(F)+\sum_{\begin{subarray}{c}d\leq N^{1/2-4\delta}\\
+d\,\,\text{squarefree}\end{subarray}}|r_{d}|.$
+By Merten’s Theorem
+$\displaystyle\prod_{p\leq Y}(1-g(p))$ $\displaystyle=\prod_{W<p<Y}\bigg(1-\frac{1}{p-1}\bigg)=\prod_{W<p<Y}\bigg(1-\frac{1+\mathcal{O}(1/p)}{p}\bigg)$
+$\displaystyle=(1+o(1))\frac{W}{\phi(W)}\prod_{p<Y}\bigg(1-\frac{1}{p}\bigg)=(1+o(1))\frac{W}{\phi(W)e^{\gamma}\log Y},$
+so that
+$\displaystyle S_{1}\leq\frac{F_{\text{lin}}(1/(2\alpha))+\mathcal{O}(\delta)}{\alpha e^{\gamma}}\frac{N}{W}B^{-K}L_{K}(F)+\sum_{\begin{subarray}{c}d\leq N^{1/2-4\delta}\\
+d\,\,\text{squarefree}\end{subarray}}|r_{d}|.$
+For the error term we expand the square in $\nu_{\mathcal{H},j,\ell}(n)$ and swap the order of summation to get
+$\displaystyle r_{d}$ $\displaystyle=\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv-h_{\ell}\,(d)\end{subarray}}1_{\mathbb{P}}(n+h_{j})1_{n\equiv b\,(W)}\nu_{\mathcal{H},j,\ell}(n)-g(d)\sum_{\begin{subarray}{c}N<n\leq 2N\end{subarray}}1_{\mathbb{P}}(n+h_{j})1_{n\equiv b\,(W)}\nu_{\mathcal{H},j,\ell}(n)$
+$\displaystyle=\sum_{\begin{subarray}{c}d_{1},\dots,d_{K}\\
+d^{\prime}_{1},\dots d_{K}^{\prime}\\
+d_{j}=d_{j}^{\prime}=d_{\ell}=d_{\ell}^{\prime}=1\end{subarray}}\lambda_{d_{1},\dots,d_{K}}\lambda_{d_{1}^{\prime},\dots,d_{K}^{\prime}}\bigg(\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv b\,(W)\\
+n\equiv-h_{\ell}\,(d)\\
+n\equiv-h_{i}\,([d_{i},d_{i}^{\prime}])\end{subarray}}1_{\mathbb{P}}(n+h_{j})-g(d)\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv b\,(W)\\
+n\equiv-h_{i}\,([d_{i},d_{i}^{\prime}])\end{subarray}}1_{\mathbb{P}}(n+h_{j})\bigg).$
+Similarly as in the proof of [2, Lemma 4.6], we note that since $h^{\prime}-h$ is $\epsilon\log N$-smooth for all distinct $h,h^{\prime}\in\mathcal{H}$ by (3.4), and by the support conditions (3.1), (3.2) of $\lambda_{d_{1},\dots,d_{k}},$ we may assume that $d,$ $[d_{1},d_{1}^{\prime}],\dots,[d_{K},d_{K}^{\prime}],$ $WZ_{N^{4\epsilon}}$ are pairwise coprime. In that case we have $g(d)=1/\phi(d)$,
+$\displaystyle\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv b\,(W)\\
+n\equiv-h_{\ell}\,(d)\\
+n\equiv-h_{i}\,([d_{i},d_{i}^{\prime}])\end{subarray}}1_{\mathbb{P}}(n+h_{j})=\frac{\pi(2N+h_{j})-\pi(N+h_{j})}{\phi(d)\phi(W)\prod_{i=1}^{K}\phi([d_{i},d_{i}^{\prime}])}+\mathcal{O}\bigg(E(N,d[d_{1},d_{1}^{\prime}]\cdots[d_{K},d_{K}^{\prime}]W)\bigg),$
+and
+$\displaystyle g(d)\hskip-5.0pt\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv b\,(W)\\
+n\equiv-h_{i}\,([d_{i},d_{i}^{\prime}])\end{subarray}}1_{\mathbb{P}}(n+h_{j})=\frac{\pi(2N+h_{j})-\pi(N+h_{j})}{\phi(d)\phi(W)\prod_{i=1}^{K}\phi([d_{i},d_{i}^{\prime}])}+\mathcal{O}\bigg(E(N,[d_{1},d_{1}^{\prime}]\cdots[d_{K},d_{K}^{\prime}]W)\bigg)$
+where
+$\displaystyle E(N,q)=\max_{(a,q)=1}\bigg|\pi(2N+h_{j};q,a)-\pi(N+h_{j};q,a)-\frac{\pi(2N+h_{j})-\pi(N+h_{j})}{\phi(q)}\bigg|,$
+if $(q,Z_{N^{4\epsilon}})=1$ and we set $E(N,q)=0$ if $(q,Z_{N^{4\epsilon}})>1.$
+Hence, by the triangle inequality
+$\displaystyle\sum_{\begin{subarray}{c}d\leq N^{1/2-4\delta}\\
+d\,\,\text{squarefree}\end{subarray}}|r_{d}|\,\ll\sum_{\begin{subarray}{c}d\leq N^{1/2-4\delta}\\
+d\,\,\text{squarefree}\\
+(d,W)=1\end{subarray}}\sum_{\begin{subarray}{c}d_{1},\dots,d_{K}\\
+d^{\prime}_{1},\dots d_{K}^{\prime}\\
+d_{j}=d_{j}^{\prime}=d_{\ell}=d_{\ell}^{\prime}=1\end{subarray}}|\lambda_{d_{1},\dots,d_{K}}\lambda_{d_{1}^{\prime},\dots,d_{K}^{\prime}}|E(N,d[d_{1},d_{1}^{\prime}]\cdots[d_{K},d_{K}^{\prime}]W)$
+$\displaystyle+\sum_{\begin{subarray}{c}d\leq N^{1/2-4\delta}\\
+d\,\,\text{squarefree}\\
+(d,W)=1\end{subarray}}\frac{1}{\phi(d)}\sum_{\begin{subarray}{c}d_{1},\dots,d_{K}\\
+d^{\prime}_{1},\dots d_{K}^{\prime}\\
+d_{j}=d_{j}^{\prime}=d_{\ell}=d_{\ell}^{\prime}=1\end{subarray}}|\lambda_{d_{1},\dots,d_{K}}\lambda_{d_{1}^{\prime},\dots,d_{K}^{\prime}}|E(N,[d_{1},d_{1}^{\prime}]\cdots[d_{K},d_{K}^{\prime}]W)$
+The second sum on the right-hand side is bounded by $\log N$ times the first sum. We have the trivial bounds $|\lambda_{d_{1},\dots,d_{K}}|\,\ll 1$ and $E(N,q)\ll 1+N/\phi(q).$ Hence, using Cauchy-Schwarz and Proposition 8 the first sum is bounded by
+$\displaystyle\sum_{\begin{subarray}{c}q\leq N^{1/2-2\delta}\\
+(q,WZ_{N^{4\epsilon}})=1\end{subarray}}$ $\displaystyle\tau_{3K}(q)E(N,qW)$
+$\displaystyle\leq\bigg(\sum_{\begin{subarray}{c}q\leq N^{1/2-2\delta}\\
+(q,WZ_{N^{4\epsilon}})=1\end{subarray}}\tau_{3K}(q)^{2}(1+N/\phi(qW))\bigg)^{1/2}\bigg(\sum_{\begin{subarray}{c}q\leq N^{1/2-2\delta}\\
+(q,WZ_{N^{4\epsilon}})=1\end{subarray}}E(N,qW)\bigg)^{1/2}$
+$\displaystyle\,\ll_{K,C}\frac{N}{W\log^{C}N},$
+which is sufficient. ∎    Lemma 16.
+We have
+$\displaystyle S_{2}\geq\frac{1-\mathcal{O}(\delta)}{\alpha e^{\gamma}}\int_{\alpha}^{\beta}f_{\text{\emph{lin}}}\bigg(\frac{1/2-t}{\alpha}\bigg)\frac{dt}{t}\frac{N}{W}B^{-K}L_{K}(F).$      Proof.
+Set
+$\displaystyle S_{2,p}:=\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv b\,(W)\\
+p|n+h_{\ell}\end{subarray}}1_{\mathbb{P}}(n+h_{j})1_{(n+h_{\ell},P(Y))=1}\nu_{\mathcal{H},j,\ell}(n),$
+so that $S_{2}=\sum_{Y<p\leq Z}S_{2,p}.$ We will apply the lower bound of the linear sieve to each of the sums $S_{2,p}:$ for $(d,p)=1,$ let $r_{dp}$ be defined by
+$\displaystyle\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv b\,(W)\\
+p|n+h_{\ell}\\
+n\equiv-h_{\ell}\,(d)\end{subarray}}1_{\mathbb{P}}(n+h_{j})1_{n\equiv b\,(W)}\nu_{\mathcal{H},j,\ell}(n)=\frac{g(d)}{p-1}\sum_{\begin{subarray}{c}N<n\leq 2N\end{subarray}}1_{\mathbb{P}}(n+h_{j})1_{n\equiv b\,(W)}\nu_{\mathcal{H},j,\ell}(n)+r_{dp},$
+where $g(d)$ is as in the proof of Lemma 15, that is, a multiplicative function, supported on square-free integers, defined by
+$\displaystyle g(q):=\begin{cases}\frac{1}{q-1},&\text{if}\,q\,\nmid WZ_{N^{4\epsilon}}\\
+0,&\text{if}\,q\,\mid WZ_{N^{4\epsilon}}.\end{cases}$
+Applying the lower bound of the linear sieve (Lemma 14 with level of distribution $D=N^{1/2-4\delta}/p$ and shifting up to $Y=N^{\alpha}$), using (3.7) and Merten’s Theorem similarly as in the proof of Lemma 15, we find that
+$\displaystyle S_{2,p}$ $\displaystyle\geq\bigg(f_{\text{lin}}\bigg(\frac{\log N^{1/2}/p}{\log Y}\bigg)-\mathcal{O}(\delta)\bigg)\frac{1}{p-1}\bigg(\prod_{q\leq Y}(1-g(q))\bigg)\frac{N}{W}B^{-K+1}L_{K}(F)-\sum_{\begin{subarray}{c}d\leq N^{1/2-4\delta}/p\\
+d\,\,\text{squarefree}\end{subarray}}|r_{dp}|$
+$\displaystyle\geq\frac{1}{\alpha e^{\gamma}}\bigg(f_{\text{lin}}\bigg(\frac{\log N^{1/2}/p}{\log Y}\bigg)-\mathcal{O}(\delta)\bigg)\frac{1}{p}\frac{N}{W}B^{-K}L_{K}(F)-\sum_{\begin{subarray}{c}d\leq N^{1/2-4\delta}/p\\
+d\,\,\text{squarefree}\end{subarray}}|r_{dp}|.$
+Summing over $p$ we get, by a similar argument as in the proof of Lemma 15, a sufficient bound for the error term
+$\displaystyle\sum_{Y<p\leq Z}\sum_{\begin{subarray}{c}d\leq N^{1/2-4\delta}/p\\
+d\,\,\text{squarefree}\end{subarray}}|r_{dp}|\,\ll_{C,K}\frac{N}{W\log^{C}N}.$
+Hence, we have
+$\displaystyle S_{2}$ $\displaystyle\geq\frac{1-\mathcal{O}(\delta)}{\alpha e^{\gamma}}\bigg(\sum_{Y<p\leq Z}\frac{1}{p}f_{\text{lin}}\bigg(\frac{\log N^{1/2}/p}{\log Y}\bigg)\bigg)\frac{N}{W}B^{-K}L_{K}(F)$
+$\displaystyle\geq\frac{1-\mathcal{O}(\delta)}{\alpha e^{\gamma}}\bigg(\int_{Y<z\leq Z}f_{\text{lin}}\bigg(\frac{\log N^{1/2}/z}{\log Y}\bigg)\frac{dz}{z\log z}\bigg)\frac{N}{W}B^{-K}L_{K}(F)$
+$\displaystyle\geq\frac{1-\mathcal{O}(\delta)}{\alpha e^{\gamma}}\int_{\alpha}^{\beta}f_{\text{lin}}\bigg(\frac{1/2-t}{\alpha}\bigg)\frac{dt}{t}\frac{N}{W}B^{-K}L_{K}(F)$
+by the change of variables $z=N^{t}$. ∎
+For the next Lemma we need the Buchstab function, defined as the continuous solution to the delay-differential equation
+$\displaystyle\begin{cases}s\omega(s)=1,&\text{if}\,\,1\leq s\leq 2,\\
+(s\omega(s))^{\prime}=\omega(s-1),&\text{if}\,\,s>2.\end{cases}$
+Then by [7, Lemma 12.1] for any $N^{\epsilon}<z<N$ we have
+(3.8)  $\displaystyle\sum_{N<n\leq 2N}1_{(n,P(z))=1}=(1+o(1))\omega(\log N/\log z)\frac{N}{\log z},\quad\quad N\to\infty.$     Lemma 17.
+We have
+$\displaystyle S_{3}\leq(4+\mathcal{O}(\delta))\int_{\alpha<u_{1}<u_{2}<u_{3}<\beta}\omega\bigg(\frac{1-u_{1}-u_{2}-u_{3}}{u_{2}}\bigg)\frac{du_{1}du_{2}du_{3}}{u_{1}u_{2}^{2}u_{3}}\frac{N}{W}B^{-K}L_{K}(F).$      Proof.
+Here we apply the switching, to sieve out the prime divisors of $n+h_{j}$ rather than $n+h_{\ell}$; define
+$\displaystyle a_{n}:=\sum_{Y<p<q<r\leq Z}\sum_{(s,P(q))=1}1_{n=pqrs}$
+so that
+$\displaystyle S_{3}=\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv b\,(W)\end{subarray}}1_{\mathbb{P}}(n+h_{j})a_{n+h_{\ell}}\nu_{\mathcal{H},j,\ell}(n).$
+We use a similar Selberg upper bound sieve as in [2, Lemma 4.6] (we could just as well use the linear sieve upper bound as in the above but the argument is slightly simpler this way); let $G:[0,\infty)\to\mathbb{R}$ be a smooth function supported on $[0,1/4-2\delta]$ with $G(0)=1.$ Then
+$\displaystyle S_{3}$ $\displaystyle\leq\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv b\,(W)\end{subarray}}a_{n+h_{\ell}}\bigg(\sum_{e\,|n+h_{j}}\mu(e)G\bigg(\frac{\log e}{\log N}\bigg)\bigg)^{2}\nu_{\mathcal{H},j,\ell}(n)$
+$\displaystyle\leq\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv b\,(W)\end{subarray}}a_{n+h_{\ell}}\bigg(\sum_{\begin{subarray}{c}e\,|n+h_{j}\\
+(e,Z_{N^{4\epsilon}})=1\end{subarray}}\mu(e)G\bigg(\frac{\log e}{\log N}\bigg)\bigg)^{2}\bigg(\sum_{\begin{subarray}{c}d_{1},\dots,d_{K}\\
+d_{i}|n+h_{i}\\
+d_{j}=d_{\ell}=1\end{subarray}}\lambda_{d_{1},\dots,d_{K}}\bigg)^{2}.$
+We then expand the squares and rearrange the sum to get
+$\displaystyle\sum_{\begin{subarray}{c}d_{1},\dots,d_{K}\\
+d^{\prime}_{1},\dots d_{K}^{\prime}\\
+d_{j}=d_{j}^{\prime}=d_{\ell}=d_{\ell}^{\prime}=1\end{subarray}}\lambda_{d_{1},\dots,d_{K}}\lambda_{d_{1}^{\prime},\dots,d_{K}^{\prime}}\sum_{\begin{subarray}{c}e,e^{\prime}\\
+(ee^{\prime},Z_{N^{4\epsilon}})=1\end{subarray}}\mu(e)\mu(e^{\prime})G\bigg(\frac{\log e}{\log N}\bigg)G\bigg(\frac{\log e^{\prime}}{\log N}\bigg)\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv b\,(W)\\
+[d_{i},d_{i}^{\prime}]|n+h_{i}\\
+[e,e^{\prime}]|n+h_{j}\end{subarray}}a_{n+h_{\ell}}$
+In the innermost sum, we may again assume that $[d_{1},d_{1}^{\prime}],\dots,[d_{K},d_{K}^{\prime}],$ $[e,e^{\prime}],$ $WZ_{N^{4\epsilon}}$ are pairwise coprime, and insert the estimates (for $d=[d_{1},d^{\prime}_{1}]\cdots[d_{K},d_{K}^{\prime}][e,e^{\prime}]W$)
+$\displaystyle\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv a\,(d)\end{subarray}}a_{n+h_{\ell}}=\frac{1}{\phi(d)}\sum_{\begin{subarray}{c}N<n\leq 2N\end{subarray}}a_{n+h_{\ell}}+\tilde{r}_{d}.$
+By essentially the same argument as in the proof of [2, Lemma 4.6 (iii)], choosing the function $G$ optimally gives
+(3.9)  $\displaystyle S_{3}$ $\displaystyle\leq(4+\mathcal{O}(\delta))\frac{\log N}{N}\bigg(\sum_{N<n\leq 2N}a_{n}\bigg)\frac{N}{W}B^{-K}L_{K}(F)+\mathcal{O}(R),$
+where
+$\displaystyle R=\sum_{\begin{subarray}{c}d_{1},\dots,d_{K}\\
+d^{\prime}_{1},\dots d_{K}^{\prime}\\
+d_{j}=d_{j}^{\prime}=d_{\ell}=d_{\ell}^{\prime}=1\end{subarray}}|\lambda_{d_{1},\dots,d_{K}}\lambda_{d_{1}^{\prime},\dots,d_{K}^{\prime}}|\sum_{\begin{subarray}{c}e,e^{\prime}\leq N^{1/4-2\delta}\\
+(ee^{\prime},Z_{N^{4\epsilon}})=1\end{subarray}}E_{0}(N,[d_{1},d_{1}^{\prime}]\cdots[d_{K},d_{K}^{\prime}][e,e^{\prime}]W)$
+with
+$\displaystyle E_{0}(N,d):=\max_{(a,d)=1}\bigg|\sum_{\begin{subarray}{c}N+h_{\ell}<n\leq 2N+h_{\ell}\\
+n\equiv a\,(d)\end{subarray}}a_{n}-\frac{1}{\phi(d)}\sum_{\begin{subarray}{c}N+h_{\ell}<n\leq 2N+h_{\ell}\end{subarray}}a_{n}\bigg|.$
+Note that the condition $e,e^{\prime}\leq N^{1/4-2\delta}$ comes from the support restriction of the function $G$. Using Cauchy-Schwarz and the trivial bound $|\lambda_{d_{1},\dots,d_{K}}|\ll 1$ similarly as in the proof of Lemma 15, the error term $R$ has a sufficient bound if we can show that
+$\displaystyle\sum_{\begin{subarray}{c}d\leq N^{1/2-2\delta}\\
+(d,WZ_{N^{4\epsilon}})=1\end{subarray}}|E_{0}(N,dW)|\,\ll_{C}\frac{N}{W\log^{C}N}.$
+To show this we use finer-than-dyadic decomposition to write $a_{n}1_{N+h_{\ell}<n\leq 2N+h_{\ell}}$ as a sum of terms of the form
+$\displaystyle\sum_{\begin{subarray}{c}Y<p<q<r\leq Z\\
+p\in I_{1},\,\,q\in I_{2}\end{subarray}}\,\,\sum_{\begin{subarray}{c}(N+h_{\ell})/(pqr)<s\leq(2N+h_{\ell})/(pqr)\\
+(s,P(q))=1\end{subarray}}1_{n=pqrs},$
+where each $I_{j}$ is of the form $(A_{j},\lambda A_{j}]$ for $\lambda=1+\log^{-2C}N$. We remove the cross-conditions $Y<p<q;$ this causes an error bounded using triangle inequality by the sum of (3.10) and (3.11), which are given by
+(3.10)  $\displaystyle\sum_{\begin{subarray}{c}d\leq N^{1/2-2\delta}\\
+(d,WZ_{N^{4\epsilon}})=1\end{subarray}}$ $\displaystyle\max_{(a,d)=1}\sum_{\begin{subarray}{c}Y<p<q<r\leq Z\\
+p\in[\lambda^{-2}Y,\lambda^{2}Y]\cup[\lambda^{-2}q,\lambda^{2}q]\\
+(pq,d)=1\end{subarray}}\,\,\sum_{\begin{subarray}{c}s\asymp N/(pqr)\\
+(s,(P(q)))=1\\
+rs\equiv a\overline{pq}\,(dW)\end{subarray}}1\,$
+$\displaystyle\ll\sum_{\begin{subarray}{c}d\leq N^{1/2-2\delta}\\
+(d,WZ_{N^{4\epsilon}})=1\end{subarray}}\max_{(a,d)=1}\sum_{\begin{subarray}{c}Y<p<q\leq Z\\
+p\in[\lambda^{-2}Y,\lambda^{2}Y]\cup[\lambda^{-2}q,\lambda^{2}q]\\
+(pq,d)=1\end{subarray}}\,\,\sum_{\begin{subarray}{c}m\asymp N/(pq)\\
+m\equiv a\overline{pq}\,(dW)\end{subarray}}1\ll_{C}\frac{N}{W\log^{C}N}$
+(since $m=rs\gg N/pq>N^{1/2}$ by using $\beta<1/4$), and
+(3.11)  $\displaystyle\sum_{\begin{subarray}{c}d\leq N^{1/2-2\delta}\\
+(d,WZ_{N^{4\epsilon}})=1\end{subarray}}\frac{1}{\phi(dW)}\sum_{\begin{subarray}{c}Y<p<q<r\leq Z\\
+p\in[\lambda^{-2}Y,\lambda^{2}Y]\cup[\lambda^{-2}q,\lambda^{2}q]\end{subarray}}\,\,\sum_{\begin{subarray}{c}s\asymp N/(pqr)\\
+(s,(P(q)))=1\end{subarray}}1\,\ll_{C}\frac{N}{W\log^{C}N},$
+which is sufficient. Similarly, if we replace the condition $N+h_{\ell}<pqrs\leq 2N+h_{\ell}$ by $(N+h_{\ell})/(A_{1}qr)<s\leq(2N+h_{\ell})/(A_{1}qr),$ then we get a sufficient bound for the contribution of the part where $pqrs\notin(N+h_{\ell},2N+h_{\ell}].$ Thus, we can replace $a_{n}1_{N<n\leq 2N}$ by a sum of $\mathcal{O}(\log^{4C+2}N)$ functions of the form $(P\ast g)(n),$ where for $Y\ll A_{1},A_{2}\ll Z$
+$\displaystyle P(m)=1_{\mathbb{P}}(m)1_{m\in(A_{1},\lambda A_{1}]}\quad\text{and}\quad g(n)=\sum_{\begin{subarray}{c}q<r\leq Z\\
+q\in(A_{2},\lambda A_{2}]\end{subarray}}\sum_{\begin{subarray}{c}(N+h_{\ell})/(A_{1}qr)<s\leq(2N+h_{\ell})/(A_{1}qr)\\
+(s,P(q))=1\end{subarray}}1_{n=qrs}.$
+We can then replace $P(m)$ by $f(m)/\log A_{1},$ where $f(m):=P(m)\log m$; this is because for all $m\in(A_{1},\lambda A_{1}]$ we have
+$\displaystyle\log m=\log A_{1}+\mathcal{O}\bigg(\log^{-2C}N\bigg),$
+so that the error term from this has a sufficient bound by trivial estimates. Finally, writing $f(m)=1_{\mathbb{P}}(m)(\log m)1_{m\leq\lambda A_{1}}-1_{\mathbb{P}}(m)(\log m)1_{m\leq A_{1}}$ and using triangle inequality, we obtain by Proposition 11 that
+$\displaystyle\sum_{\begin{subarray}{c}d\leq N^{1/2-2\delta}\\
+(d,WZ_{N^{4\epsilon}})=1\end{subarray}}|E_{0}(N,dW)|\,\ll_{C}\frac{N}{W\log^{C}N},$
+which suffices by the previous remarks to bound the error term $R$ in (3.9).
+To compute the main term in (3.9) we write by using (3.8)
+$\displaystyle\sum_{N<n\leq 2N}a_{n}$ $\displaystyle=\sum_{Y<p<q<r\leq Z}\,\,\sum_{\begin{subarray}{c}N/(pqr)<s\leq 2N/(pqr)\\
+(s,P(q))=1\end{subarray}}1$
+$\displaystyle=(1+o(1))N\sum_{Y<p<q<r\leq Z}\frac{\omega\bigg(\frac{\log(N/(pqr))}{\log q}\bigg)}{pqr\log q}$
+$\displaystyle=(1+o(1))N\int_{Y<z_{1}<z_{2}<z_{3}\leq Z}\omega\bigg(\frac{\log(N/(z_{1}z_{2}z_{3}))}{\log z_{2}}\bigg)\frac{dz_{1}dz_{2}dz_{3}}{z_{1}z_{2}z_{3}(\log z_{1})(\log^{2}z_{2})\log z_{3}}$
+$\displaystyle=(1+o(1))\frac{N}{\log N}\int_{\alpha<u_{1}<u_{2}<u_{3}<\beta}\omega\bigg(\frac{1-u_{1}-u_{2}-u_{3}}{u_{2}}\bigg)\frac{du_{1}du_{2}du_{3}}{u_{1}u_{2}^{2}u_{3}}$
+after the change of variables $z_{j}=N^{u_{j}}.$ ∎
+Proof of Proposition 12. Combining Lemmata 13, 15, 16 and 17 we obtain
+$\displaystyle S\leq(\Omega_{1}-\Omega_{2}+\Omega_{3}+\mathcal{O}(\delta))\frac{N}{W}B^{-K}L_{K}(F),$
+where
+$\displaystyle\Omega_{1}$ $\displaystyle=\frac{F_{\text{lin}}(1/(2\alpha))}{\alpha e^{\gamma}},\quad\quad\quad\Omega_{2}=\frac{1}{2\alpha e^{\gamma}}\int_{\alpha}^{\beta}f_{\text{lin}}\bigg(\frac{1/2-t}{\alpha}\bigg)\frac{dt}{t},\quad\quad\text{and}$
+$\displaystyle\Omega_{3}$ $\displaystyle=2\int_{\alpha<u_{1}<u_{2}<u_{3}<\beta}\omega\bigg(\frac{1-u_{1}-u_{2}-u_{3}}{u_{2}}\bigg)\frac{du_{1}du_{2}du_{3}}{u_{1}u_{2}^{2}u_{3}}.$
+We choose $\alpha=1/7$ and $\beta=3/14$ (so that $(1/2-t)/\alpha\geq 2$ in the integral defining $\Omega_{2}$). For this choice we get
+$\displaystyle\Omega_{1}=\frac{7F_{\text{lin}}(7/2)}{e^{\gamma}}=2\bigg(\frac{3F_{\text{lin}}(3)}{e^{\gamma}}+\int_{3}^{7/2}\frac{f_{\text{lin}}(s-1)}{e^{\gamma}}ds\bigg)$
+$\displaystyle=4+4\int_{3}^{7/2}\frac{\log(s-2)}{s-1}ds\leq 4.19,$
+$\displaystyle\Omega_{2}=\frac{7}{2e^{\gamma}}\int_{1/7}^{3/14}f_{\text{lin}}\bigg(7/2-7t\bigg)\frac{dt}{t}=7\int_{1/7}^{3/14}\frac{\log(7/2-7t-1)}{7/2-7t}\frac{dt}{t}\geq 0.279,$
+and
+$\displaystyle\Omega_{3}=2\int_{1/7<u_{1}<u_{2}<u_{3}<3/14}\omega\bigg(\frac{1-u_{1}-u_{2}-u_{3}}{u_{2}}\bigg)\frac{du_{1}du_{2}du_{3}}{u_{1}u_{2}^{2}u_{3}}\leq 0.076.$
+Hence, $\Omega_{1}-\Omega_{2}+\Omega_{3}<3.99.$ ∎   Remark 4.
+The upper bound for the integral in $\Omega_{3}$ was computed using Python 7.3; the code is available at http://codepad.org/2emT1dHN. The choice of exponents $\alpha=1/7$ and $\beta=3/14$ has not been optimized since this is not relevant to our application.
+4. Modified Maynard-Tao sieve
+We are now ready to prove the following version of the Maynard-Tao sieve, which is modelled after [2, Theorem 4.3]:   Proposition 18.
+(Modified Maynard-Tao sieve). Let $K$ be a sufficiently large multiple of $4.$ Let $\epsilon>0$ be sufficiently small. Then for all sufficiently large $N$ the following holds:
+Let $Z_{N^{4\epsilon}}$ be as in (2.1) and define
+$\displaystyle W:=\prod_{\begin{subarray}{c}p\leq\epsilon\log N\\
+p\,\nmid Z_{N^{4\epsilon}}\end{subarray}}p;$
+Let $\mathcal{H}=\{h_{1},\dots,h_{K}\}\subseteq[0,N]$ be an admissible $K$-tuple such that
+$\displaystyle P^{+}\bigg(\prod_{1\leq i<j\leq K}(h_{j}-h_{i})\bigg)\leq\epsilon\log N$
+Let $b$ be an integer such that
+$\displaystyle\bigg(\prod_{j=1}^{K}(b+h_{j}),W\bigg)=1.$
+Let
+$\displaystyle\mathcal{H}=\mathcal{H}_{1}\cup\mathcal{H}_{2}\cup\mathcal{H}_{3}\cup\mathcal{H}_{4}$
+be a partition of $\mathcal{H}$ into four sets of equal size. Then there is an integer $n\in[N,2N]$ with $n\equiv b\,(W)$ such that $n+\mathcal{H}_{i}$ contains a prime number for at least two distinct indices $i\in\{1,2,3,4\}.$
+To prove the above proposition we will show that it suffices to prove the following seemingly weaker   Proposition 19.
+Let $a\geq 1$ be an integer and let $K$ be a sufficiently large multiple of $\lceil 3.99a\rceil+1.$ Let $\epsilon>0$ be sufficiently small. Then for all sufficiently large $N$ the following holds:
+Let $Z_{N^{4\epsilon}}$ be as in (2.1) and define
+$\displaystyle W:=\prod_{\begin{subarray}{c}p\leq\epsilon\log N\\
+p\nmid Z_{N^{4\epsilon}}\end{subarray}}p.$
+Let $\mathcal{H}=\{h_{1},\dots,h_{K}\}\subseteq[0,N]$ be an admissible $K$-tuple such that
+$\displaystyle P^{+}\bigg(\prod_{1\leq i<j\leq K}(h_{j}-h_{i})\bigg)\leq\epsilon\log N$
+Let $b$ be an integer such that
+$\displaystyle\bigg(\prod_{j=1}^{K}(b+h_{j}),W\bigg)=1.$
+Let
+$\displaystyle\mathcal{H}=\mathcal{H}_{1}\cup\mathcal{H}_{2}\cup\cdots\cup\mathcal{H}_{\lceil 3.99a\rceil+1}$
+be a partition of $\mathcal{H}$ into $\lceil 3.99a\rceil+1$ sets of equal size. Then there is an integer $n\in[N,2N]$ with $n\equiv b\,(W)$ and a set of $a+1$ distinct indices $\{j_{1},j_{2},\dots,j_{a+1}\}\subseteq\{1,2,\dots,\lceil 3.99a\rceil+1\}$ such that $n+\mathcal{H}_{j}$ contains a prime number for every $j\in\{j_{1},j_{2},\dots,j_{a+1}\}.$
+Proof of Proposition 18 using Proposition 19. We take $a=100$ so that $\lceil 3.99a\rceil+1=4a.$ By taking a larger $K$ if necessary, we may suppose that $K$ is a sufficiently large multiple of $4a$. Given a partition $\mathcal{H}=\mathcal{H}_{1}\cup\mathcal{H}_{2}\cup\mathcal{H}_{3}\cup\mathcal{H}_{4}$ as in Proposition 18, we take a further partition
+$\displaystyle\mathcal{H}_{i}=\mathcal{H}_{i1}\cup\mathcal{H}_{i2}\cup\cdots\cup\mathcal{H}_{ia}$
+into sets of equal sizes for all $i\in\{1,2,3,4\}.$ Then by Proposition 19 there is an integer $n\in[N,2N]$ with $n\equiv b\,(W)$ so that for at least $a+1$ distinct sets $\mathcal{H}_{ij}$ the set $n+\mathcal{H}_{ij}$ contains a prime number. By the pigeon-hole principle this implies that $n+\mathcal{H}_{i}$ contains a prime number for at least two distinct indices $i\in\{1,2,3,4\}.$ ∎
+Proof of Proposition 19. We use Pintz’s refined version of the argument in [2] (cf. proof of [14, Theorem 3] and especially [1, Theorem 5.4]): using the notations of [1], let us denote $M:=\lceil 3.99a\rceil+1$, and let $\mu,\mu^{\prime}$ be positive real numbers with (defining $\binom{1}{2}=0$)
+(4.1)  $\displaystyle\mu^{\prime}=\max_{v\in\mathbb{N}}\bigg(v-\mu\binom{v}{2}\bigg).$
+For any integer $n$ consider
+(4.2)  $\displaystyle\sum_{j=1}^{M}\bigg(\sum_{h\in\mathcal{H}_{j}}1_{\mathbb{P}}(n+h)-\mu\sum_{\begin{subarray}{c}\{h,h^{\prime}\}\subseteq\mathcal{H}_{j}\\
+h\neq h^{\prime}\end{subarray}}1_{\mathbb{P}}(n+h)1_{\mathbb{P}}(n+h^{\prime})\bigg).$
+If there are at most $a$ indices $j$ such that $n+\mathcal{H}_{j}$ contains a prime, then the sum (4.2) is at most $\mu^{\prime}a$. Hence, if
+$\displaystyle\sum_{h\in\mathcal{H}}1_{\mathbb{P}}(n+h)-\mu^{\prime}a-\mu\sum_{j=1}^{M}\sum_{\begin{subarray}{c}\{h,h^{\prime}\}\subseteq\mathcal{H}_{j}\\
+h\neq h^{\prime}\end{subarray}}1_{\mathbb{P}}(n+h)1_{\mathbb{P}}(n+h^{\prime})\,>\,0,$
+then there are at least $a+1$ distinct indices $j$ such that $n+\mathcal{H}_{j}$ contains a prime. Therefore, the proposition follows once we show that
+$\displaystyle\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv b\,(W)\end{subarray}}\bigg(\sum_{h\in\mathcal{H}}1_{\mathbb{P}}(n+h)-\mu^{\prime}a-\mu\sum_{j=1}^{M}\sum_{\begin{subarray}{c}\{h,h^{\prime}\}\subseteq\mathcal{H}_{j}\\
+h\neq h^{\prime}\end{subarray}}1_{\mathbb{P}}(n+h)1_{\mathbb{P}}(n+h^{\prime})\bigg)\bigg(\sum_{\begin{subarray}{c}d_{1},\dots,d_{K}\\
+d_{i}|n+h_{i}\end{subarray}}\lambda_{d_{1},\dots,d_{K}}\bigg)^{2}\,>\,0.$
+Let $\Sigma$ denote the above sum. Using [2, Lemma 4.6 (i),(ii)] to evaluate the first two sums, and Proposition 12 to bound the third, we obtain that $\Sigma$ is bounded from below by
+$\displaystyle(1+\mathcal{O}(\delta))\frac{N}{WB^{K}}\bigg(KJ_{K}(F)-\mu^{\prime}aI_{K}(F)-3.99\mu M\binom{K/M}{2}L_{K}(F)\bigg),$
+where $I_{K}(F)$, $J_{K}(F)$ and $L_{K}(F)$ are the integrals in [2, Lemma 4.6] ($L_{K}(F)$ is the same as in (3.3) above). By [2, Lemma 4.7], for any given $\rho\in(0,1)$ there is a choice of $F$ such that
+$\displaystyle J_{K}(F)$ $\displaystyle\geq(1+\mathcal{O}(\log^{-1/2}K))\frac{\rho\delta\log K}{K}I_{K}(F),$
+$\displaystyle L_{K}(F)$ $\displaystyle\leq(1+\mathcal{O}(\log^{-1/2}K))\bigg(\frac{\rho\delta\log K}{K}\bigg)^{2}I_{K}(F).$
+Thus, we have
+(4.3)  $\displaystyle\Sigma\geq\mathfrak{S}(1+\mathcal{O}(\delta))NW^{-1}B^{-K}I_{K}(F),$
+where
+$\displaystyle\mathfrak{S}:=\rho\delta\log K-\mu^{\prime}a-3.99\mu M\binom{K/M}{2}\bigg(\frac{\rho\delta\log K}{K}\bigg)^{2},$
+if we pick $K$ large enough so that $\log^{-1/2}K<\delta.$ Choosing $\mu=1/L$ for some positive integer $L$ we observe that $\mu^{\prime}=(1+L)/2,$ the maximum (4.1) being obtained at $v=L$ and $v=1+L$. Define the quantity $X$ by $XM:=\rho\delta\log K.$ Then by using $3.99\leq(M-1)/a$ we obtain
+$\displaystyle\mathfrak{S}$ $\displaystyle=XM-\frac{1+L}{2}a-3.99\frac{M}{L}\binom{K/M}{2}\bigg(\frac{XM}{K}\bigg)^{2}$
+$\displaystyle\geq XM-\frac{1+L}{2}a-\frac{M-1}{a}\frac{M}{L}\frac{K^{2}}{2M^{2}}\bigg(\frac{XM}{K}\bigg)^{2}$
+$\displaystyle=XM-\frac{1+L}{2}a-\frac{M-1}{a}\frac{X^{2}M}{2L}=\frac{a}{2(M-1)}>0,$
+for $X=aL/(M-1)$ and $L=M,$ requiring that $K$ is large enough so that $\rho<1$ for this choice of $X$. ∎
+5. Proof of Theorem 1
+Theorem 1 now follows by the same argument as in [2, Section 6], using our Proposition 18 in place of [2, Theorem 4.3]; for this we need the modified Erdös-Rankin construction given by [2, Lemma 5.2] which states:   Lemma 20.
+Let $K\geq 1$ and $\beta_{K}\geq\beta_{K-1}\geq\cdots\geq\beta_{1}\geq 0.$ Then there is a real number $y(\bm{\beta},K)$ such that the following holds:
+Let $x,y,z$ be any real numbers such that $x\geq 1$, $y\geq y(\bm{\beta},K)$, and
+$\displaystyle 2y(1+(1+\beta_{K})x)\leq 2z\leq y(\log_{2}y)(\log_{3}y)^{-1}.$
+Let $\mathcal{Z}$ be any (possibly empty) set of primes such that for any $q\in\mathcal{Z}$ we have
+$\displaystyle\sum_{p\in\mathcal{Z},\,p\geq q}1/p\ll 1/q\ll 1/\log z.$
+Then there is a set of integers $\{a_{p}:p\leq y,\,\,p\notin\mathcal{Z}\}$ and an admissible $K$-tuple $\{h_{1},h_{2},\dots,h_{K}\}$ such that
+$\displaystyle\{h_{1},h_{2},\dots,h_{K}\}$ $\displaystyle=((0,z]\cap\mathbb{Z})\setminus\bigcup_{p\leq y,\,p\notin\mathcal{Z}}\{m:m\equiv a_{p}\quad(p)\},$
+$\displaystyle P^{+}\bigg(\prod_{1\leq i<j\leq K}(h_{j}-h_{i})\bigg)$ $\displaystyle\leq y,$
+and for all $i=1,2,\dots,K$
+$\displaystyle h_{i}=\beta_{i}xy+y+\mathcal{O}\left(ye^{-\log^{1/4}y}\right).$
+Given $\beta_{1}\leq\beta_{2}\leq\beta_{3}\leq\beta_{4}$ as in Theorem 1 and any sufficiently large $N$, we will apply the above lemma with
+$\displaystyle x$ $\displaystyle:=1/\epsilon,\quad\quad y:=\epsilon\log N,\quad\quad z:=y(\log_{2}y)(2\log_{3}y)^{-1},$
+$\displaystyle\bm{\beta}$ $\displaystyle:=\{\beta_{1},\dots,\beta_{1},\beta_{2},\dots,\beta_{2},\beta_{3},\dots,\beta_{3},\beta_{4},\dots,\beta_{4},\},$
+where $\epsilon>0$ is sufficiently small and each $\beta_{i}$ is repeated $K/4$ times for some sufficiently large $K\equiv 0\,(4)$; by translation we may assume $\beta_{1}\geq 0.$ We let $\mathcal{Z}:=\{Z_{N^{4\epsilon}}\}$ if $Z_{N^{4\epsilon}}>1,$ and $\mathcal{Z}=\emptyset$ otherwise (recall (2.1) for the definition of $Z_{T}$). The conditions of Lemma 20 are satisfied, so we get a set of integers $\{a_{p}:p\leq y,\,\,p\neq Z_{N^{4\epsilon}}\}$ and an admissible $K$-tuple $\mathcal{H}$ such that
+(5.1)   $\displaystyle\mathcal{H}=((0,z]\cap\mathbb{Z})\setminus\bigcup_{p\leq\epsilon\log N,\,p\neq Z_{N^{4\epsilon}}}\{m:m\equiv a_{p}\quad(p)\},$
+$\displaystyle P^{+}\bigg(\prod_{1\leq i<j\leq K}(h_{j}-h_{i})\bigg)\leq\epsilon\log N,$
+such that there is a partition $\mathcal{H}=\mathcal{H}_{1}\cup\mathcal{H}_{2}\cup\mathcal{H}_{3}\cup\mathcal{H}_{4}$ into sets of equal sizes so that for all $i=1,2,3,4$ and for all $h\in\mathcal{H}_{i}$
+$\displaystyle h=(\beta_{i}+\epsilon+o(1))\log N.$
+Let $b$ be an integer satisfying
+$\displaystyle b\equiv-a_{p}\quad(p)\quad\quad\text{for all}\quad\quad p\leq\epsilon\log N,\,p\neq Z_{N^{4\epsilon}}.$
+Then the assumptions of Proposition 18 are satisfied, so that the proposition yields two indices $1\leq i<j\leq 4$ and an integer $n\in[N,2N]$ with $n\equiv b\,(W)$ such that both $n+\mathcal{H}_{i}$ and $n+\mathcal{H}_{j}$ contain a prime number. Furthermore, since $n\equiv b\,(W),$ by (5.1) we have
+$\displaystyle\mathbb{P}\cap(n,n+z]\subseteq n+\mathcal{H}.$
+Thus, for some $1\leq i<j\leq 4$, there are consecutive primes $p,q\in n+\mathcal{H}$ such that
+$\displaystyle p=(\beta_{i}+\epsilon+o(1))\log N,\quad\quad\text{and}\quad\quad q=(\beta_{j}+\epsilon+o(1))\log N.$
+Since this holds for all sufficiently large $N$, we obtain that for some $1\leq i<j\leq 4$ we have $\beta_{j}-\beta_{i}\in\mathbb{L}$. ∎
+6. A correction to the proofs of Lemmata 15 and 16.
+The above text agrees with the published version of the article. Unfortunately there is a mistake in the proofs of Lemmata 15 and 16 (thanks to Jacques Benatar for pointing this out to me). Namely, in the remainder $r_{d}$, if we write
+$\displaystyle r_{d}=\sum_{\begin{subarray}{c}d_{1},\dots,d_{K}\\
+d^{\prime}_{1},\dots d_{K}^{\prime}\\
+d_{j}=d_{j}^{\prime}=d_{\ell}=d_{\ell}^{\prime}=1\end{subarray}}\lambda_{d_{1},\dots,d_{K}}\lambda_{d_{1}^{\prime},\dots,d_{K}^{\prime}}\bigg(\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv b\,(W)\\
+n\equiv-h_{\ell}\,(d)\\
+n\equiv-h_{i}\,([d_{i},d_{i}^{\prime}])\end{subarray}}1_{\mathbb{P}}(n+h_{j})-g(d)\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv b\,(W)\\
+n\equiv-h_{i}\,([d_{i},d_{i}^{\prime}])\end{subarray}}1_{\mathbb{P}}(n+h_{j})\bigg),$
+then the first sum in the brackets is empty if $(d,d_{i})>1$ for some $i$ but the second sum is not empty. Note that this problem does not happen in our argument for $S_{3}$ (or in the proof of [2, Lemma 6(iii)]) where the Selberg sieve is used, thanks to the fact that the Selberg sieve wieghts are readily of the same form as the Maynard-Tao sieve weights. That is, the linear sieve we have used is not immediately compatible with the Maynard-Tao sieve. In this section we explain how to fix this issue. As is so often the case, the fundamental lemma of the sieve comes to the rescue. The idea is to handle small prime factors with Selberg type sieve weights (in the spirit of the fundamental lemma of the sieve), so that in the linear sieve $g(d)$ and $r_{d}$ will be supported on numbers with no small prime factors so that the contribution from the part where $(d,d_{i})>1$ is negligible.
+Yet another problem is caused by the possible prime $Z_{N^{4\epsilon}}$. This is not a problem for the upper bounds of $S_{1}$ and $S_{3}$ but for the lower bound $S_{2}$ we cannot simply ignore $Z_{N^{4\epsilon}}$ as we have done above. This is resolved as follows. For any $y>1$ we define
+$\displaystyle P_{0}(y):=\prod_{\begin{subarray}{c}p\leq y\\
+p\nmid Z_{N^{4\epsilon}}\end{subarray}}p.$
+In the original sum we write
+$\displaystyle S$ $\displaystyle:=\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv b\,(W)\end{subarray}}1_{\mathbb{P}}(n+h_{j})1_{\mathbb{P}}(n+h_{\ell})\nu_{\mathcal{H},j,\ell}(n)$
+$\displaystyle\leq\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv b\,(W)\end{subarray}}1_{\mathbb{P}}(n+h_{j})1_{(n+h_{\ell},P_{0}(Z))=1}\nu_{\mathcal{H},j,\ell}(n).$
+We just have to note that the conclusion of Lemma 13 remains valid if we replace $P(Y),$ $P(Z)$, and $P(q)$ respectively by $P_{0}(Y),$ $P_{0}(Z)$, and $P_{0}(q)$.
+Let $y_{1}:=\exp(\log^{1/3}N)$ and $y_{2}:=N^{\delta^{2}}$. Define the Selberg type sieve weights
+$\displaystyle\varrho(n):=\bigg(\sum_{\begin{subarray}{c}e|(n,P_{0}(y_{1}))\end{subarray}}\mu(e)G\bigg(\frac{\log e}{\log N}\bigg)\bigg)^{2},$
+where $G:[0,\infty)\to[0,1]$ is a smooth function supported on $[0,2\delta^{2}]$ and such that $G(u)=1$ for $u\in[0,\delta^{2}]$. That is, $G(\log e/\log N)=1$ for $e\leq y_{2}$.
+Note that
+$\displaystyle 1_{(n,P_{0}(y_{1}))=1}=\sum_{d|(n,P_{0}(y_{1}))}\mu(d)=\bigg(\sum_{d|(n,P_{0}(y_{1}))}\mu(d)\bigg)^{2}.$
+By definition $\varrho(n)$ is a sieve weight of very high level $y_{2}$ compared to the hight of shifting $y_{1}$, and for $(n,P_{0}(y_{1}))=1$ we have
+$\displaystyle\varrho(n)=G(0)^{2}=1=1_{(n,P_{0}(y_{1}))=1}.$
+Hence, $\varrho(n)$ is equal to $1_{(n,P_{0}(y_{1}))=1}$ except on a very sparse set of integers, namely, integers $n$ which have a factor $d\geq y_{2}$ such that $d|P_{0}(y_{1})$. Then $d$ has a factor $d_{1}$ such that $d_{1}\in[y_{2},y_{1}y_{2}]$, so that we have shown the following.   Lemma 21.
+With the above notations, we have
+$\displaystyle 1_{(n,P_{0}(y_{1}))=1}=\varrho(n)+O(\tau(n)^{2}\psi(n;y_{1},y_{2}))$
+where $\psi(n;y_{1},y_{2})$ is the characteristic function of the set
+$\displaystyle\{n:\,\exists d|n,\,d\in[y_{2},y_{1}y_{2}],\,d|P_{0}(y_{1})\}.$
+To bound the error term when using the above lemma, we require the following standard bound for the number of exceptionally smooth numbers.   Lemma 22.
+For any $2\leq z\leq y$ we have
+$\displaystyle\sum_{\begin{subarray}{c}n\sim y\\
+P^{+}(n)<z\end{subarray}}1\,\ll\,ye^{-u/2},$
+where $u:=\log y/\log z.$
+We are now ready to show the claimed bounds for $S_{1}$ and $S_{2}$. Letting
+$\displaystyle P(y_{1},Y):=\prod_{y_{1}<p\leq Y}p,$
+we write
+$\displaystyle 1_{(n+h_{\ell},P_{0}(Y))=1}$ $\displaystyle=1_{(n+h_{\ell},P_{0}(y_{1}))=1}1_{(n+h_{\ell},P(y_{1},Y))=1}$
+$\displaystyle=\varrho(n+h_{\ell})1_{(n+h_{\ell},P(y_{1},Y))=1}+O(\tau(n+h_{\ell})^{2}\psi(n+h_{\ell};y_{1},y_{2})).$
+Note that for $S_{1}$ we could simply use $1_{(n+h_{\ell},P_{0}(y_{1}))=1}\leq\varrho(n)$, but for $S_{2}$ we need a lower bound. In either case the error term gives a contribution bounded by
+$\displaystyle\ll E(N):=\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv b\,(W)\end{subarray}}\psi(n+h_{\ell};y_{1},y_{2})\tau(n+h_{\ell})^{2}\nu_{\mathcal{H},j,\ell}(n).$
+By Hölder’s inequality we get
+$\displaystyle E(N)^{3}\ll\sum_{\begin{subarray}{c}N/2<n\leq 4N\\
+n\equiv b+h_{\ell}\,(W)\end{subarray}}\tau(n)^{6}\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv b\,(W)\end{subarray}}\nu_{\mathcal{H},j,\ell}(n)^{3}\sum_{\begin{subarray}{c}N/2<n\leq 4N\\
+n\equiv b+h_{\ell}\,(W)\end{subarray}}\psi(n;y_{1},y_{2})^{3}$
+$\displaystyle\ll\frac{N^{2}\log^{O(1)}N}{W^{2}}\sum_{\begin{subarray}{c}N/2<n\leq 4N\\
+n\equiv b+h_{\ell}\,(W)\end{subarray}}\psi(n;y_{1},y_{2}).$
+By assumptions we have $(b+h_{\ell},W)=1$ so that $(n,W)=1$, and we get by Lemma 22
+$\displaystyle\sum_{\begin{subarray}{c}N/2<n\leq 4N\\
+n\equiv b+h_{\ell}\,(W)\end{subarray}}\psi(n;y_{1},y_{2})\ll\sum_{\begin{subarray}{c}y_{2}\leq d\leq y_{1}y_{2}\\
+d|P_{0}(y_{1})\\
+(d,W)=1\end{subarray}}\sum_{\begin{subarray}{c}N/2d<n\leq 4N/d\\
+dn\equiv b+h_{\ell}\,(W)\end{subarray}}1\ll\frac{N}{W}\sum_{\begin{subarray}{c}y_{2}\leq d\leq y_{1}y_{2}\\
+P^{+}(d)\leq y_{1}\end{subarray}}\frac{1}{d}\ll\frac{N}{W}\exp(-(\log^{1/2}N)).$
+Hence, for any $C>0$ we have $E(N)\ll_{C}(\log^{-C}N)N/W$, which is sufficient.
+Therefore, it suffices to prove the claimed bounds in Lemmata 15 and 16 for the modified sums
+$\displaystyle S^{\prime}_{1}$ $\displaystyle:=\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv b\,(W)\end{subarray}}1_{\mathbb{P}}(n+h_{j})1_{(n+h_{\ell},P(y_{1},Y))=1}\varrho(n)\nu_{\mathcal{H},j,\ell}(n)\quad\quad\text{and}$
+$\displaystyle S^{\prime}_{2}$ $\displaystyle:=\sum_{Y<p\leq Z}\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv b\,(W)\\
+p|n+h_{\ell}\end{subarray}}1_{\mathbb{P}}(n+h_{j})1_{(n+h_{\ell},P(y_{1},Y))=1}\varrho(n)\nu_{\mathcal{H},j,\ell}(n).$
+Notice here that crucially $\varrho(n)\geq 0,$ so that we can still apply the linear sieve. We now show how to handle $S^{\prime}_{1}$, the details are the same for $S^{\prime}_{2}$.   Lemma 23.
+We have
+$\displaystyle S^{\prime}_{1}\leq\frac{F_{\text{\emph{lin}}}(1/(2\alpha))+\mathcal{O}(\delta)}{\alpha e^{\gamma}}\frac{N}{W}B^{-K}L_{K}(F)$
+Let $r_{d}$ be defined by the equation
+(6.1)  $\displaystyle\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv-h_{\ell}\,(d)\end{subarray}}1_{\mathbb{P}}(n+h_{j})1_{n\equiv b\,(W)}\varrho(n)\nu_{\mathcal{H},j,\ell}(n)=g(d)\sum_{\begin{subarray}{c}N<n\leq 2N\end{subarray}}1_{\mathbb{P}}(n+h_{j})1_{n\equiv b\,(W)}\varrho(n)\nu_{\mathcal{H},j,\ell}(n)+r_{d},$
+where $g(d)$ is a multiplicative function, supported on square-free integers, defined by
+$\displaystyle g(p):=\begin{cases}\frac{1}{p-1},&\text{if}\,p>y_{1}\\
+0,&\text{if}\,p\leq y_{1}.\end{cases}$
+To handle the error term in the linear sieve upper bound, we write for $(d,P(y_{1}))=1$
+$\displaystyle r_{d}$ $\displaystyle=\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv-h_{\ell}\,(d)\end{subarray}}1_{\mathbb{P}}(n+h_{j})1_{n\equiv b\,(W)}\varrho(n)\nu_{\mathcal{H},j,\ell}(n)-g(d)\sum_{\begin{subarray}{c}N<n\leq 2N\end{subarray}}1_{\mathbb{P}}(n+h_{j})1_{n\equiv b\,(W)}\varrho(n)\nu_{\mathcal{H},j,\ell}(n)$
+$\displaystyle=\sum_{e,e^{\prime}|P_{0}(y_{1})}\delta_{e}\delta_{e^{\prime}}\sum_{\begin{subarray}{c}d_{1},\dots,d_{K}\\
+d^{\prime}_{1},\dots d_{K}^{\prime}\\
+d_{j}=d_{j}^{\prime}=d_{\ell}=d_{\ell}^{\prime}=1\end{subarray}}\lambda_{d_{1},\dots,d_{K}}\lambda_{d_{1}^{\prime},\dots,d_{K}^{\prime}}$
+$\displaystyle\hskip 100.0pt\bigg(\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv b\,(W)\\
+n\equiv-h_{\ell}\,(d[e,e^{\prime}])\\
+n\equiv-h_{i}\,([d_{i},d_{i}^{\prime}])\end{subarray}}1_{\mathbb{P}}(n+h_{j})-g(d)\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv b\,(W)\\
+n\equiv-h_{\ell}\,([e,e^{\prime}])\\
+n\equiv-h_{i}\,([d_{i},d_{i}^{\prime}])\end{subarray}}1_{\mathbb{P}}(n+h_{j})\bigg),$
+where we have defined $\delta_{e}:=\mu(e)G(\log e/\log N)$. Again, in the first sum (in the brackets) we have $(d,d_{i})=1$. For the second sum we note that if $(d,d_{i})>1$ for some $i$, then by $(d,P(y_{1}))=1$ we get $(d,d_{i})>y_{1}$, and the contribution from this can be bounded trivially. Indeed, the part where $(d,d_{i})=c>y_{1}$ for some $i$ gives a contribution bounded by
+$\displaystyle\ll\sum_{\begin{subarray}{c}d\leq N^{1/2-4\delta}\\
+(d,P(y_{1}))=1\end{subarray}}g(d)\sum_{\begin{subarray}{c}c|d\\
+c>y_{1}\end{subarray}}\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv b\,(W)\\
+n\equiv h_{i}\,(c)\end{subarray}}\bigg(\sum_{\begin{subarray}{c}d_{1},\dots,d_{K}\\
+d_{i}|n+h_{i}\\
+d_{j}=d_{\ell}=1\end{subarray}}|\lambda_{d_{1},\dots,d_{K}}|\bigg)^{2}$
+$\displaystyle\ll\frac{N^{1/2}\log^{O(1)}N}{W^{1/2}}\bigg(\sum_{\begin{subarray}{c}d\leq N^{1/2-4\delta}\\
+(d,P(y_{1}))=1\end{subarray}}g(d)\sum_{\begin{subarray}{c}c|d\\
+c>y_{1}\end{subarray}}\sum_{\begin{subarray}{c}N<n\leq 2N\\
+n\equiv b\,(W)\\
+n\equiv h_{i}\,(c)\end{subarray}}1\bigg)^{1/2}$
+$\displaystyle\ll\frac{N\log^{O(1)}N}{W}\bigg(\sum_{\begin{subarray}{c}d\leq N^{1/2-4\delta}\\
+(d,P(y_{1}))=1\end{subarray}}g(d)\sum_{\begin{subarray}{c}c|d\\
+c>y_{1}\end{subarray}}\frac{1}{c}\bigg)^{1/2}\ll\frac{N\log^{O(1)}N}{Wy_{1}^{1/2}}\ll_{C}\frac{N}{W\log^{C}N}.$
+Hence, in the error term $r_{d}$ we may restrict to $(d,d_{i})=1$ for all $i$ and use the same argument as in proof of Lemma 15 to get a sufficient bound for $\sum_{d}|r_{d}|$.
+For the main term we now have show that
+$\displaystyle\sum_{\begin{subarray}{c}N<n\leq 2N\end{subarray}}1_{\mathbb{P}}(n+h_{j})1_{n\equiv b\,(W)}$ $\displaystyle\varrho(n)\nu_{\mathcal{H},j,\ell}(n)$
+(6.2)   $\displaystyle=(1+o(1))\prod_{\epsilon\log N<p\leq y_{1}}\bigg(1-\frac{1}{p}\bigg)\frac{N}{\phi(W)\log N}B^{-K+2}L_{K}(F),$
+where the difference compared to (3.7) is the coefficient $\varrho(n)$, which will result in the (expected) extra factor $\prod_{\epsilon\log N<p\leq y_{1}}(1-p^{-1})$ on the right-hand side. This evaluation follows from a similar argument as in the proof of [2, Lemma 4.6 (iii)]. The only difference is that we will need a slightly more general version of [2, Lemma 4.5] (or [16, Lemma 4.1]), due to the fact that in $\varrho(n)$ the variable $e$ is restricted to $e|P_{0}(y_{1})$. More precisely, we need the following (which is applied with $k=K-2$).   Lemma 24.
+Let $y_{1}:=\exp(\log^{1/3}N)$. Let $F_{0},\dots,F_{k},G_{0},\dots G_{k}:[0,\infty)\to\mathbb{R}$ be fixed smooth compactly supported functions. Denote $B:=(\log N)\phi(W)/W$ Then
+$\displaystyle\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}d_{1},\dots,d_{k}\\
+d_{1}^{\prime},\dots,d_{k}^{\prime}\\
+e,e^{\prime}|P(y_{1})\end{subarray}}\frac{\mu(e)\mu(e^{\prime})}{[e,e^{\prime}]}F_{0}\bigg(\frac{\log e}{\log N}\bigg)G_{0}\bigg(\frac{\log e^{\prime}}{\log N}\bigg)\prod_{j=1}^{k}\frac{\mu(d_{j})\mu(d_{j}^{\prime})}{[d_{j},d_{j}^{\prime}]}F_{j}\bigg(\frac{\log d_{j}}{\log N}\bigg)G_{j}\bigg(\frac{\log d^{\prime}_{j}}{\log N}\bigg)$
+$\displaystyle=(c+o(1))B^{-k}\prod_{\epsilon\log N<p\leq y_{1}}\bigg(1-\frac{1}{p}\bigg),$
+where $\sideset{}{{}^{\prime}}{\sum}$ denotes restriction that $[e,e^{\prime}],[d_{1},d_{1}^{\prime}],\dots,[d_{k},d_{k}^{\prime}],Z_{N^{2\epsilon}}W$ are pairwise coprime, and
+$\displaystyle c=F_{0}(0)G_{0}(0)\prod_{j=1}^{k}\int F_{j}(t_{j})G_{j}(t_{j})dt_{j}.$
+The same holds if $[e,e^{\prime}]$ and $[d_{j},d_{j}^{\prime}]$ are replaced by $\phi([e,e^{\prime}])$ and $\phi([d_{j},d_{j}^{\prime}])$.
+The proof of this lemma follows by the same argument as the proof of [16, Lemma 4.1], and we refer to the notations used there (with the exception that $x$ there corresponds to $N$ here). We obtain that the left-hand side is (up to a negligible error term)
+$\displaystyle\int_{-\sqrt{\log N}}^{\sqrt{\log N}}\cdots\int_{-\sqrt{\log N}}^{\sqrt{\log N}}K(\xi_{0},\dots,\xi_{k},\xi^{\prime}_{0},\dots,\xi^{\prime}_{k})\prod_{j=0}^{k}f_{j}(\xi_{j})g_{j}(\xi^{\prime}_{j})d\xi_{1}\cdots d\xi_{k}d\xi^{\prime}_{1}\cdots d\xi_{k}^{\prime},$
+where
+$\displaystyle K(\xi_{0},\dots,\xi_{k},\xi^{\prime}_{0},\dots,\xi^{\prime}_{k})=(1+o(1))L(\xi_{0},\xi_{0}^{\prime})K(\xi_{1},\dots,\xi_{k},\xi^{\prime}_{1},\dots,\xi^{\prime}_{k})$
+with $K(\xi_{1},\dots,\xi_{k},\xi^{\prime}_{1},\dots,\xi^{\prime}_{k})$ as in [16, proof of Lemma 4.1] and
+$\displaystyle L(\xi_{0},\xi_{0}^{\prime})=\frac{\zeta_{0}(1+(2+i\xi_{0}+i\xi_{0}^{\prime})/\log N)}{\zeta_{0}(1+(1+i\xi_{0})/\log N)\zeta_{0}(1+(1+i\xi_{0}^{\prime})/\log N)}$
+where
+$\displaystyle\zeta_{0}(s):=\prod_{\epsilon\log N<p\leq y_{1}}(1-p^{-s})^{-1}.$
+Since $|\xi_{j}|\leq\sqrt{\log N}$, we have
+$\displaystyle\prod_{\epsilon\log N<p\leq y_{1}}\bigg(1-\frac{1}{p^{1+(1+i\xi_{0})/\log N}}\bigg)=\prod_{\epsilon\log N<p\leq y_{1}}\bigg(1-\frac{1+O\left(\frac{\log p}{\sqrt{\log N}}\right)}{p}\bigg)$
+$\displaystyle=\exp\bigg(O\bigg(\sum_{p\leq y_{1}}\frac{\log p}{p\sqrt{\log N}}\bigg)\bigg)\prod_{\epsilon\log N<p\leq y_{1}}\bigg(1-\frac{1}{p}\bigg)=\exp\bigg(O\bigg(\frac{\log y_{1}}{\sqrt{\log N}}\bigg)\bigg)\prod_{\epsilon\log N<p\leq y_{1}}\bigg(1-\frac{1}{p}\bigg)$
+$\displaystyle=(1+o(1))\prod_{\epsilon\log N<p\leq y_{1}}\bigg(1-\frac{1}{p}\bigg)$
+by using $y_{1}=\exp(\log^{1/3}N)$. The same holds with $1+i\xi_{0}$ replaced by $1+i\xi^{\prime}_{0}$ or $2+i\xi_{0}+i\xi^{\prime}_{0}$ Hence,
+$\displaystyle L(\xi_{0},\xi^{\prime}_{0})=(1+o(1))\prod_{\epsilon\log N<p\leq y_{1}}\bigg(1-\frac{1}{p}\bigg),$
+and the remainder of the proof is essentially the same as [16, proof of Lemma 4.1] since by definition
+$\displaystyle\int\int f_{0}(t_{0})g_{0}(t_{0}^{\prime})dt_{0}dt^{\prime}_{0}=F(0)G(0).$
+Similarly as in [16, Lemma 4.1], the error terms from the factors 1+o(1) are negligible by the rapid decay of $f_{j}$ and $g_{j}$.
+Using the above Lemma we get (6.2), so that the linear sieve upper bound yields
+$\displaystyle S^{\prime}_{1}\leq(F_{\text{\emph{lin}}}(1/(2\alpha))+O(\delta))\bigg(\prod_{p\leq Y}(1-g(p))\bigg)\bigg(\prod_{\epsilon\log N<p\leq y_{1}}\bigg(1-\frac{1}{p}\bigg)\bigg)\frac{N}{W}B^{-K+1}L_{K}(F)$
+$\displaystyle=(F_{\text{\emph{lin}}}(1/(2\alpha))+O(\delta))\bigg(\prod_{y_{1}<p\leq Y}\bigg(1-\frac{1}{p-1}\bigg)\bigg)\bigg(\prod_{\epsilon\log N<p\leq y_{1}}\bigg(1-\frac{1}{p}\bigg)\bigg)\frac{N}{W}B^{-K+1}L_{K}(F)$
+$\displaystyle=(F_{\text{\emph{lin}}}(1/(2\alpha))+O(\delta))\bigg(\prod_{\epsilon\log N<p\leq Y}\bigg(1-\frac{1}{p}\bigg)\bigg)\frac{N}{W}B^{-K+1}L_{K}(F)$
+$\displaystyle=(F_{\text{\emph{lin}}}(1/(2\alpha))+O(\delta))\bigg(\prod_{p\leq Y}\bigg(1-\frac{1}{p}\bigg)\bigg)\frac{N}{\phi(W)}B^{-K+1}L_{K}(F)$
+$\displaystyle=\frac{F_{\text{\emph{lin}}}(1/(2\alpha))+O(\delta)}{\alpha e^{\gamma}}\frac{N}{W}B^{-K}L_{K}(F)$
+by Merten’s theorem since $Y=N^{\alpha}$.
+References
+[1]  R. Baker and T. Freiberg.  Limit points and long gaps between primes.  Q. J. Math., 67(2):233–260, 2016.
+[2]  W. D. Banks, T. Freiberg, and J. Maynard.  On limit points of the sequence of normalized prime gaps.  Proc. Lond. Math. Soc. (3), 113(4):515–539, 2016.
+[3]  V. Bergelson, H. Furstenberg, and B. Weiss.  Piecewise-Bohr sets of integers and combinatorial number theory.  In Topics in discrete mathematics, volume 26 of Algorithms Combin., pages 13–37. Springer, Berlin, 2006.
+[4]  J. R. Chen.  On the Goldbach’s problem and the sieve methods.  Sci. Sinica, 21(6):701–739, 1978.
+[5]  P. Erdös.  Some problems on the distribution of prime numbers.  C. I. M. E. Teoria dei numeri, Math. Congr. Varenna, 1954., 1955.
+[6]  K. Ford, B. Green, S. Konyagin, J. Maynard, and T. Tao.  Long gaps between primes.  J. Amer. Math. Soc., 31(1):65–105, 2018.
+[7]  J. Friedlander and H. Iwaniec.  Opera de cribro, volume 57 of American Mathematical Society Colloquium Publications.  American Mathematical Society, Providence, RI, 2010.
+[8]  P. X. Gallagher.  On the distribution of primes in short intervals.  Mathematika, 23(1):4–9, 1976.
+[9]  D. A. Goldston and A. H. Ledoan.  Limit points of the sequence of normalized differences between consecutive prime numbers.  In Analytic number theory, pages 115–125. Springer, Cham, 2015.
+[10]  D. A. Goldston, J. Pintz, and C. Y. Yıldı rım.  Primes in tuples. I.  Ann. of Math. (2), 170(2):819–862, 2009.
+[11]  A. Hildebrand and H. Maier.  Gaps between prime numbers.  Proc. Amer. Math. Soc., 104(1):1–9, 1988.
+[12]  J. Maynard.  Small gaps between primes.  Ann. of Math. (2), 181(1):383–413, 2015.
+[13]  C. B. Pan.  On the upper bound of the number of ways to represent an even integer as a sum of two primes.  Sci. Sinica, 23(11):1368–1377, 1980.
+[14]  J. Pintz.  A note on the distribution of normalized prime gaps.  Pre-print: https://arxiv.org/abs/1510.04577.
+[15]  J. Pintz.  Polignac numbers, conjectures of Erdös on gaps between primes, arithmetic progressions in primes, and the bounded gap conjecture.  In From arithmetic to zeta-functions, pages 367–384. Springer, [Cham], 2016.
+[16]  D. H. J. Polymath.  Variants of the Selberg sieve, and bounded intervals containing many primes.  Res. Math. Sci., 1:Art. 12, 83, 2014.
+[17]  G. Ricci.  Recherches sur l’allure de la suite $\{p_{n+1}-p_{n}/\log p_{n}\}$.  In Colloque sur la Théorie des Nombres, Bruxelles, 1955, pages 93–106. Georges Thone, Liège; Masson and Cie, Paris, 1956.
+[18]  K. Soundararajan.  The distribution of prime numbers.  In Equidistribution in number theory, an introduction, volume 237 of NATO Sci. Ser. II Math. Phys. Chem., pages 59–83. Springer, Dordrecht, 2007.
+[19]  E. Westzynthius.  Über die Verteilung der Zahlen, die zu den n ersten Primzahlen teilerfremd sind.  Commentat. Phys.-Math., 5(25):1–37, 1931.
+[20]  J. Wu.  Chen’s double sieve, Goldbach’s conjecture and the twin prime problem.  Acta Arith., 114(3):215–273, 2004.
+[21]  Y. Zhang.  Bounded gaps between primes.  Ann. of Math. (2), 179(3):1121–1174, 2014.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

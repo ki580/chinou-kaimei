@@ -1,0 +1,563 @@
+6 powers of 2 in the Linnik–Goldbach problem              Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract
+1 Introduction
+2 Signed representation functions
+3 Mixed singular-series averages
+4 Major and minor arc estimates
+5 Large deviations of the dyadic sum
+5.1 An exponential identity
+5.2 Second moments and the region
+5.3 The exceptional set
+6 Completion of the six powers proof
+7 Five powers under GRH
+References      License: arXiv.org perpetual non-exclusive license   arXiv:2610.15784v1 [math.NT] 11 Oct 2026
+$6$ powers of $2$ in the Linnik–Goldbach problem   Huixi Li ††thanks: School of Mathematical Sciences and LPMC, Nankai University, Tianjin, China. Email lihuixi@nankai.edu.cn.   Zhixin Liu ††thanks: Corresponding author. School of Mathematical Sciences, Tianjin University, Tianjin, China. Email zhixinliu@tju.edu.cn. Abstract
+Linnik’s approximation to Goldbach’s conjecture concerns the representation of sufficiently large even integers as the sum of two primes and a bounded number of powers of two. We prove that $6$ powers of $2$ suffice unconditionally and that $5$ suffice under the GRH, improving previous works.
+Mathematics Subject Classification (2020). Primary 11P32; Secondary 11P55, 11L07, 11N36.
+Keywords. Linnik–Goldbach problem, powers of two, circle method, sieve method.
+1 Introduction
+Linnik’s approximation to Goldbach’s conjecture asks for a fixed integer $K$ such that every sufficiently large even integer has a representation
+$N=p_{1}+p_{2}+\sum_{j=1}^{k}2^{\nu_{j}},\qquad 0\leq k\leq K,$  (1)
+where $p_{1},p_{2}$ are primes and the exponents are positive integers. By comparison, Chen [2] proved in 1973 that every sufficiently large even integer is the sum of a prime and an integer with at most two prime factors. Linnik [10, 11] proved the existence of $K$ under the generalised Riemann hypothesis (GRH) in 1951 and unconditionally in 1953. Gallagher [4] simplified the argument in 1975. Table 1 includes the subsequent explicit bounds.
+In 2026, Johnston and Trudgian [6] proved that $7$ powers of $2$ suffice unconditionally and $6$ powers under GRH.
+We reduce these bounds to $6$ unconditionally and $5$ under GRH.
+For a sufficiently small fixed $0<\kappa<1/2$, put
+$N_{1}=N^{1-\kappa},\qquad L=\left\lfloor\log_{2}N-\sqrt{\log_{2}N}\right\rfloor.$  (2)
+For $K\in\{5,6\}$, define
+$r^{\prime\prime}_{K}(N)=\sum_{\begin{subarray}{c}N=p_{1}+p_{2}+2^{\nu_{1}}+\cdots+2^{\nu_{K}}\\
+N_{1}<p_{1},p_{2}\leq N,\hskip 8.19447pt1\leq\nu_{1},\ldots,\nu_{K}\leq L\end{subarray}}(\log p_{1})(\log p_{2}).$  (3)    Theorem 1.1.
+Every sufficiently large even integer is the sum of two primes and at most $6$ powers of $2$. In particular, there are constants $0<\kappa<1/2$ and $N_{0}$ such that every even integer $N\geq N_{0}$ satisfies
+$r^{\prime\prime}_{6}(N)\geq\frac{1}{1000}NL^{6}.$  (4)     Theorem 1.2.
+Assume GRH. Every sufficiently large even integer is the sum of two primes and at most $5$ powers of $2$. In particular, there are constants $0<\kappa<1/2$ and $N_{0}$ such that every even integer $N\geq N_{0}$ satisfies
+$r^{\prime\prime}_{5}(N)\geq\frac{1}{1000}NL^{5}.$  (5)
+Our main innovation is to combine signed representation functions with joint moment estimates that retain the complex argument of the sum over powers of $2$. The correction terms produce cancellation in the second moment while leaving a sufficiently large first moment. Earlier estimates lose part of this cancellation by taking absolute values or estimating the relevant terms separately. Retaining this information gives the saving needed to reduce $7$ powers to $6$ unconditionally, and $6$ powers to $5$ under GRH.
+In a forthcoming paper we will prove every sufficiently large even integer is the sum of two primes and at most $5$ powers of $2$.
+To describe the proof, write $e(t)=\exp(2\pi it)$ and put
+$S(\alpha)=\sum_{N_{1}<p\leq N}(\log p)\cdot e(p\alpha),\qquad G(\alpha)=\sum_{\nu=1}^{L}e(2^{\nu}\alpha).$  (6)
+We also write
+$z_{L}(\alpha)=G(\alpha)/L.$  (7)
+For fixed $a,b\geq 0$ with $a+b<1$, we use
+$f(n)=r^{\prime}_{3}(n)-aL\cdot r^{\prime}_{2}(n)-bL^{2}\cdot r^{\prime}_{1}(n),\qquad Q(z)=z^{2}-az-b,$
+where $r^{\prime}_{j}(n)$ is the one-prime representation function defined in (8). Define $g(n)=\max\{f(n),0\}$. Then
+$0\leq g(n)\leq r^{\prime}_{3}(n),\qquad\sum_{\begin{subarray}{c}1\leq n<N\\
+n\text{ odd}\end{subarray}}g(n)\geq(1-a-b+o(1))NL^{3}.$
+Logarithms without a subscript are natural, and $\varphi$ and $\mu$ denote Euler’s totient function and the Möbius function. For $1\leq j\leq 3$, put
+$r^{\prime}_{j}(n)=\sum_{\begin{subarray}{c}n=p+2^{\nu_{1}}+\cdots+2^{\nu_{j}}\\
+N_{1}<p\leq N,\hskip 8.19447pt1\leq\nu_{1},\ldots,\nu_{j}\leq L\end{subarray}}\log p.$  (8)
+Equivalently,
+$r^{\prime}_{j}(n)=\int_{0}^{1}S(\alpha)\cdot G(\alpha)^{j}e(-n\alpha)\,\mathrm{d}\alpha.$
+A prime on a summation sign $\sum^{\prime}$ restricts the index to positive odd squarefree integers. All asymptotic estimates are taken as $N\to\infty$, with the stated parameters fixed. A bar denotes complex conjugation, and $v^{T}$ denotes the transpose of a column vector $v$. The principal notation is summarized in Table 2.
+In Section 2, a reflection argument reduces the representation problem to estimates for second moments. Section 3 establishes the mixed singular-series averages needed for these estimates. Section 4 treats the major and minor arcs, while Section 5 estimates the sum over powers of $2$ outside a small exceptional set. We combine these results in Section 6 to prove the unconditional theorem, and in Section 7 to prove the theorem under GRH.
+2 Signed representation functions
+Fix $a,b\geq 0$ with $a+b<1$. With $r^{\prime}_{j}$ as in (8), recall that
+$f(n)=r^{\prime}_{3}(n)-aL\cdot r^{\prime}_{2}(n)-bL^{2}\cdot r^{\prime}_{1}(n),\qquad g(n)=\max\{f(n),0\}.$  (9)
+Then $0\leq g(n)\leq r^{\prime}_{3}(n)$. Put
+$Q(z)=z^{2}-az-b,\qquad F(z)=L^{2}\cdot z\cdot Q(z/L).$  (10)
+Thus
+$f(n)=\int_{0}^{1}S(\alpha)\cdot F(G(\alpha))e(-n\alpha)\,\mathrm{d}\alpha.$
+Let $U_{N}=\{1\leq n<N:n\text{ odd}\}$, so $|U_{N}|=N/2$. Since $3\cdot 2^{L}=o(N)$, the prime number theorem gives $\sum_{N_{1}<p<N-h}\log p=(1+o(1))N$ uniformly for $0\leq h\leq 3\cdot 2^{L}$. Consequently,
+$\displaystyle\sum_{n\in U_{N}}r^{\prime}_{j}(n)$ $\displaystyle=\sum_{1\leq\nu_{1},\ldots,\nu_{j}\leq L}\sum_{N_{1}<p<N-\sum_{t=1}^{j}2^{\nu_{t}}}\log p$  (11)
+$\displaystyle=(1+o(1))NL^{j}\qquad(1\leq j\leq 3),$
+$\displaystyle\sum_{n\in U_{N}}g(n)$ $\displaystyle\geq\sum_{n\in U_{N}}f(n)=\left(1-a-b+o(1)\right)NL^{3}.$
+Also, Parseval gives
+$\sum_{n\in U_{N}}g(n)^{2}\leq\sum_{n\in\mathbb{Z}}f(n)^{2}=\int_{0}^{1}|S(\alpha)\cdot F(G(\alpha))|^{2}\,\mathrm{d}\alpha.$  (12)    Lemma 2.1.
+For every sufficiently large even $N$,
+$r^{\prime\prime}_{6}(N)\geq 4(1-a-b)^{2}NL^{6}-\int_{0}^{1}|S(\alpha)\cdot F(G(\alpha))|^{2}\,\mathrm{d}\alpha+o(NL^{6}).$  (13)     Proof.
+The reflection $n\mapsto N-n$ permutes $U_{N}$. Cauchy’s inequality gives
+$\displaystyle r^{\prime\prime}_{6}(N)$ $\displaystyle\geq\sum_{n\in U_{N}}g(n)g(N-n)$
+$\displaystyle=\frac{1}{2}\sum_{n\in U_{N}}(g(n)+g(N-n))^{2}-\sum_{n\in U_{N}}g(n)^{2}$
+$\displaystyle\geq\frac{4}{N}\left(\sum_{n\in U_{N}}g(n)\right)^{2}-\sum_{n\in U_{N}}g(n)^{2}$
+$\displaystyle\geq 4(1-a-b)^{2}NL^{6}-\int_{0}^{1}|S(\alpha)\cdot F(G(\alpha))|^{2}\,\mathrm{d}\alpha+o(NL^{6}),$
+by (11) and (12). ∎
+3 Mixed singular-series averages
+For $1\leq i,j\leq 3$, let $r_{i,j}(h)$ count the ordered tuples satisfying $h=\sum_{t=1}^{i}2^{\nu_{t}}-\sum_{t=1}^{j}2^{\mu_{t}}$, with all exponents in $[1,L]$. Thus $h$ is even and $|h|\leq 3\cdot 2^{L}=o(N)$. For nonzero even $h$, define
+$C_{0}=\prod_{p>2}\left(1-\frac{1}{(p-1)^{2}}\right),\qquad\mathfrak{S}(h)=2C_{0}\prod_{\begin{subarray}{c}p\mid h\\
+p>2\end{subarray}}\frac{p-1}{p-2}.$  (14)
+For odd $d>1$, let $\epsilon(d)$ denote the order of $2$ modulo $d$, and set $\epsilon(1)=1$. Empty products equal $1$. Then
+$\frac{\mathfrak{S}(h)}{2C_{0}}=\sideset{}{{}^{\prime}}{\sum}_{d\mid h}\frac{1}{\prod_{p\mid d}(p-2)},\qquad R_{0}=\sideset{}{{}^{\prime}}{\sum}_{d}\frac{1}{\epsilon(d)\prod_{p\mid d}(p-2)}<\infty.$  (15)
+For convergence, see Pintz and Ruzsa [18, Lemma 1]. Platt and Trudgian [19, p. 55] proved that $C_{0}R_{0}<1.2784421041$; we use
+$C_{0}R_{0}<\frac{1279}{1000}.$  (16)    Lemma 3.1.
+For fixed $D\geq 1$ and $1\leq i,j\leq 3$,
+$\frac{1}{L^{i+j}}\sum_{h\neq 0}r_{i,j}(h)\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}d>D\\
+d\mid h\end{subarray}}\frac{1}{\prod_{p\mid d}(p-2)}\leq\sideset{}{{}^{\prime}}{\sum}_{d>D}\frac{1}{\epsilon(d)\prod_{p\mid d}(p-2)}+O\left(\frac{\log L}{L}\right).$  (17)
+If $q$ is odd and tends to infinity with $N$, then
+$\sum_{\begin{subarray}{c}h\neq 0\\
+q\mid h\end{subarray}}r_{i,j}(h)\mathfrak{S}(h)=o(L^{i+j}).$  (18)     Proof.
+Fix all but one exponent and, changing the sign if necessary, write $h=m-2^{\nu}$, where $|m|\ll 2^{L}$. Put $\mathcal{P}_{m}=\prod_{1\leq\nu\leq L,\,m\neq 2^{\nu}}|m-2^{\nu}|$. Then $\log\mathcal{P}_{m}=O(L^{2})$. The congruence $2^{\nu}\equiv m\pmod{d}$ has at most $L/\epsilon(d)+1$ solutions, then
+$\displaystyle\sum_{\begin{subarray}{c}1\leq\nu\leq L\\
+m\neq 2^{\nu}\end{subarray}}\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}d>D\\
+d\mid m-2^{\nu}\end{subarray}}\frac{1}{\prod_{p\mid d}(p-2)}\leq L\sideset{}{{}^{\prime}}{\sum}_{d>D}\frac{1}{\epsilon(d)\prod_{p\mid d}(p-2)}+\prod_{\begin{subarray}{c}p\mid\mathcal{P}_{m}\\
+p>2\end{subarray}}\left(1+\frac{1}{p-2}\right).$
+By Mertens’ estimate,
+$\displaystyle\prod_{2<p\leq L^{3}}\left(1+\frac{1}{p-2}\right)$ $\displaystyle\ll\log L,$
+$\displaystyle\sum_{\begin{subarray}{c}p\mid\mathcal{P}_{m}\\
+p>L^{3}\end{subarray}}\frac{1}{p-2}$ $\displaystyle\ll\frac{1}{L^{3}\log L}\sum_{p\mid\mathcal{P}_{m}}\log p\leq\frac{\log\mathcal{P}_{m}}{L^{3}\log L}\ll\frac{1}{L\log L},$
+$\displaystyle\prod_{\begin{subarray}{c}p\mid\mathcal{P}_{m}\\
+p>2\end{subarray}}\left(1+\frac{1}{p-2}\right)$ $\displaystyle\ll(\log L)\exp\left(O\left(\frac{1}{L\log L}\right)\right)\ll\log L.$
+Summing over the remaining exponents proves (17). With $q\mid h$, the period becomes $\epsilon(\operatorname{lcm}(d,q))$. Splitting at $D$ therefore gives
+$\frac{1}{2C_{0}L^{i+j}}\sum_{\begin{subarray}{c}h\neq 0\\
+q\mid h\end{subarray}}r_{i,j}(h)\mathfrak{S}(h)\leq\frac{1}{\epsilon(q)}\sideset{}{{}^{\prime}}{\sum}_{d\leq D}\frac{1}{\prod_{p\mid d}(p-2)}+\sideset{}{{}^{\prime}}{\sum}_{d>D}\frac{1}{\epsilon(d)\prod_{p\mid d}(p-2)}+O\left(\frac{\log L}{L}\right).$
+Now $q\mid 2^{\epsilon(q)}-1$ gives
+$\epsilon(q)\geq\log_{2}(q+1)\longrightarrow\infty.$
+First let $N\to\infty$ and then $D\to\infty$ in the preceding bound, using (15). ∎
+For every integer $m$, uniqueness of binary expansion gives
+$\#\{(\nu,\mu)\in\{1,\ldots,L\}^{2}:2^{\nu}+2^{\mu}=m\}\leq 2.$
+Fixing all but two exponents on one side, we obtain
+$r_{1,1}(0)=L,\qquad r_{i,j}(0)\leq 2L^{i+j-2}\quad(i+j\geq 3).$  (19)
+For odd $d$, put
+$z_{d}(a)=\frac{1}{\epsilon(d)}\sum_{t=1}^{\epsilon(d)}e(a2^{t}/d),\qquad P_{d}(i,j)=\frac{1}{d}\sum_{a\bmod d}z_{d}(a)^{i}\overline{z_{d}(a)^{j}}.$
+For fixed $d$, periodicity and (19) give
+$\frac{1}{L^{i+j}}\sum_{\begin{subarray}{c}h\neq 0\\
+d\mid h\end{subarray}}r_{i,j}(h)=P_{d}(i,j)+O_{d}(L^{-1}).$
+Hence Lemma 3.1 gives
+$B_{ij}:=\lim_{N\to\infty}\frac{1}{2L^{i+j}}\sum_{h\neq 0}r_{i,j}(h)\mathfrak{S}(h)=C_{0}\sideset{}{{}^{\prime}}{\sum}_{d}\frac{P_{d}(i,j)}{\prod_{p\mid d}(p-2)}<\infty.$  (20)
+The diagonal averages are those of Khalfalah and Pintz [7], recorded by Johnston and Trudgian [6, Section 3.1]. For the signed functions we also need the following mixed form.   Proposition 3.2.
+For $1\leq i,j\leq 3$, $B_{ij}=1+A_{ij}$, where
+$A_{ij}=\sideset{}{{}^{\prime}}{\sum}_{q>1}\frac{1}{\varphi(q)^{2}}\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}z_{q}(a)^{i}\overline{z_{q}(a)^{j}}.$  (21)
+The series converge absolutely. The matrix $A=(A_{ij})_{1\leq i,j\leq 3}$ and every tail obtained by restricting $q$ are real symmetric and positive semidefinite. Moreover, $A_{11}=C_{0}R_{0}-1$.    Proof.
+Reduction of $a/d$ to lowest terms and the Euler product give
+$P_{d}(i,j)=\frac{1}{d}\sum_{q\mid d}\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}z_{q}(a)^{i}\overline{z_{q}(a)^{j}},\qquad C_{0}\sideset{}{{}^{\prime}}{\sum}_{\begin{subarray}{c}d:q\mid d\end{subarray}}\frac{1}{d\prod_{p\mid d}(p-2)}=\frac{1}{\varphi(q)^{2}}.$
+For $i=j$, Tonelli’s theorem and (20) give
+$\sideset{}{{}^{\prime}}{\sum}_{q}\frac{1}{\varphi(q)^{2}}\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}|z_{q}(a)|^{2i}=B_{ii}<\infty.$
+Cauchy’s inequality gives, for all $i,j$,
+$\sideset{}{{}^{\prime}}{\sum}_{q}\frac{1}{\varphi(q)^{2}}\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}|z_{q}(a)|^{i+j}\leq\sqrt{B_{ii}B_{jj}}<\infty.$
+Thus the sums in (20) may be rearranged, and $B_{ij}=1+A_{ij}$. Since $z_{q}(-a)=\overline{z_{q}(a)}$,
+$\displaystyle A_{ij}=\overline{A_{ij}}=A_{ji},$
+$\displaystyle v^{T}Av=\sideset{}{{}^{\prime}}{\sum}_{q>1}\frac{1}{\varphi(q)^{2}}\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}\left|\sum_{i=1}^{3}v_{i}z_{q}(a)^{i}\right|^{2}\geq 0\qquad(v\in\mathbb{R}^{3}).$
+The same identity applies to every subseries. Finally,
+$P_{d}(1,1)=\frac{1}{\epsilon(d)},\qquad B_{11}=C_{0}\sideset{}{{}^{\prime}}{\sum}_{d}\frac{1}{\epsilon(d)\prod_{p\mid d}(p-2)}=C_{0}R_{0}.$
+∎
+For each odd squarefree $q>1$, let $A(q)=(A_{ij}(q))_{1\leq i,j\leq 3}$, where
+$A_{ij}(q)=\frac{1}{\varphi(q)^{2}}\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}z_{q}(a)^{i}\overline{z_{q}(a)^{j}},\qquad A=\sum_{q}A(q).$
+Put
+$A_{*}=A(3)+A(5)+A(7)+A(15)+A(31).$
+We choose these $5$ moduli because they are precisely the odd integers greater than $1$ for which the multiplicative order of $2$ is at most $5$, allowing their contributions to be computed explicitly. The cited diagonal bounds and (16) give
+$A_{11}<0.279,\qquad A_{22}<0.0555,\qquad A_{33}<0.0136.$  (22)
+Terminating decimals below denote exact rational numbers.
+Here is an integer calculation of the finite matrices. Put $H_{q}=\{2^{t}\bmod q:1\leq t\leq\epsilon(q)\}$ and let $n_{j}(r)$ count ordered sums of $j$ elements of $H_{q}$ congruent to $r\pmod{q}$. With residues taken modulo $q$,
+$\displaystyle n_{0}(r)$ $\displaystyle=\boldsymbol{1}_{r=0},$ $\displaystyle n_{j+1}(r)$ $\displaystyle=\sum_{h\in H_{q}}n_{j}(r-h),$
+$\displaystyle c_{q}(t)$ $\displaystyle=\sum_{d\mid(q,t)}d\mu(q/d),$ $\displaystyle A_{ij}(q)$ $\displaystyle=\frac{\displaystyle\sum_{r,s\bmod q}n_{i}(r)n_{j}(s)c_{q}(r-s)}{\varphi(q)^{2}\epsilon(q)^{i+j}}.$
+The five matrices are
+$\displaystyle A(3)=\begin{pmatrix}\dfrac{1}{8}&-\dfrac{1}{16}&\dfrac{1}{32}\\[8.0pt]
+-\dfrac{1}{16}&\dfrac{1}{32}&-\dfrac{1}{64}\\[8.0pt]
+\dfrac{1}{32}&-\dfrac{1}{64}&\dfrac{1}{128}\end{pmatrix},\qquad A(5)=\begin{pmatrix}\dfrac{1}{64}&-\dfrac{1}{256}&\dfrac{1}{1024}\\[8.0pt]
+-\dfrac{1}{256}&\dfrac{1}{1024}&-\dfrac{1}{4096}\\[8.0pt]
+\dfrac{1}{1024}&-\dfrac{1}{4096}&\dfrac{1}{16384}\end{pmatrix},$
+$\displaystyle A(7)=\begin{pmatrix}\dfrac{1}{27}&-\dfrac{1}{162}&-\dfrac{1}{162}\\[8.0pt]
+-\dfrac{1}{162}&\dfrac{2}{243}&-\dfrac{1}{729}\\[8.0pt]
+-\dfrac{1}{162}&-\dfrac{1}{729}&\dfrac{4}{2187}\end{pmatrix},\qquad A(15)=\begin{pmatrix}\dfrac{1}{32}&\dfrac{1}{256}&-\dfrac{7}{1024}\\[8.0pt]
+\dfrac{1}{256}&\dfrac{1}{128}&\dfrac{1}{1024}\\[8.0pt]
+-\dfrac{7}{1024}&\dfrac{1}{1024}&\dfrac{1}{512}\end{pmatrix},$
+$\displaystyle A(31)=\begin{pmatrix}\dfrac{13}{2250}&\dfrac{1}{3750}&-\dfrac{8}{28125}\\[8.0pt]
+\dfrac{1}{3750}&\dfrac{77}{56250}&\dfrac{22}{140625}\\[8.0pt]
+-\dfrac{8}{28125}&\dfrac{22}{140625}&\dfrac{499}{1406250}\end{pmatrix}.$
+For the choices in Sections 6 and 7, put
+$v=\left(-\frac{1}{16},-\frac{1}{4},1\right)^{T},\qquad w=\left(-\frac{1}{8},1,0\right)^{T}.$
+The diagonal entries and required quadratic forms are listed in Table 3.
+Summing the diagonal entries gives
+$(A_{*})_{11}>0.2146,\qquad(A_{*})_{22}>0.0496,\qquad(A_{*})_{33}>0.012.$
+The tail $T=A-A_{*}$ is positive semidefinite. By (22),
+$\displaystyle 0\leq T_{11}$ $\displaystyle<0.279-0.2146=0.0644<0.254^{2},$
+$\displaystyle 0\leq T_{22}$ $\displaystyle<0.0555-0.0496=0.0059<0.077^{2},$
+$\displaystyle 0\leq T_{33}$ $\displaystyle<0.0136-0.012=0.04^{2},$
+$\displaystyle|T_{ij}|$ $\displaystyle\leq\sqrt{T_{ii}T_{jj}}.$
+Therefore, for $v=(v_{1},v_{2},v_{3})^{T}\in\mathbb{R}^{3}$,
+$\displaystyle v^{T}Av$ $\displaystyle\leq v^{T}A_{*}v+\left(\sum_{i=1}^{3}|v_{i}|\sqrt{T_{ii}}\right)^{2}$  (23)
+$\displaystyle\leq v^{T}A_{*}v+\bigl(0.254|v_{1}|+0.077|v_{2}|+0.04|v_{3}|\bigr)^{2}.$
+4 Major and minor arc estimates
+Fix a sufficiently small error parameter $\varepsilon>0$, and take $\kappa$ sufficiently small in terms of $\varepsilon$. The explicit formula of Pintz and Ruzsa [18], applied with $P_{0}=N^{4/9-1/450}$, gives a choice of $P=P(N)$ satisfying
+$N^{11/25}\leq P\leq P_{0}.$  (24)
+Write $\|t\|$ for the distance from $t$ to the nearest integer, and put
+$\displaystyle\mathfrak{M}$ $\displaystyle=\bigcup_{q\leq P}\ \bigcup_{\begin{subarray}{c}r\bmod q\\
+(r,q)=1\end{subarray}}\left\{\alpha\in(0,1]:\left\|\alpha-\frac{r}{q}\right\|\leq\frac{P}{qN}\right\},$  (25)
+$\displaystyle\mathfrak{m}$ $\displaystyle=(0,1]\setminus\mathfrak{M}.$
+The arcs are disjoint since $2P^{2}<N$. Define
+$R_{1}(h)=\int_{\mathfrak{M}}|S(\alpha)|^{2}e(-h\alpha)\,\mathrm{d}\alpha,\quad R(h)=\int_{0}^{1}|S(\alpha)|^{2}e(-h\alpha)\,\mathrm{d}\alpha.$  (26)
+$R_{1}(h)$ and $R(h)$ are real and even, and
+$0\leq R_{1}(0)\leq R(0)=\sum_{N_{1}<p\leq N}(\log p)^{2}=(1+o(1))N\log N.$  (27)    Lemma 4.1 ([18, Theorem 2 and Corollary 1]).
+For this choice of $P$, there are $O_{\varepsilon}(1)$ integers $r_{\ell}=r_{\ell}(N)$ and a fixed integer $c_{\varepsilon}$ such that
+$|R_{1}(h)-N\mathfrak{S}(h)|\leq\varepsilon N\mathfrak{S}(h)$  (28)
+whenever $0<|h|\leq 3\cdot 2^{L}$, $2\mid h$, and $r_{\ell}\nmid c_{\varepsilon}h$ for every $\ell$. The odd squarefree part of each $r_{\ell}$ tends to infinity. For all even $h$ with $0<|h|\leq 3\cdot 2^{L}$, including the exceptional ones, one also has $|R_{1}(h)|\ll_{\varepsilon}N\mathfrak{S}(h)$.    Lemma 4.2.
+For $1\leq i,j\leq 3$, with the same $P$,
+$\sum_{h\neq 0}r_{i,j}(h)R_{1}(h)=2NL^{i+j}\bigl(1+A_{ij}+O(\varepsilon)+o(1)\bigr).$  (29)
+Consequently, for $Q,F$ in (10) and $v=(-b,-a,1)^{T}$,
+$\int_{\mathfrak{M}}|S(\alpha)\cdot F(G(\alpha))|^{2}\,\mathrm{d}\alpha=2NL^{6}\bigl((1-a-b)^{2}+v^{T}Av+O(\varepsilon)+o(1)\bigr)+b^{2}L^{5}R_{1}(0).$  (30)     Proof.
+Put
+$\displaystyle\mathcal{H}=\{h\in 2\mathbb{Z}:0<|h|\leq 3\cdot 2^{L},\quad r_{\ell}\mid c_{\varepsilon}h\text{ for some }\ell\},$
+$\displaystyle q_{\ell}=\prod_{\begin{subarray}{c}p\mid r_{\ell}\\
+p\nmid 2c_{\varepsilon}\end{subarray}}p\longrightarrow\infty,\qquad r_{\ell}\mid c_{\varepsilon}h\ \Longrightarrow\ q_{\ell}\mid h.$
+Lemma 3.1 gives
+$\sum_{h\in\mathcal{H}}r_{i,j}(h)\mathfrak{S}(h)\leq\sum_{\ell}\sum_{\begin{subarray}{c}h\neq 0\\
+q_{\ell}\mid h\end{subarray}}r_{i,j}(h)\mathfrak{S}(h)=o(L^{i+j}).$
+Lemma 4.1 and (20) now give
+$\displaystyle\left|\sum_{h\neq 0}r_{i,j}(h)R_{1}(h)-N\sum_{h\neq 0}r_{i,j}(h)\mathfrak{S}(h)\right|$
+$\displaystyle\quad\leq\varepsilon N\sum_{\begin{subarray}{c}h\neq 0\\
+h\notin\mathcal{H}\end{subarray}}r_{i,j}(h)\mathfrak{S}(h)+O_{\varepsilon}\left(N\sum_{h\in\mathcal{H}}r_{i,j}(h)\mathfrak{S}(h)\right)$
+$\displaystyle\quad\leq 2\varepsilon NL^{i+j}(1+A_{ij}+o(1))+o(NL^{i+j}),$
+which proves (29).
+For $v=(v_{1},v_{2},v_{3})^{T}=(-b,-a,1)^{T}$, we have
+$\displaystyle\int_{\mathfrak{M}}|S(\alpha)\cdot F(G(\alpha))|^{2}\,\mathrm{d}\alpha$
+$\displaystyle\quad=\sum_{i,j=1}^{3}v_{i}v_{j}L^{6-i-j}\sum_{h}r_{i,j}(h)R_{1}(h)$
+$\displaystyle\quad=2NL^{6}\left(\left(\sum_{i=1}^{3}v_{i}\right)^{2}+v^{T}Av+O(\varepsilon)+o(1)\right)+R_{1}(0)\sum_{i,j=1}^{3}v_{i}v_{j}L^{6-i-j}r_{i,j}(0).$
+Finally, (19) and (27) give
+$\displaystyle R_{1}(0)\sum_{i,j=1}^{3}v_{i}v_{j}L^{6-i-j}r_{i,j}(0)$ $\displaystyle=b^{2}L^{5}R_{1}(0)+O(L^{4}R_{1}(0))$
+$\displaystyle=b^{2}L^{5}R_{1}(0)+o(NL^{6}).$
+Substitute $\sum_{i}v_{i}=1-a-b$ to obtain (30). ∎
+By [6, Proposition 2] we have the uniform bound
+$\sum_{\begin{subarray}{c}p_{1},p_{2}\leq N\\
+p_{1}-p_{2}=h\end{subarray}}1\leq\frac{C_{1}+o(1)}{2}\frac{N\mathfrak{S}(h)}{(\log N)^{2}},\qquad C_{1}=6.7814,$  (31)
+where the sum is over ordered pairs of primes and $h$ is a nonzero even integer with $|h|<N$. The error is uniform in $h$; negative $h$ are covered by interchanging $p_{1}$ and $p_{2}$. Hence
+$\displaystyle R(h)$ $\displaystyle=\sum_{\begin{subarray}{c}N_{1}<p_{1},p_{2}\leq N\\
+p_{1}-p_{2}=h\end{subarray}}(\log p_{1})(\log p_{2})$  (32)
+$\displaystyle\leq(\log N)^{2}\sum_{\begin{subarray}{c}p_{1},p_{2}\leq N\\
+p_{1}-p_{2}=h\end{subarray}}1\leq\frac{C_{1}+o(1)}{2}N\mathfrak{S}(h).$
+Using $C_{0}R_{0}=1+A_{11}$, (20), and $\log N/L=\log 2+o(1)$, we obtain
+$\displaystyle\int_{0}^{1}|S(\alpha)\cdot G(\alpha)|^{2}\,\mathrm{d}\alpha$ $\displaystyle=LR(0)+\sum_{h\neq 0}r_{1,1}(h)R(h)\leq NL^{2}\bigl(\log 2+C_{1}C_{0}R_{0}+o(1)\bigr),$  (33)
+$\displaystyle\int_{\mathfrak{M}}|S(\alpha)\cdot G(\alpha)|^{2}\,\mathrm{d}\alpha$ $\displaystyle=LR_{1}(0)+2NL^{2}\bigl(C_{0}R_{0}+O(\varepsilon)+o(1)\bigr).$  (34)
+Subtracting (34) from (33), we obtain
+$\displaystyle\int_{\mathfrak{m}}|S(\alpha)\cdot G(\alpha)|^{2}\,\mathrm{d}\alpha$ $\displaystyle=\int_{0}^{1}|S(\alpha)\cdot G(\alpha)|^{2}\,\mathrm{d}\alpha-\int_{\mathfrak{M}}|S(\alpha)\cdot G(\alpha)|^{2}\,\mathrm{d}\alpha$  (35)
+$\displaystyle\leq 2NL^{2}\left(\frac{C_{1}-2}{2}C_{0}R_{0}+\frac{\log 2}{2}+O(\varepsilon)+o(1)\right)-LR_{1}(0).$     Lemma 4.3.
+Uniformly for $P$ satisfying (24),
+$R_{1}(0)=(1+o(1))N\log P.$  (36)     Proof.
+This lemma is similar to [18, (4.8)], in which the range of $P$ is smaller. Since $p>N_{1}>P\geq q$, the Ramanujan sum identity and Cauchy’s inequality give
+$\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}|S(a/q+\beta)|^{2}\geq\frac{1}{\varphi(q)}\left|\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}S(a/q+\beta)\right|^{2}=\frac{\mu(q)^{2}}{\varphi(q)}|S(\beta)|^{2}.$
+For fixed $T\geq 1$,
+$q\leq P/T\ \Longrightarrow\ \frac{T}{N}\leq\frac{P}{qN},\qquad\sum_{q\leq P/T}\frac{\mu(q)^{2}}{\varphi(q)}=\log P+O_{T}(1).$
+The disjointness of the arcs gives
+$\displaystyle R_{1}(0)$ $\displaystyle\geq\sum_{q\leq P/T}\frac{\mu(q)^{2}}{\varphi(q)}\int_{-T/N}^{T/N}|S(\beta)|^{2}\,\mathrm{d}\beta$
+$\displaystyle=\bigl(\log P+O_{T}(1)\bigr)\int_{-T/N}^{T/N}|S(\beta)|^{2}\,\mathrm{d}\beta.$
+By the prime number theorem and partial summation, uniformly for $|u|\leq T$,
+$\frac{S(u/N)}{N}=\int_{0}^{1}e(ut)\,\mathrm{d}t+o_{T}(1).$
+Together with Plancherel’s theorem, this gives
+$\frac{1}{N}\int_{-T/N}^{T/N}|S(\beta)|^{2}\,\mathrm{d}\beta=\int_{-T}^{T}\left|\int_{0}^{1}e(ut)\,\mathrm{d}t\right|^{2}\,\mathrm{d}u+o_{T}(1)=1+O(T^{-1})+o_{T}(1).$  (37)
+Here
+$\int_{|u|>T}\left|\int_{0}^{1}e(ut)\,\mathrm{d}t\right|^{2}\,\mathrm{d}u\leq\int_{|u|>T}\frac{\mathrm{d}u}{\pi^{2}u^{2}}=\frac{2}{\pi^{2}T}.$
+Thus
+$\liminf_{N\to\infty}\frac{R_{1}(0)}{N\log P}\geq 1-\frac{2}{\pi^{2}T}\qquad(T\geq 1).$
+Letting $T\to\infty$ proves (36). ∎
+Under GRH we use the arcs of Pintz and Ruzsa [17].   Lemma 4.4.
+Assume GRH and fix $0<\kappa<1/2$. Put $L_{0}=\lfloor\log_{2}N\rfloor$, $P=N^{1/2}L_{0}^{-8}$, $Q_{0}=N^{1/2}$, and
+$\displaystyle\mathfrak{M}_{\mathrm{G}}$ $\displaystyle=\bigcup_{q\leq P}\ \bigcup_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}\left\{\alpha\in[0,1]:\left\|\alpha-\frac{a}{q}\right\|\leq\frac{1}{qQ_{0}}\right\},$
+$\displaystyle\mathfrak{m}_{\mathrm{G}}$ $\displaystyle=[0,1]\setminus\mathfrak{M}_{\mathrm{G}},\qquad R_{1,\mathrm{G}}(h)=\int_{\mathfrak{M}_{\mathrm{G}}}|S(\alpha)|^{2}e(-h\alpha)\,\mathrm{d}\alpha.$
+For $1\leq i,j\leq 3$,
+$\displaystyle\int_{\mathfrak{M}_{\mathrm{G}}}|S(\alpha)|^{2}G(\alpha)^{i}\overline{G(\alpha)^{j}}\,\mathrm{d}\alpha$ $\displaystyle=2NL^{i+j}\bigl(1+A_{ij}+o(1)\bigr)+r_{i,j}(0)R_{1,\mathrm{G}}(0),$  (38)
+$\displaystyle R_{1,\mathrm{G}}(0)$ $\displaystyle\geq\bigl(\tfrac{1}{2}-o(1)\bigr)N\log N.$  (39)
+Moreover,
+$\displaystyle\int_{\mathfrak{m}_{\mathrm{G}}}|S(\alpha)\cdot G(\alpha)|^{2}\,\mathrm{d}\alpha$ $\displaystyle\leq 2NL^{2}\left(\frac{C_{1}-2}{2}C_{0}R_{0}+\frac{\log 2}{2}+o(1)\right)-LR_{1,\mathrm{G}}(0)$
+$\displaystyle\leq 2NL^{2}\left(\frac{C_{1}-2}{2}C_{0}R_{0}+\frac{\log 2}{4}+o(1)\right).$  (40)
+Let $\mathcal{E}=\mathcal{E}(N)\subseteq[0,1]$ be measurable. If $\int_{\mathcal{E}}\mathrm{d}\alpha\ll N^{-\delta+o(1)}$ for a fixed $\delta>1/2$, then
+$\int_{\mathfrak{m}_{\mathrm{G}}\cap\mathcal{E}}|S(\alpha)|^{2}\,\mathrm{d}\alpha=o(N).$  (41)     Proof.
+The arcs are disjoint since $2P<Q_{0}$. Put
+$S_{0}(\alpha)=\sum_{2<p\leq N}e(p\alpha),\qquad W(\alpha)=(\log N)\cdot S_{0}(\alpha).$
+Write $\|V\|_{2}^{2}=\int_{0}^{1}|V(\alpha)|^{2}\,\mathrm{d}\alpha$, and let $\pi(x)$ count the primes not exceeding $x$. The sum in [17] also includes $2$. For any measurable $E\subseteq[0,1]$,
+$\left|\int_{E}\bigl(|S_{0}(\alpha)+e(2\alpha)|^{2}-|S_{0}(\alpha)|^{2}\bigr)e(-h\alpha)\,\mathrm{d}\alpha\right|\leq 2\|S_{0}\|_{2}+1\ll N^{1/2}.$
+Thus deleting $2$ is absorbed by the error below. Pintz and Ruzsa [17, Lemma 1, pp. 170–171] proved that, uniformly for nonzero even $h$,
+$\int_{\mathfrak{M}_{\mathrm{G}}}|S_{0}(\alpha)|^{2}e(-h\alpha)\,\mathrm{d}\alpha=\frac{\mathfrak{S}(h)\max(N-|h|,0)}{(\log N)^{2}}+O(NL_{0}^{-3}).$
+Using (20) and
+$r_{i,j}(h)\neq 0\ \Longrightarrow\ |h|\leq 3\cdot 2^{L}=o(N/L),\qquad\sum_{h}r_{i,j}(h)=L^{i+j},$
+we obtain
+$\displaystyle\int_{\mathfrak{M}_{\mathrm{G}}}|W(\alpha)|^{2}G(\alpha)^{i}\overline{G(\alpha)^{j}}\,\mathrm{d}\alpha-r_{i,j}(0)\int_{\mathfrak{M}_{\mathrm{G}}}|W(\alpha)|^{2}\,\mathrm{d}\alpha$
+$\displaystyle\quad=\sum_{h\neq 0}r_{i,j}(h)\bigl((N-|h|)\mathfrak{S}(h)+O(N/L)\bigr)$
+$\displaystyle\quad=N\sum_{h\neq 0}r_{i,j}(h)\mathfrak{S}(h)+O\left(2^{L}\sum_{h\neq 0}r_{i,j}(h)\mathfrak{S}(h)+NL^{i+j-1}\right)$
+$\displaystyle\quad=2NL^{i+j}\bigl(1+A_{ij}+o(1)\bigr),$
+as $N\to\infty$.
+Parseval and partial summation give
+$\|S-W\|_{2}^{2}\leq\sum_{N_{1}<p\leq N}\bigl(\log(N/p)\bigr)^{2}+\pi(N_{1})(\log N)^{2}\ll\frac{N}{\log N}+N_{1}\log N\ll\frac{N}{\log N}.$  (42)
+For $1\leq i\leq 3$, (31) gives
+$\displaystyle\|WG^{i}\|_{2}^{2}$ $\displaystyle=(\log N)^{2}\sum_{h}r_{i,i}(h)\sum_{\begin{subarray}{c}2<p_{1},p_{2}\leq N\\
+p_{1}-p_{2}=h\end{subarray}}1$
+$\displaystyle\leq(\log N)^{2}(\pi(N)-1)r_{i,i}(0)+\frac{C_{1}+o(1)}{2}N\sum_{h\neq 0}r_{i,i}(h)\mathfrak{S}(h)$
+$\displaystyle\ll NL\cdot r_{i,i}(0)+NL^{2i}\ll NL^{2i},$
+where the last line uses (19) and (20). Also, $|G(\alpha)|\leq L$ and (42) imply
+$\|(S-W)G^{i}\|_{2}^{2}\leq L^{2i}\|S-W\|_{2}^{2}\ll\frac{NL^{2i}}{\log N}.$
+For every measurable $\mathcal{A}\subseteq[0,1]$, the identity
+$|S(\alpha)|^{2}-|W(\alpha)|^{2}=(S(\alpha)-W(\alpha))\overline{W(\alpha)}+W(\alpha)\overline{S(\alpha)-W(\alpha)}+|S(\alpha)-W(\alpha)|^{2}$
+and Cauchy’s inequality give
+$\displaystyle\left|\int_{\mathcal{A}}(|S(\alpha)|^{2}-|W(\alpha)|^{2})G(\alpha)^{i}\overline{G(\alpha)^{j}}\,\mathrm{d}\alpha\right|$
+$\displaystyle\quad\leq\|(S-W)G^{i}\|_{2}\|WG^{j}\|_{2}+\|WG^{i}\|_{2}\|(S-W)G^{j}\|_{2}$
+$\displaystyle\qquad\quad+\|(S-W)G^{i}\|_{2}\|(S-W)G^{j}\|_{2}$
+$\displaystyle\quad\ll\frac{NL^{i+j}}{\sqrt{\log N}}=o(NL^{i+j}).$
+For the zero difference, $\|W\|_{2}^{2}=(\log N)^{2}(\pi(N)-1)\ll N\log N$, so
+$\displaystyle\left|R_{1,\mathrm{G}}(0)-\int_{\mathfrak{M}_{\mathrm{G}}}|W(\alpha)|^{2}\,\mathrm{d}\alpha\right|$ $\displaystyle\leq 2\|S-W\|_{2}\|W\|_{2}+\|S-W\|_{2}^{2}\ll N,$
+$\displaystyle N\cdot r_{i,j}(0)$ $\displaystyle\ll NL^{i+j-1}=o(NL^{i+j}).$
+These estimates prove (38).
+For fixed $T\geq 1$, all the arcs contain $|\beta|\leq T/N$ once $N$ is large, since
+$\frac{N}{qQ_{0}}\geq\frac{N}{PQ_{0}}=L_{0}^{8}\geq T,\qquad N_{1}>P.$
+The Ramanujan sum estimate in Lemma 4.3 gives
+$\displaystyle R_{1,\mathrm{G}}(0)$ $\displaystyle\geq\left(\sum_{q\leq P}\frac{\mu(q)^{2}}{\varphi(q)}\right)\int_{-T/N}^{T/N}|S(\beta)|^{2}\,\mathrm{d}\beta$
+$\displaystyle=N(\log P+O(1))\bigl(1+O(T^{-1})+o_{T}(1)\bigr).$
+Since
+$\frac{\log P}{\log N}=\frac{1}{2}-\frac{8\log L_{0}}{\log N}=\frac{1}{2}+o(1),$
+we have $\liminf_{N\to\infty}R_{1,\mathrm{G}}(0)/(N\log N)\geq\tfrac{1}{2}-O(T^{-1})$. Letting $T\to\infty$ proves (39). For the minor arcs, (33) and the case $i=j=1$ of (38) give
+$\displaystyle\int_{\mathfrak{m}_{\mathrm{G}}}|S(\alpha)\cdot G(\alpha)|^{2}\,\mathrm{d}\alpha$ $\displaystyle=\int_{0}^{1}|S(\alpha)\cdot G(\alpha)|^{2}\,\mathrm{d}\alpha-\int_{\mathfrak{M}_{\mathrm{G}}}|S(\alpha)\cdot G(\alpha)|^{2}\,\mathrm{d}\alpha$
+$\displaystyle\leq NL^{2}\bigl(\log 2+(C_{1}-2)C_{0}R_{0}\bigr)-LR_{1,\mathrm{G}}(0)+o(NL^{2}).$
+By (39),
+$\frac{R_{1,\mathrm{G}}(0)}{NL}\geq\frac{\log 2}{2}+o(1),$
+which gives (40).
+Finally, Pintz and Ruzsa [17, Lemma 2, p. 171] give
+$\sup_{\alpha\in\mathfrak{m}_{\mathrm{G}}}|S_{0}(\alpha)|\ll N^{3/4}L_{0}^{2},\qquad\sup_{\alpha\in\mathfrak{m}_{\mathrm{G}}}|W(\alpha)|^{2}\ll N^{3/2}L_{0}^{6}.$
+Thus, for the set $\mathcal{E}$ in the statement,
+$\displaystyle\int_{\mathfrak{m}_{\mathrm{G}}\cap\mathcal{E}}|S(\alpha)|^{2}\,\mathrm{d}\alpha$ $\displaystyle\leq 2\left(\int_{\mathcal{E}}\mathrm{d}\beta\right)\sup_{\alpha\in\mathfrak{m}_{\mathrm{G}}}|W(\alpha)|^{2}+2\|S-W\|_{2}^{2}$
+$\displaystyle\ll N^{3/2}L_{0}^{6}\int_{\mathcal{E}}\mathrm{d}\alpha+N/\log N$
+$\displaystyle\ll N^{3/2-\delta+o(1)}+N/\log N=o(N),$
+since $\delta>1/2$. ∎
+5 Large deviations of the dyadic sum
+Recall that
+$z_{L}(\alpha)=\frac{1}{L}\sum_{\nu=1}^{L}e(2^{\nu}\alpha).$
+We estimate its real and imaginary parts together using an exponential moment bound.
+Pintz and Ruzsa [17, Theorem 2 and Sections 3–7] studied exponential moments of the dyadic sum and obtained explicit bounds for the set on which its modulus is large. Aistleitner, Gantert, Kabluchko, Prochno and Ramanan [1, Theorem B and Proposition 3.4] proved a large-deviation principle for geometric cosine sums. Frühwirth, Juhos and Prochno [3, Theorem B] treated sums of real periodic functions along integer geometric sequences.
+5.1 An exponential identity  Lemma 5.1.
+Let $w$ be a real continuous $1$-periodic function such that $w(t+1/2)=-w(t)$. For every positive integer $L$,
+$\int_{0}^{1}\exp\left(\sum_{\nu=1}^{L}[w(2^{\nu}\alpha)-\log\cosh w(2^{\nu}\alpha)]\right)\,\mathrm{d}\alpha=1,$  (43)
+where $\cosh t=(e^{t}+e^{-t})/2$.    Proof.
+Put
+$h(t)=\frac{\exp(w(t))}{\cosh w(t)},\qquad I_{\ell}=\int_{0}^{1}\prod_{\nu=0}^{\ell-1}h(2^{\nu}\alpha)\,\mathrm{d}\alpha,\qquad I_{0}=1.$
+Then $h(t)+h(t+1/2)=2$. By periodicity and the changes of variable $\alpha\mapsto\alpha+1/2$ and $t=2\alpha$, for $\ell\geq 1$,
+$\displaystyle I_{\ell}$ $\displaystyle=\frac{1}{2}\int_{0}^{1}\bigl(h(\alpha)+h(\alpha+1/2)\bigr)\prod_{\nu=1}^{\ell-1}h(2^{\nu}\alpha)\,\mathrm{d}\alpha$
+$\displaystyle=\int_{0}^{1}\prod_{\nu=1}^{\ell-1}h(2^{\nu}\alpha)\,\mathrm{d}\alpha=\frac{1}{2}\int_{0}^{2}\prod_{\nu=0}^{\ell-2}h(2^{\nu}t)\,\mathrm{d}t=I_{\ell-1}.$
+Thus $I_{L}=1$, and another change $t=2\alpha$ gives
+$\int_{0}^{1}\prod_{\nu=1}^{L}h(2^{\nu}\alpha)\,\mathrm{d}\alpha=\frac{1}{2}\int_{0}^{2}\prod_{\nu=0}^{L-1}h(2^{\nu}t)\,\mathrm{d}t=I_{L}=1.$
+∎
+5.2 Second moments and the region
+For fixed $\xi,\eta\in\mathbb{R}$, put
+$\displaystyle w_{\xi,\eta}(t)$ $\displaystyle=\xi\Re e(t)+\eta\Im e(t),$
+$\displaystyle V_{\xi,\eta}(x,y)$ $\displaystyle=\frac{(1+x)\xi^{2}+2y\xi\eta+(1-x)\eta^{2}}{2}.$
+For $z=x+iy$ with $|z|\leq 1$,
+$2V_{\xi,\eta}(x,y)=\xi^{2}+\eta^{2}+x(\xi^{2}-\eta^{2})+2y\xi\eta\geq(1-|z|)(\xi^{2}+\eta^{2})\geq 0.$
+Since
+$w_{\xi,\eta}(t)^{2}=\frac{\xi^{2}+\eta^{2}}{2}+\frac{1}{2}\Re\bigl((\xi-i\eta)^{2}e(2t)\bigr),$
+writing $z_{L}(\alpha)=x+iy$ gives
+$\displaystyle\frac{1}{L}\sum_{\nu=1}^{L}w_{\xi,\eta}(2^{\nu}\alpha)^{2}-V_{\xi,\eta}(x,y)$  (44)
+$\displaystyle=\frac{1}{2L}\Re\left((\xi-i\eta)^{2}\bigl(e(2^{L+1}\alpha)-e(2\alpha)\bigr)\right).$
+Consequently,
+$\left|\frac{1}{L}\sum_{\nu=1}^{L}w_{\xi,\eta}(2^{\nu}\alpha)^{2}-V_{\xi,\eta}(x,y)\right|\leq\frac{\xi^{2}+\eta^{2}}{L}.$
+For $t>0$, differentiation gives
+$\tanh t-\frac{t}{\cosh^{2}t}=\int_{0}^{t}\frac{2v\tanh v}{\cosh^{2}v}\,\mathrm{d}v\geq 0,\qquad\frac{\mathrm{d}}{\mathrm{d}t}\frac{\tanh t}{t}\leq 0.$
+It follows, by integrating the decreasing derivative $\tanh\sqrt{u}/(2\sqrt{u})$, that for $u,v\geq 0$,
+$\log\cosh\sqrt{u}\leq\log\cosh\sqrt{v}+\frac{\tanh\sqrt{v}}{2\sqrt{v}}(u-v),\qquad 0\leq\frac{\tanh\sqrt{v}}{2\sqrt{v}}\leq\frac{1}{2},$
+where the quotient at $v=0$ is $1/2$. Taking $v=V_{\xi,\eta}(x,y)$ and summing with $u=w_{\xi,\eta}(2^{\nu}\alpha)^{2}$, we obtain
+$\sum_{\nu=1}^{L}\log\cosh w_{\xi,\eta}(2^{\nu}\alpha)\leq L\log\cosh\sqrt{V_{\xi,\eta}(x,y)}+\frac{\xi^{2}+\eta^{2}}{2}.$
+For $|z|\leq 1$, define
+$\Phi_{\xi,\eta}(z)=\xi x+\eta y-\log\cosh\sqrt{V_{\xi,\eta}(x,y)}.$  (45)
+Since $L(\xi x+\eta y)=\sum_{\nu=1}^{L}w_{\xi,\eta}(2^{\nu}\alpha)$,
+$L\Phi_{\xi,\eta}(z_{L}(\alpha))\leq\sum_{\nu=1}^{L}[w_{\xi,\eta}(2^{\nu}\alpha)-\log\cosh w_{\xi,\eta}(2^{\nu}\alpha)]+\frac{\xi^{2}+\eta^{2}}{2}.$
+Lemma 5.1 therefore gives
+$\int_{0}^{1}\exp\bigl(L\Phi_{\xi,\eta}(z_{L}(\alpha))\bigr)\,\mathrm{d}\alpha\leq\exp\left(\frac{\xi^{2}+\eta^{2}}{2}\right).$  (46)
+Let $s>0$, $z=x+iy$ and $0<u=x^{2}+y^{2}<1$. Choose
+$\xi=\frac{\sqrt{2}\,s(x-u)}{\sqrt{u(1-x)(1-u)}},\qquad\eta=\frac{\sqrt{2}\,sy}{\sqrt{u(1-x)(1-u)}}.$  (47)
+The identities
+$\displaystyle(1+x)(x-u)^{2}+2y^{2}(x-u)+(1-x)y^{2}$ $\displaystyle=u(1-x)(1-u),$
+$\displaystyle x(x-u)+y^{2}$ $\displaystyle=u(1-x)$
+give
+$V_{\xi,\eta}(x,y)=s^{2},\qquad\Phi_{\xi,\eta}(z)=s\sqrt{\frac{2u(1-x)}{1-u}}-\log\cosh s.$  (48)
+For $0<\lambda<1$, take $s=\frac{1}{2}\log\frac{1+\lambda}{1-\lambda}$. Then $\cosh s=(1-\lambda^{2})^{-1/2}$ and
+$\displaystyle I(\lambda)$ $\displaystyle:=\frac{1+\lambda}{2}\log(1+\lambda)+\frac{1-\lambda}{2}\log(1-\lambda)$  (49)
+$\displaystyle=s\lambda-\log\cosh s.$
+We use $I(\lambda)$ as an exponent supplied by (46), without asserting that it is the best possible exponent for the dyadic sum.
+Put
+$r_{\lambda}=\frac{\lambda^{2}}{2},\qquad\beta_{\lambda}=\frac{r_{\lambda}+\sqrt{r_{\lambda}^{2}+4r_{\lambda}}}{2}.$  (50)
+Thus
+$\beta_{\lambda}^{2}=r_{\lambda}(1+\beta_{\lambda}),\qquad 0<r_{\lambda}<\frac{1}{2},\qquad 0<\beta_{\lambda}<1.$
+Define
+$\mathcal{D}_{\lambda}=\left\{x+iy:x\leq\beta_{\lambda},\quad x^{2}+y^{2}\leq\frac{r_{\lambda}}{1+r_{\lambda}-x}\right\}.$  (51)
+For $x\leq\beta_{\lambda}$,
+$1+r_{\lambda}-x\geq 1+r_{\lambda}-\beta_{\lambda}=\frac{1}{1+\beta_{\lambda}}>0,\qquad\frac{r_{\lambda}}{1+r_{\lambda}-x}\leq\beta_{\lambda}^{2}<1.$
+Hence $\mathcal{D}_{\lambda}$ is closed and bounded, and $|z|\leq\beta_{\lambda}$ on this region. Conversely, for $v=\sqrt{x^{2}+y^{2}}<1$,
+$\displaystyle(1+r_{\lambda}-x)(x^{2}+y^{2})\leq r_{\lambda}$ $\displaystyle\Longrightarrow v^{2}(1-v)\leq v^{2}(1-x)\leq r_{\lambda}(1-v^{2})$
+$\displaystyle\Longrightarrow v^{2}\leq r_{\lambda}(1+v)\Longrightarrow v\leq\beta_{\lambda}.$
+It follows that
+$\displaystyle|z|<1:\quad z\in\mathcal{D}_{\lambda}$ $\displaystyle\Longleftrightarrow(1+r_{\lambda}-x)|z|^{2}\leq r_{\lambda},$  (52)
+$\displaystyle|z|=1:\quad(1+r_{\lambda}-x)|z|^{2}-r_{\lambda}$ $\displaystyle=1-x\geq 0.$
+Figure 1 shows the two regions used below.
+5.3 The exceptional set  Proposition 5.2.
+Fix $0<\lambda<1$ and $0<\rho<I(\lambda)$. For every positive integer $L$, put
+$\mathcal{E}_{\lambda}(L)=\{\alpha\in[0,1]:z_{L}(\alpha)\notin\mathcal{D}_{\lambda}\}.$
+Then
+$\int_{\mathcal{E}_{\lambda}(L)}\mathrm{d}\alpha\ll_{\lambda,\rho}e^{-\rho L}.$  (53)     Proof.
+Put $r=r_{\lambda}$ and $s=\frac{1}{2}\log\frac{1+\lambda}{1-\lambda}$. First consider $z=x+iy$ satisfying
+$u=x^{2}+y^{2}\leq 1,\qquad(1+r-x)u\geq r.$
+If $u<1$, then $u>0$ and
+$u(1-x)\geq r(1-u),\qquad\sqrt{\frac{2u(1-x)}{1-u}}\geq\lambda.$
+The choice (47) and (48) give
+$\Phi_{\xi,\eta}(z)\geq s\lambda-\log\cosh s=I(\lambda)>\rho.$
+At $z=1$, take $(\xi,\eta)=(s,0)$. Then
+$\Phi_{s,0}(1)=s-\log\cosh s=I(\lambda)+(1-\lambda)s>\rho.$
+If $u=1$ and $x<1$, take $t=(\rho+1)/(1-x)$ and $(\xi,\eta)=t(x-1,y)$. Direct expansion gives
+$2V_{\xi,\eta}(x,y)=t^{2}(1-x)(1-x^{2}-y^{2})=0,\qquad\xi x+\eta y=t(1-x).$
+Consequently,
+$\Phi_{\xi,\eta}(z)=t(1-x)=\rho+1>\rho.$
+By continuity, the same pair gives $\Phi_{\xi,\eta}>\rho$ in a small disc about the point, for $|z|\leq 1$. The region $x^{2}+y^{2}\leq 1$, $(1+r-x)(x^{2}+y^{2})\geq r$ is closed and bounded, so finitely many such discs cover it. Thus there are fixed pairs $(\xi_{j},\eta_{j})$, $1\leq j\leq m$, depending only on $\lambda,\rho$, such that
+$\begin{gathered}|z|\leq 1,\qquad(1+r-x)|z|^{2}\geq r\\
+\Longrightarrow\quad\max_{1\leq j\leq m}\Phi_{\xi_{j},\eta_{j}}(z)>\rho.\end{gathered}$
+For $\alpha\in\mathcal{E}_{\lambda}(L)$, these conditions hold with $z=z_{L}(\alpha)$ by (52). Hence
+$\displaystyle\int_{\mathcal{E}_{\lambda}(L)}\mathrm{d}\alpha$ $\displaystyle\leq\sum_{j=1}^{m}\int_{\{\alpha\in[0,1]:\Phi_{\xi_{j},\eta_{j}}(z_{L}(\alpha))>\rho\}}\mathrm{d}\alpha$
+$\displaystyle\leq e^{-\rho L}\sum_{j=1}^{m}\int_{0}^{1}\exp\bigl(L\Phi_{\xi_{j},\eta_{j}}(z_{L}(\alpha))\bigr)\,\mathrm{d}\alpha$
+$\displaystyle\leq e^{-\rho L}\sum_{j=1}^{m}\exp\left(\frac{\xi_{j}^{2}+\eta_{j}^{2}}{2}\right)\ll_{\lambda,\rho}e^{-\rho L},$
+by (46). ∎
+For fixed polynomials $P_{1},\ldots,P_{m}$ and constants $c_{j}\geq 0$, put
+$H_{\lambda}=\max_{z\in\mathcal{D}_{\lambda}}\sum_{j=1}^{m}c_{j}|P_{j}(z)|^{2}.$
+The same exceptional set gives
+$\alpha\notin\mathcal{E}_{\lambda}(L)\quad\Longrightarrow\quad\sum_{j=1}^{m}c_{j}|P_{j}(z_{L}(\alpha))|^{2}\leq H_{\lambda}.$  (54)
+Finally, for fixed $\sigma\in\mathbb{R}$ and $L$ in (2),
+$\displaystyle\int_{\mathcal{E}_{\lambda}(L)}\mathrm{d}\alpha$ $\displaystyle\ll e^{-\rho L}=N^{-\rho/\log 2+o(1)},$
+$\displaystyle N^{2\sigma+o(1)}\int_{\mathcal{E}_{\lambda}(L)}\mathrm{d}\alpha$ $\displaystyle\ll N^{2\sigma-\rho/\log 2+o(1)}=o(N)$
+provided
+$\rho>(2\sigma-1)\log 2.$  (55)
+The next two sections choose $\lambda$ and $\rho$ with $(2\sigma-1)\log 2<\rho<I(\lambda)$.
+6 Completion of the six powers proof
+By the definition of $I(\lambda)$ in (49), we have
+$I(5/6)>\frac{81}{200}>\frac{7}{12}\log 2.$
+Put $\mathcal{E}_{6}=\mathcal{E}_{5/6}(L)$. Proposition 5.2 with $\rho=81/200$ gives
+$\int_{\mathcal{E}_{6}}\mathrm{d}\alpha\ll e^{-81L/200}=N^{-\gamma_{6}+o(1)},\qquad\gamma_{6}=\frac{81}{200\log 2}>\frac{7}{12}.$
+For fixed $a,b\geq 0$ with $a+b<1$, recall $Q(z)=z^{2}-az-b$ and $F(z)=L^{2}\cdot z\cdot Q(z/L)$, and put
+$H=\max_{z\in\mathcal{D}_{5/6}}|Q(z)|^{2}.$
+Then $H\geq|Q(0)|^{2}=b^{2}$ and
+$\displaystyle\int_{\mathfrak{m}\setminus\mathcal{E}_{6}}|S(\alpha)\cdot F(G(\alpha))|^{2}\,\mathrm{d}\alpha$ $\displaystyle=L^{4}\int_{\mathfrak{m}\setminus\mathcal{E}_{6}}|S(\alpha)\cdot G(\alpha)|^{2}|Q(z_{L}(\alpha))|^{2}\,\mathrm{d}\alpha$  (56)
+$\displaystyle\leq HL^{4}\int_{\mathfrak{m}}|S(\alpha)\cdot G(\alpha)|^{2}\,\mathrm{d}\alpha.$     Lemma 6.1.
+For fixed $a,b\geq 0$ with $a+b<1$ and every fixed $\kappa>0$ allowed by the major arc formula,
+$\int_{\mathfrak{m}\cap\mathcal{E}_{6}}|S(\alpha)\cdot F(G(\alpha))|^{2}\,\mathrm{d}\alpha=o(NL^{6}).$  (57)     Proof.
+For $\alpha\in\mathfrak{m}$, Dirichlet’s approximation theorem gives
+$\displaystyle\alpha=\frac{r}{q}+\beta,\qquad(r,q)=1,\qquad q\leq\sqrt{N},\qquad|\beta|\leq\frac{1}{q\sqrt{N}},$
+$\displaystyle\max(q,qN|\beta|)\geq P\geq N^{11/25}>N^{5/12}.$
+Write $S_{\leq X}(\alpha)=\sum_{p\leq X}(\log p)\cdot e(p\alpha)$. The estimate of Maynard, Pandey and Radziwiłł [16, Theorem 1.1], together with
+$\sum_{\begin{subarray}{c}p^{k}\leq N\\
+k\geq 2\end{subarray}}\log p\ll N^{1/2}\log^{2}N,$
+gives
+$\displaystyle|S_{\leq N}(\alpha)|$ $\displaystyle\ll N^{o(1)}\left(NP^{-1/2}+N^{19/24}\right)+N^{1/2}\log^{2}N$
+$\displaystyle\ll N^{19/24+o(1)}.$
+Since $|F(G(\alpha))|\ll L^{3}$ and $S(\alpha)=S_{\leq N}(\alpha)-S_{\leq N_{1}}(\alpha)$, Parseval gives
+$\displaystyle\int_{\mathfrak{m}\cap\mathcal{E}_{6}}|S(\alpha)\cdot F(G(\alpha))|^{2}\,\mathrm{d}\alpha$
+$\displaystyle\quad\ll L^{6}\left(\left(\int_{\mathcal{E}_{6}}\mathrm{d}\beta\right)\sup_{\alpha\in\mathfrak{m}}|S_{\leq N}(\alpha)|^{2}+\int_{0}^{1}|S_{\leq N_{1}}(\alpha)|^{2}\,\mathrm{d}\alpha\right)$
+$\displaystyle\quad\ll L^{6}\left(N^{19/12-\gamma_{6}+o(1)}+\sum_{p\leq N_{1}}(\log p)^{2}\right)$
+$\displaystyle\quad\ll L^{6}\left(N^{19/12-\gamma_{6}+o(1)}+N_{1}\log N\right)=o(NL^{6}),$
+where
+$\frac{19}{12}-\gamma_{6}<1,\qquad\frac{N_{1}\log N}{N}=N^{-\kappa}\log N=o(1).$
+∎
+Put $v=(-b,-a,1)^{T}$. Lemma 4.3 gives
+$\frac{R_{1}(0)}{2NL}\geq\frac{11\log 2}{50}+o(1),\qquad b^{2}-H\leq 0.$
+Combining (30), (35), (56) and (57), we obtain
+$\displaystyle\frac{1}{2NL^{6}}\int_{0}^{1}|S(\alpha)\cdot F(G(\alpha))|^{2}\,\mathrm{d}\alpha$ $\displaystyle\leq(1-a-b)^{2}+v^{T}Av+(b^{2}-H)\frac{R_{1}(0)}{2NL}$
+$\displaystyle\quad+H\left(\frac{C_{1}-2}{2}C_{0}R_{0}+\frac{\log 2}{2}\right)+O(\varepsilon)+o(1)$
+$\displaystyle\leq(1-a-b)^{2}+v^{T}Av+\frac{11b^{2}\log 2}{50}$
+$\displaystyle\quad+H\left(\frac{C_{1}-2}{2}C_{0}R_{0}+\frac{7\log 2}{25}\right)+O(\varepsilon)+o(1).$
+By Lemma 2.1, a sufficient condition for $r^{\prime\prime}_{6}(N)\gg NL^{6}$ is
+$v^{T}Av+\frac{11b^{2}\log 2}{50}+H\left(\frac{C_{1}-2}{2}C_{0}R_{0}+\frac{7\log 2}{25}\right)<(1-a-b)^{2}.$  (58)
+Since $\mathcal{D}_{5/6}$ is closed and bounded, $H$ is continuous in $a,b$; a strict inequality remains valid for sufficiently small changes of these coefficients within $a,b\geq 0$, $a+b<1$.
+We take
+$a=\frac{1}{4},\qquad b=\frac{1}{16},\qquad Q(z)=z^{2}-\frac{z}{4}-\frac{1}{16},\qquad v=\left(-\frac{1}{16},-\frac{1}{4},1\right)^{T}.$  (59)
+The matrices in Section 3 give
+$v^{T}A_{*}v=\frac{54590609909}{2799360000000}<\frac{1}{50}.$
+Hence, by (23),
+$v^{T}Av<\frac{1}{50}+\left(\frac{0.254}{16}+\frac{0.077}{4}+0.04\right)^{2}<\frac{13}{500}.$  (60)
+Direct computation gives
+$|Q(z)|^{2}<\frac{2}{15}$  (61)
+for $z\in\mathcal{D}_{5/6}$.   Proof of Theorem 1.1.
+By (59), (60) and (61),
+$\displaystyle\frac{1}{2NL^{6}}\int_{0}^{1}|S(\alpha)\cdot F(G(\alpha))|^{2}\,\mathrm{d}\alpha<\frac{121}{256}+\frac{15}{32}+O(\varepsilon)+o(1),$  (62)
+where we use $C_{0}R_{0}<1.279$, $C_{1}=6.7814$, $\log 2<0.694$. Lemma 2.1 therefore gives
+$\displaystyle r^{\prime\prime}_{6}(N)$ $\displaystyle\geq\left(4\cdot\frac{121}{256}-2\left(\frac{121}{256}+\frac{15}{32}\right)-O(\varepsilon)+o(1)\right)NL^{6}$
+$\displaystyle=\left(\frac{1}{128}-O(\varepsilon)+o(1)\right)NL^{6}>\frac{1}{1000}NL^{6},$
+on choosing $\varepsilon$ sufficiently small, fixing an allowed $\kappa>0$, and then taking $N$ sufficiently large and even. ∎
+7 Five powers under GRH
+Assume GRH, use the arcs of Lemma 4.4. By the definition of $I(\lambda)$ in (49), we have
+$I(25/32)>\frac{347}{1000}>\frac{1}{2}\log 2.$
+Put $\mathcal{E}_{5}=\mathcal{E}_{25/32}(L)$. Proposition 5.2 with $\rho=347/1000$ gives
+$\int_{\mathcal{E}_{5}}\mathrm{d}\alpha\ll e^{-347L/1000}=N^{-\gamma_{5}+o(1)},\qquad\gamma_{5}=\frac{347}{1000\log 2}>\frac{1}{2}.$
+For fixed $a,b\geq 0$, $a+b<1$, $0\leq c<1$ and $\tau>0$, put
+$\displaystyle Q(z)$ $\displaystyle=z^{2}-az-b,$
+$\displaystyle f_{2}(n)$ $\displaystyle=r^{\prime}_{2}(n)-cL\cdot r^{\prime}_{1}(n),$
+$\displaystyle f_{3}(n)$ $\displaystyle=r^{\prime}_{3}(n)-aL\cdot r^{\prime}_{2}(n)-bL^{2}\cdot r^{\prime}_{1}(n),$
+$\displaystyle g_{j}(n)$ $\displaystyle=\max\{f_{j}(n),0\}\qquad(j=2,3),$
+$\displaystyle F_{2}(z)$ $\displaystyle=z^{2}-cLz,\qquad F_{3}(z)=z^{3}-aLz^{2}-bL^{2}z.$
+Then $0\leq g_{j}(n)\leq r^{\prime}_{j}(n)$ and
+$f_{j}(n)=\int_{0}^{1}S(\alpha)\cdot F_{j}(G(\alpha))e(-n\alpha)\,\mathrm{d}\alpha\qquad(j=2,3).$
+By (11),
+$\displaystyle\sum_{n\in U_{N}}g_{2}(n)$ $\displaystyle\geq\sum_{n\in U_{N}}f_{2}(n)=(1-c+o(1))NL^{2},$
+$\displaystyle\sum_{n\in U_{N}}g_{3}(n)$ $\displaystyle\geq\sum_{n\in U_{N}}f_{3}(n)=(1-a-b+o(1))NL^{3}.$
+Put
+$\mathcal{I}=L^{2}\int_{0}^{1}|S(\alpha)\cdot F_{2}(G(\alpha))|^{2}\,\mathrm{d}\alpha+\tau^{2}\int_{0}^{1}|S(\alpha)\cdot F_{3}(G(\alpha))|^{2}\,\mathrm{d}\alpha.$  (63)    Lemma 7.1.
+With the notation above,
+$r^{\prime\prime}_{5}(N)\geq\frac{2NL^{6}(1-c+\tau(1-a-b))^{2}-\mathcal{I}}{2\tau L}+o(NL^{5}).$  (64)     Proof.
+The map $n\mapsto N-n$ permutes $U_{N}$, and $|U_{N}|=N/2$. By Cauchy’s inequality and Parseval,
+$\displaystyle 2\tau Lr^{\prime\prime}_{5}(N)$ $\displaystyle\geq 2\tau L\sum_{n\in U_{N}}g_{2}(n)g_{3}(N-n)$
+$\displaystyle=\sum_{n\in U_{N}}\bigl(Lg_{2}(n)+\tau g_{3}(N-n)\bigr)^{2}$
+$\displaystyle\quad-L^{2}\sum_{n\in U_{N}}g_{2}(n)^{2}-\tau^{2}\sum_{n\in U_{N}}g_{3}(n)^{2}$
+$\displaystyle\geq\frac{2}{N}\left(L\sum_{n\in U_{N}}g_{2}(n)+\tau\sum_{n\in U_{N}}g_{3}(n)\right)^{2}-\mathcal{I}$
+$\displaystyle\geq 2NL^{6}\bigl(1-c+\tau(1-a-b)\bigr)^{2}-\mathcal{I}+o(NL^{6}).$
+∎
+Write $w=(-c,1,0)^{T}$ and $v=(-b,-a,1)^{T}$, and put
+$H=\max_{z\in\mathcal{D}_{25/32}}\bigl(|z-c|^{2}+\tau^{2}|Q(z)|^{2}\bigr),\qquad D=c^{2}+\tau^{2}b^{2}.$
+Thus $H\geq D$, since $0\in\mathcal{D}_{25/32}$. For a measurable set $E\subseteq[0,1]$, let $\mathcal{I}_{E}$ denote (63) with both integrals restricted to $E$. Then
+$\mathcal{I}_{E}=L^{4}\int_{E}|S(\alpha)\cdot G(\alpha)|^{2}\bigl(|z_{L}(\alpha)-c|^{2}+\tau^{2}|Q(z_{L}(\alpha))|^{2}\bigr)\,\mathrm{d}\alpha.$
+Proposition 5.2 and (41) give
+$\displaystyle\mathcal{I}_{\mathfrak{m}_{\mathrm{G}}\setminus\mathcal{E}_{5}}$ $\displaystyle\leq HL^{4}\int_{\mathfrak{m}_{\mathrm{G}}}|S(\alpha)\cdot G(\alpha)|^{2}\,\mathrm{d}\alpha,$
+$\displaystyle\mathcal{I}_{\mathfrak{m}_{\mathrm{G}}\cap\mathcal{E}_{5}}$ $\displaystyle\ll L^{6}\int_{\mathfrak{m}_{\mathrm{G}}\cap\mathcal{E}_{5}}|S(\alpha)|^{2}\,\mathrm{d}\alpha=o(NL^{6}).$
+By (38),
+$\mathcal{I}_{\mathfrak{M}_{\mathrm{G}}}=2NL^{6}\left((1-c)^{2}+\tau^{2}(1-a-b)^{2}+w^{T}Aw+\tau^{2}v^{T}Av+o(1)\right)+DL^{5}R_{1,\mathrm{G}}(0).$
+Also, (39) gives
+$\frac{R_{1,\mathrm{G}}(0)}{2NL}\geq\frac{\log 2}{4}+o(1),\qquad D-H\leq 0.$
+Combining the major and minor arcs with (40), we obtain
+$\displaystyle\frac{\mathcal{I}}{2NL^{6}}$ $\displaystyle\leq(1-c)^{2}+\tau^{2}(1-a-b)^{2}+w^{T}Aw+\tau^{2}v^{T}Av+(D-H)\frac{R_{1,\mathrm{G}}(0)}{2NL}$
+$\displaystyle\quad+H\left(\frac{C_{1}-2}{2}C_{0}R_{0}+\frac{\log 2}{2}\right)+o(1)$
+$\displaystyle\leq(1-c)^{2}+\tau^{2}(1-a-b)^{2}+w^{T}Aw+\tau^{2}v^{T}Av+\frac{D\log 2}{4}$
+$\displaystyle\quad+H\left(\frac{C_{1}-2}{2}C_{0}R_{0}+\frac{\log 2}{4}\right)+o(1).$
+Since
+$(1-c+\tau(1-a-b))^{2}-(1-c)^{2}-\tau^{2}(1-a-b)^{2}=2\tau(1-c)(1-a-b),$
+Lemma 7.1 gives the sufficient condition
+$w^{T}Aw+\tau^{2}v^{T}Av+\frac{D\log 2}{4}+H\left(\frac{C_{1}-2}{2}C_{0}R_{0}+\frac{\log 2}{4}\right)<2\tau(1-c)(1-a-b)$  (65)
+for $r^{\prime\prime}_{5}(N)\gg NL^{5}$.
+We now take $a=1/4$, $b=1/16$, $c=1/8$ and $\tau=2$. Then
+$\displaystyle Q(z)=\left(z-\frac{1}{8}\right)^{2}-\frac{5}{64},\qquad D=\frac{1}{32},\qquad 1-c+\tau(1-a-b)=\frac{9}{4},$
+$\displaystyle w^{T}A_{*}w+4v^{T}A_{*}v=\frac{51822763867}{349920000000}<\frac{3}{20}.$
+By (23),
+$\displaystyle w^{T}Aw+4v^{T}Av$ $\displaystyle<\frac{3}{20}+\left(\frac{0.254}{8}+0.077\right)^{2}+4\left(\frac{0.254}{16}+\frac{0.077}{4}+0.04\right)^{2}$  (66)
+$\displaystyle<\frac{37}{200}.$
+Direct computation gives
+$\left|z-\frac{1}{8}\right|^{2}+4|Q(z)|^{2}<\frac{41}{60}$  (67)
+for $z\in\mathcal{D}_{25/32}$.   Proof of Theorem 1.2.
+Since $(1-c)^{2}+\tau^{2}(1-a-b)^{2}=85/32$, (66) and (67) give
+$\displaystyle\frac{\mathcal{I}}{2NL^{6}}<\frac{85}{32}+\frac{12}{5}+o(1),$  (68)
+where the inequality follows from $C_{0}R_{0}<1.279$, $C_{1}=6.7814$, $\log 2<0.694$. Lemma 7.1 yields, for sufficiently large even $N$,
+$\displaystyle r^{\prime\prime}_{5}(N)$ $\displaystyle\geq\left(\frac{1}{2}\left(\frac{81}{16}-\frac{85}{32}-\frac{12}{5}\right)+o(1)\right)NL^{5}$
+$\displaystyle=\left(\frac{1}{320}+o(1)\right)NL^{5}>\frac{1}{1000}NL^{5}.$
+∎
+Acknowledgments
+The authors acknowledge the use of OpenAI’s ChatGPT during the preparation of this manuscript. The authors assume responsibility for all content. Huixi Li is supported by the National Natural Science Foundation of China (Grant No. 12561001). Zhixin Liu is supported by Independent Innovation Foundation of Tianjin University (Grant No. 2025XJ21-0009).
+References
+[1]  Christoph Aistleitner, Nina Gantert, Zakhar Kabluchko, Joscha Prochno, and Kavita Ramanan.  Large deviation principles for lacunary sums.  Trans. Amer. Math. Soc., 376(1):507–553, 2023.
+[2]  Jing Run Chen.  On the representation of a larger even integer as the sum of a prime and the product of at most two primes.  Sci. Sinica, 16:157–176, 1973.
+[3]  Lorenz Frühwirth, Michael Juhos, and Joscha Prochno.  The large deviation behavior of lacunary sums.  Monatsh. Math., 199(1):113–133, 2022.
+[4]  P. X. Gallagher.  Primes and powers of $2$.  Invent. Math., 29(2):125–142, 1975.
+[5]  D. R. Heath-Brown and J.-C. Puchta.  Integers represented as a sum of primes and powers of two.  Asian J. Math., 6(3):535–565, 2002.
+[6]  Daniel R. Johnston and Tim Trudgian.  An update on the Linnik–Goldbach problem.  arXiv e-prints, page arXiv:2605.17825, May 2026.
+[7]  A. Khalfalah and J. Pintz.  On the representation of Goldbach numbers by a bounded number of powers of two.  In Elementare und analytische Zahlentheorie, volume 20 of Schr. Wiss. Ges. Johann Wolfgang Goethe Univ. Frankfurt am Main, pages 129–142. Franz Steiner Verlag Stuttgart, Stuttgart, 2006.
+[8]  Hongze Li.  The number of powers of 2 in a representation of large even integers by sums of such powers and of two primes.  Acta Arith., 92(3):229–237, 2000.
+[9]  Hongze Li.  The number of powers of 2 in a representation of large even integers by sums of such powers and of two primes. II.  Acta Arith., 96(4):369–379, 2001.
+[10]  Yu.Ṽ. Linnik.  Prime numbers and powers of two.  Trudy Mat. Inst. Steklov., 38:152–169, 1951.
+[11]  Yu.Ṽ. Linnik.  Addition of prime numbers with powers of one and the same number.  Mat. Sbornik N.S., 32/74:3–60, 1953.
+[12]  Jianya Liu, Ming-Chit Liu, and Tianze Wang.  The number of powers of $2$ in a representation of large even integers. I.  Sci. China Ser. A, 41(4):386–398, 1998.
+[13]  Jianya Liu, Ming-Chit Liu, and Tianze Wang.  On the almost Goldbach problem of Linnik.  volume 11, pages 133–147. 1999.  Les XXèmes Journées Arithmétiques (Limoges, 1997).
+[14]  Jianya Liu, Mingchit Liu, and Tianze Wang.  The number of powers of $2$ in a representation of large even integers. II.  Sci. China Ser. A, 41(12):1255–1271, 1998.
+[15]  Zhixin Liu and Guangshi Lü.  Density of two squares of primes and powers of 2.  Int. J. Number Theory, 7(5):1317–1329, 2011.
+[16]  James Maynard, Mayank Pandey, and Maksym Radziwiłł.  Exponential sums over primes.  arXiv e-prints, page arXiv:2608.14777, August 2026.
+[17]  J. Pintz and I. Z. Ruzsa.  On Linnik’s approximation to Goldbach’s problem. I.  Acta Arith., 109(2):169–194, 2003.
+[18]  J. Pintz and I. Z. Ruzsa.  On Linnik’s approximation to Goldbach’s problem. II.  Acta Math. Hungar., 161(2):569–582, 2020.
+[19]  D. J. Platt and T. S. Trudgian.  Linnik’s approximation to Goldbach’s conjecture, and other problems.  J. Number Theory, 153:54–62, 2015.
+[20]  Tianze Wang.  On Linnik’s almost Goldbach theorem.  Sci. China Ser. A, 42(11):1155–1172, 1999.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

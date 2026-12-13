@@ -1,0 +1,1326 @@
+Large Value Estimates for Dirichlet Polynomials with Characters and Zero Density of Dirichlet 𝐿-Functions               Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+1.1 Notation and Conventions
+2 Sketch outline
+3 Reduction to main proposition
+4 The matrix $M_{W}$ and its singular values
+5 The components of the sum $S$ and the contribution of $S_{1}$
+6 The contribution of $S_{2}$
+7 The contribution of $S_{3}$
+8 Summing over affine transformations with GCD twists
+8.1 Reduction to an iterative bound for $J(f)$
+8.2 Proof of Lemma
+8.2.1 Setup for the argument
+8.2.2 The contribution of $II^{\prime}$
+8.2.3 The contribution of $II$.
+8.2.4 The contribution of $I^{\prime}$.
+8.2.5 The contribution of $I$.
+8.2.6 Completion of the proof of Lemma
+9 Bounds for the second and fourth moments of $R$
+10 Energy bound
+11 $S_{3}$ bound and Proof of main proposition
+11.1 $S_{3}$ bound
+11.2 Proof of Proposition
+12 Application to Dirichlet $L$-functions
+12.1 The zero-detection method
+12.2 The contribution of the class-II zeros
+12.3 The contribution of the class-I zeros
+12.4 Conclusion
+References      License: arXiv.org perpetual non-exclusive license   arXiv:2507.08296v2 [math.NT] 27 Jul 2026
+Large Value Estimates for Dirichlet Polynomials with Characters and Zero Density of Dirichlet $L$-Functions   Bin Chen  Address: Bin Chen Department of Mathematics: Analysis, Logic and Discrete Mathematics Ghent University Krijgslaan 281 B 9000 Ghent Belgium  Email address: bin.chen@UGent.be  ,  Vishal Gupta  Address: Vishal Gupta Mathematical Institute, University of Oxford  Email address: vishal.gupta@maths.ox.ac.uk   and  Yung Chi Li  Address: Yung Chi Li Department of Mathematics, Northwestern University  Email address: yungchi928@gmail.com  Abstract.
+It is proved that
+$\sum_{\chi\bmod q}N(\sigma,T,\chi)\ll_{\epsilon}(qT)^{7(1-\sigma)/3+\epsilon},$
+where $N(\sigma,T,\chi)$ denotes the number of zeros $\rho=\beta+it$ of $L(s,\chi)$ in the rectangle $\sigma\leq\beta\leq 1$, $|t|\leq T$. The exponent $7/3$ improves upon Huxley’s earlier exponent of $12/5$.
+The key innovation lies in deriving a sharp upper bound for sums over affine transformations of functions with a GCD twist, which arises from our adaptation of the Guth–Maynard method. As applications of the zero density estimates obtained in this paper, we derive a new upper bound for the least Goldbach number in arithmetic progressions modulo a prime and establish new results on primes in arithmetic progressions in short intervals, in particular for prime-power moduli.   Key words and phrases: Large value estimates; The Guth-Maynard method; Zero-density estimate for Dirichlet $L$-functions; Distribution of primes.  2020 Mathematics Subject ClassificationPrimary 11M06, 11M26; Secondary 11N05, 11N13.
+1. Introduction
+The primary objective of this paper is to extend the Guth-Maynard method to study the distribution of Dirichlet polynomials twisted by primitive Dirichlet characters. This yields improved large values estimates for such Dirichlet polynomials of length $N$, taking values of size close to $N^{3/4}$. Specifically, we prove   Theorem 1.1 (Large value estimate for Dirichlet polynomials with characters).
+Let
+$D_{N}(t,\chi)=\sum_{N<n\leq 2N}a_{n}\chi(n)n^{it},$
+where $\chi$ is a primitive character modulo $q$ and $|a_{n}|\leq 1$. Suppose that $W$ is a finite set of pairs $(t,\chi)$, where $|t|\leq T$ and for $(t,\chi)\neq(t^{\prime},\chi^{\prime})$ either $\chi\neq\chi^{\prime}$ or $|t-t^{\prime}|\geq 1$. Assume that
+$|D_{N}(t,\chi)|\geq V$
+for all $(t,\chi)\in W$ and $N\geq(qT)^{\frac{2}{3}}$. Then for any divisor $q_{1}\mid q$, we have
+$|W|\leq(qT)^{o(1)}(N^{2}V^{-2}+qq_{1}^{-\frac{1}{2}}T^{\frac{1}{2}}N^{3}V^{-4}+qq_{1}^{\frac{1}{3}}TN^{2}V^{-4}+qTN^{\frac{12}{5}}V^{-4}).$
+In all cases, we have
+$|W|\leq(qT)^{o(1)}(N^{2}V^{-2}+(qT)^{\frac{1}{2}}N^{3}V^{-4}+q^{\frac{4}{3}}TN^{2}V^{-4}+qTN^{\frac{12}{5}}V^{-4}).$
+When $q=1$, in the key range $N<T^{5/6}$, Theorem 1.1 recovers a recent bound of Guth-Maynard [5], which this work is based on:
+(1.1)  $\displaystyle|W|\leq T^{o(1)}(N^{2}V^{-2}+TN^{\frac{12}{5}}V^{-4}).$
+To properly contextualize the strength of Theorem 1.1, we compare it with two standard large values estimates in the literature. First, the $qT$-analogue of the classical mean value theorem [11, Thm 9.12] yields the bound
+(1.2)  $|W|\leq(qT)^{o(1)}(N^{2}V^{-2}+qTNV^{-2}),$
+while the Halász-Montgomery-Huxley method [8] gives
+(1.3)  $|W|\leq(qT)^{o(1)}(N^{2}V^{-2}+qTN^{4}V^{-6}).$
+Zero-density estimates for the Riemann zeta function and Dirichlet $L$-functions occupy a central role in multiplicative number theory. These estimates yield important arithmetic consequences, particularly in prime number theory; we refer to [9, Chapter 12] and [16, Chapter 15] for comprehensive discussions of their applications. Large values estimates such as (1.2) and (1.3) are important tools in establishing zero density estimates for Dirichlet $L$-functions. Let $N(\sigma,T,\chi)$ denote the number of zeros $\rho=\beta+it$ of $L(s,\chi)$ in the rectangle $\sigma\leq\beta\leq 1$, $|t|\leq T$. Then (1.2) yields
+(1.4)  $\sum_{\chi\bmod q}N(\sigma,T,\chi)\leq(qT)^{\frac{3(1-\sigma)}{2-\sigma}+o(1)},$
+whereas (1.3) gives the estimate
+(1.5)  $\sum_{\chi\bmod q}N(\sigma,T,\chi)\leq(qT)^{\frac{3(1-\sigma)}{3\sigma-1}+o(1)}$
+that performs better than (1.4) when $\sigma>3/4$. When $\sigma=3/4$, the bounds (1.4) and (1.5) coincide. This threshold case corresponds to Dirichlet polynomials of length $N=(qT)^{4/5}$ attaining values of size $V=N^{3/4}$, for which both estimates yield $|W|\leq(qT)^{3/5+o(1)}$. In this critical situation, Theorem 1.1 gives us the estimate
+$\displaystyle|W|\leq(qT)^{o(1)}(qT(q_{1}T)^{-1/2}+q_{1}^{1/3}(qT)^{1/5}+(qT)^{13/25})$
+for any divisor $q_{1}\mid q$. We may always choose $q_{1}=q$ and get
+$\displaystyle|W|\leq(qT)^{o(1)}(q^{1/3}(qT)^{1/5}+(qT)^{13/25})\leq(qT)^{\frac{8}{15}+o(1)},$
+giving an improvement for all moduli $q$. Employing Theorem 1.1 within the zero density machinery leads to the following zero density estimate.   Theorem 1.2 (Zero-density estimate).
+For any divisor $q_{1}\mid q$ and $1/2<\sigma<1$, we have
+$\displaystyle\sum_{\chi\bmod q}N(\sigma,T,\chi)\leq(qT)^{o(1)}($ $\displaystyle(q_{1}^{\frac{1}{3}}qT)^{\frac{3(1-\sigma)}{1+\sigma}}+(qT(q_{1}T)^{-\frac{1}{2}})^{\frac{3(1-\sigma)}{\sigma}}+(q_{1}T)^{-\frac{1}{2}}(qT)^{\frac{21-20\sigma}{6}}+(qT)^{\frac{15(1-\sigma)}{3+5\sigma}}).$
+If $q_{1}\mid q$ and $q_{1}\geq\sqrt{q}$, we also have
+$\displaystyle\sum_{\chi\bmod{q}}N(\sigma,T,\chi)\leq(qT)^{o(1)}($ $\displaystyle(q_{1}^{\frac{1}{3}}q^{2}T^{2})^{1-\sigma}+(q^{3}T^{\frac{9}{4}}q_{1}^{-\frac{3}{4}})^{1-\sigma}+(qT)^{B(1-\sigma)}+(qT)^{\frac{30}{13}(1-\sigma)}),$
+where $B=\frac{37+3\beta-\sqrt{9\beta^{2}+222\beta-71}}{12}$ and $\beta=\frac{\log{q_{1}T}}{\log{qT}}$. In all cases, we have
+$\displaystyle\sum_{\chi\bmod q}N(\sigma,T,\chi)\leq(qT)^{o(1)}(q^{\frac{7}{3}(1-\sigma)}T^{2(1-\sigma)}+(qT)^{\frac{30}{13}(1-\sigma)}).$
+If $q$ is $T$-smooth, then
+$\displaystyle\sum_{\chi\bmod q}N(\sigma,T,\chi)\leq(qT)^{\frac{30}{13}(1-\sigma)+o(1)}.$
+The best exponent $A$ in $\sum_{\chi\bmod q}N(\sigma,T,\chi)\leq(qT)^{A(1-\sigma)+o(1)}$ that we get from Theorem 1.2 uniformly in $q$ and $T$ is $A=7/3$. The exponent $7/3$ represents an improvement over previous results: Huxley [8] obtained $A=12/5$, Jutila [13] obtained $A=2.460\dots$, Forti and Viola [4] obtained $A=2.463\dots$ and Montgomery [16, Thm. 12.1] obtained $A=2.5$. This enhanced exponent leads to important consequences in prime number theory11 1 Igor Shparlinski informed us that the current best value $L=2.1115$ of the Linnik constant for primes in arithmetic progressions modulo powers of a fixed prime [1] may be further improved using our new exponent $7/3$. We do not pursue this application here.. One such application, building on the work of Jutila [13], is the following corollary.   Corollary 1.3.
+Let $p$ be an odd prime, $(p,k)=1$ and let $G(p,k)$ be the least Goldbach’s number (a number of the form $p_{1}+p_{2}$ with $p_{1}$, $p_{2}$ primes) that is congruent to $k$ modulo $p$. Then
+$G(p,k)\ll_{\epsilon}p^{7/6+\epsilon}.$
+Zero density estimates for the Riemann zeta function have important consequences for the distribution of primes. Similarly, zero density estimates for Dirichlet $L$-functions have important consequences for the distribution of primes in arithmetic progressions, particularly in short intervals. In contrast to the Riemann zeta function, a key difficulty for Dirichlet $L$-functions is the lack of a sufficiently strong zero-free region in the $q$-aspect. In particular, there is the possibility of an exceptional real and simple zero $\rho$ of $L(s,\chi)$ such that $\beta\geq 1-\frac{c}{\log{3q}}$ for an absolute constant $c$ and a non-trivial real primitive Dirichlet character modulo $q$ [11, Theorem 5.26].
+Even if such exceptional zeroes do not exist, the Vinogradov-Korobov zero-free region [17, p. 176], which states that $L(s,\chi)\neq 0$ if
+$\displaystyle\sigma>1-\frac{c}{\log{q}+(\log(|t|+2))^{\frac{2}{3}}(\log\log(|t|+2))^{\frac{1}{3}}},$
+is not strong enough in the $q$-aspect. This restricts our ability to prove asymptotics for primes in arithmetic progressions for short intervals. However, improvements to the zero-free region are available for specific moduli $q$ such as powerful moduli, as shown by Postnikov [18]. If the zero-free region can be made wide enough for the relevant heights, we have the following asymptotic for primes in arithmetic progressions:   Corollary 1.4 (Primes in arithmetic progressions under a good zero-free region).
+Let $h\leq x$, $q_{1}\mid q$ with $q_{1}\geq\sqrt{q}$ and $(a,q)=1$. Suppose that $\prod_{\chi\bmod q}L(s,\chi)\neq 0$ for $\sigma\geq 1-\eta(q,T)$ when $|\text{Im}(s)|\leq T$ and that $\eta(q,x^{\epsilon/3}T_{0})\log x\to\infty$ as $x\to\infty$ uniformly for $q<h/x^{17/30-\epsilon}$, where $T_{0}=(x/h)^{1+o(1)}$. Then
+(1.6)  $\displaystyle\psi(x+h;q,a)-\psi(x;q,a)=(1+o_{\eta,\epsilon}(1))\frac{h}{\phi(q)},$
+provided that
+$\frac{h}{\phi(q)}\geq x^{\frac{1}{2}+\epsilon}q_{1}^{\frac{1}{6}}+x^{\frac{5}{9}+\epsilon}q^{\frac{1}{3}}q_{1}^{-\frac{1}{3}}+x^{\frac{2}{3}-\frac{1}{30}\sqrt{10+45\frac{\log(q_{1}/q)}{\log x}}+\epsilon}+x^{\frac{17}{30}+\epsilon}.$
+If $q$ is $x^{13/30-\epsilon/2}q^{-1}$-smooth, then we have (1.6) provided that
+$\frac{h}{\phi(q)}\geq x^{\frac{17}{30}+\epsilon}.$
+For all $h$ and $q$, we have (1.6) provided that
+$\frac{h}{\phi(q)}\geq x^{\frac{1}{2}+\epsilon}q^{\frac{1}{6}}+x^{\frac{17}{30}+\epsilon}.$
+This can be deduced from Theorem 1.2 via a smoothed version of the explicit formula. Combining this with the zero-free region for powerful moduli by Iwaniec [10], we have the following corollary:   Corollary 1.5 (Primes in arithmetic progressions for prime-power moduli).
+Let $h\leq x$ and suppose that $q=q_{1}^{n}$ for some prime $q_{1}$ such that $q_{1}\leq(\log x)^{A}$ for some absolute constant $A$. Let $(a,q)=1$. Then
+$\psi(x+h;q,a)-\psi(x;q,a)=(1+o_{\epsilon,A}(1))\frac{h}{\phi(q)}$
+provided that
+$\frac{h}{\phi(q)}\geq x^{\frac{17}{30}+\epsilon}.$
+In this case, exceptional zeroes are ruled out except for characters of conductor $q_{1}$ as the modulus of real primitive characters is squarefree up to a factor of 4.
+Acknowledgements
+BC is grateful to Igor Shparlinski for his comments. VG would like to thank James Maynard for many helpful discussions, comments and suggestions. YCL would like to thank Maksym Radziwiłł for many insightful comments and suggestions. BC is supported by Ghent University through a postdoctoral fellowship (grant number BOF24/PDO/020). VG is supported by the Martingale Scholarship.
+1.1. Notation and Conventions
+We write $A\ll B$ or $A=O(B)$ to mean that $A\leq CB$ for some absolute constant $C$. If the constant $C$ depends on a parameter $z$, we write $A\ll_{z}B$ or $A=O_{z}(B)$. We say $A\asymp B$ if both $A\ll B$ and $B\ll A$ hold, meaning $A$ and $B$ are comparable up to absolute constants. The notation $A\sim B$ signifies the stronger condition $B<A\leq 2B$. Similarly, we write $A\lessapprox B$ to indicate that for any $\epsilon>0$, there exists a constant $C(\epsilon)>0$, depending only on $\epsilon$, such that $A\leq C(\epsilon)(qT)^{\epsilon}B$ for all sufficiently large $qT$. If the constant $C$ also depends on a parameter $z$, we write $A\lessapprox_{z}B$. Asymptotic quantities such as $o(1)$ are interpreted as $qT\to\infty$.
+Throughout this paper, we denote by $\phi$ and $\mu$ the Euler totient function and the Möbius function respectively, write $\#\mathcal{A}$ for the cardinality of a finite set $\mathcal{A}$, use $(a,b)$ for the greatest common divisor of integers $a$ and $b$ and let $\mathbf{1}_{\mathcal{S}}$ represent the indicator function of a set $\mathcal{S}$. We write $e(x):=e^{2\pi ix}$ for $x\in\mathbb{R}$ to denote the complex exponential and write $e_{d}(n)=e(n/d)$ for $n\in\mathbb{Z}/d\mathbb{Z}$. We write $C_{q}(m)=\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}e_{q}(am)$ for Ramanujan’s sum. We write $\chi_{0}$ for the principal Dirichlet character, with the modulus being clear from the context. The Fourier transform of an integrable function $f$ is defined as $\hat{f}(\xi):=\mathcal{F}(f)(\xi)=\int_{\mathbb{R}}f(x)e(-\xi x)\>\mathrm{d}x$.
+2. Sketch outline
+Our argument follows that of Guth-Maynard [5], with some differences. Here we outline the differences and new ideas that are involved. For the sake of this sketch, we consider the case where $\sigma=3/4$, $N=(qT)^{1-\delta}$ for $0<\delta\leq 1/3$. We aim to beat the bound $|W|\lessapprox qTN^{-\frac{1}{2}}$ coming from (1.2). We consider a set $W$ consisting of pairs $(t,\chi)$ of real numbers $t\in[0,T]$ and primitive Dirichlet characters modulo $q$ such that if $(t_{1},\chi_{1})\neq(t_{2},\chi_{2})$ then if $\chi_{1}\neq\chi_{2}$, we have that $|t_{1}-t_{2}|\geq 1$. We suppose that $|D_{N}(t,\chi)|\geq N^{\frac{3}{4}}$ for each $(t,\chi)\in W$, where
+$\displaystyle D_{N}(t,\chi)=\sum_{n\sim N}a_{n}\chi(n)n^{it}$
+and $|a_{n}|\leq 1$. We suppress many technical details, such as the presence of smoothing in most sums.
+Let $M$ be the $|W|\times N$ matrix with entries
+$\displaystyle M_{(t,\chi),n}=\chi(n)n^{it}.$
+Set $\textbf{a}=(a_{n})_{n\sim N}$, then $D_{N}(t,\chi)=(M\textbf{a})_{(t,\chi)}$. Since $|D_{N}(t,\chi)|\geq N^{3/4}$ for each $(t,\chi)\in W$, we have that
+$\displaystyle|W|N^{3/2}\leq\sum_{(t,\chi)\in W}|D_{N}(t,\chi)|^{2}=||M\textbf{a}||_{2}^{2}\leq||M||^{2}||\textbf{a}||_{2}^{2}\leq N||M||^{2},$
+as $|a_{n}|\leq 1$. Therefore to beat the bound $|W|\lessapprox qTN^{-\frac{1}{2}}$, we aim to beat $||M||\lessapprox(qT)^{\frac{1}{2}}$. We recall that $\|M\|=s_{1}(M)$, where $s_{1}(M)$ denotes the largest singular value of $M$. Equivalently, $s_{1}(M)$ is the square root of the largest eigenvalue of $MM^{*}$. A possible starting point is the simple bound
+$s_{1}(M)\leq\operatorname{tr}\bigl((MM^{*})^{r}\bigr)^{1/2r}.$
+We make two observations. First, the case $r=1$ only gives a trivial estimate while the case $r=2$ is closely related to the Halász–Montgomery method. Second, this bound can be quite lossy, especially when the eigenvalues of $MM^{*}$ are all of comparable size. We therefore take $r=3$, but use instead the refined bound
+$s_{1}(M)\ll\left(\operatorname{tr}\bigl((MM^{*})^{3}\bigr)-\frac{\operatorname{tr}(MM^{*})^{3}}{|W|^{2}}\right)^{1/6}+\left(\frac{\operatorname{tr}(MM^{*})}{|W|}\right)^{1/2}.$
+This inequality leads to a bound of the following shape:
+$\displaystyle s_{1}(M)^{6}\lessapprox\bigg|\sum_{\begin{subarray}{c}(t_{i},\chi_{i})\in W\\
+1\leq i\leq 3,\text{ not all equal}\end{subarray}}\sum_{\begin{subarray}{c}n_{1},n_{2},n_{3}\sim N\end{subarray}}n_{1}^{i(t_{1}-t_{2})}n_{2}^{i(t_{2}-t_{3})}n_{3}^{i(t_{3}-t_{1})}{\chi_{1}\overline{\chi_{2}}}(n_{1}){\chi_{2}\overline{\chi_{3}}}(n_{2}){\chi_{3}\overline{\chi_{1}}}(n_{3})\bigg|.$
+To beat $|W|\lessapprox qTN^{-1/{2}}$, we aim to show that the right hand side is smaller than $(qT)^{3}$. We apply Poisson summation on the $n_{1},n_{2},n_{3}$ sums without simplifying the Fourier integrals. This yields a bound of roughly
+$\displaystyle\bigg({\frac{N}{q}}\bigg)^{3}\sum_{\begin{subarray}{c}(t_{i},\chi_{i})\in W\\
+1\leq i\leq 3\\
+\text{not all equal}\end{subarray}}\sum_{|m_{1}|,|m_{2}|,|m_{3}|\sim\frac{qT}{N}}$ $\displaystyle\int_{[1,2]^{3}}e\bigg(-\frac{N}{q}\overrightarrow{m}\cdot\overrightarrow{u}\bigg)u_{1}^{i(t_{1}-t_{2})}u_{2}^{i(t_{2}-t_{3})}u_{3}^{i(t_{3}-t_{1})}\mathrm{d}\overrightarrow{u}$
+$\displaystyle\sum_{\begin{subarray}{c}c_{1},c_{2},c_{3}\bmod{q}\\
+(c_{1}c_{2}c_{3},q)=1\end{subarray}}e_{q}(\overrightarrow{c}\cdot\overrightarrow{m})\chi_{1}(c_{1}c_{3}^{-1})\chi_{2}(c_{2}c_{1}^{-1})\chi_{3}(c_{3}c_{2}^{-1}).$
+This can be written as
+$\displaystyle\bigg({\frac{N}{q}}\bigg)^{3}\sum_{|\overrightarrow{m}|\sim\frac{qT}{N}}\int_{[1,2]^{3}}\sum_{\begin{subarray}{c}c_{1},c_{2},c_{3}\bmod{q}\\
+(c_{1}c_{2}c_{3},q)=1\end{subarray}}$ $\displaystyle R\bigg(\frac{u_{1}}{u_{3}},c_{1}c_{3}^{-1}\bigg)R\bigg(\frac{u_{2}}{u_{1}},c_{2}c_{1}^{-1}\bigg)R\bigg(\frac{u_{3}}{u_{2}},c_{3}c_{2}^{-1}\bigg)e\bigg(-\frac{N}{q}\overrightarrow{m}\cdot\overrightarrow{u}\bigg)\mathrm{d}\overrightarrow{u}$
+(2.1)   $\displaystyle e_{q}(\overrightarrow{c}\cdot\overrightarrow{m}),$
+where for $v\in\mathbb{R}_{>0}$ and $b\in\mathbb{Z}/q\mathbb{Z}$,
+$\displaystyle R(v,b)=\sum_{(t,\chi)\in W}v^{it}\chi(b).$
+In the expression (2.1), both of the arguments of the $R$ functions lie in a 2 dimensional subvariety of the form $z_{1}z_{2}z_{3}=1$ so a change of variables in both arguments gives us the expression
+$\displaystyle\bigg(\frac{N}{q}\bigg)^{3}$ $\displaystyle\sum_{|\overrightarrow{m}|\sim\frac{qT}{N}}\int_{[1/2,2]^{2}}\sum_{\begin{subarray}{c}b_{1},b_{2}\bmod{q}\\
+(b_{1}b_{2},q)=1\end{subarray}}R(v_{1},b_{1})R\bigg(\frac{v_{2}}{v_{1}},b_{2}b_{1}^{-1}\bigg)R\bigg(\frac{1}{v_{2}},b_{2}^{-1}\bigg)\>dv_{1}dv_{2}$
+$\displaystyle\bigg(\int_{[1,2]}e\bigg(-\frac{Nu_{3}(m_{1}v_{1}+m_{2}v_{2}+m_{3})}{q}\bigg)\>\mathrm{d}u_{3}\bigg)\cdot\bigg(\sum_{\begin{subarray}{c}c_{3}\bmod{q}\\
+(c_{3},q)=1\end{subarray}}e_{q}((m_{1}b_{1}+m_{2}b_{2}+m_{3})c_{3})\bigg).$
+This is the key step in the argument. In the Fourier integral over $u_{3}$, there is a huge amount of cancellation unless $|m_{1}v_{1}+m_{2}v_{2}+m_{3}|\approx 0$. However, in the (Ramanujan) sum over $c_{3}$, we get varying amounts of cancellation as its typical size is roughly $(m_{1}b_{1}+m_{2}b_{2}+m_{3},q)$, which is an upper bound. We take this upper bound and now aim to bound an expression of the form
+$\displaystyle\frac{N^{3}}{q^{3}T}\sum_{|\overrightarrow{m}|\sim\frac{qT}{N}}\int\limits_{\begin{subarray}{c}v_{1}\in[1/2,2]\end{subarray}}\sum_{\begin{subarray}{c}b_{1},b_{2}\bmod q\\
+(b_{1}b_{2},q)=1\end{subarray}}$ $\displaystyle\bigg|R(v_{1},b_{1})R\bigg(\frac{m_{1}v_{1}+m_{3}}{m_{2}v_{1}},b_{2}b_{1}^{-1}\bigg)R\bigg(\frac{m_{1}v_{1}+m_{3}}{m_{2}},b_{2}\bigg)\bigg|\>dv_{1}$
+(2.2)   $\displaystyle(m_{1}b_{1}-m_{2}b_{2}+m_{3},q)$
+In (2.2), we make use of the averaging over $\overrightarrow{m}$ by establishing a sharp upper bound for sums over affine transformations of functions with a GCD twist. This gives the bound
+(2.3)  $\displaystyle s_{1}(M)^{6}\lessapprox(qT)^{2}|W|^{3/2}+qTN|W|^{1/2}E(W)^{1/2},$
+where
+$\displaystyle E(W)=\#\{(t_{1},\chi_{1}),(t_{2},\chi_{2}),(t_{3},\chi_{3}),(t_{4},\chi_{4})\in W:|t_{1}+t_{2}-t_{3}-t_{4}|\leq 1,\chi_{1}\chi_{2}=\chi_{3}\chi_{4}\}$
+is the additive energy of $W$.
+Next, we prove a bound for $E(W)$ using the following estimate due to Heath-Brown for $1$-bounded $b_{n}$:
+$\displaystyle\sum_{(t_{1},\chi_{1}),(t_{2},\chi_{2})\in W}\bigg|\sum_{n\sim N}b_{n}n^{i(t_{1}-t_{2})}\chi_{1}\overline{\chi_{2}}(n)\bigg|^{2}\lessapprox|W|^{2}N+|W|N^{2}+(qT)^{1/2}|W|^{5/4}N.$
+After inserting the resulting bound for $E(W)$ into (2.3), we finally obtain
+(2.4)  $\displaystyle|W|\lessapprox(qT)^{1/2}+(qT)^{4/3}N^{-1}.$
+This improves on the target bound $|W|\lessapprox qTN^{-1/2}$ when $N=(qT)^{1-\delta}$ for $0<\delta\leq 1/3$, covering the critical case when $N=(qT)^{4/5}$.
+An analogous estimate is also produced by the Guth-Maynard argument,
+(2.5)  $\displaystyle|W|\lessapprox T^{1/2}+T^{4/3}N^{-1},$
+and here a major difference arises. When $T\geq N^{6/5}$, the dominating term is $T^{4/3}N^{-1}$. To refine the estimate, we can perform subdivision. That is, we let $T_{0}$ be the value of $T$ that balances the two terms $T^{1/2}$ and $T^{4/3}N^{-1}$ and then cut up our interval $[0,T]$ into $T/T_{0}$ intervals and apply the bound (2.5) to each piece. This gives the bound
+$\displaystyle|W|\lessapprox T^{1/2}+TN^{-3/5}$
+which yields a further improvement to the resulting zero density estimate. Subdivision in the $q$-aspect involves splitting $q$ into its factors. For general moduli $q$, this is not available. However, when the factors of $q$ are of an ideal size, we can do some subdivision and get some further improvements to the bound (2.4).
+This is analogous to the Halász-Montgomery-Huxley large values estimate [7] where initially this was proved using subdivision and so, only directly applicable to the Riemann $\zeta$ function. Later, Huxley [8] developed a technique based on his reflection method that allowed for a $q$-analogue with the same strength bound to be proved, even when subdivision was not available. It appears to be difficult to find an analogous argument to Huxley’s in this setting to improve the estimate when there is no subdivision available. However, as above the Guth-Maynard argument can be run without performing any subdivision at all and we still get a non-trivial improvement to the critical case $\sigma=3/4$, giving us a zero density estimate of $\sum_{\chi\bmod q}N(\sigma,T,\chi)\leq(qT)^{\frac{7}{3}(1-\sigma)+o(1)}$ in all cases.
+3. Reduction to main proposition
+Throughout the paper we fix a smooth function $w:\mathbb{R}\rightarrow\mathbb{R}_{\geq 0}$, supported on $[1,2]$, such that $\|w^{(j)}\|_{\infty}=O_{j}(1)$ for all $j\in\mathbb{N}$ and $w(t)=1$ for $t\in[6/5,9/5]$. We reduce our main theorem to the following similar theorem which is technically more convenient as we have smoothing in the $n$ variable.   Proposition 3.1.
+Let $\sigma\in[7/10,4/5]$ and
+$S_{N}(t,\chi)=\sum_{n\in\mathbb{Z}}w\bigg(\frac{n}{N}\bigg)b_{n}\chi(n)n^{it},$
+where $\chi$ is a primitive character modulo $q$ and $|b_{n}|\leq 1$. Suppose that $W$ is a finite set of pairs $(t,\chi)$, where $|t|\leq T$ and for $(t,\chi)\neq(t^{\prime},\chi^{\prime})$ either $\chi\neq\chi^{\prime}$ or $|t-t^{\prime}|\geq(qT)^{\epsilon}$. If
+$|S_{N}(t,\chi)|\geq N^{\sigma}/6$
+for all $(t,\chi)\in W$ and $N\geq(qT)^{\frac{2}{3}}/2$, we have
+$|W|\lessapprox_{\epsilon}N^{2-2\sigma}+(qT)^{\frac{1}{2}}N^{3-4\sigma}+(qT)^{\frac{4}{3}}N^{2-4\sigma}.$
+We will use this proposition to prove Theorem 1.1, whose statement we recall:   Theorem 1.1.
+Let
+$D_{N}(t,\chi)=\sum_{N<n\leq 2N}a_{n}\chi(n)n^{it},$
+where $\chi$ is a primitive character modulo $q$ and $|a_{n}|\leq 1$. Suppose that $W$ is a finite set of pairs $(t,\chi)$, where $|t|\leq T$ and for $(t,\chi)\neq(t^{\prime},\chi^{\prime})$ either $\chi\neq\chi^{\prime}$ or $|t-t^{\prime}|\geq 1$. Assume that
+$|D_{N}(t,\chi)|\geq V$
+for all $(t,\chi)\in W$ and $N\geq(qT)^{\frac{2}{3}}$. Then for any divisor $q_{1}\mid q$, we have
+$|W|\leq(qT)^{o(1)}(N^{2}V^{-2}+qq_{1}^{-\frac{1}{2}}T^{\frac{1}{2}}N^{3}V^{-4}+qq_{1}^{\frac{1}{3}}TN^{2}V^{-4}+qTN^{\frac{12}{5}}V^{-4}).$      Remark 3.2.
+If the dominating term is $N^{2-2\sigma}$ then we have the optimal bound as conjectured by Montgomery (see [6, Equation (4)]). If this is not the dominant term then the dominant term is decided by the size of $q_{1}$. If $q_{1}>N^{\frac{6}{5}}$ then the dominating term is $qq_{1}^{\frac{1}{3}}TN^{2}V^{-4}$. If $\frac{N^{6/5}}{T}<q_{1}<N^{\frac{6}{5}}$ then the dominating term is $qTN^{\frac{12}{5}}V^{-4}$. Lastly, if $q_{1}<\frac{N^{6/5}}{T},$ then the term $qq_{1}^{-\frac{1}{2}}T^{\frac{1}{2}}N^{3}V^{-4}$ dominates.    Proof of Theorem 1.1 assuming Proposition 3.1:
+The result follows from Ingham (1.2) and Huxley’s estimates (1.3) in the cases that $V<N^{7/10}$ or if $V>N^{4/5}$, so we may focus our analysis on the intermediate regime $V=N^{\sigma},\sigma\in[7/10,4/5]$. This is because $qTN^{1-2\sigma}\leq qTN^{\frac{12-20\sigma}{5}}$ for $\sigma\leq 0.7$ and $qTN^{4-6\sigma}\leq qTN^{\frac{12-20\sigma}{5}}$ for $\sigma\geq 0.8$. By splitting $D_{N}$ into three parts and applying the triangle inequality, we get
+$\displaystyle|D_{N}(t,\chi)|$ $\displaystyle\leq\bigg|\sum_{N<n<\frac{6}{5}N}a_{n}\chi(n)n^{it}\bigg|+\bigg|\sum_{\frac{6}{5}N\leq n\leq\frac{9}{5}N}a_{n}\chi(n)n^{it}\bigg|+\bigg|\sum_{\frac{9}{5}N<n\leq 2N}a_{n}\chi(n)n^{it}\bigg|$
+$\displaystyle=:|D^{(1)}_{N}(t,\chi)|+|D^{(2)}_{N}(t,\chi)|+|D^{(3)}_{N}(t,\chi)|.$
+It is clear that we can write
+$W=W_{1}\cup W_{2}\cup W_{3},$
+where
+$W_{i}=\{(t,\chi)\in W,|D^{(i)}_{N}(t,\chi)|\geq N^{\sigma}/3\},\ \ 1\leq i\leq 3.$
+It suffices to show that whenever $\sigma\in[0.7,0.8]$, $(b_{n})$ is a 1-bounded complex sequence and $W$ is a 1-separated set of pairs $(t,\chi)$ such that
+$\displaystyle\bigg|\sum_{n}w\bigg(\frac{n}{N}\bigg)b_{n}\chi(n)n^{it}\bigg|\geq N^{\sigma}/6$
+for each $(t,\chi)\in W$ and $N\geq(qT)^{2/3}/2$, we have
+$\displaystyle|W|\leq(qT)^{o(1)}(N^{2-2\sigma}+qq_{1}^{-\frac{1}{2}}T^{\frac{1}{2}}N^{3-4\sigma}+qq_{1}^{\frac{1}{3}}TN^{2-4\sigma}+qTN^{\frac{12-20\sigma}{5}}).$
+This is because we can apply this estimate with $b_{n}=a_{n}$ for $6N/5\leq n\leq 9N/5$ and $b_{n}=0$ for $n\notin[6N/5,9N/5]$ and noting that $D^{(2)}_{N}(t,\chi)=S_{N}(t,\chi)$, we find that $|W_{2}|$ satisfies the desired estimation. Similarly, by replacing $N$ by $11N/15$ (respectively, $19N/15$) in the proposition and appropriately choosing $b_{n}$, we obtain the same upper bound for $|W_{1}|$ (respectively, $|W_{3}|$).
+We now fix $\epsilon>0$ and choose a subset $W^{\prime}\subset W$ such that $|W^{\prime}|\geq|W|/(qT)^{\epsilon}$ and for any two distinct pairs $(t,\chi),(t^{\prime},\chi^{\prime})\in W^{\prime}$, either $\chi\neq\chi^{\prime}$ or $|t-t^{\prime}|\geq(qT)^{\epsilon}$. This can be done for each character appearing in a pair in $W$, we choose the smallest $t$ in the set $\{t:(t,\chi)\in W\}$ and let $(t,\chi)\in W^{\prime}$ and then repeatedly do this for the next smallest element that is at least $(qT)^{\epsilon}$ away from all the chosen elements.
+If $qT\leq N$ then by (1.2), we have
+$\displaystyle|W|\leq(qT)^{\epsilon}|W^{\prime}|\leq(qT)^{o(1)+\epsilon}N^{2-2\sigma}$
+and letting $\epsilon\to 0$ sufficiently slowly gives the result in this case. If $N\leq qT\leq N^{6/5}$, then we apply Proposition 3.1 to bound $|W^{\prime}|$, which gives
+$\displaystyle|W|\lessapprox_{\epsilon}N^{2-2\sigma}+(qT)^{\frac{1}{2}}N^{3-4\sigma}\lessapprox N^{2-2\sigma}+qTN^{\frac{12-20\sigma}{5}}.$
+We now suppose that $N^{\frac{6}{5}}\leq qT\leq N^{\frac{3}{2}}$. Let $q_{1}\mid q$ and $1\leq T_{0}\leq T$. We perform subdivision in both the $q$ and $T$-aspects. It is proved in Lemma 3.3 that we may write $\chi=\chi_{1}f$ for some Dirichlet character $\chi_{1}$ modulo $q_{1}$, while $f$ is a 1-bounded function belonging to a set $S$ depending only on $q$ and $q_{1}$, with $\#S\leq\phi(q)/\phi(q_{1})$.
+This lets us split $W^{\prime}$ into at most $\phi(q)/\phi(q_{1})$ sets $W^{\prime}_{f}$ for some choice of $f\in S$ such that if $(t,\psi)\in W^{\prime}_{f}$ then $(t,f\psi)\in W^{\prime}$. Thus
+$\displaystyle|W^{\prime}|=\sum_{f}|W^{\prime}_{f}|\leq\frac{\phi(q)}{\phi(q_{1})}|W^{\prime}_{g}|,$
+for some particular $g\in S$. We can also perform subdivision in $T$. We can split up $W_{g}^{\prime}$ into sets $W_{j}$ so that all of the real numbers $t$ in $(t,\chi)\in W_{j}$ (for $j=0,\dots,\lfloor{T/T_{0}}\rfloor$) belong to some interval of length $T_{0}$ such that $1\leq T_{0}\leq T$, so that
+$\displaystyle|W_{g}^{\prime}|\leq\sum_{j}|W_{j}|\ll\frac{T}{T_{0}}|W_{k}|,$
+for some particular choice of $0\leq k\leq\lfloor{T/T_{0}\rfloor}$. Now, $W_{k}$ is still a $(qT)^{\epsilon}$-separated set because if $(t_{1},\psi_{1}),(t_{2},\psi_{2})\in W_{k}$ are distinct then if $\psi_{1}=\psi_{2}$, we have $g\psi_{1}=g\psi_{2}$ and $(t_{1},g\psi_{1}),(t_{2},g\psi_{2})\in W^{\prime}$ so we have that $|t_{1}-t_{2}|\geq(qT)^{\epsilon}$.
+We now have a Dirichlet polynomial $S_{N}^{\prime}$ with 1-bounded coefficients $b_{n}^{\prime}$ for which $|S_{N}^{\prime}(t,\chi)|\geq N^{\sigma}/6$ for $(t,\chi)\in W_{k}$, where $t$ is a real number belonging to an interval of length $T_{0}\geq 1$ and $\chi$ is a Dirichlet character modulo $q_{1}$, which is not necessarily primitive. An imprimitive character $\chi$ is of some conductor $q_{1}^{*}\mid q_{1}$ and $q_{1}^{*}\mid q$ too. We can partition our set $W_{k}=\sqcup_{d\mid q_{1}}S_{d}$ where $S_{d}$ consists of pairs $(t,\chi)$ for which $\chi$ is induced by a primitive character modulo $d$. Since $(dT_{0})^{2/3}\leq(qT)^{2/3}$, we may apply Proposition 3.1 to each $S_{d}$ and sum over each $d\mid q_{1}$, giving us
+(3.1)  $\displaystyle|W|\lessapprox\frac{(qT)^{1+\epsilon}}{q_{1}T_{0}}(N^{2-2\sigma}+(q_{1}T_{0})^{\frac{1}{2}}N^{3-4\sigma}+(q_{1}T_{0})^{\frac{4}{3}}N^{2-4\sigma}).$
+The dominant term is determined by the size of $q_{1}$, the three cases being $q_{1}>N^{\frac{6}{5}}$, $\frac{N^{\frac{6}{5}}}{T}<q_{1}<N^{\frac{6}{5}}$ and $q_{1}<\frac{N^{\frac{6}{5}}}{T}$.
+Case 1: $q_{1}>N^{\frac{6}{5}}$.
+In this case, $(q_{1}T_{0})^{\frac{4}{3}}N^{2-4\sigma}>(q_{1}T_{0})^{\frac{1}{2}}N^{3-4\sigma}$. Also for any $T_{0}\geq 1$, $(q_{1}T_{0})^{\frac{4}{3}}N^{2-4\sigma}>N^{\frac{18-20\sigma}{5}}\geq N^{2-2\sigma}$ for $\sigma\in[0.7,0.8]$. So $(q_{1}T_{0})^{\frac{4}{3}}N^{2-4\sigma}$ is the dominant term for any choice of $T_{0}\geq 1$ so we choose $T_{0}=1$ and get
+$\displaystyle|W|\lessapprox(qT)^{\epsilon}qq_{1}^{\frac{1}{3}}TN^{2-4\sigma}.$
+Case 2: $\frac{N^{\frac{6}{5}}}{T}<q_{1}<N^{\frac{6}{5}}$.
+In this case, $T_{0}=\frac{N^{\frac{6}{5}}}{q_{1}}$ can be chosen to make the last two terms in (3.1) balance, giving us $qTN^{\frac{12-20\sigma}{5}}$. Note that $qTN^{\frac{12-20\sigma}{5}}>N^{\frac{18-20\sigma}{5}}\geq N^{2-2\sigma}$ for $\sigma\in[0.7,0.8]$. This yields the bound
+$\displaystyle|W|\lessapprox(qT)^{1+\epsilon}N^{\frac{12-20\sigma}{5}}.$
+Case 3: $q_{1}<\frac{N^{\frac{6}{5}}}{T}$.
+We choose $T_{0}=T$. Since $q_{1}T<N^{\frac{6}{5}}$, we have that $(q_{1}T)^{\frac{4}{3}}N^{2-4\sigma}<(q_{1}T)^{\frac{1}{2}}N^{3-4\sigma}$. Then we have the bound
+$\displaystyle|W|\lessapprox(qT)^{\epsilon}\bigg(\frac{q}{q_{1}}N^{2-2\sigma}+qq_{1}^{-\frac{1}{2}}T^{\frac{1}{2}}N^{3-4\sigma}\bigg).$
+Note that
+$\displaystyle\min\bigg({\frac{q}{q_{1}}N^{2-2\sigma},qTN^{4-6\sigma}}\bigg)\ll qq_{1}^{-\frac{1}{2}}T^{\frac{1}{2}}N^{3-4\sigma}.$
+Therefore by combining with (1.3), our estimate for $|W|$ in this case is
+$\displaystyle|W|\lessapprox(qT)^{\epsilon}qq_{1}^{-\frac{1}{2}}T^{\frac{1}{2}}N^{3-4\sigma}.$
+Our overall estimate for $|W|$ is, upon sending $\epsilon\to 0$ sufficiently slowly,
+∎  $\displaystyle|W|\lessapprox N^{2-2\sigma}+qTN^{\frac{12-20\sigma}{5}}+qq_{1}^{\frac{1}{3}}TN^{2-4\sigma}+qq_{1}^{-\frac{1}{2}}T^{\frac{1}{2}}N^{3-4\sigma}.$     Lemma 3.3 (Character subdivision).
+Let $q_{1}\mid q$ and $\chi$ be a character modulo $q$. Then there exists a set $S$ depending only on $q$ and $q_{1}$ of size at most $\phi(q)/\phi(q_{1})$ consisting of 1-bounded functions $f$ such that $\chi=\chi_{1}f$ for some character $\chi_{1}$ modulo $q_{1}$.    Proof.
+Let $\chi$ be a character modulo $q$. When $(n,q)>1$, we impose $f(n)=0$. By the decomposition of Dirichlet characters, we may reduce the proof to the case where $q$ is a prime power. Thus, let $q=p^{j}$ and $q_{1}=p^{k}$, with $0\leq k\leq j$.
+For an odd prime $p$, let $v$ be a primitive root mod $p^{j}$. Then $\chi$ is determined entirely by the choice of $0\leq a<p^{j-1}(p-1)$, where $\chi(v)=e\Big(\frac{a}{p^{j-1}(p-1)}\Big)$. Let $a=a_{1}+p^{j-k}a_{2}$, where $0\leq a_{1}<p^{j-k}$ and $0\leq a_{2}<p^{k-1}(p-1)$. Then
+$\displaystyle\chi(n)=\chi(v^{r})=e\bigg(\frac{a_{1}r}{p^{j-1}(p-1)}\bigg)e\bigg({\frac{a_{2}r}{p^{k-1}(p-1)}}\bigg)=f(n)\chi_{1}(n).$
+Here $\chi_{1}$ is a character modulo $q_{1}=p^{k}$ that only depends on the choice of $a_{2}$ and $f$ is a 1-bounded function purely determined by $a_{1}$, of which there are at most $p^{j-k}=\phi(q)/\phi(q_{1})$ choices. For a character modulo $2^{j}$ we may use the same argument upon writing $\chi(n)=e\left(\frac{av}{2}+\frac{a^{\prime}v^{\prime}}{2^{j-2}}\right)$ where $n\equiv(-1)^{v}5^{v^{\prime}}\bmod 2^{j}$ where $v,v^{\prime}$ are generators for the group $(\mathbb{Z}/2^{j}\mathbb{Z})^{\times}$. ∎
+4. The matrix $M_{W}$ and its singular values
+To prove Proposition 3.1, we work with the Dirichlet polynomial $S_{N}(t,\chi)$ with smoothed coefficients, defined as
+$S_{N}(t,\chi)=\sum_{n\in\mathbb{Z}}w\bigg(\frac{n}{N}\bigg)b_{n}\chi(n)n^{it},$
+where $w$ is a smooth bump supported on $[1,2]$, as defined in the previous section.
+Given a set $W=\{(t,\chi)\}$, let $M=M_{W}$ be the $|W|\times N$ matrix with entries
+(4.1)  $M_{(t,\chi),n}=w(n/N)\chi(n)n^{it},$
+where $(t,\chi)\in W$ and $n\sim N$. The following lemma [5, Lemma 4.1], as a straightforward application of the singular value decomposition theorem, reduces the study of large value estimates for Dirichlet polynomials to the examination of the largest singular value of $M_{W}$.   Lemma 4.1.
+Let $M$ be the matrix defined in (4.1) and $s_{1}(M)$ its largest singular value. If $|S_{N}(t,\chi)|\geq N^{\sigma}/6$ for all $(t,\chi)\in W$ and $|b_{n}|\leq 1$, then we have
+$|W|\ll N^{1-2\sigma}s_{1}(M)^{2}.$
+Our next lemma [5, Lemma 4.2] establishes an upper bound for the largest singular value in terms of the traces of the matrices $MM^{*}$ and $(MM^{*})^{3}$.   Lemma 4.2.
+We have
+$s_{1}(M)\leq 2\bigg(\emph{tr}((MM^{*})^{3})-\frac{\emph{tr}(MM^{*})^{3}}{|W|^{2}}\bigg)^{1/6}+2\bigg(\frac{\emph{tr}(MM^{*})}{|W|}\bigg)^{1/2}.$
+We will expand the trace $\mbox{tr}(MM^{*})$ and $\mbox{tr}((MM^{*})^{3})$ and apply Poisson summation to estimate the sums that appear. Later, we will see that these sums involve the function
+$h_{t}(u):=w(u)^{2}u^{it}.$
+To this end, we provide basic estimates for its Fourier transform. The proof (cf. [5, Lemma 4.3]) relies on the properties of the function $w(u)$ and repeated applications of integration by parts.   Lemma 4.3.
+The following bounds hold for $\hat{h}_{t}(\xi)$:
+(1)
+For any integer $j\geq 0$,
+$\hat{h}_{t}(\xi)\ll_{j}(1+|t|)^{j}/|\xi|^{j}.$
+(2)
+For any integer $j\geq 0$,
+$\hat{h}_{t}(\xi)\ll_{j}(1+|\xi|)^{j}/|t|^{j}.$
+We now estimate $\mbox{tr}(MM^{*})$ and $\mbox{tr}((MM^{*})^{3})$.   Lemma 4.4.
+(Hilbert-Schmidt Norm estimate) We have
+$\emph{tr}(MM^{*})=\frac{|W|N}{q}\sum_{m\in\mathbb{Z}}\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}e_{q}(am)\hat{h}_{0}\bigg(\frac{Nm}{q}\bigg)$      Proof.
+Expanding the trace and using $\chi(n)=0$ unless $(n,q)=1$, we have
+$\displaystyle\mbox{tr}(MM^{*})$ $\displaystyle=\sum_{(t,\chi)\in W}\sum_{(n,q)=1}w\bigg(\frac{n}{N}\bigg)^{2}$
+$\displaystyle=|W|\sum_{(n,q)=1}h_{0}\bigg(\frac{n}{N}\bigg)$
+We have the result upon performing Poisson summation. ∎
+Similarly, we expand the cubic trace.   Lemma 4.5 (Expansion of the cubic trace).
+Let $W$ be a finite set of pairs $(t,\chi)$, where $|t|\leq T$ and for $(t,\chi)\neq(t^{\prime},\chi^{\prime})$ either $\chi\neq\chi^{\prime}$ or $|t-t^{\prime}|\geq(qT)^{\epsilon}$. Then we have
+$\displaystyle\emph{tr}((MM^{*})^{3})=|W|\bigg(\frac{N}{q}\sum_{m\in\mathbb{Z}}\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}e_{q}(am)\hat{h}_{0}\bigg(\frac{Nm}{q}\bigg)\bigg)^{3}+\sum_{\overrightarrow{m}\in\mathbb{Z}^{3}\backslash\{\mathbf{0}\}}I_{\overrightarrow{m}}+O_{\epsilon}((qT)^{-100}),$
+where
+$\displaystyle I_{\overrightarrow{m}}=\frac{N^{3}}{q^{3}}\sum_{\begin{subarray}{c}(t_{1},\chi_{1}),(t_{2},\chi_{2}),(t_{3},\chi_{3})\in W\\
+\text{not all equal}\end{subarray}}\sum_{\begin{subarray}{c}a_{1},a_{2},a_{3}\bmod q\\
+(a_{1}a_{2}a_{3},q)=1\end{subarray}}$ $\displaystyle\chi_{1}(a_{1})\overline{\chi}_{2}(a_{1})\chi_{2}(a_{2})\overline{\chi}_{3}(a_{2})\chi_{3}(a_{3})\overline{\chi}_{1}(a_{3})e_{q}(\overrightarrow{a}\cdot\overrightarrow{m})$
+$\displaystyle\hat{h}_{t_{1}-t_{2}}\bigg(\frac{Nm_{1}}{q}\bigg)\hat{h}_{t_{2}-t_{3}}\bigg(\frac{Nm_{2}}{q}\bigg)\hat{h}_{t_{3}-t_{1}}\bigg(\frac{Nm_{3}}{q}\bigg).$      Proof.
+By expanding the cubic trace, we see that $\mbox{tr}((MM^{*})^{3})$ is equal to
+$\displaystyle\sum_{\begin{subarray}{c}(t_{i},\chi_{i})\in W\\
+1\leq i\leq 3\end{subarray}}\sum_{n_{1},n_{2},n_{3}\in\mathbb{Z}}h_{t_{1}-t_{2}}\bigg(\frac{n_{1}}{N}\bigg)\chi_{1}\overline{\chi}_{2}(n_{1})h_{t_{2}-t_{3}}\bigg(\frac{n_{2}}{N}\bigg)\chi_{2}\overline{\chi}_{3}(n_{2})h_{t_{3}-t_{1}}\bigg(\frac{n_{3}}{N}\bigg)\chi_{3}\overline{\chi}_{1}(n_{3}).$
+Performing Poisson summation in the $n_{1}$-sum gives
+$\displaystyle\sum_{n_{1}\in\mathbb{Z}}h_{t_{1}-t_{2}}\bigg(\frac{n_{1}}{N}\bigg)\chi_{1}\overline{\chi}_{2}(n_{1})$ $\displaystyle=\sum_{\begin{subarray}{c}a_{1}\bmod q\end{subarray}}\sum_{\begin{subarray}{c}n_{1}\in\mathbb{Z}\\
+n_{1}\equiv a_{1}\bmod q\end{subarray}}h_{t_{1}-t_{2}}\bigg(\frac{n_{1}}{N}\bigg)\chi_{1}\overline{\chi}_{2}(n_{1})$
+$\displaystyle=\frac{N}{q}\sum_{\begin{subarray}{c}a_{1}\bmod q\end{subarray}}\sum_{m_{1}\in\mathbb{Z}}\hat{h}_{t_{1}-t_{2}}\bigg(\frac{Nm_{1}}{q}\bigg)e_{q}(a_{1}m_{1})\chi_{1}\overline{\chi}_{2}(a_{1}).$
+We derive analogous expressions for the $n_{2}$-sum and the $n_{3}$-sum, ultimately concluding that
+$\displaystyle\mbox{tr}((MM^{*})^{3})=\sum_{\overrightarrow{m}\in\mathbb{Z}^{3}}\frac{N^{3}}{q^{3}}\sum_{\begin{subarray}{c}(t_{i},\chi_{i})\in W\\
+1\leq i\leq 3\end{subarray}}\sum_{\begin{subarray}{c}a_{1},a_{2},a_{3}\bmod q\\
+(a_{1}a_{2}a_{3},q)=1\end{subarray}}$ $\displaystyle\chi_{1}(a_{1})\overline{\chi}_{2}(a_{1})\chi_{2}(a_{2})\overline{\chi}_{3}(a_{2})\chi_{3}(a_{3})\overline{\chi}_{1}(a_{3})e_{q}(\overrightarrow{a}\cdot\overrightarrow{m})$
+$\displaystyle\hat{h}_{t_{1}-t_{2}}\bigg(\frac{Nm_{1}}{q}\bigg)\hat{h}_{t_{2}-t_{3}}\bigg(\frac{Nm_{2}}{q}\bigg)\hat{h}_{t_{3}-t_{1}}\bigg(\frac{Nm_{3}}{q}\bigg).$
+Now we take out $Z$, the term coming from $(t_{1},\chi_{1})=(t_{2},\chi_{2})=(t_{3},\chi_{3})$:
+$\displaystyle Z:=\sum_{\overrightarrow{m}\in\mathbb{Z}^{3}}\frac{N^{3}}{q^{3}}|W|\sum_{\begin{subarray}{c}a_{1},a_{2},a_{3}\bmod q\\
+(a_{1}a_{2}a_{3},q)=1\end{subarray}}\chi_{0}(a_{1})\chi_{0}(a_{2})\chi_{0}(a_{3})\hat{h}_{0}\bigg(\frac{Nm_{1}}{q}\bigg)\hat{h}_{0}\bigg(\frac{Nm_{2}}{q}\bigg)\hat{h}_{0}\bigg(\frac{Nm_{3}}{q}\bigg)e_{q}(\overrightarrow{a}\cdot\overrightarrow{m}).$
+This may be factored so that
+$\displaystyle Z=|W|\bigg(\frac{N}{q}\sum_{m\in\mathbb{Z}}\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}e_{q}(am)\hat{h}_{0}\bigg(\frac{Nm}{q}\bigg)\bigg)^{3}.$
+We further separate the terms with $\overrightarrow{m}=\mathbf{0}$, which gives
+$\displaystyle\mbox{tr}((MM^{*})^{3})=Z$ $\displaystyle+Z^{\prime}+\sum_{\overrightarrow{m}\in\mathbb{Z}^{3}\backslash\{\mathbf{0}\}}I_{\overrightarrow{m}},$
+where
+$\displaystyle Z^{\prime}:=\frac{N^{3}}{q^{3}}\sum_{\begin{subarray}{c}(t_{1},\chi_{1}),(t_{2},\chi_{2}),(t_{3},\chi_{3})\in W\\
+\text{not all equal}\end{subarray}}\sum_{\begin{subarray}{c}a_{1},a_{2},a_{3}\bmod q\\
+(a_{1}a_{2}a_{3},q)=1\end{subarray}}\chi_{1}\overline{\chi}_{2}(a_{1})\chi_{2}\overline{\chi}_{3}(a_{2})\chi_{3}\overline{\chi}_{1}(a_{3})\hat{h}_{t_{1}-t_{2}}(0)\hat{h}_{t_{2}-t_{3}}(0)\hat{h}_{t_{3}-t_{1}}(0).$
+We consider the term $Z^{\prime}$. Since $\sum_{\begin{subarray}{c}a\bmod q\end{subarray}}\chi(a)=0$ unless $\chi=\chi_{0}$, we have that $\chi_{1}=\chi_{2}=\chi_{3}$. Since $(t_{1},\chi_{1}),(t_{2},\chi_{2}),(t_{3},\chi_{3})$ are not all equal, without loss of generality, we have $t_{1}\neq t_{2}$. Since $\chi_{1}=\chi_{2}$, we thus have $|t_{1}-t_{2}|\geq(qT)^{\epsilon}$. By Lemma 4.3 (2), we have that $|\hat{h}_{t_{1}-t_{2}}(0)|\ll_{\epsilon}(qT)^{-200}$ so
+$\displaystyle\operatorname{tr}\bigl((MM^{*})^{3}\bigr)$ $\displaystyle=Z+\sum_{\overrightarrow{m}\in\mathbb{Z}^{3}\setminus\{\mathbf{0}\}}I_{\overrightarrow{m}}+O_{\epsilon}\bigl((qT)^{-100}\bigr).\qed$
+Combining Lemmas 4.1-4.5, we establish the following proposition:   Proposition 4.6.
+Let $W$ be a finite set of pairs $(t,\chi)$, where $|t|\leq T$ and for $(t,\chi)\neq(t^{\prime},\chi^{\prime})$ either $\chi\neq\chi^{\prime}$ or $|t-t^{\prime}|\geq(qT)^{\epsilon}$. Assume that $|S_{N}(t,\chi)|\geq N^{\sigma}/6$ for all $(t,\chi)\in W$. Then we have that
+$\displaystyle|W|\ll_{\epsilon}N^{2-2\sigma}+N^{1-2\sigma}\bigg(\sum_{\overrightarrow{m}\in\mathbb{Z}^{3}\backslash\{\mathbf{0}\}}I_{\overrightarrow{m}}\bigg)^{\frac{1}{3}},$
+where $I_{\overrightarrow{m}}$ is defined as in Lemma 4.5.
+The first term above corresponds to the best possible estimate, $|W|\ll_{\epsilon}N^{2-2\sigma}$, from Montgomery’s large value conjecture [6, Equation (4)]. Therefore, the following sections focus on obtaining a more precise estimate for the sum $I_{\overrightarrow{m}}$. If $N\geq qT$, then by (1.2) we have that $|W|\lessapprox_{\epsilon}N^{2-2\sigma}$ so we suppose that $(qT)^{\frac{2}{3}}\leq N\leq qT$ (as we have already assumed that $(qT)^{\frac{2}{3}}\leq N$).
+5. The components of the sum $S$ and the contribution of $S_{1}$
+Recall from Proposition 4.6, we have
+$|W|^{3}\ll_{\epsilon}N^{6-6\sigma}+N^{3-6\sigma}\sum_{\overrightarrow{m}\in\mathbb{Z}^{3}\backslash\{\mathbf{0}\}}I_{\overrightarrow{m}},$
+where
+$\displaystyle I_{\overrightarrow{m}}=\frac{N^{3}}{q^{3}}\sum_{\begin{subarray}{c}(t_{1},\chi_{1}),(t_{2},\chi_{2}),(t_{3},\chi_{3})\in W\\
+\text{not all equal}\end{subarray}}\sum_{\begin{subarray}{c}a_{1},a_{2},a_{3}\bmod q\\
+(a_{1}a_{2}a_{3},q)=1\end{subarray}}$ $\displaystyle\chi_{1}\overline{\chi}_{2}(a_{1})\chi_{2}\overline{\chi}_{3}(a_{2})\chi_{3}\overline{\chi}_{1}(a_{3})e_{q}(\overrightarrow{a}\cdot\overrightarrow{m})$
+$\displaystyle\hat{h}_{t_{1}-t_{2}}\bigg(\frac{Nm_{1}}{q}\bigg)\hat{h}_{t_{2}-t_{3}}\bigg(\frac{Nm_{2}}{q}\bigg)\hat{h}_{t_{3}-t_{1}}\bigg(\frac{Nm_{3}}{q}\bigg).$
+Things simplify when $m_{i}=0$ for some $i=1,2,3$. Indeed, since $\sum_{a\bmod q}\chi(a)=0$ unless $\chi=\chi_{0}$, one of the arithmetic sums vanishes unless the corresponding ratio of two characters is principal. Thus at least two of the characters must be equal. Also, by Lemma 4.3 (2), if $\chi_{1}=\chi_{2}$ but $t_{1}\neq t_{2}$, then
+(5.1)  $|\hat{h}_{t_{1}-t_{2}}(0)|\ll_{\epsilon}(qT)^{-100}.$
+However, if $t_{1}=t_{2}$ then we have
+$\hat{h}_{t_{1}-t_{2}}(0)=\hat{h}_{0}(0)=\int w(u)^{2}\>\mathrm{d}u\asymp 1.$
+These bounds and the fact that the characters are forced to be equal makes such $I_{\overrightarrow{m}}$ easier to deal with. Taking this into account, we split the sum into three components
+(5.2)  $\sum_{\overrightarrow{m}\in\mathbb{Z}^{3}\backslash\{\mathbf{0}\}}I_{\overrightarrow{m}}=S_{1}+S_{2}+S_{3},$
+where $S_{1}$ consists of terms with exactly one nonzero $m_{i}$, $S_{2}$ consists of terms with exactly two nonzero $m_{i}$ and $S_{3}$ consists of terms with all three $m_{i}$ being nonzero.
+We will close this section by establishing a bound for $S_{1}$. In the next section, we will bound $S_{2}$ using the approximate functional equation and the mean value theorem for Dirichlet polynomials. The main part of the paper (Sections 7–11) focuses on $S_{3}$, which will be most challenging.   Proposition 5.1 ($S_{1}$ bound).
+We have
+$\displaystyle S_{1}\ll_{\epsilon}(qT)^{-10}.$      Proof.
+By symmetry,
+$\displaystyle S_{1}=\frac{3N^{3}}{q^{3}}\sum_{\begin{subarray}{c}(t_{1},\chi_{1}),(t_{2},\chi_{2}),(t_{3},\chi_{3})\in W\\
+\text{not all equal}\end{subarray}}$ $\displaystyle\sum_{m_{3}\neq 0}\hat{h}_{t_{1}-t_{2}}(0)\hat{h}_{t_{2}-t_{3}}(0)\hat{h}_{t_{3}-t_{1}}\bigg(\frac{m_{3}N}{q}\bigg)$
+$\displaystyle\sum_{\begin{subarray}{c}a_{1},a_{2},a_{3}\bmod q\\
+(a_{1}a_{2}a_{3},q)=1\end{subarray}}\chi_{1}\overline{\chi}_{2}(a_{1})\chi_{2}\overline{\chi}_{3}(a_{2})\chi_{3}\overline{\chi}_{1}(a_{3})e_{q}(a_{3}m_{3}).$
+Since $\sum_{a\bmod q}\chi(a)=0$ unless $\chi=\chi_{0}$, the sums over $a_{1}$ and $a_{2}$ vanish unless $\chi_{1}\overline{\chi_{2}}=\chi_{0}$ and $\chi_{2}\overline{\chi_{3}}=\chi_{0}.$ Thus we may restrict to the case $\chi_{1}=\chi_{2}=\chi_{3}$. Since the summation is restricted to triples for which the pairs $(t_{i},\chi_{i})$ are not all equal, it follows that at least one of $t_{1}\neq t_{2}$ or $t_{2}\neq t_{3}$ must hold. Hence, by (5.1), either $|\hat{h}_{t_{1}-t_{2}}(0)|\ll_{\epsilon}(qT)^{-100}$ or $|\hat{h}_{t_{2}-t_{3}}(0)|\ll_{\epsilon}(qT)^{-100}.$ Inserting this bound and estimating the remaining sums trivially gives the desired result. ∎
+6. The contribution of $S_{2}$
+The purpose of this section is to derive the following bound for the sum $S_{2}$.   Proposition 6.1 ($S_{2}$ bound).
+We have
+$S_{2}\lessapprox_{\epsilon}qT|W|N^{3-2\sigma}.$
+One of the key ingredients in proving this proposition is the approximate functional equation, also known as the reflection principle for Dirichlet polynomials (cf. [14, Lemma 1]).   Lemma 6.2 (Approximate functional equation).
+Let $\chi$ be a Dirichlet character modulo $q$. For any $t$ with $2T\geq|t|\sim T_{0}\geq(qT)^{\epsilon}$, we have
+$\displaystyle\bigg|\sum_{\begin{subarray}{c}a\bmod q\end{subarray}}\sum_{m\in\mathbb{Z}}\chi(a)e_{q}(am)\hat{h}_{t}\bigg(\frac{Nm}{q}\bigg)\bigg|$
+$\displaystyle\quad\ll\frac{q}{N^{1/2}}\int_{|u|\leq(qT)^{\epsilon/2}}\bigg|\sum_{1\leq m\leq(qT)^{2\epsilon}qT_{0}/N}\chi(m)m^{-1/2+i(t-u)}\bigg|\>\mathrm{d}u+O_{\epsilon}((qT)^{-100}).$
+Additionally, if $|t|\leq(qT)^{\epsilon}$ and $\chi$ is not principal, we have
+$\displaystyle\bigg|\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}\sum_{m\in\mathbb{Z}}\chi(a)e_{q}(am)\hat{h}_{t}\bigg(\frac{Nm}{q}\bigg)\bigg|$
+$\displaystyle\quad\ll\frac{q}{N^{1/2}}\int_{|u|\leq(qT)^{\epsilon/2}}\bigg|\sum_{1\leq m\leq(qT)^{2\epsilon}q/N}\chi(m)m^{-1/2+i(t-u)}\bigg|\>\mathrm{d}u+O_{\epsilon}((qT)^{-100}).$      Proof.
+We first observe, by the Poisson summation formula, that
+$\displaystyle\frac{q}{N}\sum_{n\in\mathbb{Z}}h_{t}\bigg(\frac{n}{N}\bigg)\chi(n)$ $\displaystyle=\frac{q}{N}\sum_{\begin{subarray}{c}a\bmod q\end{subarray}}\sum_{\begin{subarray}{c}n\in\mathbb{Z}\\
+n\equiv a\bmod q\end{subarray}}h_{t}\bigg(\frac{n}{N}\bigg)\chi(a)$
+(6.1)   $\displaystyle=\sum_{\begin{subarray}{c}a\bmod q\end{subarray}}\chi(a)\sum_{m\in\mathbb{Z}}e_{q}(am)\hat{h}_{t}\bigg(\frac{Nm}{q}\bigg).$
+Let $H(s):=\int_{\mathbb{R}}w(u)^{2}u^{s-1}\>\mathrm{d}u$ be the Mellin transform of $w^{2}$, which is entire and satisfies
+(6.2)  $|H(s)|=\bigg|\int_{0}^{\infty}w(u)^{2}u^{\sigma+it-1}\>\mathrm{d}u\bigg|=\bigg|\int_{\mathbb{R}}w(e^{v})^{2}e^{v(\sigma+it)}\>\mathrm{d}v\bigg|\ll_{\sigma,j}|t|^{-j}.$
+By Mellin inversion
+$w(u)^{2}=\frac{1}{2\pi i}\int_{2-i\infty}^{2+i\infty}H(s)u^{-s}\>\mathrm{d}s,$
+we see that from (6.1)
+$\displaystyle\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}\chi(a)\sum_{m\in\mathbb{Z}}e_{q}(am)\hat{h}_{t}\bigg(\frac{Nm}{q}\bigg)$ $\displaystyle=\frac{q}{N^{1+it}}\sum_{n\in\mathbb{Z}}w\bigg(\frac{n}{N}\bigg)^{2}\chi(n)n^{it}$
+$\displaystyle=\frac{q}{N^{1+it}}\sum_{n\in\mathbb{Z}}\frac{1}{2\pi i}\int_{2-i\infty}^{2+i\infty}H(s)\bigg(\frac{n}{N}\bigg)^{-s}\chi(n)n^{it}\>\mathrm{d}s$
+$\displaystyle=\frac{q}{N^{1+it}}\frac{1}{2\pi i}\int_{2-i\infty}^{2+i\infty}H(s)N^{s}L(s-it,\chi)\>\mathrm{d}s.$
+The right hand side is equal to
+(6.3)  $\displaystyle\frac{q}{N^{1+it}}\frac{1}{2\pi i}\int_{2-i\infty}^{2+i\infty}H(s)N^{s}L(s-it,\chi^{*})\prod_{p|q,\,p\nmid q^{*}}\bigg(1-\frac{\chi^{*}(p)}{p^{s-it}}\bigg)\>\mathrm{d}s,$
+by the factorization of $L(s-it,\chi)$, where $\chi$ is induced by a primitive character $\chi^{*}$ modulo $q^{*}$. By shifting the line of integration to $\operatorname{Re}(s)=-1$ and picking up the residue at $s=1+it$ when $L(s-it,\chi^{*})=\zeta(s-it)$ (i.e., $\chi$ is principal), (6.3) is equal to
+$\displaystyle\varepsilon(\chi)\frac{\phi(q)}{q}H(1+it)N^{1+it}+\frac{1}{2\pi i}\int_{-1-i\infty}^{-1+i\infty}H(s)N^{s}L(s-it,\chi^{*})\prod_{p|q,\,p\nmid q^{*}}\bigg(1-\frac{\chi^{*}(p)}{p^{s-it}}\bigg)\>\mathrm{d}s,$
+where $\varepsilon(\chi)=1$ when $\chi$ is principal and $\varepsilon(\chi)=0$ otherwise. In the case $\varepsilon(\chi)=1$ and $|t|\sim T_{0}\geq(qT)^{\epsilon}$, we see that by (6.2)
+$\frac{\phi(q)}{q}H(1+it)N^{1+it}\ll_{\epsilon}(qT)^{-100}.$
+Inserting this in the above equation, using the functional equation of $L(s-it,\chi^{*})$ (cf. [3, Chapter 9]) and the factorization of $L(1-s+it,\overline{\chi})$, one has
+$\displaystyle\frac{1}{2\pi i}\int_{2-i\infty}^{2+i\infty}H(s)N^{s}L(s-it,\chi^{*})\prod_{p|q,\,p\nmid q^{*}}\bigg(1-\frac{\chi^{*}(p)}{p^{s-it}}\bigg)\>\mathrm{d}s$
+$\displaystyle=$ $\displaystyle\frac{1}{2\pi i}\int_{-1-i\infty}^{-1+i\infty}H(s)N^{s}G(s-it,\chi^{*})L(1-s+it,\overline{\chi^{*}})\prod_{p|q,\,p\nmid q^{*}}\bigg(1-\frac{\chi^{*}(p)}{p^{s-it}}\bigg)\mathrm{d}s+O_{\epsilon}((qT)^{-100})$
+$\displaystyle=$ $\displaystyle\frac{1}{2\pi i}\int_{-1-i\infty}^{-1+i\infty}H(s)N^{s}G(s-it)P(s-it)L(1-s+it,\overline{\chi})\>\mathrm{d}s+O_{\epsilon}((qT)^{-100}).$
+where
+$G(s-it)=\bigg(\frac{q^{*}}{\pi}\bigg)^{\frac{1}{2}-s+it}\frac{\tau(\chi^{*})}{i^{\delta}\sqrt{q^{*}}}\frac{\Gamma(\frac{1-s+it+\delta}{2})}{\Gamma(\frac{s-it+\delta}{2})},\quad P(s-it)=\prod_{p|q,\,p\nmid q^{*}}\frac{1-\frac{\chi^{*}(p)}{p^{s-it}}}{1-\frac{\overline{\chi^{*}}(p)}{p^{1-s+it}}}$
+and
+$\tau(\chi^{*})=\sum_{a\bmod q^{*}}\chi^{*}(a)e_{q*}(a),\quad\delta=\bigg\{\begin{array}[]{rcl}0&&\mbox{if}\ \ \chi^{*}(-1)=1,\\
+1&&\mbox{if}\ \ \chi^{*}(-1)=-1.\end{array}\bigg.$
+We define $M=(qT)^{2\epsilon}qT_{0}/N$. If $|t|\leq(qT)^{\epsilon}$, we instead set $M=(qT)^{2\epsilon}q/N$. Additionally, we write
+$L(1-s+it,\overline{\chi})=\sum_{1\leq m\leq M}\frac{\overline{\chi}(m)}{m^{1-s+it}}+\sum_{m>M}\frac{\overline{\chi}(m)}{m^{1-s+it}}.$
+Substituting this expression into the integral above and shifting the contour of the integral involving terms with $m\leq M$ to $\operatorname{Re}(s)=1/2$, while shifting the integral involving terms with $m>M$ to $\operatorname{Re}(s)=-2k$ for a large $k\in\mathbb{N}$, one concludes that
+(6.4)  $\frac{1}{2\pi i}\int_{-1-i\infty}^{-1+i\infty}H(s)N^{s}G(s-it)P(s-it)L(1-s+it,\overline{\chi})\>\mathrm{d}s=I_{1}+I_{2},$
+where
+$I_{1}:=\frac{1}{2\pi}\int_{-\infty}^{\infty}H(1/2+iu)N^{\frac{1}{2}+iu}G(1/2+i(u-t))P(1/2+iu-it)\sum_{1\leq m\leq M}\frac{\overline{\chi}(m)}{m^{1/2-iu+it}}\>\mathrm{d}u$
+and
+$\displaystyle I_{2}:=\frac{1}{2\pi}\int_{-\infty}^{\infty}H(-2k+iv)N^{-2k+iv}$ $\displaystyle G(-2k+iv-it)P(-2k+iv-it)\sum_{m>M}\frac{\overline{\chi}(m)}{m^{2k+1-iv+it}}\>\mathrm{d}v.$
+Thanks to the rapid decay of $H(s)$ (see (6.2)), we can truncate the integrals to $|u|,|v|\leq(qT)^{\epsilon/2}$ at the cost of an $O_{\epsilon,k}((qT)^{-200})$ error term. Using the basic estimate and the functional equation of the Gamma function (cf. [3, Chapter 10]), as well as the property $|\tau(\chi^{*})|=\sqrt{q^{*}}$, we deduce that for $|u|,|v|\leq(qT)^{\epsilon/2}$, $|t|\sim T_{0}\geq(qT)^{\epsilon}$,
+$\displaystyle|G(-2k+i(v-t))|$ $\displaystyle=\bigg(\frac{q^{*}}{\pi}\bigg)^{\frac{1}{2}+2k}\bigg|\frac{\Gamma(\frac{1+2k+i(t-v)+\delta}{2})}{\Gamma(\frac{-2k+i(v-t)+\delta}{2})}\bigg|$
+$\displaystyle=\bigg(\frac{q^{*}}{\pi}\bigg)^{\frac{1}{2}+2k}\bigg|\frac{\Gamma(\frac{1+2k+i(t-v)+\delta}{2})}{\Gamma(\frac{2k+i(v-t)+\delta}{2})}\bigg|\prod_{j=-k+1}^{k}\bigg|-j+\frac{i(v-t)}{2}+\frac{\delta}{2}\bigg|$
+$\displaystyle\ll_{k}(q^{*}T_{0})^{\frac{1}{2}+2k}.$
+Also, we have that
+$\displaystyle|G(1/2+i(u-t))|=\bigg|\frac{\Gamma(\frac{1/2+i(t-u)+\delta}{2})}{\Gamma(\frac{1/2+i(u-t)+\delta}{2})}\bigg|\ll 1.$
+It is also clear that when $|u|,|v|\leq(qT)^{\epsilon/2}$, $|t|\leq(qT)^{\epsilon}$,
+$\displaystyle|G(-2k+i(v-t))|\ll_{k}(q^{*})^{\frac{1}{2}+2k}(qT)^{\epsilon(\frac{1}{2}+2k)},$
+$\displaystyle|G(1/2+i(u-t))|\ll 1.$
+Inserting these bounds into the expressions for $I_{1}$ and $I_{2}$22 2 Here, we applied the crude bounds $\bigg|1-\frac{\chi^{*}(p)}{p^{-2k+iv-it}}\bigg|\leq p^{2k+1}$ and $\bigg|1-\frac{\overline{\chi^{*}}(p)}{p^{1+2k-iv+it}}\bigg|^{-1}\leq p$ to control the product factors in estimating $I_{2}$., we obtain that when $|t|\sim T_{0}\geq(qT)^{\epsilon}$,
+$|I_{2}|\ll_{k}\frac{(qT)^{\epsilon/2}N^{-2k}(q^{*}T_{0})^{1/2+2k}}{((qT)^{2\epsilon}qT_{0}/N)^{2k}}\bigg(\frac{q}{q^{*}}\bigg)^{2k+2}+O_{\epsilon,k}((qT)^{-200})$
+and when $|t|\leq(qT)^{\epsilon}$
+$|I_{2}|\ll_{k}\frac{(qT)^{\epsilon/2}N^{-2k}(q^{*})^{1/2+2k}(qT)^{\epsilon(1/2+2k)}}{((qT)^{2\epsilon}q/N)^{2k}}\bigg(\frac{q}{q^{*}}\bigg)^{2k+2}+O_{\epsilon,k}((qT)^{-200})$
+and finally
+$|I_{1}|\ll N^{\frac{1}{2}}\int_{|u|\leq(qT)^{\epsilon/2}}\bigg|\sum_{1\leq m\leq M}\frac{\overline{\chi}(m)}{m^{\frac{1}{2}-iu+it}}\bigg|\>\mathrm{d}u+O_{\epsilon}((qT)^{-200}).$
+By selecting $k$ sufficiently large in terms of $\epsilon$, we then see that $I_{2}=O_{\epsilon}((qT)^{-200})$. Finally, substituting these bounds into (6.4) and recalling (6.3) yields the result. ∎
+Proposition 6.1 is readily established by combining the preceding lemma with the mean value theorem for Dirichlet polynomials.   Proof of Proposition 6.1.
+By symmetry and the orthogonality of characters, we have
+$\displaystyle S_{2}$ $\displaystyle=\frac{3N^{3}}{q^{3}}\sum_{m_{1},\,m_{2}\neq 0}\sum_{\begin{subarray}{c}(t_{i},\chi_{i})\in W\\
+1\leq i\leq 3\\
+\text{not all equal}\end{subarray}}\sum_{\begin{subarray}{c}a_{1},a_{2},a_{3}\bmod q\\
+(a_{1}a_{2}a_{3},q)=1\end{subarray}}\chi_{1}\overline{\chi}_{2}(a_{1})\chi_{2}\overline{\chi}_{3}(a_{2})\chi_{3}\overline{\chi}_{1}(a_{3})e_{q}(a_{1}m_{1}+a_{2}m_{2})$
+$\displaystyle\quad\quad\quad\quad\quad\quad\quad\quad\quad\quad\quad\quad\quad\quad\quad\quad\cdot\hat{h}_{t_{1}-t_{2}}\bigg(\frac{Nm_{1}}{q}\bigg)\hat{h}_{t_{2}-t_{3}}\bigg(\frac{Nm_{2}}{q}\bigg)\hat{h}_{t_{3}-t_{1}}(0)$
+$\displaystyle=\frac{3\phi(q)N^{3}}{q^{3}}\sum_{m_{1},\,m_{2}\neq 0}\sum_{\begin{subarray}{c}\chi_{1}=\chi_{3}\\
+(t_{i},\chi_{i})\in W,\,1\leq i\leq 3\\
+\text{not all equal}\end{subarray}}\sum_{\begin{subarray}{c}a_{1},a_{2}\bmod q\\
+(a_{1}a_{2},q)=1\end{subarray}}\chi_{1}\overline{\chi}_{2}(a_{1})\chi_{2}\overline{\chi}_{3}(a_{2})e_{q}(a_{1}m_{1}+a_{2}m_{2})$
+$\displaystyle\quad\quad\quad\quad\quad\quad\quad\quad\quad\quad\quad\quad\quad\quad\quad\quad\phantom{abcdef}\cdot\hat{h}_{t_{1}-t_{2}}\bigg(\frac{Nm_{1}}{q}\bigg)\hat{h}_{t_{2}-t_{3}}\bigg(\frac{Nm_{2}}{q}\bigg)\hat{h}_{t_{3}-t_{1}}(0).$
+When $\chi_{1}=\chi_{3}$, the condition $t_{1}\neq t_{3}$ implies $|t_{1}-t_{3}|\geq(qT)^{\epsilon}$. In this case, it follows from (5.1) that $|\hat{h}_{t_{3}-t_{1}}(0)|=O_{\epsilon}((qT)^{-100})$. Additionally, applying the bound $\hat{h}_{t}(u)\ll(1+|t|^{2})/|u|^{2}$ from Lemma 4.3 (1) to $\hat{h}_{t_{1}-t_{2}}(Nm_{1}/q)$ and $\hat{h}_{t_{2}-t_{3}}(Nm_{2}/q)$, we find that the terms with $t_{1}\neq t_{3}$ contribute $O_{\epsilon}((qT)^{-10})$ in total. The condition on the sum over $W$ now becomes $(t_{1},\chi_{1})\neq(t_{2},\chi_{2})$. Thus, we conclude that
+$\displaystyle S_{2}=\frac{3\phi(q)N^{3}\hat{h}_{0}(0)}{q^{3}}\sum_{m_{1},\,m_{2}\neq 0}\sum_{\begin{subarray}{c}(t_{1},\chi_{1})\neq(t_{2},\chi_{2})\end{subarray}}$ $\displaystyle\sum_{\begin{subarray}{c}a_{1},a_{2}\bmod q\\
+(a_{1}a_{2},q)=1\end{subarray}}\chi_{1}\overline{\chi}_{2}(a_{1})\chi_{2}\overline{\chi}_{1}(a_{2})e_{q}(a_{1}m_{1}+a_{2}m_{2})$
+$\displaystyle\ \cdot\hat{h}_{t_{1}-t_{2}}\bigg(\frac{Nm_{1}}{q}\bigg)\hat{h}_{t_{2}-t_{1}}\bigg(\frac{Nm_{2}}{q}\bigg)+O_{\epsilon}((qT)^{-10}).$
+Recalling $h_{t}(u)=w(u)^{2}u^{it}$, we observe that $h_{-t}(u)=\overline{h_{t}(u)}$, which implies $\hat{h}_{-t}(\xi)=\overline{\hat{h}_{t}(-\xi)}$. In particular, this yields the relation:
+$\hat{h}_{t_{2}-t_{1}}\bigg(\frac{Nm_{2}}{q}\bigg)=\overline{\hat{h}_{t_{1}-t_{2}}\bigg(\frac{-Nm_{2}}{q}\bigg)}.$
+Consequently, we have
+$\displaystyle S_{2}=\frac{3\phi(q)N^{3}\hat{h}_{0}(0)}{q^{3}}\sum_{\begin{subarray}{c}(t_{1}.\chi_{1})\neq(t_{2},\chi_{2})\end{subarray}}\bigg|\sum_{m\neq 0}\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}\chi_{1}\overline{\chi}_{2}(a)e_{q}(am)\hat{h}_{t_{1}-t_{2}}\bigg(\frac{Nm}{q}\bigg)\bigg|^{2}+O_{\epsilon}((qT)^{-10}).$
+First, we note that if $|t_{1}-t_{2}|\leq(qT)^{\epsilon}$ then $\chi_{1}\neq\chi_{2}$. We split the sum according to this condition and then split the sum over $|t_{1}-t_{2}|\geq(qT)^{\epsilon}$ dyadically so that
+$\displaystyle S_{2}\ll S_{2,1}+S_{2,2}+O_{\epsilon}((qT)^{-10}),$
+where
+$\displaystyle S_{2,1}:=\frac{\phi(q)N^{3}}{q^{3}}\sum_{\begin{subarray}{c}(t_{1},\chi_{1}),(t_{2},\chi_{2})\in W\\
+\chi_{1}\neq\chi_{2}\\
+|t_{1}-t_{2}|\leq(qT)^{\epsilon}\end{subarray}}\bigg|\sum_{m\neq 0}\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}\chi_{1}\overline{\chi}_{2}(a)e_{q}(am)\hat{h}_{t_{1}-t_{2}}\bigg(\frac{Nm}{q}\bigg)\bigg|^{2}$
+and
+$\displaystyle S_{2,2}:=\frac{\phi(q)N^{3}T^{\epsilon}}{q^{3}}\sup_{1\leq j\leq\lceil\frac{\log 2T}{\log 2}\rceil+1}\sum_{\begin{subarray}{c}(t_{1},\chi_{1}),(t_{2},\chi_{2})\in W\\
+|t_{1}-t_{2}|\sim(qT)^{\epsilon}2^{j-1}\end{subarray}}\bigg|\sum_{m\neq 0}\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}\chi_{1}\overline{\chi}_{2}(a)e_{q}(am)\hat{h}_{t_{1}-t_{2}}\bigg(\frac{Nm}{q}\bigg)\bigg|^{2}.$
+We work with $S_{2,2}$ first, the analysis for $S_{2,1}$ is very similar. By Lemma 6.2, we have33 3 The terms with $m=0$ can be safely excluded, introducing only an acceptable error term of $O_{\epsilon}((qT)^{-100})$, as guaranteed by the bound in (5.1). for $|t_{1}-t_{2}|\sim(qT)^{\epsilon}2^{j-1}$
+$\displaystyle\bigg|\sum_{m\neq 0}\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}\chi_{1}\overline{\chi}_{2}(a)e_{q}(am)\hat{h}_{t_{1}-t_{2}}\bigg(\frac{Nm}{q}\bigg)\bigg|$
+$\displaystyle\ll\frac{q}{N^{1/2}}\int_{|u|\leq(qT)^{\epsilon/2}}\bigg|\sum_{1\leq m\leq(qT)^{2\epsilon}q(qT)^{\epsilon}2^{j-1}/N}\chi_{1}\overline{\chi}_{2}(m)m^{-1/2+i(t_{1}-t_{2}-u)}\bigg|\>\mathrm{d}u+O_{\epsilon}((qT)^{-100}).$
+Squaring and summing over $(t_{1},\chi_{1}),(t_{2},\chi_{2})\in W$ with $|t_{1}-t_{2}|\sim(qT)^{\epsilon}2^{j-1}$ yields that $S_{2,2}$ is
+$\displaystyle\ll N^{2}T^{2\epsilon}\sup_{\begin{subarray}{c}1\leq j\leq\lceil\frac{\log 2T}{\log 2}\rceil+1\\
+|u|\leq(qT)^{\epsilon/2}\end{subarray}}\sum_{\begin{subarray}{c}(t_{1},\chi_{1}),(t_{2},\chi_{2})\in W\\
+|t_{1}-t_{2}|\sim(qT)^{\epsilon}2^{j-1}\end{subarray}}\bigg|\sum_{1\leq m\leq\frac{(qT)^{3\epsilon}q2^{j-1}}{N}}\frac{\chi_{1}\overline{\chi}_{2}(m)}{m^{1/2+i(t_{2}-t_{1}+u)}}\bigg|^{2}+O_{\epsilon}((qT)^{-10}).$
+We can relax the condition of the outer sum to $(t_{1},\chi_{1}),(t_{2},\chi_{2})\in W$ to derive an upper bound. We split the summation range over $m$ into dyadic ranges. The dyadic range when $m\sim 1$ gives a contribution that dominates the error term so we may absorb it into the main term. Then we have
+$S_{2,2}\ll_{\epsilon}(qT)^{3\epsilon}N^{2}\sum_{\begin{subarray}{c}(t_{1},\chi_{1}),(t_{2},\chi_{2})\in W\end{subarray}}\bigg|\sum_{m\sim M}\frac{a_{m}\chi_{1}\overline{\chi}_{2}(m)}{m^{1/2+i(t_{2}-t_{1})}}\bigg|^{2},$
+for some choice of coefficients $|a_{m}|\leq 1$ and some choice of $M\leq(qT)^{3\epsilon}qT/N$. Similarly44 4 The orthogonality relation for Dirichlet characters allows us to exclude the $m=0$ terms in the application of Lemma 6.2 as for $S_{2,1}$, we have $\chi_{1}\neq\chi_{2}$., the same estimate holds for $S_{2,1}$. Hence, we arrive at
+(6.5)  $S_{2}\lessapprox_{\epsilon}\frac{N^{2}}{M}\sum_{\begin{subarray}{c}(t_{1},\chi_{1}),(t_{2},\chi_{2})\in W\end{subarray}}\bigg|\sum_{m\sim M}\frac{a_{m}\chi_{1}\overline{\chi}_{2}(m)}{m^{i(t_{2}-t_{1})}}\bigg|^{2},$
+where $|a_{m}|\leq 1$ and $M\leq(qT)^{3\epsilon}qT/N$.
+Now we proceed with an argument based on the mean value theorem. Notice that $|{\sum_{n\sim N}w(n/N)b_{n}n^{it_{2}}\chi_{2}(n)}|\geq N^{\sigma}$ for $(t_{2},\chi_{2})\in W$. We have
+$\displaystyle S_{2}$ $\displaystyle\lessapprox_{\epsilon}\frac{N^{2-2\sigma}}{M}\sum_{\begin{subarray}{c}(t_{1},\chi_{1}),(t_{2},\chi_{2})\in W\end{subarray}}\bigg|\sum_{m\sim M}a_{m}m^{i(t_{2}-t_{1})}\chi_{2}\overline{\chi_{1}}(m)\bigg|^{2}\cdot\bigg|\sum_{n\sim N}w\bigg(\frac{n}{N}\bigg)b_{n}n^{it_{2}}\chi_{2}(n)\bigg|^{2}$
+$\displaystyle\leq\frac{|W|N^{2-2\sigma}}{M}\sup\limits_{(t_{1},\chi_{1})\in W}\sum_{(t_{2},\chi_{2})\in W}\bigg|\sum_{MN<l\leq 4NM}c_{l}^{(t_{1},\chi_{1})}l^{it_{2}}\chi_{2}(l)\bigg|^{2},$
+for some coefficients $c_{l}$ depending on $(t_{1},\chi_{1})$ such that $|c_{l}^{(t_{1},\chi_{1})}|\lessapprox 1$, by the divisor bound. Then by the mean value theorem for Dirichlet polynomials with characters [11, Theorem 9.12], we have that
+$\displaystyle S_{2}$ $\displaystyle\lessapprox_{\epsilon}\frac{|W|N^{2-2\sigma}}{M}(N^{2}M^{2}+qTNM)\lessapprox_{\epsilon}qT|W|N^{3-2\sigma},$
+since $NM\lessapprox_{\epsilon}qT$. ∎    Remark 6.3.
+This argument to bound $S_{2}$ differs from the argument given by Guth-Maynard to prove their analogous Proposition 6.1. In particular, we reintroduce our large Dirichlet polynomial here whereas their proof only depended on the 1-separation of $W$. This is because the term $qT|W|N^{3-2\sigma}$ will appear in our bound for $S_{3}$ and therefore this slightly strengthens Proposition 3.1. This simplifies our application of subdivision in the proof of Theorem 1.1 and slightly strengthens the result.
+7. The contribution of $S_{3}$
+The purpose of this section is to begin the analysis of the $S_{3}$ term. Let us first recall that
+$S_{3}=\sum_{m_{1},m_{2},m_{3}\neq 0}I_{\overrightarrow{m}},$
+where
+$\displaystyle I_{\overrightarrow{m}}=\frac{N^{3}}{q^{3}}\sum_{\begin{subarray}{c}(t_{1},\chi_{1}),(t_{2},\chi_{2}),(t_{3},\chi_{3})\in W\\
+\text{not all equal}\end{subarray}}\sum_{\begin{subarray}{c}a_{1},a_{2},a_{3}\bmod q\\
+(a_{1}a_{2}a_{3},q)=1\end{subarray}}$ $\displaystyle\chi_{1}\overline{\chi}_{2}(a_{1})\chi_{2}\overline{\chi}_{3}(a_{2})\chi_{3}\overline{\chi}_{1}(a_{3})e_{q}(\overrightarrow{a}\cdot\overrightarrow{m})$
+$\displaystyle\cdot\hat{h}_{t_{1}-t_{2}}\bigg(\frac{Nm_{1}}{q}\bigg)\hat{h}_{t_{2}-t_{3}}\bigg(\frac{Nm_{2}}{q}\bigg)\hat{h}_{t_{3}-t_{1}}\bigg(\frac{Nm_{3}}{q}\bigg).$
+By Lemma 4.3 (1), we have $|\hat{h}_{t}(\xi)|\ll_{j}(1+|t|)^{j}/|\xi|^{j}$. This implies that $I_{\overrightarrow{m}}$ is negligible unless $|m_{i}|\leq(qT)^{\epsilon}qT/N$ for $1\leq i\leq 3$. Therefore, we can write
+$S_{3}=\sum_{0<|m_{1}|,|m_{2}|,|m_{3}|\leq(qT)^{\epsilon}qT/N}I_{\overrightarrow{m}}+O_{\epsilon}((qT)^{-100}).$
+We now aim to bound $|I_{\overrightarrow{m}}|$. Before we do this, we remove the condition that $(t_{1},\chi_{1})$, $(t_{2},\chi_{2})$, $(t_{3},\chi_{3})$ are not equal to each other so that we can separate the sums over $W$. That is, we want a bound for $S_{3}$ in terms of $I_{\overrightarrow{m}}^{\prime}$ (for $m_{1},m_{2},m_{3}\neq 0$), where
+$\displaystyle I_{\overrightarrow{m}}^{\prime}=\frac{N^{3}}{q^{3}}\sum_{\begin{subarray}{c}(t_{1},\chi_{1}),(t_{2},\chi_{2}),(t_{3},\chi_{3})\in W\end{subarray}}\sum_{\begin{subarray}{c}a_{1},a_{2},a_{3}\bmod q\\
+(a_{1}a_{2}a_{3},q)=1\end{subarray}}$ $\displaystyle\chi_{1}\overline{\chi}_{2}(a_{1})\chi_{2}\overline{\chi}_{3}(a_{2})\chi_{3}\overline{\chi}_{1}(a_{3})e_{q}(\overrightarrow{a}\cdot\overrightarrow{m})$
+$\displaystyle\cdot\hat{h}_{t_{1}-t_{2}}\bigg(\frac{Nm_{1}}{q}\bigg)\hat{h}_{t_{2}-t_{3}}\bigg(\frac{Nm_{2}}{q}\bigg)\hat{h}_{t_{3}-t_{1}}\bigg(\frac{Nm_{3}}{q}\bigg).$
+This can be done by removing the terms when $(t_{1},\chi_{1})=(t_{2},\chi_{2})=(t_{3},\chi_{3})$:
+$\displaystyle S_{3}=\sum_{0<|m_{1}|,|m_{2}|,|m_{3}|\leq(qT)^{\epsilon}\frac{qT}{N}}I_{\overrightarrow{m}}^{\prime}{-}Z^{\prime}+O_{\epsilon}((qT)^{-100}),$
+where
+$\displaystyle Z^{\prime}:=|W|\bigg(\frac{N}{q}\sum_{0<|m|\leq(qT)^{\epsilon}\frac{qT}{N}}\hat{h}_{0}\bigg(\frac{Nm}{q}\bigg)\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}e_{q}(am)\bigg)^{3}.$
+Fortunately, the condition $m\neq 0$ makes this term small. By Lemma 4.3(1), for $m\neq 0$, $|\hat{h}_{0}(Nm/q)|\ll\frac{q}{N|m|}.$ On the other hand, the arithmetic sum is the Ramanujan sum $C_{q}(m)$ and $|C_{q}(m)|\leq(m,q).$ It follows that
+$|Z^{\prime}|\ll|W|\bigg(\sum_{0<m\leq(qT)^{\epsilon}qT/N}\frac{(m,q)}{m}\bigg)^{3}\lessapprox_{\epsilon}|W|.$
+Therefore we have
+(7.1)  $\displaystyle|S_{3}|\lessapprox_{\epsilon}\sum_{0<|m_{1}|,|m_{2}|,|m_{3}|\leq(qT)^{\epsilon}\frac{qT}{N}}|I_{\overrightarrow{m}}^{\prime}|+|W|,$
+where the error term has been absorbed as it is dominated by $|W|$. Our first step is to establish an upper bound for $I_{\overrightarrow{m}}^{\prime}$. Before stating the result, we introduce the function
+(7.2)  $R(v,a):=\sum_{(t,\chi)\in W}v^{it}\chi(a),\quad v>0,\ a\in\mathbb{Z}/q\mathbb{Z},$
+which plays a crucial role throughout this section.   Proposition 7.1.
+We have
+$\displaystyle|I_{\overrightarrow{m}}^{\prime}|\ll_{\epsilon}\frac{N^{3}}{q^{3}}\int\limits_{\begin{subarray}{c}|m_{1}v_{1}+m_{2}v_{2}+m_{3}|\leq(qT)^{\epsilon}q/N\\
+v_{1},v_{2}\in[1/2,2]\end{subarray}}\sum_{\begin{subarray}{c}b_{1}\bmod q\\
+(b_{1},q)=1\end{subarray}}\sum_{\begin{subarray}{c}b_{2}\bmod q\\
+(b_{2},q)=1\end{subarray}}\bigg|R(v_{1},b_{1})R\bigg(\frac{v_{2}}{v_{1}},b_{1}^{-1}b_{2}\bigg)R\bigg(\frac{1}{v_{2}},b_{2}^{-1}\bigg)\bigg|$
+$\displaystyle\cdot(b_{1}m_{1}+b_{2}m_{2}+m_{3},q)\>\mathrm{d}v_{1}\mathrm{d}v_{2}+O_{\epsilon}((qT)^{-200}),$      Proof.
+Expanding the definition of $\hat{h}$ as an integral and interchanging the order of summation and integration, one finds
+$\displaystyle I_{\overrightarrow{m}}^{\prime}$ $\displaystyle=\frac{N^{3}}{q^{3}}\sum_{\begin{subarray}{c}(t_{i},\chi_{i})\in W\\
+1\leq i\leq 3\end{subarray}}\sum_{\begin{subarray}{c}a_{1},a_{2},a_{3}\bmod q\\
+(a_{1}a_{2}a_{3},q)=1\end{subarray}}\int_{\mathbb{R}^{3}}\chi_{1}(a_{1})\overline{\chi}_{2}(a_{1})\chi_{2}(a_{2})\overline{\chi}_{3}(a_{2})\chi_{3}(a_{3})\overline{\chi}_{1}(a_{3})e_{q}(\overrightarrow{a}\cdot\overrightarrow{m})$
+$\displaystyle\quad\quad\quad\quad\quad\quad\quad\quad\quad\ \ \cdot e\bigg(-\frac{N}{q}\overrightarrow{m}\cdot\overrightarrow{u}\bigg)w_{1}(\overrightarrow{u})u_{1}^{i(t_{1}-t_{2})}u_{2}^{i(t_{2}-t_{3})}u_{3}^{i(t_{3}-t_{1})}\>\mathrm{d}u_{1}\mathrm{d}u_{2}\mathrm{d}u_{3}$
+$\displaystyle=\frac{N^{3}}{q^{3}}\sum_{\begin{subarray}{c}a_{1},a_{2},a_{3}\bmod q\\
+(a_{1}a_{2}a_{3},q)=1\end{subarray}}\int_{\mathbb{R}^{3}}e_{q}(\overrightarrow{a}\cdot\overrightarrow{m})e\bigg(-\frac{N}{q}\overrightarrow{m}\cdot\overrightarrow{u}\bigg)w_{1}(\overrightarrow{u})$
+$\displaystyle\quad\quad\quad\quad\quad\quad\quad\quad\quad\cdot R\bigg(\frac{u_{1}}{u_{3}},a_{1}a_{3}^{-1}\bigg)R\bigg(\frac{u_{2}}{u_{1}},a_{2}a_{1}^{-1}\bigg)R\bigg(\frac{u_{3}}{u_{2}},a_{3}a_{2}^{-1}\bigg)\>\mathrm{d}u_{1}\mathrm{d}u_{2}\mathrm{d}u_{3},$
+where
+$w_{1}(\overrightarrow{u})=w(u_{1})^{2}w(u_{2})^{2}w(u_{3})^{2}.$
+As pointed out in [5, p. 21], a key observation is that the arguments of the $R$ functions above are restricted to a two-dimensional subvariety defined by $z_{1}z_{2}z_{3}=1$. Additionally, $(a_{1}a_{3}^{-1})\cdot(a_{2}a_{1}^{-1})\cdot(a_{3}a_{2}^{-1})\equiv 1\bmod q$. With this in mind, we make the change of variables
+$v_{1}=\frac{u_{1}}{u_{3}},\quad v_{2}=\frac{u_{2}}{u_{3}},\quad b_{1}=a_{1}a_{3}^{-1},\quad b_{2}=a_{2}a_{3}^{-1},$
+and note that
+$e\bigg(-\frac{N}{q}\overrightarrow{m}\cdot\overrightarrow{u}\bigg)=e\bigg(-\frac{N}{q}(m_{1}u_{1}+m_{2}u_{2}+m_{3}u_{3})\bigg)=e\bigg(-\frac{N}{q}(m_{1}v_{1}+m_{2}v_{2}+m_{3})u_{3}\bigg),$
+$e_{q}(\overrightarrow{a}\cdot\overrightarrow{m})=e_{q}({a_{1}m_{1}+a_{2}m_{2}+a_{3}m_{3}})=e_{q}({(b_{1}m_{1}+b_{2}m_{2}+m_{3})a_{3}})$
+and
+$\mathrm{d}u_{1}\mathrm{d}u_{2}\mathrm{d}u_{3}=u_{3}^{2}\mathrm{d}v_{1}\mathrm{d}v_{2}\mathrm{d}u_{3}.$
+Then our equation becomes
+$\displaystyle I_{\overrightarrow{m}}^{\prime}$ $\displaystyle=\frac{N^{3}}{q^{3}}\sum_{\begin{subarray}{c}b_{1},b_{2},a_{3}\bmod q\\
+(b_{1}b_{2},q)=1\\
+(a_{3},q)=1\end{subarray}}\int_{\mathbb{R}^{3}}e\bigg(-\frac{N}{q}(m_{1}v_{1}+m_{2}v_{2}+m_{3})u_{3}\bigg)e_{q}({(b_{1}m_{1}+b_{2}m_{2}+m_{3})a_{3}})$
+$\displaystyle\quad\quad\quad\cdot w(v_{1}u_{3})^{2}w(v_{2}u_{3})^{2}w(u_{3})^{2}R(v_{1},b_{1})R\bigg(\frac{v_{2}}{v_{1}},b_{2}b_{1}^{-1}\bigg)R\bigg(\frac{1}{v_{2}},b_{2}^{-1}\bigg)u_{3}^{2}\>\mathrm{d}v_{1}\mathrm{d}v_{2}\mathrm{d}u_{3}.$
+Since the $R$ factors do not depend on $u_{3},a_{3}$, performing the $u_{3}$ integral and the $a_{3}$ summation first yields
+$\displaystyle I_{\overrightarrow{m}}^{\prime}$ $\displaystyle=\frac{N^{3}}{q^{3}}\sum_{\begin{subarray}{c}b_{1},b_{2}\bmod q\\
+(b_{1}b_{2},q)=1\end{subarray}}\int_{\mathbb{R}^{2}}C_{q}(b_{1}m_{1}+b_{2}m_{2}+m_{3})R(v_{1},b_{1})R\bigg(\frac{v_{2}}{v_{1}},b_{2}b_{1}^{-1}\bigg)R\bigg(\frac{1}{v_{2}},b_{2}^{-1}\bigg)$
+(7.3)   $\displaystyle\quad\cdot\bigg(\int_{\mathbb{R}}e\bigg(-\frac{N}{q}(m_{1}v_{1}+m_{2}v_{2}+m_{3})u_{3}\bigg)w(v_{1}u_{3})^{2}w(v_{2}u_{3})^{2}w(u_{3})^{2}u_{3}^{2}\>\mathrm{d}u_{3}\bigg)\>\mathrm{d}v_{1}\mathrm{d}v_{2}.$
+As $w(u)$ is a smooth bump supported on $[1,2]$, we observe that
+$w(v_{1}u_{3})^{2}w(v_{2}u_{3})^{2}w(u_{3})^{2}u_{3}^{2}$
+vanishes unless $v_{1},v_{2}\in[1/2,2]$. Furthermore, its $j^{th}$ derivative with respect to $u_{3}$ is bounded by $O_{j}(1)$. Thus, by repeated integration by parts, the inner integral is $O_{\epsilon}((qT)^{-300})$ unless $|m_{1}v_{1}+m_{2}v_{2}+m_{3}|\leq(qT)^{\epsilon}q/N$ and $v_{1},v_{2}\in[1/2,2]$. On the other hand, the inner integral is $O(1)$ trivially. Inserting these bounds into (7.3) and applying the triangle inequality along with the fact that $|C_{q}(m)|\leq(m,q)$, yields the desired result. ∎
+We now introduce a smooth approximation of $|R|$ which is defined as follows. Let $\tilde{\psi}_{0}(x)$ be a non-negative smooth bump supported on $[-2,2]$ such that $\tilde{\psi}_{0}(x)=1$ for $|x|\leq 1$, $||\tilde{\psi}_{0}^{(j)}||_{\infty}\ll_{j}1$ and
+(7.4)  $\displaystyle\tilde{\psi}(x)=\tilde{\psi}_{0}\bigg(\frac{x}{2(qT)^{\epsilon}}\bigg)$
+For a given parameter $M_{2}>0$, we define
+(7.5)  $\tilde{R}_{M_{2}}(u,a):=\bigg(\int\limits_{u^{\prime}\in[1/2,\,2]}\frac{NM_{2}}{q}\tilde{\psi}\bigg(\frac{NM_{2}}{q}(u-u^{\prime})\bigg)|R(u^{\prime},a)|^{2}\>\mathrm{d}u^{\prime}\bigg)^{\frac{1}{2}}.$
+The following proposition provides an expansion of $S_{3}$ in terms of integrals involving $\tilde{R}$ and $R$.   Proposition 7.2.
+There is a choice of $0<M_{1}\leq M_{3}\leq M_{2}\leq(qT)^{\epsilon}qT/N$ such that
+$S_{3}\lessapprox_{\epsilon}\frac{N^{2}}{q^{2}M_{2}}\sum_{\begin{subarray}{c}|m_{i}|\sim M_{i}\\
+1\leq i\leq 3\end{subarray}}\tilde{I}_{\overrightarrow{m}}+|W|,$
+where
+$\displaystyle\tilde{I}_{\overrightarrow{m}}:=\int\limits_{v_{1}\in[1/2,2]}\sum_{\begin{subarray}{c}b_{1},b_{2}\bmod q\\
+(b_{1}b_{2},q)=1\end{subarray}}\bigg|R(v_{1},b_{1})\tilde{R}_{M_{2}}\bigg(\frac{m_{1}v_{1}+m_{3}}{m_{2}v_{1}},b_{1}^{-1}b_{2}\bigg)\tilde{R}_{M_{2}}\bigg(\frac{m_{1}v_{1}+m_{3}}{m_{2}},b_{2}\bigg)\bigg|$
+$\displaystyle\cdot(b_{1}m_{1}-b_{2}m_{2}+m_{3},q)\>\mathrm{d}v_{1}.$      Proof.
+From (7.1) we have that
+$|S_{3}|\lessapprox_{\epsilon}\sum_{0<|m_{1}|,|m_{2}|,|m_{3}|\leq(qT)^{\epsilon}qT/N}|I_{\overrightarrow{m}}^{\prime}|+|W|,$
+where, as shown in the first equation of the proof of Proposition 7.1,
+$\displaystyle I_{\overrightarrow{m}}^{\prime}$ $\displaystyle=\frac{N^{3}}{q^{3}}\sum_{\begin{subarray}{c}a_{1},a_{2},a_{3}\bmod q\\
+(a_{1}a_{2}a_{3},q)=1\end{subarray}}\int_{\mathbb{R}^{3}}e_{q}(\overrightarrow{a}\cdot\overrightarrow{m})e\bigg(-\frac{N}{q}\overrightarrow{m}\cdot\overrightarrow{u}\bigg)w_{1}(\overrightarrow{u})$
+$\displaystyle\quad\quad\quad\quad\quad\quad\quad\quad\quad\cdot R\bigg(\frac{u_{1}}{u_{3}},a_{1}a_{3}^{-1}\bigg)R\bigg(\frac{u_{2}}{u_{1}},a_{2}a_{1}^{-1}\bigg)R\bigg(\frac{u_{3}}{u_{2}},a_{3}a_{2}^{-1}\bigg)\>\mathrm{d}u_{1}\mathrm{d}u_{2}\mathrm{d}u_{3}.$
+From the definition of $R(v,a)$, it follows that (see (7.2))
+$R\bigg(\frac{1}{v},a^{-1}\bigg)=\overline{R(v,a)}.$
+Consequently, we have the relation $I^{\prime}_{m_{1},m_{2},m_{3}}=\bar{I^{\prime}}_{-m_{2},-m_{1},-m_{3}}$. Similarly, we also find: $I^{\prime}_{m_{1},m_{2},m_{3}}=\bar{I^{\prime}}_{-m_{1},-m_{3},-m_{2}}$, $I^{\prime}_{m_{1},m_{2},m_{3}}=\bar{I^{\prime}}_{-m_{3},-m_{2},-m_{1}}$. These symmetries allow us to reduce the estimation to the case $|m_{1}|\leq|m_{3}|\leq|m_{2}|$ at the cost of a factor $6$. Furthermore, by selecting dyadic scales to maximize the right-hand side, we arrive at
+(7.6)  $|S_{3}|\lessapprox_{\epsilon}\sum_{|m_{i}|\sim M_{i},\,1\leq i\leq 3}|I_{\overrightarrow{m}}^{\prime}|+|W|,$
+where $M_{1}\leq M_{3}\leq M_{2}\leq(qT)^{\epsilon}qT/N$. Applying Proposition 7.1 gives, for $|m_{2}|\sim M_{2}$,
+$\displaystyle|I_{\overrightarrow{m}}^{\prime}|\ll_{\epsilon}\frac{N^{3}}{q^{3}}$ $\displaystyle\int\limits_{v_{1}\in[1/2,\,2]}\sum_{\begin{subarray}{c}b_{1}\bmod q\\
+(b_{1},q)=1\end{subarray}}\sum_{\begin{subarray}{c}b_{2}\bmod q\\
+(b_{2},q)=1\end{subarray}}|R(v_{1},b_{1})|(b_{1}m_{1}+b_{2}m_{2}+m_{3},q)$
+$\displaystyle\quad\cdot\int\limits_{\begin{subarray}{c}|v_{2}-\frac{m_{1}v_{1}+m_{3}}{-m_{2}}|\leq\frac{(qT)^{\epsilon}q}{NM_{2}}\\
+v_{2}\in[1/2,\,2]\end{subarray}}\bigg|R\bigg(\frac{v_{2}}{v_{1}},b_{1}^{-1}b_{2}\bigg)R\bigg(\frac{1}{v_{2}},b_{2}^{-1}\bigg)\bigg|\>\mathrm{d}v_{2}\mathrm{d}v_{1}+O_{\epsilon}((qT)^{-200}).$
+Using Cauchy-Schwarz and noting that $|R(1/v_{2},b^{-1})|=|R(v_{2},b)|$, the inner $v_{2}$ integral is bounded by
+$\displaystyle\bigg(\int\limits_{\begin{subarray}{c}|v_{2}-\frac{m_{1}v_{1}+m_{3}}{-m_{2}}|\leq\frac{(qT)^{\epsilon}q}{NM_{2}}\\
+v_{2}\in[1/2,\,2]\end{subarray}}\bigg|R\bigg(\frac{v_{2}}{v_{1}},b_{1}^{-1}b_{2}\bigg)\bigg|^{2}\>\mathrm{d}v_{2}\bigg)^{\frac{1}{2}}\bigg(\int\limits_{\begin{subarray}{c}|v_{2}-\frac{m_{1}v_{1}+m_{3}}{-m_{2}}|\leq\frac{(qT)^{\epsilon}q}{NM_{2}}\\
+v_{2}\in[1/2,\,2]\end{subarray}}|R(v_{2},b_{2})|^{2}\>\mathrm{d}v_{2}\bigg)^{\frac{1}{2}}$
+$\displaystyle\leq$ $\displaystyle\frac{q}{NM_{2}}\tilde{R}_{M_{2}}\bigg(\frac{m_{1}v_{1}+m_{3}}{-m_{2}v_{1}},b_{1}^{-1}b_{2}\bigg)\tilde{R}_{M_{2}}\bigg(\frac{m_{1}v_{1}+m_{3}}{-m_{2}},b_{2}\bigg).$
+We therefore obtain
+$|I_{m_{1},m_{2},m_{3}}^{\prime}|\ll_{\epsilon}\frac{N^{2}}{q^{2}M_{2}}\tilde{I}_{m_{1},-m_{2},m_{3}}+O_{\epsilon}((qT)^{-200}).$
+Since we are summing over $m_{2}$ with $|m_{2}|\sim M_{2}$, we can replace $-m_{2}$ with $m_{2}$ without altering the overall sum. Inserting this in (7.6) then gives the result. ∎
+With Proposition 7.2 established, three additional tools are required to ultimately derive the $S_{3}$ bound: a sharp estimate for summing over affine transformations with GCD twists, moment bounds for $\tilde{R}$ and $R$ and the energy bound55 5 For a finite set $W$ of pairs $(t,\chi)$, we define its energy $E(W)$ as    $E(W):=\#\{(t_{1},\chi_{1}),(t_{2},\chi_{2}),(t_{3},\chi_{3}),(t_{4},\chi_{4})\in W:|t_{1}+t_{2}-t_{3}-t_{4}|\leq 1,\chi_{1}\chi_{2}=\chi_{3}\chi_{4}\}.$   for $W$. These will be developed in the following three sections.
+8. Summing over affine transformations with GCD twists
+For parameters satisfying $0<M\leq(qT)^{\varpi}$ with $0<\varpi<1$ and given a sequence of compactly supported smooth functions $\overrightarrow{f}=\{f_{b}\}_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}$, we define
+$J(\overrightarrow{f}):=\sup_{\begin{subarray}{c}0<M_{i}<M\\
+1\leq i\leq 3\end{subarray}}\int_{\mathbb{R}}\sum_{\begin{subarray}{c}1\leq a\leq q\\
+(a,q)=1\end{subarray}}\bigg(\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\sum_{\begin{subarray}{c}|m_{1}|\sim M_{1}\\
+m_{2}\sim M_{2}\\
+|m_{3}|\ll M_{3}\end{subarray}}f_{b}\bigg(\frac{m_{1}u+m_{3}}{m_{2}}\bigg)(am_{1}+bm_{2}+m_{3},q)\bigg)^{2}\>\mathrm{d}u,$
+which is an average of sums of affine transformations with GCD twists. The objective of this section is to establish   Proposition 8.1.
+Suppose that $\overrightarrow{f}=\{f_{b}\}_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}$ is a sequence of smooth functions such that each $f_{b}(u)$ is non-negative and supported on $|u|\ll 1$ and $\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}|\hat{f}_{b}(\xi)|\lessapprox_{j}(T/|\xi|)^{j}\phi(q)\sup_{b,u}f_{b}(u)$ for all $j\in\mathbb{N}$. Then
+$J(\overrightarrow{f})\lessapprox\phi(q)M^{6}\bigg(\int_{\mathbb{R}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}f_{b}(u)\>\mathrm{d}u\bigg)^{2}+\phi(q)^{2}M^{4}\int_{\mathbb{R}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}f_{b}(u)^{2}\>\mathrm{d}u.$
+8.1. Reduction to an iterative bound for $J(f)$
+Proposition 8.1 plays a crucial role in estimating $S_{3}$ and will be proved using an induction argument, supported by the following iterative bound for $J(\overrightarrow{f})$.   Lemma 8.2.
+Let $\overrightarrow{f}=\{f_{b}\}$ be as in Proposition 8.1. Then there is a bump function $\psi(x)$ supported on $|x|\ll 1$ such that
+$J(\overrightarrow{f})\lessapprox\phi(q)M^{6}\bigg(\int_{\mathbb{R}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}f_{b}(u)\>\mathrm{d}u\bigg)^{2}+\phi(q)\bigg(M^{4}\int_{\mathbb{R}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}f_{b}(u)^{2}\>\mathrm{d}u\bigg)^{1/2}J(\overrightarrow{\tilde{f}})^{1/2},$
+where $\overrightarrow{\tilde{f}}=\{\tilde{f}_{b}\}$ and $\tilde{f}_{b}(u)=\int_{\mathbb{R}}T\psi(T(u-u^{\prime}))f_{b}(u^{\prime})\>\mathrm{d}u^{\prime}$.    Proof of Proposition 8.1 assuming Lemma 8.2.
+We wish to show that for any $\epsilon>0$ there is a $C(\epsilon)>0$ such that
+(8.1)  $J(\overrightarrow{f})\leq C(\epsilon)(qT)^{\epsilon}\bigg(\phi(q)M^{6}\bigg(\int_{\mathbb{R}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}f_{b}(u)\>\mathrm{d}u\bigg)^{2}+\phi(q)^{2}M^{4}\int_{\mathbb{R}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}f_{b}(u)^{2}\>\mathrm{d}u\bigg).$
+We prove the statement via downward induction on $\epsilon$. The base case $\epsilon=100$ holds trivially. For the inductive step, we assume (8.1) holds with parameter $3\epsilon/2$ and aim to establish it for $\epsilon$. Application of Lemma 8.2 gives
+$J(\overrightarrow{f})\lessapprox\phi(q)M^{6}\bigg(\int_{\mathbb{R}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}f_{b}(u)\>\mathrm{d}u\bigg)^{2}+\phi(q)\bigg(M^{4}\int_{\mathbb{R}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}f_{b}(u)^{2}\>\mathrm{d}u\bigg)^{1/2}J(\overrightarrow{\tilde{f}})^{1/2}.$
+The compact support conditions $|u|\ll 1$ for $f_{b}(u)$ and $|x|\ll 1$ for $\psi(x)$ ensure that the modified function $\tilde{f}_{b}(u)$ maintains the same support restriction $|u|\ll 1$. Moreover, the Fourier transform of $\tilde{f}_{b}$ also satisfies the desired decay. Thus by the induction hypothesis, we have that
+$J(\overrightarrow{\tilde{f}})\ll_{\epsilon}(qT)^{3\epsilon/2}\bigg(\phi(q)M^{6}\bigg(\int_{\mathbb{R}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\tilde{f}_{b}(u)\>\mathrm{d}u\bigg)^{2}+\phi(q)^{2}M^{4}\int_{\mathbb{R}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\tilde{f}_{b}(u)^{2}\>\mathrm{d}u\bigg).$
+Since $\tilde{f}_{b}$ is a smoothed version of $f_{b}$, we have the $L^{1}$ and $L^{2}$ norm comparisons: $\int\tilde{f}_{b}(u)\>\mathrm{d}u\ll\int f_{b}(u)\>\mathrm{d}u$ and $\int\tilde{f}_{b}(u)^{2}\>\mathrm{d}u\ll\int f_{b}(u)^{2}\>\mathrm{d}u$. Inserting these bounds into our bound for $J(\overrightarrow{f})$ yields
+$J(\overrightarrow{f})\lessapprox_{\epsilon}(qT)^{3\epsilon/4}\bigg(\phi(q)M^{6}\bigg(\int_{\mathbb{R}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}f_{b}(u)\>\mathrm{d}u\bigg)^{2}+\phi(q)^{2}M^{4}\int_{\mathbb{R}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}f_{b}(u)^{2}\>\mathrm{d}u\bigg).$
+Thus (8.1) holds for $C(\epsilon)$ sufficiently large, which completes the induction. ∎
+It remains to prove Lemma 8.2.
+8.2. Proof of Lemma 8.2
+8.2.1. Setup for the argument
+By rescaling we may assume that $\sup_{b,u}f_{b}(u)\asymp 1$. Let $\psi_{1}(x)$ be a smooth bump function supported on $|x|\ll 1$, such that $\psi_{1}(m_{3}/M_{3})$ majorizes the summation condition $|m_{3}|\ll M_{3}$. Then we can bound the inner double sum in $J(\overrightarrow{f})$ by
+$\displaystyle g_{a}(u):=\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\sum_{\begin{subarray}{c}|m_{1}|\sim M_{1}\\
+m_{2}\sim M_{2}\end{subarray}}\sum_{m_{3}\in\mathbb{Z}}\psi_{1}\bigg(\frac{m_{3}}{M_{3}}\bigg)f_{b}\bigg(\frac{m_{1}u+m_{3}}{m_{2}}\bigg)(am_{1}+bm_{2}+m_{3},q).$
+By applying Plancherel’s theorem for the choice of $M_{1},M_{2},M_{3}$ that achieves the supremum, we obtain
+$J(\overrightarrow{f})\leq\sum_{\begin{subarray}{c}1\leq a\leq q\\
+(a,q)=1\end{subarray}}\int_{\mathbb{R}}|g_{a}(u)|^{2}\>\mathrm{d}u=\sum_{\begin{subarray}{c}1\leq a\leq q\\
+(a,q)=1\end{subarray}}\int_{\mathbb{R}}|\hat{g}_{a}(\xi)|^{2}\>\mathrm{d}\xi.$
+This reduces our task to estimating $\hat{g}_{a}(\xi)$, the Fourier transform of $g_{a}(u)$. Notice that $\hat{g}_{a}(\xi)$ is equal to
+$\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\sum_{\begin{subarray}{c}|m_{1}|\sim M_{1}\\
+m_{2}\sim M_{2}\end{subarray}}\int_{\mathbb{R}}\sum_{m_{3}\in\mathbb{Z}}\psi_{1}\bigg(\frac{m_{3}}{M_{3}}\bigg)f_{b}\bigg(\frac{m_{1}u+m_{3}}{m_{2}}\bigg)(am_{1}+bm_{2}+m_{3},q)e(-\xi u)\>\mathrm{d}u.$
+By making the change of variables $u=\tilde{u}-\frac{m_{3}}{m_{1}}$, we get
+$\displaystyle\hat{g}_{a}(\xi)=\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\sum_{\begin{subarray}{c}|m_{1}|\sim M_{1}\\
+m_{2}\sim M_{2}\end{subarray}}$ $\displaystyle\bigg(\int_{\mathbb{R}}f_{b}\bigg(\frac{m_{1}\tilde{u}}{m_{2}}\bigg)e(-\xi\tilde{u})\>\mathrm{d}\tilde{u}\bigg)$
+$\displaystyle\cdot\bigg(\sum_{m_{3}\in\mathbb{Z}}\psi_{1}\bigg(\frac{m_{3}}{M_{3}}\bigg)(am_{1}+bm_{2}+m_{3},q)e\bigg(\frac{m_{3}}{m_{1}}\xi\bigg)\bigg).$
+The integral over $\tilde{u}$ is given by $\frac{m_{2}}{m_{1}}\hat{f}_{b}(\frac{m_{2}}{m_{1}}\xi)$, and the last sum, according to the Poisson summation formula, is
+$\displaystyle\sum_{d\bmod q}(am_{1}+bm_{2}+d,q)\sum_{m_{3}\equiv d\,(\!\bmod q)}\psi_{1}\bigg(\frac{m_{3}}{M_{3}}\bigg)e\bigg(\frac{m_{3}}{m_{1}}\xi\bigg)$
+$\displaystyle=$ $\displaystyle\sum_{d\bmod q}(am_{1}+bm_{2}+d,q)\sum_{n\in\mathbb{Z}}\frac{M_{3}}{q}e_{q}(dn)\hat{\psi}_{1}\bigg(\bigg(\frac{n}{q}-\frac{\xi}{m_{1}}\bigg)M_{3}\bigg).$
+Lastly, we map $d\to d+am_{1}+bm_{2}$. We therefore arrive at
+$\displaystyle\hat{g}_{a}(\xi)=\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\sum_{\begin{subarray}{c}|m_{1}|\sim M_{1}\\
+m_{2}\sim M_{2}\end{subarray}}$ $\displaystyle\frac{m_{2}}{m_{1}}\hat{f}_{b}\bigg(\frac{m_{2}}{m_{1}}\xi\bigg)\sum_{d\bmod q}(d,q)\sum_{n\in\mathbb{Z}}\frac{M_{3}}{q}e_{q}((d-am_{1}-bm_{2})n)\hat{\psi}_{1}\bigg(\bigg(\frac{n}{q}-\frac{\xi}{m_{1}}\bigg)M_{3}\bigg).$
+We have to estimate $\int_{\mathbb{R}}\sum_{a}|\hat{g}_{a}(\xi)|^{2}\>\mathrm{d}\xi$. If $|\xi|>(qT)^{2}$, because $\sum_{b}|\hat{f}_{b}(\xi)|$ is rapidly decaying for $|\xi|>T$, it follows that $\sum_{b}\hat{f}_{b}(\frac{m_{2}}{m_{1}}\xi)$ is negligible and $|\hat{g}_{a}(\xi)|\ll(qT)^{-101}|\xi|^{-2}$. As a result, we have
+$\int_{|\xi|>(qT)^{2}}\sum_{\begin{subarray}{c}1\leq a\leq q\\
+(a,q)=1\end{subarray}}|\hat{g}_{a}(\xi)|^{2}\>\mathrm{d}\xi=O((qT)^{-100}).$
+Thus, the contribution from the region $|\xi|>(qT)^{2}$ is negligible and our analysis can focus on the range $|\xi|\leq(qT)^{2}$. On the other hand, as $\hat{\psi}_{1}$ is rapidly decaying, $\hat{\psi}_{1}((\frac{n}{q}-\frac{\xi}{m_{1}})M_{3})$ is negligible unless $|\xi-\frac{nm_{1}}{q}|\lessapprox\frac{M_{1}}{M_{3}}$, it follows that
+$\displaystyle\hat{g}_{a}(\xi)=M_{3}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}$ $\displaystyle\sum_{\begin{subarray}{c}|m_{1}|\sim M_{1}\\
+m_{2}\sim M_{2}\end{subarray}}\frac{m_{2}}{m_{1}}\hat{f}_{b}\bigg(\frac{m_{2}}{m_{1}}\xi\bigg)\sum_{d\bmod q}\frac{(d,q)}{q}$
+(8.2)   $\displaystyle\cdot\sum_{n:|\xi-\frac{nm_{1}}{q}|\lessapprox\frac{M_{1}}{M_{3}}}e_{q}((d-am_{1}-bm_{2})n)\hat{\psi}_{1}\bigg(\bigg(\frac{n}{q}-\frac{\xi}{m_{1}}\bigg)M_{3}\bigg)+O((qT)^{-103}).$
+We separate the terms on the right-hand side of (8.2) where $q\nmid n$ to define $\hat{g}_{a,1}(\xi)$ and define $\hat{g}_{a,2}(\xi)$ using the remaining terms. That is,
+$\displaystyle\hat{g}_{a,1}(\xi)=$ $\displaystyle M_{3}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\sum_{\begin{subarray}{c}|m_{1}|\sim M_{1}\\
+m_{2}\sim M_{2}\end{subarray}}\frac{m_{2}}{m_{1}}\hat{f}_{b}\bigg(\frac{m_{2}}{m_{1}}\xi\bigg)\sum_{d\bmod q}\frac{(d,q)}{q}$
+(8.3)   $\displaystyle\quad\quad\quad\quad\quad\cdot\sum_{\begin{subarray}{c}n:|\xi-\frac{nm_{1}}{q}|\lessapprox\frac{M_{1}}{M_{3}}\\
+q\nmid n\end{subarray}}e_{q}((d-am_{1}-bm_{2})n)\hat{\psi}_{1}\bigg(\bigg(\frac{n}{q}-\frac{\xi}{m_{1}}\bigg)M_{3}\bigg)$
+and
+(8.4)  $\displaystyle\hat{g}_{a,2}(\xi)=$ $\displaystyle M_{3}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\sum_{\begin{subarray}{c}|m_{1}|\sim M_{1}\\
+m_{2}\sim M_{2}\end{subarray}}\frac{m_{2}}{m_{1}}\hat{f}_{b}\bigg(\frac{m_{2}}{m_{1}}\xi\bigg)\sum_{\ell:|\xi-\ell m_{1}|\lessapprox\frac{M_{1}}{M_{3}}}\hat{\psi}_{1}\bigg(\bigg(\ell-\frac{\xi}{m_{1}}\bigg)M_{3}\bigg).$
+Note that we have defined $\hat{g}_{a,2}(\xi)$ with no sum over $d$. This is because in $\hat{g}_{a}(\xi)$, when $q\mid n$, the only dependence on $d$ is $(d,q)$ and we have that $\sum_{d\bmod q}\frac{(d,q)}{q}\lessapprox 1$. Next, we have that
+$\displaystyle\sum_{\begin{subarray}{c}1\leq a\leq q\\
+(a,q)=1\end{subarray}}\int_{\mathbb{R}}|\hat{g}_{a}(\xi)|^{2}\>\mathrm{d}\xi\ \ll\sum_{\begin{subarray}{c}1\leq a\leq q\\
+(a,q)=1\end{subarray}}\int_{-(qT)^{2}}^{(qT)^{2}}|\hat{g}_{a,1}(\xi)|^{2}+|\hat{g}_{a,2}(\xi)|^{2}\>\mathrm{d}\xi+O((qT)^{-100}).$
+For a small $\eta>0$, we decompose the above integrals as follows:
+$\displaystyle\int\limits_{|\xi|\leq(qT)^{2}}\sum_{\begin{subarray}{c}1\leq a\leq q\\
+(a,q)=1\end{subarray}}|\hat{g}_{a,2}(\xi)|^{2}\>\mathrm{d}\xi=I+II,$
+where
+$\displaystyle I:=\int\limits_{|\xi|\leq(qT)^{\eta}\frac{M_{1}}{M_{3}}}\sum_{\begin{subarray}{c}1\leq a\leq q\\
+(a,q)=1\end{subarray}}|\hat{g}_{a,2}(\xi)|^{2}\>\mathrm{d}\xi,\quad II:=\int\limits_{(qT)^{\eta}\frac{M_{1}}{M_{3}}\leq|\xi|\leq(qT)^{2}}\sum_{\begin{subarray}{c}1\leq a\leq q\\
+(a,q)=1\end{subarray}}|\hat{g}_{a,2}(\xi)|^{2}\>\mathrm{d}\xi$
+and
+$\displaystyle\int\limits_{|\xi|\leq(qT)^{2}}\sum_{\begin{subarray}{c}1\leq a\leq q\\
+(a,q)=1\end{subarray}}|\hat{g}_{a,1}(\xi)|^{2}\>\mathrm{d}\xi=I^{\prime}+II^{\prime},$
+where
+$\displaystyle I^{\prime}:=\int\limits_{|\xi|\leq q^{-4}}\sum_{\begin{subarray}{c}1\leq a\leq q\\
+(a,q)=1\end{subarray}}|\hat{g}_{a,1}(\xi)|^{2}\>\mathrm{d}\xi,\quad II^{\prime}:=\int\limits_{q^{-4}\leq|\xi|\leq(qT)^{2}}\sum_{\begin{subarray}{c}1\leq a\leq q\\
+(a,q)=1\end{subarray}}|\hat{g}_{a,1}(\xi)|^{2}\>\mathrm{d}\xi.$
+Based on the above, we have that
+(8.5)  $J(\overrightarrow{f})\ll I+II+I^{\prime}+II^{\prime}+O((qT)^{-100}).$
+Consequently, our objective is reduced to estimating $I$, $II$, $I^{\prime}$ and $II^{\prime}$ respectively.
+8.2.2. The contribution of $II^{\prime}$
+Notice that
+$\displaystyle\hat{g}_{a,1}(\xi)=$ $\displaystyle M_{3}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\sum_{\begin{subarray}{c}|m_{1}|\sim M_{1}\\
+m_{2}\sim M_{2}\end{subarray}}\frac{m_{2}}{m_{1}}\hat{f}_{b}\bigg(\frac{m_{2}}{m_{1}}\xi\bigg)\sum_{d\bmod q}\frac{(d,q)}{q}$
+$\displaystyle\quad\quad\quad\quad\quad\cdot\sum_{\begin{subarray}{c}n:|\xi-\frac{nm_{1}}{q}|\lessapprox\frac{M_{1}}{M_{3}}\\
+q\nmid n\end{subarray}}e_{q}((d-am_{1}-bm_{2})n)\hat{\psi}_{1}\bigg(\bigg(\frac{n}{q}-\frac{\xi}{m_{1}}\bigg)M_{3}\bigg)$
+$\displaystyle=$ $\displaystyle M_{3}\sum_{|m_{1}|\sim M_{1}}\sum_{\begin{subarray}{c}n:|\xi-\frac{nm_{1}}{q}|\lessapprox\frac{M_{1}}{M_{3}}\\
+q\nmid n\end{subarray}}\sum_{d\bmod q}\frac{(d,q)}{q}\hat{\psi}_{1}\bigg(\bigg(\frac{n}{q}-\frac{\xi}{m_{1}}\bigg)M_{3}\bigg)e_{q}((d-am_{1})n)$
+$\displaystyle\quad\quad\quad\quad\quad\cdot\sum_{m_{2}\sim M_{2}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\frac{m_{2}}{m_{1}}\hat{f}_{b}\bigg(\frac{m_{2}}{m_{1}}\xi\bigg)e_{q}(-bm_{2}n).$
+We therefore have
+$\displaystyle\sum_{\begin{subarray}{c}1\leq a\leq q\\
+(a,q)=1\end{subarray}}|\hat{g}_{a,1}(\xi)|^{2}=\sum_{\begin{subarray}{c}1\leq a\leq q\\
+(a,q)=1\end{subarray}}M_{3}^{2}\sum_{|m_{1}|\sim M_{1}}\sum_{\begin{subarray}{c}n:|\xi-\frac{nm_{1}}{q}|\lessapprox\frac{M_{1}}{M_{3}}\\
+q\nmid n\end{subarray}}\sum_{d\bmod q}\sum_{|m_{1}^{\prime}|\sim M_{1}}\sum_{\begin{subarray}{c}n^{\prime}:|\xi-\frac{n^{\prime}m_{1}^{\prime}}{q}|\lessapprox\frac{M_{1}}{M_{3}}\\
+q\nmid n^{\prime}\end{subarray}}\sum_{d^{\prime}\bmod q}\frac{(d,q)}{q}$
+$\displaystyle\cdot\frac{(d^{\prime},q)}{q}\hat{\psi}_{1}\bigg(\bigg(\frac{n}{q}-\frac{\xi}{m_{1}}\bigg)M_{3}\bigg)\overline{\hat{\psi}}_{1}\bigg(\bigg(\frac{n^{\prime}}{q}-\frac{\xi}{m_{1}^{\prime}}\bigg)M_{3}\bigg)e_{q}(dn-d^{\prime}n^{\prime})e_{q}((m_{1}^{\prime}n^{\prime}-m_{1}n)a)$
+$\displaystyle\bigg(\sum_{m_{2}\sim M_{2}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\frac{m_{2}}{m_{1}}\hat{f}_{b}\bigg(\frac{m_{2}}{m_{1}}\xi\bigg)e_{q}(-bm_{2}n)\bigg)\bigg(\sum_{m_{2}^{\prime}\sim M_{2}}\sum_{\begin{subarray}{c}1\leq b^{\prime}\leq q\\
+(b^{\prime},q)=1\end{subarray}}\frac{m_{2}^{\prime}}{m_{1}^{\prime}}\overline{\hat{f}}_{b}\bigg(\frac{m_{2}^{\prime}}{m_{1}^{\prime}}\xi\bigg)e_{q}(bm_{2}^{\prime}n^{\prime})\bigg).$
+For the $a$-sum, we apply the basic estimate $|C_{q}(m)|\leq(m,q)$ for Ramanujan’s sum, which gives: $|\sum_{(a,q)=1}e_{q}((m_{1}^{\prime}n^{\prime}-m_{1}n)a)|\leq(m_{1}^{\prime}n^{\prime}-m_{1}n,q).$ We then impose the condition $m_{1}^{\prime}n^{\prime}-m_{1}n\equiv h\bmod{q}$, allowing $h$ to range over a complete residue system modulo $q$. This reformulation allows us to express $(m_{1}^{\prime}n^{\prime}-m_{1}n,q)$ as $(h,q)$ and factor the $h$-sum out. Doing this along with a use of the triangle inequality gives us the bound
+$\displaystyle\sum_{\begin{subarray}{c}1\leq a\leq q\\
+(a,q)=1\end{subarray}}|\hat{g}_{a,1}(\xi)|^{2}\leq M_{3}^{2}\sum_{\begin{subarray}{c}h\bmod q\end{subarray}}(h,q)\sum_{|m_{1}|\sim M_{1}}\sum_{\begin{subarray}{c}n:|\xi-\frac{nm_{1}}{q}|\lessapprox\frac{M_{1}}{M_{3}}\\
+q\nmid n\end{subarray}}\sum_{d\bmod q}\sum_{|m_{1}^{\prime}|\sim M_{1}}\sum_{\begin{subarray}{c}n^{\prime}:|\xi-\frac{n^{\prime}m_{1}^{\prime}}{q}|\lessapprox\frac{M_{1}}{M_{3}},q\nmid n^{\prime}\\
+m_{1}^{\prime}n^{\prime}-m_{1}n\equiv h\bmod q\end{subarray}}\sum_{d^{\prime}\bmod q}$
+$\displaystyle\cdot\frac{(d,q)}{q}\frac{(d^{\prime},q)}{q}\bigg|\hat{\psi}_{1}\bigg(\bigg(\frac{n}{q}-\frac{\xi}{m_{1}}\bigg)M_{3}\bigg)\bigg|\cdot\bigg|\overline{\hat{\psi}}_{1}\bigg(\bigg(\frac{n^{\prime}}{q}-\frac{\xi}{m_{1}^{\prime}}\bigg)M_{3}\bigg)\bigg|$
+$\displaystyle\bigg|\sum_{m_{2}\sim M_{2}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\frac{m_{2}}{m_{1}}\hat{f}_{b}\bigg(\frac{m_{2}}{m_{1}}\xi\bigg)e_{q}(-bm_{2}n)\bigg|\cdot\bigg|\sum_{m_{2}^{\prime}\sim M_{2}}\sum_{\begin{subarray}{c}1\leq b^{\prime}\leq q\\
+(b^{\prime},q)=1\end{subarray}}\frac{m_{2}^{\prime}}{m_{1}^{\prime}}\overline{\hat{f}}_{b^{\prime}}\bigg(\frac{m_{2}^{\prime}}{m_{1}^{\prime}}\xi\bigg)e_{q}({bm_{2}^{\prime}n^{\prime}})\bigg|.$
+After the use of the triangle inequality, the only terms depending on $d,d^{\prime}$ are $(d,q),(d^{\prime},q)$ and we have that $\sum_{d\bmod q}\frac{(d,q)}{q}\lessapprox 1$ and the similarly for $d^{\prime}$. Next, by Cauchy-Schwarz we have that $\sum_{\begin{subarray}{c}1\leq a\leq q\\
+(a,q)=1\end{subarray}}|\hat{g}_{a,1}(\xi)|^{2}$ is bounded by $M_{3}^{2}G_{1}(\xi)^{1/2}G_{2}(\xi)^{1/2}$, where
+$\displaystyle G_{1}(\xi):=\sum_{h\bmod q}(h,q)\sum_{|m_{1}|\sim M_{1}}\sum_{\begin{subarray}{c}n:|\xi-\frac{nm_{1}}{q}|\lessapprox\frac{M_{1}}{M_{3}}\\
+q\nmid n\end{subarray}}$ $\displaystyle\sum_{|m_{1}^{\prime}|\sim M_{1}}\sum_{\begin{subarray}{c}n^{\prime}:|\xi-\frac{n^{\prime}m_{1}^{\prime}}{q}|\lessapprox\frac{M_{1}}{M_{3}},\,q\nmid n^{\prime}\\
+m_{1}^{\prime}n^{\prime}-m_{1}n\equiv h(\!\bmod q)\end{subarray}}\bigg|\hat{\psi}_{1}\bigg(\bigg(\frac{n}{q}-\frac{\xi}{m_{1}}\bigg)M_{3}\bigg)\bigg|^{2}$
+$\displaystyle\cdot\Biggl|\sum_{m_{2}\sim M_{2}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\frac{m_{2}}{m_{1}}\hat{f}_{b}\bigg(\frac{m_{2}}{m_{1}}\xi\bigg)e_{q}({-bm_{2}n})\Biggl|^{2}$
+and
+$\displaystyle G_{2}(\xi):=\sum_{h\bmod q}(h,q)\sum_{|m_{1}|\sim M_{1}}\sum_{\begin{subarray}{c}n:|\xi-\frac{nm_{1}}{q}|\lessapprox\frac{M_{1}}{M_{3}}\\
+q\nmid n\end{subarray}}$ $\displaystyle\sum_{|m_{1}^{\prime}|\sim M_{1}}\sum_{\begin{subarray}{c}n^{\prime}:|\xi-\frac{n^{\prime}m_{1}^{\prime}}{q}|\lessapprox\frac{M_{1}}{M_{3}},\,q\nmid n^{\prime}\\
+m_{1}^{\prime}n^{\prime}-m_{1}n\equiv h(\!\bmod q)\end{subarray}}\bigg|\hat{\psi}_{1}\bigg(\bigg(\frac{n^{\prime}}{q}-\frac{\xi}{m_{1}^{\prime}}\bigg)M_{3}\bigg)\bigg|^{2}$
+$\displaystyle\cdot\Biggl|\sum_{m_{2}^{\prime}\sim M_{2}}\sum_{\begin{subarray}{c}1\leq b^{\prime}\leq q\\
+(b^{\prime},q)=1\end{subarray}}\frac{m_{2}^{\prime}}{m_{1}^{\prime}}\overline{\hat{f}}_{b^{\prime}}\bigg(\frac{m_{2}^{\prime}}{m_{1}^{\prime}}\xi\bigg)e_{q}({bm_{2}^{\prime}n^{\prime}})\Biggl|^{2}$
+Note that since $|z|=|\bar{z}|$, upon mapping $(m_{1},n,m_{1}^{\prime},n^{\prime})\to(-m_{1}^{\prime},n^{\prime},-m_{1},n)$, we have $G_{2}(\xi)=G_{1}(-\xi)$. By the Cauchy-Schwarz inequality again, we arrive at
+$\displaystyle\int\limits_{q^{-4}\leq|\xi|\leq(qT)^{2}}\sum_{\begin{subarray}{c}1\leq a\leq q\\
+(a,q)=1\end{subarray}}|\hat{g}_{a,1}(\xi)|^{2}\>\mathrm{d}\xi$ $\displaystyle\leq\bigg(M_{3}^{2}\int_{\mathbb{R}}G_{1}(\xi)\>\mathrm{d}\xi\bigg)^{1/2}\bigg(M_{3}^{2}\int_{\mathbb{R}}G_{2}(\xi)\>\mathrm{d}\xi\bigg)^{1/2}$
+so that
+(8.6)  $\displaystyle II^{\prime}\leq M_{3}^{2}\int G_{1}(\xi)\mathrm{d}\xi.$
+We now estimate $M_{3}^{2}\int_{\mathbb{R}}G_{1}(\xi)\>\mathrm{d}\xi$. Notice that $|\hat{\psi}|\ll 1$. Moreover, the double sum $\sum_{m_{1}^{\prime}}\sum_{n^{\prime}}1$ is bounded by $\lessapprox 1+M_{1}/M_{3}$. To see this, write $s=m_{1}^{\prime}n^{\prime}$. Then $s$ is a non-zero integer lying in a fixed residue class modulo $q$, and it is contained in a $\lessapprox qM_{1}/M_{3}$ neighborhood of $q\xi$. Thus there are at most $\lessapprox 1+M_{1}/M_{3}$ possibilities for $s$, giving the claim. It follows that $M_{3}^{2}\int_{\mathbb{R}}G_{1}(\xi)\mathrm{d}\xi$ is bounded by
+$\displaystyle\lessapprox M_{3}\int_{\mathbb{R}}\sum_{h\bmod q}(h,q)\sum_{|m_{1}|\sim M_{1}}\sum_{\begin{subarray}{c}n:\,|\xi-\frac{nm_{1}}{q}|\lessapprox\frac{M_{1}}{M_{3}}\\
+q\nmid n\end{subarray}}(M_{1}+M_{3})\bigg|\sum_{m_{2}\sim M_{2}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\frac{m_{2}}{m_{1}}\hat{f}_{b}\bigg(\frac{m_{2}}{m_{1}}\xi\bigg)e_{q}({-bm_{2}n})\bigg|^{2}\,\mathrm{d}\xi$
+$\displaystyle\lessapprox qM_{3}(M_{1}+M_{3})\sum_{|m_{1}|\sim M_{1}}\sum_{n\in\mathbb{Z}}\int\limits_{|\xi-\frac{nm_{1}}{q}|\lessapprox\frac{M_{1}}{M_{3}}}\bigg|\sum_{m_{2}\sim M_{2}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\frac{m_{2}}{m_{1}}\hat{f}_{b}\bigg(\frac{m_{2}}{m_{1}}\xi\bigg)e_{q}({-bm_{2}n})\bigg|^{2}\,\mathrm{d}\xi,\hskip 5.0pt\textup{(8.7)}$
+since $\sum_{h\bmod q}(h,q)\lessapprox q$. By making a change of variables $\xi=\frac{m_{1}n}{q}+\frac{m_{1}}{M_{3}}\tau$, the only $m_{1}$ dependence in the inner double sum is a $1/m_{1}$ term. Then the above expression is bounded by
+$\displaystyle\lessapprox q(M_{1}+M_{3})\sum_{|m_{1}|\sim M_{1}}\sum_{n\in\mathbb{Z}}\int_{|\tau|\lessapprox 1}\biggl|\sum_{m_{2}\sim M_{2}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\frac{m_{2}}{m_{1}}\hat{f}_{b}\bigg(\frac{m_{2}n}{q}+\frac{m_{2}}{M_{3}}\tau\bigg)e_{q}({-bm_{2}n})\biggl|^{2}m_{1}\>\mathrm{d}\tau$
+$\displaystyle\lessapprox q(M_{1}+M_{3})\sum_{n\in\mathbb{Z}}\int_{|\tau|\lessapprox 1}\biggl|\sum_{m_{2}\sim M_{2}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}m_{2}\hat{f}_{b}\bigg(\frac{m_{2}n}{q}+\frac{m_{2}}{M_{3}}\tau\bigg)e_{q}({-bm_{2}n})\biggl|^{2}\>\mathrm{d}\tau.$
+Since $\sum_{b}|\hat{f}_{b}(\xi)|=O((qT)^{-200})$ unless $|\xi|\lessapprox T$, we can restrict66 6 The selection of $M_{3}$ must satisfy the lower bound $M_{3}\gg M$ as dictated by the definition of $J(\overrightarrow{f})$ as the larger $M_{3}$ is, the greater the inner double sum in $J(\overrightarrow{f})$ is. the sum over $n$ to the range $|n|\lessapprox qT/M_{2}$ at the cost of a negligible error. We introduce77 7 One might choose $\psi_{2}(x)=\psi_{0}(x/(qT)^{\eta})$, where $\psi_{0}(x)$ is a smooth bump supported on $[-2,2]$ and identically equal to 1 for $|x|\leq 1$. a bump function $\psi_{2}$ supported on $|x|\lessapprox 1$ so that $\psi_{2}(\frac{M_{2}n}{qT})$ majorises this summation condition and obtain
+(8.8)  $\displaystyle M_{3}^{2}\int_{\mathbb{R}}G_{1}(\xi)\>\mathrm{d}\xi\lessapprox q(M_{1}+M_{3})\varSigma_{II}+O((qT)^{-100}),$
+where
+$\displaystyle\varSigma_{II}:=\sum_{n\in\mathbb{Z}}\psi_{2}\bigg(\frac{M_{2}n}{qT}\bigg)\int\limits_{|\tau|\lessapprox 1}\biggl|\sum_{m_{2}\sim M_{2}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}m_{2}\hat{f}_{b}\bigg(\frac{m_{2}n}{q}+\frac{m_{2}}{M_{3}}\tau\bigg)e_{q}({-bm_{2}n})\biggl|^{2}\>\mathrm{d}\tau.$
+We write out $\hat{f}_{b}$ as an integral, expand out the square and bring the summation over $n$ and integration over $\tau$ on the inside to get
+$\displaystyle\varSigma_{II}=\int\int\sum_{m_{2}\sim M_{2}}\sum_{m_{2}^{\prime}\sim M_{2}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\sum_{\begin{subarray}{c}1\leq b^{\prime}\leq q\\
+(b^{\prime},q)=1\end{subarray}}m_{2}m_{2}^{\prime}f_{b}(u)f_{b^{\prime}}(u^{\prime})\varSigma_{1}\varSigma_{2}\>\mathrm{d}u^{\prime}\>\mathrm{d}u,$
+where
+$\varSigma_{1}=\int_{|\tau|\lessapprox 1}e\bigg(\bigg(\frac{m_{2}^{\prime}}{M_{3}}u^{\prime}-\frac{m_{2}}{M_{3}}u\bigg)\tau\bigg)\>\mathrm{d}\tau,$
+$\varSigma_{2}=\sum_{n\in\mathbb{Z}}\psi_{2}\bigg(\frac{M_{2}n}{qT}\bigg)e_{q}({(m_{2}^{\prime}u^{\prime}-m_{2}u+b^{\prime}m_{2}^{\prime}-bm_{2})n}).$
+Trivially we have $\varSigma_{1}\lessapprox 1$. By Poisson summation and the rapid decay of the Fourier transform $\hat{\psi_{2}}$, we have
+$\displaystyle\varSigma_{2}$ $\displaystyle=\frac{qT}{M_{2}}\sum_{j\in\mathbb{Z}}\hat{\psi_{2}}\bigg(\frac{j-\frac{m_{2}^{\prime}u^{\prime}-m_{2}u+b^{\prime}m_{2}^{\prime}-bm_{2}}{q}}{M_{2}/qT}\bigg)$
+$\displaystyle=\frac{qT}{M_{2}}\sum_{\big|j-\frac{m_{2}^{\prime}u^{\prime}-m_{2}u+b^{\prime}m_{2}^{\prime}-bm_{2}}{q}\big|\ll\frac{M_{2}}{qT}}\hat{\psi_{2}}\bigg(\frac{j-\frac{m_{2}^{\prime}u^{\prime}-m_{2}u+b^{\prime}m_{2}^{\prime}-bm_{2}}{q}}{M_{2}/qT}\bigg)+O((qT)^{-100}).$
+Inserting this back into our expression for $\varSigma_{II}$, we find
+$\displaystyle\varSigma_{II}\lessapprox qTM_{2}\int\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\sum_{\begin{subarray}{c}1\leq b^{\prime}\leq q\\
+(b^{\prime},q)=1\end{subarray}}f_{b}(u)\sum_{m_{2}\sim M_{2}}\sum_{m_{2}^{\prime}\sim M_{2}}\sum_{j\in\mathbb{Z}}\int\limits_{\big|u^{\prime}-\frac{qj+m_{2}u+bm_{2}-b^{\prime}m_{2}^{\prime}}{m_{2}^{\prime}}\big|\ll\frac{1}{T}}f_{b^{\prime}}(u^{\prime})\>\mathrm{d}u^{\prime}\>\mathrm{d}u$
+$\displaystyle+O((qT)^{-50}).$
+Putting this bound for $\Sigma_{II}$ into (8.8), we get
+$\displaystyle M_{3}^{2}\int_{\mathbb{R}}G_{1}(\xi)\>\mathrm{d}\xi\lessapprox$ $\displaystyle\ q^{2}TM_{2}(M_{1}+M_{3})\int\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\sum_{\begin{subarray}{c}1\leq b^{\prime}\leq q\\
+(b^{\prime},q)=1\end{subarray}}f_{b}(u)$
+$\displaystyle\sum_{m_{2}\sim M_{2}}\sum_{m_{2}^{\prime}\sim M_{2}}\sum_{j\in\mathbb{Z}}\int\limits_{\big|u^{\prime}-\frac{qj+m_{2}u+bm_{2}-b^{\prime}m_{2}^{\prime}}{m_{2}^{\prime}}\big|\ll\frac{1}{T}}f_{b^{\prime}}(u^{\prime})\>\mathrm{d}u^{\prime}\>\mathrm{d}u+O((qT)^{-20}).$
+Let $\psi(x)$ be a smooth bump function supported on $|x|\ll 1$ and define
+$\tilde{f}_{b^{\prime}}(u):=\int_{\mathbb{R}}T\psi(T(u-v))f_{b^{\prime}}(v)\>\mathrm{d}v.$
+We can then bound the above integral over $u^{\prime}$ by $\tilde{f_{b^{\prime}}}(\frac{qj+m_{2}u+bm_{2}-b^{\prime}m_{2}^{\prime}}{m_{2}^{\prime}})$. Thus, combining the bounds $M_{1},M_{2},M_{3}\leq M$ with the Cauchy-Schwarz inequality and observing that $\tilde{f}_{b^{\prime}}(u)$ is supported on $|u|\ll 1$, we have the following bound for $M_{3}^{2}\int_{\mathbb{R}}G_{1}(\xi)\mathrm{d}\xi$,
+$\displaystyle\lessapprox q^{2}M^{2}\bigg(\int\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\bigg(\sum_{\begin{subarray}{c}1\leq b^{\prime}\leq q\\
+(b^{\prime},q)=1\end{subarray}}\sum_{\begin{subarray}{c}m_{2},m_{2}^{\prime}\sim M_{2}\\
+j\in\mathbb{Z}\end{subarray}}\tilde{f_{b^{\prime}}}\bigg(\frac{qj+m_{2}u+bm_{2}-b^{\prime}m_{2}^{\prime}}{m_{2}^{\prime}}\bigg)\bigg)^{2}\>\mathrm{d}u\bigg)^{\frac{1}{2}}$
+$\displaystyle\phantom{abcdefghi}\cdot\bigg(\int\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}f_{b}(u)^{2}\>\mathrm{d}u\bigg)^{\frac{1}{2}}+O((qT)^{-20})$
+$\displaystyle\lessapprox qM^{2}\bigg(\int\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\bigg(\sum_{\begin{subarray}{c}1\leq b^{\prime}\leq q\\
+(b^{\prime},q)=1\end{subarray}}\sum_{\begin{subarray}{c}m_{2},m_{2}^{\prime}\sim M_{2}\\
+m_{3}\equiv bm_{2}-b^{\prime}m_{2}^{\prime}\bmod q\end{subarray}}\tilde{f_{b^{\prime}}}\bigg(\frac{m_{2}u+m_{3}}{m_{2}^{\prime}}\bigg)(-bm_{2}+b^{\prime}m_{2}^{\prime}+m_{3},q)\bigg)^{2}\mathrm{d}u\bigg)^{\frac{1}{2}}$
+$\displaystyle\phantom{abcdefg}\cdot\bigg(\int\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}f_{b}(u)^{2}\>\mathrm{d}u\bigg)^{\frac{1}{2}}+O((qT)^{-20}).$
+In the final line we have introduced a sum over $m_{3}$ such that $m_{3}=qj+bm_{2}-b^{\prime}m_{2}^{\prime}$ for some integer $j$. Since our sum over $j$ is over all integers, this is the same as summing over all $m_{3}$ such that $m_{3}\equiv bm_{2}-b^{\prime}m_{2}^{\prime}\bmod q$. We also absorb a factor of $q$ to bring in the gcd factor since given this modular constraint on $m_{3}$, we have $q=(-bm_{2}+b^{\prime}m_{2}^{\prime}+m_{3},q)$. Continuing, since $\tilde{f_{b}}$ is supported on $|u|\ll 1$, we have that $|m_{3}|\ll M_{2}$. Therefore the above is bounded by
+$\displaystyle\lessapprox qM^{2}\bigg(\int\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\bigg(\sum_{\begin{subarray}{c}1\leq b^{\prime}\leq q\\
+(b^{\prime},q)=1\end{subarray}}\sum_{\begin{subarray}{c}m_{2},m_{2}^{\prime}\sim M_{2}\\
+|m_{3}|\ll M_{2}\end{subarray}}\tilde{f_{b^{\prime}}}\bigg(\frac{m_{2}u+m_{3}}{m_{2}^{\prime}}\bigg)(-bm_{2}+b^{\prime}m_{2}^{\prime}+m_{3},q)\bigg)^{2}\mathrm{d}u\bigg)^{\frac{1}{2}}$
+$\displaystyle\phantom{abcdefg}\cdot\bigg(\int\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}f_{b}(u)^{2}\>\mathrm{d}u\bigg)^{\frac{1}{2}}+O((qT)^{-20}).$
+$\displaystyle\lessapprox\phi(q)\bigg(M^{4}\int_{\mathbb{R}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}f_{b}(u)^{2}\>\mathrm{d}u\bigg)^{1/2}J(\overrightarrow{\tilde{f}})^{1/2}.$
+Combining these estimates with (8.6), we conclude that
+(8.9)  $II^{\prime}\lessapprox\phi(q)\bigg(M^{4}\int_{\mathbb{R}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}f_{b}(u)^{2}\>\mathrm{d}u\bigg)^{1/2}J(\overrightarrow{\tilde{f}})^{1/2}.$
+8.2.3. The contribution of $II$.
+The estimate for the term $II$ follows from adapting the method in the preceding subsection with minor adjustments. By the definition of $\hat{g}_{a,2}(\xi)$ (cf. (8.4)), we have
+$\displaystyle\hat{g}_{a,2}(\xi)=M_{3}\sum_{|m_{1}|\sim M_{1}}\sum_{\ell:|\xi-\ell m_{1}|\lessapprox\frac{M_{1}}{M_{3}}}\hat{\psi}_{1}\bigg(\bigg(\ell-\frac{\xi}{m_{1}}\bigg)M_{3}\bigg)\sum_{\begin{subarray}{c}m_{2}\sim M_{2}\end{subarray}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\frac{m_{2}}{m_{1}}\hat{f}_{b}\bigg(\frac{m_{2}}{m_{1}}\xi\bigg).$
+There is no dependence on $a$ in $\hat{g}_{a,2}$. Therefore
+$\displaystyle\sum_{\begin{subarray}{c}1\leq a\leq q\\
+(a,q)=1\end{subarray}}|\hat{g}_{a,2}(\xi)|^{2}$ $\displaystyle\lessapprox qM_{3}^{2}\sum_{\begin{subarray}{c}|m_{1}|,|m_{1}^{\prime}|\sim M_{1}\end{subarray}}\sum_{\begin{subarray}{c}\ell:|\xi-\ell m_{1}|\lessapprox\frac{M_{1}}{M_{3}}\\
+\ell^{\prime}:|\xi-\ell^{\prime}m_{1}^{\prime}|\lessapprox\frac{M_{1}}{M_{3}}\end{subarray}}\hat{\psi}_{1}\bigg(\bigg(\ell-\frac{\xi}{m_{1}}\bigg)M_{3}\bigg)\overline{\hat{\psi}}_{1}\bigg(\bigg(\ell^{\prime}-\frac{\xi}{m_{1}^{\prime}}\bigg)M_{3}\bigg)$
+$\displaystyle\quad\cdot\bigg(\sum_{m_{2}\sim M_{2}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\frac{m_{2}}{m_{1}}\hat{f}_{b}\bigg(\frac{m_{2}}{m_{1}}\xi\bigg)\bigg)\bigg(\sum_{m_{2}^{\prime}\sim M_{2}}\sum_{\begin{subarray}{c}1\leq b^{\prime}\leq q\\
+(b^{\prime},q)=1\end{subarray}}\frac{m_{2}^{\prime}}{m_{1}^{\prime}}\overline{\hat{f}}_{b^{\prime}}\bigg(\frac{m_{2}^{\prime}}{m_{1}^{\prime}}\xi\bigg)\bigg).$
+Next, we apply Cauchy-Schwarz to find that $\sum_{\begin{subarray}{c}1\leq a\leq q\\
+(a,q)=1\end{subarray}}|\hat{g}_{a,2}(\xi)|^{2}$ is bounded by $M_{3}^{2}H_{1}(\xi)^{1/2}H_{2}(\xi)^{1/2}$, where
+$\displaystyle H_{1}(\xi):=q\sum_{\begin{subarray}{c}|m_{1}|,|m_{1}^{\prime}|\sim M_{1}\end{subarray}}\sum_{\begin{subarray}{c}\ell:|\xi-lm_{1}|\lessapprox\frac{M_{1}}{M_{3}}\\
+\ell^{\prime}:|\xi-l^{\prime}m_{1}^{\prime}|\lessapprox\frac{M_{1}}{M_{3}}\end{subarray}}\bigg|\hat{\psi}_{1}\bigg(\bigg(\ell-\frac{\xi}{m_{1}}\bigg)M_{3}\bigg)\bigg|^{2}\bigg|\sum_{m_{2}\sim M_{2}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\frac{m_{2}}{m_{1}}\hat{f}_{b}\bigg(\frac{m_{2}}{m_{1}}\xi\bigg)\bigg|^{2}$
+and
+$\displaystyle H_{2}(\xi):=q\sum_{\begin{subarray}{c}|m_{1}|,|m_{1}^{\prime}|\sim M_{1}\end{subarray}}\sum_{\begin{subarray}{c}\ell:|\xi-lm_{1}|\lessapprox\frac{M_{1}}{M_{3}}\\
+\ell^{\prime}:|\xi-l^{\prime}m_{1}^{\prime}|\lessapprox\frac{M_{1}}{M_{3}}\end{subarray}}\bigg|\hat{\psi}_{1}\bigg(\bigg(\ell^{\prime}-\frac{\xi}{m_{1}^{\prime}}\bigg)M_{3}\bigg)\bigg|^{2}\bigg|\sum_{m_{2}^{\prime}\sim M_{2}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\frac{m_{2}^{\prime}}{m_{1}^{\prime}}\overline{\hat{f}}_{b^{\prime}}\bigg(\frac{m_{2}^{\prime}}{m_{1}^{\prime}}\xi\bigg)\bigg|^{2}.$
+Note that under the change of variables $(m_{1},\ell,m_{1}^{\prime},\ell^{\prime})\to(-m_{1}^{\prime},\ell^{\prime},-m_{1},\ell)$ we have that $H_{2}(\xi)=H_{1}(-\xi)$. Also, we have that $|\hat{\psi}|\ll 1$ and that the double sum $\sum_{m_{1}^{\prime}}\sum_{\ell^{\prime}}1$ is bounded by $\lessapprox 1+M_{1}/M_{3}$ so
+$\displaystyle H_{1}(\xi)\leq q\bigg(1+\frac{M_{1}}{M_{3}}\bigg)\sum_{\begin{subarray}{c}|m_{1}|\sim M_{1}\end{subarray}}\sum_{\begin{subarray}{c}\ell:|\xi-lm_{1}|\lessapprox\frac{M_{1}}{M_{3}}\\
+\end{subarray}}\bigg|\sum_{m_{2}\sim M_{2}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\frac{m_{2}}{m_{1}}\hat{f}_{b}\bigg(\frac{m_{2}}{m_{1}}\xi\bigg)\bigg|^{2}.$
+Now by the Cauchy-Schwarz inequality again, we have that
+$\displaystyle\int_{(qT)^{\eta}\frac{M_{1}}{M_{3}}}^{(qT)^{2}}\sum_{\begin{subarray}{c}1\leq a\leq q\\
+(a,q)=1\end{subarray}}|\hat{g}_{a,2}(\xi)|^{2}\>\mathrm{d}\xi\leq\bigg(M_{3}^{2}\int_{\mathbb{R}}H_{1}(\xi)\>\mathrm{d}\xi\bigg)^{1/2}\bigg(M_{3}^{2}\int_{\mathbb{R}}H_{2}(\xi)\>\mathrm{d}\xi\bigg)^{1/2}=M_{3}^{2}\int_{\mathbb{R}}H_{1}(\xi)\mathrm{d}\xi.$
+Therefore
+(8.10)  $\displaystyle II\leq M_{3}^{2}\int_{\mathbb{R}}H_{1}(\xi)\mathrm{d}\xi.$
+We now show that $M_{3}^{2}\int_{\mathbb{R}}H_{1}(\xi)\>\mathrm{d}\xi$ can be written in a form similar to the bound (8.2.2) for $M_{3}^{2}\int_{\mathbb{R}}G_{1}(\xi)\mathrm{d}\xi$ from the previous section, by reintroducing $n=lq$. We have that $M_{3}^{2}\int_{\mathbb{R}}H_{1}(\xi)\mathrm{d}\xi$ is bounded by
+$\displaystyle\lessapprox qM_{3}(M_{1}+M_{3})\int_{\mathbb{R}}\sum_{\begin{subarray}{c}|m_{1}|\sim M_{1}\end{subarray}}\sum_{\begin{subarray}{c}\ell:|\xi-lm_{1}|\lessapprox\frac{M_{1}}{M_{3}}\\
+\end{subarray}}\bigg|\sum_{m_{2}\sim M_{2}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\frac{m_{2}}{m_{1}}\hat{f}_{b}\bigg(\frac{m_{2}}{m_{1}}\xi\bigg)\bigg|^{2}\mathrm{d}\xi.$
+$\displaystyle=qM_{3}(M_{1}+M_{3})\int_{\mathbb{R}}\sum_{\begin{subarray}{c}|m_{1}|\sim M_{1}\end{subarray}}\sum_{\begin{subarray}{c}n:|\xi-\frac{nm_{1}}{q}|\lessapprox\frac{M_{1}}{M_{3}}\\
+q\mid n\end{subarray}}\bigg|\sum_{m_{2}\sim M_{2}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\frac{m_{2}}{m_{1}}\hat{f}_{b}\bigg(\frac{m_{2}}{m_{1}}\xi\bigg)e_{q}({-bm_{2}n})\bigg|^{2}\mathrm{d}\xi$
+$\displaystyle\lessapprox qM_{3}(M_{1}+M_{3})\sum_{|m_{1}|\sim M_{1}}\sum_{n\in\mathbb{Z}}\int\limits_{|\xi-\frac{nm_{1}}{q}|\lessapprox\frac{M_{1}}{M_{3}}}\Biggl|\sum_{m_{2}\sim M_{2}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\frac{m_{2}}{m_{1}}\hat{f}_{b}\bigg(\frac{m_{2}}{m_{1}}\xi\bigg)e_{q}({-bm_{2}n})\Biggl|^{2}\mathrm{d}\xi.$
+The final expression coincides precisely with the integral representation $M_{3}^{2}\int_{\mathbb{R}}G_{1}(\xi)d\xi$ established in the previous subsection (see (8.2.2)). Therefore the same approach yields the estimate:
+$\displaystyle M_{3}^{2}\int_{\mathbb{R}}H_{1}(\xi)\>\mathrm{d}\xi\lessapprox\phi(q)\bigg(M^{4}\int_{\mathbb{R}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}f_{b}(u)^{2}\>\mathrm{d}u\bigg)^{1/2}J(\overrightarrow{\tilde{f}})^{1/2}.$
+Thus by (8.10), we conclude that
+(8.11)  $II\lessapprox\phi(q)\bigg(M^{4}\int_{\mathbb{R}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}f_{b}(u)^{2}\>\mathrm{d}u\bigg)^{1/2}J(\overrightarrow{\tilde{f}})^{1/2}.$
+8.2.4. The contribution of $I^{\prime}$.
+Recalling the definition of $\hat{g}_{a,1}(\xi)$,
+$\displaystyle\hat{g}_{a,1}(\xi)=M_{3}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}$ $\displaystyle\sum_{\begin{subarray}{c}|m_{1}|\sim M_{1}\\
+m_{2}\sim M_{2}\end{subarray}}\frac{m_{2}}{m_{1}}\hat{f}_{b}\bigg(\frac{m_{2}}{m_{1}}\xi\bigg)\sum_{d\bmod q}\frac{(d,q)}{q}$
+$\displaystyle\quad\quad\quad\quad\quad\cdot\sum_{\begin{subarray}{c}n:|\xi-\frac{nm_{1}}{q}|\lessapprox\frac{M_{1}}{M_{3}}\\
+q\nmid n\end{subarray}}e_{q}({(d-am_{1}-bm_{2})}n)\hat{\psi}_{1}\bigg(\bigg(\frac{n}{q}-\frac{\xi}{m_{1}}\bigg)M_{3}\bigg)$
+Since $|\hat{\psi}|\ll 1$, we have by the triangle inequality that
+$\displaystyle|\hat{g}_{a,1}(\xi)|\ll M_{3}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\sum_{\begin{subarray}{c}n:|\xi-\frac{nm_{1}}{q}|\lessapprox\frac{M_{1}}{M_{3}}\\
+q\nmid n\end{subarray}}\sum_{\begin{subarray}{c}|m_{1}|\sim M_{1}\\
+m_{2}\sim M_{2}\end{subarray}}\frac{m_{2}}{m_{1}}\sup_{\xi}|\hat{f}_{b}(\xi)|\sum_{d\bmod q}\frac{(d,q)}{q}.$
+The number of summands in the sum over $n$ is $\lessapprox 1+\frac{q}{M_{3}}$ so we have
+$\displaystyle|\hat{g}_{a,1}(\xi)|\lessapprox M_{2}^{2}(M_{3}+q)\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\sup_{\xi}|\hat{f}_{b}(\xi)|\leq qM^{3}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\int f_{b}(u)\>\mathrm{d}u,$
+since $f_{b}$ is a non-negative function. We conclude that
+(8.12)  $\displaystyle I^{\prime}=\int\limits_{|\xi|\leq q^{-4}}\sum_{\begin{subarray}{c}1\leq a\leq q\\
+(a,q)=1\end{subarray}}|\hat{g}_{a,1}(\xi)|^{2}\>\mathrm{d}\xi\lessapprox\phi(q)M^{6}\bigg(\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\int f_{b}(u)\>\mathrm{d}u\bigg)^{2}.$
+8.2.5. The contribution of $I$.
+By the definition of $\hat{g}_{a,2}(\xi)$, we see that
+$\displaystyle|\hat{g}_{a,2}(\xi)|$ $\displaystyle=M_{3}\bigg|\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\sum_{\begin{subarray}{c}|m_{1}|\sim M_{1}\\
+m_{2}\sim M_{2}\end{subarray}}\frac{m_{2}}{m_{1}}\hat{f}_{b}\bigg(\frac{m_{2}}{m_{1}}\xi\bigg)\sum_{\ell:|\xi-\ell m_{1}|\lessapprox\frac{M_{1}}{M_{3}}}\hat{\psi}_{1}\bigg(\bigg(\ell-\frac{\xi}{m_{1}}\bigg)M_{3}\bigg)\bigg|$
+$\displaystyle\leq M_{3}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\sum_{\begin{subarray}{c}|m_{1}|\sim M_{1}\\
+m_{2}\sim M_{2}\end{subarray}}\frac{m_{2}}{m_{1}}\bigg|\hat{f}_{b}\bigg(\frac{m_{2}}{m_{1}}\xi\bigg)\bigg|\sum_{\ell:|\xi-\ell m_{1}|\lessapprox\frac{M_{1}}{M_{3}}}\bigg|\hat{\psi}_{1}\bigg(\bigg(\ell-\frac{\xi}{m_{1}}\bigg)M_{3}\bigg)\bigg|.$
+It follows from the Cauchy-Schwarz inequality and the positivity of $f_{b}$ that
+$\displaystyle|\hat{g}_{a,2}(\xi)|^{2}$ $\displaystyle\lessapprox M_{1}M_{3}^{2}\sum_{|m_{1}|\sim M_{1}}\sum_{\ell:|\xi-\ell m_{1}|\lessapprox\frac{M_{1}}{M_{3}}}\bigg(\sum_{m_{2}\sim M_{2}}\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\frac{m_{2}}{m_{1}}\bigg|\hat{f}_{b}\bigg(\frac{m_{2}}{m_{1}}\xi\bigg)\bigg|\bigg)^{2}$
+$\displaystyle\lessapprox M_{2}^{4}M_{3}^{2}\bigg(\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\sup_{\xi}|\hat{f}_{b}(\xi)|\bigg)^{2}$
+$\displaystyle\lessapprox M_{2}^{4}M_{3}^{2}\bigg(\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\int f_{b}(u)\>\mathrm{d}u\bigg)^{2}.$
+Since $M_{1},M_{2},M_{3}\leq M$, we conclude that
+(8.13)  $I=\int\limits_{|\xi|\leq(qT)^{\eta}\frac{M_{1}}{M_{3}}}\sum_{\begin{subarray}{c}1\leq a\leq q\\
+(a,q)=1\end{subarray}}|\hat{g}_{a,2}(\xi)|^{2}\>\mathrm{d}\xi\lessapprox\phi(q)M^{6}\bigg(\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}\int f_{b}(u)\>\mathrm{d}u\bigg)^{2}.$
+8.2.6. Completion of the proof of Lemma 8.2
+Substituting the contributions of $II^{\prime}$, $II$, $I^{\prime}$ and $I$ (see (8.9), (8.11), (8.12) and (8.13)) into (8.5) yields the desired result. ∎
+9. Bounds for the second and fourth moments of $R$
+In this section, we prove two key lemmas controlling the moments of $R$ and $\tilde{R}$. Our analysis adapts the methodology developed in [5, Section 8], with necessary modifications to account for the character sums in our setting. Recall from (7.2) that $R(v,a)$ is defined as:
+$R(v,a):=\sum_{(t,\chi)\in W}v^{it}\chi(a),\quad v>0,\ a\in\mathbb{Z}/q\mathbb{Z}.$     Lemma 9.1.
+Let $W$ be a finite set of pairs $(t,\chi)$, where $|t|\leq T$ and for $(t,\chi)\neq(t^{\prime},\chi^{\prime})$ either $\chi\neq\chi^{\prime}$ or $|t-t^{\prime}|\geq(qT)^{\epsilon}$. For any $M_{2}>0$, we have
+$\int\limits_{v\asymp 1}\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}|R(v,a)|^{2}\>\mathrm{d}v\ll_{\epsilon}\phi(q)|W|\quad\mbox{and}\quad\int\limits_{v\asymp 1}\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}|\tilde{R}_{M_{2}}(v,a)|^{2}\>\mathrm{d}v\lessapprox\phi(q)|W|.$      Proof.
+From the definition of $\tilde{R}$ (see (7.5)) we find
+$\displaystyle\int\limits_{v\asymp 1}|\tilde{R}_{M_{2}}(v,a)|^{2}\>\mathrm{d}v=$ $\displaystyle\int\limits_{v\asymp 1}\int\limits_{u^{\prime}\in[1/2,\,2]}\frac{NM_{2}}{q}\tilde{\psi}\bigg(\frac{NM_{2}}{q}(v-u^{\prime})\bigg)|R(u^{\prime},a)|^{2}\>\mathrm{d}u^{\prime}\>\mathrm{d}v$
+$\displaystyle\lessapprox$ $\displaystyle\int\limits_{u^{\prime}\in[1/2,\,2]}|R(u^{\prime},a)|^{2}\>\mathrm{d}u^{\prime}.$
+Thus, it suffices to prove the result for $R$. Let $\psi_{1}(v)$ be a smooth bump function that majorizes the range of integration in the integral described in the lemma, with support restricted to $v\asymp 1$.
+$\displaystyle\int\limits_{v\asymp 1}\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}|R(v,a)|^{2}\>\mathrm{d}v$ $\displaystyle\leq\int\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}\psi_{1}(v)|R(v,a)|^{2}\>\mathrm{d}v$
+$\displaystyle=\int\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}\psi_{1}(v)\bigg|\sum_{(t,\chi)\in W}v^{it}\chi(a)\bigg|^{2}\>\mathrm{d}v.$
+By making the change of variables $v=e^{\tau}$ and defining $\psi_{2}(\tau):=e^{\tau}\psi_{1}(e^{\tau})$, we obtain
+$\displaystyle\int\limits_{v\asymp 1}\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}\psi_{1}(v)\bigg|\sum_{(t,\chi)\in W}v^{it}\chi(a)\bigg|^{2}\>\mathrm{d}v$ $\displaystyle=\int_{\tau\asymp 1}\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}e^{\tau}\psi_{1}(e^{\tau})\bigg|\sum_{(t,\chi)\in W}e^{it\tau}\chi(a)\bigg|^{2}\>\mathrm{d}\tau$
+$\displaystyle=\sum_{\begin{subarray}{c}(t_{1},\chi_{1}),(t_{2},\chi_{2})\in W\end{subarray}}\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}\chi_{1}(a)\overline{\chi}_{2}(a)\hat{\psi}_{2}\bigg(\frac{t_{2}-t_{1}}{2\pi}\bigg)$
+$\displaystyle=\sum_{\begin{subarray}{c}(t_{1},\chi_{1}),(t_{2},\chi_{2})\in W\\
+\chi_{1}=\chi_{2}\end{subarray}}\phi(q)\hat{\psi}_{2}\bigg(\frac{t_{2}-t_{1}}{2\pi}\bigg).$
+The final equality follows from the orthogonality of characters. Observe that $\psi_{2}$ is a smooth bump function satisfying $\|\psi_{2}^{(j)}\|_{\infty}=O_{j}(1)$ for any $j\in\mathbb{N}$. Consequently, repeated integration by parts yields $|\hat{\psi}_{2}(\xi)|\ll_{j}|\xi|^{-j}$ for any $j\in\mathbb{N}$. In particular, when $|t_{1}-t_{2}|\geq(qT)^{\epsilon}$, we have $\hat{\psi}_{2}(\frac{t_{1}-t_{2}}{2\pi})\ll_{\epsilon}(qT)^{-100}$. Thus, the terms with $t_{1}\neq t_{2}$ are negligible. Finally, the terms with $t_{1}=t_{2}$ contribute $\ll\phi(q)|W|$ to the sum. This concludes the proof. ∎
+The following lemma controls the fourth moments of $R$ and $\tilde{R}$ by the energy of $W$.   Lemma 9.2.
+Let $W$ be a finite set of pairs $(t,\chi)$, where $|t|\leq T$ and for $(t,\chi)\neq(t^{\prime},\chi^{\prime})$ either $\chi\neq\chi^{\prime}$ or $|t-t^{\prime}|\geq(qT)^{\epsilon}$. For any $M_{2}>0$, we have
+$\int\limits_{v\asymp 1}\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}|R(v,a)|^{4}\>\mathrm{d}v\lessapprox\phi(q)E(W)\quad\mbox{and}\quad\int\limits_{v\asymp 1}\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}|\tilde{R}_{M_{2}}(v,a)|^{4}\>\mathrm{d}v\lessapprox_{\epsilon}\phi(q)E(W).$      Proof.
+From the definition of $\tilde{R}$ (see (7.5)) and by applying the Cauchy-Schwarz inequality, it follows that
+$\displaystyle\int\limits_{v\asymp 1}|\tilde{R}_{M_{2}}(v,a)|^{4}\>\mathrm{d}v$ $\displaystyle=\int\limits_{v\asymp 1}\bigg(\int\limits_{u^{\prime}\in[1/2,\,2]}\frac{NM_{2}}{q}\tilde{\psi}\bigg(\frac{NM_{2}}{q}(v-u^{\prime})\bigg)|R(u^{\prime},a)|^{2}\>\mathrm{d}u^{\prime}\bigg)^{2}\>\mathrm{d}v$
+$\displaystyle\leq\bigg(\frac{NM_{2}}{q}\bigg)^{2}\int\limits_{v\asymp 1}\bigg(\int\tilde{\psi}\bigg(\frac{NM_{2}}{q}(v-u^{\prime})\bigg)^{2}\>\mathrm{d}u^{\prime}\bigg)\bigg(\int\limits_{\begin{subarray}{c}|u^{\prime}-v|\leq\frac{4(qT)^{\epsilon}q}{M_{2}N}\\
+u^{\prime}\in[1/2,\,2]\end{subarray}}|R(u^{\prime},a)|^{4}\>\mathrm{d}u^{\prime}\bigg)\>\mathrm{d}v$
+$\displaystyle\ll\bigg(\frac{NM_{2}}{q}\bigg)^{2}\bigg(\frac{q}{NM_{2}}\bigg)(qT)^{\epsilon}\int\limits_{v\asymp 1}\int\limits_{\begin{subarray}{c}|u^{\prime}-v|\leq\frac{4(qT)^{\epsilon}q}{M_{2}N}\\
+u^{\prime}\in[1/2,\,2]\end{subarray}}|R(u^{\prime},a)|^{4}\>\mathrm{d}u^{\prime}\>\mathrm{d}v$
+$\displaystyle\lessapprox\int\limits_{u^{\prime}\in[1/2,\,2]}|R(u^{\prime},a)|^{4}\>\mathrm{d}u^{\prime}.$
+Thus, it suffices to prove the result for $R$. By making the change of variables $v=e^{\tau}$, we have
+$\int\limits_{v\asymp 1}\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}|R(v,a)|^{4}\>\mathrm{d}v=\int\limits_{|\tau|\ll 1}\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}\bigg|\sum_{(t,\chi)\in W}e^{it\tau}\chi(a)\bigg|^{4}e^{\tau}\>\mathrm{d}\tau.$
+Let $\psi(\tau)$ be a smooth bump function supported on $|\tau|\ll 1$ such that $\psi(\tau/(qT)^{\epsilon})$ majorizes the range of integration. It follows that the above expression is bounded by
+$\displaystyle\leq\int\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}\psi\bigg(\frac{\tau}{(qT)^{\epsilon}}\bigg)\bigg|\sum_{(t,\chi)\in W}e^{it\tau}\chi(a)\bigg|^{4}e^{\tau}\>\mathrm{d}\tau$
+$\displaystyle=\sum_{\begin{subarray}{c}(t_{i},\chi_{i})\in W\\
+1\leq i\leq 4\end{subarray}}\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}\int\psi\bigg(\frac{\tau}{(qT)^{\epsilon}}\bigg)e^{i\tau(t_{1}+t_{2}-t_{3}-t_{4})}\chi_{1}(a)\chi_{2}(a)\overline{\chi}_{3}(a)\overline{\chi}_{4}(a)\>\mathrm{d}\tau$
+$\displaystyle=\sum_{\begin{subarray}{c}(t_{i},\chi_{i})\in W\\
+1\leq i\leq 4\end{subarray}}\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}(qT)^{\epsilon}\hat{\psi}\bigg(\frac{(qT)^{\epsilon}(t_{3}+t_{4}-t_{1}-t_{2})}{2\pi}\bigg)\chi_{1}(a)\chi_{2}(a)\overline{\chi}_{3}(a)\overline{\chi}_{4}(a)$
+$\displaystyle=\sum_{\begin{subarray}{c}(t_{i},\chi_{i})\in W,\,1\leq i\leq 4\\
+\chi_{1}\chi_{2}=\chi_{3}\chi_{4}\end{subarray}}(qT)^{\epsilon}\hat{\psi}\bigg(\frac{(qT)^{\epsilon}(t_{3}+t_{4}-t_{1}-t_{2})}{2\pi}\bigg)\phi(q).$
+The last line follows by the orthogonality of characters. Due to the rapid decay of $\hat{\psi}$, the summation can be restricted to $|t_{1}+t_{2}-t_{3}-t_{4}|\leq 1$, incurring an error of $O_{\epsilon}((qT)^{-100})$. The proof is then completed by observing that the remaining terms contribute $\lessapprox\phi(q)E(W)$. ∎
+10. Energy bound
+We recall the definition of the energy for a finite set $W$ of pairs $(t,\chi)$:
+$E(W):=\#\{(t_{1},\chi_{1}),(t_{2},\chi_{2}),(t_{3},\chi_{3}),(t_{4},\chi_{4})\in W:|t_{1}+t_{2}-t_{3}-t_{4}|\leq 1,\chi_{1}\chi_{2}=\chi_{3}\chi_{4}\}.$
+The goal of this section is to establish the following bound for the energy of $W$. Our approach is based on Heath-Brown’s bound for double zeta sums.   Theorem 10.1 (Heath-Brown, [6]).
+Let $\mathcal{T}$ be a set of pairs $(t,\chi)$, where $\chi$ is a primitive character modulo $q$ and $t$ is a real number with $|t|\leq T$ such that for $(t,\chi)\neq(t^{\prime},\chi^{\prime})$ either $\chi\neq\chi^{\prime}$ or $|t-t^{\prime}|\geq 1$. Then
+$\sum_{\begin{subarray}{c}(t_{1},\chi_{1}),(t_{2},\chi_{2})\in\mathcal{T}\end{subarray}}\bigg|\sum_{n\sim N}c_{n}\chi_{1}(n)\overline{\chi}_{2}(n)n^{i(t_{1}-t_{2})}\bigg|^{2}\lessapprox(|\mathcal{T}|N^{2}+|\mathcal{T}|^{2}N+|\mathcal{T}|^{\frac{5}{4}}(qT)^{\frac{1}{2}}N)\max_{n\sim N}|c_{n}|^{2}.$
+We aim to prove the following bound:   Proposition 10.2.
+Let
+$D_{N}(t,\chi)=\sum_{N<n\leq 2N}a_{n}\chi(n)n^{it},$
+where $\chi$ is a primitive character modulo $q$ and $|a_{n}|\leq 1$. Suppose that $W$ is a finite set of pairs $(t,\chi)$, where $|t|\leq T$ and for $(t,\chi)\neq(t^{\prime},\chi^{\prime})$ either $\chi\neq\chi^{\prime}$ or $|t-t^{\prime}|\geq(qT)^{\epsilon}$. Assume that
+$|D_{N}(t,\chi)|\geq N^{\sigma}/6$
+for all $(t,\chi)\in W$ and $(qT)^{2/3}/2\leq N\leq qT$. Assume that either $|W|\geq(qT)^{\frac{2}{3}}$ or that $E(W)^{\frac{1}{8}}N\geq(qT)^{\frac{1}{2}}|W|^{\frac{5}{8}}$. Then we have
+$E(W)\lessapprox_{\epsilon}|W|N^{4-4\sigma}+|W|^{21/8}(qT)^{1/4}N^{1-2\sigma}+|W|^{3}N^{1-2\sigma}.$      Remark 10.3.
+The extra assumption allows us to weaken the lower bound on $N$; it can be compared to the condition $T^{\frac{3}{4}}<N$ in Guth-Maynard’s Proposition 11.1. For $T>N^{\frac{6}{5}}$, they can use subdivision so weakening this lower bound is not useful for them but is of value in this case.
+Ultimately, we only need an upper bound for $S_{3}$ and this additional assumption does not affect the final bound. Suppose that $|W|<(qT)^{2/3}$ and $E(W)^{1/8}N<(qT)^{1/2}|W|^{5/8}$. Then $(qT)^{2}|W|^{3/2}>qTN|W|^{1/2}E(W)^{1/2}$. Indeed, the second assumption gives $E(W)^{1/2}<(qT)^{2}|W|^{5/2}N^{-4}$, and hence
+$qTN|W|^{1/2}E(W)^{1/2}<(qT)^{3}|W|^{3}N^{-3}<qT|W|^{3}<(qT)^{2}|W|^{3/2}.$
+Here the first strict inequality follows from the lower bound $N\geq(qT)^{2/3}$ in the present range, while the last inequality follows from $|W|<(qT)^{2/3}$. In this case, our argument in Section 11 would imply (cf. (11.2) ) $S_{3}\lessapprox(qT)^{2}|W|^{3/2}$.
+We begin by recalling a result from [5, Lemma 11.3], which provides an upper bound for the pointwise values of a Dirichlet polynomial in terms of an average of its values in a neighborhood of the point.   Lemma 10.4 (Dirichlet polynomials do not vary too quickly).
+We have
+$|D_{N}(t,\chi)|\lessapprox\int_{|u-t|\lessapprox 1}|D_{N}(u,\chi)|\>\mathrm{d}u+O((qT)^{-100}).$
+The following lemma establishes that the energy of $W$ can be bounded in terms of the discrete third moment of $R$.   Lemma 10.5.
+We have
+$E(W)\lessapprox N^{-2\sigma}\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N\\
+(n_{1}n_{2},q)=1\end{subarray}}\bigg|R\bigg(\frac{n_{1}}{n_{2}},n_{1}n_{2}^{-1}\bigg)\bigg|^{3},$      Proof.
+Since $|D_{N}(t)|=|\sum_{n\sim N}a_{n}\chi(n)n^{it}|\geq N^{\sigma}$ for $(t,\chi)\in W$, we see that
+$E(W)\ll N^{-2\sigma}\sum_{\begin{subarray}{c}(t_{i},\chi_{i})\in W,\,1\leq i\leq 4\\
+|t_{1}+t_{2}-t_{3}-t_{4}|\leq 1\\
+\chi_{1}\chi_{2}=\chi_{3}\chi_{4}\end{subarray}}|D_{N}(t_{4},\chi_{4})|^{2}.$
+By Lemma 10.4 and Cauchy-Schwarz, if $|t_{1}+t_{2}-t_{3}-t_{4}|\leq 1$ and $\chi_{1}\chi_{2}=\chi_{3}\chi_{4}$ we have
+$\displaystyle|D_{N}(t_{4},\chi_{4})|^{2}$ $\displaystyle\lessapprox\int_{|u-t_{4}|\lessapprox 1}|D_{N}(u,\chi_{1}\chi_{2}\overline{\chi}_{3})|^{2}\>\mathrm{d}u+O((qT)^{-100})$
+$\displaystyle\lessapprox\int_{|u-(t_{1}+t_{2}-t_{3})|\lessapprox 1}|D_{N}(u,\chi_{1}\chi_{2}\overline{\chi}_{3})|^{2}\>\mathrm{d}u+O((qT)^{-100}).$
+In view of the condition satisfied by the set $W$, given $(t_{i},\chi_{i})\in W$ for $1\leq i\leq 3$, there exists at most one choice of $(t_{4},\chi_{4})\in W$ such that $|t_{1}+t_{2}-t_{3}-t_{4}|\leq 1$ and $\chi_{1}\chi_{2}=\chi_{3}\chi_{4}$. Therefore, we have
+$\displaystyle E(W)$ $\displaystyle\lessapprox N^{-2\sigma}\sum_{\begin{subarray}{c}(t_{i},\chi_{i})\in W\\
+1\leq i\leq 3\end{subarray}}\int_{|s|\lessapprox 1}|D_{N}(t_{1}+t_{2}-t_{3}-s,\chi_{1}\chi_{2}\overline{\chi}_{3})|^{2}\>\mathrm{d}s+O((qT)^{-50})$
+$\displaystyle=N^{-2\sigma}\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N\\
+(n_{1}n_{2},q)=1\end{subarray}}a_{n_{1}}\overline{a}_{n_{2}}\int_{|s|\lessapprox 1}R\bigg(\frac{n_{1}}{n_{2}},n_{1}n_{2}^{-1}\bigg)^{2}R\bigg(\frac{n_{2}}{n_{1}},n_{2}n_{1}^{-1}\bigg)\bigg(\frac{n_{2}}{n_{1}}\bigg)^{is}\>\mathrm{d}s+O((qT)^{-50})$
+Thus we have
+$\displaystyle E(W)\lessapprox N^{-2\sigma}\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N,\\
+(n_{1}n_{2},q)=1\end{subarray}}\bigg|R\bigg(\frac{n_{1}}{n_{2}},n_{1}n_{2}^{-1}\bigg)\bigg|^{3},$
+since $|a_{n}|\leq 1$. ∎
+Next, we derive bounds for the discrete second and fourth moments of $R$, leveraging Heath-Brown’s theorem (see Theorem 10.1).   Lemma 10.6.
+For any $M\geq 1$, we have
+$\sum_{\begin{subarray}{c}n_{1},n_{2}\sim M\\
+(n_{1}n_{2},q)=1\end{subarray}}\bigg|R\bigg(\frac{n_{1}}{n_{2}},n_{1}n_{2}^{-1}\bigg)\bigg|^{2}\lessapprox|W|M^{2}+|W|^{2}M+|W|^{5/4}(qT)^{1/2}M.$      Proof.
+We have
+$\displaystyle\sum_{\begin{subarray}{c}n_{1},n_{2}\sim M\\
+(n_{1}n_{2},q)=1\end{subarray}}\bigg|R\bigg(\frac{n_{1}}{n_{2}},n_{1}n_{2}^{-1}\bigg)\bigg|^{2}$ $\displaystyle=\sum_{\begin{subarray}{c}n_{1},n_{2}\sim M\\
+(n_{1}n_{2},q)=1\end{subarray}}\bigg|\sum_{(t,\chi)\in W}\bigg(\frac{n_{1}}{n_{2}}\bigg)^{it}\chi(n_{1})\overline{\chi}(n_{2})\bigg|^{2}$
+$\displaystyle=\sum_{\begin{subarray}{c}(t_{1},\chi_{1}),(t_{2},\chi_{2})\in W\end{subarray}}\bigg|\sum_{n\sim M}n^{i(t_{1}-t_{2})}\chi_{1}\overline{\chi}_{2}(n)\bigg|^{2}.$
+Applying Theorem 10.1 yields the desired result. ∎    Lemma 10.7.
+For any $M\geq 1$, we have
+$\sum_{\begin{subarray}{c}n_{1},n_{2}\sim M\\
+(n_{1}n_{2},q)=1\end{subarray}}\bigg|R\bigg(\frac{n_{1}}{n_{2}},n_{1}n_{2}^{-1}\bigg)\bigg|^{4}\lessapprox E(W)M^{2}+|W|^{4}M+E(W)^{3/4}|W|(qT)^{1/2}M.$      Proof.
+We define the set
+$U_{B,q_{1}}:=\{(u,\chi):\#\{(t_{1},\chi_{1}),(t_{2},\chi_{2})\in W:\lfloor t_{1}-t_{2}\rfloor=u,\chi_{1}\overline{\chi}_{2}=\chi\}\sim B,\text{cond}(\chi)=q_{1}\},$
+where $\text{cond}(\chi)$ is the conductor of $\chi$. Clearly, $U_{B,q_{1}}$ is empty if $B<1/2$ or if $B>|W|$. Therefore, by the Cauchy-Schwarz inequality and the divisor bound, we deduce that
+$\displaystyle|R(x,a)|^{4}$ $\displaystyle=\bigg|\sum_{\begin{subarray}{c}(t_{1},\chi_{1}),(t_{2},\chi_{2})\in W\end{subarray}}x^{i(t_{1}-t_{2})}\chi_{1}(a)\overline{\chi}_{2}(a)\bigg|^{2}$
+$\displaystyle=\bigg|\sum_{q_{1}|q}\sum_{\begin{subarray}{c}B=2^{j}\\
+j\geq-1\end{subarray}}\sum_{(u,\chi)\in U_{B,q_{1}}}\sum_{\begin{subarray}{c}(t_{1},\chi_{1}),(t_{2},\chi_{2})\in W\\
+\lfloor t_{1}-t_{2}\rfloor=u,\,\chi_{1}\overline{\chi}_{2}=\chi\end{subarray}}x^{i(t_{1}-t_{2})}\chi(a)\bigg|^{2}$
+$\displaystyle\lessapprox\sum_{q_{1}|q}\sum_{B=2^{j}\leq|W|}\bigg|\sum_{(u,\chi)\in U_{B,q_{1}}}\sum_{\begin{subarray}{c}(t_{1},\chi_{1}),(t_{2},\chi_{2})\in W\\
+\lfloor t_{1}-t_{2}\rfloor=u,\,\chi_{1}\overline{\chi}_{2}=\chi\end{subarray}}x^{i(t_{1}-t_{2})}\chi(a)\bigg|^{2}.$
+Taking $x=n_{1}/n_{2}$, $a=n_{1}n_{2}^{-1}$ and summing over $n_{1},n_{2}\sim M$, $(n_{1}n_{2},q)=1$ then gives
+$\displaystyle\sum_{\begin{subarray}{c}n_{1},n_{2}\sim M,\\
+(n_{1}n_{2},q)=1\end{subarray}}\bigg|R\bigg(\frac{n_{1}}{n_{2}},n_{1}n_{2}^{-1}\bigg)\bigg|^{4}\lessapprox\sup_{\begin{subarray}{c}B\leq|W|\\
+q\mid q_{1}\end{subarray}}\sum_{\begin{subarray}{c}n_{1},n_{2}\sim M,\\
+(n_{1}n_{2},q)=1\end{subarray}}\bigg|\sum_{(u,\chi)\in U_{B,q_{1}}}\sum_{\begin{subarray}{c}(t_{1},\chi_{1}),(t_{2},\chi_{2})\in W\\
+\lfloor t_{1}-t_{2}\rfloor=u,\,\chi_{1}\overline{\chi}_{2}=\chi\end{subarray}}\bigg(\frac{n_{1}}{n_{2}}\bigg)^{i(t_{1}-t_{2})}\chi(n_{1})\overline{\chi}(n_{2})\bigg|^{2}.$
+Expanding the square, we find that the right hand side is bounded by
+$\displaystyle\lessapprox\sup_{\begin{subarray}{c}B\leq|W|\\
+q\mid q_{1}\end{subarray}}\sum_{\begin{subarray}{c}(u^{\prime},\chi^{\prime})\in U_{B,q_{1}}\\
+(u^{\prime\prime},\chi^{\prime\prime})\in U_{B,q_{1}}\end{subarray}}\sum_{\begin{subarray}{c}(t_{1},\chi_{1}),(t_{3},\chi_{3})\in W\\
+\lfloor t_{1}-t_{3}\rfloor=u^{\prime},\,\chi_{1}\overline{\chi}_{3}=\chi^{\prime}\end{subarray}}\sum_{\begin{subarray}{c}(t_{2},\chi_{2}),(t_{4},\chi_{4})\in W\\
+\lfloor t_{2}-t_{4}\rfloor=u^{\prime\prime},\,\chi_{2}\overline{\chi}_{4}=\chi^{\prime\prime}\end{subarray}}\sup_{|s|\ll 1}\bigg|\sum_{n\sim M}n^{i(u^{\prime}-u^{\prime\prime}+s)}\chi^{\prime}(n)\overline{\chi^{\prime\prime}}(n)\bigg|^{2}$
+$\displaystyle\lessapprox\sup_{\begin{subarray}{c}B\leq|W|\\
+q\mid q_{1}\end{subarray}}B^{2}\sum_{\begin{subarray}{c}(u^{\prime},\chi^{\prime})\in U_{B,q_{1}}\\
+(u^{\prime\prime},\chi^{\prime\prime})\in U_{B,q_{1}}\end{subarray}}\sup_{|s|\ll 1}\bigg|\sum_{n\sim M}n^{i(u^{\prime}-u^{\prime\prime}+s)}\chi^{\prime}(n)\overline{\chi^{\prime\prime}}(n)\bigg|^{2}$
+$\displaystyle=\sup_{\begin{subarray}{c}B\leq|W|\\
+q\mid q_{1}\end{subarray}}B^{2}\sum_{\begin{subarray}{c}(u^{\prime},\chi^{\prime})\in U^{*}_{B,q_{1}}\\
+(u^{\prime\prime},\chi^{\prime\prime})\in U^{*}_{B,q_{1}}\end{subarray}}\sup_{|s|\ll 1}\bigg|\sum_{n\sim M}n^{i(u^{\prime}-u^{\prime\prime}+s)}\chi_{0}(n)\chi^{\prime}(n)\overline{\chi^{\prime\prime}}(n)\bigg|^{2},$
+where $U^{*}_{B,q_{1}}:=\{(u,\chi^{*}):\chi^{*}\ \text{is primitive},(u,\chi_{0}\chi^{*})\in U_{B,q_{1}}\}$ and $\chi_{0}$ denotes the principal character modulo $q$. In the above, with Lemma 10.4, we replace the supremum with an integral and then apply Theorem 10.1 which gives the upper bound
+$\displaystyle\lessapprox\sup_{\begin{subarray}{c}B\leq|W|\\
+q\mid q_{1}\end{subarray}}B^{2}\int_{|t|\lessapprox 1}\sum_{\begin{subarray}{c}(u^{\prime},\chi^{\prime})\in U^{*}_{B,q_{1}}\\
+(u^{\prime\prime},\chi^{\prime\prime})\in U^{*}_{B,q_{1}}\end{subarray}}\bigg|\sum_{n\sim M}n^{i(u^{\prime}-u^{\prime\prime}+t)}\chi_{0}(n)\chi^{\prime}(n)\overline{\chi^{\prime\prime}}(n)\bigg|^{2}\>\mathrm{d}t+O(B^{2}|U^{*}_{B,q_{1}}|^{2}(qT)^{-100})$
+$\displaystyle\lessapprox\sup_{q_{1}|q}\sup_{B\leq|W|}B^{2}(M^{2}|U^{*}_{B,q_{1}}|+|U^{*}_{B,q_{1}}|^{2}M+(q_{1}T)^{1/2}|U^{*}_{B,q_{1}}|^{5/4}M).$
+Notice that $B|U^{*}_{B,q_{1}}|\leq|W|^{2}$ and $B^{2}|U^{*}_{B,q_{1}}|\leq E(W)$. Thus, we conclude that
+$\sum_{\begin{subarray}{c}n_{1},n_{2}\sim M,\\
+(n_{1}n_{2},q)=1\end{subarray}}\bigg|R\bigg(\frac{n_{1}}{n_{2}},n_{1}n_{2}^{-1}\bigg)\bigg|^{4}\lessapprox E(W)M^{2}+|W|^{4}M+E(W)^{3/4}|W|(qT)^{1/2}M,$
+which completes the proof. ∎
+An upper bound for $\sum_{n_{1},n_{2}}|R(\frac{n_{1}}{n_{2}},n_{1}n_{2}^{-1})|^{3}$ can be readily established using the Cauchy-Schwarz inequality in conjunction with the above two lemmas. However, as noted in [5, p. 42], a sharper estimate can be obtained by first splitting the sum according to the size of $(n_{1},n_{2})$ and then evaluating the resulting contributions separately. To handle the sum involving terms with small $(n_{1},n_{2})$, we rely on the following lemma, which indicates that for $v\asymp 1$, $|R(v,a)|$ is morally locally constant at scale $1/T$.   Lemma 10.8.
+For $v\in[1/C,C]$ with a fixed constant $C>1$ and $(a,q)=1$, we have
+$|R(v,a)|\ll_{\epsilon,C}T\int_{|v^{\prime}-v|\leq T^{\epsilon}/T}|R(v^{\prime},a)|\>\mathrm{d}v^{\prime}+O(T^{-100}).$      Proof.
+Recall that $W$ is a set of pairs $(t,\chi)$ where $|t|\leq T$. Let $\psi$ be a smooth bump which is $1$ on $[-1,1]$. We then have, by the Fourier inversion formula,
+$\displaystyle R(v,a)$ $\displaystyle=\sum_{(t,\chi)\in W}e^{it\log v}\chi(a)=\sum_{(t,\chi)\in W}\psi\bigg(\frac{t}{T}\bigg)e^{it\log v}\chi(a)=\int_{\mathbb{R}}\hat{\psi}(\xi)\sum_{(t,\chi)\in W}e^{it(\log v+2\pi\xi/T)}\chi(a)\>\mathrm{d}\xi.$
+As $\hat{\psi}$ decreases rapidly, we may restrict the integral to $|\xi|\leq\frac{T^{\epsilon}}{4\pi C}$ at the cost of an $O_{\epsilon,C}(T^{-100})$ error term. By performing the change of variables $\log v+2\pi\xi/T=\log v^{\prime}$, it follows that
+$\displaystyle\bigg|\int\limits_{|\xi|\leq\frac{T^{\epsilon}}{4\pi C}}\hat{\psi}(\xi)\sum_{(t,\chi)\in W}e^{it(\log v+2\pi\xi/T)}\chi(a)\>\mathrm{d}\xi\bigg|$ $\displaystyle=\bigg|\int\limits_{|\log v^{\prime}-\log v|\leq\frac{T^{\epsilon}}{2CT}}\hat{\psi}\bigg(\frac{(\log v^{\prime}-\log v)T}{2\pi}\bigg)R(v^{\prime},a)\>\frac{T\mathrm{d}v^{\prime}}{2\pi v^{\prime}}\bigg|$
+$\displaystyle\ll_{C}T\int_{|v^{\prime}-v|\leq\frac{T^{\epsilon}}{T}}|R(v^{\prime},a)|\>\mathrm{d}v^{\prime}.$
+In the final step, we utilized the estimate
+$|v^{\prime}-v|=|v(e^{(\log v^{\prime}-\log v)}-1)|\leq 2C|\log v^{\prime}-\log v|,$
+along with the bound $|\hat{\psi}|\ll 1$. Gathering these results yields the desired conclusion. ∎    Lemma 10.9 (Small GCD terms).
+We have
+$\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N,\\
+(n_{1}n_{2},q)=1\\
+(n_{1},n_{2})\leq D\end{subarray}}\bigg|R\bigg(\frac{n_{1}}{n_{2}},n_{1}n_{2}^{-1}\bigg)\bigg|^{3}\lessapprox_{\epsilon}(DqT+N^{2})|W|^{1/2}E(W)^{1/2}.$     Proof.
+Let $d=(n_{1},n_{2})$ and $n_{1}=n_{1}^{\prime}d$, $n_{2}=n_{2}^{\prime}d$ for some $n_{1}^{\prime},n_{2}^{\prime}\sim N/d$ with $(n_{1}^{\prime},n_{2}^{\prime})=1$. It follows from Lemma 10.8 that, for $(a,q)=1$,
+$\displaystyle\sum_{\begin{subarray}{c}n_{1}^{\prime},n_{2}^{\prime}\sim N/d,\\
+(n_{1}^{\prime}n_{2}^{\prime},q)=(n_{1}^{\prime},n_{2}^{\prime})=1\\
+n_{1}^{\prime}n_{2}^{\prime-1}\equiv a\bmod q\end{subarray}}\bigg|R\bigg(\frac{n_{1}^{\prime}}{n_{2}^{\prime}},n_{1}^{\prime}n_{2}^{\prime-1}\bigg)\bigg|^{3}$ $\displaystyle\lessapprox\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N/d,\\
+(n_{1}^{\prime}n_{2}^{\prime},q)=(n_{1}^{\prime},n_{2}^{\prime})=1\\
+n_{1}^{\prime}n_{2}^{\prime-1}\equiv a\bmod q\end{subarray}}T\int_{|v-\frac{n_{1}^{\prime}}{n_{2}^{\prime}}|\leq\frac{T^{\epsilon}}{T}}|R(v,a)|^{3}\>\mathrm{d}v+O(N^{2}T^{-100})$
+(10.1)   $\displaystyle=T\int_{|v|\asymp 1}|R(v,a)|^{3}\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N/d,\\
+(n_{1}^{\prime}n_{2}^{\prime},q)=(n_{1}^{\prime},n_{2}^{\prime})=1\\
+n_{1}^{\prime}n_{2}^{\prime-1}\equiv a\bmod q\\
+|\frac{n_{1}^{\prime}}{n_{2}^{\prime}}-v|\leq\frac{T^{\epsilon}}{T}\end{subarray}}1\>\mathrm{d}v+O(N^{2}T^{-100}).$
+If we write $n_{2}^{\prime}=n_{1}^{\prime}a^{-1}+q\ell^{\prime}$, $n_{2}^{\prime\prime}=n_{1}^{\prime\prime}a^{-1}+q\ell^{\prime\prime}$, then the condition $n_{1}^{\prime}/n_{2}^{\prime}\neq n_{1}^{\prime\prime}/n_{2}^{\prime\prime}$ implies
+$\displaystyle\bigg|\frac{n_{1}^{\prime}}{n_{1}^{\prime}a^{-1}+q\ell^{\prime}}-\frac{n_{1}^{\prime\prime}}{n_{1}^{\prime\prime}a^{-1}+q\ell^{\prime\prime}}\bigg|=\bigg|\frac{q(n_{1}^{\prime}\ell^{\prime\prime}-n_{1}^{\prime\prime}\ell^{\prime})}{(n_{1}^{\prime}a^{-1}+q\ell^{\prime})(n_{1}^{\prime\prime}a^{-1}+q\ell^{\prime\prime})}\bigg|\geq\frac{q}{n_{2}^{\prime}n_{2}^{\prime\prime}}\gg qd^{2}/N^{2}.$
+Hence, the fractions $n_{1}^{\prime}/n_{2}^{\prime}$ that appear in the inner sum are $qd^{2}/N^{2}$-separated. This separation enables us to bound the inner sum in (10.1) by $\lessapprox 1+N^{2}/(qTd^{2})$. Summing over $d\leq D$ and $a\bmod q$ gives
+$\displaystyle\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N,\\
+(n_{1}n_{2},q)=1\\
+(n_{1},n_{2})\leq D\end{subarray}}\bigg|R\bigg(\frac{n_{1}}{n_{2}},n_{1}n_{2}^{-1}\bigg)\bigg|^{3}=\sum_{d\leq D}\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N/d,\\
+(n_{1}^{\prime}n_{2}^{\prime},q)=(n_{1}^{\prime},n_{2}^{\prime})=1\\
+n_{1}^{\prime}n_{2}^{\prime-1}\equiv a\bmod q\end{subarray}}\bigg|R\bigg(\frac{n_{1}^{\prime}}{n_{2}^{\prime}},n_{1}^{\prime}n_{2}^{\prime-1}\bigg)\bigg|^{3}$
+Thus by (10.1), we have that
+$\displaystyle\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N,\\
+(n_{1}n_{2},q)=1\\
+(n_{1},n_{2})\leq D\end{subarray}}\bigg|R\bigg(\frac{n_{1}}{n_{2}},n_{1}n_{2}^{-1}\bigg)\bigg|^{3}$ $\displaystyle\lessapprox\sum_{d\leq D}\bigg(T+\frac{N^{2}}{d^{2}q}\bigg)\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}\int_{|v|\asymp 1}|R(v,a)|^{3}\>\mathrm{d}v+O(N^{2}T^{-100})$
+(10.2)   $\displaystyle\lessapprox\bigg(DT+\frac{N^{2}}{q}\bigg)\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}\int_{|v|\asymp 1}|R(v,a)|^{3}\>\mathrm{d}v+O(N^{2}T^{-100}).$
+We may bound the third moment by Cauchy-Schwarz and Lemmas 9.1 and 9.2,
+$\displaystyle\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}\int_{|v|\asymp 1}|R(v,a)|^{3}\>\mathrm{d}v$ $\displaystyle\leq\bigg(\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}\int_{|v|\asymp 1}|R(v,a)|^{2}\>\mathrm{d}v\bigg)^{1/2}\bigg(\sum_{\begin{subarray}{c}a\bmod q\\
+(a,q)=1\end{subarray}}\int_{|v|\asymp 1}|R(v,a)|^{4}\>\mathrm{d}v\bigg)^{1/2}$
+$\displaystyle\lessapprox_{\epsilon}q|W|^{1/2}E(W)^{1/2}$
+Putting this into (10.2), we get
+$\displaystyle\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N,\\
+(n_{1}n_{2},q)=1\\
+(n_{1},n_{2})\leq D\end{subarray}}\bigg|R\bigg(\frac{n_{1}}{n_{2}},n_{1}n_{2}^{-1}\bigg)\bigg|^{3}\lessapprox_{\epsilon}(DqT+N^{2})|W|^{1/2}E(W)^{1/2}.$
+This completes the proof. ∎
+To make $DqT=N^{2}$, we choose $D=N^{2}/(qT)$. Substituting this into the lemma, we obtain:
+(10.3)  $\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N,\\
+(n_{1}n_{2},q)=1\\
+(n_{1},n_{2})\leq D\end{subarray}}\bigg|R\bigg(\frac{n_{1}}{n_{2}},n_{1}n_{2}^{-1}\bigg)\bigg|^{3}\lessapprox N^{2}|W|^{1/2}E(W)^{1/2}.$     Lemma 10.10 (Large GCD terms).
+Let $D=N^{2}/(qT)$ and $N\geq(qT)^{2/3}/2$. Assume that either $|W|\geq(qT)^{\frac{2}{3}}$ or that $E(W)^{\frac{1}{8}}N\geq(qT)^{\frac{1}{2}}|W|^{\frac{5}{8}}$. Then we have
+$\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N,\\
+(n_{1}n_{2},q)=1\\
+(n_{1},n_{2})\geq D\end{subarray}}\bigg|R\bigg(\frac{n_{1}}{n_{2}},n_{1}n_{2}^{-1}\bigg)\bigg|^{3}\lessapprox N|W|^{3}+N(qT)^{1/4}|W|^{21/8}+E(W)^{1/2}|W|^{1/2}N^{2}.$     Proof.
+As in the previous lemma, we let $d=(n_{1},n_{2})$ and $n_{1}=n_{1}^{\prime}d$, $n_{2}=n_{2}^{\prime}d$. By the Cauchy-Schwarz inequality, we have
+$\displaystyle\sum_{\begin{subarray}{c}n_{1}^{\prime},n_{2}^{\prime}\sim N/d,\\
+(n_{1}^{\prime}n_{2}^{\prime},q)=1\end{subarray}}\bigg|R\bigg(\frac{n_{1}}{n_{2}},n_{1}n_{2}^{-1}\bigg)\bigg|^{3}\leq\bigg(\sum_{\begin{subarray}{c}n_{1}^{\prime},n_{2}^{\prime}\sim N/d,\\
+(n_{1}^{\prime}n_{2}^{\prime},q)=1\end{subarray}}\bigg|R\bigg(\frac{n_{1}}{n_{2}},n_{1}n_{2}^{-1}\bigg)\bigg|^{4}\bigg)^{1/2}\bigg(\sum_{\begin{subarray}{c}n_{1}^{\prime},n_{2}^{\prime}\sim N/d,\\
+(n_{1}^{\prime}n_{2}^{\prime},q)=1\end{subarray}}\bigg|R\bigg(\frac{n_{1}}{n_{2}},n_{1}n_{2}^{-1}\bigg)\bigg|^{2}\bigg)^{1/2}.$
+Applying Lemmas 10.6 and 10.7 yields
+$\displaystyle\sum_{\begin{subarray}{c}n_{1}^{\prime},n_{2}^{\prime}\sim N/d,\\
+(n_{1}^{\prime}n_{2}^{\prime},q)=1\end{subarray}}\bigg|R\bigg(\frac{n_{1}}{n_{2}},n_{1}n_{2}^{-1}\bigg)\bigg|^{3}\lessapprox$ $\displaystyle\bigg(\frac{|W|N^{2}}{d^{2}}+\frac{|W|^{2}N}{d}+\frac{|W|^{5/4}(qT)^{1/2}N}{d}\bigg)^{1/2}$
+$\displaystyle\cdot$ $\displaystyle\bigg(\frac{E(W)N^{2}}{d^{2}}+\frac{|W|^{4}N}{d}+\frac{E(W)^{3/4}|W|(qT)^{1/2}N}{d}\bigg)^{1/2}.$
+By summing over $d\geq D$ and using Cauchy-Schwarz, we arrive at
+$\displaystyle\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N,\\
+(n_{1}n_{2},q)=1\\
+(n_{1},n_{2})\geq D\end{subarray}}\bigg|R\bigg(\frac{n_{1}}{n_{2}},n_{1}n_{2}^{-1}\bigg)\bigg|^{3}\lessapprox$ $\displaystyle\bigg(\frac{|W|N^{2}}{D}+|W|^{2}N+|W|^{5/4}(qT)^{1/2}N\bigg)^{1/2}$
+$\displaystyle\cdot$ $\displaystyle\bigg(\frac{E(W)N^{2}}{D}+|W|^{4}N+E(W)^{3/4}|W|(qT)^{1/2}N\bigg)^{1/2}.$
+Since $N\geq(qT)^{1/2}$ and $D=N^{2}/(qT)$, we have $|W|^{5/4}(qT)^{1/2}N\gg|W|qT=|W|N^{2}/D$. Consequently, the first term in the first factor can be ignored. Thus, the above expression is bounded by
+$\lessapprox(|W|^{2}N+|W|^{5/4}(qT)^{1/2}N)^{1/2}(E(W)qT+|W|^{4}N+E(W)^{3/4}|W|(qT)^{1/2}N)^{1/2}.$
+We split into cases based on whether $|W|>(qT)^{2/3}$ or not.
+Case $|W|\geq(qT)^{2/3}$: We observe that $|W|^{2}N\geq|W|^{5/4}(qT)^{1/2}N$ and so the first factor is dominated by $|W|^{2}N$. On the other hand, noting that
+$N|W|^{4}\geq N|W|^{13/4}(qT)^{1/2}\geq E(W)^{3/4}|W|(qT)^{1/2}N$
+and
+$N|W|^{4}\gg|W|^{3}qT\geq E(W)qT,$
+the second factor is dominated by $N|W|^{4}$. Thus, we conclude that
+(10.4)  $\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N,\\
+(n_{1}n_{2},q)=1\\
+(n_{1},n_{2})\geq D\end{subarray}}\bigg|R\bigg(\frac{n_{1}}{n_{2}},n_{1}n_{2}^{-1}\bigg)\bigg|^{3}\lessapprox N|W|^{3}.$
+Case $|W|<(qT)^{2/3}$: As $|W|^{2}N\leq|W|^{5/4}(qT)^{1/2}N$, the first factor is dominated by $|W|^{5/4}(qT)^{1/2}N$. For the second factor, we observe that $E(W)^{3/4}|W|(qT)^{1/2}N>E(W)qT$. Thus, it follows that
+$\displaystyle\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N,\\
+(n_{1}n_{2},q)=1\\
+(n_{1},n_{2})\geq D\end{subarray}}\bigg|R\bigg(\frac{n_{1}}{n_{2}},n_{1}n_{2}^{-1}\bigg)\bigg|^{3}$ $\displaystyle\lessapprox(|W|^{5/4}(qT)^{1/2}N)^{1/2}(|W|^{4}N+E(W)^{3/4}|W|(qT)^{1/2}N)^{1/2}$
+$\displaystyle\lessapprox N(qT)^{1/4}|W|^{21/8}+E(W)^{1/2}|W|^{1/2}N^{2}\bigg(\frac{(qT)^{1/2}|W|^{5/8}}{E(W)^{1/8}N}\bigg).$
+Notice that, in this case, our assumption gives $E(W)^{1/8}N\geq(qT)^{1/2}|W|^{5/8}$. Consequently, the final term in the preceding inequality is $O(E(W)^{1/2}|W|^{1/2}N^{2})$. We therefore obtain
+(10.5)  $\displaystyle\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N,\\
+(n_{1}n_{2},q)=1\\
+(n_{1},n_{2})\geq D\end{subarray}}\bigg|R\bigg(\frac{n_{1}}{n_{2}},n_{1}n_{2}^{-1}\bigg)\bigg|^{3}\lessapprox N(qT)^{1/4}|W|^{21/8}+E(W)^{1/2}|W|^{1/2}N^{2}.$
+By combining (10.4) and (10.5), we arrive at the desired conclusion, irrespective of the size of $W$. ∎     Proof of Proposition 10.2.
+First, we use Lemma 10.5 to obtain
+$E(W)\lessapprox N^{-2\sigma}\sum_{\begin{subarray}{c}n_{1},n_{2}\sim N,\\
+(n_{1}n_{2},q)=1\end{subarray}}\bigg|R\bigg(\frac{n_{1}}{n_{2}},n_{1}n_{2}^{-1}\bigg)\bigg|^{3}.$
+By splitting the sum based on whether $(n_{1},n_{2})\leq D$ nor not and applying (10.3) and Lemma 10.10, we find
+$E(W)\lessapprox N^{-2\sigma}(N|W|^{3}+N(qT)^{1/4}|W|^{21/8}+E(W)^{1/2}|W|^{1/2}N^{2}).$
+so that
+$E(W)\lessapprox|W|N^{4-4\sigma}+|W|^{21/8}(qT)^{1/4}N^{1-2\sigma}+|W|^{3}N^{1-2\sigma},$
+as required. ∎
+11. $S_{3}$ bound and Proof of main proposition
+In this section we establish the $S_{3}$ bound and complete the proof of Proposition 3.1.
+11.1. $S_{3}$ bound  Proposition 11.1 ($S_{3}$ bound).
+Let $(qT)^{2/3}/2\leq N\leq qT$. Then we have
+$S_{3}\lessapprox(qT)^{2}|W|^{\frac{3}{2}}+qT|W|N^{3-2\sigma}+qT|W|^{2}N^{\frac{3}{2}-\sigma}+(qT)^{\frac{9}{8}}|W|^{\frac{29}{16}}N^{\frac{3}{2}-\sigma}.$      Remark 11.2.
+The terms that set the limitations on our bounds are the first two terms, $(qT)^{2}|W|^{\frac{3}{2}}$ and $qT|W|N^{3-2\sigma}$. The term $qT|W|N^{3-2\sigma}$ also appears in Proposition 6.1, our bound for $S_{2}$.    Proof.
+Recalling Proposition 7.2, we have
+$\displaystyle S_{3}\lessapprox\frac{N^{2}}{q^{2}M_{2}}\int\limits_{v_{1}\in[1/2,2]}\sum_{\begin{subarray}{c}b_{1},b_{2}\bmod q\\
+(b_{1}b_{2},q)=1\end{subarray}}|R(v_{1},b_{1})|\sum_{|m_{i}|\sim M_{i},\,1\leq i\leq 3}\Bigg|\tilde{R}_{M_{2}}\bigg(\frac{m_{1}v_{1}+m_{3}}{m_{2}v_{1}},b_{1}^{-1}b_{2}\bigg)$
+$\displaystyle\cdot\tilde{R}_{M_{2}}\bigg(\frac{m_{1}v_{1}+m_{3}}{m_{2}},b_{2}\bigg)(b_{1}m_{1}-b_{2}m_{2}+m_{3},q)\Bigg|\>\mathrm{d}v_{1}+|W|.$
+Applications of the Cauchy-Schwarz inequality and the second moment bound for $R$ (cf. Lemma 9.1) give
+$S_{3}\lessapprox\frac{N^{2}}{q^{2}M_{2}}S_{3,1}^{1/2}S_{3,2}^{1/2}+|W|,$
+where
+$S_{3,1}:=\int\limits_{v\in[1/2,2]}\sum_{\begin{subarray}{c}b_{1}\bmod q\\
+(b_{1},q)=1\end{subarray}}|R(v,b_{1})|^{2}\>\mathrm{d}v\ll_{\epsilon}\phi(q)|W|,$
+$\displaystyle S_{3,2}:=\int\limits_{v\in[1/2,2]}\sum_{\begin{subarray}{c}b_{1}\bmod q\\
+(b_{1},q)=1\end{subarray}}\Bigg(\sum_{\begin{subarray}{c}b_{2}\bmod q\\
+(b_{2},q)=1\end{subarray}}\sum_{|m_{i}|\sim M_{i}1\leq i\leq 3}\Bigg|\tilde{R}_{M_{2}}\bigg(\frac{m_{1}v+m_{3}}{m_{2}v},b_{1}^{-1}b_{2}\bigg)$
+$\displaystyle\cdot\tilde{R}_{M_{2}}\bigg(\frac{m_{1}v+m_{3}}{m_{2}},b_{2}\bigg)(b_{1}m_{1}-b_{2}m_{2}+m_{3},q)\Bigg|\Bigg)^{2}\>\mathrm{d}v.$
+Using the Cauchy-Schwarz inequality again, we have that
+(11.1)  $S_{3,2}\leq S_{3,3}^{1/2}S_{3,4}^{1/2},$
+where
+$S_{3,3}:=\int_{1/2}^{2}\sum_{\begin{subarray}{c}b_{1}\bmod q\\
+(b_{1},q)=1\end{subarray}}\bigg(\sum_{\begin{subarray}{c}b_{2}\bmod q\\
+(b_{2},q)=1\end{subarray}}\sum_{\begin{subarray}{c}|m_{i}|\sim M_{i}\\
+1\leq i\leq 3\end{subarray}}\bigg|\tilde{R}_{M_{2}}\bigg(\frac{m_{1}v+m_{3}}{m_{2}v},b_{1}^{-1}b_{2}\bigg)\bigg|^{2}(b_{1}m_{1}-b_{2}m_{2}+m_{3},q)\bigg)^{2}\>\mathrm{d}v,$
+$S_{3,4}:=\int_{1/2}^{2}\sum_{\begin{subarray}{c}b_{1}\bmod q\\
+(b_{1},q)=1\end{subarray}}\bigg(\sum_{\begin{subarray}{c}b_{2}\bmod q\\
+(b_{2},q)=1\end{subarray}}\sum_{\begin{subarray}{c}|m_{i}|\sim M_{i}\\
+1\leq i\leq 3\end{subarray}}\bigg|\tilde{R}_{M_{2}}\bigg(\frac{m_{1}v+m_{3}}{m_{2}},b_{2}\bigg)\bigg|^{2}(b_{1}m_{1}-b_{2}m_{2}+m_{3},q)\bigg)^{2}\>\mathrm{d}v.$
+We estimate $S_{3,3}$ and $S_{3,4}$ using Proposition 8.1. To bound $S_{3,4}$, we define $f_{b}(v)=\psi(v)|\tilde{R}_{M_{2}}(v,-b)|^{2}$ for $(b,q)=1$, where $\psi(v)$ is a smooth bump function supported on $v\asymp 1$ and such that $\psi(1)>0$. To bound $S_{3,3}$, we first change variables $u=v^{-1}$ and this yields that $S_{3,3}$ is bounded by
+$\displaystyle\ll\int_{1/2}^{2}\sum_{\begin{subarray}{c}b_{1}\bmod q\\
+(b_{1},q)=1\end{subarray}}\bigg(\sum_{\begin{subarray}{c}b_{2}\bmod q\\
+(b_{2},q)=1\end{subarray}}\sum_{\begin{subarray}{c}|m_{i}|\sim M_{i}\\
+1\leq i\leq 3\end{subarray}}\bigg|\tilde{R}_{M_{2}}\bigg(\frac{m_{1}+m_{3}u}{m_{2}u},b_{1}^{-1}b_{2}\bigg)\bigg|^{2}(b_{1}m_{1}-b_{2}m_{2}+m_{3},q)\bigg)^{2}\mathrm{d}u$
+$\displaystyle=\int_{1/2}^{2}\sum_{\begin{subarray}{c}b_{1}\bmod q\\
+(b_{1},q)=1\end{subarray}}\bigg(\sum_{\begin{subarray}{c}b_{2}\bmod q\\
+(b_{2},q)=1\end{subarray}}\sum_{\begin{subarray}{c}|m_{i}|\sim M_{i}\\
+1\leq i\leq 3\end{subarray}}\bigg|\tilde{R}_{M_{2}}\bigg(\frac{m_{1}+m_{3}u}{m_{2}u},b_{2}\bigg)\bigg|^{2}(b_{1}m_{1}-b_{1}b_{2}m_{2}+m_{3},q)\bigg)^{2}\mathrm{d}u.$
+Note that $(b_{1}m_{1}-b_{1}b_{2}m_{2}+m_{3},q)=(m_{1}-b_{2}m_{2}+b_{1}^{-1}m_{3},q)$ when $(b_{1},q)=1$ and when $b_{1}$ runs through all elements of a reduced residue system, so does $b_{1}^{-1}$. Therefore we have
+$\displaystyle S_{3,3}$ $\displaystyle\ll\int_{1/2}^{2}\sum_{\begin{subarray}{c}b_{1}\bmod q\\
+(b_{1},q)=1\end{subarray}}\bigg(\sum_{\begin{subarray}{c}b_{2}\bmod q\\
+(b_{2},q)=1\end{subarray}}\sum_{\begin{subarray}{c}|m_{i}|\sim M_{i}\\
+1\leq i\leq 3\end{subarray}}\bigg|\tilde{R}_{M_{2}}\bigg(\frac{m_{1}+m_{3}u}{m_{2}u},b_{2}\bigg)\bigg|^{2}(m_{1}-b_{2}m_{2}+b_{1}^{-1}m_{3},q)\bigg)^{2}\mathrm{d}u$
+$\displaystyle=\int_{1/2}^{2}\sum_{\begin{subarray}{c}b_{1}\bmod q\\
+(b_{1},q)=1\end{subarray}}\bigg(\sum_{\begin{subarray}{c}b_{2}\bmod q\\
+(b_{2},q)=1\end{subarray}}\sum_{\begin{subarray}{c}|m_{i}|\sim M_{i}\\
+1\leq i\leq 3\end{subarray}}\bigg|\tilde{R}_{M_{2}}\bigg(\frac{m_{1}+m_{3}u}{m_{2}u},b_{2}\bigg)\bigg|^{2}(m_{1}-b_{2}m_{2}+b_{1}m_{3},q)\bigg)^{2}\mathrm{d}u.$
+Then we use Proposition 8.1 with $f_{b}(u)=\psi(u)|\tilde{R}_{M_{2}}(u,-b)|^{2}$. First, we check that $f_{b}$ has the Fourier decay stated in the proposition. Recalling from (7.5), we have
+$|\tilde{R}_{M_{2}}(u,-b)|^{2}:=\int\limits_{u^{\prime}\in[1/2,\,2]}\frac{NM_{2}}{q}\tilde{\psi}\bigg(\frac{NM_{2}}{q}(u-u^{\prime})\bigg)|R(u^{\prime},-b)|^{2}\>\mathrm{d}u^{\prime}.$
+Notice that $M_{2}\leq(qT)^{\epsilon}qT/N$. By (7.4), it follows that
+$\displaystyle\mathcal{F}\bigg(\frac{NM_{2}}{q}\tilde{\psi}\bigg(\frac{NM_{2}}{q}u\bigg)\bigg)(\xi)=\hat{\tilde{\psi}}\bigg(\frac{q\xi}{NM_{2}}\bigg)$ $\displaystyle=2(qT)^{\epsilon}\hat{\tilde{\psi_{0}}}\bigg(\frac{2(qT)^{\epsilon}q\xi}{NM_{2}}\bigg)$
+$\displaystyle\ll_{j}2(qT)^{\epsilon}\bigg(\frac{NM_{2}}{2(qT)^{\epsilon}q|\xi|}\bigg)^{j}$
+$\displaystyle\ll_{j}(qT)^{\epsilon}\bigg(\frac{NM_{2}}{q|\xi|}\bigg)^{j}.$
+Applying the convolution theorem and noting $\int|R(u,-b)|^{2}\mathbf{1}_{[1/2,2]}(u)\>\mathrm{d}u\ll|W|^{2}$ since $|R(u,-b)|\leq|W|$, we see that
+$\sum_{\begin{subarray}{c}1\leq b\leq q\\
+(b,q)=1\end{subarray}}|\hat{f_{b}}(\xi)|\lessapprox_{j}\phi(q)|W|^{2}\bigg(\frac{NM_{2}}{q|\xi|}\bigg)^{j}.$
+On the other hand, since $|t|\leq T$ for $(t,\chi)\in W$, we have $|R(u^{\prime},1)|^{2}\gg|W|^{2}$ if $u^{\prime}$ is a sufficiently small multiple of $1/T$ away from one. We also have $\tilde{\psi}(\frac{NM_{2}}{q}(1-u^{\prime}))\gg 1$ if $u^{\prime}$ is a sufficiently small multiple of $q/(NM_{2})$ away from one. Since $M_{2}\leq(qT)^{\epsilon}qT/N$ we have that $q/NM_{2}\gtrapprox 1/T$. Therefore, we find from restricting $u^{\prime}$ to a neighbourhood of 1 of width a small multiple of $\min\{1/T,q/(NM_{2})\}$, that
+$f_{q-1}(1)=\psi(1)\int\limits\frac{NM_{2}}{q}\tilde{\psi}\bigg(\frac{NM_{2}}{q}(1-u^{\prime})\bigg)|R(u^{\prime},1)|^{2}\>\mathrm{d}u^{\prime}\gtrapprox\frac{NM_{2}}{qT}|W|^{2}.$
+This implies
+$\sum_{b}|\hat{f_{b}}(\xi)|\lessapprox_{j}\phi(q)|W|^{2}\bigg(\frac{NM_{2}}{q|\xi|}\bigg)^{j}\lessapprox\phi(q)\frac{T}{|\xi|^{j}}\bigg(\frac{NM_{2}}{q}\bigg)^{j-1}f_{q-1}(1)\lessapprox_{j}\phi(q)\frac{T^{j}}{|\xi|^{j}}\sup_{b,u}f_{b}(u).$
+Namely, we have the desired Fourier decay. Applying Proposition 8.1 then gives that $S_{3,3}$ and $S_{3,4}$ are both bounded by
+$\displaystyle\lessapprox\phi(q)M_{2}^{6}\bigg(\int_{\mathbb{R}}\sum_{\begin{subarray}{c}b\bmod q\\
+(b,q)=1\end{subarray}}|\tilde{R}_{M_{2}}(u,-b)|^{2}\psi(u)\>\mathrm{d}u\bigg)^{2}+\phi(q)^{2}M_{2}^{4}\int_{\mathbb{R}}\sum_{\begin{subarray}{c}b\bmod q\\
+(b,q)=1\end{subarray}}|\tilde{R}_{M_{2}}(u,-b)|^{4}\psi(u)^{2}\>\mathrm{d}u$
+This yields, by Lemmas 9.1 and 9.2,
+$\displaystyle S_{3,3},S_{3,4}\lessapprox_{\epsilon}\phi(q)^{3}M_{2}^{6}|W|^{2}+\phi(q)^{3}M_{2}^{4}E(W).$
+The same bound holds for $S_{3,2}$ in view of (11.1). Gathering all these estimates together, we arrive at
+$\displaystyle S_{3}$ $\displaystyle\lessapprox_{\epsilon}\frac{N^{2}}{q^{2}M_{2}}(\phi(q)|W|)^{1/2}\phi(q)^{3/2}(M_{2}^{6}|W|^{2}+M_{2}^{4}E(W))^{1/2}+|W|$
+$\displaystyle\leq N^{2}M_{2}^{2}|W|^{3/2}+N^{2}M_{2}|W|^{1/2}E(W)^{1/2}.$
+Since $M_{2}\lessapprox qT/N$, we get
+(11.2)  $S_{3}\lessapprox(qT)^{2}|W|^{3/2}+qTN|W|^{1/2}E(W)^{1/2}.$
+Finally, inserting the energy bound established in Section 10 (see Proposition 10.2) into the above inequality yields the result. ∎
+11.2. Proof of Proposition 3.1
+Finally, we combine our estimates for $S_{1},S_{2},S_{3}$ to prove Proposition 3.1.   Proof.
+By Proposition 4.6 and (5.2), we have
+$|W|\ll_{\epsilon}N^{2-2\sigma}+N^{1-2\sigma}\bigg(\sum_{\overrightarrow{m}\in\mathbb{Z}^{3}\backslash\{\mathbf{0}\}}I_{\overrightarrow{m}}\bigg)^{1/3}=N^{2-2\sigma}+N^{1-2\sigma}(S_{1}+S_{2}+S_{3})^{1/3}.$
+Substituting the bounds for $S_{1}$, $S_{2}$ and $S_{3}$ (see Proposition 5.1, Proposition 6.1 and Proposition 11.1) into the preceding expression yields
+$\displaystyle|W|^{3}N^{6\sigma-3}$ $\displaystyle\ll_{\epsilon}N^{3}+S_{1}+S_{2}+S_{3}$
+$\displaystyle\lessapprox_{\epsilon}N^{3}+(qT)^{2}|W|^{\frac{3}{2}}+qT|W|N^{3-2\sigma}+qT|W|^{2}N^{\frac{3}{2}-\sigma}+(qT)^{\frac{9}{8}}|W|^{\frac{29}{16}}N^{\frac{3}{2}-\sigma}.$
+Note that the term bounding $S_{2}$, $qT|W|N^{3-2\sigma}$, appears in the bound for $S_{3}$. We rewrite the last inequality as
+$\displaystyle|W|$ $\displaystyle\lessapprox_{\epsilon}N^{2-2\sigma}+(qT)^{\frac{4}{3}}N^{2-4\sigma}+(qT)^{\frac{1}{2}}N^{3-4\sigma}+qTN^{\frac{9}{2}-7\sigma}+(qT)^{\frac{18}{19}}N^{\frac{(72-112\sigma)}{19}}.$
+For $(qT)^{\frac{2}{3}}\leq N\leq(qT)^{\frac{5}{6}}$, the dominant term is
+$\displaystyle|W|\lessapprox_{\epsilon}(qT)^{\frac{4}{3}}N^{2-4\sigma}.$
+For $(qT)^{\frac{5}{6}}\leq N$, the dominant terms are
+$\displaystyle|W|\lessapprox_{\epsilon}N^{2-2\sigma}+(qT)^{\frac{1}{2}}N^{3-4\sigma}.$
+This gives us a final large values estimate of
+$\displaystyle|W|\lessapprox_{\epsilon}N^{2-2\sigma}+(qT)^{\frac{1}{2}}N^{3-4\sigma}+(qT)^{\frac{4}{3}}N^{2-4\sigma},$
+completing the proof of Proposition 3.1. ∎
+12. Application to Dirichlet $L$-functions
+The aim of this section is to establish Theorem 1.2 with the aid of our new large value estimate, Theorem 1.1. Since Theorem 1.2 follows from Ingham’s result (1.4) when $\sigma\leq 0.7$ and Huxley’s result (1.5) when $\sigma\geq 0.8$, we may restrict our attention to the range $\sigma\in[0.7,0.8]$. Furthermore, we can restrict our analysis to primitive characters modulo $q$ as those non-primitive characters can be included by applying our final estimate for all factors of $q$ and summing.
+12.1. The zero-detection method
+Our analysis begins with the now-standard zero-detection method (see, e.g., [16, Chapter 12]). For the reader’s convenience and to maintain a self-contained exposition, we briefly outline the key ideas underlying this technique.
+Let $X,Y,T>1$. Define
+$M_{X}(s,\chi)=\sum_{n\leq X}\frac{\mu(n)\chi(n)}{n^{s}}.$
+Then
+$L(s,\chi)M_{X}(s,\chi)=\sum_{n=1}^{\infty}c_{n}\chi(n)n^{-s},\ \ \ \operatorname{Re}s>1,$
+where $c_{n}=\sum_{d|n,d\leq X}\mu(d)$. Observe that $c_{1}=1$, $c_{n}=0$ for $1<n\leq X$ and $|c_{n}|\ll_{\epsilon}n^{\epsilon}$.
+Introducing the weight $e^{-n/Y}$ and exploiting the Mellin inversion formula for $e^{-x}$, one finds, for $1/2<\operatorname{Re}s<1$,
+$\displaystyle e^{-1/Y}+\sum_{n>X}c_{n}\chi(n)n^{-s}e^{-n/Y}$ $\displaystyle=\frac{1}{2\pi i}\int^{2+i\infty}_{2-i\infty}\Gamma(z)Y^{z}L(s+z,\chi)M_{X}(s+z,\chi)\mathrm{d}z$
+$\displaystyle=\frac{1}{2\pi i}\int^{1/2-\operatorname{Re}s+i\infty}_{1/2-\operatorname{Re}s-i\infty}\Gamma(z)Y^{z}L(s+z,\chi)M_{X}(s+z,\chi)\mathrm{d}z$
+(12.1)   $\displaystyle\phantom{=}{}+L(s,\chi)M_{X}(s,\chi)+\varepsilon(\chi)\frac{\phi(q)}{q}M_{X}(1,\chi)Y^{1-s}\Gamma(1-s),$
+where we picked up the residue at $z=0$ and also one at $z=1-s$ if $\chi$ is a principal character while shifting the contour of integration to the line $\operatorname{Re}(z)=1/2-\operatorname{Re}(s)$.
+We consider (12.1) with $s=\rho=\beta+it$ and first treat the last term. As $\varepsilon(\chi)=1$ only if $\chi$ is principal, this term arises only when
+$L(s,\chi)=\zeta(s)\prod_{p|q}(1-p^{-s}).$
+But if $|M_{X}(1,\chi_{0})Y^{1-\rho}\Gamma(1-\rho)|\geq 1/6$, by the exponential decay of the $\Gamma$ function on vertical lines, we see that $|t|\leq A\log qT$ for some absolute constant $A$, so this term is $\geq 1/6$ for at most $N(\sigma,A\log qT)\ll(\log qT)^{2}$ zeros.
+The tail of the sum $\sum_{n>Y\log^{2}Y}c_{n}\chi(n)n^{-s}e^{-n/Y}$ is $o(1)$ as $Y\to\infty$. If $|t|\leq T$, then also the tails $|\operatorname{Im}z|\geq\log^{2}T$ of the integral in (12.1) become $o(1)$ as $T\to\infty$ if $X$ is polynomially bounded in $T$, say, in view of the exponential decay on vertical lines of the $\Gamma$ function and the trivial estimate $M_{X}(1/2+iu,\chi)\ll X^{1/2}$. Therefore, from (12.1) for $Y,T$ sufficiently large and $|t|\geq A\log qT$, we have either that
+(12.2)  $\bigg|\sum_{X<n\leq Y\log^{2}Y}c_{n}\chi(n)n^{-\rho}e^{-n/Y}\bigg|\gg 1,$
+or
+(12.3)  $\bigg|\int_{-\log^{2}T}^{\log^{2}T}L\bigg(\frac{1}{2}+i(t+u),\chi\bigg)M_{X}\bigg(\frac{1}{2}+i(t+u),\chi\bigg)Y^{\frac{1}{2}-\beta+iu}\Gamma\bigg(\frac{1}{2}-\beta+iu\bigg)\>\mathrm{d}u\bigg|\gg 1.$
+The zeros $(\rho,\chi)$ with $\beta\geq\sigma$ and $|t|\leq T$ for which (12.2) holds are referred to as class-I zeros while those for which (12.3) holds are called class-II zeros. As a zero must belong to at least one of these classes we obtain, for $1/2<\sigma<1$,
+(12.4)  $\sum_{\chi\bmod q}N(\sigma,T,\chi)\ll_{\epsilon}(|R_{1}|+|R_{2}|+1)(qT)^{\epsilon},$
+where $R_{1}=R_{1}(X,Y,T)$, resp. $R_{2}$, is the set of class-I, resp. class-II zeros and $|R_{j}|$ denotes their cardinality.
+For both of these classes we now consider a (saturated) subset $\tilde{R}_{j}$ of well-spaced zeros; those are subsets of $R_{j}$ for which the imaginary parts of the zeros are well-spaced in the sense that
+$|t_{1}-t_{2}|\geq(qT)^{\epsilon},$
+for $(\rho_{1},\chi_{1})=(\beta_{1}+it_{1},\chi_{1})$ and $(\rho_{2},\chi_{2})=(\beta_{2}+it_{2},\chi_{2})$ with $\chi_{1}=\chi_{2}$ but $\rho_{1}\neq\rho_{2}$ belonging to $\tilde{R}_{j}$. Since $N(\sigma,T+1,\chi)-N(\sigma,T,\chi)\ll\log qT$, as follows from e.g. [3, Chapter 16], one can always select a set of well-spaced zeros $\tilde{R}_{j}$ such that $|\tilde{R}_{j}|\gg|R_{j}|/((qT)^{\epsilon}\log qT)$. Therefore, the estimate (12.4) remains valid if we replace $R_{j}$ by $\tilde{R}_{j}$.
+12.2. The contribution of the class-II zeros
+We begin by analyzing the contribution of the well-spaced class-II zeros $\tilde{R}_{2}$. If we set
+$\bigg|L\bigg(\frac{1}{2}+i\gamma_{r},\chi_{r}\bigg)\bigg|=\max_{-\log^{2}T\leq u\leq\log^{2}T}\bigg|L\bigg(\frac{1}{2}+it_{r}+iu,\chi_{r}\bigg)\bigg|,$
+where $t_{r}$ are the imaginary parts of the class-II zeros, then we find
+$1\ll(qT)^{\epsilon}Y^{1/2-\sigma}\bigg|L\bigg(\frac{1}{2}+i\gamma_{r},\chi_{r}\bigg)\bigg|,\ \ \ r=1,2,...,|\tilde{R}_{2}|,$
+where we have set $X=(qT)^{\epsilon}$. Raising the inequality to the fourth power and exploiting the well-spacedness of the ordinates $\gamma_{r}$ (which follows from the class-II zero spacing condition), we apply the fourth moment estimate [16, Theorem 10.3] to obtain
+$|\tilde{R}_{2}|\ll(qT)^{\epsilon}Y^{2-4\sigma}\sum_{r\leq|\tilde{R}_{2}|}\bigg|L\bigg(\frac{1}{2}+i\gamma_{r},\chi_{r}\bigg)\bigg|^{4}\ll(qT)^{1+\epsilon}Y^{2-4\sigma}.$
+Therefore, upon choosing $Y=(qT)^{1/2}$, we obtain $|\tilde{R}_{2}|\lessapprox(qT)^{2(1-\sigma)}$ and this concludes the analysis of the class-II zeros.
+12.3. The contribution of the class-I zeros
+The rest of the argument is then to bound the contribution of the class-I zeros. By a dyadic subdivision of the interval $(X,Y\log^{2}Y]$, one can find $X\leq N<Y\log^{2}Y$ such that
+(12.5)  $\bigg|\sum_{N<n\leq 2N}c_{n}\chi(n)n^{-\rho}e^{-n/Y}\bigg|\gg\frac{1}{\log Y}$
+for at least $|\tilde{R}_{1}|\log 2/\log(Y\log^{2}Y)$ zeros $\rho$ of $\tilde{R}_{1}$. The elements of $\tilde{R}_{1}$ that additionally satisfy (12.5) are called representative well-spaced zeros and this subset will be denoted as $R$. We remark that (12.4) remains valid upon replacing $|R_{1}|$ by $|R|$. If we now set $a_{n}=\varpi c_{n}$ for a sufficiently small $\varpi\asymp N^{-\epsilon}$ such that $|a_{n}|\leq 1$, we find
+$\bigg|\sum_{N<n\leq 2N}a_{n}\chi(n)n^{-it}\bigg|\gtrapprox N^{\sigma}.$
+for $(t,\chi)\in R$. Let
+$D_{N}(t,\chi)=\sum_{N<n\leq 2N}a_{n}\chi(n)n^{it}.$
+Thus it suffices to bound $|W|$ in the range $(qT)^{\epsilon}\leq N\lessapprox(qT)^{1/2}$, where $W$ is a finite set of pairs $(t,\chi)$ satisfying $|t|\leq T$ and $|D_{N}(t,\chi)|\gtrapprox N^{\sigma}$ with $\sigma\in[0.7,0.8]$. Moreover, for any two distinct pairs $(t,\chi),(t^{\prime},\chi^{\prime})\in W$, either $\chi\neq\chi^{\prime}$ or $|t-t^{\prime}|\geq(qT)^{\epsilon}$. Our analysis below will rely on the new large value estimate and the classical mean value theorem to powers of $D_{N}$, depending on the size of $N$.
+Let
+$\displaystyle v:=\frac{5}{3+5\sigma},\quad w_{\text{max}}:=\frac{4}{3(1+\sigma)}.$
+We choose $a$ so that $v\leq a\leq w_{\text{max}}$. Let
+$\displaystyle b:=\min\bigg(\frac{15a(1-\sigma)}{18-20\sigma},1\bigg).$
+These quantities $a,b$ will be helpful in splitting the possible lengths $N$ of $D_{N}$ into cases to apply either Theorem 1.1 or the mean value theorem to. We prove some useful inequalities for $a,b$, namely that $\frac{2}{3}<a<\frac{5}{6}<b\leq 1$ and $2-2\sigma\leq 1+b(1-2\sigma)\leq 3a(1-\sigma)$ for all $\sigma\in[0.7,0.8]$, for any $a$ such that $v\leq a\leq w_{\text{max}}$.
+Note that $v,w_{\max}$ are decreasing functions of $\sigma$. At $\sigma=0.8,v=\frac{5}{7}>\frac{2}{3}$ and at $\sigma=0.7$, $w_{\max}=\frac{40}{51}<\frac{5}{6}$. On the other hand, for $\sigma\in[0.7,0.8]$, we have $\frac{15a(1-\sigma)}{18-20\sigma}\geq\frac{15v(1-\sigma)}{18-20\sigma}$ and the right hand side is an increasing function of $\sigma$; at $\sigma=0.7$ the right hand side has minimum value $\frac{45}{52}>\frac{5}{6}$. Thus for any such choice of $a$, $\frac{2}{3}<a<\frac{5}{6}<b\leq 1$ when $\sigma\in[0.7,0.8]$.
+Next, $2-2\sigma\leq 1+b(1-2\sigma)$ is true as $b\leq 1$. To show that $1+b(1-2\sigma)\leq 3a(1-\sigma)$, note that $1+b(1-2\sigma)$ is a decreasing function of $a$ while $3a(1-\sigma)$ is an increasing function of $a$. Therefore to show that $1+b(1-2\sigma)\leq 3a(1-\sigma)$, it suffices to consider the case $a=v$.
+When $b=1$, the inequality $2-2\sigma<3v(1-\sigma)$ is equivalent to $2(3+5\sigma)<15$, true for $\sigma\leq 0.8$. When $b=\frac{15v(1-\sigma)}{18-20\sigma}$ the inequality $1+b(1-2\sigma)<3v(1-\sigma)$ is equivalent to $\frac{250\sigma^{2}-375\sigma+141}{15(13-10\sigma)(1-\sigma)}>0$ upon rearranging. Since $\sigma\in[0.7,0.8]$, it suffices to show that the numerator is positive. The quadratic $250\sigma^{2}-375\sigma+141$ has discriminant $-375$ and positive leading coefficient and is therefore positive for all real $\sigma$. Hence $1+b(1-2\sigma)<3a(1-\sigma)$ for all choices of $a\geq v$.
+Since $N\geq(qT)^{\epsilon}$, we can choose $k\ll_{\epsilon}1$ so that
+$\displaystyle(qT)^{a}\leq N^{k}\leq(qT)^{\frac{3a}{2}}.$
+If $N\leq(qT)^{a/2}$ then this is clearly possible, if $N\geq(qT)^{a/2}$ it is also possible with $k=2$ as $N\lessapprox(qT)^{\frac{1}{2}}$ and $a>\frac{2}{3}$.
+We split into cases now based on the size of $N^{k}$,
+1
+$(qT)^{b}\leq N^{k}\leq(qT)^{\frac{3a}{2}}$,
+2
+$(qT)^{\frac{5}{6}}\leq N^{k}\leq(qT)^{b}$,
+3
+$(qT)^{a}\leq N^{k}\leq(qT)^{\frac{5}{6}}$.
+In all cases $(qT)^{a}\leq N^{k}$ and $a\geq 2/3$ so we may apply Theorem 1.1 in any case.
+Case 1: $(qT)^{b}\leq N^{k}\leq(qT)^{\frac{3a}{2}}$
+By the mean value theorem applied to $D_{N}^{k}$,
+$\displaystyle|W|\lessapprox_{\epsilon}N^{2k(1-\sigma)}+qTN^{k(1-2\sigma)}\leq(qT)^{3a(1-\sigma)}+(qT)^{1+b(1-2\sigma)}\ll(qT)^{3a(1-\sigma)},$
+since $1+b(1-2\sigma)\leq 3a(1-\sigma)$.
+Case 2: $(qT)^{\frac{5}{6}}\leq N^{k}\leq(qT)^{b}$
+We apply Theorem 1.1 to $D_{N}^{k}$ with $q_{1}=q$, valid as $(qT)^{2/3}\leq N^{k}$. Since $qT<(N^{k})^{\frac{6}{5}}$, we have the bound
+$|W|\lessapprox_{\epsilon}(qT)^{\frac{1}{2}}N^{k(3-4\sigma)}+N^{k(2-2\sigma)}.$
+Note that $(qT)^{\frac{1}{2}}N^{k(3-4\sigma)}\leq N^{k(\frac{18-20\sigma}{5})}$ and $N^{k(2-2\sigma)}\leq N^{k(\frac{18-20\sigma}{5})}$. Thus in this range,
+$\displaystyle|W|\lessapprox_{\epsilon}N^{k(\frac{18-20\sigma}{5})}\leq(qT)^{b({\frac{18-20\sigma}{5}})}\leq(qT)^{3a(1-\sigma)},$
+by our choice of $b$.
+Thus we only have Case 3 to consider, when $(qT)^{a}\leq N^{k}\leq(qT)^{\frac{5}{6}}$, which we analyse in the following. Let $q_{1}\mid q$. Applying Theorem 1.1 to $D_{N}^{k}$, we have that
+$\displaystyle|W|\lessapprox_{\epsilon}N^{k(2-2\sigma)}+qq_{1}^{-\frac{1}{2}}T^{\frac{1}{2}}N^{k(3-4\sigma)}+qq_{1}^{\frac{1}{3}}TN^{k(2-4\sigma)}+qTN^{k(\frac{12-20\sigma}{5})}.$
+Unless we have an optimal bound of $N^{k(2-2\sigma)}$, the dominant term is decided by the size of $q_{1}$. If $q_{1}>N^{\frac{6k}{5}}$ then the dominating term is $qq_{1}^{\frac{1}{3}}TN^{k(2-4\sigma)}$. If $\frac{N^{\frac{6k}{5}}}{T}<q_{1}<N^{\frac{6k}{5}}$ then the dominating term is $qT(N^{k})^{\frac{12-20\sigma}{5}}$. Lastly, if $q_{1}<\frac{N^{\frac{6k}{5}}}{T},$ then the term $qq_{1}^{-\frac{1}{2}}T^{\frac{1}{2}}N^{k(3-4\sigma)}$ dominates.
+We now prove the following bound for $|W|$:   Lemma 12.1.
+Suppose that $W$ is a finite set of pairs $(t,\chi)$, where $|t|\leq T$ and for $(t,\chi)\neq(t^{\prime},\chi^{\prime})$ either $\chi\neq\chi^{\prime}$ or $|t-t^{\prime}|\geq(qT)^{\epsilon}$. Assume that $|D_{N}(t,\chi)|>N^{\sigma}$ for $(t,\chi)\in W$ and that $\sigma\in[0.7,0.8]$. If $N\lessapprox(qT)^{1/2}$ then for a divisor $q_{1}\mid q$, we have that
+$\displaystyle|W|\lessapprox_{\epsilon}(qT)^{\frac{15(1-\sigma)}{3+5\sigma}}+(q_{1}^{\frac{1}{3}}qT)^{\frac{3(1-\sigma)}{1+\sigma}}+(qT(q_{1}T)^{-\frac{1}{2}})^{\frac{3(1-\sigma)}{\sigma}}+(q_{1}T)^{-\frac{1}{2}}(qT)^{\frac{21-20\sigma}{6}}.$
+If $q$ is $T$-smooth then we have that
+$\displaystyle|W|\lessapprox_{\epsilon}(qT)^{\frac{15(1-\sigma)}{3+5\sigma}}.$      Proof.
+From the above, we may assume that $(qT)^{a}\leq N^{k}\leq(qT)^{\frac{5}{6}}$ for some positive integer $k\ll 1$. Let
+$\displaystyle w_{q}:=\frac{\log(q^{4/3}T)}{(1+\sigma)\log{qT}}\quad w_{q_{1}}:=\frac{\log(q_{1}^{\frac{1}{3}}qT)}{(1+\sigma)\log{qT}}\quad z_{q_{1}}:=\frac{\log(qT(q_{1}T)^{-\frac{1}{2}})}{\sigma\log{qT}}.$
+First we deal with the case where $q$ has a divisor $q_{1}$. We split the proof into four cases, according to the size of $q_{1}$:
+(1)
+$(qT)^{v}\leq q_{1}^{\frac{5}{6}}$,
+(2)
+$q_{1}^{\frac{5}{6}}\leq(qT)^{v}\leq(q_{1}T)^{\frac{5}{6}}$,
+(3)
+$(q^{\frac{3-\sigma}{3}}T)^{\frac{5}{3(1+\sigma)}}<(q_{1}T)^{\frac{5}{6}}\leq(qT)^{v}$
+(4)
+$(q_{1}T)^{\frac{5}{6}}<(q^{\frac{3-\sigma}{3}}T)^{\frac{5}{3(1+\sigma)}}$ and $(q_{1}T)^{\frac{5}{6}}\leq(qT)^{v}$.
+Case 1: $(qT)^{v}\leq q_{1}^{\frac{5}{6}}$:
+In this case, let $a=w_{q_{1}}$. Then since $q_{1}^{\frac{5}{6}}\geq(qT)^{v}$, we have
+$\displaystyle(qT)^{a}=(q_{1}^{\frac{1}{3}}qT)^{\frac{1}{1+\sigma}}\leq(q_{1}^{\frac{1}{3}+\frac{5}{6v}})^{\frac{1}{1+\sigma}}=q_{1}^{\frac{5}{6}}.$
+Also, we have that $v\leq a=w_{q_{1}}\leq w_{\text{max}}$.
+Then if $(qT)^{a}\leq N^{k}\leq q_{1}^{\frac{5}{6}}$, by Theorem 1.1 applied to $D_{N}^{k}$, we have that
+$\displaystyle|W|\lessapprox_{\epsilon}q_{1}^{\frac{1}{3}}qTN^{k(2-4\sigma)}=q_{1}^{\frac{1}{3}}(qT)^{1+a(2-4\sigma)}=(qT)^{3a(1-\sigma)},$
+by the choice of $a$.
+For $q_{1}^{\frac{5}{6}}\leq N^{k}\leq(q_{1}T)^{\frac{5}{6}}$, we have that $\frac{N^{\frac{6k}{5}}}{T}\leq q_{1}\leq N^{\frac{6k}{5}}$. Thus by Theorem 1.1 applied to $D_{N}^{k}$, we have that
+$\displaystyle|W|\lessapprox_{\epsilon}qTN^{k(\frac{12-20\sigma}{5})}<qT\cdot q_{1}^{\frac{12-20\sigma}{6}}.$
+The inequality $qT\cdot q_{1}^{\frac{12-20\sigma}{6}}<q_{1}^{\frac{1}{3}}(qT)^{1+a(2-4\sigma)}$ is equivalent to $(qT)^{a}\leq q_{1}^{\frac{5}{6}}$ for $\sigma\in[0.7,0.8]$, which we have.
+Finally, if $(q_{1}T)^{\frac{5}{6}}\leq N^{k}\leq(qT)^{\frac{5}{6}}$ then $q_{1}T<N^{\frac{6k}{5}}$ so by Theorem 1.1 applied to $D_{N}^{k}$, we have that
+$\displaystyle|W|$ $\displaystyle\lessapprox qT(q_{1}T)^{-\frac{1}{2}}N^{k(3-4\sigma)}\leq qT(q_{1}T)^{\frac{12-20\sigma}{6}}+(q_{1}T)^{-\frac{1}{2}}(qT)^{\frac{21-20\sigma}{6}}$
+$\displaystyle\leq(qT)^{3a(1-\sigma)}+(q_{1}T)^{-\frac{1}{2}}(qT)^{\frac{21-20\sigma}{6}}.$
+The second term may be larger for $\sigma\leq\frac{3}{4}$.
+Case 2: $q_{1}^{\frac{5}{6}}\leq(qT)^{v}\leq(q_{1}T)^{\frac{5}{6}}$:
+In this case, let $a=v$ so $v\leq a<w_{\text{max}}$. If $(qT)^{a}\leq N^{k}\leq(q_{1}T)^{\frac{5}{6}}$ then by Theorem 1.1 applied to $D_{N}^{k}$, we have that
+$\displaystyle|W|\lessapprox_{\epsilon}qTN^{k(\frac{12-20\sigma}{5})}\leq(qT)^{1+a(\frac{12-20\sigma}{5})}=(qT)^{3a(1-\sigma)},$
+by the choice of $a$.
+If $(q_{1}T)^{\frac{5}{6}}\leq N^{k}\leq(qT)^{\frac{5}{6}}$ then again by Theorem 1.1,
+$\displaystyle|W|\lessapprox_{\epsilon}qT(q_{1}T)^{-\frac{1}{2}}N^{k(3-4\sigma)}$ $\displaystyle\leq qT(q_{1}T)^{\frac{12-20\sigma}{6}}+(q_{1}T)^{-\frac{1}{2}}(qT)^{\frac{21-20\sigma}{6}}$
+$\displaystyle\leq(qT)^{3a(1-\sigma)}+(q_{1}T)^{-\frac{1}{2}}(qT)^{\frac{21-20\sigma}{6}},$
+where $qT(q_{1}T)^{\frac{12-20\sigma}{6}}\leq(qT)^{3a(1-\sigma)}$ since $q_{1}T\geq(q_{1}T)^{\frac{6v}{5}}$.
+Case 3: $(q^{\frac{3-\sigma}{3}}T)^{\frac{5}{3(1+\sigma)}}<(q_{1}T)^{\frac{5}{6}}\leq(qT)^{v}$:
+For some values of $q,T$ this inequality may not ever hold but we suppose it does. In this case, we choose $a=z_{q_{1}}$. Since $(q^{\frac{3-\sigma}{3}}T)^{\frac{5}{3(1+\sigma)}}<(q_{1}T)^{\frac{5}{6}}$, we have that $z_{q_{1}}\leq w_{q}$ and since $(q_{1}T)^{\frac{5}{6}}\leq(qT)^{v}$, we have that $z_{q_{1}}\geq v$. Then $v\leq a=z_{q_{1}}\leq w_{q}\leq w_{\text{max}}$.
+If $(qT)^{a}\leq N^{k}\leq(qT)^{\frac{5}{6}}$ then by Theorem 1.1 applied to $D_{N}^{k}$, we have that
+$\displaystyle|W|\lessapprox_{\epsilon}qT(q_{1}T)^{-\frac{1}{2}}N^{k(3-4\sigma)}$ $\displaystyle\lessapprox(qT)^{1+a(3-4\sigma)}(q_{1}T)^{-\frac{1}{2}}+(q_{1}T)^{-\frac{1}{2}}(qT)^{\frac{21-20\sigma}{6}}$
+$\displaystyle=(qT)^{3a(1-\sigma)}+(q_{1}T)^{-\frac{1}{2}}(qT)^{\frac{21-20\sigma}{6}},$
+by our choice of $a$.
+Case 4: $(q_{1}T)^{\frac{5}{6}}<(q^{\frac{3-\sigma}{3}}T)^{\frac{5}{3(1+\sigma)}}$ and $(q_{1}T)^{\frac{5}{6}}\leq(qT)^{v}$:
+Taking $q_{1}=q$ in Theorem 1.1 yields
+$|W|\lessapprox_{\epsilon}(qT)^{\frac{15(1-\sigma)}{3+5\sigma}}+(q^{4/3}T)^{\frac{3(1-\sigma)}{1+\sigma}}.$
+This is because $v\leq 5/6$ so we would end up in Case 1 or 2 above. Observe that the first term on the right hand side coincides with the corresponding term in the desired lemma. Moreover, the second term, namely $(qT)^{3w_{q}(1-\sigma)}$, is dominated by the third term in the lemma, $(qT)^{3z_{q_{1}}(1-\sigma)}$, since $z_{q_{1}}\geq w_{q}$ in this case. This completes the discussion of this case, proving the first part of the Lemma.
+Now suppose that $q$ is $T$-smooth. In this case, we have a divisor $q_{1}\mid q$ such that $q_{1}^{\frac{5}{6}}<(qT)^{v}\leq(q_{1}T)^{\frac{5}{6}}$. If $q^{\frac{5}{6}}<(qT)^{v}$ then since $v<5/6$, we have $(qT)^{v}<(qT)^{\frac{5}{6}}$. Otherwise, we take $q_{1}$ to be the largest divisor of $q$ such that $q_{1}^{\frac{5}{6}}<(qT)^{v}$. Then since $q$ is $T$-smooth, we have that $(qT)^{v}{\leq}(q_{1}T)^{\frac{5}{6}}$.
+With this $q_{1}$, we follow Case 2 above, choosing $a=v$ so that for $(qT)^{a}\leq N^{k}\leq(q_{1}T)^{\frac{5}{6}}$, we have $|W|\lessapprox_{\epsilon}(qT)^{3a(1-\sigma)}$.
+Since $q$ is $T$-smooth, we can pick $q_{2}>q_{1}$ so that $q_{2}\leq q_{1}T$. Then in the range $q_{2}^{\frac{5}{6}}\leq N^{k}\leq(q_{2}T)^{\frac{5}{6}}$, we have that $|W|\lessapprox_{\epsilon}(qT)^{3a(1-\sigma)}$ too. We can choose divisors to cover the length of the whole interval $(qT)^{a}\leq N^{k}\leq(qT)^{\frac{5}{6}}$ in this way so we conclude that $|W|\lessapprox_{\epsilon}(qT)^{3a(1-\sigma)}$. ∎    Remark 12.2.
+The cases in the above may only hold for certain $\sigma\in[0.7,0.8]$. When $q_{1}=q$, we get the bound $|W|\lessapprox_{\epsilon}(q^{\frac{4}{3}}T)^{\frac{3(1-\sigma)}{1+\sigma}}+(qT)^{\frac{15(1-\sigma)}{3+5\sigma}}$, which is valid for any $q$. As seen in Case 4, this does better than subdivision with a divisor that is too small.
+We also may do better with extra divisors of appropriate size, given that $T$ is sufficiently large, similar to the case when $q$ is $T$-smooth. When $\sigma\geq 3/4$, the term $(q_{1}T)^{-\frac{1}{2}}(qT)^{\frac{21-20\sigma}{6}}$ can be dropped.
+12.4. Conclusion
+Returning to the zero density estimate, combining the above bound for $|W|$ (i.e., the estimation of the class-I zeros) with the estimate for the class-II zeros in Subsection 12.2, we deduce our general zero density estimate from (12.4) that, for any divisor $q_{1}\mid q$,
+$\displaystyle\sum_{\chi\bmod q}N(\sigma,T,\chi)$ $\displaystyle\lessapprox(q_{1}^{1/3}qT)^{\frac{3(1-\sigma)}{1+\sigma}}+\bigl(qT(q_{1}T)^{-1/2}\bigr)^{\frac{3(1-\sigma)}{\sigma}}+(q_{1}T)^{-\frac{1}{2}}(qT)^{\frac{21-20\sigma}{6}}+(qT)^{\frac{15(1-\sigma)}{3+5\sigma}}.$
+The second part of the theorem states that when $q_{1}\mid q$ and $q_{1}\geq\sqrt{q}$, we have that
+(12.6)  $\displaystyle\sum_{\chi\bmod{q}}N(\sigma,T,\chi)\lessapprox(q_{1}^{\frac{1}{3}}q^{2}T^{2})^{1-\sigma}+(q^{3}T^{\frac{9}{4}}q_{1}^{-\frac{3}{4}})^{1-\sigma}+(qT)^{B(1-\sigma)}+(qT)^{\frac{30}{13}(1-\sigma)},$
+where $\frac{1}{2}<\sigma<1$ and $B=\frac{37+3\beta-\sqrt{9\beta^{2}+222\beta-71}}{12}$ with $\beta=\frac{\log{q_{1}T}}{\log{qT}}\geq 1/2$.
+This may be deduced by the general zero density estimate with (1.4). Writing each term in the general zero density estimate in the form $(qT)^{C(\sigma)(1-\sigma)}$, we find that in each case $C(\sigma)$ is decreasing, whereas the exponent $3/(2-\sigma)$ in Ingham’s estimate (1.4) is increasing in $\sigma$. Thus, after combining these two bounds, the resulting estimate for $\sum_{\chi}N(\sigma,T,\chi)$ is $(qT)^{C(\sigma_{0})(1-\sigma_{0})}$, where $\sigma_{0}$ is determined by $C(\sigma_{0})=3/(2-\sigma_{0})$. As an example, we derive the first term in (12.6). We have
+$\displaystyle(q_{1}^{1/3}qT)^{\frac{3(1-\sigma)}{1+\sigma}}$ $\displaystyle=(qT)^{{\frac{3}{1+\sigma}\frac{\log(q_{1}^{1/3}qT)}{\log(qT)}}(1-\sigma)}.$
+Thus the coefficient to compare with Ingham is
+$\frac{3}{1+\sigma}\frac{\log(q_{1}^{1/3}qT)}{\log(qT)},$
+which is decreasing in $\sigma$. The intersection is given by
+$\displaystyle\frac{3}{1+\sigma}\frac{\log(q_{1}^{1/3}qT)}{\log(qT)}=\frac{3}{2-\sigma}.$
+Upon rearranging, we find that
+$\frac{3}{2-\sigma}=1+\frac{\log(q_{1}^{1/3}qT)}{\log(qT)}.$
+Therefore the combined contribution of the first term with Ingham is
+$\displaystyle(qT)^{\big(1+\frac{\log(q_{1}^{1/3}qT)}{\log(qT)}\big)(1-\sigma)}=(q_{1}^{1/3}q^{2}T^{2})^{1-\sigma}.$
+The other terms in (12.6) are obtained in the same way. For the last part of Theorem 1.2, we use the last part of Lemma 12.1.   Remark 12.3.
+The worst case for our zero density estimate is when $T=1$ and there are no factors $q_{1}$ that are of an appropriate size; they may be too small (or too large). Notably, this happens for prime moduli $q$. In this case, the critical situation is at $\sigma=5/7$ with $N=q^{7/9}$ and $|W|=q^{2/3}$. This is a case where our lack of subdivision causes us to do worse as the largest term is $q^{4/3}N^{2-4\sigma}=q^{2/3}$, which comes from our $S_{3}$ bound, $S_{3}\lessapprox(qT)^{2}|W|^{3/2}$. This term corresponds to square root cancellation in the $R$ functions but no cancellation in the sums over $m$. To improve this term, we would need to find some joint cancellation in $R$ and the $m$ sums, which seems quite difficult.
+References
+[1]  W. D. Banks and I. E. Shparlinski, Bounds on short character sums and $L$-functions with characters to a powerful modulus, J. Anal. Math. 139 (2019), 239–263.
+[2]  B. Chen, Large value estimates for Dirichlet polynomials and the density of zeros of Dirichlet $L$-functions, preprint, arXiv:2507.08296.
+[3]  H. Davenport, Multiplicative number theory, third ed., Springer-Verlag, New York, 2000.
+[4]  M. Forti and C. Viola, Density estimates for the zeros of $L$-functions, Acta Arith. 23 (1973), 379–391.
+[5]  L. Guth and J. Maynard, New large value estimates for Dirichlet polynomials, Ann. of Math. 203 (2026), no. 2, 623–675.
+[6]  D. R. Heath-Brown, A large values estimate for Dirichlet polynomials, J. London Math. Soc. 20 (1979), 8–18.
+[7]  M. Huxley, On the difference between consecutive primes, Invent. Math. 15 (1972), 164–170.
+[8]  M. Huxley, Large values of Dirichlet polynomials. III, Acta Arith. 26 (1975), 435–444.
+[9]  A. Ivić, The Riemann zeta-function. The theory of Riemann zeta-function with applications, Dover Publications, Inc., Mineola, NY, 2003.
+[10]  H. Iwaniec, On zeros of Dirichlet $L$-series, Invent. Math. 23 (1974), 97–104.
+[11]  H. Iwaniec and E. Kowalski, Analytic Number Theory, Amer. Math. Soc. Colloq. Publ., American Mathematical Society, Providence, RI, 2004.
+[12]  M. Jutila, On the least Goldbach’s number in an arithmetical progression with a prime difference, Ann. Univ. Turku. Ser. A I (1968), 8 pp.
+[13]  M. Jutila, On a density theorem of H. L. Montgomery for $L$-functions, Ann. Acad. Sci. Fenn. Ser. A I 520 (1972), 13 pp.
+[14]  M. Jutila, Zero-density estimates for $L$-functions, Acta Arith. 32 (1977), 55–62.
+[15]  H. L. Montgomery, Zeros of L-functions, Invent. Math. 8 (1969), 346–354.
+[16]  H. L. Montgomery, Topics in multiplicative number theory, Lecture Notes in Math. 227, Springer-Verlag, Berlin-Heidelberg-New York, 1971.
+[17]  H. L. Montgomery, Ten Lectures On The Interface Between Analytic Number Theory And Harmonic Analysis, No. 84, American Mathematical Soc., 1994.
+[18]  A. G. Postnikov, On Dirichlet $L$-series with the character modulus equal to the power of a prime number, J. Indian Math. Soc. 20 (1956), 217–226.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

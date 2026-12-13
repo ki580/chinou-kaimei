@@ -1,0 +1,486 @@
+Correlations of sieve weights and distributions of zeros              Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+2 Proof of Proposition
+3 Proof of Proposition
+4 Proof of applications
+5 Comparison with the alternative hypothesis
+References      License: CC BY 4.0   arXiv:2101.04418v2 [math.NT] 06 May 2022
+Correlations of sieve weights and distributions of zeros   Aled Walker  Address: Trinity College, Cambridge, UK, CB2 1TQ  Email address: aw530@cam.ac.uk  Abstract.
+In this note we give two small results concerning the correlations of the Selberg sieve weights. We then use these estimates to derive a new (conditional) lower bound on the variance of the primes in short intervals, and also on the so-called ‘form factor’ for the pair correlations of the zeros of the Riemann zeta function. Our bounds ultimately rely on the estimates of Bettin–Chandee for trilinear Kloosterman fractions.
+1. Introduction
+For $z\geqslant 1$, we define the weight
+(1.1)  $\rho_{z,d}:=\frac{d\mu(d)}{\varphi(d)}\sum\limits_{\begin{subarray}{c}q\leqslant z/d\\
+(q,d)=1\end{subarray}}\frac{\mu^{2}(q)}{\varphi(q)},$
+writing
+(1.2)  $\lambda_{z}(n):=\sum\limits_{d|n}\rho_{z,d}.$
+These weights arise in the theory of the Selberg sieve. A classical estimate (proved in [17, Lemma 2], for instance) reads
+(1.3)  $\sum\limits_{n\leqslant X}\lambda_{z}(n)^{2}=XL(z)+O(z^{2}),$
+where
+(1.4)  $L(z):=\sum\limits_{q\leqslant z}\frac{\mu^{2}(q)}{\varphi(q)}.$
+Since $\lambda_{z}(n)=L(z)$ if all of the prime factors of $n$ are greater than $z$, expression (1.3) may be used as an upper-bound sieve for an interval.
+However, sieving is not our present concern. We are motivated instead by a different strand of the literature, in which $\lambda_{z}(n)$ acts as a proxy for the von Mangoldt function $\Lambda(n)$ and information concerning difficult properties of $\Lambda(n)$ may be gleaned from studying the more tractable properties of $\lambda_{z}(n)$. Elements of this approach date back to Heath-Brown and his work on the ternary Goldbach problem [22], and it also appears in work of Goldston [17] on the variance of primes in short intervals, Friedlander–Goldston [16] on the distribution of primes in arithmetic progressions, Goldston–Yildrim [21] on the variance of primes in short arithmetic progressions, as well as in the work of Goldston–Gonek–Özlük–Snyder [19] on the distribution of the zeros of the Riemann zeta function (which we will address at length below).
+In certain contexts the functions derived from $\lambda_{z}(n)$ have been called ‘Vaughan’s approximation’, after Vaughan’s papers [33, 34] which considered in detail the quality of the approximation
+$\Big|\sum\limits_{\begin{subarray}{c}n\leqslant x\\
+n\equiv a\,(\text{mod }q)\end{subarray}}\lambda_{z}(n)-\psi(x;q,a)\Big|$
+for small $z$. This terminology is used in Fiorilli’s work [12], say.
+We will be interested in two estimates for $\lambda_{z}(n)$: the estimate (1.3) and the off-diagonal correlations $\lambda_{z}(n)\lambda_{z}(n+k)$. An old result for these off-diagonal correlations is as follows:   Proposition 1.1.
+Let $1\leqslant z\leqslant X$, and let $k$ be an integer such that $1\leqslant|k|\leqslant X$. Let $X_{1}=\max(0,-k)$ and $X_{2}=\min(X,X-k)$. Then
+(1.5)  $\sum\limits_{X_{1}<n\leqslant X_{2}}\lambda_{z}(n)\lambda_{z}(n+k)=\mathfrak{S}(k)(X-|k|)+O\Big(\frac{k\tau(k)X}{\varphi(k)z}\Big)+O(z^{2}),$
+where
+(1.6)  $\mathfrak{S}(k)=\begin{cases}2\prod\limits_{p>2}\Big(1-\frac{1}{(p-1)^{2}}\Big)\cdot\prod\limits_{\begin{subarray}{c}p>2\\
+p|k\end{subarray}}\Big(\frac{p-1}{p-2}\Big)&k\text{ even;}\\
+0&k\text{ odd}.\end{cases}$      Proof.
+See [17, Lemma 2]. ∎
+Estimates (1.3) and (1.5) are non-trivial only in the range $\log X/\log z>2$, which is the familiar ‘square-root barrier’ for the upper-bound sieve. Our main technical results in this note extend the range of applicable $z$ beyond $X^{1/2}$.
+For the off-diagonal case, we can proceed unconditionally.   Proposition 1.2.
+With notation as in Proposition 1.1, for any $\varepsilon>0$ we have
+$\sum\limits_{X_{1}<n\leqslant X_{2}}\lambda_{z}(n)\lambda_{z}(n+k)=\mathfrak{S}(k)(X-|k|)+O\Big(\frac{k\tau(k)X}{\varphi(k)z}\Big)+O_{\varepsilon}(\min(z^{2},X^{\frac{47}{74}+\varepsilon}z^{\frac{53}{74}})).$
+For fixed $k$ this bound is non-trivial if $X^{\varepsilon}\leqslant z\leqslant X^{\frac{27}{53}-\varepsilon}$. (Here we follow the convention that $\varepsilon$ refers to a small parameter that may change from line to line.)
+Our proof of Proposition 1.2 is short, and ultimately relies on the deep results of Bettin–Chandee on trilinear Kloosterman fractions [1] (which are themselves based on the pioneering work of Duke–Friedlander–Iwaniec [9] on bilinear Kloosterman fractions). The result is new, but it came to our attention while preparing the final version of our manuscript that something similar does appear in earlier work of Coppola–Laporta [6, Lemma 3]. Their work only used the older DFI bound, and therefore only produced a non-trivial error term in the weaker range $z\leqslant X^{48/95}$; furthermore their way of proceeding from the Kloosterman fraction bounds to correlation bounds was more complicated (as they used sharp cut-offs, as opposed to smooth cut-offs). However, the core ideas seem to be broadly similar.
+The work of Bettin–Chandee was also used by Fouvry–Radziwiłł [13, 14], who have established very strong equidistribution results for bilinear sums in arithmetic progressions. In turn, they used these bounds (in [13, Corollary 1.5]) to establish equidistribution of sieve weights over certain arithmetic progressions with large modulus, where the level of distribution of the sieve weight can be as large as $X^{1/2+\delta}$ for some $\delta>0$. Their Corollary 1.5 cannot be directly applied for our purposes (the range of permissible arithmetic progressions is too restrictive and they only save a power of $\log X$), but it seems likely that their methods could be adapted to yield a version of Proposition 1.2. On balance, then, we feel that our main contribution here is the direct manner of proof rather than the statement itself.
+For the diagonal case, we are forced to proceed conditionally to obtain a power saving.   Proposition 1.3 (Method of Hooley, [23]).
+Assume the Riemann Hypothesis. Then, for all $1\leqslant z\leqslant X$ and for all $\varepsilon>0$,
+$\sum\limits_{n\leqslant X}\lambda_{z}^{2}(n)=XL(z)+O_{\varepsilon}(\min(z^{2},X^{1/2+\varepsilon}z^{1/2})).$
+This bound is non-trivial if $z\leqslant X^{1-\varepsilon}$. As we will explain in Section 3, the proof of Proposition 1.3 is a straightforward adaptation of a method of Hooley, who studied the weight $\lambda_{z}(n)$ as part of his long series of papers on the Barban–Davenport–Halberstam theorem. Assuming RH is of course regrettable, but, for the applications we have in mind, this assumption is standard.
+The proofs of Propositions 1.2 and 1.3 will be deferred to Sections 2 and 3 respectively. For the rest of this introduction, we will discuss our two applications.
+Firstly, we wish to study the pair correlations of the zeros of the Riemann zeta function. In particular we wish to understand the behaviour of the function $F_{T}(\alpha)$, which was first introduced by Montgomery in his seminal paper [28].   Definition 1.4 (Two point form factor11 1 This is terminology from random matrix theory, which we learnt from Lagarias–Rogers [25].).
+For $\alpha\in\mathbb{R}$ and $T\geqslant 2$ we define
+$F_{T}(\alpha):=\Big(\frac{T\log T}{2\pi}\Big)^{-1}\sum\limits_{0<\gamma,\gamma^{\prime}\leqslant T}e\Big(\alpha\frac{\log T}{2\pi}(\gamma-\gamma^{\prime})\Big)w(\gamma-\gamma^{\prime}),$
+where $w(u)=4/(4+u^{2})$, and where $\gamma,\gamma^{\prime}$ range over the imaginary parts of the zeros of the Riemann zeta function $\zeta(s)$ (counted with multiplicity). Here, as throughout, we let $e(\alpha)$ be a shorthand notation for $e^{2\pi i\alpha}$.
+Apart from the weight function $w$, which might seem a little odd at first sight, the function $F_{T}(\alpha)$ is evidently a natural object to consider. Indeed, it is an old fact, going back to Riemann, that the number of zeros with imaginary part between $0$ and $T$ is asymptotically equal to $\frac{1}{2\pi}T\log T$. The average gap between consecutive zeros is therefore $2\pi/\log T$, and so the function $F_{T}(\alpha)$ measures the (weighted) Fourier transform of the gaps between the zeros, measured at the scale of the average gap.
+We observe the trivial facts that $F_{T}(\alpha)=F_{T}(-\alpha)=\overline{F_{T}(\alpha)}$, so from now on we only consider $\alpha\geqslant 0$. In [28], Montgomery proved the following asymptotic result for $F_{T}(\alpha)$:   Theorem 1.5 (Theorem 1, [28]).
+Assume the Riemann Hypothesis. Let $\varepsilon>0$ and let $0\leqslant\alpha\leqslant 1-\varepsilon$. Then
+$F_{T}(\alpha)=T^{-2\alpha}(\log T)(1+o_{\varepsilon}(1))+\alpha+o_{\varepsilon}(1)$
+as $T\rightarrow\infty$.
+In particular, for a fixed $\alpha\in(0,1)$ one has
+$F_{T}(\alpha)=\alpha+o(1)$
+as $T\rightarrow\infty$.
+Montgomery’s proof of Theorem 1.5 used a version of the explicit formula for $\zeta(s)$, in order to link $F_{T}(\alpha)$ to a variance estimate for the Dirichlet polynomial $\sum_{n\leqslant T^{\alpha}}\Lambda(n)n^{s}$. Based on this method, together with some conjectures on the size of the error term in the twin prime conjecture, Montgomery was moved to posit the following:   Conjecture 1.6 (Montgomery’s pair correlation conjecture).
+For each fixed $\alpha\in[1,\infty)$ one has
+$F_{T}(\alpha)=1+o(1)$
+as $T\rightarrow\infty$.
+There are now substantial computations of zeros which suggest that Conjecture 1.6 is true (see [31]).
+As we will discuss later in this introduction, Conjecture 1.6 is tied up with deep issues concerning the variance of the number of primes in short intervals [20]. Nonetheless, there are some intriguing partial results, particularly the following lower-bound of Goldston–Gonek–Özlük–Snyder.   Theorem 1.7 (G–G–Ö–S,[19]).
+Assume the Generalised Riemann Hypothesis for Dirichlet $L$-functions. Then for any $\varepsilon>0$ one has
+(1.7)  $F_{T}(\alpha)\geqslant\frac{3}{2}-\alpha-\varepsilon,$
+provided $1\leqslant\alpha\leqslant\frac{3}{2}-\varepsilon$ and $T\geqslant T_{0}(\varepsilon)$.
+In particular, for fixed $\alpha\in[1,3/2)$ we have
+(1.8)  $\liminf\limits_{T\rightarrow\infty}F_{T}(\alpha)\geqslant\frac{3}{2}-\alpha.$
+This bound is an improvement over the trivial bound $F_{T}(\alpha)\geqslant 0$, which follows from the formula
+$F_{T}(\alpha)=\frac{2}{\pi}\int\limits_{-\infty}^{\infty}\Big|\sum\limits_{0<\gamma\leqslant T}\frac{e(\alpha\gamma\frac{\log T}{2\pi})}{1+(t-\gamma)^{2}}\Big|^{2}\,dt$
+proved by Montgomery (see [19, Equation (4.8)]).
+The bound (1.8) can be compared with the bound under the so-called ‘Alternative Hypothesis’ (AH). This is a pathological distribution for the imaginary parts of the zeros of $\zeta(s)$, which, among other things, would imply that
+$\lim\limits_{T\rightarrow\infty}F_{T}(\alpha)=2-\alpha$
+for $\alpha\in(1,2).$ The relationship between the bounds in this paper and AH will be discussed in Section 5.
+We are interested in whether, under stronger hypotheses than GRH, a better lower bound than (1.8) can be shown. This question was already taken up Juhas’ thesis [24], in which the following theorem was proved:   Theorem 1.8 (Theorem 9 of [24]).
+Assume that for all $X$, for all $1\leqslant m\leqslant X^{1/2}$, and for all non-principal Dirichlet characters $\chi\,(\text{mod }m)$ one has
+(1.9)  $|\psi(X,\chi)|\ll_{\varepsilon}X^{1/2+\varepsilon}m^{-1/4},$
+where $\psi(X,\chi)=\sum_{n\leqslant X}\Lambda(n)\chi(n)$ as usual. (This is ‘Hypothesis M’ in [24].) Then, for all $\varepsilon>0$ one has
+$F_{T}(\alpha)\geqslant\frac{5}{4}-\frac{3}{4}\alpha-\varepsilon,$
+provided $1\leqslant\alpha\leqslant\frac{5}{3}-\varepsilon$ and $T\geqslant T_{0}(\varepsilon)$.
+Juhas’ argument makes use of some ingenious extra averaging over $k$ for the correlations $\sum_{n}\lambda_{z}(n)\lambda_{z}(n+k)$ that is not present in [19] (see Remark 2.3 below). Unfortunately, the hypothesis (1.9) is actually false. This follows from Theorem 1.1 of the recent pre-print [7] of de la Bretèche and Fiorilli22 2 Our thanks to D. Fiorilli for making us aware of the work in [7] on lower bounds for the moments of primes in arithmetic progressions.
+Even without this recent development in [7], the bound (1.9) would have contradicted several conjectures in the literature. For instance, (1.9) would have implied that
+$\sum_{Q<q\leqslant 2Q}\sum\limits_{a\leqslant q}\Big|\psi(X;q,a)-\delta_{(a,q)=1}\frac{X}{\varphi(q)}\Big|^{2}\ll_{\varepsilon}Q^{1/2}X^{1+\varepsilon}$
+when $Q<X^{1/2}$, contradicting Conjecture 1.1 of Fiorilli’s paper [11] regarding the range over which the asymptotic Barban–Davenport–Halberstam theorem can be expected to hold. If (1.9) had been true for $m\leqslant X^{2/3+\delta}$ for some small positive $\delta$ then it would have contradicted what was known on GRH regarding the variance of the primes in arithmetic progressions (see expression (5) of [11] and the references therein). And finally, if (1.9) had been true for $m\leqslant X^{1/2+\delta}$ for some small positive $\delta$ then it would have contradicted Theorem 3 of Friedlander-Goldston [16]. All in all, we feel that despite the work of Juhas there remains much merit in improving the lower bound in Theorem 1.7 subject to a standard (and widely believed) conjecture.
+Our bound will be conditional upon the following:   Conjecture 1.9 (Strong error term for primes in APs, $AP(\theta)$).
+Let $0<\theta\leqslant 1$. Then $AP(\theta)$ is the conjecture that for all $x\geqslant 1$, $q<x^{\theta}$, and $a\leqslant q$,
+$\psi(x;q,a)=1_{(a,q)=1}\frac{x}{\varphi(q)}+O_{\varepsilon,\theta}\Big(\frac{x^{1/2+\varepsilon}}{q^{1/2}}\Big).$
+Although $AP(\theta)$ is of course far beyond what is known unconditionally, even on average over $q$, there is a history of this conjecture in the literature. With $\theta=1$, $AP(\theta)$ was first formulated by Friedlander–Granville [15, Conjecture 1(b)]. It is often attributed to Montgomery, however, since in [27, (15.9)] Montgomery had proposed a similar version (the same as $AP(1)$ except with an error term of $(x/q)^{1/2+\varepsilon}$). By using an argument based on the Maier matrix method, Friedlander–Granville showed that Montgomery’s original conjecture was unreasonably strong for the very largest moduli $q$. They proposed $AP(1)$ as a sensible alternative, one which would nonetheless represent approximately square-root cancellation in the error term.
+Our lower bound on $F_{T}(\alpha)$, conditional on $AP(\theta)$, is as follows:   Theorem 1.10 (Lower bound on $F_{T}(\alpha)$).
+Assume Conjecture 1.9 for $\theta=27/53$. Then for all for all $\varepsilon>0$, for all $\alpha\in[1,95/94-\varepsilon)$, and for all $T\geqslant T_{0}(\varepsilon)$, we have
+$F_{T}(\alpha)\geqslant\frac{127}{53}-\frac{100\alpha}{53}-\varepsilon.$
+Beyond $\alpha=95/94$, we are not able to offer an improvement over Theorem 1.7. In fact, observe that when $\alpha=95/94$ one has $\frac{127}{53}-\frac{100\alpha}{53}=\frac{3}{2}-\alpha$, i.e. our bound collapses to the G-G–Ö–S bound at the end-point of the range.
+On the one hand, one could consider it unsurprising that the assumption of a conjecture such as $AP(\theta)$, for some $\theta>1/2$, could lead to a stronger conclusion than the assumption of GRH alone. However, as will become clear in Section 4 when we describe the method of G–G–Ö–S, several different terms naturally occur in this approach, and $AP(\theta)$ only helps us to estimate one of them.
+One might nonetheless be concerned that $AP(\theta)$ lies deeper than Conjecture 1.6, thus rendering ‘content-free’ any partial result towards Conjecture 1.6 that is conditional upon $AP(\theta)$. Of course, given two conjectures which both lie far beyond the reach of the present field, it is hard to say categorically which one lies deeper than the other. However, we have a line of argument which suggests that assuming strong results on the distribution of primes in arithmetic progressions is not a ridiculous move. Indeed, all the prior results that establish Conjecture 1.6 for some range of $\alpha\geqslant 1$ have been contingent on one of two conjectures: either the authors assume an asymptotic for the variance of the prime counting function $\psi(X)$ in short intervals, which on RH turns out to be equivalent to Conjecture 1.6 (see Goldston–Montgomery [20]); or the authors assume a power-saving in the correlations
+(1.10)  $\sum\limits_{n\leqslant X}\Lambda(n)\Lambda(n+k)=\mathfrak{S}(k)X+O(X^{\eta}),$
+which, on RH, establishes Conjecture 1.6 in the range $|\alpha|<\eta^{-1}$. One may consult [18, Example 4] or [4, Corollary 1.2]. Moreover, Theorem 3 of Montgomery–Soundararajan’s paper [29] is an example in which power-saving asymptotics for the full Hardy–Littlewood $k$-tuple conjecture are assumed in order to get some handle on the distribution of primes in short intervals (and hence on Conjecture 1.6). So it seems reasonable to suggest that Conjecture 1.6 lies deeper than estimates such as (1.10). Now, according to the present state of the field, a parity-breaking conjecture such as the Hardy–Littlewood prime $k$-tuples conjecture is not implied by even the strongest of conjectures on the distribution of primes in arithmetic progressions. One may consider the classical Bombieri sieve [2], say, for an example of this fact.
+In summary, a ‘cheap’ direct path from strong results on primes in arithmetic progressions to statements concerning the function $F_{T}(\alpha)$ does not seem to presently exist.
+The proof of Theorem 1.10 will be given in Section 4. We do not offer any structural innovations on the technique of G–G–Ö–S from Theorem 1.7; instead, our improvement comes from inputting our stronger auxiliary estimates into their scheme.
+Our second application of Propositions 1.2 and 1.3 is to lower-bounding the variance of the number of primes in short intervals. This variance is closely related to the pair correlations of the zeros of the Riemann zeta function. As we have already mentioned, on RH the following conjecture is equivalent to Conjecture 1.6 (see Goldston–Montgomery [20]):   Conjecture 1.11.
+For all $\varepsilon>0$, if $h\leqslant X^{1-\varepsilon}$ then
+$\int\limits_{0}^{X}(\psi(x+h)-\psi(x)-h)^{2}\,dx=(1+o_{\varepsilon}(1))hX\log(X/h)$
+as $X\rightarrow\infty$.
+Similar methods to those used to prove Theorem 1.7 can be used to provide lower bounds on this variance. As far as we are aware, the strongest result that is currently known, on GRH, is the following (due to Goldston–Yıldırım):   Theorem 1.12 (Theorem 1 of [21] with $q=1$).
+Assume the Generalised Riemann Hypothesis for Dirichlet $L$-functions. For all $\varepsilon>0$, if $1\leqslant h\leqslant X^{1/3-\varepsilon}$ then
+$\int\limits_{0}^{X}(\psi(x+h)-\psi(x)-h)^{2}\,dx\geqslant\Big(\frac{1}{2}-o_{\varepsilon}(1)\Big)hX\log(X/h^{3})$
+On conjecture $AP(\theta)$, we are able to increase the lower bound in Theorem 1.12 (at least for small $h$).   Theorem 1.13.
+Assume Conjecture 1.9 for $\theta=\frac{27}{53}$. Then, for all $\varepsilon>0$, if $1\leqslant h\leqslant X^{\frac{1}{95}-\varepsilon}$ then
+$\int\limits_{X}^{2X}(\psi(x+h)-\psi(x)-h)^{2}\,dx\geqslant\Big(\frac{27}{53}-o_{\varepsilon}(1)\Big)hX\log(X/h^{127/27}).$
+Since $\frac{27}{53}>\frac{1}{2}$ this gives an improvement over Theorem 1.12 for small $h$. However, the lower bound in Theorem 1.13 collapses to the lower bound in Theorem 1.12 at the end-point of the range of applicability, namely at $h=X^{1/95}$.
+We stress again that there are several terms which occur in the method from [21], only one of which is directly improved by assuming $AP(\theta)$ over assuming GRH.
+Acknowledgements: We would like to thank Thomas Bloom for making us aware of the work in [19] and for many interesting conversations on the topic of $\lambda_{z}(n)$ and $F_{T}(\alpha)$. We would also like to thank Andrew Granville and Dimitris Koukoulopoulos for their comments and advice, and to Jöni Teräväinen for comments on an earlier draft of the manuscript. Thanks also to Daniel Fiorilli, Étienne Fouvry, Kaisa Matomäki and Maksym Radziwiłł for helpful comments and suggestions following the online publication of the first pre-print version. An anonymous referee gave very useful corrections. While working on this paper, the author was supported by a postdoctoral research fellowship from the Centre de Recherches Mathématiques, a junior fellowship at Institut Mittag-Leffler, and a junior research fellowship at Trinity College Cambridge.
+2. Proof of Proposition 1.2
+We will prove the following general result concerning correlations of sieve weights.   Proposition 2.1.
+Let $1\leqslant|k|\leqslant X$ and let $X_{1}=\max(0,-k)$ and $X_{2}=\min(X,X-k)$. Let $2\leqslant z\leqslant X$, and let $\rho^{*}_{z}:\mathbb{N}\longrightarrow\mathbb{R}$ be any function such that $\rho_{z}^{*}(d)=0$ for $d>z$ and $|\rho_{z}^{*}(d)|\leqslant B$ for all $d$. Let $\lambda^{*}_{z}(n)=\sum_{d|n}\rho_{z}^{*}(d)$. Then
+$\sum\limits_{X_{1}<n\leqslant X_{2}}\lambda_{z}^{*}(n)\lambda_{z}^{*}(n+k)=(X-|k|)\sum\limits_{\begin{subarray}{c}d_{1},d_{2}\leqslant z\\
+(d_{1},d_{2})|k\end{subarray}}\frac{\rho^{*}_{z}(d_{1})}{d_{1}}\frac{\rho^{*}_{z}(d_{2})}{d_{2}}(d_{1},d_{2})+O_{\varepsilon}(B^{2}\min(z^{2},X^{\frac{47}{74}+\varepsilon}z^{\frac{53}{74}})).$      Proof of Proposition 1.2 assuming Proposition 2.1.
+For all $d$ we have
+$|\rho_{z,d}|\leqslant L(z).$
+Indeed, $\rho_{z,d}$ is only supported on square-free $d$, and for such $d$ we have
+$\displaystyle L(z)=\sum\limits_{k|d}\sum\limits_{\begin{subarray}{c}q\leqslant z\\
+(q,d)=k\end{subarray}}\frac{\mu^{2}(q)}{\varphi(q)}=\sum\limits_{k|d}\frac{\mu^{2}(k)}{\varphi(k)}\sum\limits_{\begin{subarray}{c}q\leqslant z/k\\
+(q,d)=1\end{subarray}}\frac{\mu^{2}(q)}{\varphi(q)}\geqslant\Big(\sum\limits_{k|d}\frac{\mu^{2}(k)}{\varphi(k)}\Big)\Big(\sum\limits_{\begin{subarray}{c}q\leqslant z/d\\
+(q,d)=1\end{subarray}}\frac{\mu^{2}(q)}{\varphi(q)}\Big)$
+(2.1)  $\displaystyle=\frac{d}{\varphi(d)}\sum\limits_{\begin{subarray}{c}q\leqslant z/d\\
+(q,d)=1\end{subarray}}\frac{\mu^{2}(q)}{\varphi(q)}=|\rho_{z,d}|.$
+Now, from the definition of $\rho_{z,d}$ and swapping orders of summation,
+$\sum\limits_{\begin{subarray}{c}d_{1},d_{2}\leqslant z\\
+(d_{1},d_{2})|k\end{subarray}}\frac{\rho_{z,d_{1}}}{d_{1}}\frac{\rho_{z,d_{2}}}{d_{2}}(d_{1},d_{2})=\sum\limits_{q_{1},q_{2}\leqslant z}\frac{\mu^{2}(q_{1})}{\varphi(q_{1})}\frac{\mu^{2}(q_{2})}{\varphi(q_{2})}\sum\limits_{\begin{subarray}{c}d_{1}|q_{1}\\
+d_{2}|q_{2}\\
+(d_{1},d_{2})|k\end{subarray}}\mu(d_{1})\mu(d_{2})(d_{1},d_{2}).$
+By expression (2.10) of Goldston’s paper [17], this equals
+(2.2)  $\mathfrak{S}(k)+O\Big(\frac{k\tau(k)}{\varphi(k)z}\Big),$
+where $\mathfrak{S}(k)$ is as in (1.6).
+It remains to derive the final error term in Proposition 1.2. Taking $B\ll_{\varepsilon}X^{\varepsilon}$ and using Proposition 2.1 to generate an error of $X^{\frac{47}{74}+\varepsilon}z^{\frac{53}{74}}$, we generate one of the final error terms in Proposition 1.2. The alternative error of $O(z^{2})$ in Proposition 1.2 (note the absence of an $X^{\varepsilon}$ term) follows from a direct application of the ‘classical’ bound recalled in Proposition 1.1. Taking the minimum of these two errors, Proposition 1.2 follows. ∎    Proof of Proposition 2.1.
+We begin with establishing the $O(B^{2}z^{2})$ error term. This follows from the classical approach. Indeed, expanding the sums and swapping the orders of summation, we get
+$\displaystyle\sum\limits_{X_{1}<n\leqslant X_{2}}\lambda_{z}^{*}(n)\lambda_{z}^{*}(n+k)$ $\displaystyle=\sum\limits_{\begin{subarray}{c}d_{1},d_{2}\leqslant z\end{subarray}}\rho_{z}^{*}(d_{1})\rho_{z}^{*}(d_{2})\sum\limits_{\begin{subarray}{c}X_{1}<n\leqslant X_{2}\\
+d_{1}|n\\
+d_{2}|n+k\end{subarray}}1$
+$\displaystyle=(X-|k|)\sum\limits_{\begin{subarray}{c}d_{1},d_{2}\leqslant z\\
+(d_{1},d_{2})|k\end{subarray}}\frac{\rho_{z}^{*}(d_{1})\rho_{z}^{*}(d_{2})}{[d_{1},d_{2}]}+O\Big(\sum\limits_{\begin{subarray}{c}d_{1},d_{2}\leqslant z\\
+(d_{1},d_{2})|k\end{subarray}}|\rho_{z}^{*}(d_{1})||\rho_{z}^{*}(d_{2})|\Big)$
+$\displaystyle=(X-|k|)\sum\limits_{\begin{subarray}{c}d_{1},d_{2}\leqslant z\\
+(d_{1},d_{2})|k\end{subarray}}\frac{\rho_{z}^{*}(d_{1})\rho_{z}^{*}(d_{2})}{d_{1}d_{2}}(d_{1},d_{2})+O(B^{2}z^{2}),$
+as required.
+To generate the $O(B^{2}X^{\frac{47}{74}+\varepsilon}z^{\frac{53}{74}})$ error term, we begin by introducing a smooth cut-off function. Let $\delta>0$. It is a well-known construction that there is a function $f_{\delta}\in C_{c}^{\infty}(\mathbb{R})$ such that $f_{\delta}(x)\in[0,1]$ for all $x$, $f_{\delta}(x)\equiv 1$ for all $x\in[1/2,1]$, $f_{\delta}(x)\equiv 0$ for all $x<1/2-\delta$ and for all $x>1+\delta$, and
+(2.3)  $|\widehat{f_{\delta}}(\alpha)|\ll_{K}\delta^{-K}|\alpha|^{-K}$
+for all $\alpha\in\mathbb{R}$ and natural numbers $K$. For instance, one can use the construction in Lemma 3.1 of [35], adapted to the interval $[1/2,1]$ rather than $[0,1]$.
+Let $N$ be a dyadic scale for the variable $n$, such that $X_{1}<N/2<N\leqslant X_{2}$. Owing to the bound
+$|\lambda^{*}_{z}(n)|\leqslant B\tau(n),$
+we have
+$\displaystyle\sum\limits_{N/2<n\leqslant N}\lambda_{z}^{*}(n)\lambda_{z}^{*}(n+k)=$ $\displaystyle\sum\limits_{n\in\mathbb{Z}}\lambda_{z}^{*}(n)\lambda_{z}^{*}(n+k)f_{\delta}(n/N)$
+(2.4)   $\displaystyle+O\Big(B^{2}\Big(\sum\limits_{\begin{subarray}{c}N/2-\delta N\leqslant n<N/2\\
+N<n\leqslant N+\delta N\end{subarray}}\tau(n)\tau(n+k)\Big)\Big).$
+The divisor sum correlation is at most
+$\sum\limits_{N/2-\delta N\leqslant n<N/2}\tau(n)^{2}+\sum\limits_{N/2-\delta N+k<n\leqslant N/2+k}\tau(n)^{2},$
+plus an analogous sum over the interval $N<n\leqslant N+\delta N$. Since
+$\sum\limits_{m\leqslant M}\tau(n)^{2}=MP_{3}(\log M)+O_{\varepsilon}(M^{1/2+\varepsilon}),$
+for some polynomial $P_{3}$ of degree $3$, we observe that the error term in (2.4) is at most
+(2.5)  $O_{\varepsilon}(B^{2}(\delta X(\log X)^{3}+X^{1/2+\varepsilon})).$
+We proceed to the main term. We have
+$\displaystyle\sum\limits_{n\in\mathbb{Z}}\lambda_{z}^{*}(n)\lambda_{z}^{*}(n+k)f_{\delta}(n/N)=\sum\limits_{\begin{subarray}{c}d_{1}\leqslant z\\
+d_{2}\leqslant z\\
+(d_{1},d_{2})|k\end{subarray}}\rho_{z}^{*}(d_{1})\rho_{z}^{*}(d_{2})\sum\limits_{\begin{subarray}{c}n\in\mathbb{Z}\\
+d_{1}|n\\
+d_{2}|n+k\end{subarray}}f_{\delta}(n/N)$
+$\displaystyle=\sum\limits_{d|k}\sum\limits_{\begin{subarray}{c}d_{1}\leqslant z/d\\
+d_{2}\leqslant z/d\\
+(d_{1},d_{2})=1\end{subarray}}\rho_{z}^{*}(dd_{1})\rho_{z}^{*}(dd_{2})\sum\limits_{\begin{subarray}{c}n\in\mathbb{Z}\\
+n\equiv(-k/d)\overline{d_{1}}\,\text{mod }d_{2}\end{subarray}}f_{\delta}\Big(\frac{dd_{1}n}{N}\Big),$
+where $\overline{d_{1}}$ refers to the multiplicative inverse of $d_{1}$ modulo $d_{2}$ that lies in the range $1\leqslant\overline{d_{1}}\leqslant d_{2}-1$. The above is equal to
+$\sum\limits_{d|k}\sum\limits_{\begin{subarray}{c}d_{1}\leqslant z/d\\
+d_{2}\leqslant z/d\\
+(d_{1},d_{2})=1\end{subarray}}\rho_{z}^{*}(dd_{1})\rho_{z}^{*}(dd_{2})\sum\limits_{l\in\mathbb{Z}}f_{\delta}\Big(l\frac{dd_{1}d_{2}}{N}-\frac{kd_{1}\overline{d_{1}}}{N}\Big),$
+and applying the Poisson summation formula to the inner sum we obtain
+(2.6)  $N\sum\limits_{d|k}\frac{1}{d}\sum\limits_{\begin{subarray}{c}d_{1}\leqslant z/d\\
+d_{2}\leqslant z/d\\
+(d_{1},d_{2})=1\end{subarray}}\frac{\rho_{z}^{*}(dd_{1})}{d_{1}}\frac{\rho_{z}^{*}(dd_{2})}{d_{2}}\sum\limits_{c\in\mathbb{Z}}\widehat{f_{\delta}}\Big(c\frac{N}{dd_{1}d_{2}}\Big)e\Big(-c\frac{k}{d}\frac{\overline{d_{1}}}{d_{2}}\Big).$
+The term with $c=0$ is equal to
+(2.7)  $(1+O(\delta))\frac{N}{2}\sum\limits_{\begin{subarray}{c}d_{1}\leqslant z\\
+d_{2}\leqslant z\\
+(d_{1},d_{2})|k\end{subarray}}\frac{\rho_{z}^{*}(d_{1})}{d_{1}}\frac{\rho_{z}^{*}(d_{2})}{d_{2}}(d_{1},d_{2}),$
+since $\widehat{f_{\delta}}(0)=\int f=1/2+O(\delta)$.
+Now we consider the terms with $c\neq 0$, which will go into the error. First we deal with the contribution from those $c$ with $|c|\geqslant dd_{1}d_{2}N^{-1}\delta^{-1}X^{\varepsilon}$. For these terms, the bound (2.3) yields
+$\sum\limits_{|c|\geqslant dd_{1}d_{2}N^{-1}\delta^{-1}X^{\varepsilon}}|\widehat{f_{\delta}}(cN/dd_{1}d_{2})|\ll_{\varepsilon}X^{-10}$
+and so the contribution to the final error term is negligible. To deal with the remaining terms, we split the variables $d_{1}$ and $d_{2}$ into dyadic ranges, seeking (for each fixed divisor $d|k$) an upper bound on
+$\frac{N}{d}\sum\limits_{\begin{subarray}{c}c\in\mathbb{Z}\\
+1\leqslant|c|\leqslant dM_{1}M_{2}N^{-1}\delta^{-1}X^{\varepsilon}\end{subarray}}\Big|\sum\limits_{\begin{subarray}{c}M_{1}/2<d_{1}\leqslant M_{1}\\
+M_{2}/2<d_{2}\leqslant M_{2}\\
+(d_{1},d_{2})=1\end{subarray}}\frac{\rho_{z}^{*}(d_{1})}{d_{1}}\frac{\rho_{z}^{*}(d_{2})}{d_{2}}\widehat{f_{\delta}}\Big(c\frac{N}{dd_{1}d_{2}}\Big)e\Big(-c\frac{k}{d}\frac{\overline{d_{1}}}{d_{2}}\Big)\Big|.$
+Expanding the Fourier transform of $f_{\delta}$, this is bounded above by a constant times
+(2.8)  $M_{1}M_{2}\delta^{-1}X^{\varepsilon}\max\limits_{\begin{subarray}{c}c\in\mathbb{Z}\\
+1\leqslant|c|\leqslant dM_{1}M_{2}N^{-1}\delta^{-1}X^{\varepsilon}\end{subarray}}\max\limits_{x\in[0,2]}\Big|\sum\limits_{\begin{subarray}{c}M_{1}/2<d_{1}\leqslant M_{1}\\
+M_{2}/2<d_{2}\leqslant M_{2}\\
+(d_{1},d_{2})=1\end{subarray}}\frac{\rho_{z}^{*}(d_{1})}{d_{1}}\frac{\rho_{z}^{*}(d_{2})}{d_{2}}e\Big(-c\frac{k}{d}\frac{\overline{d_{1}}}{d_{2}}-cx\frac{N}{dd_{1}d_{2}}\Big)\Big|.$
+By considering complex conjugation, without loss of generality we may assume that $c$ is positive.
+Now we apply the bound of Bettin–Chandee on trilinear Kloosterman fractions.   Theorem 2.2 (Bettin-Chandee, Remark 1, [1]).
+Let $\theta\in\mathbb{\mathbb{Z}}\setminus\{0\}$. Let $M_{1},M_{2},C$ be dyadic scales, and for each integer $c$ in the range $C/2<c\leqslant C$ we let $g_{c,\theta}\in C^{1}(\mathbb{R}^{2})$ be some continuously differentiable function. Then, for some arbitrary weight functions $\alpha_{d_{1}}$, $\beta_{d_{2}}$, and $\nu_{c}$, let
+$\mathcal{B}_{g,\theta}(M_{1},M_{2},C):=\sum\limits_{\begin{subarray}{c}M_{1}/2<d_{1}\leqslant M_{1}\\
+M_{2}/2<d_{2}\leqslant M_{2}\\
+(d_{1},d_{2})=1\\
+C/2<c\leqslant C\end{subarray}}\alpha_{d_{1}}\beta_{d_{2}}\nu_{c}e\Big(\theta\frac{c\overline{d_{1}}}{d_{2}}+g_{c,\theta}(d_{1},d_{2})\Big).$
+Suppose that for some parameter $K$, for all integers $c$ in the range $C/2<c\leqslant C$, for all $x\in(M_{1}/2,M_{1}]$ and for all $y\in(M_{2}/2,M_{2}]$ we have
+$\frac{\partial}{\partial x}g_{c,\theta}(x,y)\ll\frac{K}{x^{2}y},\qquad\text{and }\qquad\frac{\partial}{\partial y}g_{c,\theta}(x,y)\ll\frac{K}{xy^{2}}.$
+Finally, let
+$\|\alpha\|=\Big(\sum\limits_{M_{1}/2<d_{1}\leqslant M_{1}}|\alpha_{d_{1}}|^{2}\Big)^{1/2},$
+and similarly for the other weights. Let $\varepsilon>0$. Then $\mathcal{B}_{g,\theta}(M_{1},M_{2},C)$ is at most a constant (depending on $\varepsilon$) times
+$\|\alpha\|\|\beta\|\|\nu\|\Big(1+\frac{|\theta|C+K}{M_{1}M_{2}}\Big)^{1/2}((CM_{1}M_{2})^{\frac{7}{20}+\varepsilon}(M_{1}+M_{2})^{\frac{1}{4}}+(CM_{1}M_{2})^{\frac{3}{8}+\varepsilon}(CM_{1}+CM_{2})^{\frac{1}{8}}).$
+To apply this bound in our setting, we let
+$\alpha_{d_{1}}:=\frac{\rho_{z}^{*}(d_{1})}{d_{1}},\quad\beta_{d_{2}}:=\frac{\rho_{z}^{*}(d_{2})}{d_{2}},\qquad\theta=-\frac{k}{d},\qquad g_{c,\theta}(d_{1},d_{2})=-cx\frac{N}{dd_{1}d_{2}},$
+and we take $C=c$ and the weight $\nu_{c}$ to be supported at a single element $c$ (and equal to $1$ there). Observe that we may take $K=cN/d$. Since $c\leqslant dM_{1}M_{2}N^{-1}\delta^{-1}X^{\varepsilon}$, $\|\alpha\|\ll BM_{1}^{-\frac{1}{2}}$, and $\|\beta\|\ll BM_{2}^{-\frac{1}{2}}$, we infer that (2.8) is at most a constant (depending on $\varepsilon$) times
+$\displaystyle B^{2}M_{1}^{1/2}M_{2}^{1/2}\delta^{-1}X^{\varepsilon}\Big(1+\delta^{-1}\Big(1+\frac{|k|}{N}\Big)\Big)^{\frac{1}{2}}\Big(d^{\frac{7}{20}}$ $\displaystyle\delta^{-\frac{7}{20}}N^{-\frac{7}{20}}(M_{1}^{\frac{19}{20}}M_{2}^{\frac{7}{10}}+M_{1}^{\frac{7}{10}}M_{2}^{\frac{19}{20}})$
+(2.9)   $\displaystyle+d^{\frac{1}{2}}\delta^{-\frac{1}{2}}N^{-\frac{1}{2}}(M_{1}M_{2}^{\frac{7}{8}}+M_{1}^{\frac{7}{8}}M_{2})\Big),$
+provided $\delta\geqslant X^{-O(1)}$. What remains is the task of adding together the contributions from various dyadic scales, and optimising for $\delta$.
+Without loss of generality we assume $k>0$ (the case $k<0$ is symmetric), so $X_{1}=0$ and $X_{2}=X-k$. Let $\eta\in(0,1)$ be a positive parameter to be optimised later. We let $N_{l}=2^{-l+1}(X-k)$, for $1\leqslant l\leqslant\log(X^{\eta})/(\log 2)$. Then
+$\sum\limits_{0<n\leqslant X-k}\lambda_{z}^{*}(n)\lambda_{z}^{*}(n+k)=\sum\limits_{1\leqslant l\leqslant(\log(X^{\eta}))/(\log 2)}\sum\limits_{N_{l}/2<n\leqslant N_{l}}\lambda_{z}^{*}(n)\lambda_{z}^{*}(n+k)+O_{\varepsilon}(B^{2}X^{1-\eta+\varepsilon}).$
+Adding together the main terms from (2.7), we get
+$(1+O(\delta))(X-k)\Big(\sum\limits_{1\leqslant l\leqslant\log(X^{\eta})/\log 2}2^{-l}\Big)\Big(\sum\limits_{\begin{subarray}{c}d_{1},d_{2}\leqslant z\\
+(d_{1},d_{2})|k\end{subarray}}\frac{\rho_{z}^{*}(d_{1})}{d_{1}}\frac{\rho_{z}^{*}(d_{2})}{d_{2}}(d_{1},d_{2})\Big),$
+which is
+$(X-k)\Big(\sum\limits_{\begin{subarray}{c}d_{1},d_{2}\leqslant z\\
+(d_{1},d_{2})|k\end{subarray}}\frac{\rho_{z}^{*}(d_{1})}{d_{1}}\frac{\rho_{z}^{*}(d_{2})}{d_{2}}(d_{1},d_{2})\Big)+O_{\varepsilon}(B^{2}(\log z)^{2}X^{\varepsilon}(X^{1-\eta}+\delta X)).$
+This has the desired main term.
+Now we need to consider those terms with $c\neq 0$, i.e. expression (2.9), summed over $d|k$ (and dyadic ranges $N$). By considering the worst-case scenario ($k=X$, $N=X^{1-\eta}$, $M_{1}=M_{2}=z/d$), one may upper-bound the contribution to (2.9) by
+$O_{\varepsilon}(X^{\varepsilon}B^{2}\delta^{-\frac{3}{2}}X^{\frac{\eta}{2}}(z^{\frac{53}{20}}d^{-\frac{46}{20}}\delta^{-\frac{7}{20}}X^{-\frac{7(1-\eta)}{20}}+z^{\frac{23}{8}}d^{-\frac{19}{8}}\delta^{-\frac{1}{2}}X^{-\frac{(1-\eta)}{2}})).$
+Summing over $d|k$, and combining all errors, we arrive at a total error of
+$O_{\varepsilon}(X^{\varepsilon}B^{2}(\delta X+X^{1-\eta}+X^{1/2}+z^{\frac{53}{20}}X^{\frac{17\eta}{20}-\frac{7}{20}}\delta^{-\frac{37}{20}}+z^{\frac{23}{8}}X^{\eta-\frac{1}{2}}\delta^{-2})).$
+After a tedious but straightforward calculation, when $\frac{\log z}{\log X}<\frac{27}{53}$ this error term is minimised when $\delta=X^{-\eta}$ and
+(2.10)  $\eta=\frac{27}{74}-\frac{53}{74}\frac{\log z}{\log X},$
+with the dominant error term coming from the $\delta X$, $X^{1-\eta}$, and $z^{\frac{53}{20}}X^{\frac{17\eta}{20}-\frac{7}{20}}\delta^{-\frac{37}{20}}$ contributions (which are all equal). Substituting the above value of $\eta$ into the error term $X^{1-\eta}$ yields an overall error term of $O_{\varepsilon}(B^{2}X^{\frac{47}{74}+\varepsilon}z^{\frac{53}{74}})$.
+When $1\geqslant\frac{\log z}{\log X}\geqslant\frac{27}{53}$, we have $B^{2}X^{\frac{47}{74}+\varepsilon}z^{\frac{53}{74}}\gg_{\varepsilon}B^{2}X^{1+\varepsilon}$, which is trviailly a valid error term in Proposition 2.1 (for trivial reasons). Therefore, an overall error of $O_{\varepsilon}(B^{2}\min(z^{2},X^{\frac{47}{74}+\varepsilon}z^{\frac{53}{74}}))$ holds for all $z\leqslant X$, and Proposition 2.1 is proved. ∎    Remark 2.3.
+For the intended application to the pair correlation of zeros of the Riemann zeta function, one has some extra averaging over $k$ for the correlations $\lambda_{z}(n)\lambda_{z}(n+k)$. Some authors have taken advantage of this, and given stronger estimates in certain ranges. For example, Lemma 1.11 of [24] is a bound for the sum
+$\sum\limits_{k\leqslant h}(h-k)\sum\limits_{n\leqslant X}\lambda_{z}(n)\lambda_{z}(n+k)$
+with a dominant error term of $O_{\varepsilon}(h^{3/2}z^{2}X^{\varepsilon})$. For large $h$ this is a stronger result than what may be proved by applying Proposition 1.2 to the inner sum and summing the error terms naïvely.    Remark 2.4.
+Some not-dissimilar averages to (2.6) occur in recent work33 3 Our thanks to K. Matomäki for making us aware of this relationship. of Matomäki on finding almost primes in almost all very short intervals (see the statement of [26, Lemma 4.3]). Here the celebrated bounds of Deshouillers–Iwaniec [8] on averages of Kloosterman sums were used to obtain a saving. Unfortunately this approach relies not only on having extra averaging over $k$, as in Remark 2.3, but on having a genuinely trilinear sum in place of the bilinear sum (2.6). This technique may be powerfully applied to the case when the sieve weight $\rho_{z}^{*}$ is ‘well-factorable’, as in [26], but in the applications of this paper we are dealing with Selberg weights, which are not well-factorable. In Section 5 we will discuss the options for future work involving a change of weight.
+3. Proof of Proposition 1.3
+As we mentioned in the introduction, much of what we do in this section was first accomplished by Hooley in [23, Lemma 2]. That said, it does not seem to be too much of a stretch to remark that [23, Lemma 2] is a little buried in the literature, so it seems worth reviving. We hope too that we may provide the reader with some motivation as to why this approach might be expected to succeed, which is not included in [23].
+We let
+$\mathbb{D}_{z}(s):=\sum\limits_{n=1}^{\infty}\frac{\lambda_{z}^{2}(n)}{n^{s}}$
+be the Dirichlet series associated to $\lambda_{z}^{2}$. Since $|\rho_{z,d}|\leqslant L(z)$ (as proved in (2.1) above), we have
+(3.1)  $|\lambda_{z}(n)|\leqslant L(z)\tau(n).$
+Therefore the series for $\mathbb{D}_{z}(s)$ is absolutely convergent in the region $\Re s>1$. Swapping sums reveals that
+$\mathbb{D}_{z}(s)=\zeta(s)\sum\limits_{d_{1},d_{2}\leqslant z}\frac{\rho_{z,d_{1}}\rho_{z,d_{2}}}{[d_{1},d_{2}]^{s}},$
+and so $\mathbb{D}_{z}(s)$ has a meromorphic continuation to the whole of the complex plane. We write
+$\mathbb{F}_{z}(s):=\sum\limits_{d_{1},d_{2}\leqslant z}\frac{\rho_{z,d_{1}}\rho_{z,d_{2}}}{[d_{1},d_{2}]^{s}},$
+and a key element of the proof will be establishing a non-trivial bound on $|\mathbb{F}_{z}(s)|$ to the left of the $1$-line.   Lemma 3.1.
+Assume RH and let $\varepsilon\in(0,1/10)$. Denoting $s=\sigma+it$, if $\sigma>1/2+\varepsilon$ then for all $\delta>0$
+$|\mathbb{F}_{z}(s)|=O_{\delta,\varepsilon}((|t|+2)^{\delta}z^{1-\sigma+\delta}).$      Proof.
+Following Hooley, in particular [23, expression (43)], from combinatorial manipulation one derives
+(3.2)  $\mathbb{F}_{z}(s)=\sum\limits_{u\leqslant z}\frac{\varphi(u,s)\mu^{2}(u)}{u^{2s}}\Big(\sum\limits_{\begin{subarray}{c}d\leqslant z/u\\
+(d,u)=1\end{subarray}}\frac{\rho_{z,du}}{d^{s}}\Big)^{2},$
+where
+$\varphi(u,s):=\prod\limits_{p|u}(p^{s}-1).$
+Let us now describe a heuristic for the remainder of the argument. If we were to undertake a naïve approach, bounding the inner sum of (3.2) trivially, then one would derive
+$\displaystyle|\mathbb{F}_{z}(s)|$ $\displaystyle\ll(\log z)^{2}\sum\limits_{u\leqslant z}\frac{\mu^{2}(u)}{u^{\sigma}}\Big(\sum\limits_{d\leqslant z/u}\frac{1}{d^{\sigma}}\Big)^{2}$
+$\displaystyle\ll(\log z)^{2}\sum\limits_{u\leqslant z}\frac{\mu^{2}(u)}{u^{\sigma}}\Big(\frac{z}{u}\Big)^{2(1-\sigma)}$
+$\displaystyle\ll(\log z)^{2}z^{2(1-\sigma)}.$
+The exponent $2$ for the power of $z^{1-\sigma}$ would lead, ultimately, to an error term in Proposition 1.3 involving $z^{2}$, with no hope of improving upon (1.3).
+However, since $L(z)^{-1}\rho_{z,du}$ is a sieve weight we might reasonably expect to be able to approximate the behaviour of $L(z)^{-1}\rho_{z,du}$ by the behaviour of $\mu(du)$. Were we to make this replacement, the inner Dirichlet polynomial in (3.2) would become
+$L(z)\mu(u)\sum\limits_{\begin{subarray}{c}d\leqslant z/u\\
+(d,u)=1\end{subarray}}\frac{\mu(d)}{d^{s}}.$
+Using RH, the Dirichlet polynomial $\sum_{d\leqslant D}\mu(d)d^{-s}$ may in turn be approximated by $\zeta(s)^{-1}$. Since RH also implies that $|\zeta(s)|^{-1}\ll_{\delta,\varepsilon}(|t|+2)^{\delta}$ in this range, this leads to the agreable
+$\displaystyle|\mathbb{F}_{z}(s)|$ $\displaystyle\ll_{\delta,\varepsilon}(|t|+2)^{\delta}(\log z)^{2}\sum\limits_{u\leqslant z}\frac{\mu^{2}(u)}{u^{\sigma}}$
+$\displaystyle\ll_{\delta,\varepsilon}(|t|+2)^{\delta}z^{1-\sigma}(\log z)^{2}.$
+This would settle Lemma 3.1.
+What remains is for us to make these approximations precise. The main auxiliary lemma is the following.   Lemma 3.2.
+Assume RH. Let $D\geqslant 1$ and $\varepsilon\in(0,1/10)$ be reals, and let $k$ be a natural number. Define
+$M_{D,k}(s):=\sum\limits_{\begin{subarray}{c}d\leqslant D\\
+(d,k)=1\end{subarray}}\frac{\mu(d)d}{\varphi(d)d^{s}}.$
+Then, if $s=\sigma+it$ with $\frac{1}{2}+\varepsilon<\sigma<1$, for all $\delta>0$ we have
+$|M_{D,k}(s)|=O_{\delta,\varepsilon}((|t|+2)^{\delta}k^{\delta}).$
+The error term is uniform in the choice of $D$.   Proof.
+Without loss of generality we may assume that $\delta$ is small enough in terms of $\varepsilon$. Let
+$G_{k}(w):=\sum\limits_{\begin{subarray}{c}d\geqslant 1\\
+(d,k)=1\end{subarray}}\frac{\mu(d)d}{\varphi(d)d^{w}}.$
+The series defining $G_{k}(w)$ is absolutely convergent in the region $\Re w>1$. Following Hooley [23, p. 63], from elementary manipulation of the Euler product we have (when $\Re w>1$)
+$G_{k}(w)=\begin{cases}\frac{1}{\zeta(w)}H_{k}(w)B(w)(1+\frac{1}{2^{w}-1})&\text{ if }2|k\\
+\frac{1}{\zeta(w)}H_{k}(w)B(w)(1-\frac{1}{2^{w}-1})&\text{ if }2\nmid k,\end{cases}$
+where44 4 We thank the anonymous referee for pointing out a typo in Hooley at this point, where the $-1$ exponent is neglected in the definition of $H_{k}$. Consequently we’ve also had to correct the Euler factor corresponding to $p=2$.
+$H_{k}(w):=\prod\limits_{\begin{subarray}{c}p|k\\
+p\geqslant 3\end{subarray}}\Big(1-\Big(1-\frac{1}{p}\Big)^{-1}\frac{1}{p^{w}}\Big)^{-1}$
+and
+$B(w):=\prod\limits_{p\geqslant 3}\Big(1-\frac{1}{p^{w}(p-1)}\Big(1-\frac{1}{p^{w}}\Big)^{-1}\Big).$
+Since we are assuming RH, $\zeta(w)^{-1}$ has an analytic continuation to the region $\Re w>\frac{1}{2}+\frac{\varepsilon}{2}$. Furthermore, $H_{k}(w)$, $B(w)$, $(1+\frac{1}{2^{w}-1})$ and $(1-\frac{1}{2^{w}-1})$ define holomorphic functions in the same region (as they define absolutely uniformly convergent Euler products there). By taking logarithms and Taylor expanding, in this same region we have the bound
+$\displaystyle|H_{k}(w)|\ll\exp(\sum\limits_{p|k}\frac{1}{p^{\Re w}})\ll\exp(\sum\limits_{p\leqslant\omega(k)}\frac{1}{p^{\frac{1}{2}}})\ll\exp(O(\omega(k)^{\frac{1}{2}}))\ll\exp(O((\log k)^{\frac{1}{2}}))\ll_{\delta}k^{\delta},$
+where $\omega(k)$ is the number of distinct prime factors of $k$. Also,
+$|B(w)|=O_{\varepsilon}(1).$
+Finally, by RH, in this region we have
+$\Big|\frac{1}{\zeta(w)}\Big|=O_{\varepsilon,\delta}((|\Im w|+2)^{\delta}),$
+see [32, Theorem 14.2]. Therefore, we have the overall bound
+(3.3)  $|G_{k}(w)|=O_{\varepsilon,\delta}((|\Im w|+2)^{\delta}k^{\delta}).$
+Now, pick $c$ such that $1+\delta<\sigma+c<2$ and, without loss of generality, assume that $D$ is a half-integer. (Indeed, shifting the range $D$ by up to $\frac{1}{2}$ would introduce an overall error of $O(1)$ to the value of $M_{D,k}(s)$, which may be absorbed into the claimed bound on $|M_{D,k}(s)|$ in the statement of the lemma). Then, by Perron’s formula (see [32, Lemma 3.12] for this particular formulation), for a large $T$ to be chosen later
+$M_{D,k}(s)=\frac{1}{2\pi i}\int\limits_{c-iT}^{c+iT}G_{k}(s+s^{\prime})\frac{D^{s^{\prime}}}{s^{\prime}}\,ds^{\prime}+O_{\delta}(T^{-1}(D^{c}+D^{1-\sigma+\delta})).$
+Now we move the contour $\Re s^{\prime}=c$ to the line $\Re s^{\prime}=-\frac{\varepsilon}{2}$. There is a main-term contribution of $G_{k}(s)$, coming from the pole at $s^{\prime}=0$. We bound this directly using (3.3), giving a contribution of $\ll_{\varepsilon,\delta}(|t|+2)^{\delta}k^{\delta}$ as required.
+Regarding the error term, we get the usual sum of three integrals (one along a vertical contour with $\Re s^{\prime}=-\frac{\varepsilon}{2}$, the other two along horiztonal contours with $|\Im s^{\prime}|=T$). Note that $\frac{1}{2}+\frac{\varepsilon}{2}<\Re s-\frac{\varepsilon}{2}$, and so using the bound (3.3) for $|G_{k}(w)|$ in this region we get a combined error term of
+$\displaystyle O_{\varepsilon,\delta}(k^{\delta}D^{-\varepsilon/2}(T^{\delta}+(|t|+2)^{\delta}))$ $\displaystyle+O_{\varepsilon,\delta}(k^{\delta}D^{c}T^{-1}(T^{\delta}+(|t|+2)^{\delta}))$
+$\displaystyle+O_{\delta}(T^{-1}(D^{c}+D^{1-\sigma+\delta})).$
+The above expression is inferior to the claimed error in the lemma if we choose $T=D^{10}$ and $\delta$ is small enough depending on $\varepsilon$. ∎
+To use Lemma 3.2, we write
+$\Gamma_{z}(u,s):=\sum\limits_{\begin{subarray}{c}d\leqslant z/u\\
+(d,u)=1\end{subarray}}\frac{\rho_{z,du}}{d^{s}},$
+so that from (3.2) we get
+(3.4)  $\mathbb{F}_{z}(s)=\sum\limits_{u\leqslant z}\frac{\varphi(u,s)\mu^{2}(u)}{u^{2s}}\Gamma_{z}(u,s)^{2}.$
+Then, following Hooley [23, expression (45)], by expanding the definition of $\rho_{z,du}$ we establish
+$\displaystyle\Gamma_{z}(u,s)$ $\displaystyle=\frac{u\mu(u)}{\varphi(u)}\sum\limits_{\begin{subarray}{c}u^{\prime}\leqslant z/u\\
+(u^{\prime},u)=1\end{subarray}}\frac{\mu^{2}(u^{\prime})}{\varphi(u^{\prime})}\sum\limits_{\begin{subarray}{c}d\leqslant z/uu^{\prime}\\
+(d,uu^{\prime})=1\end{subarray}}\frac{\mu(d)d}{\varphi(d)d^{s}}$
+(3.5)   $\displaystyle=\frac{u\mu(u)}{\varphi(u)}\sum\limits_{\begin{subarray}{c}u^{\prime}\leqslant z/u\\
+(u^{\prime},u)=1\end{subarray}}\frac{\mu^{2}(u^{\prime})}{\varphi(u^{\prime})}M_{z/uu^{\prime},uu^{\prime}}(s).$
+By Lemma 3.2, we conclude that if $\frac{1}{2}+\varepsilon<\sigma<1$ then
+$|\Gamma_{z}(u,s)|=O_{\varepsilon,\delta}((|t|+2)^{\delta}z^{\delta}u\varphi(u)^{-1}).$
+Plugging this bound into (3.4), if $\frac{1}{2}+\varepsilon<\sigma<1$ then
+$|\mathbb{F}_{z}(s)|\ll_{\varepsilon,\delta}z^{\delta}(|t|+2)^{\delta}\sum\limits_{u\leqslant z}\frac{u^{2}}{u^{\sigma}\varphi(u)^{2}}\ll_{\varepsilon,\delta}(|t|+2)^{\delta}z^{1-\sigma+\delta}.$
+Lemma 3.1 is proved. ∎
+Proposition 1.3 follows quickly. Indeed, pick some $c\in(1,2]$. Then, by Perron’s formula [32, Lemma 3.12] again, we have
+$\displaystyle\sum\limits_{n\leqslant X}\lambda_{z}^{2}(n)$
+$\displaystyle=\frac{1}{2\pi i}\int\limits_{c-iT}^{c+iT}\mathbb{D}_{z}(s)\frac{X^{s}}{s}\,ds+O_{\delta}\Big((\log z)^{2}X^{\delta}1_{X\in\mathbb{N}}+X^{c}\sum\limits_{n\geqslant 1}\frac{\lambda_{z}^{2}(n)}{n^{c}}\min\Big(1,\frac{1}{T|\log(X/n)|}\Big)\Big)$
+$\displaystyle=\frac{1}{2\pi i}\int\limits_{c-iT}^{c+iT}\zeta(s)\mathbb{F}_{z}(s)\frac{X^{s}}{s}\,ds+O_{\delta}(X^{c+\delta}T^{-1}+X^{\delta}).$
+Moving the contour to the line $\Re s=\frac{1}{2}+\varepsilon$, for some sufficiently small $\varepsilon$, we pick up a main term of $X\mathbb{F}_{z}(1)$ from the pole at $s=1$. It is a standard calculation in the theory of the Selberg sieve that
+(3.6)  $\mathbb{F}_{z}(1)=\sum\limits_{d_{1},d_{2}\leqslant z}\frac{\rho_{z,d_{1}}\rho_{z,d_{2}}}{[d_{1},d_{2}]}=L(z),$
+see [30, Exercise 9.3.6]. Therefore the main term is $XL(z)$.
+Regarding the error terms, we get the usual three integrals: one up a vertical contour from $\frac{1}{2}+\varepsilon-iT$ to $\frac{1}{2}+\varepsilon+iT$, and two along horizonal contours (from $\frac{1}{2}+\varepsilon-iT$ to $c-iT$, and from $\frac{1}{2}+\varepsilon+iT$ to $c+iT$). The bound from Lemma 3.1 together with the Lindelöf bound
+$|\zeta(s)|\ll_{\delta}(|t|+2)^{\delta}$
+when $\Re s=\frac{1}{2}+\varepsilon$, which follows from RH, gives
+$\Big|\int\limits_{1/2+\varepsilon+iT}^{1/2+\varepsilon-iT}\frac{\zeta(s)\mathbb{F}_{z}(s)X^{s}}{s}ds\Big|=O_{\varepsilon,\delta}(X^{\frac{1}{2}+\varepsilon}z^{\frac{1}{2}-\varepsilon+\delta}T^{\delta}).$
+For the horizontal integeral, we can use a trivial bound
+$|\mathbb{F}_{z}(s)|\ll\sum\limits_{d_{1},d_{2}\leqslant z}\Big|\frac{\rho_{z,d_{1}}\rho_{z,d_{2}}}{[d_{1},d_{2}]^{s}}\Big|\ll(\log z)^{2}\sum\limits_{d_{1},d_{2}\leqslant z}\frac{1}{[d_{1},d_{2}]^{\Re s}}\ll z^{2}(\log z)^{2}$
+when $\Re s>0$. Together with Lindelöf, we obtain
+$\Big|\int\limits_{\frac{1}{2}+\varepsilon+iT}^{c+iT}\frac{\zeta(s)\mathbb{F}_{z}(s)X^{s}}{s}\,ds\Big|\ll_{\delta}cX^{c}z^{2}(\log z)^{2}T^{-1+\delta},$
+and the same for the other horiztonal integral. Since $c=O(1)$ is fixed and $z\leqslant X$, we have a totall error of
+$O_{\delta}(X^{c+2+\delta}T^{-1+\delta})+O_{\varepsilon,\delta}(X^{\frac{1}{2}+\varepsilon}z^{\frac{1}{2}-\varepsilon+\delta}T^{\delta}).$
+Picking $T=X^{100c}$ say, and $\delta=\frac{\varepsilon}{100c}$, we obtain
+(3.7)  $\sum\limits_{n\leqslant X}\lambda_{z}^{2}(n)=XL(z)+O_{\varepsilon}(X^{\frac{1}{2}+3\varepsilon}z^{\frac{1}{2}}).$
+Since $\varepsilon$ is arbitrary, Proposition 1.3 follows after combining (3.7) with the classical bound (1.3). ∎
+4. Proof of applications
+In this section we discuss the proof of Theorems 1.10 and 1.13. For experts, we can say that our proof consists of nothing more than substituting our stronger auxiliary estimates on $\lambda_{z}(n)$ into the general framework provided by G–G–Ö–S [19] and Goldston–Yildrim [21]. We have no desire to repeat large tracts of the existing literature, but similarly it seems remiss not to give the general reader at least some indication of how our Propositions 1.2 and 1.3 are used. What follows is, we hope, an informative balance.
+We focus on Theorem 1.10. Fix $\alpha\in[1,2)$, let $X=T^{\alpha}$, and let
+$F(X,T):=\Big(\frac{T}{2\pi}\log T\Big)F_{T}(\alpha).$
+Since we are assuming $AP(27/53)$ we may also assume RH, as RH is equivalent to the $q=1$ form of Conjecture 1.9. Let $\Psi_{U}:\mathbb{R}\longrightarrow[0,1]$ be a smooth approximation to the indicator function of the interval $[0,1]$, supported on $[-1/U,1+1/U]$, with the properties that $\Psi_{U}(t)\in[0,1]$ and $\Psi^{(j)}(t)\ll U^{j}$ for $j=1,2,3...$. (We use this notation here in order to match the notation in [19], to allow for easier comparisons.) We begin with the following lemma of G–G–Ö–S, which is proved using the same technique of Montgomery [28]:   Lemma 4.1 (Lemma 1, [19]).
+Assume RH. If $X\gg T$ and $U=\log^{B}T$ with $B>1$, then we have
+(4.1)  $F(X,T)=\frac{1}{2\pi X^{2}}I_{1}(X,T)+\frac{X^{2}}{2\pi}I_{2}(X,T)+O\Big(\frac{T\log^{2}T}{U}\Big)+O_{\varepsilon}\Big(\frac{X^{1+\varepsilon}}{T}\Big),$
+where
+(4.2)  $I_{1}(X,T)=\int\limits_{-\infty}^{\infty}\Psi_{U}\Big(\frac{t}{T}\Big)\Big|\sum\limits_{n\leqslant X}\Lambda(n)n^{\frac{1}{2}-it}-\int\limits_{1}^{X}u^{1/2-it}\,du\Big|^{2}\,dt$
+and
+(4.3)  $I_{2}(X,T)=\int\limits_{-\infty}^{\infty}\Psi_{U}\Big(\frac{t}{T}\Big)\Big|\sum\limits_{n>X}\frac{\Lambda(n)}{n^{3/2+it}}-\int\limits_{X}^{\infty}u^{-3/2-it}\,du\Big|^{2}\,dt.$
+The action then shifts to estimating the integrals $I_{1}(X,T)$ and $I_{2}(X,T)$. If one expands the definitions, one quickly confronts the problem of having to control the values of the correlations $\sum_{n\leqslant N}\Lambda(n)\Lambda(n+k)$. To get around this issue, the idea of G–G–Ö–S is to note that $I_{1}(X,T)$ is at least
+$\displaystyle\int\limits_{-\infty}^{\infty}\Psi_{U}\Big(\frac{t}{T}\Big)\Big|\sum\limits_{n\leqslant X}\Lambda(n)n^{\frac{1}{2}-it}-$ $\displaystyle\int\limits_{1}^{X}u^{1/2-it}\,du\Big|^{2}\,dt\,-$
+$\displaystyle\int\limits_{-\infty}^{\infty}\Psi_{U}\Big(\frac{t}{T}\Big)\Big|\sum\limits_{n\leqslant X}\lambda_{z}(n)n^{\frac{1}{2}-it}-\sum\limits_{n\leqslant X}\Lambda(n)n^{\frac{1}{2}-it}du\Big|^{2}\,dt,$
+and therefore, by expanding out the squares and rearranging the terms, to conclude that $I_{1}(X,T)$ is at least
+$\displaystyle 2\Re\int\limits_{-\infty}^{\infty}\Psi_{U}\Big(\frac{t}{T}\Big)\Big(\sum\limits_{n\leqslant X}\Lambda(n)n^{1/2-it}-\int\limits_{1}^{X}u^{1/2-it}\,du\Big)\Big(\overline{\sum\limits_{n\leqslant X}\lambda_{z}(n)n^{1/2-it}-\int\limits_{1}^{X}u^{1/2-it}\,du}\Big)\,dt$
+(4.4)  $\displaystyle-\int\limits_{-\infty}^{\infty}\Psi_{U}\Big(\frac{t}{T}\Big)\Big|\sum\limits_{n\leqslant X}\lambda_{z}(n)n^{1/2-it}-\int\limits_{1}^{X}u^{1/2-it}\,du\Big|^{2}\,dt.$
+There is a similar expression for $I_{2}(X,T)$. Expanding out the brackets, one sees that the relevant correlations are now $\sum_{n}\Lambda(n)\lambda_{z}(n)$, $\sum_{n}\Lambda(n)\lambda_{z}(n+k)$, $\sum_{n}\lambda_{z}(n)^{2}$, and $\sum_{n}\lambda_{z}(n)\lambda_{z}(n+k)$, which promise to be more easily tractable than $\sum_{n}\Lambda(n)\Lambda(n+k)$.
+For example, one term in the expansion is
+$\int\limits_{-\infty}^{\infty}\Psi_{U}\Big(\frac{t}{T}\Big)\sum\limits_{m,n\leqslant X}\Lambda(n)\lambda_{z}(n)(mn)^{\frac{1}{2}}\Big(\frac{n}{m}\Big)^{it}\,dt,$
+coming from the first terms in the first integral. We get a diagonal term from $m=n$, namely $T\widehat{\Psi_{U}}(0)\sum_{n\leqslant X}\Lambda(n)\lambda_{z}(n)n$, which can be estimated using partial summation and estimate (4.8) below. For the terms $m\neq n$, relabelling $m=n+k$ and rearranging we get
+$\sum\limits_{1\leqslant|k|\leqslant X}\sum\limits_{\max(0,-k)<n\leqslant\min(X,X-k)}\Lambda(n)\lambda_{z}(n+k)n\Big(1+\frac{k}{n}\Big)^{\frac{1}{2}}\widehat{\Psi_{U}}(T\log(1+\frac{k}{n})).$
+The fast decay in the Fourier transform $\widehat{\Psi_{U}}$ can be used to truncate $k$, and an estimate can be derived using partial summation and Lemma 4.2 below.
+The details of an extremely general formulation of this approach were worked out by Goldston–Gonek [18]: Corollary 1 of [18] provides us with a general way of taking bounds from diagonal and off-diagonal correlations of the coefficients of Dirichlet polynomials and using them to generate estimates for expressions such as (4.4). More precisely, this corollary applies to estimating
+$\int\limits_{-\infty}^{\infty}\Psi_{U}\Big(\frac{t}{T}\Big)\Big(\sum\limits_{n\leqslant X}a_{n}n^{-\sigma-it}-\int\limits_{1}^{X}u^{-\sigma-it}\,du\Big)\overline{\Big(\sum\limits_{n\leqslant X}b_{n}n^{-\sigma-it}-\int\limits_{1}^{X}u^{-\sigma-it}\,du\Big)}\,dt,$
+provided the coefficients $a_{n},b_{n}$ satisfy various hypotheses on the summatory functions $\sum_{n\leqslant X}a_{n}$, $\sum_{n\leqslant X}b_{n}$, as well as on the correlations $\sum_{n\leqslant X}a_{n}b_{n+h}$. These hypotheses are given by $(A1)$ to $(A4)$ in [18].
+To formulate these hypotheses for $\Lambda(n)$ and $\lambda_{z}(n)$, let
+(4.5)  $z=X^{\nu}$
+for some parameter $\nu$ to be chosen later. The bound
+(4.6)  $\sum\limits_{n\leqslant X}\Lambda(n)=X+O_{\varepsilon}(X^{1/2+\varepsilon})$
+follows from RH. The bounds
+(4.7)  $\sum\limits_{n\leqslant X}\lambda_{z}(n)=X+O(X^{\nu})$
+and
+(4.8)  $\sum\limits_{n\leqslant X}\Lambda(n)\lambda_{z}(n)=XL(z)+O_{\varepsilon}(X^{\nu+\varepsilon})$
+are elementary and may be found in [19]. Our estimates for $\sum_{n\leqslant X-k}\lambda_{z}(n)\lambda_{z}(n+k)$ and $\sum_{n\leqslant X}\lambda_{z}(n)^{2}$ were given in Propositions 1.2 and 1.3. Finally, we note a simple consequence of the conjecture $AP(\theta)$.   Lemma 4.2.
+Let $\theta\in[0,1]$, and assume conjecture $AP(\theta)$. Let $X\geqslant 2$, let $1\leqslant|k|\leqslant X$ and let $X_{1}=\max(0,-k)$ and $X_{2}=\min(X,X-k)$. Let $\nu\in[0,\theta)$ and let $z$ satisfy (4.5). Then we have
+$\sum\limits_{X_{1}<n\leqslant X_{2}}\lambda_{z}(n)\Lambda(n+k)=\mathfrak{S}(k)(X-|k|)+O_{\varepsilon,\theta}(X^{\max(\frac{1}{2}+\frac{\nu}{2},1-\nu)+\varepsilon}),$      Proof.
+We have
+$\displaystyle\sum\limits_{X_{1}<n\leqslant X_{2}}\lambda_{z}(n)\Lambda(n+k)$ $\displaystyle=\sum\limits_{d\leqslant z}\rho_{z,d}\sum\limits_{\begin{subarray}{c}X_{1}<n\leqslant X_{2}\\
+d|n\end{subarray}}\Lambda(n+k)$
+$\displaystyle=(X-|k|)\sum\limits_{\begin{subarray}{c}d\leqslant z\\
+(d,k)=1\end{subarray}}\frac{\rho_{z,d}}{\varphi(d)}+O_{\varepsilon,\theta}\Big(X^{1/2+\varepsilon}\sum\limits_{d\leqslant z}\frac{|\rho_{z,d}|}{d^{1/2}}\Big)$
+$\displaystyle=\mathfrak{S}(k)(X-|k|)+O\Big(\frac{k\tau(k)X}{\varphi(k)z}\Big)+O_{\varepsilon,\theta}(X^{\frac{1}{2}+\varepsilon}z^{\frac{1}{2}}L(z))$
+$\displaystyle=\mathfrak{S}(k)(X-|k|)+O_{\varepsilon,\theta}(X^{\max(\frac{1}{2}+\frac{\nu}{2},1-\nu)+\varepsilon})$
+as claimed. To estimate the sum of $\rho_{z,d}\varphi(d)^{-1}$ we have used the calculation from the proof of [17, Lemma 1], which in turn is taken from [22, p. 57]. ∎
+Plugging everything into Corollary 1 of [18], as applied to the integrals in (4.4), we have
+$\displaystyle I_{1}(X,T)\geqslant$ $\displaystyle\widehat{\Psi_{U}}(0)T\Big(2\sum\limits_{n\leqslant X}\Lambda(n)\lambda_{z}(n)n-\sum\limits_{n\leqslant X}\lambda_{z}^{2}(n)n\Big)$
+$\displaystyle+4\pi\Big(\frac{T}{2\pi}\Big)^{3}\int\limits_{T/2\pi X}^{\infty}\Big(\sum\limits_{h\leqslant 2\pi Xv/T}\mathfrak{S}(h)h^{2}\Big)\Re\widehat{\Psi_{U}}(v)\frac{1}{v^{3}}\,dv$
+$\displaystyle-4\pi\Big(\frac{T}{2\pi}\Big)^{3}\int\limits_{XT^{\varepsilon}/2\pi}^{\infty}\Big(\int\limits_{0}^{2\pi Xv/T}u^{2}\,du\Big)\Re\widehat{\Psi_{U}}(v)\frac{1}{v^{3}}\,dv$
+(4.9)   $\displaystyle+O_{\varepsilon}(T^{-1}X^{3+\varepsilon})+O_{\varepsilon}(X^{5/2+\varepsilon})+O_{\varepsilon}(X^{\varepsilon})+O_{\varepsilon,\theta}(X^{2+\varepsilon+\omega}),$
+where
+$\displaystyle\omega$ $\displaystyle=\max\Big(\frac{1}{2},\nu,\max\Big(1-\nu,\frac{1}{2}+\frac{\nu}{2}\Big),\max\Big(1-\nu,\min\Big(2\nu,\frac{47}{74}+\frac{53\nu}{74}\Big)\Big)\Big)$
+$\displaystyle=\max\Big(\nu,1-\nu,\frac{1}{2}+\frac{\nu}{2},\min\Big(2\nu,\frac{47}{74}+\frac{53\nu}{74}\Big)\Big).$
+The size of the main terms in (4.9) is calculated in [19, Section 7]. Here, provided that the error term in Proposition 1.3 is at most $X$, these terms are shown55 5 We feel we should point out that there is a confusing misprint in this section of [19], in the display equation before [19, equation (7.3)], which is incorrect by a factor of $2$. But this factor is then corrected by the end of the calculation in [19]. to have a combined size of
+(4.10)  $\frac{1}{2}X^{2}T\log(Tz/X)+O(TX^{2}(\log X)^{2/3}\log\log T).$
+So the error term in (4.9) will be negligible provided
+$\nu<1$
+and
+$\alpha\omega<1.$
+A similar argument may be used to bound $I_{2}(X,T)$ from below, deferring to Corollary 2 of [18] instead of Corollary 1. We direct the reader to [19] and [18] for the details. The only aspect that it is important for us to note is that the parameter $\eta$ from [19], which is taken to be $1/2-\varepsilon$ in expression (6.3) of that paper, may in fact be taken to be $1$. (Here the parameter $\eta$ comes from hypothesis $(A3)$ of [18], where $X^{\eta}$ measures the range of uniformity in $k$ for the error terms in the estimates for the correlations $\sum_{n}\lambda_{z}(n)\lambda_{z}(n+k)$ and $\sum_{n}\lambda_{z}(n)\Lambda(n+k)$.)
+One derives that, uniformly for all $T\ll X\ll T^{2-\varepsilon}$,
+(4.11)  $I_{2}(X,T)\geqslant\frac{T}{2X^{2}}\log(Tz/X)+O\Big(\frac{T}{X^{2}}(\log X)^{2/3}\log\log T\Big)+E,$
+where $E$ is an error term of size at most
+$O_{\varepsilon}(T^{-1}X^{-1+\varepsilon})+O_{\varepsilon}(X^{-2+\omega+\varepsilon}).$
+Thus the main term dominates provided that
+$\alpha\omega<1.$
+Therefore from Lemma 4.1 we conclude that
+(4.12)  $F_{T}(\alpha)\geqslant(1-\alpha(1-\nu))+o_{\theta}(1)$
+as $T\rightarrow\infty$, provided that
+(4.13)  $\nu<\theta,\text{ and }\omega<\frac{1}{\alpha}.$
+All that remains is to maximise the lower bound (4.12) subject to the constraints (4.13). If $\theta\geqslant 27/53$, a straightforward calculation yields
+(4.14)  $\nu=\frac{74}{53\alpha}-\frac{47}{53}-\varepsilon$
+as a solution, provided $1\leqslant\alpha\leqslant 95/94-\varepsilon$. This should be contrasted with [19], in which the authors take $z=T^{1/2-\varepsilon}$, i.e. $\nu=\frac{1}{2\alpha}-\varepsilon$, throughout, which is a smaller threshold. However, when $\alpha=95/94$ we have $\frac{74}{53\alpha}-\frac{47}{53}=\frac{1}{2\alpha}$, i.e. the bound (4.14) collapses to the choice in [19] at the end point of the interval.
+Plugging this value (4.14) of $\nu$ into expression (4.12), we derive Theorem 1.10.∎
+The proof of Theorem 1.13 is a similarly straightforward adaptation of [21], easier even, as one does not need to defer to mean value estimates proved elsewhere.
+In the notation of [21], $R$ is used for our parameter $z$, and we take $q=1$. The key expression from [21] is (4.36) of that paper, in which there are several error terms. It may be easily seen that $AP(27/53)$, Proposition 1.2 and Proposition 1.3 imply that we may remove the
+$O(X^{\frac{1}{2}}h^{\frac{3}{2}}R\log^{2}X)+O(h^{2}R^{2})$
+error term found there, and replace it with a single
+$O_{\varepsilon}(h^{2}X^{\frac{47}{74}+\varepsilon}R^{\frac{53}{74}+\varepsilon})$
+term, provided $R<X^{\theta}$. Provided $h\leqslant X^{\frac{1}{95}-\varepsilon}$, if one chooses
+$R=\frac{X^{\frac{27}{53}-\varepsilon}}{h^{\frac{74}{53}}}$
+then these error terms are of a lower order of magnitude than the main term $xh\log(R/h)$ (which has order of magnitude $hX\log X$). So assuming $AP(27/53)$ and plugging in this value of $R$ into expression (4.36) of [21], one achieves the lower bound in Theorem 1.13. ∎
+Again, let us note that the choice of $R$ in [21], namely $R=X^{\frac{1}{2}-\varepsilon}h^{-\frac{1}{2}}$, agrees with our choice at the interval end-point $h=X^{\frac{1}{95}}.$
+5. Comparison with the alternative hypothesis
+In this short concluding section, we will reflect upon how the various thresholds that we used in studying $F_{T}(\alpha)$ interact with the so-called Alternative Hypothesis. This hypothesis (as formulated in expression (2.2) of [10], say) contends that the distribution of the imaginary parts of the zeros of the Riemann zeta function is exceedingly regular. More precisely, AH states that if $\gamma,\gamma^{\prime}\geqslant T_{0}$ are such imaginary parts then
+$\widetilde{\gamma}-\widetilde{\gamma^{\prime}}\in\frac{1}{2}\mathbb{Z},$
+where $\widetilde{\gamma}:=\frac{1}{2\pi}\gamma\log(\gamma/2\pi)$ is the normalised version of $\gamma$. (Certain formulations, see [25, Conjecture 2.2], allow $\widetilde{\gamma_{j}}-\widetilde{\gamma}_{j+1}\in\frac{1}{2}\mathbb{Z}+o_{j\rightarrow\infty}(1)$, where $\gamma_{1},\gamma_{2},\gamma_{3},\dots$ are the positive imaginary parts given in ascending order.) This distribution would contradict Conjecture 1.6. Indeed, under AH, it is immediate that the function $F_{T}(\alpha)$ is periodic with period $2$. Therefore Theorem 1.5 implies that under AH the limit $\lim_{T\rightarrow\infty}F_{T}(\alpha)$ is determined. In particular, expression (1.8) would hold (contradicting Conjecture 1.6).
+However, as is proven in [25], AH is nonetheless consistent with everything that is presently known about the correlations of the zeros (both pair correlations and higher correlations).
+A sufficiently strong disproof of AH would rule out the existence of exceptional zeros for Dirichlet $L$-functions. This fact was known to Montgomery, and is remarked upon at the end of [28], but the full proof doesn’t seem to have been written down until Conrey–Iwaniec [5]. Given that the results of our paper are dependent on strong uniformity for the distribution of primes in arithmetic progressions (so in particular they assume the non-existence of exceptional zeros), disproving AH using our methods would say nothing about the exceptional zero problem. However, we nonetheless found it interesting to observe what correlation estimates would be necessary in order to be able to conclude that $\liminf_{T\rightarrow\infty}F_{T}(\alpha)\geqslant 2-\alpha$ for $\alpha\in[1,2)$, which is the bound given by (1.8).
+Let us assume RH, and also write $X_{1},X_{2}$ as in Proposition 1.2. Suppose first that $AP(1)$ holds, and also assume that the weight $\lambda_{z}(n)$ is as well-distributed in arithmetic progressions as we assume $\Lambda(n)$ to be, i.e. assume that if $z=X^{\nu}$ then
+$\sum\limits_{X_{1}<n\leqslant X_{2}}\lambda_{z}(n)\lambda_{z}(n+k)=\mathfrak{S}(k)(X-|k|)+O_{\varepsilon}\Big(\frac{\tau(k)kX}{\varphi(k)z}\Big)+O_{\varepsilon}(X^{\frac{1}{2}+\frac{\nu}{2}+\varepsilon}),$
+for all $\nu<1$, for all $1\leqslant|k|\leqslant X$. Then the G–G–Ö–S method shows that, for each fixed $\alpha\in[1,3/2)$,
+$\liminf\limits_{T\rightarrow\infty}F_{T}(\alpha)\geqslant 3-2\alpha.$
+This bound still vanishes at $\alpha=3/2$. In order to approach the AH bound, and move beyond $3/2$, one would need to assume some extra cancellation. Of course, as we remarked in the introduction, if for some $\eta\geqslant 1/2$ one goes as far as assuming asymptotics of the form
+(5.1)  $\sum\limits_{X_{1}\leqslant n\leqslant X_{2}}\Lambda(n)\Lambda(n+k)=\mathfrak{S}(k)(X-k)+O_{\varepsilon}(X^{\eta+\varepsilon}),$
+uniform in $1\leqslant|k|\leqslant X^{1-\eta}$, then one would resolve Conjecture 1.6 in the range $\alpha<\eta^{-1}$. (This follows from the mean value theorems of Goldston-Gonek [18], for instance, or from Goldston-Montgomery [20].) However, suppose one only assumed results on the cross-correlations of $\lambda_{z}$ and $\Lambda$, and on the correlations of $\lambda_{z}$ with itself. Suppose we had the following:
+(5.2)  $\sum\limits_{X_{1}<n\leqslant X_{2}}\lambda_{z}(n)\Lambda(n+k)=\mathfrak{S}(k)(X-|k|)+O_{\varepsilon}(zX^{\varepsilon})$
+and
+(5.3)  $\sum\limits_{X_{1}<n\leqslant X_{2}}\lambda_{z}(n)\lambda_{z}(n+k)=\mathfrak{S}(k)(X-|k|)+O\Big(\frac{\tau(k)kX}{\varphi(k)z}\Big)+O_{\varepsilon}(zX^{\varepsilon})$
+for all $z>X^{1/2}$, i.e. an error term that matches, up to an $X^{\varepsilon}$ factor, the known error term for the simpler sum $\sum_{n\leqslant X}\lambda_{z}(n)$ from (4.7). Then the method of Section 4 shows that we may take $z=T^{1-\varepsilon}$, i.e. $\nu=\frac{1}{\alpha}-\varepsilon$, and establish that
+$F_{T}(\alpha)\geqslant 1-\alpha(1-\nu)-o_{\varepsilon}(1)\geqslant 2-\alpha-\varepsilon-o_{\varepsilon}(1)$
+as $T\rightarrow\infty$. And since $\varepsilon$ is arbitrary, this establishes $\liminf_{T\rightarrow\infty}F_{T}(\alpha)\geqslant 2-\alpha$, i.e. a lower bound that matches AH.
+Thus it seems reasonable to describe Theorem 1.7 of G–G–Ö–S as ‘half’ the AH bound. Indeed, G–G–Ö–S work with a sieving level $z=T^{\frac{1}{2}-\varepsilon}$; if one could double the exponent and take $z=T^{1-\varepsilon}$ then one could achieve the AH bound.
+The bound (5.3) would follow from square-root cancellation in the Type II sums (2.8). However, to prove (5.2) – even assuming $AP(1)$ – one would nonetheless need to detect extra cancellations in the sum
+$\sum\limits_{d\leqslant z}\rho_{z,d}\Big(\sum\limits_{\begin{subarray}{c}X_{1}<n\leqslant X_{2}\\
+d|n\end{subarray}}\Lambda(n+k)-1_{(k,d)=1}\frac{(X-|k|)}{\varphi(d)}\Big)$
+coming from the oscillations in $\rho_{z,d}$, above and beyond the cancellation from Conjecture 1.9. For $z$ just a little larger than $X^{1/2}$, there is of course a history of using ‘well-factorability’ of certain linear sieve weights $\rho_{z,d}$ to prove better distribution in arithmetic progressions than one could otherwise prove (the celebrated work of Bombieri–Friedlander–Iwaniec [3], say, and more modern work by Maynard [26]). To make progress along these lines one would need to replace the Selberg weight $\lambda_{z,d}$ with a different weight. Yet, seeing as we are not sieving but rather taking ‘major arc approximations’ to $\Lambda(n)$, there are fewer choices of weights at our disposal. In [17, p.367] Goldston remarks that certain other difficulties arise when using a weight such as $\sum_{d|n:d\leqslant z}\mu(d)\log(z/d)$ (concerning the approximation of the singular series for the correlations).
+It remains a subject for future research to establish whether there is a range of $\alpha$ for which the weight $\sum_{d|n:d\leqslant z}\mu(d)\log(z/d)$, in combination with B–F–I machinery, yields a direct improvement to Theorem 1.7 – only assuming GRH.
+References
+[1]  S. Bettin and V. Chandee.  Trilinear forms with Kloosterman fractions.  Adv. Math., 328:1234–1262, 2018.
+[2]  E. Bombieri.  On twin almost primes.  Acta Arith., 28(2):177–193, 1975/76.
+[3]  E. Bombieri, J. B. Friedlander, and H. Iwaniec.  Primes in arithmetic progressions to large moduli.  Acta Math., 156(3-4):203–251, 1986.
+[4]  T. H. Chan.  More precise pair correlation conjecture on the zeros of the Riemann zeta function.  Acta Arith., 114(3):199–214, 2004.
+[5]  B. Conrey and H. Iwaniec.  Spacing of zeros of Hecke $L$-functions and the class number problem.  Acta Arith., 103(3):259–312, 2002.
+[6]  G. Coppola and M. Laporta.  On the correlations, Selberg integral and symmetry of sieve functions in short intervals, III.  Mosc. J. Comb. Number Theory, 6(1):3–24, 2016.
+[7]  R. de la Bretèche and D. Fiorilli.  Moments of moments of primes in arithmetic progressions.  Preprint at arXiv:2010.05944.
+[8]  J.-M. Deshouillers and H. Iwaniec.  Kloosterman sums and Fourier coefficients of cusp forms.  Invent. Math., 70(2):219–288, 1982/83.
+[9]  W. Duke, J. Friedlander, and H. Iwaniec.  Bilinear forms with Kloosterman fractions.  Invent. Math., 128(1):23–43, 1997.
+[10]  D. W. Farmer, S. M. Gonek, and Y. Lee.  Pair correlation of the zeros of the derivative of the Riemann $\xi$-function.  J. Lond. Math. Soc. (2), 90(1):241–269, 2014.
+[11]  D. Fiorilli.  The distribution of the variance of primes in arithmetic progressions.  Int. Math. Res. Not. IMRN, (12):4421–4448, 2015.
+[12]  D. Fiorilli.  On Vaughan’s approximation: the first moment.  J. Lond. Math. Soc. (2), 95(1):305–322, 2017.
+[13]  É. Fouvry and M. Radziwiłł.  Level of distribution of unbalanced convolutions.  Preprint at arXiv:1811.08672, to appear in Annales Scientifiques de l’Ecole Normale Superieure.
+[14]  É. Fouvry and M. Radziwiłł.  Another application of linnik dispersion method.  Chebyshevskii Sbornik pages 148-163, 19(3 (67)):148–163, 2018.
+[15]  J. Friedlander and A. Granville.  Limitations to the equi-distribution of primes. I.  Ann. of Math. (2), 129(2):363–382, 1989.
+[16]  J. B. Friedlander and D. A. Goldston.  Variance of distribution of primes in residue classes.  Quart. J. Math. Oxford Ser. (2), 47(187):313–336, 1996.
+[17]  D. A. Goldston.  A lower bound for the second moment of primes in short intervals.  Exposition. Math., 13(4):366–376, 1995.
+[18]  D. A. Goldston and S. M. Gonek.  Mean value theorems for long Dirichlet polynomials and tails of Dirichlet series.  Acta Arith., 84(2):155–192, 1998.
+[19]  D. A. Goldston, S. M. Gonek, A. E. Özlük, and C. Snyder.  On the pair correlation of zeros of the Riemann zeta-function.  Proc. London Math. Soc. (3), 80(1):31–49, 2000.
+[20]  D. A. Goldston and H. L. Montgomery.  Pair correlation of zeros and primes in short intervals.  In Analytic number theory and Diophantine problems (Stillwater, OK, 1984), volume 70 of Progr. Math., pages 183–203. Birkhäuser Boston, Boston, MA, 1987.
+[21]  D. A. Goldston and C. Y. Yıldı rım.  On the second moment for primes in an arithmetic progression.  Acta Arith., 100(1):85–104, 2001.
+[22]  D. R. Heath-Brown.  The ternary Goldbach problem.  Rev. Mat. Iberoamericana, 1(1):45–59, 1985.
+[23]  C. Hooley.  On the Barban-Davenport-Halberstam theorem. XIII.  Acta Arith., 94(1):53–86, 2000.
+[24]  A. Juhas.  Lower bound estimates related to primes in short intervals.  PhD thesis, Universität Münster, 2016.
+[25]  J. C. Lagarias and B. Rodgers.  Higher Correlations and the Alternative Hypothesis.  Q. J. Math., 71(1):257–280, 2020.
+[26]  J. Maynard.  Primes in arithmetic progressions to large moduli ii: Well-factorable estimates.  Preprint at arXiv:2006.07088, 2020.
+[27]  H. L. Montgomery.  Topics in multiplicative number theory.  Lecture Notes in Mathematics, Vol. 227. Springer-Verlag, Berlin-New York, 1971.
+[28]  H. L. Montgomery.  The pair correlation of zeros of the zeta function.  In Analytic number theory (Proc. Sympos. Pure Math., Vol. XXIV, St. Louis Univ., St. Louis, Mo., 1972), pages 181–193, 1973.
+[29]  H. L. Montgomery and K. Soundararajan.  Primes in short intervals.  Comm. Math. Phys., 252(1-3):589–617, 2004.
+[30]  M. Ram Murty.  Problems in analytic number theory, volume 206 of Graduate Texts in Mathematics.  Springer, New York, second edition, 2008.
+[31]  A. M. Odlyzko.  On the distribution of spacings between zeros of the zeta function.  Math. Comp., 48(177):273–308, 1987.
+[32]  E. C. Titchmarsh.  The theory of the Riemann zeta-function.  The Clarendon Press, Oxford University Press, New York, second edition, 1986.  Edited and with a preface by D. R. Heath-Brown.
+[33]  R. C. Vaughan.  Moments for primes in arithmetic progressions. I.  Duke Math. J., 120(2):371–383, 2003.
+[34]  R. C. Vaughan.  Moments for primes in arithmetic progressions. II.  Duke Math. J., 120(2):385–403, 2003.
+[35]  A. Walker.  Linear inequalities in primes.  Preprint at arxiv:1901.04855, to appear in Journal d’Analyse Mathématique.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

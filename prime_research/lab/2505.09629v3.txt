@@ -1,0 +1,165 @@
+Primes in arithmetic progressions to smooth moduli: A minorant version               Skip to main content
+Report GitHub Issue ×   Title:
+Content selection saved. Describe the issue below: Description:    Submit without GitHub Submit in GitHub                Why HTML?  Report Issue   Back to Abstract   Download PDF   Contents   Reading mode   Colour theme
+Abstract.
+1 Introduction
+2 Asymptotic formulas
+3 The final decomposition
+References      License: CC BY-SA 4.0   arXiv:2505.09629v3 [math.NT] 29 Dec 2025
+Primes in arithmetic progressions to smooth moduli: A minorant version   Runbo Li  Address: International Curriculum Center, The High School Affiliated to Renmin University of China, Beijing, China  Email address: runbo.li.carey@gmail.com  Abstract.
+The author prove that there exists a function $\rho(n)$ which is a minorant for the prime indicator function $\mathbbm{1}_{p}(n)$ and has distribution level $\frac{10}{19}$ in arithmetic progressions to smooth moduli. This refines the previous results of Baker–Irving and Stadlmann.   Key words and phrases: prime, sieve methods, distribution level  2020 Mathematics Subject Classification11N05, 11N35, 11N36  Contents
+1 Introduction
+2 Asymptotic formulas
+3 The final decomposition
+References
+1. Introduction
+One of the famous topics in number theory is to study the distribution of primes in arithmetic progressions. Given some $\theta>0$, $A>0$ and sets $\mathcal{Q}(x)\subseteq\mathbb{N}$, we are looking for results of the type
+$\sum_{\begin{subarray}{c}q\leqslant x^{\theta-\varepsilon}\\
+q\in\mathcal{Q}(x)\\
+(q,a)=1\end{subarray}}\left|\sum_{\begin{subarray}{c}n\leqslant x\\
+n\equiv a(\bmod q)\end{subarray}}\mathbbm{1}_{p}(n)-\frac{1}{\varphi(q)}\sum_{\begin{subarray}{c}n\leqslant x\\
+(n,q)=1\end{subarray}}\mathbbm{1}_{p}(n)\right|\ll\frac{x}{(\log x)^{A}}.$  (1)
+When $\mathcal{Q}(x)=\mathbb{N}$, the most famous result is due to Bombieri [2] and Vinogradov [8], who showed in 1965 that (1) holds with $\theta=\frac{1}{2}$. The exponent $\frac{1}{2}$ is also the limit obtained under Generalized Riemann Hypothesis (GRH), Hence improving this result directly is extremely difficult.
+Now we are focusing on the case $\mathcal{Q}(x)=\left\{q:q\in\mathbb{N},q\mid\prod_{p<x^{\delta}}p\right\}$ or square-free $x^{\delta}$-smooth moduli. Then (1) may be written as
+$\sum_{\begin{subarray}{c}q\leqslant x^{\theta-\varepsilon}\\
+q\mid\prod_{p<x^{\delta}}p\\
+(q,a)=1\end{subarray}}\left|\sum_{\begin{subarray}{c}n\leqslant x\\
+n\equiv a(\bmod q)\end{subarray}}\mathbbm{1}_{p}(n)-\frac{1}{\varphi(q)}\sum_{\begin{subarray}{c}n\leqslant x\\
+(n,q)=1\end{subarray}}\mathbbm{1}_{p}(n)\right|\ll\frac{x}{(\log x)^{A}}$  (2)
+in this case. This type of results have played an important role in the study of bounded gaps between primes, see [9] [5]. In [9] Zhang proved (2) holds with $\theta=\frac{1}{2}+\frac{1}{584}\approx 0.5017$, which was later improved by Polymath [5] to $\theta=\frac{1}{2}+\frac{7}{300}\approx 0.5233$ and by Stadlmann [7] to $\theta=\frac{1}{2}+\frac{1}{40}=0.525$.
+In 2017, Baker and Irving [1] considered a variant of (2). They constructed a minorant $\rho(n)$ for the prime indicator function $\mathbbm{1}_{p}(n)$ and proved corresponding result
+$\sum_{\begin{subarray}{c}q\leqslant x^{\theta-\varepsilon}\\
+q\mid\prod_{p<x^{\delta}}p\\
+(q,a)=1\end{subarray}}\left|\sum_{\begin{subarray}{c}n\leqslant x\\
+n\equiv a(\bmod q)\end{subarray}}\rho(n)-\frac{1}{\varphi(q)}\sum_{\begin{subarray}{c}n\leqslant x\\
+(n,q)=1\end{subarray}}\rho(n)\right|\ll\frac{x}{(\log x)^{A}}$  (3)
+with $\theta=\frac{1}{2}+\frac{7}{300}+\frac{187}{197700}\approx 0.5243$. In their paper Harman’s sieve [3] was used to construct a suitable minorant and prove stronger results on the length of bounded intervals containing many primes. Stadlmann [7] further improved this to $\theta=0.5253$, which is the current best distribution level in this direction.
+In this paper, we shall use a delicate sieve decomposition to prove (3) with $\theta=\frac{10}{19}\approx 0.5263$. A defect of our method is that the lower bound of our minorant is much worse than it in [1] and [7]. Both of them use the lower bounds (very close to $\mathbbm{1}_{p}(n)$) to handle the bounded prime gap problem. Our method leads to nothing new on that topic.   Theorem 1.1.
+There exists a function $\rho(n)$ which satisfies the following properties:
+(Minorant) $\rho(n)$ is a minorant for the prime indicator function $\mathbbm{1}_{p}(n)$. That is, we have
+$\displaystyle\rho(n)\leqslant\begin{cases}1,&n\text{ is prime},\\
+0,&\text{otherwise}.\\
+\end{cases}$
+(No small prime factors) If $n$ has a prime factor less than some fixed $\xi>0$, then $\rho(n)=0$.
+(Lower bound) We have
+$\sum_{n\sim x}\rho(n)\geqslant 0.75(1+o(1))\frac{x}{\log x}.$
+(Distribution in Arithmetic Progressions to smooth moduli) For any integer $a$ that coprime to $\prod_{p<x^{\delta}}p$ and any $A>0$, we have
+$\sum_{\begin{subarray}{c}q\leqslant x^{\frac{10}{19}-\varepsilon}\\
+q\mid\prod_{p<x^{\delta}}p\\
+(q,a)=1\end{subarray}}\left|\sum_{\begin{subarray}{c}n\leqslant x\\
+n\equiv a(\bmod q)\end{subarray}}\rho(n)-\frac{1}{\varphi(q)}\sum_{\begin{subarray}{c}n\leqslant x\\
+(n,q)=1\end{subarray}}\rho(n)\right|\ll\frac{x}{(\log x)^{A}}.$
+Throughout this paper, we always suppose that $\delta=10^{-100}$ and $x$ is sufficiently large. The letter $p$, with or without subscript, is reserved for prime numbers. We define the sieve function $\psi\left(n,z\right)$ as
+$\displaystyle\psi\left(n,z\right)=\begin{cases}1,&\left(n,\prod_{p<z}p\right)=1,\\
+0,&\text{otherwise}.\end{cases}$
+2. Asymptotic formulas
+Now we list the arithmetic information needed for the theorem. The definitions of “the Siegel–Walfisz condition” and “smooth” can be found in [5].   Lemma 2.1.
+Suppose that a function $f:\mathbb{N}\to\mathbb{C}$ satisfies one of the following conditions:
+(Type-I) $f=\alpha*\beta$ where $\alpha$ and $\beta$ are coefficient sequences at scales $M$ and $N$. Moreover, assume that $\alpha$ satisfies the Siegel–Walfisz condition, $\beta$ is smooth, $MN\asymp x$ and
+$N\geqslant x^{\frac{13}{38}};$
+(Type-II) $f=\alpha*\beta$ where $\alpha$ and $\beta$ are coefficient sequences at scales $M$ and $N$. Moreover, assume that $\alpha$ and $\beta$ satisfy the Siegel–Walfisz condition, $MN\asymp x$ and
+$x^{\frac{8}{19}}\leqslant N\leqslant x^{\frac{11}{19}}.$
+Then for any integer $a$ that coprime to $\prod_{p<x^{\delta}}p$ and any $A>0$, we have
+$\sum_{\begin{subarray}{c}q\leqslant x^{\frac{10}{19}-\varepsilon}\\
+q\mid\prod_{p<x^{\delta}}p\\
+(q,a)=1\end{subarray}}\left|\sum_{\begin{subarray}{c}n\leqslant x\\
+n\equiv a(\bmod q)\end{subarray}}f(n)-\frac{1}{\varphi(q)}\sum_{\begin{subarray}{c}n\leqslant x\\
+(n,q)=1\end{subarray}}f(n)\right|\ll\frac{x}{(\log x)^{A}}.$      Proof.
+The proof is very similar to that of [[6], Lemma 3.20 (I)(II)]. ∎
+By Lemma 2.1, we can easily deduce the following two lemmas.   Lemma 2.2.
+Let
+$f(x)=\sum_{p_{1},\ldots,p_{n}}\psi\left(\frac{n}{p_{1}\cdots p_{n}},x^{\frac{3}{19}}\right).$
+Then Lemma 2.1 holds for $f(n)$ if we can group $\{1,\cdots,n\}$ into $I$ and $J$ such that
+$\prod_{i\in I}p_{i}\leqslant x^{\frac{8}{19}}\qquad\text{and}\qquad\prod_{j\in J}p_{j}\leqslant x^{\frac{9}{38}}.$      Lemma 2.3.
+Let
+$f(x)=\sum_{p_{1},\ldots,p_{n}}\psi\left(\frac{n}{p_{1}\cdots p_{n}},p_{n}\right).$
+Then Lemma 2.1 holds for $f(n)$ if we can group $\{1,\cdots,n\}$ into $I$ and $J$ such that
+$x^{\frac{8}{19}}\leqslant\prod_{i\in I}p_{i}\leqslant x^{\frac{11}{19}}.$
+Our aim is to decompose the prime indicator function $\mathbbm{1}_{p}(n)$ into sieve functions of the above forms and show that the total loss from the dropped parts (which don’t satisfy the conditions in Lemma 2.2 or Lemma 2.3 and must be non-negative) is less than $1-0.75=0.25$ in order to get a positive lower bound with same order of magnitude.
+3. The final decomposition
+In this section we will decompose the prime indicator function $\mathbbm{1}_{p}(n)$ using Buchstab’s identity. Let $\omega(u)$ denotes the Buchstab function determined by the following differential-difference equation
+$\displaystyle\begin{cases}\omega(u)=\frac{1}{u},&\quad 1\leqslant u\leqslant 2,\\
+(u\omega(u))^{\prime}=\omega(u-1),&\quad u\geqslant 2.\end{cases}$
+Moreover, we have the upper and lower bounds for $\omega(u)$:
+$\displaystyle\omega(u)\geqslant\omega_{0}(u)=\begin{cases}\frac{1}{u},&\quad 1\leqslant u<2,\\
+\frac{1+\log(u-1)}{u},&\quad 2\leqslant u<3,\\
+\frac{1+\log(u-1)}{u}+\frac{1}{u}\int_{2}^{u-1}\frac{\log(t-1)}{t}dt\geqslant 0.5607,&\quad 3\leqslant u<4,\\
+0.5612,&\quad u\geqslant 4,\\
+\end{cases}$
+$\displaystyle\omega(u)\leqslant\omega_{1}(u)=\begin{cases}\frac{1}{u},&\quad 1\leqslant u<2,\\
+\frac{1+\log(u-1)}{u},&\quad 2\leqslant u<3,\\
+\frac{1+\log(u-1)}{u}+\frac{1}{u}\int_{2}^{u-1}\frac{\log(t-1)}{t}dt\leqslant 0.5644,&\quad 3\leqslant u<4,\\
+0.5617,&\quad u\geqslant 4.\\
+\end{cases}$
+We shall use $\omega_{0}(u)$ and $\omega_{1}(u)$ to give numerical bounds for some sieve functions discussed below. Let $p_{j}=(2x)^{t_{j}}$ and by Buchstab’s identity, we have
+$\displaystyle\mathbbm{1}_{p}(n)=$ $\displaystyle\ \psi\left(n,(2x)^{\frac{1}{2}}\right)$
+$\displaystyle=$ $\displaystyle\ \psi\left(n,x^{\frac{3}{19}}\right)-\sum_{\frac{3}{19}\leqslant t_{1}<\frac{8}{19}}\psi\left(\frac{n}{p_{1}},x^{\frac{3}{19}}\right)-\sum_{\frac{8}{19}\leqslant t_{1}<\frac{1}{2}}\psi\left(\frac{n}{p_{1}},p_{1}\right)$
+$\displaystyle+\sum_{\begin{subarray}{c}\frac{3}{19}\leqslant t_{1}<\frac{8}{19}\\
+\frac{3}{19}\leqslant t_{2}<\min\left(t_{1},\frac{1}{2}(1-t_{1})\right)\end{subarray}}\psi\left(\frac{n}{p_{1}p_{2}},p_{2}\right)$
+$\displaystyle=$ $\displaystyle\ S_{1}-S_{2}-S_{3}+S_{4}.$  (4)
+By Lemmas 2.2–2.3 we know that Lemma 2.1 holds for $S_{1}$–$S_{3}$, hence we only need to consider $S_{4}$. Before further decomposing, we define non-overlapping polygons $A$, $B$, $C$, $D$, whose union is
+$\left\{(t_{1},t_{2}):\frac{3}{19}\leqslant t_{1}<\frac{8}{19},\ \frac{3}{19}\leqslant t_{2}<\min\left(t_{1},\frac{1}{2}(1-t_{1})\right),\ t_{1}+t_{2}\notin\left[\frac{8}{19},\frac{11}{19}\right]\right\}.$
+These regions are defined as
+$\displaystyle A=$ $\displaystyle\ \left\{(t_{1},t_{2}):\frac{3}{19}\leqslant t_{1}<\frac{8}{19},\ \frac{3}{19}\leqslant t_{2}<\min\left(t_{1},\frac{1}{2}(1-t_{1})\right),\ t_{1}+t_{2}<\frac{8}{19}\right\},$
+$\displaystyle B=$ $\displaystyle\ \left\{(t_{1},t_{2}):\frac{3}{19}\leqslant t_{1}<\frac{8}{19},\ \frac{3}{19}\leqslant t_{2}<\min\left(t_{1},\frac{1}{2}(1-t_{1})\right),\ t_{1}+t_{2}>\frac{11}{19},\ t_{2}<\frac{9}{38}\right\},$
+$\displaystyle C=$ $\displaystyle\ \left\{(t_{1},t_{2}):\frac{3}{19}\leqslant t_{1}<\frac{8}{19},\ \frac{3}{19}\leqslant t_{2}<\min\left(t_{1},\frac{1}{2}(1-t_{1})\right),\ t_{1}+t_{2}>\frac{11}{19},\ t_{2}>\frac{9}{38}\right\}.$
+Now we have
+$\displaystyle S_{4}=$ $\displaystyle\ \sum_{(t_{1},t_{2})\in A}\psi\left(\frac{n}{p_{1}p_{2}},p_{2}\right)+\sum_{(t_{1},t_{2})\in B}\psi\left(\frac{n}{p_{1}p_{2}},p_{2}\right)+\sum_{(t_{1},t_{2})\in C}\psi\left(\frac{n}{p_{1}p_{2}},p_{2}\right)$
+$\displaystyle=$ $\displaystyle\ S_{A}+S_{B}+S_{C}.$  (5)
+We first decompose $S_{A}$. By Buchstab’s identity, we have
+$\displaystyle S_{A}=$ $\displaystyle\ \sum_{(t_{1},t_{2})\in A}\psi\left(\frac{n}{p_{1}p_{2}},p_{2}\right)$
+$\displaystyle=$ $\displaystyle\ \sum_{(t_{1},t_{2})\in A}\psi\left(\frac{n}{p_{1}p_{2}},x^{\frac{3}{19}}\right)-\sum_{\begin{subarray}{c}(t_{1},t_{2})\in A\\
+\frac{3}{19}\leqslant t_{3}<\min\left(t_{2},\frac{1}{2}(1-t_{1}-t_{2})\right)\end{subarray}}\psi\left(\frac{n}{p_{1}p_{2}p_{3}},x^{\frac{3}{19}}\right)$
+$\displaystyle+\sum_{\begin{subarray}{c}(t_{1},t_{2})\in A\\
+\frac{3}{19}\leqslant t_{3}<\min\left(t_{2},\frac{1}{2}(1-t_{1}-t_{2})\right)\\
+\frac{3}{19}\leqslant t_{4}<\min\left(t_{3},\frac{1}{2}(1-t_{1}-t_{2}-t_{3})\right)\end{subarray}}\psi\left(\frac{n}{p_{1}p_{2}p_{3}p_{4}},p_{4}\right)$
+$\displaystyle=$ $\displaystyle\ S_{A1}-S_{A2}+S_{A3}.$  (6)
+We know that Lemma 2.1 holds for $S_{A1}$. Since $t_{1}+t_{2}<\frac{8}{19}$ and $t_{2}<t_{1}$, we have $t_{3}<t_{2}<\frac{1}{2}(t_{1}+t_{2})=\frac{4}{19}<\frac{9}{38}$, and Lemma 2.1 also holds for $S_{A2}$. For $S_{A3}$, we can use Lemma 2.3 to handle part of $S_{A3}$ if we can group $\{1,2,3,4\}$ into $I$ and $J$ satisfy the corresponding conditions. For the remaining part, we cannot ensure that it has a distribution level of $\frac{10}{19}$, hence we need to discard it. In this way we obtain a loss from $S_{A}$ of
+$\int_{(t_{1},t_{2},t_{3},t_{4})\in U_{A3}}\frac{\omega_{1}\left(\frac{1-t_{1}-t_{2}-t_{3}-t_{4}}{t_{4}}\right)}{t_{1}t_{2}t_{3}t_{4}^{2}}dt_{4}dt_{3}dt_{2}dt_{1}<0.000829,$  (7)
+where
+$\displaystyle U_{A3}(t_{1},t_{2},t_{3},t_{4}):=$ $\displaystyle\ \left\{(t_{1},t_{2})\in A,\ \frac{3}{19}\leqslant t_{3}<\min\left(t_{2},\frac{1}{2}(1-t_{1}-t_{2})\right),\right.$
+$\displaystyle\quad\{1,2,3\}\text{ cannot be partitioned into }I\text{ and }J\text{ in Lemma~\ref{l23}},$
+$\displaystyle\quad\frac{3}{19}\leqslant t_{4}<\min\left(t_{3},\frac{1}{2}(1-t_{1}-t_{2}-t_{3})\right),$
+$\displaystyle\quad\{1,2,3,4\}\text{ cannot be partitioned into }I\text{ and }J\text{ in Lemma~\ref{l23}},$
+$\displaystyle\left.\quad\frac{3}{19}\leqslant t_{1}<\frac{1}{2},\ \frac{3}{19}\leqslant t_{2}<\min\left(t_{1},\frac{1}{2}(1-t_{1})\right)\right\}.$
+For $S_{B}$ we cannot perform a straightforward decomposition as in $S_{A}$. Nonetheless, we can perform a variable role-reversal since we have $t_{1}<\frac{8}{19}$, $1-t_{1}-t_{2}<\frac{8}{19}$ and $t_{2}<\frac{9}{38}$. We refer the readers to [4] for more applications of role-reversals. By a similar process as in [4], we have
+$\displaystyle S_{B}=$ $\displaystyle\ \sum_{(t_{1},t_{2})\in B}\psi\left(\frac{n}{p_{1}p_{2}},p_{2}\right)$
+$\displaystyle=$ $\displaystyle\ \sum_{(t_{1},t_{2})\in B}\psi\left(\frac{n}{p_{1}p_{2}},x^{\frac{3}{19}}\right)-\sum_{\begin{subarray}{c}(t_{1},t_{2})\in B\\
+\frac{3}{19}\leqslant t_{3}<\min\left(t_{2},\frac{1}{2}(1-t_{1}-t_{2})\right)\end{subarray}}\psi\left(\frac{n}{p_{1}p_{2}p_{3}},p_{3}\right)$
+$\displaystyle=$ $\displaystyle\ \sum_{(t_{1},t_{2})\in B}\psi\left(\frac{n}{p_{1}p_{2}},x^{\frac{3}{19}}\right)-\sum_{\begin{subarray}{c}(t_{1},t_{2})\in B\\
+\frac{3}{19}\leqslant t_{3}<\min\left(t_{2},\frac{1}{2}(1-t_{1}-t_{2})\right)\end{subarray}}\psi\left(\frac{n}{\beta p_{2}p_{3}},\left(\frac{2x}{\beta p_{2}p_{3}}\right)^{\frac{1}{2}}\right)$
+$\displaystyle=$ $\displaystyle\ \sum_{(t_{1},t_{2})\in B}\psi\left(\frac{n}{p_{1}p_{2}},x^{\frac{3}{19}}\right)-\sum_{\begin{subarray}{c}(t_{1},t_{2})\in B\\
+\frac{3}{19}\leqslant t_{3}<\min\left(t_{2},\frac{1}{2}(1-t_{1}-t_{2})\right)\end{subarray}}\psi\left(\frac{n}{\beta p_{2}p_{3}},x^{\frac{3}{19}}\right)$
+$\displaystyle+\sum_{\begin{subarray}{c}(t_{1},t_{2})\in B\\
+\frac{3}{19}\leqslant t_{3}<\min\left(t_{2},\frac{1}{2}(1-t_{1}-t_{2})\right)\\
+\frac{3}{19}\leqslant t_{4}<\frac{1}{2}t_{1}\end{subarray}}\psi\left(\frac{n}{\beta p_{2}p_{3}p_{4}},p_{4}\right)$
+$\displaystyle=$ $\displaystyle\ S_{B1}-S_{B2}+S_{B3},$  (8)
+where $\beta\sim(2x)^{1-t_{1}-t_{2}-t_{3}}$ and $\left(\beta,P(p_{3})\right)=1$. We know that Lemma 2.1 holds for $S_{B1}$ since $t_{1}<\frac{8}{19}$ and $t_{2}<\frac{9}{38}$. By a trivial argument, we know that $\beta$ must be a prime. Then we know that Lemma 2.1 also holds for $S_{B2}$. If we can group $\{0,2,3,4\}$ (where $0$ represents $\beta$) into $I$ and $J$ satisfy the conditions in Lemma 2.3, then Lemma 2.1 holds for $S_{B3}$. Working as above, we get a loss from $S_{B}$ of
+$\int_{(t_{1},t_{2},t_{3},t_{4})\in U_{B3}}\frac{\omega_{1}\left(\frac{t_{1}-t_{4}}{t_{4}}\right)\omega_{1}\left(\frac{1-t_{1}-t_{2}-t_{3}}{t_{3}}\right)}{t_{2}t_{3}^{2}t_{4}^{2}}dt_{4}dt_{3}dt_{2}dt_{1}<0.013062,$  (9)
+where
+$\displaystyle U_{B3}(t_{1},t_{2},t_{3},t_{4}):=$ $\displaystyle\ \left\{(t_{1},t_{2})\in B,\ \frac{3}{19}\leqslant t_{3}<\min\left(t_{2},\frac{1}{2}(1-t_{1}-t_{2})\right),\right.$
+$\displaystyle\quad\{1,2,3\}\text{ cannot be partitioned into }I\text{ and }J\text{ in Lemma~\ref{l23}},$
+$\displaystyle\quad\frac{3}{19}\leqslant t_{4}<\frac{1}{2}t_{1},$
+$\displaystyle\quad\{0,2,3,4\}\text{ cannot be partitioned into }I\text{ and }J\text{ in Lemma~\ref{l23}},$
+$\displaystyle\left.\quad\frac{3}{19}\leqslant t_{1}<\frac{1}{2},\ \frac{3}{19}\leqslant t_{2}<\min\left(t_{1},\frac{1}{2}(1-t_{1})\right)\right\}.$
+For $S_{C}$ we can perform neither a straightforward decomposition nor a role-reversal, hence we need to discard the whole regions. We remark that in [1] and [7] Heath-Brown’s identity was used to deal with $S_{C}$, but we can not do that here since the corresponding “Polymath Type-III information” cannot cover all cases after a Heath-Brown decomposition. Discarding the region gives the losses of
+$\int_{\frac{3}{19}}^{\frac{1}{2}}\int_{\frac{3}{19}}^{\min\left(t_{1},\frac{1}{2}(1-t_{1})\right)}\mathbbm{1}_{(t_{1},t_{2})\in C}\frac{\omega\left(\frac{1-t_{1}-t_{2}}{t_{2}}\right)}{t_{1}t_{2}^{2}}dt_{2}dt_{1}<0.235134.$  (10)
+Finally, by combining (4)–(10), the total loss is less than
+$0.000829+0.013062+0.235134<0.25$
+and the proof of Theorem 1.1 is completed.
+References
+[1] R. C. Baker and A. J. Irving (2017)  Bounded intervals containing many primes.  Math. Z. 286, pp. 821–841.  Cited by: §1, §1, §3.
+[2] E. Bombieri (1965)  On the large sieve.  Mathmatika 12, pp. 201–225.  Cited by: §1.
+[3] G. Harman (2007)  Prime-detecting sieves.  London Mathematical Society Monographs (New Series), Vol. 33, Princeton University Press, Princeton, NJ.  Cited by: §1.
+[4] R. Li (2025)  The number of primes in short intervals and numerical calculations for Harman’s sieve.  arXiv e-prints, pp. arXiv:2308.04458v8.  External Links: Document, 2308.04458  Cited by: §3.
+[5] D. H. J. Polymath (2014)  New equidistribution estimates of Zhang type.  Algebra & Number Theory 8, pp. 2067–2199.  Cited by: §1, §2.
+[6] J. Stadlmann (2024)  Topics in sieve theory.  Ph.D. Thesis University of Oxford (), pp. .  External Links: ISSN , Document, MathReview Entry  Cited by: §2.
+[7] J. Stadlmann (2025)  On primes in arithmetic progressions and bounded gaps between many primes.  Advances in Mathematics 468, pp. 110190.  Cited by: §1, §1, §1, §3.
+[8] A. I. Vinogradov (1965)  The density hypothesis for Dirichet L–series.  Izv. Akad. Nauk SSSR Ser. Mat. 29, pp. 903–934.  Cited by: §1.
+[9] Y. Zhang (2014)  Bounded gaps between primes.  Ann. of Math. 179, pp. 1121–1174.  Cited by: §1.         Experimental support, please view the build logs for errors. Generated by   L A T E  xml  .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.      We gratefully acknowledge support from our major funders, member institutions, , and all contributors.   About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)
