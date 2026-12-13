@@ -1,0 +1,102 @@
+{
+  "created_utc": "2026-12-12T11:02:22.667923+00:00",
+  "version": 8,
+  "dev": {
+    "bits": 68,
+    "n": 128,
+    "nlong": 32,
+    "repeat": 1,
+    "mc": 1024
+  },
+  "eval": {
+    "bits": 235,
+    "n": 4096,
+    "nlong": 256,
+    "repeat": 3,
+    "mc": 65536
+  },
+  "groups": [
+    [
+      "none",
+      1,
+      [],
+      1
+    ],
+    [
+      "start",
+      1,
+      [
+        0
+      ],
+      1
+    ],
+    [
+      "twin",
+      1,
+      [
+        0,
+        2
+      ],
+      1
+    ],
+    [
+      "residue",
+      1,
+      [
+        0
+      ],
+      30
+    ],
+    [
+      "smooth",
+      210,
+      [
+        0
+      ],
+      1
+    ],
+    [
+      "ordinary",
+      0,
+      [
+        0
+      ],
+      1
+    ],
+    [
+      "ordinary_twin",
+      0,
+      [
+        0,
+        2
+      ],
+      1
+    ]
+  ],
+  "z": 43,
+  "series_cutoff": 4093,
+  "wheel_cutoff": 13,
+  "screen_cutoff": 313,
+  "sampling": "n per group per repetition. Q=2^bits. q=1 for factor=0, else factor times uniform prime with q in [Q,Q+Q/2^23), drawn per repetition (same q within a factor). Separate disjoint stripes [Q/2+gQ/64, Q/2+gQ/64+Q/128). x uniform in stripe, gcd(x,q)=1, x+hq prime at h in R. x mod 30 fixed at 1,7,11 respectively only in residue, otherwise no such conditioning. Hidden x drawn after freezing all forecasts. No label used twice. PCG64 for phases seeded separately, MT19937 hashed strings for x and q. Reject composites via GMP, confirm positives via fmpz.is_prime. No base prime list beyond the small sieve in forecasts.",
+  "targets": "First prime x+(s+t)q for t=1,...,ceil(8mu) or censored. s=max(R or [0]), mu=phi(q)/q log Q, sigma=mu prod_{p|m,p does not divide q}(1-1/p). Count to ceil(8mu), first nlong rows also to ceil(64mu). Exact enumeration.",
+  "metrics": "Primary group start. Pool 3 repetitions equally. Top round(.1 sigma) success of clock and local against earliest possible times feasible. Also top 1, 5, round(sigma), round(2sigma), nats, Brier, CDF, count mean and variance, other groups, paired SEs descriptive. Probability models from public parameters only. Ordinary groups have q=1 outside theorem, none is a control with no forced prime. Large-q theorems cover almost all q asymptotically, do not certify specific q. No running time superiority claimed.",
+  "policy": "Local hashes only. No public timestamp. Save results separately and resume per population.",
+  "sha256": {
+    "data/freeze.json": "c1b9e17069dfea3fd550ac3c38fe813459b0fd0b3e600d8b3901ecf8c9fc6a1f",
+    "data/v2/freeze.json": "5f39c962e48c37ae53b0461558976e806f69c72e09d380161ca93256b5903111",
+    "data/v3/freeze.json": "c1211b2de636db21ee855021f4e5610bdd0319d571c5aeb63f3180a1283f70e2",
+    "data/v4/freeze.json": "3a398f7fd6004b06b1f1dd1df7f25119df1e6f64b7abcd9cd40c2eec1ee4d79c",
+    "data/v5/freeze.json": "58db9fced0440a8a25661dc2dcf1c137573d57300b9d4e0972c934425d937d51",
+    "data/v6/freeze.json": "2059f6aee7503b686b1d78aba0f1746d40b9850b1f1bd285a7117d090ad04d75",
+    "data/v7/freeze.json": "c84922e02004c3e609987536c0b032e1b86ab98a00a7a47e9b346e6cd94ac0ee",
+    "requirements.txt": "6a1446aaf4d9edf9786327f03117547dfc2754c9ee60e6db2c30101f48916617",
+    "requirements-v5.txt": "62a577cd9fe3e2cca6865ed6788aecb0e5a4f4d340aca4145031b526c6c98b43",
+    "src/plan.py": "0b922230a48819ce40e7d2be809d085e28b6d5b23d0f55eb8427313716481d8a",
+    "src/core.py": "8786a1dabfba6b43e5e6465de42da4371780cf6ae40fd8ad8bfc8ae9330050fb",
+    "src8/batch8.py": "b97600e5f821a41d31b678e8901a7cf3ca441dc7be37aa4a2b6b252a52f0fb2b",
+    "src8/clocks.py": "8e03459a27764b545854690285ae6a799ef77a616cfa0395accb2a4c1b0e7850",
+    "src8/scores8.py": "56495d33119a1511b3d1bc17250badd9ee95e82ed26c2491e85945379f25a242",
+    "src8/verify8.py": "98844f833a214f89f23786bf6e6a472722dd973db64da821a5df72d8cb28bab2",
+    "tests/test_v8.py": "0dca7995ff7c46182ba5f6a3cb72f5c98d9d2913a2754161043d47af1940372a"
+  }
+}

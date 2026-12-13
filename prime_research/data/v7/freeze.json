@@ -1,0 +1,111 @@
+{
+  "created_utc": "2026-12-12T10:26:20.577150+00:00",
+  "version": 7,
+  "dev": [
+    [
+      67,
+      1,
+      128
+    ],
+    [
+      67,
+      3,
+      96
+    ],
+    [
+      67,
+      5,
+      80
+    ],
+    [
+      87,
+      6,
+      24
+    ],
+    [
+      87,
+      7,
+      8
+    ],
+    [
+      173,
+      4,
+      12
+    ]
+  ],
+  "eval": [
+    [
+      97,
+      1,
+      8192
+    ],
+    [
+      97,
+      3,
+      8192
+    ],
+    [
+      97,
+      5,
+      8192
+    ],
+    [
+      97,
+      6,
+      8192
+    ],
+    [
+      97,
+      7,
+      2048
+    ],
+    [
+      183,
+      2,
+      8192
+    ],
+    [
+      183,
+      4,
+      4096
+    ]
+  ],
+  "models": [
+    "A",
+    "P"
+  ],
+  "cutoffs": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    13,
+    31,
+    97,
+    251,
+    1021,
+    4093
+  ],
+  "verification_z": 2053,
+  "sampling": "[b,k,n] PER model. X=2^b, k distinct points sampled uniformly on [2X,3X). A conditions on admissibility, P on all points prime. Neither uses positive shifts to select the pattern. k=1 is an extra control outside the asymptotic theorem. Verify no queried labels on positive shifts during sampling and all evaluation intervals disjoint. Seed from plan.randgen.",
+  "targets": "All positive t to max(floor(4H),D) with every h_i+t prime. H = product(log h_i) / singular series cut at 4093. Count N in (0,H],(H,2H],(2H,3H],(3H,4H]. Check CDF of first time T/H on [0,4], its max discrepancy there, first 95% and 50% quantiles, joint mean and covariance of N, distribution of total. Theorem predicts limits, no finite error. For each independent cohort D=nearest integer to geometric mean of H before labels. Primary comparison b=97 k=6 separately in both ensembles. Compute squared error for event T<=D, probability 1-exp(-D/H), compare to best single constant fitted even on labels (deliberately favorable to the control), mean predicted probability, model using (log X)^k instead of product, and all indicated cutoffs. Paired standard errors descriptive only. Also report ensembles, scale, and results at all k. The local formula is a Hardy-Littlewood heuristic; no speedup claim.",
+  "policy": "Development data does not use evaluation bands. Locally hashed, not externally timestamped. No decisions on evaluation ranges after freeze. Verification outputs and timings kept separately.",
+  "sha256": {
+    "data/freeze.json": "c1b9e17069dfea3fd550ac3c38fe813459b0fd0b3e600d8b3901ecf8c9fc6a1f",
+    "data/v2/freeze.json": "5f39c962e48c37ae53b0461558976e806f69c72e09d380161ca93256b5903111",
+    "data/v3/freeze.json": "c1211b2de636db21ee855021f4e5610bdd0319d571c5aeb63f3180a1283f70e2",
+    "data/v4/freeze.json": "3a398f7fd6004b06b1f1dd1df7f25119df1e6f64b7abcd9cd40c2eec1ee4d79c",
+    "data/v5/freeze.json": "58db9fced0440a8a25661dc2dcf1c137573d57300b9d4e0972c934425d937d51",
+    "data/v6/freeze.json": "2059f6aee7503b686b1d78aba0f1746d40b9850b1f1bd285a7117d090ad04d75",
+    "requirements.txt": "6a1446aaf4d9edf9786327f03117547dfc2754c9ee60e6db2c30101f48916617",
+    "requirements-v5.txt": "62a577cd9fe3e2cca6865ed6788aecb0e5a4f4d340aca4145031b526c6c98b43",
+    "src/plan.py": "0b922230a48819ce40e7d2be809d085e28b6d5b23d0f55eb8427313716481d8a",
+    "src/core.py": "8786a1dabfba6b43e5e6465de42da4371780cf6ae40fd8ad8bfc8ae9330050fb",
+    "src7/batch7.py": "f570a58d9fe73e22d62c12eda537ac50d9f4379a1d005ffe1813bf65bc0b3265",
+    "src7/evaluate7.py": "b0209799ea46eb18815befe926b60aa305035079a0e29171bdf0fedb083025f7",
+    "src7/returns.py": "ba7611d1a68b057c1a3bd4eaa452983be74bc5aed113f93db972d4197192c340",
+    "src7/wheel7.cpp": "3706808664f8d3be6c55026568e5931574efee65c38db3a01a5453e47b0544cf",
+    "tests/test_v7.py": "e0f18f538b11f07f7ccf268a81ad522ab546496ff592c69d7a49129ffc00cb4e"
+  }
+}

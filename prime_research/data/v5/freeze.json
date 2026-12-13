@@ -1,0 +1,60 @@
+{
+  "created_utc": "2026-12-12T08:31:48.574209+00:00",
+  "version": 5,
+  "dev": [
+    [
+      26,
+      11,
+      64
+    ],
+    [
+      30,
+      14,
+      128
+    ]
+  ],
+  "eval": [
+    [
+      33,
+      16,
+      2048
+    ],
+    [
+      35,
+      17,
+      2048
+    ],
+    [
+      39,
+      19,
+      1024
+    ]
+  ],
+  "setup": "Triples=(b,log2(H),total blocks). X=2^b. v5_offsets. Half of randomly selected paired blocks provide the observations, the other (disjoint both anchor and target) half are for scoring only. Both are exact segment sieves followed by rounded FFT counts. Lag h0 = X/2+2*((b+271)*199 mod X/1024), 0 <= h-h0 < H, h even. Anchor prime / prime with preceding twin / prime with another prime within 8 below. Normalized by sum of #anchors in each block divided by log of block midpoint+h0. Predict the density per anchor. This does not forecast the number of anchors.",
+  "forecasts": "Note 26. D=floor(sqrt(H)), R=floor(H^(1/3)), taper 128/35*sin(pi*(t-1))^8 on [1,2]. K uses only past lags with d>D, no anchor coordinates or labels or h0 as model inputs. Handcrafted baselines parity 2, lagged tapered mean (q=1 with parity factor), standard HL to p=100003 using the known coordinates, HL with recurrence on residuals. No fitting. RMSE for prime anchor primary, MAE, R^2 and worst error descriptive. All shifts are dependent. No independent sample test or individual position forecast.",
+  "policy": "Local precommitment without trusted timestamp. Save forecast before check pass. Any further exploration is descriptive, not another test on the same data.",
+  "sha256": {
+    "src5/leading.py": "ff606207c27719b3a13fcab8d7243b4252194c33ce0896a6b83672060d410806",
+    "src5/batch5.py": "5cd96f970b768da154900a96da359abcdbecf7edb04d761d374b17a9c443cafa",
+    "src5/strike.cpp": "f77e7eefc8aa68a90aa35c2452aa0a1c66765fa382cedcf48163bdabbca0c4ba",
+    "requirements.txt": "6a1446aaf4d9edf9786327f03117547dfc2754c9ee60e6db2c30101f48916617",
+    "requirements-v5.txt": "62a577cd9fe3e2cca6865ed6788aecb0e5a4f4d340aca4145031b526c6c98b43",
+    "src/batch.py": "6c79b642fed2a5f20690b0d8ef58492a42860130824a178bc3ab8f4cf36fe5a2",
+    "src/channels.py": "c71597245218d697bb967186dea844a7a7261e0c071d2203545f3979269a27c6",
+    "src/core.py": "8786a1dabfba6b43e5e6465de42da4371780cf6ae40fd8ad8bfc8ae9330050fb",
+    "src/forward.py": "a4776a0dafcec7947e57ccd0b81d8733b7009920eeb951842e433f0ff1c21d20",
+    "src/freeze.py": "09378e9391acddabbf61a6ade9eff9c6312a0be1ce758793654d91554f428109",
+    "src/gaps.py": "92c9e07c729821cded63fa4fe7a2b223679261185a6bef023b3e205d8309cb73",
+    "src/independent.py": "c62557e9747db724df424e83e160bd5841b94ab3f4814c5130e98fb49a537e66",
+    "src/lattice.py": "1ad7051feb49e9594d8001c5f9acab11302d2498ff8df401b4c7c5bdbccbb536",
+    "src/masks.py": "5c44689ca22ba672a3fd0d90e672971e4b88c7032218748bef7617d51685dd69",
+    "src/phases.py": "fa3431b89b1fa6ede1bf61417f9e4186cc629da3bc42aa5f6f801767d98ed35d",
+    "src/plan.py": "0b922230a48819ce40e7d2be809d085e28b6d5b23d0f55eb8427313716481d8a",
+    "src/queries.py": "6fb7798e479ba36f657c31e895711c2713bbe8075fbc296d0e871d2e3cf1fe1c",
+    "src/witnesses.py": "9ed17eff85801798b077dbbb88bcd13b5c6d684e7db8dd89afaa1a1e0eb2c716",
+    "data/freeze.json": "c1b9e17069dfea3fd550ac3c38fe813459b0fd0b3e600d8b3901ecf8c9fc6a1f",
+    "data/v2/freeze.json": "5f39c962e48c37ae53b0461558976e806f69c72e09d380161ca93256b5903111",
+    "data/v3/freeze.json": "c1211b2de636db21ee855021f4e5610bdd0319d571c5aeb63f3180a1283f70e2",
+    "data/v4/freeze.json": "3a398f7fd6004b06b1f1dd1df7f25119df1e6f64b7abcd9cd40c2eec1ee4d79c"
+  }
+}
